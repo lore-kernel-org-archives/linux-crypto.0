@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903019;
-	b=Wpsqll4ZoNf2v6xdO04Gkr6BJOEVHCB3W/kTGGKL6IsTTqAkF9UWY6YoMou8yeKogDfV
-	 od/ylaqWODaMS6sxYiZMP0zkWl7Od2oPS73VmmoQX1X9SCn6MgeJQjXYMb1/4cNLLXWK1
-	 3FLNpICZ9bTfElhh3QLxnWhgeifHVc54AX9JVz0q3waf82/PRan53ofIXvqfFB7tT3L2G
-	 3BMB6j3GuuZHhu6LjSvJYhyQiLlYqQa+/QXa8BbtujwOx8WvC57nY0luQ6qI9qJE9UjsY
-	 wuTibmzKy0D3v+DVzOHEVmUovcVg5DRviO0buWoxDy4zALC3Pcx7ZGnQLAI0E5NVi5w==
+	t=1795903027;
+	b=1ZuILWZz/FFgrgJ4L35nBXh68bh3npD26E9td4zUmdlJEZDzOAilvvvg6fFpa7FSZiLh
+	 u/Sa4iAkW/eBPBiW8y8d0J9a7QQugUM/9hFnxaB/MXz+SAxLEaSUHg/3R5NEbhSc6cB6e
+	 XKRvWczH/af5A4aCapt6NhSznj8B48B6cq/gWBRq74F8WzRTxMzP39oaAY4UDOzzpRQH9
+	 ujkb2glUKs6kgt+2uU9/h+0jchfHvwcXTAebDikVuDaRqWlVpxlDVDxpaLWKpbOJadSUX
+	 3FX7NSALRmERXqjAzhWSyPNCKYRycND4p8AuXbacx/g7KsgkkoMdvMMDuBLx42Hh/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vB5DQc5Fcieeh2797Z4VBU0e/nNHm4JAyBzp5AFSjB8=;
-	b=EzsgCu+OCI5CQLkSbVJw0Y55jBrJJDgFNIp0S1kNCUgTAPxw0yZXWODgsM6o7sCpda94
-	 bYMeus6DoeW6KE9IOB5IjX/fMaIKafxDUe2plM7+t20K6kmL21PlkvD8owgnD8qxJdFdz
-	 PK7n1jfgRVUj1Qi0/wM7KC0W11iu928lce0kvZjFQ0R+MWsPKrhEC6CSsdEG91NXRvUuC
-	 Ndbx4S/a+P21I0NV2zwY9RiLWDFykxukzh4Mktoqhf7SZ6XU+UeUpwBGyWSNGv2AkJuEi
-	 E2HrKObR0vHLyHoXitU6d9UoHQHw99nndEKR+/QSg4UFANDnnLs06+SGVFgPaomBSzg==
+	bh=0C1J3Yo4LK3xrHtS9mw2s3inRXtAeEdwhOFOurWOo4Y=;
+	b=23GABGcxe40fAUZNGFY+QDsSUBe4ylZZh+wxngOcnAfyOJjNOrzWfd30Ww1pyFC2JeBQ
+	 2A+oJyotvDfyPW3XDquqv/0t5DZtnE5pmRAbQQqg8ljhdAhLZcC9hLegmCcFtU1v+wC0V
+	 rkmcVVh5JgDvelaKCgNiv4PIiOyV7f6HTfDg+bIULJElZcJlvLdcxz7LaBmhAEYpXTeGS
+	 vWB//ugZzM5ADDABae6e7Wx5M+8azbEwgeJGlBQnUZo8siKO2o5lX4TcRtQ0CA5mbUxOA
+	 w5bDx76F/z9VfHjcVMCdNtmgzxOH+3ghxOdUSIzoftTFS45dnU30X8ioqfth8CZjCug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdSSEYhv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+yp+mzA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 25E7A606A325;
-	Sat, 28 Nov 2026 21:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 393E6606A31C;
+	Sat, 28 Nov 2026 21:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VdSSEYhv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5011C1F00924;
-	Sat, 28 Nov 2026 21:56:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+yp+mzA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 287F61F00893;
+	Sat, 28 Nov 2026 21:57:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903019;
-	bh=vB5DQc5Fcieeh2797Z4VBU0e/nNHm4JAyBzp5AFSjB8=;
+	s=k20260515; t=1795903026;
+	bh=0C1J3Yo4LK3xrHtS9mw2s3inRXtAeEdwhOFOurWOo4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VdSSEYhvMQUp8IAUCCLQYR7anXYTYYCMq5xB/eIrpqhZN4fE7pz2DO4nlPfSpC3Lx
-	 JzxAYLbZVBANszlNlVmDVlm9G4PkMpl1Z9A1MBKzyQexTurpOQUBv1hKl4wc+Tbtv9
-	 RsgfrYQY+CLpdyXNps9XtohiI72v6Icn3JjNhv1j+lHzKArfSLA1l7Uw6Bx1nH+8bk
-	 uHr8+Zek9uGwzXlqgXGMVqXbHr/M4KPITZ2JJP3EMxcbkCLLKeJNK92ykJur7JxpSz
-	 CVyx4rWEPMmMes2ZTiRrJc3HPoaGMvtrjpmVhoEW9+knjY7bctdvnbRCUctqNgrR0M
-	 Hx4ri80pdGlsA==
+	b=l+yp+mzAkfBYajmDpNF5Pcv+TQbIcD71eHaAB49YaImyB57mkcYYBfM/ozIlNOZ6n
+	 4BYAKixUjzQBd1/xSEI83A7/bT2czBQmPCDSrgYtDvdOtrELHrZeu0sW9nPKabXz8W
+	 RSGrfGEgcjslZbpEEVZOr0CKQSCje+yrqah/rLMv9J6avgarYXznAHwBGCKsubaHQG
+	 /dJsRrr9go7U5q0ThYA5PXnQBhbG2H33/4L2SCwcm7Kpx78wSdK5EbtTls2BTNQU2u
+	 LXWiyy6jILsP+/N70IjBakqpauXJ1cqIGtHIzpsO082uHgsBBl1/uW2x1+SUDlZPqi
+	 ABfS479A4MrCA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 06/18] tpm2-sessions: Re-orchestrate tpm2_read_public() use
-Date: Sat, 28 Nov 2026 23:56:08 +0200
-Message-ID: <20261128215621.2253928-7-jarkko@kernel.org>
+Subject: [PATCH v6 08/18] KEYS: trusted: Allow ASN.1 TPM2 sealed data shorter than MIN_KEY_SIZE
+Date: Sat, 28 Nov 2026 23:56:10 +0200
+Message-ID: <20261128215621.2253928-9-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -94,398 +94,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Move TPM handle name resolution out of tpm_buf_append_name(), so that
-callers resolve object names explicitly before constructing HMAC-protected
-commands:
+tpm2_unseal_cmd() rejects unsealed payloads shorter than MIN_KEY_SIZE (32
+bytes) with -EFAULT even when loading an ASN.1 TPMKey (OID_TPMSealedData,
+2.23.133.10.1.5) blob.
 
-1. Export tpm2_read_public(), so that trusted_tpm2 can resolve handle
-   names, and store non-object handles in big-endian byte order matching
-   the TPM 2.0 handle Name definition.
-2. Call tpm2_read_public() explicitly in tpm2_seal_trusted(),
-   tpm2_load_cmd(), and tpm2_unseal_cmd() before starting the auth
-   session, and pass the pre-resolved name and size to
-   tpm_buf_append_name().
-3. Rework tpm_buf_append_name() and tpm_buf_fill_hmac_session() to use
-   the caller-supplied name and size directly.
+While kernel-generated trusted keys ("new <keylen>") and legacy old_format
+blobs are at least 32 bytes long, external TPM2 tools allow sealing any
+non-empty payload up to 128 bytes.
 
-This reduces fallible exits from tpm2_buf_append_name().
+Keep MIN_KEY_SIZE for legacy old_format blobs and accept 1..MAX_KEY_SIZE
+bytes for ASN.1 TPMKey sealed blobs.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm2-cmd.c               |   9 +-
- drivers/char/tpm/tpm2-sessions.c          | 122 +++++++---------------
- include/linux/tpm.h                       |  10 +-
- security/keys/trusted-keys/trusted_tpm2.c |  33 +++++-
- 4 files changed, 84 insertions(+), 90 deletions(-)
+ security/keys/trusted-keys/trusted_tpm2.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index 4b2bb2ddc321..9c7e8b9aff4d 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -194,11 +194,12 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_PCR_EXTEND);
- 
- 	if (!disable_pcr_integrity) {
--		rc = tpm_buf_append_name(chip, buf, pcr_idx, NULL);
--		if (rc) {
--			tpm2_end_auth_session(chip);
-+		__be32 pcr_idx_be = cpu_to_be32(pcr_idx);
-+
-+		rc = tpm_buf_append_name(chip, buf, pcr_idx,
-+					 (u8 *)&pcr_idx_be, sizeof(pcr_idx_be));
-+		if (rc)
- 			return rc;
--		}
- 		tpm_buf_append_hmac_session(chip, buf, 0, NULL, 0);
- 	} else {
- 		tpm_buf_append_handle(buf, pcr_idx);
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 7afcfaaf84d9..ced5119614bf 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -136,8 +136,8 @@ struct tpm2_auth {
- 	 * handle, but they are part of the session by name, which
- 	 * we must compute and remember
- 	 */
--	u32 name_h[AUTH_MAX_NAMES];
- 	u8 name[AUTH_MAX_NAMES][TPM2_MAX_NAME_SIZE];
-+	u16 name_size_tbl[AUTH_MAX_NAMES];
- };
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
-@@ -163,7 +163,17 @@ static int name_size(const u8 *name)
- 	}
- }
- 
--static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
-+/**
-+ * tpm2_read_public() - Resolve TPM name for a handle
-+ * @chip:	TPM chip to use.
-+ * @handle:	TPM handle.
-+ * @name:	Buffer for returning the name blob. Must have a capacity of at
-+ *		least %TPM2_MAX_NAME_SIZE bytes.
-+ *
-+ * Return: Size of the TPM handle name on success, or a negative errno when
-+ * TPM2_ReadPublic fails.
-+ */
-+int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
- {
- 	u32 mso = tpm2_handle_mso(handle);
- 	off_t offset = TPM_HEADER_SIZE;
-@@ -172,7 +182,7 @@ static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
- 
- 	if (mso != TPM2_MSO_PERSISTENT && mso != TPM2_MSO_VOLATILE &&
- 	    mso != TPM2_MSO_NVRAM) {
--		memcpy(name, &handle, sizeof(u32));
-+		put_unaligned_be32(handle, name);
- 		return sizeof(u32);
- 	}
- 
-@@ -189,7 +199,8 @@ static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
- 		return tpm_ret_to_err(rc);
- 
- 	/* Skip TPMT_PUBLIC: */
--	offset += tpm_buf_read_u16(buf, &offset);
-+	rc = tpm_buf_read_u16(buf, &offset);
-+	offset += rc;
- 
- 	/*
- 	 * Ensure space for the length field of TPM2B_NAME and hashAlg field of
-@@ -212,39 +223,34 @@ static int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name)
- 	memcpy(name, &buf->data[offset], rc);
- 	return name_size_alg;
- }
-+EXPORT_SYMBOL_GPL(tpm2_read_public);
- #endif /* CONFIG_TCG_TPM2_HMAC */
- 
- /**
-- * tpm_buf_append_name() - add a handle area to the buffer
-- * @chip: the TPM chip structure
-- * @buf: The buffer to be appended
-- * @handle: The handle to be appended
-- * @name: The name of the handle (may be NULL)
-+ * tpm_buf_append_name() - Append a handle and store TPM name
-+ * @chip:	TPM chip to use.
-+ * @buf:	TPM buffer containing the TPM command in-transit.
-+ * @handle:	TPM handle to be appended.
-+ * @name:	TPM name of the handle.
-+ * @name_size:	Size of the TPM name.
-  *
-  * In order to compute session HMACs, we need to know the names of the
-- * objects pointed to by the handles.  For most objects, this is simply
-- * the actual 4 byte handle or an empty buf (in these cases @name
-- * should be NULL) but for volatile objects, permanent objects and NV
-- * areas, the name is defined as the hash (according to the name
-- * algorithm which should be set to sha256) of the public area to
-- * which the two byte algorithm id has been appended.  For these
-- * objects, the @name pointer should point to this.  If a name is
-- * required but @name is NULL, then TPM2_ReadPublic() will be called
-- * on the handle to obtain the name.
-+ * objects pointed to by the handles. For permanent and PCR handles this is
-+ * the 4-byte big-endian handle; for volatile objects, persistent objects
-+ * and NV areas this is the name resolved with tpm2_read_public().
-  *
-  * As with most tpm_buf operations, success is assumed because failure
-  * will be caused by an incorrect programming model and indicated by a
-  * kernel message.
-  *
-- * Ends the authorization session on failure.
-+ * Return: 0 on success, or -EIO when the authorization area state is
-+ * malformed.
-  */
- int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
--			u32 handle, u8 *name)
-+			u32 handle, u8 *name, u16 name_size)
- {
- #ifdef CONFIG_TCG_TPM2_HMAC
--	enum tpm2_mso_type mso = tpm2_handle_mso(handle);
- 	struct tpm2_auth *auth;
--	u16 name_size_alg;
- 	int slot;
- 	int ret;
- #endif
-@@ -263,45 +269,26 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
- 	}
- 	auth = chip->auth;
- 	if (auth->session != tpm_buf_length(buf)) {
--		dev_err(&chip->dev, "session state malformed");
-+		dev_err(&chip->dev, "session state malformed\n");
-+		ret = -EIO;
-+		goto err;
-+	}
-+	if (name_size > TPM2_MAX_NAME_SIZE) {
-+		dev_err(&chip->dev, "name too long: %u\n", name_size);
- 		ret = -EIO;
- 		goto err;
- 	}
- 	tpm_buf_append_u32(buf, handle);
- 	auth->session += 4;
--
--	if (mso == TPM2_MSO_PERSISTENT ||
--	    mso == TPM2_MSO_VOLATILE ||
--	    mso == TPM2_MSO_NVRAM) {
--		if (!name) {
--			ret = tpm2_read_public(chip, handle, auth->name[slot]);
--		} else {
--			ret = name_size(name);
--		}
--
--		if (ret < 0)
--			goto err;
--
--		name_size_alg = ret;
--	} else {
--		if (name) {
--			dev_err(&chip->dev, "handle 0x%08x does not use a name\n",
--				handle);
--			ret = -EIO;
--			goto err;
--		}
--	}
--
--	auth->name_h[slot] = handle;
--	if (name)
--		memcpy(auth->name[slot], name, name_size_alg);
-+	memcpy(auth->name[slot], name, name_size);
-+	auth->name_size_tbl[slot] = name_size;
- #endif
- 	return 0;
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
- err:
- 	tpm2_end_auth_session(chip);
--	return tpm_ret_to_err(ret);
-+	return ret;
- #endif
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append_name);
-@@ -629,22 +616,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	attrs = chip->cc_attrs_tbl[i];
- 
- 	handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
-+	offset_s += handles * sizeof(u32);
- 
--	/*
--	 * just check the names, it's easy to make mistakes.  This
--	 * would happen if someone added a handle via
--	 * tpm_buf_append_u32() instead of tpm_buf_append_name()
--	 */
--	for (i = 0; i < handles; i++) {
--		u32 handle = tpm_buf_read_u32(buf, &offset_s);
--
--		if (auth->name_h[i] != handle) {
--			dev_err(&chip->dev, "invalid handle 0x%08x\n", handle);
--			ret = -EIO;
--			goto err;
--		}
--	}
--	/* point offset_s to the start of the sessions */
- 	val = tpm_buf_read_u32(buf, &offset_s);
- 	/* point offset_p to the start of the parameters */
- 	offset_p = offset_s + val;
-@@ -705,23 +678,8 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	/* ordinal is already BE */
- 	sha256_update(&sctx, (u8 *)&head->ordinal, sizeof(head->ordinal));
- 	/* add the handle names */
--	for (i = 0; i < handles; i++) {
--		enum tpm2_mso_type mso = tpm2_handle_mso(auth->name_h[i]);
--
--		if (mso == TPM2_MSO_PERSISTENT ||
--		    mso == TPM2_MSO_VOLATILE ||
--		    mso == TPM2_MSO_NVRAM) {
--			ret = name_size(auth->name[i]);
--			if (ret < 0)
--				goto err;
--
--			sha256_update(&sctx, auth->name[i], ret);
--		} else {
--			__be32 h = cpu_to_be32(auth->name_h[i]);
--
--			sha256_update(&sctx, (u8 *)&h, 4);
--		}
--	}
-+	for (i = 0; i < handles; i++)
-+		sha256_update(&sctx, auth->name[i], auth->name_size_tbl[i]);
- 	if (offset_s != tpm_buf_length(buf))
- 		sha256_update(&sctx, &buf->data[offset_s],
- 			      tpm_buf_length(buf) - offset_s);
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 84c8fe226235..a9fd53363dc4 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -300,7 +300,7 @@ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
- }
- 
- int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
--			u32 handle, u8 *name);
-+			u32 handle, u8 *name, u16 name_size);
- void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 				 u8 attributes, u8 *passphrase,
- 				 int passphraselen);
-@@ -314,6 +314,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
- int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 				int rc);
- void tpm2_end_auth_session(struct tpm_chip *chip);
-+int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
- #else
- #include <linux/unaligned.h>
- 
-@@ -337,6 +338,13 @@ static inline int tpm_buf_check_hmac_response(struct tpm_chip *chip,
- {
- 	return rc;
- }
-+
-+static inline int tpm2_read_public(struct tpm_chip *chip, u32 handle,
-+				   void *name)
-+{
-+	put_unaligned_be32(handle, name);
-+	return sizeof(u32);
-+}
- #endif	/* CONFIG_TCG_TPM2_HMAC */
- 
- #endif
 diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 32d90a1f8357..575b488a4f78 100644
+index e20e54203b83..6b4cd07176cb 100644
 --- a/security/keys/trusted-keys/trusted_tpm2.c
 +++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -211,9 +211,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 		      struct trusted_key_options *options)
- {
+@@ -490,8 +490,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
  	struct trusted_key_tpm *private = options->private;
-+	u8 parent_name[TPM2_MAX_NAME_SIZE];
- 	off_t offset = TPM_HEADER_SIZE;
+ 	u8 blob_name[TPM2_MAX_NAME_SIZE];
  	struct tpm_buf *buf __free(kfree) = NULL;
- 	struct tpm_buf *sized __free(kfree) = NULL;
-+	u16 parent_name_size;
- 	int blob_len = 0;
- 	int hash;
- 	u32 flags;
-@@ -230,6 +232,12 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	if (rc)
- 		return rc;
- 
-+	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
-+	if (rc < 0)
-+		goto out_put;
-+
-+	parent_name_size = rc;
-+
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
- 		goto out_put;
-@@ -253,7 +261,8 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 
- 	tpm_buf_init_sized(sized, TPM_BUFSIZE);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, NULL);
-+	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
-+				 parent_name_size);
- 	if (rc)
- 		goto out;
- 
-@@ -358,7 +367,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- {
- 	u8 *blob_ref __free(kfree) = NULL;
- 	struct trusted_key_tpm *private = options->private;
-+	u8 parent_name[TPM2_MAX_NAME_SIZE];
- 	struct tpm_buf *buf __free(kfree) = NULL;
-+	u16 parent_name_size;
- 	unsigned int private_len;
- 	unsigned int public_len;
- 	unsigned int blob_len;
-@@ -412,6 +423,12 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	if (blob_len > payload->blob_len)
- 		return -E2BIG;
- 
-+	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
-+	if (rc < 0)
-+		return rc;
-+
-+	parent_name_size = rc;
-+
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
- 		return rc;
-@@ -425,7 +442,8 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	tpm_buf_init(buf, TPM_BUFSIZE);
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, NULL);
-+	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
-+				 parent_name_size);
- 	if (rc)
- 		return rc;
- 
-@@ -470,11 +488,19 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 			   u32 blob_handle)
- {
- 	struct trusted_key_tpm *private = options->private;
-+	u8 blob_name[TPM2_MAX_NAME_SIZE];
- 	struct tpm_buf *buf __free(kfree) = NULL;
-+	u16 blob_name_size;
- 	u16 data_len;
++	unsigned int data_len;
+ 	u16 blob_name_size;
+-	u16 data_len;
  	u8 *data;
  	int rc;
  
-+	rc = tpm2_read_public(chip, blob_handle, blob_name);
-+	if (rc < 0)
-+		return rc;
-+
-+	blob_name_size = rc;
-+
- 	rc = tpm2_start_auth_session(chip);
- 	if (rc)
- 		return rc;
-@@ -488,7 +514,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	tpm_buf_init(buf, TPM_BUFSIZE);
- 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_UNSEAL);
+@@ -555,9 +555,11 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 	rc = tpm_buf_check_hmac_response(chip, buf, rc);
  
--	rc = tpm_buf_append_name(chip, buf, blob_handle, NULL);
-+	rc = tpm_buf_append_name(chip, buf, blob_handle, blob_name,
-+				 blob_name_size);
- 	if (rc)
- 		return rc;
+ 	if (!rc) {
++		unsigned int min_len = payload->old_format ? MIN_KEY_SIZE : 1;
++
+ 		data_len = be16_to_cpup(
+ 			(__be16 *)&buf->data[TPM_HEADER_SIZE + 4]);
+-		if (data_len < MIN_KEY_SIZE ||  data_len > MAX_KEY_SIZE)
++		if (data_len < min_len || data_len > MAX_KEY_SIZE)
+ 			return -EFAULT;
  
+ 		if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 6 + data_len)
 -- 
 2.47.3
 
