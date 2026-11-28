@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795898909;
-	b=RWodFd+kbzpSqW0UL1VqbhaeRi92QfLNhU+c9QzVN1YILPPydVX9hH0GVxIdoG7WjEgq
-	 TkxRnMkH3qptdIKH03FVQyuJJnp32tYwwem189pnyQdpYIq5lhT03CEjBIOYvUheWm1nT
-	 EFxwTvetz88+h97dClSn+hkPJgV1Nep9XTFMp7/nOapfu4h3hWWPSYLrVF+RYkcyn7tb9
-	 9ESPuoMsMQ4NRCA8M7OV0LP2g4vAWyDFUgwvXTGm8AJe7eb2Mzm/BKvQ6FpIRrC71uPoW
-	 vTbbB91VDXdwf9sK1RSr5SZhrOYcSTlPE48SZhuEjTGnozJE0eZ2T7/dKDW+C/y5l+w==
+	t=1795902668;
+	b=L4kHdjPge7bmO//os22IgHM4Hf1aA4892JE30VsPNvJVKSvIhMe+BE5kl8SapwHXJ5B9
+	 3th6YlVpGZvv0t4FrL58P0R0Vi1orb+4NZ3/5Pu5dUn+jw7c6HX4+rjYc66reZBeLERYF
+	 scYU2XHt/L1q6MyDtNYAYjzJ7gdu7JK91FtABou24Ji2xZQ0V3cZE/vXCJZ1pKeYtAEVn
+	 /qjLuWyM/DtDZizMQJ8QL3VZQuLGs6cWdUnqnl6AibKfI/OR4emTiBhYQQ0fDHLNFhzkB
+	 PrRJnY/npjVqXin/v59zXQ/awCur2LzstGad331pAE3zZ6biZgF4DRds5MlrgrosJCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795898909;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8uFkCouADvv/PwrDiLIDkEmbHzshEe6Pf7KjecclxlQ=;
-	b=hrsgBpj7zjWFv0bPocVo2YE9EItgC2rAG29OgSFTBvONnSNUKxVQJtEY0R7H5sSekpWu
-	 AcEp6hS19ffkLqbL8MRbtKnLAP8sU9mXbyXk3YsF1mdIyNS0tKaAm6zXArma+WUd9a29+
-	 Yws2eIEsNn8Gxa3/HOFrO/RHIBKSttMpLrGMTl2+aE2aPVMcHE/bsdGATiQobSABk0EHE
-	 ZFCv/zahX6Ln4qfjv013vfEsIYLn1i82ywjCGW+L4/uMSVcDY49zLPAkzz+qBj+Xy3Q7D
-	 BXnKYZlfsgTdAXZXJ2XRizG8WEZiHJ1x0cYB4ovZ4frDBThprymbhBFcB3I9lxDpJfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795902668;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=weD15bfj9hhEnUn2CSsRsaDGjvIYtoCfLaLvtYpJxXc=;
+	b=k4mxBZAUkgOtdEx84ODk2QgjgomFfzWWy06THEICdNtcTw8tJWKtJ/yPYfY6XEGzehA6
+	 3canX1Zu2BxRNM+kEUVAW6Z7MP+2DNtgi/p5NTaHTmjz0mycmMcgg+f9K1pKESMPHuh9c
+	 9bozoVeqKlpXPsyjJ4J5UKMX0/F+gwvdL0lGkFcARef3ixGbyVkO71ih15mpHsMWYqQd/
+	 vvYAv3dfH6F2pqIjHENtz+XfJzbNNOCaY/EftKzA1WuwJzRKPZnd82vXived63CELZ9GD
+	 M+6wh1RFFPA43NvpGoVLQ0+4w8Eqjsitwk/mgOeyXPBp1E4QZuDeWuNVMaW8jj15d+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4M1pwap;
-	arc=none smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ImKdhq7O;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203C2606A31C
-	for <linux-crypto@vger.kernel.org>; Sat, 28 Nov 2026 20:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203C2606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D78606A321
+	for <linux-crypto@vger.kernel.org>; Sat, 28 Nov 2026 21:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53D78606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4M1pwap
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-94962d80d34so523381285a.2
-        for <linux-crypto@vger.kernel.org>; Sat, 28 Nov 2026 12:48:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795898908; x=1796503708; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8uFkCouADvv/PwrDiLIDkEmbHzshEe6Pf7KjecclxlQ=;
-        b=t4M1pwapxfAgUnRnEqi9OcFsZ++pOoMi6lKKIhQ6THgk24+u0bFobvMrDTHD44gQ9T
-         AZSB96Oja1nxsGEBYqgjA8cr+AJZYNbPyj4PcS95ICnsi5Dh3fAKdWBvz5uSTU0smdm0
-         dSZA5oeBXzSzagSzv9ZZbmsAR1kvgLfAFOEbd1AYqXqR/qMT/2vNd/nETC4TFSDNGvFQ
-         M0V1sQvrix9Vi2djuXC0zQIvJQerBuU1kut0oCOltXyuSQMpk00ItnLqYYxZ103Rmj1n
-         F8K08Tx/1tZ6C3h1L4Z7k/kPetdeD33PJTgzs0x+2GF9WVj7rsRia2dCg22rUyOyGiVI
-         fGcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795898908; x=1796503708;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8uFkCouADvv/PwrDiLIDkEmbHzshEe6Pf7KjecclxlQ=;
-        b=25aE/ddcjvSe36vQLawcBtOKnS0TzHdIHHuRPpGgWSjsbb1EJnUkGYDBX2vl4icNHp
-         Go6tVYismupa5n2Ad4HH8wD5GtZUg0A4tKuHGOhznBk0inxRJaisXvgNmzbcGgHsPpHs
-         yhx3uDWAtXPkPyYYEN+K8mbZR07BDjEifKLIUnsZOCTzDo4DNu25oCkT1MWoFLoYHOc+
-         A53UAaC77X9hxQTxiOrz4XdT71x7lrFlH3VpBinfOFS24eVcmppuJY0WUT9Ql9fpUaxE
-         K5NkeOZoTo3IahpnHJ2ZPMVXh/+3z3KnhWTmBG90cjR5E++D3eQX9u4YK+kzYbQU/A8S
-         74Kw==
-X-Forwarded-Encrypted: i=1; AL+hErHWOFYSJdBLAOm5oTfKFdvgi66ae/DPIPPkMf9yVgDzlXdZrpqTgVL+noC4kWFa7hOpSOjcVFbJ40sTsZ8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8w9JF9pC+asmH+cceQCRAlGPW8cuhlnR2NhE7f8H5FlL2XogGM
-	mA6HOjMVdAgvUAn5Jk8KiRqRxBuRHREyjRMSdrs0PzKVVyFRUICbIV31
-X-Gm-Gg: AZFdTZdpNdPjg3cm+ojkSfG79GDzRFS3RUti2GrT3ybtdYN4+wp4nhWmA+KAW9AppZm
-	OhZgStF1bT226ZDdbeoAUiarpbPwTHH1pQBvidoq/mMDqbKjaovVTZ1uuAXsR/Q+dnSt+mAU+LD
-	evvdimA+kOjr331UmH0pNSwRbiSYQdOU3IBCKgwENxXYd3jogMz6DIp2QLcMmljqbwNKh8Ndnj9
-	XShVDPgXAWNyyWciKc0aB7bYnAwE8+FMKKgiQW0ZHsQkDOg9GD8d+Chhs3yUAldc+1tMGeXM/ji
-	pedAhQm8xMisHVcjhg5b4RVRwd35J3tuALbpJ6PgXr+KdzGGDQ/aNb21BwjwqstmmvxjF3Qh3a6
-	ag//GfHi9BXSS/1OMjAhdaxaOmCG7zoDL36kOxcBJXZ1memtIsR7/f0fDrLeZaYK+zfNim7tcbR
-	4u+Xx49hVs8e+WR7urdMSshA8GrMPkoxN9FN7BdB+SHzIuPsVJCqDqpQt2/2sodilcWafKoXHm+
-	5Rh5twPbgMkQlz7TA6hcVH2hj2pzXX1GZXOsTFeInFu96EOS8JyIUyVUSYycBOG/FCzBtozzGvJ
-	M3/LASnW3E1pXGDJCjuJU7AdBFNeedyFNxhZMtT7/JDbC6gZjNEKvA430nmoz7u8khTNdLHN6XP
-	xla//xni8WzgHSyN73VBtFdY4dJmHmo+4QyfJ
-X-Received: by 2002:a05:620a:838a:b0:949:6f9f:34fe with SMTP id af79cd13be357-949ba9fe0acmr4910187985a.36.1795898907994;
-        Sat, 28 Nov 2026 12:48:27 -0800 (PST)
-Received: from BOOST-MACHINE.localdomain ([163.252.152.153])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb349db3sm2129739885a.7.2026.11.28.12.48.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 12:48:27 -0800 (PST)
-From: Timur Kussainov <kusainov.timur@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Corentin Labbe <clabbe@baylibre.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-crypto@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Timur Kussainov <kusainov.timur@gmail.com>
-Subject: [PATCH 2/2] crypto: rockchip - fix debugfs leak when stats are disabled
-Date: Sat, 28 Nov 2026 15:47:45 -0500
-Message-ID: <20261128204745.1044083-3-kusainov.timur@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261128204745.1044083-1-kusainov.timur@gmail.com>
-References: <20261128204745.1044083-1-kusainov.timur@gmail.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ImKdhq7O
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1795902665; x=1796161865;
+	bh=weD15bfj9hhEnUn2CSsRsaDGjvIYtoCfLaLvtYpJxXc=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ImKdhq7OgCNde94zI+6rVtoqkHJulvrRVjx2uGJ2hOBkpbu81EEgwPtgGE0BFgHEh
+	 J8Yc/ZWEz3W4ediWIwU4Y06UeN8q/f6JVJjSlAIv/JD4zbMWTGwXkwAWnUY8GVG0q1
+	 iHvJxn47Bp+empDiiBbdmdGl6rZsbOqG3tjf9svPyQodQjUAyWezqrVAc+BC5Jl4Zm
+	 gQwCecype4bCCwakQE7/MBx67BybRti/02UOFc7N5LCsqVs+UH2RnGhJTZ33X38Y8H
+	 3GlqKt3HMiWzS5Zc157bzt+XMod92p9TVT/CImrUYeruD5XjkW1sIg0CGNKcjNF7Ha
+	 ZJoHo75uE9F3g==
+Date: Sat, 28 Nov 2026 21:51:00 +0000
+To: Thorsten Blum <blum@kernel.org>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v4] crypto: atmel-ecc - fix missing ECDH public key validation
+Message-ID: <20261128215039.27155-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 272553fb771dbd6dc76ca20b8ca321b44c9d1eed
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -104,68 +61,129 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Since commit 1a15d26c3131 ("crypto: rk3288 - Use new crypto_engine_op
-interface") register_debugfs() creates /sys/kernel/debug/rk3288_crypto
-unconditionally, but the dentry is only stored in rocklist, and only
-removed in rk_crypto_remove(), when CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG is
-enabled.
+atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
+to the ATECC508A/608A/608B secure element without software validation;
+only req->src_len is checked.
 
-With the option disabled the directory is leaked on module removal.
-Reading the stale "stats" file afterwards dereferences the freed module
-and oopses, and a re-probe fails to create the directory again.
+Validate the point in software before it reaches the I2C command, the
+same check crypto_ecdh_shared_secret() performs for the generic
+"ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
+and reject the request if it fails.
 
-Create the debugfs entries only when CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG is
-enabled, as the Kconfig help text describes, and remove them
-unconditionally (debugfs_remove_recursive() handles NULL).
-
-Fixes: 1a15d26c3131 ("crypto: rk3288 - Use new crypto_engine_op interface")
-Signed-off-by: Timur Kussainov <kusainov.timur@gmail.com>
+Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC d=
+river")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
 ---
- drivers/crypto/rockchip/rk3288_crypto.c | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+v4: Clarified that the missing check is software validation, since the
+device may still validate internally in hardware. Reordered the
+crypto/ includes alphabetically. Dropped the curve-NULL check
+(ecc_get_curve(ECC_CURVE_NIST_P256) never returns NULL) and the length
+check (the caller already validates req->src_len). Validate directly
+from the already-populated ECDH command buffer (work_data->cmd.data)
+instead of a second sg_copy_to_buffer() from the scatterlist, avoiding
+the extra copy. (Thorsten Blum)
 
-diff --git a/drivers/crypto/rockchip/rk3288_crypto.c b/drivers/crypto/rockchip/rk3288_crypto.c
-index b2b629fff..b600ef8b0 100644
---- a/drivers/crypto/rockchip/rk3288_crypto.c
-+++ b/drivers/crypto/rockchip/rk3288_crypto.c
-@@ -235,18 +235,15 @@ DEFINE_SHOW_ATTRIBUTE(rk_crypto_debugfs);
- 
- static void register_debugfs(struct rk_crypto_info *crypto_info)
- {
--	struct dentry *dbgfs_dir __maybe_unused;
--	struct dentry *dbgfs_stats __maybe_unused;
-+	if (!IS_ENABLED(CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG))
-+		return;
- 
- 	/* Ignore error of debugfs */
--	dbgfs_dir = debugfs_create_dir("rk3288_crypto", NULL);
--	dbgfs_stats = debugfs_create_file("stats", 0444, dbgfs_dir, &rocklist,
--					  &rk_crypto_debugfs_fops);
--
--#ifdef CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG
--	rocklist.dbgfs_dir = dbgfs_dir;
--	rocklist.dbgfs_stats = dbgfs_stats;
--#endif
-+	rocklist.dbgfs_dir = debugfs_create_dir("rk3288_crypto", NULL);
-+	rocklist.dbgfs_stats = debugfs_create_file("stats", 0444,
-+						   rocklist.dbgfs_dir,
-+						   &rocklist,
-+						   &rk_crypto_debugfs_fops);
+v3: Shortened the commit message, moving supporting detail below
+this line. No functional change.
+
+Both implementations register as crypto_kpp "ecdh-nist-p256"; this
+driver's higher cra_priority (300 vs. the generic implementation's
+100) is why it's selected instead whenever an Atmel/Microchip ECC
+device is bound, so the generic validation never runs for this
+driver.
+
+v2: Fixed the crypto/ecdh.c function names (ecdh_compute_value() is
+the registered callback; validation happens in
+crypto_ecdh_shared_secret()) and dropped the unsupported Bluetooth
+SMP reachability claim. (Thorsten Blum)
+
+This has not been tested on hardware. The ATECC608A-TFLXTLS datasheet
+(Microchip DS40002138A) describes the ECDH command (opcode 0x43)
+combining the stored private key with the input coordinates directly,
+with no on-curve or range check documented. Its "Public Key
+Validation Support" feature is the Verify command's
+Validate/ValidateExternal modes (AN8932), which validate a
+persistently stored key against a certificate chain at provisioning
+time, which is a different operation from validating the ephemeral
+peer public key given as live input here.
+
+Verified by applying this patch to an unmodified kernel tree and
+building drivers/crypto/atmel-ecc.o directly (make drivers/crypto/
+atmel-ecc.o), confirming it compiles cleanly with no new warnings or
+errors. The point validation reuses ecc_is_pubkey_valid_partial()
+unmodified, reading X and Y directly out of work_data->cmd.data, which
+atmel_i2c_init_ecdh_cmd() already documents and populates as
+big-endian X (32 bytes) || big-endian Y (32 bytes) -- the same layout
+crypto_ecdh_shared_secret() expects from req->src before this driver
+ever sees it.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the vulnerability, the fix, and
+the test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ drivers/crypto/atmel-ecc.c | 28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
+--- a/drivers/crypto/atmel-ecc.c
++++ b/drivers/crypto/atmel-ecc.c
+@@ -17,8 +17,10 @@
+ #include <linux/of.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+ #include <linux/workqueue.h>
+-#include <crypto/internal/kpp.h>
+-#include <crypto/ecdh.h>
+-#include <crypto/kpp.h>
++#include <crypto/ecc_curve.h>
++#include <crypto/ecdh.h>
++#include <crypto/internal/ecc.h>
++#include <crypto/internal/kpp.h>
++#include <crypto/kpp.h>
+ #include "atmel-i2c.h"
+
+@@ -146,6 +148,20 @@ static int atmel_ecdh_generate_public_key(struct kpp_r=
+equest *req)
+ =09return 0;
  }
- 
- static int rk_crypto_register(struct rk_crypto_info *crypto_info)
-@@ -420,9 +417,7 @@ static void rk_crypto_remove(struct platform_device *pdev)
- 	spin_unlock_bh(&rocklist.lock);
- 
- 	if (!first) {
--#ifdef CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG
- 		debugfs_remove_recursive(rocklist.dbgfs_dir);
--#endif
- 		rk_crypto_unregister();
- 	}
- 	rk_crypto_pm_exit(crypto_tmp);
--- 
-2.47.3
+
++static int atmel_ecdh_peer_pubkey_valid(const u8 *pubkey_buf)
++{
++=09const struct ecc_curve *curve =3D ecc_get_curve(ECC_CURVE_NIST_P256);
++=09u64 x[ECC_CURVE_NIST_P256_DIGITS], y[ECC_CURVE_NIST_P256_DIGITS];
++=09struct ecc_point pk;
++
++=09ecc_swap_digits(pubkey_buf, x, ECC_CURVE_NIST_P256_DIGITS);
++=09ecc_swap_digits(pubkey_buf + ATMEL_ECC_NIST_P256_N_SIZE, y,
++=09=09=09ECC_CURVE_NIST_P256_DIGITS);
++=09pk =3D ECC_POINT_INIT(x, y, ECC_CURVE_NIST_P256_DIGITS);
++
++=09return ecc_is_pubkey_valid_partial(curve, &pk);
++}
++
+ static int atmel_ecdh_compute_shared_secret(struct kpp_request *req)
+ {
+ =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
+@@ -181,8 +197,14 @@ static int atmel_ecdh_compute_shared_secret(struct kpp=
+_request *req)
+ =09=09kfree(work_data);
+ =09=09return ret;
+ =09}
+
++=09ret =3D atmel_ecdh_peer_pubkey_valid(work_data->cmd.data);
++=09if (ret) {
++=09=09kfree(work_data);
++=09=09return ret;
++=09}
++
+ =09atmel_i2c_enqueue(work_data, atmel_ecdh_done, req);
+
+ =09return -EINPROGRESS;
+ }
+--
+2.51.2
 
