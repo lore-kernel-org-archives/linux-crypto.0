@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903034;
-	b=yZOpiTpUYdP/Qpwm2h37i4BaFc7/kPFFDoUDSyDzwm0R05mLwjAz/f1bdzy9wiJWiJr3
-	 OB/hyTlWKHsup1q17oPLlLP+CJ3OzJxtnw4Qt8uBiOizackxUBF1z3uAyXPFZ9y+2pcgR
-	 1UqA4Ox4W16HOM9ULvkIFne7p69DFXPUMyeeQXlZu3xhj3JVrddRYSXkLRjRkg+L0Dm8F
-	 UFRxyW9EULD+F/ohkg59EcRGKdfA7MS8U52D5TLXs21vRNkEuUAKI4Sqi9RgLfWA4MB4f
-	 v7tnF2Jde/l8CXE21mRFouCo4AgAKeJ8gbiOPWlokOZIv3P/npoPQ5g5zr72hfTbZAQ==
+	t=1795903042;
+	b=3l11d/Fi8qujnA4skUhhOjktvsnpQvzxma5/2KKGJPmDCRba9n30g7YRhJ8uIkqjLuLc
+	 wdowxjHRb9jeDun9iipfT4UL3MkcVhXcZaQ/u31rhbxfm/+KfO5Sb+f6vKGnl5yxVdOSJ
+	 Zc6qEaaSE+NrTesF+/4PQRz2VViIjs7woB7VdMRWtnH40Ez11dihJn+quAartMe4DDcBI
+	 UDwgLiEhTES6LEyGqP7xHj05pspqpxDzbjULzBCf8UrwMdNjoCoC4ltXYb6sHNGaeUueF
+	 DQ1Suw8rCLeOk8AHSunUDWQrdFP1943IaGbMTN9M7ovJl64B3xaKQmOHq2sBjCVyARg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903042;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lH+8DE5vfdSAoLvgIHMx7vNgoxHLlBenWYNMY5RvaDw=;
-	b=5jfPGuvqDFMegTb8r2gcqpYRZ061v62oNaKYfsKJRc10kkyUUHF26Kg3tLaCYX9B4mVr
-	 OhvqNqTMmaeEL2LiMxa1P1eC74DWCn61Q46fHJysPiWsvOkHzw5pvMmzLH69QYHqdJDNm
-	 8PsLmzUxTB2LucI1jrRpitpL1ZDRj0A/k5IZNBF1ESZMroa4lCXWN1Yfhm4VcgYSWYqUt
-	 zRpr2junOXgtGbhGVkr+Hii04VoxEgX3FYwNRPqC/zVMbAGRKQGdmXP/9k+i5IYQFP2BY
-	 PnUllH2sPtcPP6rqLNeWT3uTlDTAoMbvED+MXaJhSLXh9e+LLQ2g386o9I6tUYDnrMA==
+	bh=1zCbgAE8D3KFa9h/35atGsF4UCLE3ITZ6J91zI3H64E=;
+	b=CNj1/4N9EXq19wHxVKonC2N7KXE+r0ecuX7cdePIA53cpbFnvhCpH1pJxTBH1X5Ku5H6
+	 mGDx1S1cHoVlDb9VX+tC+1b69SAr4z2xyPjl65BQdvyuAh9eyr4nossZfrQCvJr2ym9mP
+	 r2NRjyGMkFEi7ga6ZDA5a0rhaSjymGSSorYyilAbDBg4anoeifq1/6LTx+GNaofocG8nA
+	 yMMGomxbtrX6ajounqwwd9cuc8C3ixrl+yfFCNCmF3Cm2hYzXPa3/MkiSGMUJ8+TrUrrc
+	 Ppdz8C/fDwIDGqwYlxB8cEVE8aFRNPmVNQ5hK9cGwkOnCFwhY+G08maiy7Eg8ieuvZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grlHFFQz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLi7uQbq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D321B606A32D;
-	Sat, 28 Nov 2026 21:57:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 42455606A326;
+	Sat, 28 Nov 2026 21:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grlHFFQz
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C05881F00925;
-	Sat, 28 Nov 2026 21:57:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLi7uQbq
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6086E1F000C1;
+	Sat, 28 Nov 2026 21:57:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795903034;
-	bh=lH+8DE5vfdSAoLvgIHMx7vNgoxHLlBenWYNMY5RvaDw=;
+	s=k20260515; t=1795903042;
+	bh=1zCbgAE8D3KFa9h/35atGsF4UCLE3ITZ6J91zI3H64E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=grlHFFQznAiBuxEvsBFVAVmZ9nsDcYRXH+mPsfRFJ8xqRcTCSSCX0uTa18lEiGkqX
-	 VGMm9Avq3VoOaRTwh3NfT5jUswxPy4JRW1CD9ka1R8S5S+qiGynpEewRRblaZjPVDV
-	 cZ1ZCy+k+xL2tq7uaqUwB2h3T/2UBddu08ZgWyE3wqrzsdndZotKR5admVRNOqa3Bl
-	 yf6IR6ElVxnA+z/+pVXEjS0ck3QeNPfB0ZHsqF+3rLViCxqiqf6yoZu+PSEKHlwRXz
-	 WZKolf9tw3Hw0vIB90evS4phsJcME8zPgFcdpK7RFSp/WFTNNZg2tJi5IgUUHoyicl
-	 L2FETZ+Jp455Q==
+	b=QLi7uQbqvgOwSP0flEWJ0t7BbQ78+HMnX7MCv8o4ludmq4o2q/l1mYxvOP79rHDRV
+	 Hn++6nsxSEDZK/y3B99MaRRKssJ9LgJIuvNPdY4etoNo/dJ/Xoaoq2Ymn9laab4a2V
+	 VrZq0Zki3jWY0oYlrAev13PkMnk7boYGJEFlqH+8jt/Ohib6Z1URZ2EW5ZNxGhisRG
+	 FasSHjk+zRM5nKZw3i8F85zUlv6xDiO659pcCZ+NkQqVUDDob3q+DV91Tt2P9bHIJc
+	 SDUMjOiQVRUxMRjKYI6dY8+8/TJvmXqDDWhBqOe4O4ZoOQ25ltChqZdc2HkelTWKie
+	 fQXUMe/S45xDQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -77,9 +77,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v6 10/18] tpm: Export tpm2_create_primary()
-Date: Sat, 28 Nov 2026 23:56:12 +0200
-Message-ID: <20261128215621.2253928-11-jarkko@kernel.org>
+Subject: [PATCH v6 12/18] KEYS: trusted: Extend TPMKey support
+Date: Sat, 28 Nov 2026 23:56:14 +0200
+Message-ID: <20261128215621.2253928-13-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261128215621.2253928-1-jarkko@kernel.org>
 References: <20261128215621.2253928-1-jarkko@kernel.org>
@@ -94,209 +94,421 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Move tpm2_create_primary() outside CONFIG_TCG_TPM2_HMAC and export it for
-callers such as trusted keys.
+Extend tpm2key.asn1 with the optional [1] policy, [2] secret, [3]
+authPolicy, [4] description, and [5] rsaParent fields.
+
+Create a temporary TCG H-2 NIST P-256 primary key in tpm2_seal_trusted()
+and tpm2_load_cmd() when the parent handle is TPM2_RH_OWNER, TPM2_RH_NULL,
+or TPM2_RH_PLATFORM.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/Kconfig         |   2 +-
- drivers/char/tpm/tpm2-sessions.c | 103 ++++++++++++++++---------------
- include/linux/tpm.h              |   2 +
- 3 files changed, 56 insertions(+), 51 deletions(-)
+ .../security/keys/trusted-encrypted.rst       |  18 ++-
+ include/keys/trusted_tpm.h                    |   1 -
+ include/linux/tpm_command.h                   |   2 +
+ security/keys/trusted-keys/tpm2key.asn1       |  19 +++
+ security/keys/trusted-keys/trusted_tpm2.c     | 150 +++++++++++++++---
+ 5 files changed, 161 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/char/tpm/Kconfig b/drivers/char/tpm/Kconfig
-index 5f672f2c01b0..c753cf230e96 100644
---- a/drivers/char/tpm/Kconfig
-+++ b/drivers/char/tpm/Kconfig
-@@ -9,6 +9,7 @@ menuconfig TCG_TPM
- 	imply SECURITYFS
- 	select CRYPTO
- 	select CRYPTO_HASH_INFO
-+	select CRYPTO_LIB_SHA256
- 	help
- 	  If you have a TPM security chip in your system, which
- 	  implements the Trusted Computing Group's specification,
-@@ -32,7 +33,6 @@ config TCG_TPM2_HMAC
- 	default n
- 	select CRYPTO_ECDH
- 	select CRYPTO_LIB_AESCFB
--	select CRYPTO_LIB_SHA256
- 	select CRYPTO_LIB_UTILS
- 	help
- 	  Setting this causes us to deploy a scheme which uses request
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 5ca1203df21a..4577df7033a2 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -413,9 +413,6 @@ EXPORT_SYMBOL_GPL(tpm_buf_append_hmac_session);
+diff --git a/Documentation/security/keys/trusted-encrypted.rst b/Documentation/security/keys/trusted-encrypted.rst
+index ddff7c7c2582..c6a507ef228a 100644
+--- a/Documentation/security/keys/trusted-encrypted.rst
++++ b/Documentation/security/keys/trusted-encrypted.rst
+@@ -561,6 +561,11 @@ policy::
+     TPMKey ::= SEQUENCE {
+         type		OBJECT IDENTIFIER
+         emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL
++        policy		[1] EXPLICIT SEQUENCE OF TPMPolicy OPTIONAL
++        secret		[2] EXPLICIT OCTET STRING OPTIONAL
++        authPolicy	[3] EXPLICIT SEQUENCE OF TPMAuthPolicy OPTIONAL
++        description	[4] EXPLICIT UTF8String OPTIONAL
++        rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL
+         parent		INTEGER
+         pubkey		OCTET STRING
+         privkey		OCTET STRING
+@@ -592,12 +597,13 @@ phrase.  This is used by most user space consumers to decide whether
+ to prompt for a password.
  
- #ifdef CONFIG_TCG_TPM2_HMAC
+ parent represents the parent key handle, either in the 0x81 MSO space,
+-like 0x81000001 for the RSA primary storage key.  Userspace programmes
+-also support specifying the primary handle in the 0x40 MSO space.  If
+-this happens the Elliptic Curve variant of the primary key using the
+-TCG defined template will be generated on the fly into a volatile
+-object and used as the parent.  The current kernel code only supports
+-the 0x81 MSO form.
++like 0x81000001 for a persistent primary storage key, or a hierarchy
++handle in the 0x40 MSO permanent handle space (TPM_RH_OWNER 0x40000001,
++TPM_RH_NULL 0x40000007, or TPM_RH_PLATFORM 0x4000000c).  When a 0x40
++MSO hierarchy handle is used without rsaParent, the Elliptic Curve
++variant of the primary key using the TCG defined H-2 NIST P-256 template
++is generated on the fly into a volatile object, used as the parent, and
++flushed afterwards.
  
--static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
--			       u32 *handle, u8 *name);
+ pubkey is the binary representation of TPM2B_PRIVATE excluding the
+ initial TPM2B header, which can be reconstructed from the ASN.1 octet
+diff --git a/include/keys/trusted_tpm.h b/include/keys/trusted_tpm.h
+index 9a83269821e5..b8b1f5c8fbc3 100644
+--- a/include/keys/trusted_tpm.h
++++ b/include/keys/trusted_tpm.h
+@@ -26,5 +26,4 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ int tpm2_unseal_trusted(struct tpm_chip *chip,
+ 			struct trusted_key_payload *payload,
+ 			struct trusted_key_options *options);
 -
- /*
-  * assume hash sha256 and nonces u, v of size SHA256_DIGEST_SIZE but
-  * otherwise standard tpm2_KDFa.  Note output is in bytes not bits.
-@@ -1082,6 +1079,50 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
- }
- EXPORT_SYMBOL(tpm2_start_auth_session);
+ #endif
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index fc446a1282e2..6ff456f6ec58 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -265,8 +265,10 @@ enum tpm2_cc_attrs {
+ };
  
-+static int tpm2_create_null_primary(struct tpm_chip *chip)
-+{
-+	u32 null_key;
-+	int rc;
-+
-+	rc = tpm2_create_primary(chip, TPM2_RH_NULL, &null_key,
-+				 chip->null_key_name);
-+
-+	if (rc == TPM2_RC_SUCCESS) {
-+		unsigned int offset = 0; /* dummy offset for null key context */
-+
-+		rc = tpm2_save_context(chip, null_key, chip->null_key_context,
-+				       sizeof(chip->null_key_context), &offset);
-+		tpm2_flush_context(chip, null_key);
-+	}
-+
-+	return rc;
-+}
-+
-+/**
-+ * tpm2_sessions_init() - start of day initialization for the sessions code
-+ * @chip: TPM chip
-+ *
-+ * Derive and context save the null primary and allocate memory in the
-+ * struct tpm_chip for the authorizations.
-+ *
-+ * Return:
-+ * * 0		- OK
-+ * * -errno	- A system error
-+ * * TPM_RC	- A TPM error
-+ */
-+int tpm2_sessions_init(struct tpm_chip *chip)
-+{
-+	int rc;
-+
-+	rc = tpm2_create_null_primary(chip);
-+	if (rc) {
-+		dev_err(&chip->dev, "null key creation failed with %d\n", rc);
-+		return rc;
-+	}
-+
-+	return rc;
-+}
-+#endif /* CONFIG_TCG_TPM2_HMAC */
- /*
-  * A mask containing the object attributes for the kernel held null primary key
-  * used in HMAC encryption. For more information on specific attributes look up
-@@ -1231,7 +1272,9 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ enum tpm2_permanent_handles {
++	TPM2_RH_OWNER		= 0x40000001,
+ 	TPM2_RH_NULL		= 0x40000007,
+ 	TPM2_RS_PW		= 0x40000009,
++	TPM2_RH_PLATFORM	= 0x4000000C,
+ };
  
- 	if (val != EC_PT_SZ)
- 		return -EINVAL;
-+#ifdef CONFIG_TCG_TPM2_HMAC
- 	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
-+#endif
- 	offset_t += val;
- 
- 	if (!tpm_buf_read_u16(buf, &offset_t, &val))
-@@ -1239,7 +1282,9 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	if (val != EC_PT_SZ)
- 		return -EINVAL;
-+#ifdef CONFIG_TCG_TPM2_HMAC
- 	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
-+#endif
- 	offset_t += val;
- 
- 	/* original length of the whole TPM2B */
-@@ -1302,11 +1347,13 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 	if (len != SHA256_DIGEST_SIZE + 2)
- 		return -EINVAL;
- 
-+#ifdef CONFIG_TCG_TPM2_HMAC
- 	if (memcmp(chip->null_key_name, &buf->data[offset_r],
- 		   SHA256_DIGEST_SIZE + 2) != 0) {
- 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
- 		return -EINVAL;
+ /* Most Significant Octet for key types  */
+diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trusted-keys/tpm2key.asn1
+index f57f869ad600..d15dfcf593a5 100644
+--- a/security/keys/trusted-keys/tpm2key.asn1
++++ b/security/keys/trusted-keys/tpm2key.asn1
+@@ -5,7 +5,26 @@
+ TPMKey ::= SEQUENCE {
+ 	type		OBJECT IDENTIFIER ({tpm2_key_type}),
+ 	emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL,
++	policy		[1] EXPLICIT TPMPolicySequence OPTIONAL,
++	secret		[2] EXPLICIT OCTET STRING OPTIONAL ({tpm2_key_secret}),
++	authPolicy	[3] EXPLICIT TPMAuthPolicySequence OPTIONAL,
++	description	[4] EXPLICIT UTF8String OPTIONAL,
++	rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL ({tpm2_key_rsa_parent}),
+ 	parent		INTEGER ({tpm2_key_parent}),
+ 	pubkey		OCTET STRING ({tpm2_key_pub}),
+ 	privkey		OCTET STRING ({tpm2_key_priv})
  	}
-+#endif
++
++TPMPolicySequence ::= SEQUENCE OF TPMPolicy ({tpm2_key_policy})
++
++TPMPolicy ::= SEQUENCE {
++	commandCode	[0] EXPLICIT INTEGER,
++	commandPolicy	[1] EXPLICIT OCTET STRING
++	}
++
++TPMAuthPolicySequence ::= SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_policy})
++
++TPMAuthPolicy ::= SEQUENCE {
++	name		[0] EXPLICIT UTF8String OPTIONAL,
++	policy		[1] EXPLICIT TPMPolicySequence
++	}
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 6b4cd07176cb..a19ab2a62f65 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -101,6 +101,7 @@ struct tpm2_key_context {
+ 	u32 pub_len;
+ 	const u8 *priv;
+ 	u32 priv_len;
++	bool has_policy;
+ };
+ 
+ static int tpm2_key_decode(struct trusted_key_payload *payload,
+@@ -119,6 +120,9 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	if (ret < 0)
+ 		return ret;
+ 
++	if (ctx.has_policy && !private->policyhandle)
++		return -EOPNOTSUPP;
++
+ 	if (ctx.priv_len + ctx.pub_len > MAX_BLOB_SIZE)
+ 		return -EINVAL;
+ 
+@@ -128,7 +132,8 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 
+ 	*buf = blob;
+ 	*blob_len = ctx.priv_len + ctx.pub_len;
+-	private->keyhandle = ctx.parent;
++	if (!private->keyhandle)
++		private->keyhandle = ctx.parent;
+ 
+ 	memcpy(blob, ctx.priv, ctx.priv_len);
+ 	blob += ctx.priv_len;
+@@ -138,13 +143,58 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
+ 	return 0;
+ }
+ 
++int tpm2_key_policy(void *context, size_t hdrlen,
++		    unsigned char tag,
++		    const void *value, size_t vlen)
++{
++	struct tpm2_key_context *ctx = context;
++
++	ctx->has_policy = true;
++	return 0;
++}
++
++int tpm2_key_secret(void *context, size_t hdrlen,
++		    unsigned char tag,
++		    const void *value, size_t vlen)
++{
++	return -EOPNOTSUPP;
++}
++
++int tpm2_key_auth_policy(void *context, size_t hdrlen,
++			 unsigned char tag,
++			 const void *value, size_t vlen)
++{
++	return -EOPNOTSUPP;
++}
++
++int tpm2_key_rsa_parent(void *context, size_t hdrlen,
++			unsigned char tag,
++			const void *value, size_t vlen)
++{
++	const u8 *v = value;
++
++	if (vlen != 1)
++		return -EBADMSG;
++	if (*v)
++		return -EOPNOTSUPP;
++
++	return 0;
++}
++
+ int tpm2_key_parent(void *context, size_t hdrlen,
+ 		  unsigned char tag,
+ 		  const void *value, size_t vlen)
+ {
+ 	struct tpm2_key_context *ctx = context;
+ 	const u8 *v = value;
+-	int i;
++	size_t i;
++
++	if (vlen > 1 && v[0] == 0) {
++		v++;
++		vlen--;
++	}
++	if (!vlen || vlen > sizeof(u32))
++		return -EBADMSG;
+ 
+ 	ctx->parent = 0;
+ 	for (i = 0; i < vlen; i++) {
+@@ -172,7 +222,6 @@ int tpm2_key_type(void *context, size_t hdrlen,
  
  	return 0;
  }
-@@ -1331,8 +1378,8 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
-  * * -errno	- A system error
-  * * TPM_RC	- A TPM error
-  */
--static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
--			       u32 *handle, u8 *name)
-+int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy, u32 *handle,
-+			u8 *name)
- {
- 	struct tpm_buf *template __free(kfree) = NULL;
- 	struct tpm_buf *buf __free(kfree) = NULL;
-@@ -1428,48 +1475,4 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
- 
- 	return rc;
+-
+ int tpm2_key_pub(void *context, size_t hdrlen,
+ 	       unsigned char tag,
+ 	       const void *value, size_t vlen)
+@@ -197,6 +246,48 @@ int tpm2_key_priv(void *context, size_t hdrlen,
+ 	return 0;
  }
--
--static int tpm2_create_null_primary(struct tpm_chip *chip)
--{
--	u32 null_key;
--	int rc;
--
--	rc = tpm2_create_primary(chip, TPM2_RH_NULL, &null_key,
--				 chip->null_key_name);
--
--	if (rc == TPM2_RC_SUCCESS) {
--		unsigned int offset = 0; /* dummy offset for null key context */
--
--		rc = tpm2_save_context(chip, null_key, chip->null_key_context,
--				       sizeof(chip->null_key_context), &offset);
--		tpm2_flush_context(chip, null_key);
--	}
--
--	return rc;
--}
--
--/**
-- * tpm2_sessions_init() - start of day initialization for the sessions code
-- * @chip: TPM chip
-- *
-- * Derive and context save the null primary and allocate memory in the
-- * struct tpm_chip for the authorizations.
-- *
-- * Return:
-- * * 0		- OK
-- * * -errno	- A system error
-- * * TPM_RC	- A TPM error
-- */
--int tpm2_sessions_init(struct tpm_chip *chip)
--{
--	int rc;
--
--	rc = tpm2_create_null_primary(chip);
--	if (rc) {
--		dev_err(&chip->dev, "null key creation failed with %d\n", rc);
--		return rc;
--	}
--
--	return rc;
--}
--#endif /* CONFIG_TCG_TPM2_HMAC */
-+EXPORT_SYMBOL_GPL(tpm2_create_primary);
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index a9fd53363dc4..2230ff848561 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -248,6 +248,8 @@ extern int tpm_get_random(struct tpm_chip *chip, u8 *data, size_t max);
- extern struct tpm_chip *tpm_default_chip(void);
- void tpm2_flush_context(struct tpm_chip *chip, u32 handle);
- int tpm2_find_hash_alg(unsigned int crypto_id);
-+int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy, u32 *handle,
-+			u8 *name);
  
- static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
- {
++/**
++ * tpm2_load_parent() - resolve a parent handle for TPM 2.0 child operations
++ *
++ * @chip: TPM chip to use
++ * @parent: persistent/volatile object handle or hierarchy handle
++ * @handle: returned usable parent handle
++ * @name: buffer populated with the parent handle name
++ * @name_size: returned byte length of @name
++ * @created: set to true if a temporary primary key was created and must be flushed
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++static int tpm2_load_parent(struct tpm_chip *chip, u32 parent, u32 *handle,
++			    u8 name[TPM2_MAX_NAME_SIZE], u16 *name_size,
++			    bool *created)
++{
++	int rc;
++
++	*created = false;
++	if (tpm2_handle_mso(parent) != TPM2_MSO_PERMANENT) {
++		*handle = parent;
++		rc = tpm2_read_public(chip, parent, name);
++		if (rc < 0)
++			return rc;
++		*name_size = rc;
++		return 0;
++	}
++
++	if (parent != TPM2_RH_OWNER &&
++	    parent != TPM2_RH_NULL &&
++	    parent != TPM2_RH_PLATFORM)
++		return -EINVAL;
++
++	rc = tpm2_create_primary(chip, parent, handle, name);
++	if (rc)
++		return tpm_ret_to_err(rc);
++
++	*name_size = TPM2_NULL_NAME_SIZE;
++	*created = true;
++	return 0;
++}
++
+ /**
+  * tpm2_seal_trusted() - seal the payload of a trusted key
+  *
+@@ -215,7 +306,9 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	off_t offset = TPM_HEADER_SIZE;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+ 	struct tpm_buf *sized __free(kfree) = NULL;
++	bool created_parent = false;
+ 	u16 parent_name_size;
++	u32 parent_handle;
+ 	int blob_len = 0;
+ 	u32 size;
+ 	int hash;
+@@ -233,21 +326,20 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	if (rc)
+ 		return rc;
+ 
+-	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
+-	if (rc < 0)
++	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
++			      parent_name, &parent_name_size, &created_parent);
++	if (rc)
+ 		goto out_put;
+ 
+-	parent_name_size = rc;
+-
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+-		goto out_put;
++		goto out_parent;
+ 
+ 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf) {
+ 		rc = -ENOMEM;
+ 		tpm2_end_auth_session(chip);
+-		goto out_put;
++		goto out_parent;
+ 	}
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE);
+@@ -257,19 +349,18 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	if (!sized) {
+ 		rc = -ENOMEM;
+ 		tpm2_end_auth_session(chip);
+-		goto out_put;
++		goto out_parent;
+ 	}
+ 
+ 	tpm_buf_init_sized(sized, TPM_BUFSIZE);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
++	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
+ 				 parent_name_size);
+ 	if (rc)
+ 		goto out;
+ 
+ 	tpm_buf_append_hmac_session(chip, buf, TPM2_SA_DECRYPT,
+ 				    private->keyauth, TPM_DIGEST_SIZE);
+-
+ 	/* sensitive */
+ 	tpm_buf_append_u16(sized, private->blobauth_len);
+ 
+@@ -342,6 +433,9 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+ 	if (!rc)
+ 		payload->blob_len = blob_len;
+ 
++out_parent:
++	if (created_parent)
++		tpm2_flush_context(chip, parent_handle);
+ out_put:
+ 	tpm_put_ops(chip);
+ 	return tpm_ret_to_err(rc);
+@@ -369,16 +463,23 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	struct trusted_key_tpm *private = options->private;
+ 	u8 parent_name[TPM2_MAX_NAME_SIZE];
+ 	struct tpm_buf *buf __free(kfree) = NULL;
++	bool created_parent = false;
+ 	u16 parent_name_size;
+ 	unsigned int private_len;
+ 	unsigned int public_len;
+ 	unsigned int blob_len;
++	u32 parent_handle;
+ 	u8 *blob, *pub;
+ 	int rc;
+ 	u32 attrs;
+ 
+ 	rc = tpm2_key_decode(payload, options, &blob, &blob_len);
+ 	if (rc) {
++		if (rc != -EBADMSG ||
++		    (payload->blob_len &&
++		     payload->blob[0] == (ASN1_CONS_BIT | ASN1_SEQ)))
++			return rc;
++
+ 		/* old form */
+ 		blob = payload->blob;
+ 		blob_len = payload->blob_len;
+@@ -423,29 +524,29 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	if (blob_len > payload->blob_len)
+ 		return -E2BIG;
+ 
+-	rc = tpm2_read_public(chip, private->keyhandle, parent_name);
+-	if (rc < 0)
++	rc = tpm2_load_parent(chip, private->keyhandle, &parent_handle,
++			      parent_name, &parent_name_size, &created_parent);
++	if (rc)
+ 		return rc;
+ 
+-	parent_name_size = rc;
+-
+ 	rc = tpm2_start_auth_session(chip);
+ 	if (rc)
+-		return rc;
++		goto out;
+ 
+ 	buf = kzalloc(TPM_BUFSIZE, GFP_KERNEL);
+ 	if (!buf) {
+ 		tpm2_end_auth_session(chip);
+-		return -ENOMEM;
++		rc = -ENOMEM;
++		goto out;
+ 	}
+ 
+ 	tpm_buf_init(buf, TPM_BUFSIZE);
+ 	tpm_buf_reset(buf, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
+ 
+-	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name,
++	rc = tpm_buf_append_name(chip, buf, parent_handle, parent_name,
+ 				 parent_name_size);
+ 	if (rc)
+-		return rc;
++		goto out;
+ 
+ 	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
+ 				    TPM_DIGEST_SIZE);
+@@ -454,12 +555,13 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 
+ 	if (buf->flags & TPM_BUF_INVALID) {
+ 		tpm2_end_auth_session(chip);
+-		return -E2BIG;
++		rc = -E2BIG;
++		goto out;
+ 	}
+ 
+ 	rc = tpm_buf_fill_hmac_session(chip, buf);
+ 	if (rc)
+-		return rc;
++		goto out;
+ 
+ 	rc = tpm_transmit_cmd(chip, buf, 4, "loading blob");
+ 	rc = tpm_buf_check_hmac_response(chip, buf, rc);
+@@ -467,6 +569,10 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 		*blob_handle = be32_to_cpup(
+ 			(__be32 *)&buf->data[TPM_HEADER_SIZE]);
+ 
++out:
++	if (created_parent)
++		tpm2_flush_context(chip, parent_handle);
++
+ 	return tpm_ret_to_err(rc);
+ }
+ 
 -- 
 2.47.3
 
