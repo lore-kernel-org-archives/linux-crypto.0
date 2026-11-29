@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982665;
-	b=IxXyQo/HgVzX401+hYILVWj4/lKk/4tYAgFSspOQeY6oCv6hqBsoBt9xPlBG9J/WD3u2
-	 CKMSBAojjd32Y33dHRzDvqjzbtnB+Jxt212xpgkPEtTgSvcxG3CTCpuNf2e/Qqhs3zu8o
-	 DAQGC8qJrN0f3NdT6Fe7VV7Br8ogXNzhizk08yBg7ZxpeVOMwZA76QgL29KElhke1QJLR
-	 lFO/91NFqS5Aa6R4YgMLbtbNup8iW8qZv+Xx6KLpEBXjgLQBRf+xQa2FAFS68t9/kHlyU
-	 PraXaVUr2tVef/oG235o0f+pBKzXgLHD1mINkmbl7uiZLnY3JKLw1bad1aVirKcU9oQ==
+	t=1795982666;
+	b=VNUu/gMhNy6mKWHkBCUlPsq5tp6PgACpeApFNMmWe2VF6Xm/S58/SXZqJIWGQeDK66P9
+	 52md3rS5qj01ddUM3ELElIsA8zIMO6VaMOqhXEm3NAJeEO2A573Skm5LZZsb+72TFp5On
+	 KJvD8Muoj+zqeWYpwe7CMULVadPU8ZoZsB2sxYlbMQJFczdrOYG7TmGLi1Sc2HCtTN5z5
+	 shuAukxvvxfxDp9yb4zl9ZpLo3q2py8V0KIeafuRW+pjQCPsuftyrn6URCZ3YB+9hDKw4
+	 JnQr/hbq1lQKsU3aJ+QRDzSivMuUbc6rVftqzFpwRaW+Fm1+Gz9BUm+C5wdZ5bXYxlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982666;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YpdvtIdwgcsz8p7kicsnBiwG4byrXaASZ+Er0+Lhz0g=;
-	b=x114gXe4m4gRExpX5pG+VALxJE+F5wq274RhItVd8+n9IyBMC3fMRkeCiuQ/KpvUpyYX
-	 0P1eTV70XCOO2MVYzd/t3TtkgfltmC532wdn9YuQliPu9R5d9MWa5n3EbO1H4yTFMGY0k
-	 QgSdwSQeQz0tA4BBplsUTELCqCdOGu1ofaoS+54C1uXlAqHQ+DNmV80swEskIXAFg+ccx
-	 Jol2lDXhhFDb/InnJ4zMsrnLy+4wjPp//srhHsGdV8WinbKNkDkgfpHoBbhiui6VP0hpU
-	 Ol8SUsJNlv24WY+0SDfcHL5siog2IE4P1MjOLPUqPywgJMtxVxSzKUtmXd+6zhG/qvg==
+	bh=xsPs/fuFH5/GOuCMUxIl4ZYb5i/5+bfofzvCwLmsuRk=;
+	b=lTlK7T5zuqCMmY/g5LBQZ1EXmf9CVmDdIOKYkdpi6SGrAjBs7bZFxYv44ETWIClbKWoj
+	 Ueb2nqki50+zZQqmo96b1atdyyphFhZ7c4dcv1q8qzz6cqzmMTVQJbHAXH8atdFeoOXBD
+	 ztxFOfbKjY3b1zbmQGJR3EkegQNHCtL90dxAto09U7QApZXdbmAI42Hb/RkwmRId9B+EE
+	 JFQSioDz9CYnDYQ5vfXOEHVyIxbsIFR7iFIV//VfXp8ni2tJKi4yAQlN+obD7dNOpybHU
+	 kRAU3qnw61sxgOXX2a2CHvggH5oex10vLZCl6w6PhSMLf90MZNmlKdo76butWRCtUaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGGtMbsQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOhcBPTT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A78C606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 176B7606A325
 	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 20:04:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UGGtMbsQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8FD21F00919;
-	Sun, 29 Nov 2026 20:04:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IOhcBPTT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CAA1F000C1;
+	Sun, 29 Nov 2026 20:04:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795982665;
-	bh=YpdvtIdwgcsz8p7kicsnBiwG4byrXaASZ+Er0+Lhz0g=;
+	bh=xsPs/fuFH5/GOuCMUxIl4ZYb5i/5+bfofzvCwLmsuRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UGGtMbsQzM5hUdc0dNRL0EPsU0FpoaGoKHhDfVNEjuov3P8oShZChDUQvdEdTOK7O
-	 1UVmNbB7jw6nUr5SEcd58Zo2psE63iiw8hLPciK+PIp8qyLBbe1Iz6raCQ9IRWmqoT
-	 zqM7c6tdiWkAkbNP99WrHRd4+ZzGioqTK7Em+SM4QuhEey456Z68IACarYeRW5aCrZ
-	 EJuYnLPriEhDpEsNG3w62nLegEgmChllGFVGDe/Cr3B8c3KCg1wOCvjgwe5vf81KH/
-	 Ldo7OWxG+ZG9uF99NmRn3G95XS9zjVPHPWcurfscA2hn3zKW+/RdIe/7M4mU0FoqGB
-	 oQLFNFW2ByYgg==
+	b=IOhcBPTT+G/w2fIW1IMXvKODOJj8jrxtoj1hbaOuiMxgg55TOUVzSrP02TVGGu+Hb
+	 +VGyfSHyO0HogOxW5nSA9MHOZFtxEWxb2Srq3YmG1plRs0Bc8c2IeexS7cWz2Jr4Ox
+	 XEpc0ntjLuMzVXWLsMKZ/a3R5KYqucUFZaoBeNogW7f4WN6KhEsKKyMPL2rJCil8n2
+	 XTPqi3K42aeevIHa9kgKnrEuxcsJc3rd9La7cOjv64t6tdZPjgUM5D43Z1BBDUsC79
+	 cHkjHxZUgx7DvUVqv3Ol78o4ZXTAQNXziXlkShUnsy5emRmaivr1oG7nvGhnoakCMf
+	 fyJ9Q327wAJiw==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -47,9 +47,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	x86@kernel.org,
 	Antonio Quartulli <antonio@mandelbit.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 07/11] lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with VPCLMULQDQ and AVX512
-Date: Sun, 29 Nov 2026 12:02:41 -0800
-Message-ID: <20261129200245.146503-8-ebiggers@kernel.org>
+Subject: [PATCH 08/11] lib/crypto: x86/aes-gcm: Migrate AES-NI optimized code into library
+Date: Sun, 29 Nov 2026 12:02:42 -0800
+Message-ID: <20261129200245.146503-9-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129200245.146503-1-ebiggers@kernel.org>
 References: <20261129200245.146503-1-ebiggers@kernel.org>
@@ -64,904 +64,1491 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a VPCLMULQDQ + AVX512 implementation of GHASH and POLYVAL for x86_64
-in lib/crypto/x86/gf128hash-vpclmul-avx512.S, providing:
+Migrate aes-gcm-aesni-x86_64.S into lib/crypto/, and wire it up to the
+AES-GCM library functions.  Remove the superseded crypto_aead
+implementations from aesni-intel_glue.c.
 
-- {ghash,polyval}_preparekey_vpclmul_avx512()
-- {ghash,polyval}_blocks_vpclmul_avx512()
+This makes the AES-GCM library be optimized with AES-NI and AES-NI+AVX,
+while the same AES-GCM optimizations still remain accessible via
+crypto_aead via gcm-aes-lib and rfc4106-gcm-aes-lib.  It's also simpler,
+since it eliminates the crypto_aead boilerplate.
 
-The file is derived from arch/x86/crypto/aes-gcm-vaes-avx512.S, so it
-inherits its copyright and license.  This speeds up both algorithms on
-AVX512 CPUs by hashing four 128-bit blocks per ZMM vector (16 blocks per
-stride), and prepares for migrating the VAES+AVX512 AES-GCM code into
-lib/crypto/.
+Note: the new code is not yet enabled on CPUs that support VAES, since
+the ghash_key format is different in that case.  The following commits
+will migrate the VAES+AVX2 and VAES+AVX512 optimized AES-GCM code.
 
-Key implementation choices for AVX512:
+Some changes to the assembly code were required to match what the
+library expects:
 
-- The 16-block main loop uses schoolbook multiplication with 3-input
-  vpternlogd rather than Karatsuba (matching aes-gcm-vaes-avx512.S and
-  avoiding 128 bytes of extra key-struct storage).
+- Take 'struct aes_gcm_key' instead of 'struct aes_gcm_key_aesni'.
 
-- Key preparation stores H^1 * x^-64 mod G(x) in key->h_times_xm64 and
-  computes H^16 through H^1 in parallel via squaring (H^1 -> H^2),
-  2-wide YMM multiplication ([H^4, H^3]), and 4-wide ZMM multiplications
-  by [H^4, H^4, H^4, H^4], precomputing x^-64 multiples so each
-  multiplication needs only a single reduction step.
+- Don't use 16-byte SSE memory operands from the key, since
+  'struct aes_gcm_key' isn't necessarily 16-byte aligned.
 
-- Trailing 1..15 blocks are processed in a single masked loop that sums
-  unreduced products across all remaining vectors and performs one
-  deferred reduction at the end; on the final vector (with 1 <= r <= 4
-  blocks), BMI2 bzhi + a zero-masked input load is paired with an
-  unmasked 64-byte load of [H^r..H^1, 0..].  Single-block calls (nblocks
-  == 1) use a strictly 128-bit XMM fast path with key->h_times_xm64 to
-  avoid ZMM overhead and vzeroupper.
+- Remove aes_gcm_precompute_aesni*() and aes_gcm_aad_update_aesni*().
+  The equivalent functionality is now handled in libgf128hash.
 
-To accommodate the 16 precomputed key powers and three trailing zeroized
-padding blocks needed for the unmasked 64-byte key-power load on 1..3
-trailing blocks, extend 'struct gf128hash_key_x86' into a union of the
-8-power and 16-power layouts (growing it from 208 to 320 bytes).
+- aes_gcm_{enc,dec}_update_*():
 
-To keep H^1 and H^1 * x^-64 at the same offsets in both layouts, place
-h_powers[8] at the end of the union and h_times_xm64 after the padding.
-This allows single-block and generic fallback code to access them
-unconditionally.
+    - Take the counter as big-endian instead of little-endian.
 
-Benchmark results on AMD Ryzen 9 9950X (Zen 5) using ghash_kunit and
-polyval_kunit:
+    - Widen datalen from int to size_t.
 
-    Length   GHASH before  GHASH after   POLYVAL before  POLYVAL after
-    ------   ------------  -----------   --------------  -------------
-         1       129 MB/s     129 MB/s         131 MB/s       128 MB/s
-        16      2157 MB/s    2122 MB/s        2232 MB/s      2298 MB/s
-        64      7286 MB/s    6353 MB/s        7156 MB/s      6530 MB/s
-       127      6615 MB/s    6896 MB/s        6785 MB/s      6962 MB/s
-       128     11769 MB/s   11907 MB/s       11663 MB/s     12245 MB/s
-       200      9112 MB/s   11263 MB/s        8863 MB/s     10913 MB/s
-       256     16585 MB/s   21921 MB/s       16529 MB/s     22183 MB/s
-       511     14640 MB/s   20077 MB/s       14630 MB/s     20459 MB/s
-       512     17740 MB/s   28403 MB/s       20235 MB/s     28070 MB/s
-      1024     20218 MB/s   33497 MB/s       22206 MB/s     31997 MB/s
-      3173     20521 MB/s   34829 MB/s       20545 MB/s     35064 MB/s
-      4096     21706 MB/s   37833 MB/s       20717 MB/s     37368 MB/s
-     16384     21577 MB/s   39348 MB/s       22174 MB/s     39020 MB/s
+    - Reorder the arguments to match what the library hooks expect.
+
+- Load and store the exact tag length in aes_gcm_{enc,dec}_final_*().
+
+Note: the assembly code is in need of some further cleanups (such as not
+mixing VEX-coded and legacy SSE instructions, updating some names and
+comments, and further optimizations).  Those are left for a later
+commit, as this one is already quite large.
+
+Benchmark results on AMD Ryzen 9 9950X (Zen 5) with VAES disabled (QEMU
+'-cpu host,-vaes') using aes_gcm_kunit (before = uncombined library
+AES-CTR + GHASH fallback):
+
+    Length    Enc before   Enc after    Dec before   Dec after
+    ------    ----------   ---------    ----------   ---------
+        16      291 MB/s    550 MB/s      281 MB/s    710 MB/s
+        64     1089 MB/s   1791 MB/s     1092 MB/s   2201 MB/s
+       128     2058 MB/s   3336 MB/s     2059 MB/s   3720 MB/s
+       256     3302 MB/s   4884 MB/s     3176 MB/s   5365 MB/s
+       512     4376 MB/s   6397 MB/s     4291 MB/s   6801 MB/s
+      1024     5171 MB/s   7526 MB/s     5251 MB/s   7761 MB/s
+      1420     5157 MB/s   7538 MB/s     5092 MB/s   8028 MB/s
+      4096     5989 MB/s   8532 MB/s     6126 MB/s   8985 MB/s
+     16384     6382 MB/s   8532 MB/s     6288 MB/s   8998 MB/s
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- include/crypto/gf128hash.h                |  32 +-
- lib/crypto/Makefile                       |   3 +-
- lib/crypto/x86/gf128hash-cpu.h            |   9 +
- lib/crypto/x86/gf128hash-pclmul.S         |   8 +-
- lib/crypto/x86/gf128hash-vpclmul-avx2.S   |   8 +-
- lib/crypto/x86/gf128hash-vpclmul-avx512.S | 516 ++++++++++++++++++++++
- lib/crypto/x86/gf128hash.h                |  90 +++-
- 7 files changed, 631 insertions(+), 35 deletions(-)
- create mode 100644 lib/crypto/x86/gf128hash-vpclmul-avx512.S
+ arch/x86/crypto/Makefile                      |   1 -
+ arch/x86/crypto/aesni-intel_glue.c            | 184 +-------
+ lib/crypto/Makefile                           |   3 +
+ .../crypto/x86}/aes-gcm-aesni-x86_64.S        | 414 +++++++-----------
+ lib/crypto/x86/aes.h                          | 286 ++++++++++--
+ lib/crypto/x86/gf128hash-cpu.h                |   6 +
+ lib/crypto/x86/gf128hash.h                    |  23 +
+ 7 files changed, 452 insertions(+), 465 deletions(-)
+ rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-aesni-x86_64.S (75%)
 
-diff --git a/include/crypto/gf128hash.h b/include/crypto/gf128hash.h
-index 4d2109a3362c0..5c38fc38fd9c4 100644
---- a/include/crypto/gf128hash.h
-+++ b/include/crypto/gf128hash.h
-@@ -36,14 +36,34 @@ struct polyval_elem {
+diff --git a/arch/x86/crypto/Makefile b/arch/x86/crypto/Makefile
+index 09bdea45bc3e7..2749f765c7724 100644
+--- a/arch/x86/crypto/Makefile
++++ b/arch/x86/crypto/Makefile
+@@ -41,7 +41,6 @@ aegis128-aesni-y := aegis128-aesni-asm.o aegis128-aesni-glue.o
  
- /* Format of struct ghash_key and struct polyval_key on x86_64 */
- struct gf128hash_key_x86 {
--	/* Powers of the hash key H^8 through H^1, in POLYVAL format */
--	struct polyval_elem h_powers[8];
+ obj-$(CONFIG_CRYPTO_AES_NI_INTEL) += aesni-intel.o
+ aesni-intel-y := aesni-intel_glue.o \
+-		 aes-gcm-aesni-x86_64.o \
+ 		 aes-gcm-vaes-avx2.o \
+ 		 aes-gcm-vaes-avx512.o
+ 
+diff --git a/arch/x86/crypto/aesni-intel_glue.c b/arch/x86/crypto/aesni-intel_glue.c
+index 3b58d77d2f5d3..51aa7b1566b3d 100644
+--- a/arch/x86/crypto/aesni-intel_glue.c
++++ b/arch/x86/crypto/aesni-intel_glue.c
+@@ -46,39 +46,6 @@ struct aes_gcm_key {
+ 	u32 rfc4106_nonce;
+ };
+ 
+-/* Key struct used by the AES-NI implementations of AES-GCM */
+-struct aes_gcm_key_aesni {
+-	/*
+-	 * Common part of the key.  16-byte alignment is required by the
+-	 * assembly code.
+-	 */
+-	struct aes_gcm_key base __aligned(16);
+-
+-	/*
+-	 * Powers of the hash key H^8 through H^1.  These are 128-bit values.
+-	 * They all have an extra factor of x^-1 and are byte-reversed.  16-byte
+-	 * alignment is required by the assembly code.
+-	 */
+-	u64 h_powers[8][2] __aligned(16);
+-
+-	/*
+-	 * h_powers_xored[i] contains the two 64-bit halves of h_powers[i] XOR'd
+-	 * together.  It's used for Karatsuba multiplication.  16-byte alignment
+-	 * is required by the assembly code.
+-	 */
+-	u64 h_powers_xored[8] __aligned(16);
+-
+-	/*
+-	 * H^1 times x^64 (and also the usual extra factor of x^-1).  16-byte
+-	 * alignment is required by the assembly code.
+-	 */
+-	u64 h_times_x64[2] __aligned(16);
+-};
+-#define AES_GCM_KEY_AESNI(key)	\
+-	container_of((key), struct aes_gcm_key_aesni, base)
+-#define AES_GCM_KEY_AESNI_SIZE	\
+-	(sizeof(struct aes_gcm_key_aesni) + (15 & ~(CRYPTO_MINALIGN - 1)))
+-
+ /* Key struct used by the VAES + AVX2 implementation of AES-GCM */
+ struct aes_gcm_key_vaes_avx2 {
  	/*
--	 * Halves of each entry of @h_powers XOR'd together.  If
--	 * gf128hash_use_vpclmul_avx2(), they're in the order H^8, H^6, H^7,
--	 * H^5, H^4, H^2, H^3, H^1.  Otherwise they're in the order H^8..H^1.
-+	 * If gf128hash_use_vpclmul_avx512(), then h_powers16 is used.
-+	 * Otherwise the other member of the union is used.  In either case, H^1
-+	 * is in the same place (h_powers16[15] or equivalently h_powers[7]).
- 	 */
--	__le64 h_powers_xored[8];
-+	union {
-+		/* Powers of the hash key H^16 through H^1, in POLYVAL format */
-+		struct polyval_elem h_powers16[16];
-+
-+		struct {
-+			/*
-+			 * Halves of each entry of @h_powers XOR'd together.  If
-+			 * gf128hash_use_vpclmul_avx2(), they're in the order
-+			 * H^8, H^6, H^7, H^5, H^4, H^2, H^3, H^1.  Otherwise
-+			 * they're in the order H^8..H^1.
-+			 */
-+			__le64 h_powers_xored[8];
-+			/* Unused space (set to zero) */
-+			u8 unused[64];
-+			/*
-+			 * Powers of the hash key H^8 through H^1, in POLYVAL
-+			 * format
-+			 */
-+			struct polyval_elem h_powers[8];
-+		};
-+	};
-+	/* Padding for AVX512 loads (set to zero) */
-+	struct polyval_elem padding[3];
+@@ -142,7 +109,6 @@ struct aes_gcm_key_vaes_avx512 {
+  */
+ #define FLAG_RFC4106	BIT(0)
+ #define FLAG_ENC	BIT(1)
+-#define FLAG_AVX	BIT(2)
+ #define FLAG_VAES_AVX2	BIT(3)
+ #define FLAG_VAES_AVX512 BIT(4)
+ 
+@@ -151,16 +117,10 @@ aes_gcm_key_get(struct crypto_aead *tfm, int flags)
+ {
+ 	if (flags & FLAG_VAES_AVX512)
+ 		return PTR_ALIGN(crypto_aead_ctx(tfm), 64);
+-	else if (flags & FLAG_VAES_AVX2)
+-		return PTR_ALIGN(crypto_aead_ctx(tfm), 32);
+ 	else
+-		return PTR_ALIGN(crypto_aead_ctx(tfm), 16);
++		return PTR_ALIGN(crypto_aead_ctx(tfm), 32);
+ }
+ 
+-asmlinkage void
+-aes_gcm_precompute_aesni(struct aes_gcm_key_aesni *key);
+-asmlinkage void
+-aes_gcm_precompute_aesni_avx(struct aes_gcm_key_aesni *key);
+ asmlinkage void
+ aes_gcm_precompute_vaes_avx2(struct aes_gcm_key_vaes_avx2 *key);
+ asmlinkage void
+@@ -170,20 +130,10 @@ static void aes_gcm_precompute(struct aes_gcm_key *key, int flags)
+ {
+ 	if (flags & FLAG_VAES_AVX512)
+ 		aes_gcm_precompute_vaes_avx512(AES_GCM_KEY_VAES_AVX512(key));
+-	else if (flags & FLAG_VAES_AVX2)
+-		aes_gcm_precompute_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key));
+-	else if (flags & FLAG_AVX)
+-		aes_gcm_precompute_aesni_avx(AES_GCM_KEY_AESNI(key));
+ 	else
+-		aes_gcm_precompute_aesni(AES_GCM_KEY_AESNI(key));
++		aes_gcm_precompute_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key));
+ }
+ 
+-asmlinkage void
+-aes_gcm_aad_update_aesni(const struct aes_gcm_key_aesni *key,
+-			 u8 ghash_acc[16], const u8 *aad, int aadlen);
+-asmlinkage void
+-aes_gcm_aad_update_aesni_avx(const struct aes_gcm_key_aesni *key,
+-			     u8 ghash_acc[16], const u8 *aad, int aadlen);
+ asmlinkage void
+ aes_gcm_aad_update_vaes_avx2(const struct aes_gcm_key_vaes_avx2 *key,
+ 			     u8 ghash_acc[16], const u8 *aad, int aadlen);
+@@ -197,25 +147,11 @@ static void aes_gcm_aad_update(const struct aes_gcm_key *key, u8 ghash_acc[16],
+ 	if (flags & FLAG_VAES_AVX512)
+ 		aes_gcm_aad_update_vaes_avx512(AES_GCM_KEY_VAES_AVX512(key),
+ 					       ghash_acc, aad, aadlen);
+-	else if (flags & FLAG_VAES_AVX2)
++	else
+ 		aes_gcm_aad_update_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key),
+ 					     ghash_acc, aad, aadlen);
+-	else if (flags & FLAG_AVX)
+-		aes_gcm_aad_update_aesni_avx(AES_GCM_KEY_AESNI(key), ghash_acc,
+-					     aad, aadlen);
+-	else
+-		aes_gcm_aad_update_aesni(AES_GCM_KEY_AESNI(key), ghash_acc,
+-					 aad, aadlen);
+ }
+ 
+-asmlinkage void
+-aes_gcm_enc_update_aesni(const struct aes_gcm_key_aesni *key,
+-			 const u32 le_ctr[4], u8 ghash_acc[16],
+-			 const u8 *src, u8 *dst, int datalen);
+-asmlinkage void
+-aes_gcm_enc_update_aesni_avx(const struct aes_gcm_key_aesni *key,
+-			     const u32 le_ctr[4], u8 ghash_acc[16],
+-			     const u8 *src, u8 *dst, int datalen);
+ asmlinkage void
+ aes_gcm_enc_update_vaes_avx2(const struct aes_gcm_key_vaes_avx2 *key,
+ 			     const u32 le_ctr[4], u8 ghash_acc[16],
+@@ -226,14 +162,6 @@ aes_gcm_enc_update_vaes_avx512(const struct aes_gcm_key_vaes_avx512 *key,
+ 			       const u8 *src, u8 *dst, int datalen);
+ 
+ asmlinkage void
+-aes_gcm_dec_update_aesni(const struct aes_gcm_key_aesni *key,
+-			 const u32 le_ctr[4], u8 ghash_acc[16],
+-			 const u8 *src, u8 *dst, int datalen);
+-asmlinkage void
+-aes_gcm_dec_update_aesni_avx(const struct aes_gcm_key_aesni *key,
+-			     const u32 le_ctr[4], u8 ghash_acc[16],
+-			     const u8 *src, u8 *dst, int datalen);
+-asmlinkage void
+ aes_gcm_dec_update_vaes_avx2(const struct aes_gcm_key_vaes_avx2 *key,
+ 			     const u32 le_ctr[4], u8 ghash_acc[16],
+ 			     const u8 *src, u8 *dst, int datalen);
+@@ -253,45 +181,22 @@ aes_gcm_update(const struct aes_gcm_key *key,
+ 			aes_gcm_enc_update_vaes_avx512(AES_GCM_KEY_VAES_AVX512(key),
+ 						       le_ctr, ghash_acc,
+ 						       src, dst, datalen);
+-		else if (flags & FLAG_VAES_AVX2)
++		else
+ 			aes_gcm_enc_update_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key),
+ 						     le_ctr, ghash_acc,
+ 						     src, dst, datalen);
+-		else if (flags & FLAG_AVX)
+-			aes_gcm_enc_update_aesni_avx(AES_GCM_KEY_AESNI(key),
+-						     le_ctr, ghash_acc,
+-						     src, dst, datalen);
+-		else
+-			aes_gcm_enc_update_aesni(AES_GCM_KEY_AESNI(key), le_ctr,
+-						 ghash_acc, src, dst, datalen);
+ 	} else {
+ 		if (flags & FLAG_VAES_AVX512)
+ 			aes_gcm_dec_update_vaes_avx512(AES_GCM_KEY_VAES_AVX512(key),
+ 						       le_ctr, ghash_acc,
+ 						       src, dst, datalen);
+-		else if (flags & FLAG_VAES_AVX2)
++		else
+ 			aes_gcm_dec_update_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key),
+ 						     le_ctr, ghash_acc,
+ 						     src, dst, datalen);
+-		else if (flags & FLAG_AVX)
+-			aes_gcm_dec_update_aesni_avx(AES_GCM_KEY_AESNI(key),
+-						     le_ctr, ghash_acc,
+-						     src, dst, datalen);
+-		else
+-			aes_gcm_dec_update_aesni(AES_GCM_KEY_AESNI(key),
+-						 le_ctr, ghash_acc,
+-						 src, dst, datalen);
+ 	}
+ }
+ 
+-asmlinkage void
+-aes_gcm_enc_final_aesni(const struct aes_gcm_key_aesni *key,
+-			const u32 le_ctr[4], u8 ghash_acc[16],
+-			u64 total_aadlen, u64 total_datalen);
+-asmlinkage void
+-aes_gcm_enc_final_aesni_avx(const struct aes_gcm_key_aesni *key,
+-			    const u32 le_ctr[4], u8 ghash_acc[16],
+-			    u64 total_aadlen, u64 total_datalen);
+ asmlinkage void
+ aes_gcm_enc_final_vaes_avx2(const struct aes_gcm_key_vaes_avx2 *key,
+ 			    const u32 le_ctr[4], u8 ghash_acc[16],
+@@ -311,30 +216,12 @@ aes_gcm_enc_final(const struct aes_gcm_key *key,
+ 		aes_gcm_enc_final_vaes_avx512(AES_GCM_KEY_VAES_AVX512(key),
+ 					      le_ctr, ghash_acc,
+ 					      total_aadlen, total_datalen);
+-	else if (flags & FLAG_VAES_AVX2)
++	else
+ 		aes_gcm_enc_final_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key),
+ 					    le_ctr, ghash_acc,
+ 					    total_aadlen, total_datalen);
+-	else if (flags & FLAG_AVX)
+-		aes_gcm_enc_final_aesni_avx(AES_GCM_KEY_AESNI(key),
+-					    le_ctr, ghash_acc,
+-					    total_aadlen, total_datalen);
+-	else
+-		aes_gcm_enc_final_aesni(AES_GCM_KEY_AESNI(key),
+-					le_ctr, ghash_acc,
+-					total_aadlen, total_datalen);
+ }
+ 
+-asmlinkage bool __must_check
+-aes_gcm_dec_final_aesni(const struct aes_gcm_key_aesni *key,
+-			const u32 le_ctr[4], const u8 ghash_acc[16],
+-			u64 total_aadlen, u64 total_datalen,
+-			const u8 tag[16], int taglen);
+-asmlinkage bool __must_check
+-aes_gcm_dec_final_aesni_avx(const struct aes_gcm_key_aesni *key,
+-			    const u32 le_ctr[4], const u8 ghash_acc[16],
+-			    u64 total_aadlen, u64 total_datalen,
+-			    const u8 tag[16], int taglen);
+ asmlinkage bool __must_check
+ aes_gcm_dec_final_vaes_avx2(const struct aes_gcm_key_vaes_avx2 *key,
+ 			    const u32 le_ctr[4], const u8 ghash_acc[16],
+@@ -357,21 +244,11 @@ aes_gcm_dec_final(const struct aes_gcm_key *key, const u32 le_ctr[4],
+ 						     le_ctr, ghash_acc,
+ 						     total_aadlen, total_datalen,
+ 						     tag, taglen);
+-	else if (flags & FLAG_VAES_AVX2)
++	else
+ 		return aes_gcm_dec_final_vaes_avx2(AES_GCM_KEY_VAES_AVX2(key),
+ 						   le_ctr, ghash_acc,
+ 						   total_aadlen, total_datalen,
+ 						   tag, taglen);
+-	else if (flags & FLAG_AVX)
+-		return aes_gcm_dec_final_aesni_avx(AES_GCM_KEY_AESNI(key),
+-						   le_ctr, ghash_acc,
+-						   total_aadlen, total_datalen,
+-						   tag, taglen);
+-	else
+-		return aes_gcm_dec_final_aesni(AES_GCM_KEY_AESNI(key),
+-					       le_ctr, ghash_acc,
+-					       total_aadlen, total_datalen,
+-					       tag, taglen);
+ }
+ 
+ /*
+@@ -439,11 +316,6 @@ static int gcm_setkey(struct crypto_aead *tfm, const u8 *raw_key,
+ 	}
+ 
+ 	/* The assembly code assumes the following offsets. */
+-	static_assert(offsetof(struct aes_gcm_key_aesni, base.aes_key.len) == 0);
+-	static_assert(offsetof(struct aes_gcm_key_aesni, base.aes_key.k.rndkeys) == 16);
+-	static_assert(offsetof(struct aes_gcm_key_aesni, h_powers) == 272);
+-	static_assert(offsetof(struct aes_gcm_key_aesni, h_powers_xored) == 400);
+-	static_assert(offsetof(struct aes_gcm_key_aesni, h_times_x64) == 464);
+ 	static_assert(offsetof(struct aes_gcm_key_vaes_avx2, base.aes_key.len) == 0);
+ 	static_assert(offsetof(struct aes_gcm_key_vaes_avx2, base.aes_key.k.rndkeys) == 16);
+ 	static_assert(offsetof(struct aes_gcm_key_vaes_avx2, h_powers) == 288);
+@@ -465,9 +337,6 @@ static int gcm_setkey(struct crypto_aead *tfm, const u8 *raw_key,
+ 		static const u8 x_to_the_minus1[16] __aligned(__alignof__(be128)) = {
+ 			[0] = 0xc2, [15] = 1
+ 		};
+-		static const u8 x_to_the_63[16] __aligned(__alignof__(be128)) = {
+-			[7] = 1,
+-		};
+ 		be128 h1 = {};
+ 		be128 h;
+ 		int i;
+@@ -490,7 +359,7 @@ static int gcm_setkey(struct crypto_aead *tfm, const u8 *raw_key,
+ 				gf128mul_lle(&h, &h1);
+ 			}
+ 			memset(k->padding, 0, sizeof(k->padding));
+-		} else if (flags & FLAG_VAES_AVX2) {
++		} else {
+ 			struct aes_gcm_key_vaes_avx2 *k =
+ 				AES_GCM_KEY_VAES_AVX2(key);
+ 			static const u8 indices[8] = { 0, 2, 1, 3, 4, 6, 5, 7 };
+@@ -506,19 +375,6 @@ static int gcm_setkey(struct crypto_aead *tfm, const u8 *raw_key,
+ 				k->h_powers_xored[i] = k->h_powers[j][0] ^
+ 						       k->h_powers[j][1];
+ 			}
+-		} else {
+-			struct aes_gcm_key_aesni *k = AES_GCM_KEY_AESNI(key);
+-
+-			for (i = ARRAY_SIZE(k->h_powers) - 1; i >= 0; i--) {
+-				k->h_powers[i][0] = be64_to_cpu(h.b);
+-				k->h_powers[i][1] = be64_to_cpu(h.a);
+-				k->h_powers_xored[i] = k->h_powers[i][0] ^
+-						       k->h_powers[i][1];
+-				gf128mul_lle(&h, &h1);
+-			}
+-			gf128mul_lle(&h1, (const be128 *)x_to_the_63);
+-			k->h_times_x64[0] = be64_to_cpu(h1.b);
+-			k->h_times_x64[1] = be64_to_cpu(h1.a);
+ 		}
+ 	}
+ 	return 0;
+@@ -764,16 +620,6 @@ static struct aead_alg aes_gcm_algs_##suffix[] = { {			       \
+ 	},								       \
+ } }
+ 
+-/* aes_gcm_algs_aesni */
+-DEFINE_GCM_ALGS(aesni, /* no flags */ 0,
+-		"generic-gcm-aesni", "rfc4106-gcm-aesni",
+-		AES_GCM_KEY_AESNI_SIZE, 400);
+-
+-/* aes_gcm_algs_aesni_avx */
+-DEFINE_GCM_ALGS(aesni_avx, FLAG_AVX,
+-		"generic-gcm-aesni-avx", "rfc4106-gcm-aesni-avx",
+-		AES_GCM_KEY_AESNI_SIZE, 500);
+-
+ /* aes_gcm_algs_vaes_avx2 */
+ DEFINE_GCM_ALGS(vaes_avx2, FLAG_VAES_AVX2,
+ 		"generic-gcm-vaes-avx2", "rfc4106-gcm-vaes-avx2",
+@@ -790,10 +636,6 @@ static int __init register_avx_algs(void)
+ 
+ 	if (!boot_cpu_has(X86_FEATURE_AVX))
+ 		return 0;
+-	err = crypto_register_aeads(aes_gcm_algs_aesni_avx,
+-				    ARRAY_SIZE(aes_gcm_algs_aesni_avx));
+-	if (err)
+-		return err;
  	/*
- 	 * H^1 * x^-64 mod G(x) in POLYVAL format.  This is used to optimize
- 	 * single-block multiplications using 1-step reduction.
+ 	 * Note: not all the algorithms registered below actually require
+ 	 * VPCLMULQDQ.  But in practice every CPU with VAES also has VPCLMULQDQ.
+@@ -836,7 +678,6 @@ static int __init register_avx_algs(void)
+ 
+ static void unregister_avx_algs(void)
+ {
+-	unregister_aeads(aes_gcm_algs_aesni_avx);
+ 	unregister_aeads(aes_gcm_algs_vaes_avx2);
+ 	unregister_aeads(aes_gcm_algs_vaes_avx512);
+ }
+@@ -854,11 +695,6 @@ static int __init aesni_init(void)
+ 	if (!x86_match_cpu(aesni_cpu_id))
+ 		return -ENODEV;
+ 
+-	err = crypto_register_aeads(aes_gcm_algs_aesni,
+-				    ARRAY_SIZE(aes_gcm_algs_aesni));
+-	if (err)
+-		return err;
+-
+ 	err = register_avx_algs();
+ 	if (err)
+ 		goto unregister_avx;
+@@ -867,15 +703,11 @@ static int __init aesni_init(void)
+ 
+ unregister_avx:
+ 	unregister_avx_algs();
+-	crypto_unregister_aeads(aes_gcm_algs_aesni,
+-				ARRAY_SIZE(aes_gcm_algs_aesni));
+ 	return err;
+ }
+ 
+ static void __exit aesni_exit(void)
+ {
+-	crypto_unregister_aeads(aes_gcm_algs_aesni,
+-				ARRAY_SIZE(aes_gcm_algs_aesni));
+ 	unregister_avx_algs();
+ }
+ 
 diff --git a/lib/crypto/Makefile b/lib/crypto/Makefile
-index 9d3ecc643a844..c057c0d896a4f 100644
+index c057c0d896a4f..b813c895cc9da 100644
 --- a/lib/crypto/Makefile
 +++ b/lib/crypto/Makefile
-@@ -43,7 +43,8 @@ endif
+@@ -95,6 +95,9 @@ libaes-$(CONFIG_X86) += x86/aes-aesni.o
+ ifneq ($(CONFIG_CRYPTO_LIB_AES_CTR),)
+ libaes-$(CONFIG_X86_64) += x86/aes-ctr-avx-x86_64.o
+ endif
++ifneq ($(CONFIG_CRYPTO_LIB_AES_GCM),)
++libaes-$(CONFIG_X86_64) += x86/aes-gcm-aesni-x86_64.o
++endif
+ ifneq ($(CONFIG_CRYPTO_LIB_AES_XTS),)
+ libaes-$(CONFIG_X86_64) += x86/aes-xts-avx-x86_64.o
+ endif
+diff --git a/arch/x86/crypto/aes-gcm-aesni-x86_64.S b/lib/crypto/x86/aes-gcm-aesni-x86_64.S
+similarity index 75%
+rename from arch/x86/crypto/aes-gcm-aesni-x86_64.S
+rename to lib/crypto/x86/aes-gcm-aesni-x86_64.S
+index 6b2abb76827e1..a385ca3372e59 100644
+--- a/arch/x86/crypto/aes-gcm-aesni-x86_64.S
++++ b/lib/crypto/x86/aes-gcm-aesni-x86_64.S
+@@ -134,20 +134,21 @@
+ 	.quad	0xc200000000000000
+ .Lone:
+ 	.quad	1
+-.Lgfpoly_and_internal_carrybit:
+-	.octa	0xc2000000000000010000000000000001
+ 	// Loading 16 bytes from '.Lzeropad_mask + 16 - len' produces a mask of
+ 	// 'len' 0xff bytes and the rest zeroes.
+ .Lzeropad_mask:
+ 	.octa	0xffffffffffffffffffffffffffffffff
+ 	.octa	0
++.Lbe_one:
++	.long	0x01000000
  
- libgf128hash-$(CONFIG_RISCV) += riscv/ghash-riscv64-zvkg.o
- libgf128hash-$(CONFIG_X86_64) += x86/gf128hash-pclmul.o \
--				 x86/gf128hash-vpclmul-avx2.o
-+				 x86/gf128hash-vpclmul-avx2.o \
-+				 x86/gf128hash-vpclmul-avx512.o
- endif # CONFIG_CRYPTO_LIB_GF128HASH_ARCH
+-// Offsets in struct aes_gcm_key_aesni
++// Offsets in struct aes_gcm_key
+ #define OFFSETOF_AESKEYLEN	0
+ #define OFFSETOF_AESROUNDKEYS	16
+-#define OFFSETOF_H_POWERS	272
+-#define OFFSETOF_H_POWERS_XORED	400
+-#define OFFSETOF_H_TIMES_X64	464
++#define OFFSETOF_H_POWERS_XORED	(256 + 0)
++#define OFFSETOF_H_POWERS	(256 + 128)
++#define OFFSETOF_H_TIMES_X64	(256 + 304)
++#define OFFSETOF_AUTHTAG_LEN	(256 + 320)
  
- # clean-files must be defined unconditionally
-diff --git a/lib/crypto/x86/gf128hash-cpu.h b/lib/crypto/x86/gf128hash-cpu.h
-index 5045b41bf8d73..ed7500e665d8d 100644
---- a/lib/crypto/x86/gf128hash-cpu.h
-+++ b/lib/crypto/x86/gf128hash-cpu.h
-@@ -36,4 +36,13 @@ static inline bool gf128hash_use_vpclmul_avx2(void)
- 	       cpu_feature_enabled(X86_FEATURE_VPCLMULQDQ);
+ .text
+ 
+@@ -206,6 +207,26 @@
+ .endif
+ .endm
+ 
++// Do one AES round on \dst using the unaligned round key at \round_key_mem.
++.macro	_aesenc_1x	round_key_mem, dst, tmp
++.if USE_AVX
++	vaesenc		\round_key_mem, \dst, \dst
++.else
++	movdqu		\round_key_mem, \tmp
++	aesenc		\tmp, \dst
++.endif
++.endm
++
++// Do the final AES round on \dst using the unaligned round key at \round_key_mem.
++.macro	_aesenclast_1x	round_key_mem, dst, tmp
++.if USE_AVX
++	vaesenclast	\round_key_mem, \dst, \dst
++.else
++	movdqu		\round_key_mem, \tmp
++	aesenclast	\tmp, \dst
++.endif
++.endm
++
+ // Load 1 <= %ecx <= 15 bytes from the pointer \src into the xmm register \dst
+ // and zeroize any remaining bytes.  Clobbers %rax, %rcx, and \tmp{64,32}.
+ .macro	_load_partial_block	src, dst, tmp64, tmp32
+@@ -318,14 +339,6 @@
+ .endif
+ .endm
+ 
+-// GHASH-multiply \a by \b and store the reduced product in \b.
+-// See _ghash_mul_step for details.
+-.macro	_ghash_mul	a, a_times_x64, b, gfpoly, t0, t1
+-.irp i, 0,1,2,3,4,5,6,7,8,9
+-	_ghash_mul_step	\i, \a, \a_times_x64, \b, \gfpoly, \t0, \t1
+-.endr
+-.endm
+-
+ // GHASH-multiply \a by \b and add the unreduced product to \lo, \mi, and \hi.
+ // This does Karatsuba multiplication and must be paired with _ghash_reduce.  On
+ // the first call, \lo, \mi, and \hi must be zero.  \a_xored must contain the
+@@ -399,7 +412,7 @@
+ 	xor		%eax, %eax
+ 
+ 	// Load the highest hash key power, H^8.
+-	movdqa		OFFSETOF_H_POWERS(KEY), TMP0
++	movdqu		OFFSETOF_H_POWERS(KEY), TMP0
+ 
+ 	// Load the first ciphertext block and byte-reflect it.
+ .if \enc
+@@ -424,7 +437,8 @@
+ 	pclmulqdq	$0x11, TMP0, GHASH_ACC
+ 
+ 	// MI = (a_L + a_H) * (b_L + b_H)
+-	pclmulqdq	$0x00, OFFSETOF_H_POWERS_XORED(KEY), MI
++	movq		OFFSETOF_H_POWERS_XORED(KEY), TMP1
++	pclmulqdq	$0x00, TMP1, MI
+ .endm
+ 
+ // Continue the GHASH update of 8 ciphertext blocks as described above by doing
+@@ -434,7 +448,7 @@
+ 	add		$8, %eax
+ 
+ 	// Load the next lowest key power.
+-	movdqa		OFFSETOF_H_POWERS(KEY,%rax,2), TMP0
++	movdqu		OFFSETOF_H_POWERS(KEY,%rax,2), TMP0
+ 
+ 	// Load the next ciphertext block and byte-reflect it.
+ .if \enc
+@@ -487,145 +501,12 @@
+ .endif
+ .endm
+ 
+-// void aes_gcm_precompute_##suffix(struct aes_gcm_key_aesni *key);
+-//
+-// Given the expanded AES key, derive the GHASH subkey and initialize the GHASH
+-// related fields in the key struct.
+-.macro	_aes_gcm_precompute
+-
+-	// Function arguments
+-	.set	KEY,		%rdi
+-
+-	// Additional local variables.
+-	// %xmm0-%xmm1 and %rax are used as temporaries.
+-	.set	RNDKEYLAST_PTR,	%rsi
+-	.set	H_CUR,		%xmm2
+-	.set	H_POW1,		%xmm3	// H^1
+-	.set	H_POW1_X64,	%xmm4	// H^1 * x^64
+-	.set	GFPOLY,		%xmm5
+-
+-	// Encrypt an all-zeroes block to get the raw hash subkey.
+-	movl		OFFSETOF_AESKEYLEN(KEY), %eax
+-	lea		OFFSETOF_AESROUNDKEYS+6*16(KEY,%rax,4), RNDKEYLAST_PTR
+-	movdqa		OFFSETOF_AESROUNDKEYS(KEY), H_POW1
+-	lea		OFFSETOF_AESROUNDKEYS+16(KEY), %rax
+-1:
+-	aesenc		(%rax), H_POW1
+-	add		$16, %rax
+-	cmp		%rax, RNDKEYLAST_PTR
+-	jne		1b
+-	aesenclast	(RNDKEYLAST_PTR), H_POW1
+-
+-	// Preprocess the raw hash subkey as needed to operate on GHASH's
+-	// bit-reflected values directly: reflect its bytes, then multiply it by
+-	// x^-1 (using the backwards interpretation of polynomial coefficients
+-	// from the GCM spec) or equivalently x^1 (using the alternative,
+-	// natural interpretation of polynomial coefficients).
+-	pshufb		.Lbswap_mask(%rip), H_POW1
+-	movdqa		H_POW1, %xmm0
+-	pshufd		$0xd3, %xmm0, %xmm0
+-	psrad		$31, %xmm0
+-	paddq		H_POW1, H_POW1
+-	pand		.Lgfpoly_and_internal_carrybit(%rip), %xmm0
+-	pxor		%xmm0, H_POW1
+-
+-	// Store H^1.
+-	movdqa		H_POW1, OFFSETOF_H_POWERS+7*16(KEY)
+-
+-	// Compute and store H^1 * x^64.
+-	movq		.Lgfpoly(%rip), GFPOLY
+-	pshufd		$0x4e, H_POW1, %xmm0
+-	_vpclmulqdq	$0x00, H_POW1, GFPOLY, H_POW1_X64
+-	pxor		%xmm0, H_POW1_X64
+-	movdqa		H_POW1_X64, OFFSETOF_H_TIMES_X64(KEY)
+-
+-	// Compute and store the halves of H^1 XOR'd together.
+-	pxor		H_POW1, %xmm0
+-	movq		%xmm0, OFFSETOF_H_POWERS_XORED+7*8(KEY)
+-
+-	// Compute and store the remaining key powers H^2 through H^8.
+-	movdqa		H_POW1, H_CUR
+-	mov		$6*8, %eax
+-.Lprecompute_next\@:
+-	// Compute H^i = H^{i-1} * H^1.
+-	_ghash_mul	H_POW1, H_POW1_X64, H_CUR, GFPOLY, %xmm0, %xmm1
+-	// Store H^i.
+-	movdqa		H_CUR, OFFSETOF_H_POWERS(KEY,%rax,2)
+-	// Compute and store the halves of H^i XOR'd together.
+-	pshufd		$0x4e, H_CUR, %xmm0
+-	pxor		H_CUR, %xmm0
+-	movq		%xmm0, OFFSETOF_H_POWERS_XORED(KEY,%rax)
+-	sub		$8, %eax
+-	jge		.Lprecompute_next\@
+-
+-	RET
+-.endm
+-
+-// void aes_gcm_aad_update_aesni(const struct aes_gcm_key_aesni *key,
+-//				 u8 ghash_acc[16], const u8 *aad, int aadlen);
+-//
+-// This function processes the AAD (Additional Authenticated Data) in GCM.
+-// Using the key |key|, it updates the GHASH accumulator |ghash_acc| with the
+-// data given by |aad| and |aadlen|.  On the first call, |ghash_acc| must be all
+-// zeroes.  |aadlen| must be a multiple of 16, except on the last call where it
+-// can be any length.  The caller must do any buffering needed to ensure this.
+-.macro	_aes_gcm_aad_update
+-
+-	// Function arguments
+-	.set	KEY,		%rdi
+-	.set	GHASH_ACC_PTR,	%rsi
+-	.set	AAD,		%rdx
+-	.set	AADLEN,		%ecx
+-	// Note: _load_partial_block relies on AADLEN being in %ecx.
+-
+-	// Additional local variables.
+-	// %rax, %r10, and %xmm0-%xmm1 are used as temporary registers.
+-	.set	BSWAP_MASK,	%xmm2
+-	.set	GHASH_ACC,	%xmm3
+-	.set	H_POW1,		%xmm4	// H^1
+-	.set	H_POW1_X64,	%xmm5	// H^1 * x^64
+-	.set	GFPOLY,		%xmm6
+-
+-	movdqa		.Lbswap_mask(%rip), BSWAP_MASK
+-	movdqu		(GHASH_ACC_PTR), GHASH_ACC
+-	movdqa		OFFSETOF_H_POWERS+7*16(KEY), H_POW1
+-	movdqa		OFFSETOF_H_TIMES_X64(KEY), H_POW1_X64
+-	movq		.Lgfpoly(%rip), GFPOLY
+-
+-	// Process the AAD one full block at a time.
+-	sub		$16, AADLEN
+-	jl		.Laad_loop_1x_done\@
+-.Laad_loop_1x\@:
+-	movdqu		(AAD), %xmm0
+-	pshufb		BSWAP_MASK, %xmm0
+-	pxor		%xmm0, GHASH_ACC
+-	_ghash_mul	H_POW1, H_POW1_X64, GHASH_ACC, GFPOLY, %xmm0, %xmm1
+-	add		$16, AAD
+-	sub		$16, AADLEN
+-	jge		.Laad_loop_1x\@
+-.Laad_loop_1x_done\@:
+-	// Check whether there is a partial block at the end.
+-	add		$16, AADLEN
+-	jz		.Laad_done\@
+-
+-	// Process a partial block of length 1 <= AADLEN <= 15.
+-	// _load_partial_block assumes that %ecx contains AADLEN.
+-	_load_partial_block	AAD, %xmm0, %r10, %r10d
+-	pshufb		BSWAP_MASK, %xmm0
+-	pxor		%xmm0, GHASH_ACC
+-	_ghash_mul	H_POW1, H_POW1_X64, GHASH_ACC, GFPOLY, %xmm0, %xmm1
+-
+-.Laad_done\@:
+-	movdqu		GHASH_ACC, (GHASH_ACC_PTR)
+-	RET
+-.endm
+-
+ // Increment LE_CTR eight times to generate eight little-endian counter blocks,
+ // swap each to big-endian, and store them in AESDATA[0-7].  Also XOR them with
+ // the zero-th AES round key.  Clobbers TMP0 and TMP1.
+ .macro	_ctr_begin_8x
+ 	movq		.Lone(%rip), TMP0
+-	movdqa		OFFSETOF_AESROUNDKEYS(KEY), TMP1 // zero-th round key
++	movdqu		OFFSETOF_AESROUNDKEYS(KEY), TMP1 // zero-th round key
+ .irp i, 0,1,2,3,4,5,6,7
+ 	_vpshufb	BSWAP_MASK, LE_CTR, AESDATA\i
+ 	pxor		TMP1, AESDATA\i
+@@ -658,9 +539,11 @@
+ .endr
+ .endm
+ 
+-// void aes_gcm_{enc,dec}_update_##suffix(const struct aes_gcm_key_aesni *key,
+-//					  const u32 le_ctr[4], u8 ghash_acc[16],
+-//					  const u8 *src, u8 *dst, int datalen);
++// void aes_gcm_{enc,dec}_update_##suffix(u8 *dst, const u8 *src,
++//					  size_t datalen,
++//					  struct polyval_elem *ghash_acc,
++//					  const __be32 ctr32[4],
++//					  const struct aes_gcm_key *key);
+ //
+ // This macro generates a GCM encryption or decryption update function with the
+ // above prototype (with \enc selecting which one).
+@@ -674,32 +557,27 @@
+ // any length.  The caller must do any buffering needed to ensure this.  Both
+ // in-place and out-of-place en/decryption are supported.
+ //
+-// |le_ctr| must give the current counter in little-endian format.  For a new
+-// message, the low word of the counter must be 2.  This function loads the
+-// counter from |le_ctr| and increments the loaded counter as needed, but it
+-// does *not* store the updated counter back to |le_ctr|.  The caller must
+-// update |le_ctr| if any more data segments follow.  Internally, only the low
++// |ctr32| must give the current counter in big-endian format.  This function
++// loads the counter from |ctr32| and increments the loaded counter as needed,
++// but it does *not* store the updated counter back to |ctr32|.  The caller must
++// update |ctr32| if any more data segments follow.  Internally, only the low
+ // 32-bit word of the counter is incremented, following the GCM standard.
+ .macro	_aes_gcm_update	enc
+ 
+ 	// Function arguments
+-	.set	KEY,		%rdi
+-	.set	LE_CTR_PTR,	%rsi	// Note: overlaps with usage as temp reg
+-	.set	GHASH_ACC_PTR,	%rdx
+-	.set	SRC,		%rcx
+-	.set	DST,		%r8
+-	.set	DATALEN,	%r9d
+-	.set	DATALEN64,	%r9	// Zero-extend DATALEN before using!
+-	// Note: the code setting up for _load_partial_block assumes that SRC is
+-	// in %rcx (and that DATALEN is *not* in %rcx).
++	.set	DST,		%rdi
++	.set	SRC,		%rsi
++	.set	DATALEN,	%rdx
++	.set	DATALEN32,	%edx
++	.set	GHASH_ACC_PTR,	%rcx
++	.set	BE_CTR_PTR,	%r8
++	.set	KEY,		%r9
++	// Note: the code setting up for _load_partial_block and
++	// _store_partial_block assumes that GHASH_ACC_PTR is in %rcx (and that
++	// DATALEN is *not* in %rcx).
+ 
+ 	// Additional local variables
+-
+-	// %rax and %rsi are used as temporary registers.  Note: %rsi overlaps
+-	// with LE_CTR_PTR, which is used only at the beginning.
+-
+-	.set	AESKEYLEN,	%r10d	// AES key length in bytes
+-	.set	AESKEYLEN64,	%r10
++	.set	RNDKEY_PTR,	%r10
+ 	.set	RNDKEYLAST_PTR,	%r11	// Pointer to last AES round key
+ 
+ 	// Put the most frequently used values in %xmm0-%xmm7 to reduce code
+@@ -724,10 +602,11 @@
+ 
+ 	movdqa		.Lbswap_mask(%rip), BSWAP_MASK
+ 	movdqu		(GHASH_ACC_PTR), GHASH_ACC
+-	movdqu		(LE_CTR_PTR), LE_CTR
++	movdqu		(BE_CTR_PTR), LE_CTR
++	pshufb		BSWAP_MASK, LE_CTR
+ 
+-	movl		OFFSETOF_AESKEYLEN(KEY), AESKEYLEN
+-	lea		OFFSETOF_AESROUNDKEYS+6*16(KEY,AESKEYLEN64,4), RNDKEYLAST_PTR
++	movl		OFFSETOF_AESKEYLEN(KEY), %eax
++	lea		OFFSETOF_AESROUNDKEYS+6*16(KEY,%rax,4), RNDKEYLAST_PTR
+ 
+ 	// If there are at least 8*16 bytes of data, then continue into the main
+ 	// loop, which processes 8*16 bytes of data per iteration.
+@@ -746,15 +625,15 @@
+ .if \enc
+ 	// Encrypt the first 8 plaintext blocks.
+ 	_ctr_begin_8x
+-	lea		OFFSETOF_AESROUNDKEYS+16(KEY), %rsi
++	lea		OFFSETOF_AESROUNDKEYS+16(KEY), RNDKEY_PTR
+ 	.p2align 4
+ 1:
+-	movdqa		(%rsi), TMP0
++	movdqu		(RNDKEY_PTR), TMP0
+ 	_aesenc_8x	TMP0
+-	add		$16, %rsi
+-	cmp		%rsi, RNDKEYLAST_PTR
++	add		$16, RNDKEY_PTR
++	cmp		RNDKEY_PTR, RNDKEYLAST_PTR
+ 	jne		1b
+-	movdqa		(%rsi), TMP0
++	movdqu		(RNDKEY_PTR), TMP0
+ 	_aesenclast_8x	TMP0
+ 	_xor_data_8x
+ 	// Don't increment DST until the ciphertext blocks have been hashed.
+@@ -768,12 +647,12 @@
+ 
+ 	// Generate the next set of 8 counter blocks and start encrypting them.
+ 	_ctr_begin_8x
+-	lea		OFFSETOF_AESROUNDKEYS+16(KEY), %rsi
++	lea		OFFSETOF_AESROUNDKEYS+16(KEY), RNDKEY_PTR
+ 
+ 	// Do a round of AES, and start the GHASH update of 8 ciphertext blocks
+ 	// by doing the unreduced multiplication for the first ciphertext block.
+-	movdqa		(%rsi), TMP0
+-	add		$16, %rsi
++	movdqu		(RNDKEY_PTR), TMP0
++	add		$16, RNDKEY_PTR
+ 	_aesenc_8x	TMP0
+ 	_ghash_update_begin_8x \enc
+ 
+@@ -781,8 +660,8 @@
+ 	// unreduced multiplication for the remaining ciphertext blocks.
+ 	.p2align 4
+ 1:
+-	movdqa		(%rsi), TMP0
+-	add		$16, %rsi
++	movdqu		(RNDKEY_PTR), TMP0
++	add		$16, RNDKEY_PTR
+ 	_aesenc_8x	TMP0
+ 	_ghash_update_continue_8x \enc
+ 	cmp		$7*8, %eax
+@@ -791,14 +670,14 @@
+ 	// Do the remaining AES rounds.
+ 	.p2align 4
+ 1:
+-	movdqa		(%rsi), TMP0
+-	add		$16, %rsi
++	movdqu		(RNDKEY_PTR), TMP0
++	add		$16, RNDKEY_PTR
+ 	_aesenc_8x	TMP0
+-	cmp		%rsi, RNDKEYLAST_PTR
++	cmp		RNDKEY_PTR, RNDKEYLAST_PTR
+ 	jne		1b
+ 
+ 	// Do the GHASH reduction and the last round of AES.
+-	movdqa		(RNDKEYLAST_PTR), TMP0
++	movdqu		(RNDKEYLAST_PTR), TMP0
+ 	_ghash_update_end_8x_step	0
+ 	_aesenclast_8x	TMP0
+ 	_ghash_update_end_8x_step	1
+@@ -855,7 +734,7 @@
+ 	// Set up a block counter %rax to contain 8*(8-n), where n is the number
+ 	// of blocks that remain, counting any partial block.  This will be used
+ 	// to access the key powers H^n through H^1.
+-	mov		DATALEN, %eax
++	mov		DATALEN32, %eax
+ 	neg		%eax
+ 	and		$~15, %eax
+ 	sar		$1, %eax
+@@ -870,25 +749,25 @@
+ 	// Encrypt the next counter block.
+ 	_vpshufb	BSWAP_MASK, LE_CTR, TMP0
+ 	paddd		ONE, LE_CTR
+-	pxor		OFFSETOF_AESROUNDKEYS(KEY), TMP0
+-	lea		-6*16(RNDKEYLAST_PTR), %rsi	// Reduce code size
+-	cmp		$24, AESKEYLEN
++	_xor_mem_to_reg	OFFSETOF_AESROUNDKEYS(KEY), TMP0, tmp=TMP1
++	lea		-6*16(RNDKEYLAST_PTR), RNDKEY_PTR	// Reduce code size
++	cmpl		$24, OFFSETOF_AESKEYLEN(KEY)
+ 	jl		128f	// AES-128?
+ 	je		192f	// AES-192?
+ 	// AES-256
+-	aesenc		-7*16(%rsi), TMP0
+-	aesenc		-6*16(%rsi), TMP0
++	_aesenc_1x	-7*16(RNDKEY_PTR), TMP0, TMP1
++	_aesenc_1x	-6*16(RNDKEY_PTR), TMP0, TMP1
+ 192:
+-	aesenc		-5*16(%rsi), TMP0
+-	aesenc		-4*16(%rsi), TMP0
++	_aesenc_1x	-5*16(RNDKEY_PTR), TMP0, TMP1
++	_aesenc_1x	-4*16(RNDKEY_PTR), TMP0, TMP1
+ 128:
+ .irp i, -3,-2,-1,0,1,2,3,4,5
+-	aesenc		\i*16(%rsi), TMP0
++	_aesenc_1x	\i*16(RNDKEY_PTR), TMP0, TMP1
+ .endr
+-	aesenclast	(RNDKEYLAST_PTR), TMP0
++	_aesenclast_1x	(RNDKEYLAST_PTR), TMP0, TMP1
+ 
+ 	// Load the next key power H^i.
+-	movdqa		OFFSETOF_H_POWERS(KEY,%rax,2), H_POW
++	movdqu		OFFSETOF_H_POWERS(KEY,%rax,2), H_POW
+ 	movq		OFFSETOF_H_POWERS_XORED(KEY,%rax), H_POW_XORED
+ 
+ 	// XOR the keystream block that was just generated in TMP0 with the next
+@@ -927,37 +806,39 @@
+ 
+ 	// Encrypt a counter block for the last time.
+ 	pshufb		BSWAP_MASK, LE_CTR
+-	pxor		OFFSETOF_AESROUNDKEYS(KEY), LE_CTR
+-	lea		OFFSETOF_AESROUNDKEYS+16(KEY), %rsi
++	_xor_mem_to_reg	OFFSETOF_AESROUNDKEYS(KEY), LE_CTR, tmp=TMP0
++	lea		OFFSETOF_AESROUNDKEYS+16(KEY), RNDKEY_PTR
+ 1:
+-	aesenc		(%rsi), LE_CTR
+-	add		$16, %rsi
+-	cmp		%rsi, RNDKEYLAST_PTR
++	_aesenc_1x	(RNDKEY_PTR), LE_CTR, TMP0
++	add		$16, RNDKEY_PTR
++	cmp		RNDKEY_PTR, RNDKEYLAST_PTR
+ 	jne		1b
+-	aesenclast	(RNDKEYLAST_PTR), LE_CTR
++	_aesenclast_1x	(RNDKEYLAST_PTR), LE_CTR, TMP0
+ 
+ 	// Load the lowest key power, H^1.
+-	movdqa		OFFSETOF_H_POWERS(KEY,%rax,2), H_POW
++	movdqu		OFFSETOF_H_POWERS(KEY,%rax,2), H_POW
+ 	movq		OFFSETOF_H_POWERS_XORED(KEY,%rax), H_POW_XORED
+ 
+-	// Load and zero-pad 1 <= DATALEN <= 15 bytes of data from SRC.  SRC is
+-	// in %rcx, but _load_partial_block needs DATALEN in %rcx instead.
+-	// RNDKEYLAST_PTR is no longer needed, so reuse it for SRC.
+-	mov		SRC, RNDKEYLAST_PTR
+-	mov		DATALEN, %ecx
+-	_load_partial_block	RNDKEYLAST_PTR, TMP0, %rsi, %esi
++	// Load and zero-pad 1 <= DATALEN <= 15 bytes of data from SRC.
++	// GHASH_ACC_PTR is in %rcx, but _load_partial_block and
++	// _store_partial_block need DATALEN in %ecx instead.  Save
++	// GHASH_ACC_PTR in RNDKEYLAST_PTR, which is no longer needed.
++	mov		GHASH_ACC_PTR, RNDKEYLAST_PTR
++	mov		DATALEN32, %ecx
++	_load_partial_block	SRC, TMP0, %r10, %r10d
+ 
+ 	// XOR the keystream block that was just generated in LE_CTR with the
+ 	// source data block and store the resulting en/decrypted data to DST.
+ 	pxor		TMP0, LE_CTR
+-	mov		DATALEN, %ecx
++	mov		DATALEN32, %ecx
+ 	_store_partial_block	LE_CTR, DST
++	mov		RNDKEYLAST_PTR, GHASH_ACC_PTR
+ 
+ 	// If encrypting, zero-pad the final ciphertext block for GHASH.  (If
+ 	// decrypting, this was already done by _load_partial_block.)
+ .if \enc
+ 	lea		.Lzeropad_mask+16(%rip), %rax
+-	sub		DATALEN64, %rax
++	sub		DATALEN, %rax
+ 	_vpand		(%rax), LE_CTR, TMP0
+ .endif
+ 
+@@ -977,13 +858,16 @@
+ 	RET
+ .endm
+ 
+-// void aes_gcm_enc_final_##suffix(const struct aes_gcm_key_aesni *key,
+-//				   const u32 le_ctr[4], u8 ghash_acc[16],
+-//				   u64 total_aadlen, u64 total_datalen);
+-// bool aes_gcm_dec_final_##suffix(const struct aes_gcm_key_aesni *key,
+-//				   const u32 le_ctr[4], const u8 ghash_acc[16],
++// void aes_gcm_enc_final_##suffix(const struct aes_gcm_key *key,
++//				   const u8 nonce[12],
++//				   const struct polyval_elem *ghash_acc,
++//				   u64 total_aadlen, u64 total_datalen,
++//				   u8 *authtag);
++// bool aes_gcm_dec_final_##suffix(const struct aes_gcm_key *key,
++//				   const u8 nonce[12],
++//				   const struct polyval_elem *ghash_acc,
+ //				   u64 total_aadlen, u64 total_datalen,
+-//				   const u8 tag[16], int taglen);
++//				   const u8 *authtag);
+ //
+ // This macro generates one of the above two functions (with \enc selecting
+ // which one).  Both functions finish computing the GCM authentication tag by
+@@ -991,41 +875,42 @@
+ // |total_aadlen| and |total_datalen| must be the total length of the additional
+ // authenticated data and the en/decrypted data in bytes, respectively.
+ //
+-// The encryption function then stores the full-length (16-byte) computed
+-// authentication tag to |ghash_acc|.  The decryption function instead loads the
+-// expected authentication tag (the one that was transmitted) from the 16-byte
+-// buffer |tag|, compares the first 4 <= |taglen| <= 16 bytes of it to the
++// The encryption function then stores the computed authentication tag to
++// |authtag|.  The decryption function instead loads the expected authentication
++// tag (the one that was transmitted) from |authtag|, compares it to the
+ // computed tag in constant time, and returns true if and only if they match.
++// In both cases the length of the tag is |key->authtag_len| bytes.
+ .macro	_aes_gcm_final	enc
+ 
+ 	// Function arguments
+ 	.set	KEY,		%rdi
+-	.set	LE_CTR_PTR,	%rsi
++	.set	NONCE_PTR,	%rsi
+ 	.set	GHASH_ACC_PTR,	%rdx
+ 	.set	TOTAL_AADLEN,	%rcx
+ 	.set	TOTAL_DATALEN,	%r8
+ 	.set	TAG,		%r9
+-	.set	TAGLEN,		%r10d	// Originally at 8(%rsp)
+-	.set	TAGLEN64,	%r10
+ 
+ 	// Additional local variables.
+-	// %rax and %xmm0-%xmm2 are used as temporary registers.
+-	.set	AESKEYLEN,	%r11d
+-	.set	AESKEYLEN64,	%r11
+-	.set	BSWAP_MASK,	%xmm3
++	// %rax and %xmm0-%xmm3 are used as temporary registers.
++	.set	AESKEYLEN,	%r10d
++	.set	AESKEYLEN64,	%r10
++	.set	TAGLEN,		%r11d
++	.set	TAGLEN64,	%r11
+ 	.set	GHASH_ACC,	%xmm4
+ 	.set	H_POW1,		%xmm5	// H^1
+ 	.set	H_POW1_X64,	%xmm6	// H^1 * x^64
+ 	.set	GFPOLY,		%xmm7
++	.set	BSWAP_MASK,	%xmm8
+ 
+ 	movdqa		.Lbswap_mask(%rip), BSWAP_MASK
+ 	movl		OFFSETOF_AESKEYLEN(KEY), AESKEYLEN
++	// authtag_len is size_t with value in 4..16, so movl suffices here.
++	movl		OFFSETOF_AUTHTAG_LEN(KEY), TAGLEN
+ 
+-	// Set up a counter block with 1 in the low 32-bit word.  This is the
+-	// counter that produces the ciphertext needed to encrypt the auth tag.
+-	movdqu		(LE_CTR_PTR), %xmm0
+-	mov		$1, %eax
+-	pinsrd		$0, %eax, %xmm0
++	// Build J_0 = nonce || be32(1).
++	movq		(NONCE_PTR), %xmm0
++	pinsrd		$2, 8(NONCE_PTR), %xmm0
++	pinsrd		$3, .Lbe_one(%rip), %xmm0
+ 
+ 	// Build the lengths block and XOR it into the GHASH accumulator.
+ 	movq		TOTAL_DATALEN, GHASH_ACC
+@@ -1033,8 +918,8 @@
+ 	psllq		$3, GHASH_ACC	// Bytes to bits
+ 	_xor_mem_to_reg	(GHASH_ACC_PTR), GHASH_ACC, %xmm1
+ 
+-	movdqa		OFFSETOF_H_POWERS+7*16(KEY), H_POW1
+-	movdqa		OFFSETOF_H_TIMES_X64(KEY), H_POW1_X64
++	movdqu		OFFSETOF_H_POWERS+7*16(KEY), H_POW1
++	movdqu		OFFSETOF_H_TIMES_X64(KEY), H_POW1_X64
+ 	movq		.Lgfpoly(%rip), GFPOLY
+ 
+ 	// Make %rax point to the 6th from last AES round key.  (Using signed
+@@ -1043,23 +928,23 @@
+ 
+ 	// AES-encrypt the counter block and also multiply GHASH_ACC by H^1.
+ 	// Interleave the AES and GHASH instructions to improve performance.
+-	pshufb		BSWAP_MASK, %xmm0
+-	pxor		OFFSETOF_AESROUNDKEYS(KEY), %xmm0
++	_xor_mem_to_reg	OFFSETOF_AESROUNDKEYS(KEY), %xmm0, tmp=%xmm1
++
+ 	cmp		$24, AESKEYLEN
+ 	jl		128f	// AES-128?
+ 	je		192f	// AES-192?
+ 	// AES-256
+-	aesenc		-7*16(%rax), %xmm0
+-	aesenc		-6*16(%rax), %xmm0
++	_aesenc_1x	-7*16(%rax), %xmm0, %xmm3
++	_aesenc_1x	-6*16(%rax), %xmm0, %xmm3
+ 192:
+-	aesenc		-5*16(%rax), %xmm0
+-	aesenc		-4*16(%rax), %xmm0
++	_aesenc_1x	-5*16(%rax), %xmm0, %xmm3
++	_aesenc_1x	-4*16(%rax), %xmm0, %xmm3
+ 128:
+ .irp i, 0,1,2,3,4,5,6,7,8
+-	aesenc		(\i-3)*16(%rax), %xmm0
++	_aesenc_1x	(\i-3)*16(%rax), %xmm0, %xmm3
+ 	_ghash_mul_step	\i, H_POW1, H_POW1_X64, GHASH_ACC, GFPOLY, %xmm1, %xmm2
+ .endr
+-	aesenclast	6*16(%rax), %xmm0
++	_aesenclast_1x	6*16(%rax), %xmm0, %xmm3
+ 	_ghash_mul_step	9, H_POW1, H_POW1_X64, GHASH_ACC, GFPOLY, %xmm1, %xmm2
+ 
+ 	// Undo the byte reflection of the GHASH accumulator.
+@@ -1070,15 +955,30 @@
+ 
+ .if \enc
+ 	// Return the computed auth tag.
+-	movdqu		GHASH_ACC, (GHASH_ACC_PTR)
++	cmp		$16, TAGLEN
++	jne		.Lstore_short_tag\@
++	movdqu		GHASH_ACC, (TAG)
++	RET
++.Lstore_short_tag\@:
++	mov		TAGLEN, %ecx
++	_store_partial_block GHASH_ACC, TAG
+ .else
+ 	.set		ZEROPAD_MASK_PTR, TOTAL_AADLEN // Reusing TOTAL_AADLEN!
+ 
+ 	// Verify the auth tag in constant time by XOR'ing the transmitted and
+ 	// computed auth tags together and using the ptest instruction to check
+ 	// whether the first TAGLEN bytes of the result are zero.
++	cmp		$16, TAGLEN
++	jne		.Lverify_short_tag\@
+ 	_xor_mem_to_reg	(TAG), GHASH_ACC, tmp=%xmm0
+-	movl		8(%rsp), TAGLEN
++	xor		%eax, %eax
++	ptest		GHASH_ACC, GHASH_ACC
++	sete		%al
++	RET
++.Lverify_short_tag\@:
++	mov		TAGLEN, %ecx
++	_load_partial_block TAG, %xmm0, %r8, %r8d
++	pxor		%xmm0, GHASH_ACC
+ 	lea		.Lzeropad_mask+16(%rip), ZEROPAD_MASK_PTR
+ 	sub		TAGLEN64, ZEROPAD_MASK_PTR
+ 	xor		%eax, %eax
+@@ -1089,12 +989,6 @@
+ .endm
+ 
+ .set	USE_AVX, 0
+-SYM_FUNC_START(aes_gcm_precompute_aesni)
+-	_aes_gcm_precompute
+-SYM_FUNC_END(aes_gcm_precompute_aesni)
+-SYM_FUNC_START(aes_gcm_aad_update_aesni)
+-	_aes_gcm_aad_update
+-SYM_FUNC_END(aes_gcm_aad_update_aesni)
+ SYM_FUNC_START(aes_gcm_enc_update_aesni)
+ 	_aes_gcm_update	1
+ SYM_FUNC_END(aes_gcm_enc_update_aesni)
+@@ -1109,12 +1003,6 @@ SYM_FUNC_START(aes_gcm_dec_final_aesni)
+ SYM_FUNC_END(aes_gcm_dec_final_aesni)
+ 
+ .set	USE_AVX, 1
+-SYM_FUNC_START(aes_gcm_precompute_aesni_avx)
+-	_aes_gcm_precompute
+-SYM_FUNC_END(aes_gcm_precompute_aesni_avx)
+-SYM_FUNC_START(aes_gcm_aad_update_aesni_avx)
+-	_aes_gcm_aad_update
+-SYM_FUNC_END(aes_gcm_aad_update_aesni_avx)
+ SYM_FUNC_START(aes_gcm_enc_update_aesni_avx)
+ 	_aes_gcm_update	1
+ SYM_FUNC_END(aes_gcm_enc_update_aesni_avx)
+diff --git a/lib/crypto/x86/aes.h b/lib/crypto/x86/aes.h
+index 01af1a522b429..72222c2895a4f 100644
+--- a/lib/crypto/x86/aes.h
++++ b/lib/crypto/x86/aes.h
+@@ -6,8 +6,10 @@
+  */
+ 
+ #include <asm/fpu/api.h>
++#include "gf128hash-cpu.h"
+ 
+ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_aesni);
++static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_aesni_pclmul);
+ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_aesni_avx);
+ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_vaes_avx2);
+ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_vaes_avx512);
+@@ -406,35 +408,269 @@ static bool aes_xts_decrypt_arch(u8 *dst, const u8 *src, size_t len,
  }
+ #endif /* CONFIG_CRYPTO_LIB_AES_XTS */
  
-+static inline bool gf128hash_use_vpclmul_avx512(void)
-+{
-+	return gf128hash_use_vpclmul_avx2() &&
-+	       cpu_feature_enabled(X86_FEATURE_AVX512BW) &&
-+	       cpu_feature_enabled(X86_FEATURE_AVX512VL) &&
-+	       cpu_feature_enabled(X86_FEATURE_BMI2) &&
-+	       !cpu_feature_enabled(X86_FEATURE_PREFER_YMM);
-+}
-+
- #endif /* _LIB_CRYPTO_X86_GF128HASH_CPU_H */
-diff --git a/lib/crypto/x86/gf128hash-pclmul.S b/lib/crypto/x86/gf128hash-pclmul.S
-index 7bb0a25b9df02..5814a6aa1f1ce 100644
---- a/lib/crypto/x86/gf128hash-pclmul.S
-+++ b/lib/crypto/x86/gf128hash-pclmul.S
-@@ -187,10 +187,10 @@
- // Offsets in struct gf128hash_key_x86, using the 8-power non-permuted layout.
- // h_powers[0..7] holds H^8..H^1, h_powers_xored[i] holds the XOR of the two
- // 64-bit halves of h_powers[i], and h_times_xm64 holds H^1 * x^-64 mod G(x).
--#define OFFSETOF_H_POWERS	0
--#define OFFSETOFEND_H_POWERS	128
--#define OFFSETOF_H_POWERS_XORED	128
--#define OFFSETOF_H_TIMES_XM64	192
-+#define OFFSETOF_H_POWERS_XORED	0
-+#define OFFSETOF_H_POWERS	128
-+#define OFFSETOFEND_H_POWERS	256
-+#define OFFSETOF_H_TIMES_XM64	304
- 
- .text
- 
-diff --git a/lib/crypto/x86/gf128hash-vpclmul-avx2.S b/lib/crypto/x86/gf128hash-vpclmul-avx2.S
-index 9c38148445aa3..57585f54a8f64 100644
---- a/lib/crypto/x86/gf128hash-vpclmul-avx2.S
-+++ b/lib/crypto/x86/gf128hash-vpclmul-avx2.S
-@@ -116,10 +116,10 @@
- // h_powers[0..7] holds H^8..H^1, h_powers_xored[0..7] holds the XORs of the two
- // 64-bit halves of H^8, H^6, H^7, H^5, H^4, H^2, H^3, H^1 (in that order), and
- // h_times_xm64 holds H^1 * x^-64 mod G(x).
--#define OFFSETOF_H_POWERS	0
--#define OFFSETOFEND_H_POWERS	128
--#define OFFSETOF_H_POWERS_XORED	128
--#define OFFSETOF_H_TIMES_XM64	192
-+#define OFFSETOF_H_POWERS_XORED	0
-+#define OFFSETOF_H_POWERS	128
-+#define OFFSETOFEND_H_POWERS	256
-+#define OFFSETOF_H_TIMES_XM64	304
- 
- .text
- 
-diff --git a/lib/crypto/x86/gf128hash-vpclmul-avx512.S b/lib/crypto/x86/gf128hash-vpclmul-avx512.S
-new file mode 100644
-index 0000000000000..af7c2d05ff989
---- /dev/null
-+++ b/lib/crypto/x86/gf128hash-vpclmul-avx512.S
-@@ -0,0 +1,516 @@
-+/* SPDX-License-Identifier: Apache-2.0 OR BSD-2-Clause */
-+//
-+// Accelerated GHASH and POLYVAL implementation with VPCLMULQDQ and AVX512
-+//
-+// Copyright 2024 Google LLC
-+//
-+// Author: Eric Biggers <ebiggers@google.com>
-+//
-+//------------------------------------------------------------------------------
-+//
-+// This file is dual-licensed, meaning that you can use it under your choice of
-+// either of the following two licenses:
-+//
-+// Licensed under the Apache License 2.0 (the "License").  You may obtain a copy
-+// of the License at
-+//
-+//	http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+//
-+// or
-+//
-+// Redistribution and use in source and binary forms, with or without
-+// modification, are permitted provided that the following conditions are met:
-+//
-+// 1. Redistributions of source code must retain the above copyright notice,
-+//    this list of conditions and the following disclaimer.
-+//
-+// 2. Redistributions in binary form must reproduce the above copyright
-+//    notice, this list of conditions and the following disclaimer in the
-+//    documentation and/or other materials provided with the distribution.
-+//
-+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
-+// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
-+// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
-+// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
-+// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
-+// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
-+// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
-+// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
-+// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-+// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-+// POSSIBILITY OF SUCH DAMAGE.
-+//
-+//------------------------------------------------------------------------------
-+//
-+// This file implements GHASH and POLYVAL using the VPCLMULQDQ instruction on
-+// 512-bit vectors (zmm registers), each holding four 128-bit blocks.  It also
-+// requires AVX512BW (for vmovdqu8, 512-bit vpshufb, and kmovq), AVX512VL (for
-+// EVEX-coded instructions such as vpternlogd on xmm and ymm registers), and
-+// BMI2 (for bzhi).  The math is documented in gf128hash-pclmul.S.  The design
-+// is similar to gf128hash-vpclmul-avx2.S, with the following differences:
-+//
-+// - The main loop processes 16 blocks per stride, as 4 vectors.  Lanes 0..3 of
-+//   each vector hold 4 consecutive blocks in order, so the data vectors are
-+//   multiplied by the key power vectors [H^16..H^13], [H^12..H^9], [H^8..H^5],
-+//   and [H^4..H^1] (written [lane 0..lane 3]), which stay in registers.  As in
-+//   the AVX2 code, the unreduced products are summed in each lane, all lanes
-+//   are reduced at once, and the reduced lanes are XOR'd together.
-+//
-+// - The main loop uses schoolbook multiplication rather than Karatsuba.  The
-+//   3-input XOR provided by vpternlogd ($0x96: dst ^= src1 ^ src2) helps
-+//   schoolbook more than Karatsuba, storing the XOR'd halves of all 16 key
-+//   powers for Karatsuba would add 128 bytes to struct gf128hash_key_x86, and
-+//   using schoolbook also matches aes-gcm-vaes-avx512.S (which shares the key
-+//   struct).  As in gf128hash-vpclmul-avx2.S, vectors 1..3 are processed before
-+//   vector 0 so the loop-carried dependency on the accumulator enters as late
-+//   as possible.
-+//
-+// - The key uses the 16-power layout of struct gf128hash_key_x86:
-+//   h_powers16[0..15] holds H^16..H^1 and is followed by 3 zeroized padding
-+//   blocks, and then h_times_xm64 (H^1 * x^-64 mod G(x)).  h_powers16[15] and
-+//   h_times_xm64 are at the same offsets as in the 8-power layout.  The padding
-+//   allows any remaining 1..15 blocks after the 16-block loop to be processed
-+//   in one masked loop (with a single deferred reduction at the end): on the
-+//   last vector (with 1 <= r <= 4 blocks), a zero-masked load avoids reading
-+//   past the end of the data, and an unmasked load reads [H^r..H^1, 0, ...].
-+//
-+// - The nblocks == 1 fast path uses only xmm registers (avoiding the overhead
-+//   of zmm registers and of vzeroupper) and uses key->h_times_xm64 so that only
-+//   one reduction step is needed, matching gf128hash-pclmul.S.
-+//
-+// - preparekey stores H^1 * x^-64 mod G(x) in key->h_times_xm64, squares H^1 to
-+//   get H^2, computes [H^4, H^3] by multiplying [H^2, H^1] by [H^2, H^2], and
-+//   then computes [H^8..H^5], [H^12..H^9], and [H^16..H^13] by repeatedly
-+//   multiplying by [H^4, H^4, H^4, H^4], precomputing x^-64 multiples so each
-+//   multiplication needs only one reduction step.
-+//
-+// - Only zmm0..zmm15 are used (never zmm16..zmm31), so vzeroupper resets all
-+//   dirty upper vector state (avoiding Hi16_ZMM XSAVE overhead) and 128/256-bit
-+//   operations can use shorter VEX encodings where applicable.
-+
-+#include <linux/linkage.h>
-+
-+.section .rodata
-+.p2align 4
-+
-+	// vpshufb mask that reverses the order of the bytes in a 16-byte block
-+.Lbswap_mask:
-+	.octa	0x000102030405060708090a0b0c0d0e0f
-+
-+	// Mask for multiplying by x mod G(x): G(x) - x^128 = x^127 + x^126 +
-+	// x^121 + 1 (bits 127, 126, 121, and 0), and bit 64 for the carry from
-+	// bit 63 that vpaddq doesn't propagate
-+.Lgfpoly_and_internal_carrybit:
-+	.octa	0xc2000000000000010000000000000001
-+
-+	// (G(x) - x^128 - 1) / x^64 = x^63 + x^62 + x^57, the constant used to
-+	// multiply by x^-64 mod G(x)
-+.Lgfpoly:
-+	.quad	0xc200000000000000
-+
-+// Offsets in struct gf128hash_key_x86, using the 16-power layout.
-+// h_powers16[0..15] holds H^16..H^1, followed by 3 zeroized padding blocks at
-+// OFFSETOFEND_H_POWERS, and then h_times_xm64 (H^1 * x^-64 mod G(x)).
-+#define OFFSETOF_H_POWERS	0
-+#define OFFSETOFEND_H_POWERS	256
-+#define OFFSETOF_H_TIMES_XM64	304
-+
-+.text
-+
-+// Set each 128-bit lane of \dst to dot(lane of \a, lane of \b), given
-+// \a_times_xm64 = \a * x^-64 mod G(x) in each lane (see gf128hash-pclmul.S for
-+// the math).  Works on xmm, ymm, and zmm registers.  \dst may alias \a,
-+// \a_times_xm64, or \b.  \gfpoly must contain .Lgfpoly in the low qword of each
-+// lane.  Clobbers \t0 and \t1.  \gfpoly, \t0, and \t1 must be distinct from
-+// each other and from the other operands.
-+.macro	_gf128hash_mul	a, a_times_xm64, b, dst, gfpoly, t0, t1
-+	vpclmulqdq	$0x01, \a, \b, \t0		// a_L * b_H
-+	vpclmulqdq	$0x00, \a_times_xm64, \b, \t1	// (a*x^-64)_L * b_L
-+	vpxord		\t1, \t0, \t0			// MI
-+	vpclmulqdq	$0x11, \a, \b, \t1		// a_H * b_H
-+	vpclmulqdq	$0x10, \a_times_xm64, \b, \dst	// (a*x^-64)_H * b_L
-+	vpxord		\t1, \dst, \dst			// HI
-+	vpclmulqdq	$0x00, \gfpoly, \t0, \t1	// MI_L*(x^63+x^62+x^57)
-+	vpshufd		$0x4e, \t0, \t0			// MI_H + MI_L * x^64
-+	vpternlogd	$0x96, \t1, \t0, \dst		// Fold MI into HI
-+.endm
-+
-+// Like _gf128hash_mul, but compute dot(\a, \a) in each 128-bit lane.  In
-+// GF(2)[x], the cross terms cancel: (a_L + a_H * x^64)^2 = (a_L)^2 +
-+// (a_H)^2 * x^128.  So only 2 vpclmulqdq are needed for the product, and the
-+// initial MI is 0, so the first reduction step sets MI = LO * x^-64.  \dst may
-+// alias \a.  Clobbers \t0 and \t1.  \gfpoly, \t0, and \t1 must be distinct from
-+// each other and from \a and \dst.
-+.macro	_gf128hash_square	a, dst, gfpoly, t0, t1
-+	vpclmulqdq	$0x00, \a, \a, \t0		// LO = (a_L)^2
-+	vpclmulqdq	$0x11, \a, \a, \dst		// HI = (a_H)^2
-+	vpclmulqdq	$0x00, \gfpoly, \t0, \t1	// LO_L*(x^63+x^62+x^57)
-+	vpshufd		$0x4e, \t0, \t0			// LO_H + LO_L * x^64
-+	vpxord		\t0, \t1, \t1			// MI = LO * x^-64
-+	vpclmulqdq	$0x00, \gfpoly, \t1, \t0	// MI_L*(x^63+x^62+x^57)
-+	vpshufd		$0x4e, \t1, \t1			// MI_H + MI_L * x^64
-+	vpternlogd	$0x96, \t0, \t1, \dst		// Fold MI into HI
-+.endm
-+
-+// Reduce the 256-bit products LO + MI * x^64 + HI * x^128 given in each 128-bit
-+// lane of \lo, \mi, and \hi: multiply them by x^-128 mod G(x) and store the
-+// 128-bit results in \hi.  This is done in two steps, MI += LO * x^-64 then
-+// HI += MI * x^-64.  Works on xmm, ymm, and zmm registers.  \gfpoly must
-+// contain .Lgfpoly in the low qword of each lane.  Clobbers \lo, \mi, and \tmp.
-+// All operands must be distinct registers.
-+.macro	_gf128hash_reduce	lo, mi, hi, gfpoly, tmp
-+	vpclmulqdq	$0x00, \gfpoly, \lo, \tmp	// LO_L*(x^63+x^62+x^57)
-+	vpshufd		$0x4e, \lo, \lo			// LO_H + LO_L * x^64
-+	vpternlogd	$0x96, \tmp, \lo, \mi		// Fold LO into MI
-+	vpclmulqdq	$0x00, \gfpoly, \mi, \tmp	// MI_L*(x^63+x^62+x^57)
-+	vpshufd		$0x4e, \mi, \mi			// MI_H + MI_L * x^64
-+	vpternlogd	$0x96, \tmp, \mi, \hi		// Fold MI into HI
-+.endm
-+
-+// void {ghash,polyval}_preparekey_vpclmul_avx512(struct gf128hash_key_x86 *key,
-+//						  const u8 raw_key[16]);
-+//
-+// Given the raw GHASH key (\is_ghash=1) or POLYVAL key (\is_ghash=0), set:
-+// - key->h_powers16[0..15] to H^16..H^1 in POLYVAL format
-+// - key->padding[0..2] to zero
-+// - key->h_times_xm64 to H^1 * x^-64 mod G(x)
-+.macro	_gf128hash_preparekey	is_ghash
-+	.set	KEY,		%rdi
-+	.set	RAW_KEY,	%rsi
-+	.set	POWERS_PTR,	%rdx
-+	// %eax is used as a loop counter.
-+	.set	TMP0,		%zmm0
-+	.set	TMP0_YMM,	%ymm0
-+	.set	TMP0_XMM,	%xmm0
-+	.set	TMP1,		%zmm1
-+	.set	TMP1_YMM,	%ymm1
-+	.set	TMP1_XMM,	%xmm1
-+	.set	H_CUR,		%zmm2
-+	.set	H_CUR_YMM,	%ymm2
-+	.set	H_CUR_XMM,	%xmm2
-+	.set	H_INC,		%zmm3
-+	.set	H_INC_YMM,	%ymm3
-+	.set	H_INC_XMM,	%xmm3
-+	.set	H_INC_XM64,	%zmm4
-+	.set	H_INC_XM64_YMM,	%ymm4
-+	.set	H_INC_XM64_XMM,	%xmm4
-+	.set	GFPOLY,		%zmm5
-+	.set	GFPOLY_YMM,	%ymm5
-+	.set	GFPOLY_XMM,	%xmm5
-+
-+	vmovdqu		(RAW_KEY), H_CUR_XMM
-+.if \is_ghash
-+	// Convert the GHASH key to POLYVAL format: byte-reverse it, then
-+	// multiply it by x mod G(x).  See gf128hash-pclmul.S for details.  Here
-+	// vpternlogd $0x78 does the AND and XOR: dst ^= src1 & src2.
-+	vpshufb		.Lbswap_mask(%rip), H_CUR_XMM, H_CUR_XMM
-+	vpshufd		$0xd3, H_CUR_XMM, TMP0_XMM
-+	vpsrad		$31, TMP0_XMM, TMP0_XMM
-+	vpaddq		H_CUR_XMM, H_CUR_XMM, H_CUR_XMM
-+	vpternlogd	$0x78, .Lgfpoly_and_internal_carrybit(%rip), \
-+			TMP0_XMM, H_CUR_XMM
-+.endif
-+
-+	// Point POWERS_PTR to h_powers16[12], and zeroize the 3 padding blocks
-+	// (addressed via POWERS_PTR for compact disp8 encoding).
-+	lea		OFFSETOFEND_H_POWERS-64(KEY), POWERS_PTR
-+	vpxor		TMP0_XMM, TMP0_XMM, TMP0_XMM
-+	vmovdqu		TMP0_YMM, 64(POWERS_PTR)	// padding[0..1]
-+	vmovdqu		TMP0_XMM, 64+32(POWERS_PTR)	// padding[2]
-+
-+	vpbroadcastq	.Lgfpoly(%rip), GFPOLY
-+
-+	// Compute and store H^1 * x^-64 mod G(x) in h_times_xm64.
-+	vpclmulqdq	$0x00, GFPOLY_XMM, H_CUR_XMM, TMP1_XMM
-+	vpshufd		$0x4e, H_CUR_XMM, TMP0_XMM
-+	vpxor		TMP0_XMM, TMP1_XMM, TMP1_XMM
-+	vmovdqu		TMP1_XMM, OFFSETOF_H_TIMES_XM64(KEY)
-+
-+	// Square H^1 to get H^2, and compute H^2 * x^-64 mod G(x).
-+	_gf128hash_square H_CUR_XMM, H_INC_XMM, GFPOLY_XMM, TMP0_XMM, TMP1_XMM
-+	vpclmulqdq	$0x00, GFPOLY_XMM, H_INC_XMM, H_INC_XM64_XMM
-+	vpshufd		$0x4e, H_INC_XMM, TMP0_XMM
-+	vpxor		TMP0_XMM, H_INC_XM64_XMM, H_INC_XM64_XMM
-+
-+	// Create H_CUR_YMM = [H^2, H^1], H_INC_YMM = [H^2, H^2], and
-+	// H_INC_XM64_YMM = [H^2 * x^-64, H^2 * x^-64].
-+	vinserti128	$1, H_CUR_XMM, H_INC_YMM, H_CUR_YMM
-+	vinserti128	$1, H_INC_XMM, H_INC_YMM, H_INC_YMM
-+	vinserti128	$1, H_INC_XM64_XMM, H_INC_XM64_YMM, H_INC_XM64_YMM
-+
-+	// Compute H_INC_YMM = [H^4, H^3], then create
-+	// H_CUR = [H^4, H^3, H^2, H^1], H_INC = [H^4, H^4, H^4, H^4], and
-+	// H_INC_XM64 = [H^4 * x^-64, ...].
-+	_gf128hash_mul	H_INC_YMM, H_INC_XM64_YMM, H_CUR_YMM, H_INC_YMM, \
-+			GFPOLY_YMM, TMP0_YMM, TMP1_YMM
-+	vinserti64x4	$1, H_CUR_YMM, H_INC, H_CUR
-+	vshufi64x2	$0, H_INC, H_INC, H_INC
-+	vpclmulqdq	$0x00, GFPOLY, H_INC, H_INC_XM64
-+	vpshufd		$0x4e, H_INC, TMP0
-+	vpxord		TMP0, H_INC_XM64, H_INC_XM64
-+
-+	// Store [H^4, H^3, H^2, H^1] in h_powers16[12..15].
-+	vmovdqu8	H_CUR, (POWERS_PTR)
-+
-+	// Compute [H^8..H^5], [H^12..H^9], and [H^16..H^13], and store them in
-+	// h_powers16[8..11], [4..7], and [0..3] respectively.
-+	mov		$3, %eax
-+.Lpreparekey_next\@:
-+	sub		$64, POWERS_PTR
-+	_gf128hash_mul	H_INC, H_INC_XM64, H_CUR, H_CUR, GFPOLY, TMP0, TMP1
-+	vmovdqu8	H_CUR, (POWERS_PTR)
-+	dec		%eax
-+	jnz		.Lpreparekey_next\@
-+
-+	vzeroupper
-+	RET
-+.endm
-+
-+// XOR together the four 128-bit lanes of \src (whose low lane is \src_xmm), and
-+// store the result in \dst_xmm.  Writing \dst_xmm zeroes the upper lanes of the
-+// corresponding zmm register.  \dst_xmm may alias \src_xmm; \t0_xmm, \t1_xmm,
-+// and \t2_xmm are temporaries and must be distinct from each other and from
-+// \src_xmm and \dst_xmm.  \src_xmm, \dst_xmm, and \t0_xmm must be in
-+// %xmm0..%xmm15 (for VEX-encoded vpxor).
-+.macro	_horizontal_xor	src, src_xmm, dst_xmm, t0_xmm, t1_xmm, t2_xmm
-+	vextracti32x4	$1, \src, \t0_xmm
-+	vextracti32x4	$2, \src, \t1_xmm
-+	vextracti32x4	$3, \src, \t2_xmm
-+	vpxor		\t0_xmm, \src_xmm, \dst_xmm
-+	vpternlogd	$0x96, \t1_xmm, \t2_xmm, \dst_xmm
-+.endm
-+
-+// Update ACC with 16 blocks (four 64-byte vectors) of data from DATA, using
-+// aggregated schoolbook multiplication.  ACC must hold the accumulator in lane
-+// 0 and zero in lanes 1..3, and this property is preserved.  After
-+// byte-reversing (if \bswap_data=1) and adding ACC to DATA0, the products are
-+// summed per lane for i = 0..3 as:
-+//
-+//	LO = sum LO_i,            where LO_i  = (H_POW{4-i})_L * (DATAi)_L
-+//	MI = sum (MI_ia + MI_ib), where MI_ia = (H_POW{4-i})_L * (DATAi)_H and
-+//					MI_ib = (H_POW{4-i})_H * (DATAi)_L
-+//	HI = sum HI_i,            where HI_i  = (H_POW{4-i})_H * (DATAi)_H
-+//
-+// Vectors 1..3 are processed before vector 0 so that the loop-carried
-+// dependency on ACC enters as late as possible.
-+.macro	_gf128hash_4x	bswap_data
-+	vmovdqu8	1*64(DATA), DATA1
-+	vmovdqu8	2*64(DATA), DATA2
-+	vmovdqu8	3*64(DATA), DATA3
-+	vmovdqu8	0*64(DATA), DATA0
-+.if \bswap_data
-+	vpshufb		BSWAP_MASK, DATA1, DATA1
-+	vpshufb		BSWAP_MASK, DATA2, DATA2
-+	vpshufb		BSWAP_MASK, DATA3, DATA3
-+	vpshufb		BSWAP_MASK, DATA0, DATA0
-+.endif
-+
-+	// Vectors 1..3: [M_4..M_7] * [H^12..H^9], [M_8..M_11] * [H^8..H^5], and
-+	// [M_12..M_15] * [H^4..H^1].  Initialize (LO, MI, HI) with their sum.
-+	vpclmulqdq	$0x00, H_POW3, DATA1, LO	// LO_1
-+	vpclmulqdq	$0x00, H_POW2, DATA2, TMP0	// LO_2
-+	vpclmulqdq	$0x00, H_POW1, DATA3, TMP1	// LO_3
-+	vpternlogd	$0x96, TMP1, TMP0, LO		// sum(LO_{1..3})
-+
-+	vpclmulqdq	$0x01, H_POW3, DATA1, MI	// MI_1a
-+	vpclmulqdq	$0x01, H_POW2, DATA2, TMP0	// MI_2a
-+	vpclmulqdq	$0x01, H_POW1, DATA3, TMP1	// MI_3a
-+	vpternlogd	$0x96, TMP1, TMP0, MI		// sum(MI_{1..3}a)
-+	vpclmulqdq	$0x10, H_POW3, DATA1, TMP0	// MI_1b
-+	vpclmulqdq	$0x10, H_POW2, DATA2, TMP1	// MI_2b
-+	vpternlogd	$0x96, TMP1, TMP0, MI		// + MI_1b + MI_2b
-+	vpclmulqdq	$0x10, H_POW1, DATA3, TMP0	// MI_3b
-+	vpxord		TMP0, MI, MI			// sum(MI_{1..3}{a,b})
-+
-+	vpclmulqdq	$0x11, H_POW3, DATA1, HI	// HI_1
-+	vpclmulqdq	$0x11, H_POW2, DATA2, DATA2	// HI_2
-+	vpclmulqdq	$0x11, H_POW1, DATA3, DATA3	// HI_3
-+	vpternlogd	$0x96, DATA3, DATA2, HI		// sum(HI_{1..3})
-+
-+	// Vector 0: [M_0 + ACC, M_1..M_3] * [H^16..H^13].  Add to (LO, MI, HI),
-+	// then reduce all 4 lanes and XOR them together into ACC_XMM.  Writing
-+	// ACC_XMM zeroes lanes 1..3 of ACC.
-+	vpxord		ACC, DATA0, DATA0
-+	vpclmulqdq	$0x00, H_POW4, DATA0, TMP0	// LO_0
-+	vpclmulqdq	$0x01, H_POW4, DATA0, TMP1	// MI_0a
-+	vpclmulqdq	$0x10, H_POW4, DATA0, DATA2	// MI_0b
-+	vpclmulqdq	$0x11, H_POW4, DATA0, DATA0	// HI_0
-+	vpxord		TMP0, LO, LO		// LO = sum(LO_{0..3})
-+	vpternlogd	$0x96, DATA2, TMP1, MI	// MI = sum(MI_{0..3}{a,b})
-+	vpxord		DATA0, HI, HI		// HI = sum(HI_{0..3})
-+	_gf128hash_reduce LO, MI, HI, GFPOLY, TMP0
-+	_horizontal_xor	HI, HI_XMM, ACC_XMM, DATA0_XMM, DATA1_XMM, DATA2_XMM
-+.endm
-+
-+// void
-+// {ghash,polyval}_blocks_vpclmul_avx512(struct polyval_elem *acc,
-+//					 const struct gf128hash_key_x86 *key,
-+//					 const u8 *data, size_t nblocks);
-+//
-+// Update the POLYVAL-format accumulator @acc with @nblocks >= 1 full 16-byte
-+// blocks from @data.  If \bswap_data=1 (GHASH), each block is byte-reversed to
-+// convert it to POLYVAL format.
-+.macro	_gf128hash_blocks	bswap_data
-+	.set	ACC_PTR,	%rdi
-+	.set	KEY,		%rsi
-+	.set	DATA,		%rdx
-+	.set	NBLOCKS,	%rcx
-+	.set	NBYTES,		%rcx	// Reused as byte count in the tail loop
-+	.set	POWERS_PTR,	%rax
-+	.set	ALL_ONES,	%r8
-+
-+	// %r9 and %k1 are used as temporary registers.
-+	.set	DATA0,		%zmm0
-+	.set	DATA0_XMM,	%xmm0
-+	.set	DATA1,		%zmm1
-+	.set	DATA1_XMM,	%xmm1
-+	.set	DATA2,		%zmm2
-+	.set	DATA2_XMM,	%xmm2
-+	.set	DATA3,		%zmm3
-+	.set	DATA3_XMM,	%xmm3
-+	.set	BSWAP_MASK,	%zmm4
-+	.set	ACC,		%zmm5
-+	.set	ACC_XMM,	%xmm5
-+	.set	H_POW4,		%zmm6
-+	.set	H_POW3,		%zmm7
-+	.set	H_POW2,		%zmm8
-+	.set	H_POW1,		%zmm9
-+	.set	GFPOLY,		%zmm10
-+	.set	GFPOLY_XMM,	%xmm10
-+	.set	TMP0,		%zmm11
-+	.set	TMP1,		%zmm12
-+	.set	LO,		%zmm13
-+	.set	MI,		%zmm14
-+	.set	HI,		%zmm15
-+	.set	HI_XMM,		%xmm15
-+
-+	// Load the accumulator into lane 0 of ACC.  This zeroes lanes 1..3.
-+	vmovdqu		(ACC_PTR), ACC_XMM
-+
-+	// Handle nblocks == 1 specially, using only xmm registers.  This case
-+	// is common (e.g. for 1-block associated data, the incremental AES-GCM
-+	// lengths block, and the HCTR2 length and tweak blocks).
-+	cmp		$1, NBLOCKS
-+	jne		.Lblocks_more_than_1block\@
-+
-+	vmovq		.Lgfpoly(%rip), GFPOLY_XMM
-+	vmovdqu		(DATA), DATA0_XMM
-+.if \bswap_data
-+	vpshufb		.Lbswap_mask(%rip), DATA0_XMM, DATA0_XMM
-+.endif
-+	vpxor		DATA0_XMM, ACC_XMM, ACC_XMM
-+	vmovdqu		OFFSETOFEND_H_POWERS-16(KEY), DATA0_XMM	// H^1
-+	vmovdqu		OFFSETOF_H_TIMES_XM64(KEY), DATA1_XMM	// H^1 * x^-64
-+	_gf128hash_mul	DATA0_XMM, DATA1_XMM, ACC_XMM, ACC_XMM, GFPOLY_XMM, \
-+			DATA2_XMM, DATA3_XMM
-+	vmovdqu		ACC_XMM, (ACC_PTR)
-+	// No vzeroupper is needed since only xmm registers were used.
-+	RET
-+
-+.Lblocks_more_than_1block\@:
-+.if \bswap_data
-+	vbroadcasti32x4	.Lbswap_mask(%rip), BSWAP_MASK
-+.endif
-+	vpbroadcastq	.Lgfpoly(%rip), GFPOLY
-+
-+	// Process 16 blocks (256 bytes) at a time.
-+	sub		$16, NBLOCKS
-+	jb		.Lblocks_tail\@
-+	vmovdqu8	OFFSETOF_H_POWERS+0*64(KEY), H_POW4	// [H^16..H^13]
-+	vmovdqu8	OFFSETOF_H_POWERS+1*64(KEY), H_POW3	// [H^12..H^9]
-+	vmovdqu8	OFFSETOF_H_POWERS+2*64(KEY), H_POW2	// [H^8..H^5]
-+	vmovdqu8	OFFSETOF_H_POWERS+3*64(KEY), H_POW1	// [H^4..H^1]
-+.Lblocks_loop_4x\@:
-+	_gf128hash_4x	\bswap_data
-+	add		$256, DATA
-+	sub		$16, NBLOCKS
-+	jae		.Lblocks_loop_4x\@
-+
-+.Lblocks_tail\@:
-+	add		$16, NBLOCKS
-+	jz		.Lblocks_done\@
-+
-+	// 1 <= n = NBLOCKS <= 15 blocks remain.  Multiply them by H^n..H^1,
-+	// starting at h_powers16[16-n], using schoolbook multiplication.  Sum
-+	// the unreduced products across all remaining vectors, and reduce once
-+	// at the end.  After converting NBLOCKS to NBYTES (16*n <= 240 <= 255,
-+	// so it fits in bzhi's 8-bit index), on each iteration bzhi builds a
-+	// byte mask of all 1s if >= 64 bytes remain, or one bit per remaining
-+	// data byte otherwise.  When fewer than 4 blocks remain, the
-+	// zero-masked load doesn't access masked-out bytes, and the unmasked
-+	// key-power load extends into the zeroized padding blocks; unused lanes
-+	// of DATA0 are zero (vpshufb keeps them zero) and contribute 0.
-+	shl		$4, NBLOCKS			// NBYTES = 16*n
-+	mov		NBYTES, POWERS_PTR
-+	neg		POWERS_PTR
-+	lea		OFFSETOFEND_H_POWERS(KEY,POWERS_PTR), POWERS_PTR
-+	mov		$-1, ALL_ONES
-+
-+	// First vector (up to 4 blocks): XOR ACC into block 0 (lanes 1..3 of
-+	// ACC are zero) and initialize LO, MI, and HI.
-+	bzhi		NBYTES, ALL_ONES, %r9
-+	kmovq		%r9, %k1
-+	vmovdqu8	(DATA), DATA0{%k1}{z}
-+	vmovdqu8	(POWERS_PTR), H_POW1
-+.if \bswap_data
-+	vpshufb		BSWAP_MASK, DATA0, DATA0
-+.endif
-+	vpxord		ACC, DATA0, DATA0
-+	vpclmulqdq	$0x00, H_POW1, DATA0, LO
-+	vpclmulqdq	$0x01, H_POW1, DATA0, MI
-+	vpclmulqdq	$0x10, H_POW1, DATA0, TMP0
-+	vpclmulqdq	$0x11, H_POW1, DATA0, HI
-+	vpxord		TMP0, MI, MI
-+	sub		$64, NBYTES
-+	jle		.Lblocks_tail_reduce\@
-+
-+	// Remaining vectors (1..3 iterations).
-+.Lblocks_tail_loop\@:
-+	add		$64, DATA
-+	add		$64, POWERS_PTR
-+	bzhi		NBYTES, ALL_ONES, %r9
-+	kmovq		%r9, %k1
-+	vmovdqu8	(DATA), DATA0{%k1}{z}
-+	vmovdqu8	(POWERS_PTR), H_POW1
-+.if \bswap_data
-+	vpshufb		BSWAP_MASK, DATA0, DATA0
-+.endif
-+	vpclmulqdq	$0x00, H_POW1, DATA0, TMP0
-+	vpclmulqdq	$0x01, H_POW1, DATA0, TMP1
-+	vpclmulqdq	$0x10, H_POW1, DATA0, DATA2
-+	vpclmulqdq	$0x11, H_POW1, DATA0, DATA1
-+	vpxord		TMP0, LO, LO
-+	vpternlogd	$0x96, DATA2, TMP1, MI
-+	vpxord		DATA1, HI, HI
-+	sub		$64, NBYTES
-+	jg		.Lblocks_tail_loop\@
-+
-+.Lblocks_tail_reduce\@:
-+	// Reduce all 4 lanes, and XOR them together into ACC_XMM.
-+	_gf128hash_reduce LO, MI, HI, GFPOLY, TMP0
-+	_horizontal_xor	HI, HI_XMM, ACC_XMM, DATA0_XMM, DATA1_XMM, DATA2_XMM
-+
-+.Lblocks_done\@:
-+	vmovdqu		ACC_XMM, (ACC_PTR)
-+	vzeroupper
-+	RET
-+.endm
-+
-+SYM_FUNC_START(ghash_preparekey_vpclmul_avx512)
-+	_gf128hash_preparekey	1
-+SYM_FUNC_END(ghash_preparekey_vpclmul_avx512)
-+SYM_FUNC_START(polyval_preparekey_vpclmul_avx512)
-+	_gf128hash_preparekey	0
-+SYM_FUNC_END(polyval_preparekey_vpclmul_avx512)
-+SYM_FUNC_START(ghash_blocks_vpclmul_avx512)
-+	_gf128hash_blocks	1
-+SYM_FUNC_END(ghash_blocks_vpclmul_avx512)
-+SYM_FUNC_START(polyval_blocks_vpclmul_avx512)
-+	_gf128hash_blocks	0
-+SYM_FUNC_END(polyval_blocks_vpclmul_avx512)
-diff --git a/lib/crypto/x86/gf128hash.h b/lib/crypto/x86/gf128hash.h
-index 4470be6dfea2d..9fb826d62e829 100644
---- a/lib/crypto/x86/gf128hash.h
-+++ b/lib/crypto/x86/gf128hash.h
-@@ -8,18 +8,24 @@
- #include "gf128hash-cpu.h"
- 
- #define NUM_H_POWERS 8
-+#define NUM_H_POWERS_AVX512 16
- 
- /* The assembly code assumes the following offsets. */
- static_assert(sizeof_field(struct gf128hash_key_x86, h_powers) ==
- 	      NUM_H_POWERS * sizeof(struct polyval_elem));
--static_assert(offsetof(struct gf128hash_key_x86, h_powers) == 0);
--static_assert(offsetof(struct gf128hash_key_x86, h_powers_xored) == 128);
--static_assert(offsetof(struct gf128hash_key_x86, h_times_xm64) == 192);
--static_assert(sizeof(struct gf128hash_key_x86) == 208);
-+static_assert(sizeof_field(struct gf128hash_key_x86, h_powers16) ==
-+	      NUM_H_POWERS_AVX512 * sizeof(struct polyval_elem));
++#if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_GCM) && IS_ENABLED(CONFIG_X86_64)
++/* The assembly code assumes the following offsets. */
 +static_assert(offsetof(struct gf128hash_key_x86, h_powers_xored) == 0);
 +static_assert(offsetof(struct gf128hash_key_x86, h_powers) == 128);
-+static_assert(offsetof(struct gf128hash_key_x86, h_powers16) == 0);
-+static_assert(offsetof(struct gf128hash_key_x86, padding) == 256);
 +static_assert(offsetof(struct gf128hash_key_x86, h_times_xm64) == 304);
-+static_assert(sizeof(struct gf128hash_key_x86) == 320);
- 
- static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_pclmul);
- static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_pclmul_avx);
- static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_vpclmul_avx2);
-+static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_vpclmul_avx512);
- 
- void gf128hash_mul_pclmul(struct polyval_elem *acc,
- 			  const struct gf128hash_key_x86 *key);
-@@ -32,12 +38,16 @@ void ghash_preparekey_pclmul_avx(struct gf128hash_key_x86 *key,
- 				 const u8 raw_key[GHASH_BLOCK_SIZE]);
- void ghash_preparekey_vpclmul_avx2(struct gf128hash_key_x86 *key,
- 				   const u8 raw_key[GHASH_BLOCK_SIZE]);
-+void ghash_preparekey_vpclmul_avx512(struct gf128hash_key_x86 *key,
-+				     const u8 raw_key[GHASH_BLOCK_SIZE]);
- void polyval_preparekey_pclmul(struct gf128hash_key_x86 *key,
- 			       const u8 raw_key[POLYVAL_BLOCK_SIZE]);
- void polyval_preparekey_pclmul_avx(struct gf128hash_key_x86 *key,
- 				   const u8 raw_key[POLYVAL_BLOCK_SIZE]);
- void polyval_preparekey_vpclmul_avx2(struct gf128hash_key_x86 *key,
- 				     const u8 raw_key[POLYVAL_BLOCK_SIZE]);
-+void polyval_preparekey_vpclmul_avx512(struct gf128hash_key_x86 *key,
-+				       const u8 raw_key[POLYVAL_BLOCK_SIZE]);
- 
- void ghash_blocks_pclmul(struct polyval_elem *acc,
- 			 const struct gf128hash_key_x86 *key, const u8 *data,
-@@ -48,6 +58,9 @@ void ghash_blocks_pclmul_avx(struct polyval_elem *acc,
- void ghash_blocks_vpclmul_avx2(struct polyval_elem *acc,
- 			       const struct gf128hash_key_x86 *key,
- 			       const u8 *data, size_t nblocks);
-+void ghash_blocks_vpclmul_avx512(struct polyval_elem *acc,
-+				 const struct gf128hash_key_x86 *key,
-+				 const u8 *data, size_t nblocks);
- void polyval_blocks_pclmul(struct polyval_elem *acc,
- 			   const struct gf128hash_key_x86 *key, const u8 *data,
- 			   size_t nblocks);
-@@ -57,6 +70,9 @@ void polyval_blocks_pclmul_avx(struct polyval_elem *acc,
- void polyval_blocks_vpclmul_avx2(struct polyval_elem *acc,
- 				 const struct gf128hash_key_x86 *key,
- 				 const u8 *data, size_t nblocks);
-+void polyval_blocks_vpclmul_avx512(struct polyval_elem *acc,
-+				   const struct gf128hash_key_x86 *key,
-+				   const u8 *data, size_t nblocks);
- 
- static __always_inline void
- __gf128hash_mul_x86_fpu(struct polyval_elem *acc,
-@@ -73,7 +89,9 @@ __ghash_blocks_x86_fpu(struct polyval_elem *acc,
- 		       const struct gf128hash_key_x86 *key, const u8 *data,
- 		       size_t nblocks)
- {
--	if (static_branch_likely(&have_vpclmul_avx2))
-+	if (static_branch_likely(&have_vpclmul_avx512))
-+		ghash_blocks_vpclmul_avx512(acc, key, data, nblocks);
-+	else if (static_branch_likely(&have_vpclmul_avx2))
- 		ghash_blocks_vpclmul_avx2(acc, key, data, nblocks);
- 	else if (static_branch_likely(&have_pclmul_avx))
- 		ghash_blocks_pclmul_avx(acc, key, data, nblocks);
-@@ -101,6 +119,14 @@ gf128hash_preparekey_x86(struct gf128hash_key_x86 *key, const u8 raw_key[16],
- {
- 	if (static_branch_likely(&have_pclmul) && likely(irq_fpu_usable())) {
- 		kernel_fpu_begin_mask(0);
-+		if (static_branch_likely(&have_vpclmul_avx512)) {
-+			if (is_ghash)
-+				ghash_preparekey_vpclmul_avx512(key, raw_key);
-+			else
-+				polyval_preparekey_vpclmul_avx512(key, raw_key);
-+			kernel_fpu_end();
-+			return;
-+		}
- 		if (static_branch_likely(&have_vpclmul_avx2)) {
- 			if (is_ghash)
- 				ghash_preparekey_vpclmul_avx2(key, raw_key);
-@@ -118,6 +144,8 @@ gf128hash_preparekey_x86(struct gf128hash_key_x86 *key, const u8 raw_key[16],
- 				polyval_preparekey_pclmul(key, raw_key);
- 		}
- 		kernel_fpu_end();
-+		memset(key->unused, 0, sizeof(key->unused));
-+		memset(key->padding, 0, sizeof(key->padding));
- 		return;
- 	}
- 	if (is_ghash)
-@@ -125,11 +153,10 @@ gf128hash_preparekey_x86(struct gf128hash_key_x86 *key, const u8 raw_key[16],
- 	else
- 		memcpy(&key->h_powers[NUM_H_POWERS - 1], raw_key,
- 		       POLYVAL_BLOCK_SIZE);
--	for (int i = NUM_H_POWERS - 2; i >= 0; i--) {
--		key->h_powers[i] = key->h_powers[i + 1];
--		polyval_mul_generic(&key->h_powers[i],
--				    &key->h_powers[NUM_H_POWERS - 1]);
--	}
-+	static_assert(offsetof(struct gf128hash_key_x86,
-+			       h_powers[NUM_H_POWERS - 1]) ==
-+		      offsetof(struct gf128hash_key_x86,
-+			       h_powers16[NUM_H_POWERS_AVX512 - 1]));
- 	/*
- 	 * Decide which key layout to use.  This fallback code is reached when
- 	 * the static keys aren't set, which might be because
-@@ -137,17 +164,34 @@ gf128hash_preparekey_x86(struct gf128hash_key_x86 *key, const u8 raw_key[16],
- 	 * here so that keys prepared before gf128hash_mod_init() have the same
- 	 * layout as keys prepared afterwards.
- 	 */
--	if (gf128hash_use_vpclmul_avx2()) {
--		static const u8 indices[8] = { 0, 2, 1, 3, 4, 6, 5, 7 };
--
--		for (int i = 0; i < NUM_H_POWERS; i++)
--			key->h_powers_xored[i] = key->h_powers[indices[i]].lo ^
--						 key->h_powers[indices[i]].hi;
-+	if (gf128hash_use_vpclmul_avx512()) {
-+		for (int i = NUM_H_POWERS_AVX512 - 2; i >= 0; i--) {
-+			key->h_powers16[i] = key->h_powers16[i + 1];
-+			polyval_mul_generic(
-+				&key->h_powers16[i],
-+				&key->h_powers16[NUM_H_POWERS_AVX512 - 1]);
-+		}
- 	} else {
--		for (int i = 0; i < NUM_H_POWERS; i++)
--			key->h_powers_xored[i] = key->h_powers[i].lo ^
--						 key->h_powers[i].hi;
-+		for (int i = NUM_H_POWERS - 2; i >= 0; i--) {
-+			key->h_powers[i] = key->h_powers[i + 1];
-+			polyval_mul_generic(&key->h_powers[i],
-+					    &key->h_powers[NUM_H_POWERS - 1]);
-+		}
-+		if (gf128hash_use_vpclmul_avx2()) {
-+			static const u8 indices[8] = { 0, 2, 1, 3, 4, 6, 5, 7 };
++static_assert(offsetof(struct gf128hash_key_x86, h_powers[7]) == 240);
++static_assert(offsetof(struct aes_gcm_key, aes) == 0);
++static_assert(offsetof(struct aes_gcm_key, ghash) == 256);
++static_assert(offsetof(struct aes_gcm_key, authtag_len) == 576);
 +
-+			for (int i = 0; i < NUM_H_POWERS; i++)
-+				key->h_powers_xored[i] =
-+					key->h_powers[indices[i]].lo ^
-+					key->h_powers[indices[i]].hi;
++/*
++ * Limit the length of non-preemptible contexts.  AES-GCM is fast, so use 32 KiB
++ * as the limit rather than 4 KiB.  It must be a multiple of AES_BLOCK_SIZE.
++ */
++#define GCM_CHUNK_SIZE 32768
++
++void aes_gcm_enc_update_aesni(u8 *dst, const u8 *src, size_t len,
++			      struct polyval_elem *ghash_acc,
++			      const __be32 ctr32[4],
++			      const struct aes_gcm_key *key);
++void aes_gcm_dec_update_aesni(u8 *dst, const u8 *src, size_t len,
++			      struct polyval_elem *ghash_acc,
++			      const __be32 ctr32[4],
++			      const struct aes_gcm_key *key);
++void aes_gcm_enc_update_aesni_avx(u8 *dst, const u8 *src, size_t len,
++				  struct polyval_elem *ghash_acc,
++				  const __be32 ctr32[4],
++				  const struct aes_gcm_key *key);
++void aes_gcm_dec_update_aesni_avx(u8 *dst, const u8 *src, size_t len,
++				  struct polyval_elem *ghash_acc,
++				  const __be32 ctr32[4],
++				  const struct aes_gcm_key *key);
++
++void aes_gcm_enc_final_aesni(const struct aes_gcm_key *key, const u8 nonce[12],
++			     const struct polyval_elem *ghash_acc,
++			     u64 total_aadlen, u64 total_datalen, u8 *authtag);
++bool aes_gcm_dec_final_aesni(const struct aes_gcm_key *key, const u8 nonce[12],
++			     const struct polyval_elem *ghash_acc,
++			     u64 total_aadlen, u64 total_datalen,
++			     const u8 *authtag);
++void aes_gcm_enc_final_aesni_avx(const struct aes_gcm_key *key,
++				 const u8 nonce[12],
++				 const struct polyval_elem *ghash_acc,
++				 u64 total_aadlen, u64 total_datalen,
++				 u8 *authtag);
++bool aes_gcm_dec_final_aesni_avx(const struct aes_gcm_key *key,
++				 const u8 nonce[12],
++				 const struct polyval_elem *ghash_acc,
++				 u64 total_aadlen, u64 total_datalen,
++				 const u8 *authtag);
++
++/*
++ * En/decrypt and GHASH @len bytes inside an active FPU section.  @len must be
++ * nonzero.  @len is a multiple of AES_BLOCK_SIZE for incremental AES-GCM, or
++ * any length for one-shot AES-GCM.
++ */
++static __always_inline void
++aes_gcm_update_x86_fpu(u8 *dst, const u8 *src, size_t len,
++		       struct polyval_elem *ghash_acc, __be32 ctr32[4],
++		       const struct aes_gcm_key *key, bool enc)
++{
++	for (;;) {
++		size_t n = min(len, GCM_CHUNK_SIZE);
++
++		static_assert(GCM_CHUNK_SIZE % AES_BLOCK_SIZE == 0);
++
++		if (static_branch_likely(&have_aesni_avx)) {
++			if (enc)
++				aes_gcm_enc_update_aesni_avx(
++					dst, src, n, ghash_acc, ctr32, key);
++			else
++				aes_gcm_dec_update_aesni_avx(
++					dst, src, n, ghash_acc, ctr32, key);
 +		} else {
-+			for (int i = 0; i < NUM_H_POWERS; i++)
-+				key->h_powers_xored[i] = key->h_powers[i].lo ^
-+							 key->h_powers[i].hi;
++			if (enc)
++				aes_gcm_enc_update_aesni(dst, src, n, ghash_acc,
++							 ctr32, key);
++			else
++				aes_gcm_dec_update_aesni(dst, src, n, ghash_acc,
++							 ctr32, key);
 +		}
-+		memset(key->unused, 0, sizeof(key->unused));
- 	}
-+	memset(key->padding, 0, sizeof(key->padding));
- 	polyval_mul_xm64_generic(&key->h_times_xm64,
- 				 &key->h_powers[NUM_H_POWERS - 1]);
- }
-@@ -207,6 +251,9 @@ gf128hash_blocks_x86(struct polyval_elem *acc,
- 			kernel_fpu_begin_mask(0);
- 			if (is_ghash)
- 				__ghash_blocks_x86_fpu(acc, key, data, n);
-+			else if (static_branch_likely(&have_vpclmul_avx512))
-+				polyval_blocks_vpclmul_avx512(acc, key, data,
-+							      n);
- 			else if (static_branch_likely(&have_vpclmul_avx2))
- 				polyval_blocks_vpclmul_avx2(acc, key, data, n);
- 			else if (static_branch_likely(&have_pclmul_avx))
-@@ -253,8 +300,11 @@ static void gf128hash_mod_init_arch(void)
++		len -= n;
++		if (likely(!len))
++			break;
++		kernel_fpu_end();
++		be32_add_cpu(&ctr32[3], GCM_CHUNK_SIZE / AES_BLOCK_SIZE);
++		dst += GCM_CHUNK_SIZE;
++		src += GCM_CHUNK_SIZE;
++		kernel_fpu_begin_mask(0);
++	}
++}
++
++/* len is always a positive multiple of AES_BLOCK_SIZE here. */
++static __always_inline bool
++aes_gcm_crypt_update_x86(u8 *dst, const u8 *src, size_t len,
++			 struct polyval_elem *ghash_acc, const __be32 ctr32[4],
++			 const struct aes_gcm_key *key, bool enc)
++{
++	__be32 ctr[4];
++
++	if (!static_branch_likely(&have_aesni_pclmul) ||
++	    static_branch_likely(&have_vaes_avx2) ||
++	    unlikely(!irq_fpu_usable()))
++		return false;
++
++	memcpy(ctr, ctr32, sizeof(ctr));
++	kernel_fpu_begin_mask(0);
++	aes_gcm_update_x86_fpu(dst, src, len, ghash_acc, ctr, key, enc);
++	kernel_fpu_end();
++	return true;
++}
++
++#define aes_gcm_encrypt_update_arch aes_gcm_encrypt_update_arch
++static bool aes_gcm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					struct polyval_elem *ghash_acc,
++					const __be32 ctr32[4],
++					const struct aes_gcm_key *key)
++{
++	return aes_gcm_crypt_update_x86(dst, src, len, ghash_acc, ctr32, key,
++					true);
++}
++
++#define aes_gcm_decrypt_update_arch aes_gcm_decrypt_update_arch
++static bool aes_gcm_decrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					struct polyval_elem *ghash_acc,
++					const __be32 ctr32[4],
++					const struct aes_gcm_key *key)
++{
++	return aes_gcm_crypt_update_x86(dst, src, len, ghash_acc, ctr32, key,
++					false);
++}
++
++static void aes_gcm_process_ad_x86(const struct aes_gcm_key *key,
++				   struct polyval_elem *ghash_acc, const u8 *ad,
++				   size_t ad_len)
++{
++	size_t nblocks = ad_len / GHASH_BLOCK_SIZE;
++	size_t ad_rem = ad_len % GHASH_BLOCK_SIZE;
++
++	while (nblocks) {
++		size_t n = min(nblocks, GCM_CHUNK_SIZE / GHASH_BLOCK_SIZE);
++
++		ghash_blocks_x86_fpu(ghash_acc, &key->ghash.k, ad, n);
++		ad += n * GHASH_BLOCK_SIZE;
++		nblocks -= n;
++		if (likely(!nblocks))
++			break;
++		kernel_fpu_end();
++		kernel_fpu_begin_mask(0);
++	}
++	if (ad_rem) {
++		for (size_t i = 0; i < ad_rem; i++)
++			ghash_acc->bytes[GHASH_BLOCK_SIZE - 1 - i] ^= ad[i];
++		gf128hash_mul_x86_fpu(ghash_acc, &key->ghash.k);
++	}
++}
++
++static __always_inline bool
++aes_gcm_crypt_x86(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
++		  const u8 *ad, size_t ad_len, const u8 nonce[12],
++		  const struct aes_gcm_key *key, bool enc, int *err)
++{
++	struct polyval_elem ghash_acc = {};
++	__be32 ctr32[4];
++
++	if (!static_branch_likely(&have_aesni_pclmul) ||
++	    static_branch_likely(&have_vaes_avx2) ||
++	    unlikely(!irq_fpu_usable()))
++		return false;
++
++	memcpy(ctr32, nonce, 12);
++	ctr32[3] = cpu_to_be32(2);
++
++	kernel_fpu_begin_mask(0);
++
++	if (ad_len)
++		aes_gcm_process_ad_x86(key, &ghash_acc, ad, ad_len);
++
++	if (likely(data_len))
++		aes_gcm_update_x86_fpu(dst, src, data_len, &ghash_acc, ctr32,
++				       key, enc);
++
++	if (enc) {
++		if (static_branch_likely(&have_aesni_avx))
++			aes_gcm_enc_final_aesni_avx(key, nonce, &ghash_acc,
++						    ad_len, data_len, authtag);
++		else
++			aes_gcm_enc_final_aesni(key, nonce, &ghash_acc, ad_len,
++						data_len, authtag);
++	} else {
++		bool valid;
++
++		if (static_branch_likely(&have_aesni_avx))
++			valid = aes_gcm_dec_final_aesni_avx(key, nonce,
++							    &ghash_acc, ad_len,
++							    data_len, authtag);
++		else
++			valid = aes_gcm_dec_final_aesni(key, nonce, &ghash_acc,
++							ad_len, data_len,
++							authtag);
++		*err = valid ? 0 : -EBADMSG;
++	}
++
++	kernel_fpu_end();
++	memzero_explicit(&ghash_acc, sizeof(ghash_acc));
++	return true;
++}
++
++#define aes_gcm_encrypt_arch aes_gcm_encrypt_arch
++static bool aes_gcm_encrypt_arch(u8 *dst, const u8 *src, size_t data_len,
++				 u8 *authtag, const u8 *ad, size_t ad_len,
++				 const u8 nonce[12],
++				 const struct aes_gcm_key *key)
++{
++	return aes_gcm_crypt_x86(dst, src, data_len, authtag, ad, ad_len, nonce,
++				 key, true, NULL);
++}
++
++#define aes_gcm_decrypt_arch aes_gcm_decrypt_arch
++static bool aes_gcm_decrypt_arch(u8 *dst, const u8 *src, size_t data_len,
++				 const u8 *authtag, const u8 *ad, size_t ad_len,
++				 const u8 nonce[12],
++				 const struct aes_gcm_key *key, int *err)
++{
++	return aes_gcm_crypt_x86(dst, src, data_len, (u8 *)authtag, ad, ad_len,
++				 nonce, key, false, err);
++}
++#endif /* CONFIG_CRYPTO_LIB_AES_GCM && CONFIG_X86_64 */
++
+ #define aes_mod_init_arch aes_mod_init_arch
+ static void aes_mod_init_arch(void)
+ {
+-	/* Everything below requires AES-NI. */
+-	if (!boot_cpu_has(X86_FEATURE_AES))
++	if (!cpu_feature_enabled(X86_FEATURE_AES))
+ 		return;
+-	static_branch_enable(&have_aesni);
  
- 	if (gf128hash_use_pclmul_avx()) {
- 		static_branch_enable(&have_pclmul_avx);
--		if (gf128hash_use_vpclmul_avx2())
+-	/* Everything below requires AVX and is also 64-bit only. */
+-	if (!boot_cpu_has(X86_FEATURE_AVX) || !IS_ENABLED(CONFIG_X86_64))
+-		return;
+-	static_branch_enable(&have_aesni_avx);
+-
+-	/*
+-	 * Everything below requires VAES, and also sometimes AVX2, VPCLMULQDQ,
+-	 * and PCLMULQDQ.  Use a single static key for all of them, since in
+-	 * practice every CPU with VAES also has the others.
+-	 */
+-	if (!boot_cpu_has(X86_FEATURE_VAES) ||
+-	    !boot_cpu_has(X86_FEATURE_AVX2) ||
+-	    !boot_cpu_has(X86_FEATURE_VPCLMULQDQ) ||
+-	    !boot_cpu_has(X86_FEATURE_PCLMULQDQ))
+-		return;
+-	static_branch_enable(&have_vaes_avx2);
++	/* All the AVX functions are 64-bit only. */
++	if (IS_ENABLED(CONFIG_X86_64) && cpu_feature_enabled(X86_FEATURE_AVX)) {
++		static_branch_enable(&have_aesni_avx);
+ 
+-	if (!boot_cpu_has(X86_FEATURE_AVX512BW) ||
+-	    !boot_cpu_has(X86_FEATURE_AVX512VL) ||
+-	    !boot_cpu_has(X86_FEATURE_BMI2) ||
+-	    boot_cpu_has(X86_FEATURE_PREFER_YMM))
+-		return;
+-	static_branch_enable(&have_vaes_avx512);
++		/*
++		 * The *_vaes_avx2 functions additionally require VAES,
++		 * VPCLMULQDQ, and AVX2.  (Not all actually need VPCLMULQDQ, but
++		 * every CPU with VAES has VPCLMULQDQ too.)
++		 *
++		 * The *_vaes_avx512 functions require all of that, plus
++		 * AVX512BW, AVX512VL, BMI2, and !PREFER_YMM.
++		 *
++		 * For AES-GCM, the *_vaes_avx2 and *_vaes_avx512 functions
++		 * assume the *_vpclmul_avx2 and *_vpclmul_avx512 ghash_key
++		 * layouts respectively.  The ghash_key layout is selected by
++		 * libgf128hash.  Therefore, use the gf128hash_*() predicates
++		 * (which check for all of these features including VAES) to
++		 * ensure the two modules match.
++		 */
 +		if (gf128hash_use_vpclmul_avx2()) {
- 			static_branch_enable(&have_vpclmul_avx2);
++			static_branch_enable(&have_vaes_avx2);
 +			if (gf128hash_use_vpclmul_avx512())
-+				static_branch_enable(&have_vpclmul_avx512);
++				static_branch_enable(&have_vaes_avx512);
 +		}
- 	}
- 	static_branch_enable(&have_pclmul);
++	}
++
++	if (gf128hash_use_pclmul() && cpu_feature_enabled(X86_FEATURE_XMM4_1))
++		static_branch_enable(&have_aesni_pclmul);
++
++	static_branch_enable(&have_aesni);
  }
+diff --git a/lib/crypto/x86/gf128hash-cpu.h b/lib/crypto/x86/gf128hash-cpu.h
+index ed7500e665d8d..bad0a5f653851 100644
+--- a/lib/crypto/x86/gf128hash-cpu.h
++++ b/lib/crypto/x86/gf128hash-cpu.h
+@@ -45,4 +45,10 @@ static inline bool gf128hash_use_vpclmul_avx512(void)
+ 	       !cpu_feature_enabled(X86_FEATURE_PREFER_YMM);
+ }
+ 
++void ghash_blocks_x86_fpu(struct polyval_elem *acc,
++			  const struct gf128hash_key_x86 *key, const u8 *data,
++			  size_t nblocks);
++void gf128hash_mul_x86_fpu(struct polyval_elem *acc,
++			   const struct gf128hash_key_x86 *key);
++
+ #endif /* _LIB_CRYPTO_X86_GF128HASH_CPU_H */
+diff --git a/lib/crypto/x86/gf128hash.h b/lib/crypto/x86/gf128hash.h
+index 9fb826d62e829..b97e52a80da1f 100644
+--- a/lib/crypto/x86/gf128hash.h
++++ b/lib/crypto/x86/gf128hash.h
+@@ -99,6 +99,29 @@ __ghash_blocks_x86_fpu(struct polyval_elem *acc,
+ 		ghash_blocks_pclmul(acc, key, data, nblocks);
+ }
+ 
++/*
++ * The following two functions are exported to libaes for the x86 one-shot
++ * AES-GCM code to efficiently process the associated data.  They assume that
++ * the caller is already in a kernel-mode FPU section and has already checked
++ * gf128hash_use_pclmul() (e.g., via a static_key).  They also assume that
++ * gf128hash_mod_init_arch() has run already, via the initcall ordering.
++ */
++
++void gf128hash_mul_x86_fpu(struct polyval_elem *acc,
++			   const struct gf128hash_key_x86 *key)
++{
++	__gf128hash_mul_x86_fpu(acc, key);
++}
++EXPORT_SYMBOL_FOR_MODULES(gf128hash_mul_x86_fpu, "libaes");
++
++void ghash_blocks_x86_fpu(struct polyval_elem *acc,
++			  const struct gf128hash_key_x86 *key, const u8 *data,
++			  size_t nblocks)
++{
++	__ghash_blocks_x86_fpu(acc, key, data, nblocks);
++}
++EXPORT_SYMBOL_FOR_MODULES(ghash_blocks_x86_fpu, "libaes");
++
+ /*
+  * Compute *out = *in * x^-64 mod G(x), where
+  * x^-64 = x^64 + x^63 + x^62 + x^57 (mod G(x)).
 -- 
 2.56.1
 
