@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937461;
-	b=phgdQ68ljfmR0/1ncaNtrs9RDivjBLlYR9noXgtDdsu6FEBDPJQv5RYvlH6dq04fJIbc
-	 mJajkdloHlITWolQcvbj6tuuNoH63MZcotz8ITdPAwUGGtEp5ynqxFT0XMgXxLjxEAD4f
-	 2F/HDA4Yzj6hxWbKnqE13XbQbMHlYeKW6onzbAbcV/zkCcr0f2GYG25wByUKkvvlMsI6a
-	 xdEICAFMyyt8IN9E3UPCgQMKsb0Ba3mDkZjgOs1eNIwwEoSJzmI+kgMN1dRcjr25IS6he
-	 hdU2Btc3YG91qy3ODN6GexS6xKEntLTlqiezZ/IowXDBnB+qJT1ea+hxr3VlIYMsqFA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937461;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OzUnRs+cg4uS5Kf1Q+ORMNmWFV1ELT+uEGO1pzLJDDw=;
-	b=hbZG42M/VdUNCRREwkjDUdEkqudp0VvQGWd0U+HAW7m7VwihL7ABG5Qf30sw1Yh6QGtr
-	 bQzwwFnCvW8U44psifCzEr75Ku23n48nJ3VKiSqebCkBxilAK3AGtmAoD5eIRIAtKkACr
-	 jj2UdpXRhHaM9dnmrG/E77QRvYJHRrV40/Jz+kHW7thnemn2LhOJlDKI356C/g6TBmHAC
-	 ivLDrAv8PMF1ZwDQY1fsv5IH1VPBBXM/mM4c9qj4Ag/aqTZTzXJB8xw4ddh9SKgOucSRI
-	 wNBZI/CuL59v8TczsmXSGH0pYL2xkQDAPbOG4J+Muhczxe+0qbLDO1lL34XfcNcxFww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxc85CVR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407F9606A31C
-	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 07:31:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qxc85CVR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937460;
-	b=PLOI5C8DYlNogEHc488PiOrIyLzbn3gHs8dSr6SwrWPPx0zcMpJGrXf5FjlcrCUkVFhM
-	 0Ud52Bl/r3ely1rVcr9cmSLjtJ5bP/h0F/61rvAUQ0Jsn/tMUz5RF60qABmCwah7hjo59
-	 LWRokkoaeq6L0Htkwz7Jsl5nzd+J8G4k9ds+giKePXA52AHFm61lYdC/3Z4GbqjcZkEpY
-	 e4er9TAU3C4UpnH3ShrqrIIqBZ36h8ihIL4zpB+UtlCLRIJpCOjA5f09tatAs6u0LpcIX
-	 uVH0NmVDdUb2JDfm7qxLwAztsANI4BAMz+syPb1PHpIYBOw6w2cAqQ2OBzFqiaU4vtg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937460;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=OzUnRs+cg4uS5Kf1Q+ORMNmWFV1ELT+uEGO1pzLJDDw=;
-	b=eWO0MwCX0WDhp8minNv3O77BfLnySt7d0290u8p3GxnzLbHmmOv2K5MrNcAEor50Ov5Y
-	 LSTbhSFp/4TvWAvmR/3B1TkVlvI6jaa0YfrZe+DqOdaZJfr+xi8/mDTLYSaMRY+G1Xo26
-	 DapMf42LyfSBsxAEtYqfocvmtCLkWqoyz16Qo5C2cUVwzGb5xY9rh1lZYXtHdu8xiEwRo
-	 zIJn8VkWota2yt6H99Gl7kwmDuSbLKtlKormjHi7JM/wKWQlQ3oy9oGxxVDcIkliO6OCD
-	 24bu5MWP7vOs9f9QKxS5rlw7+sO/3jGif2fHkqhA4P4jVm0/EnsRza39J78cKdoqhlA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795938003;
+	b=L3rTF0DNB523HG6YjneOyb+FEf+RQvimJ8Uk+Je++C9MdBLdfGJwyaS6R+6tjL5NLDJk
+	 Akj5jOMNgBjkkZrgr6w8C0rTZgT+6tm6fBELhdPBHRALn6gKA9j3XE2qT6CMa+UXdOG8K
+	 AO1KYOm+NID1/zxhC+Lo+DjQRanjrkOyo6ZxwE52XSIWfntWGZZoTa8LjexZU1exbks4y
+	 1VDqzM8GUoAeQ49ZwK6Aj7uiBkAnCmwss35sCGKYDGmTX5MeKf7VeZ9DBgngnb3S3+3KP
+	 AFVwHge0h+Y5eRb5Ytg8uJu9k6+2/i5pz1ggrQ0zScasADWrPSiciPkVHP7+pmTCKZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938003;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=hIQ3Aiet/nNaWCd/bK1kovFBLlzC3fbW3Nv4WPPG2FA=;
+	b=UGLvLh5rQ1ValBLGWMxMD9PNaqvKGHuGtW9hI3vB9dWm9Je9ChThLKL5Xksi6BBHbup2
+	 1+/6sg2Ye0Ijs0yBp5+43FO1gOTQjZRws/jpnZh/97l2AECs62IX9Hke+yGTjCsIQpKeP
+	 xDVYfwT96Ivm8qm+3uuDxrT4h4mDT7nbjRDzvyHuiJL7YO+K682EwOBlFjIMuqXcOURSS
+	 8TmUrNIWhdUMBN+KSFB8AAlNP9hzf+0aCU2oLhfy1wXA7ZgPvo5bXH1XbnGB20mNNmDLo
+	 jYy45LhaTXCI6TobgWW4VRn/t9D0rKZIpgsbaGDqpUdr0N+YWtEgID+vBXhkXRTG5AA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P805XXkv;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 973881F00899;
-	Sun, 29 Nov 2026 07:30:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937460;
-	bh=OzUnRs+cg4uS5Kf1Q+ORMNmWFV1ELT+uEGO1pzLJDDw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Qxc85CVRGgmydVPeHZJvx/lP9ryP+9HEK6tktxTIgCoRIh3A7IQqarYE+FYDn0xvV
-	 G1/6MaHo7Baw6a1cEg3Fd30c2dZ7rkEvf/iB2W9Iqy1syR5OvXU29zC0F7R0T3qq1g
-	 9E6HTWH3MSnD7VNpxqW0uzPwP0Np3asOyXQ6x69+adbtUh1qb8I6oOMzB3r98fjDAS
-	 4BJ/fxZK+rq5eRgGGW7SiGXuCKTQSbFltDmVFNyRD8uhNxG6x0SvrpHeetbdCf+sRW
-	 gUGF7tKvFP4FwIHcJLK+TmTD69ucCAEd1W68Ed5uJBHgZAhWwSvWIxP/aUpjLG0Rod
-	 fmK7dNxIH9KgQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2591C4E390;
-	Sun, 29 Nov 2026 07:30:55 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:30:49 +0400
-Subject: [PATCH] hwrng: cavium - Unregister the hwrng before unmapping the
- PF registers
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A5F606A31C
+	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 07:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A5F606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=P805XXkv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=hI
+	Q3Aiet/nNaWCd/bK1kovFBLlzC3fbW3Nv4WPPG2FA=; b=P805XXkvoMvUdbda+0
+	sImkpdFFpP93jT1W7QXm5s+1mXh75J3bJczJV/qP0Ragl9zlYn+jGMU1AIEWhdtZ
+	EEOn1IMCjFoppdhk4dw/Oej9pun/ZS9etxNlknVMJNDjQQCad7aqjCGeyptUJUJI
+	ifCmtZmNRzps4XxKD+VyPYE5A=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAXBzmZ1gtr4kPkLA--.36381S2;
+	Sun, 29 Nov 2026 15:39:07 +0800 (CST)
+From: Haoxiang Li <haoxiang_li2024@163.com>
+To: horia.geanta@nxp.com,
+	pankaj.gupta@nxp.com,
+	sahil.malhotra@nxp.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	leitao@debian.org
+Cc: linux-crypto@vger.kernel.org,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Subject: [PATCH] crypto: caam: Fix double free in caam_qi_init()
+Date: Sun, 29 Nov 2026 15:39:03 +0800
+Message-Id: <20261129073903.1614904-1-haoxiang_li2024@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,71 +65,46 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-d89-v1-1-256a5d97ba5c@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRIVKuIhatDsYC6SAScXfF8
- kv+9y4QCkwCdXJBoIOFlzlCpwl0o50HUuyjATMstcZKCa7Km0oVxhtnrMUsR4j1Gqjn83tq2t+
- yu4m67Z3DfT+uVemdawAAAA==
-X-Change-ID: 20261129-s2p-d89-48d8b8aa2032
-To: Olivia Mackall <olivia@selenic.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- Sunil Goutham <sgoutham@marvell.com>
-Cc: linux-crypto@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937454; l=1484;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=UYwdQCpXtYxErksuBol9+gCQD4kTeq2PUsY8Wtb6Vm0=;
- b=POwALCql0IeBX746iCAo3knvYt5dfD0ZG9IZrybNVVN/VmjH8/aNlzyvvU60jv4RXen5YxmSG
- 25PvMaiS297C/XGhUBJGrMF1MsLDYp979nYbzYIIFyoagskzEPYmGKM
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAXBzmZ1gtr4kPkLA--.36381S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKF4kKFWUKFWrCr43KFW3ZFb_yoWkCrc_CF
+	WS9F4xWF48Ww1DKr1UGr4YvrWava93KaykWr4ktF9xtr9Ikw4j9FnF9F43Ar109w4xCFn0
+	9FZFyr1fAr1xujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRNOzsDUUUUU==
+X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7ht552sL1pvfoAAA35
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+If devm_add_action_or_reset() fails, the error handling
+function caam_qi_shutdown() would be called to release
+the resources. Jump directly to the temporary cpumask
+cleanup instead of releasing these resources a second time.
 
-cavium_rng_remove_vf() unmaps the PF register window, but the hwrng was
-registered with devm_hwrng_register() and stays registered until devres
-runs after remove() returns. A read from the hwrng kthread or from
-/dev/hwrng in that window calls check_rng_health(), which does readq()
-on the unmapped pf_regbase.
-
-Unregister the hwrng in remove() before the PF registers are unmapped.
-
-Fixes: 680efb33546b ("hwrng: cavium - Check health status while reading random data")
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Fixes: 82c81e740def ("crypto: caam: Unembed net_dev structure from qi")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 ---
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- drivers/char/hw_random/cavium-rng-vf.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/crypto/caam/qi.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/char/hw_random/cavium-rng-vf.c b/drivers/char/hw_random/cavium-rng-vf.c
-index 14eb74a70f89..dd4820fc5fab 100644
---- a/drivers/char/hw_random/cavium-rng-vf.c
-+++ b/drivers/char/hw_random/cavium-rng-vf.c
-@@ -248,6 +248,8 @@ static void cavium_rng_remove_vf(struct pci_dev *pdev)
- 	struct cavium_rng *rng;
+diff --git a/drivers/crypto/caam/qi.c b/drivers/crypto/caam/qi.c
+index c4bfe8e4aa2c..4cad821a3947 100644
+--- a/drivers/crypto/caam/qi.c
++++ b/drivers/crypto/caam/qi.c
+@@ -791,14 +791,10 @@ int caam_qi_init(struct platform_device *caam_pdev)
+ 	caam_debugfs_qi_init(ctrlpriv);
  
- 	rng = pci_get_drvdata(pdev);
-+	/* Stop hwrng reads before the PF registers go away. */
-+	devm_hwrng_unregister(&pdev->dev, &rng->ops);
- 	iounmap(rng->pf_regbase);
- }
+ 	err = devm_add_action_or_reset(qidev, caam_qi_shutdown, qidev);
+-	if (err)
+-		goto fail2;
+-
+-	dev_info(qidev, "Linux CAAM Queue I/F driver initialised\n");
++	if (!err)
++		dev_info(qidev, "Linux CAAM Queue I/F driver initialised\n");
+ 	goto free_cpumask;
  
-
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d89-48d8b8aa2032
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
+-fail2:
+-	kmem_cache_destroy(qi_cache);
+ fail:
+ 	free_caam_qi_pcpu_netdev(clean_mask);
+ fail_fqs:
+-- 
+2.25.1
 
