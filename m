@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795949203;
-	b=baARWLCWuiRZUV5Oe1dJrv1DeFeFRgCpvDsnTTDAR7A9kNmxeejFPFH94toZR9nSIMMM
-	 VJn+Rk4MN1GN8otrElpiIr6xWYlGBxXAq+ZnpQFiIB/YflK3fnEJu/MTbng24/IB+hYhN
-	 uiPwIDHPzHv6TqO7n/Lsfr9Zpfz8VL5U22sBkSUx/glG5B+S8jm2IyYrze/MIF7oSWdCe
-	 C/1DMYzGsASibyy6vIHspNXhQMiyoXVaEqlklAbRr8syQc1O/2hMbU8MZzMFengnWf7aM
-	 hnwNFzRfvOU5Nv+13A1IRYnrPSHIC2YcNkAi3wJpGYtEmZci92rrp2rj8KT767HT1Bw==
+	t=1795949281;
+	b=kOZL+7x+4YbNqqf5R5BFnhYbQvBd/VvmODdN3TYDTO3HGl6KRzj7VT66g3Hf9eP/TMr5
+	 v3lC/5CeCVPaWLizx6FKgWQ1O9yaxaq1fTbqWvTAOdX1JSVZykJnwnD8tMKOC4HPRSX+B
+	 ZxLiYiijTPGi6IEdTLRxsyWJ4uS22iMqkqtCtnKnwX12ZqMsvEY3HkxoqgokfqBeRD+MR
+	 0CanAEvz3tIhqp6/aEUEZ9kggh71FAcB+TBrw71bGq3eLVnyEsBVHvKxGqV5gC1G1WNxE
+	 CMsN8cHcP8SrpcNmjEINr4RiGUk8esKBTv/xqqy8D4C9wg0mXh0zgNHiabBPL9s+4Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795949203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795949281;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QPxhVY6nFXc0620R+FXDlq2M+AZieJtjLk9aptEqXi4=;
-	b=K/mxc+XFBZ9L4lj5VmHPWfgYJV7irj3Hv/8hLIWbPh3GPcqd+v/3YEKrwLCXkncjFUDG
-	 1l+NJMXF6IXaz0Sd/QWEuLPpLRJv8Km4gWGCoIv+0KmkOHqr8yab6ndvi/mUPobrB7NBt
-	 HL3Ns1vovGjY5PStGNaF/jnhAsDez5vlLRG+YIo464RWje8j7csHg2lVmEXYFyUeUe4So
-	 A2yEmfvZPl3aJup+8gmDW+Vthk8v3Sf1hn7vyBrfxOlodsZPAmFpt2hUg2StraNpJFJqi
-	 AHkjWenQP8hwOpKo9+bVMvl+BOAy34geNJdj19L1XsuMdGYtcHH8TCWzqhO6tMlOi1Q==
+	bh=ZwyYxAcmu9btF+5iGVqm9gn1QtTpplmJfe18H7F+m7Q=;
+	b=LuR+lWg+NfzxJbHWnBbI8sotUjZSaaFgJYdB8HGlICSeqWn9ipNSXWxlH7Kjrxmvnh3m
+	 sf9sDWt0XKq1PMCmrUlpL0bJW+LPwRX2Mfg4tAIdVzPgQvG4sVNBi3iisiZ0ZVL5xxzQ5
+	 v5JTnXv+3XUZmze++j32ug7UMk+d4xDqkkYpMAedCRrly67ON4k1YyIZ82TRauYmbx0cf
+	 cD39jY1zTAimUdTwfkfmQyKEH40WQoijYs6QvLKpilS1idSoplcyVyBh0GqYDrmtYbPS7
+	 t5AInAeBzFm1kVjIVFPd46DbEGjAnAQCN6fk5+ODM/fO0LK0WgFYXc8gaKWKlaJkvAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GA2mtDX7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MboVnEeI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD587606A31C;
-	Sun, 29 Nov 2026 10:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C1DC606A31C;
+	Sun, 29 Nov 2026 10:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GA2mtDX7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD131F000C1;
-	Sun, 29 Nov 2026 10:46:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MboVnEeI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 998961F000C1;
+	Sun, 29 Nov 2026 10:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795949203;
-	bh=QPxhVY6nFXc0620R+FXDlq2M+AZieJtjLk9aptEqXi4=;
+	s=k20260515; t=1795949280;
+	bh=ZwyYxAcmu9btF+5iGVqm9gn1QtTpplmJfe18H7F+m7Q=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GA2mtDX74rInWeRQndspGhpaciralADbidb/qLAT4LaqQymSrFx462fkb6ETHZ79i
-	 ox0ThMdXDshuZvMj6sN5wtIHrWqTMBbfYQMehbI8rru9NKFgUv/B/tWm4vw0Y0icG8
-	 jYjgfGvWhXlMkVGJ5Zilw/9JOb7TGZh7cfBmLiEEL45sNWfZWRJqgGZNl6ASMkuyJm
-	 iNYFzUSxxMFSAad+GhNmkR1aeXNz2/O44ei4vtTI8YJGAWcNvEqjRT++wHoNlv5x8G
-	 /5/X6ycLCFPPjeVptaY6H+rgMmy0xd8hqjtdqGoFyhGxHOYkAPtXb4L688fiqa8j+M
-	 fZ5x2wIfhCLxg==
-Date: Sun, 29 Nov 2026 11:46:39 +0100
+	b=MboVnEeI/ILKYpqP1ztEc65BbcmatQCqhImm+Nkf8Qaj6FTrDxxsOONYE+pn+tb9h
+	 TrKwJxf9HG+V9qnTM2OiCEZ2NXPvdpzS255fYJiwJiJv9Zl9pm1i2khEosB4BCdpYq
+	 6uAqqzt6O8kGvhLThYy1kC3cZZHBqVxPpEie/ccz42dkdIAuOxW413ABTwYRcY3iDy
+	 8dGCBEfj2qfpuUcZnlaQlw2hiOG6gwUFnHX1fGGyh9oJHxVilh5/yAHIXwLxZIGQz7
+	 Z90eoXze023+GHOFDsulT/C/WpeaXUv9o6OQ4Ad41nyQm5LmNYVFEBVhQfJGR558Yi
+	 Ew1Uxn6R1EnCg==
+Date: Sun, 29 Nov 2026 11:47:56 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Jose Nieto <jnieto.alaber@gmail.com>
 Cc: Corentin Labbe <clabbe@baylibre.com>, 
@@ -47,13 +47,13 @@ Cc: Corentin Labbe <clabbe@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
 	Neil Armstrong <neil.armstrong@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Alexey Romanov <romanov.alexey2000@gmail.com>
-Subject: Re: [PATCH v14 02/30] dt-bindings: crypto: amlogic,gxl-crypto:
- support new SoC's
-Message-ID: <20261129-tremendous-versed-waxbill-bccaa4@quoll>
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v14 26/30] dt-bindings: crypto: amlogic,gxl-crypto: keep
+ standard property order
+Message-ID: <20261129-transparent-tanuki-from-arcadia-9f1d93@quoll>
 References: <20261126193241.1471372-1-jnieto.alaber@gmail.com>
  <20261127120103.1532882-1-jnieto.alaber@gmail.com>
- <20261127120103.1532882-3-jnieto.alaber@gmail.com>
+ <20261127120103.1532882-27-jnieto.alaber@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -65,33 +65,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261127120103.1532882-3-jnieto.alaber@gmail.com>
+In-Reply-To: <20261127120103.1532882-27-jnieto.alaber@gmail.com>
 
-On Fri, Nov 27, 2026 at 01:00:35PM +0100, Jose Nieto wrote:
-> From: Alexey Romanov <romanov.alexey2000@gmail.com>
-> 
-> Now crypto module available at G12A/G12B/S4/A1/SM1/AXG.
-> 
-> 1. Add new compatibles:
->   - amlogic,g12a-crypto
->   - amlogic,axg-crypto
->   - amlogic,a1-crypto
->   - amlogic,s4-crypto (uses a1-crypto as fallback)
-> 
-> Difference between this compatibles:
->  * Different registers offset and the number of setup descriptors.
->  * GXL doesn't support hashing like the others.
->  * G12A/B and A1/S4 crypto HW don't support 192 AES key.
->  * GXL, G12A/B and AXG require a reverse IV key before processing.
-> 
-> 2. Add power-domains in schema, which is required only for A1.
-> This is specific vendor design: in old SoC's power domain for
-> crypto HW was not configurable, but in A1-series it is configurable.
-> 
-> Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
-> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+On Fri, Nov 27, 2026 at 01:00:59PM +0100, Jose Nieto wrote:
+> List clocks before interrupts, following the usual ordering of the crypto
+> bindings.
 
-Also, missing sign off.
+Honestly, we don't do this for each binding. Feel free to fix all style
+issues in entire subsystem, though, although this one here is way too
+trivial. clocks can be after interrupts, unlike for example a bit more
+important compatible placement.
 
 Best regards,
 Krzysztof
