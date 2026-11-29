@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982662;
-	b=D8LSEdLsjWjbuPtMCmrm1fmJrprrvnCF+sehQEPtN7t9iRe8dC90bhWDWx204oj8h0ku
-	 IgnjLIuqWeARhXtLnZixnFBJhzuluPrzFwi+MStRqiE8pF5B+s0Yn9Dt7Rntfclu3xbuQ
-	 +N5sM7ZHtHz2ry3eanKVLcHmrm9pliFYG8CvB1JFxb8fr4KfGNgsJJ6XccrzjtH1vih2P
-	 Pm1Z3BUv3QW9ARe8DafFuhSXPyMXPMMnxPZThVzp16k7Rin7q7pPBN7y0/tKgnvY3oZNd
-	 yLOl74CB2ohUUwP3FQLCjhAh2Uw9HsjjRqVIc2EF8axrybf/91i9UsUc/kCZ7u2bakA==
+	t=1795982663;
+	b=SUlvMr/7iVPog4NGtuo+q8/nbW4qKO5V9gJ7DY9n3bsnCHCpg+g9qlcGbSZzun3hR/aV
+	 OFNr744NuidQNsQT0cb7o01AxHmzDEdr6LKEM7rA+oq2zjcrCdck0XPS5yPDgRg9HHV7j
+	 ybaCbPixRA9U0vgWSp1yREPk0KHzVn8R6iR2IH4b/IIOHqCHx/7jSitnWLPWjUYlSddCb
+	 zuVcWP6HPva+uP5B71y1NYSdlI5T5QBs8uoR9RvKQ3TzUFQk6pehWPfBmXxzLTE55jz1s
+	 lqv+GiTNS+e9tlLHKYXLwGsoIjXZK2sZkmrzfwFW0zUFinzNa4tuji+M4K8ZiiuUDqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Jd/zBssY+jO4jGzjz591UMmeKYzA4PS1jgjKcrtYCZA=;
-	b=mwQCuEVn0d+/E2UVY1Y5x6ids6OrOfy8GXLBiscgU1rY+VvbuVww3m4pfrmTyHaApWqF
-	 OtJuklH8SMUGvSoFgzRTI13JPmWnYcb1hmttDD1FIwj+4cfCWo774NDpvQgjj9T5x66cY
-	 ZwCdTNsqjmn8rc9wPf85kE28dlBwabyWzYHnsVDVj/NilD4R2A9PEJb2LBvVLEU+TygNr
-	 Wyre0u1rR01EJxHOH/jXXbgNCoiYPWFkUh2c9APucutgS1tQ00Eka8oq/vhiI92df0ndJ
-	 ycXcixlCkevrkpIV5V4rAMpSYMPFvWuXKsICzMYyGwPRZQK51cSwF1QPgzT5gQSBi3g==
+	bh=VpUAr0db2cTJQT2WqwLhtLdUGcJYxol2u+9UnioG/14=;
+	b=F5/3Afzw3FQxk633mskoLphOaaId4cyKkAHI/M1jRh/sX7mhfh4XuXALDxUJKVQWd2xY
+	 IkZOhaeyUAkvqofSrRtfVsccOVygO56UdnKSlciWOS+PJ31wKY/hhSZ1UqQfr6h+8DPdI
+	 9eS89sw/a2NnWgaknY/2/gU+B9fsbBySo5Xm7SlGxvpqnnns90egTTZhp8eNfNSXlt4XD
+	 kvGv5bpyviFLBGofEkNy4ZEehx0TSQa5GyA8rU6oROGFH1FbPzzVwCwEjYPY6v/Zlyv2i
+	 PVKa6kBTD/v5QjfM7OHX9U+qmWwctZRUk4m9GMB7hB0qakoJG+VsfijdkYS5GXKF/ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CacQSFO3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiRvSNT3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B9B606A325
-	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 20:04:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D4CC606A325
+	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 20:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CacQSFO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5049D1F00896;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PiRvSNT3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6F0B1F00898;
 	Sun, 29 Nov 2026 20:04:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795982662;
-	bh=Jd/zBssY+jO4jGzjz591UMmeKYzA4PS1jgjKcrtYCZA=;
+	bh=VpUAr0db2cTJQT2WqwLhtLdUGcJYxol2u+9UnioG/14=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CacQSFO3J5U+cSWrqFumYNA3EEyhxx/hqstsbdotaJwtWZqmwj0aRMcSRvEMGi8xq
-	 lxJIxgAxTWmJ7OQ0lVnmSL2IfA/mBOLAL0dwv6+E9fZi89Zva2PBtI5reIDL4uRskx
-	 o6lTw2TxVaO4IdoVDVn8ZxTNxqZ+AnB/o/YktGPgE3nnn7Id86cQL3NpTsRExnYIR6
-	 H7K7D8b3c424m2yipuecxcf3C2j656B1EN/Ixi8lZA1Xle/6Of+3YiZVpekXlof9JE
-	 OKVIR/Ed0v+whLSeG3WWojWQR1BotEkd4DqU58PmaS8YQfTK6sGqpD0wxA4eIT8bjV
-	 QceJZ+wv2U7qA==
+	b=PiRvSNT3xWM7gX3pXUAeHJLsGoFfyiS2WSBE19uIPMSWrSq0PNJpf4Uo5F+kSl8wX
+	 nENh08GIZArRv9g0wNryvw8shJFeQ2BatQYHMIj0ywnJKumMLh/uvnsYt2EPSTlBbj
+	 ylCraeUwngX5hPHc8O9j3DZbi76xQrPX2+kYX1Md2FHwTJcRmwxNNeBTLoDe0M9zyg
+	 IyRXWurpGXAuYC5FogcjZJVNuF+VPfPi4rgwQKXsKY9Sez1RT89oIaqVaPeK5Mr+Le
+	 AyBp/Jdf0saxqn3f/n03jkESSEf/9Asbf7OS4ZcXBeBkFNQ9Z+bQw3vvEcUQe88lsg
+	 j/I2GtDo9ApeA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -47,9 +47,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	x86@kernel.org,
 	Antonio Quartulli <antonio@mandelbit.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 03/11] lib/crypto: aes-gcm: Add one-shot AES-GCM arch hooks
-Date: Sun, 29 Nov 2026 12:02:37 -0800
-Message-ID: <20261129200245.146503-4-ebiggers@kernel.org>
+Subject: [PATCH 04/11] crypto: aes - Add linear fast path for AES-GCM
+Date: Sun, 29 Nov 2026 12:02:38 -0800
+Message-ID: <20261129200245.146503-5-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129200245.146503-1-ebiggers@kernel.org>
 References: <20261129200245.146503-1-ebiggers@kernel.org>
@@ -64,186 +64,253 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The incremental AES-GCM API has a fair bit of per-message overhead due
-to multiple SIMD/FPU sections, separate J_0 encryption and GHASH calls,
-tag copying, etc.
+The "gcm(aes)" crypto_aead implementations in arch/x86/crypto/ currently
+have several optimizations that reduce overhead for short messages, such
+as using a single kernel-mode FPU section in most cases, and comparing
+authentication tags in assembly code.
 
-Therefore, add hooks to the one-shot AES-GCM en/decryption functions to
-allow architectures to optimize the full AES-GCM.
+gcm-aes-lib currently executes each aead_request using the incremental
+AES-GCM API, which is less efficient.
 
-This will be useful in two cases:
+Therefore, add a "fast path" similar to what the xts-aes-lib has: if
+!CONFIG_HIGHMEM, check if the associated data, source data, destination
+data, and authentication tag are each linear, and if so, call
+aes_gcm_encrypt() or aes_gcm_decrypt().
 
-- Direct calls to aes_gcm_encrypt() and aes_gcm_decrypt()
-
-- Calls to aes_gcm_encrypt() and aes_gcm_decrypt() via crypto_aead for
-  linear requests, once crypto/aes.c is updated to make those calls.
-
-The latter is needed to avoid regressing "gcm(aes)" crypto_aead
-performance on short messages once the "gcm(aes)" crypto_aead
-implementations in arch/x86/crypto/ (which have similar short-message
-optimizations) are superseded by the library-based code.
-
-For efficiency, pass a pointer to 'struct aes_gcm_key' rather than its
-embedded 'struct aes_enckey' and 'struct ghash_key' separately.  Update
-aes_gcm_{en,de}crypt_update_arch() to use this convention too, which
-conveniently makes all their arguments fit into registers on x86_64.
+This allows the library to dispatch the operation to
+aes_gcm_encrypt_arch() and aes_gcm_decrypt_arch().
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- lib/crypto/aes.c | 97 +++++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 83 insertions(+), 14 deletions(-)
+ crypto/aes.c | 192 ++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 184 insertions(+), 8 deletions(-)
 
-diff --git a/lib/crypto/aes.c b/lib/crypto/aes.c
-index 13d934ba712c3..7b0486953b4df 100644
---- a/lib/crypto/aes.c
-+++ b/lib/crypto/aes.c
-@@ -1483,8 +1483,7 @@ static inline void aes_xts_fips_test(void)
- static bool aes_gcm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
- 					struct polyval_elem *ghash_acc,
- 					const __be32 ctr32[4],
--					const struct aes_enckey *aes_key,
--					const struct ghash_key *ghash_key)
-+					const struct aes_gcm_key *key)
- {
- 	return false;
+diff --git a/crypto/aes.c b/crypto/aes.c
+index c4541f5bc6e32..e360756385cdf 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -787,9 +787,97 @@ static void aes_gcm_decrypt_update_helper(u8 *dst, const u8 *src,
+ 	aes_gcm_decrypt_update(ctx, dst, src, len);
  }
-@@ -1493,8 +1492,35 @@ static bool aes_gcm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
- static bool aes_gcm_decrypt_update_arch(u8 *dst, const u8 *src, size_t len,
- 					struct polyval_elem *ghash_acc,
- 					const __be32 ctr32[4],
--					const struct aes_enckey *aes_key,
--					const struct ghash_key *ghash_key)
-+					const struct aes_gcm_key *key)
+ 
+-static int crypto_aes_gcm_encrypt_common(struct aead_request *req,
+-					 const struct aes_gcm_key *key,
+-					 u8 iv[12], unsigned int assoclen)
++/*
++ * Given a scatterlist @sg containing @assoclen bytes of associated data,
++ * @data_len bytes of en/decrypted data, and @tag_len bytes of authentication
++ * tag, check whether each of those regions (when non-empty) is contiguous in
++ * low memory.  Each region may share a scatterlist element with the previous
++ * region or begin in the immediately following scatterlist element.
++ *
++ * This enables a fast path for the common case where an AEAD request's regions
++ * are linear in low memory, allowing crypto_aes_gcm_{en,de}crypt_common() to
++ * call the one-shot aes_gcm_encrypt() / aes_gcm_decrypt() library functions
++ * directly, avoiding the overhead of incremental processing.
++ */
++static __always_inline bool
++aead_sg_get_linear(struct scatterlist *sg, unsigned int assoclen,
++		   unsigned int data_len, unsigned int tag_len,
++		   const u8 **ad_out, u8 **data_out,
++		   struct scatterlist **data_sg_out, unsigned int *data_off_out,
++		   u8 **tag_out, struct scatterlist **tag_sg_out,
++		   unsigned int *tag_off_out)
 +{
-+	return false;
++	unsigned int off = 0;
++	u8 *virt = NULL;
++
++	if (IS_ENABLED(CONFIG_HIGHMEM))
++		return false;
++
++	if (assoclen) {
++		if (!sg || sg->length < assoclen)
++			return false;
++		if (ad_out) {
++			virt = sg_virt(sg);
++			*ad_out = virt;
++		}
++		off = assoclen;
++	} else if (ad_out) {
++		*ad_out = NULL;
++	}
++
++	if (data_len) {
++		if (off && sg->length == off) {
++			sg = sg_next(sg);
++			off = 0;
++			virt = NULL;
++		}
++		if (!sg || sg->length < (u64)off + data_len)
++			return false;
++		if (!virt)
++			virt = sg_virt(sg);
++		*data_out = virt + off;
++		if (data_sg_out) {
++			*data_sg_out = sg;
++			*data_off_out = off;
++		}
++		off += data_len;
++	} else {
++		*data_out = NULL;
++		if (data_sg_out) {
++			*data_sg_out = NULL;
++			*data_off_out = 0;
++		}
++	}
++
++	if (tag_len) {
++		if (off && sg->length == off) {
++			sg = sg_next(sg);
++			off = 0;
++			virt = NULL;
++		}
++		if (!sg || sg->length < (u64)off + tag_len)
++			return false;
++		if (!virt)
++			virt = sg_virt(sg);
++		*tag_out = virt + off;
++		if (tag_sg_out) {
++			*tag_sg_out = sg;
++			*tag_off_out = off;
++		}
++	}
++
++	return true;
 +}
-+#endif
 +
 +/*
-+ * Hooks for optimized one-shot AES-GCM implementations, overridable by the
-+ * architecture to avoid the overhead of the incremental API.
-+ *
-+ * Returning false causes the incremental implementation to be used instead.
-+ *
-+ * The decryption hook (if it returns true) must check the auth tag and store
-+ * the status (0 or -EBADMSG) at *err.
++ * This handles AES-GCM encryption requests that use a nonlinear scatterlist
++ * layout or where HIGHMEM is enabled.  It is explicitly 'noinline' to keep the
++ * on-stack buffers out of the stack frame of the fast path.
 + */
-+#ifndef aes_gcm_encrypt_arch
-+static bool aes_gcm_encrypt_arch(u8 *dst, const u8 *src, size_t data_len,
-+				 u8 *authtag, const u8 *ad, size_t ad_len,
-+				 const u8 nonce[12],
-+				 const struct aes_gcm_key *key)
-+{
-+	return false;
-+}
-+#endif
-+#ifndef aes_gcm_decrypt_arch
-+static bool aes_gcm_decrypt_arch(u8 *dst, const u8 *src, size_t data_len,
-+				 const u8 *authtag, const u8 *ad, size_t ad_len,
-+				 const u8 nonce[12],
-+				 const struct aes_gcm_key *key, int *err)
- {
- 	return false;
- }
-@@ -1598,7 +1624,7 @@ static __always_inline void aes_gcm_crypt_update(struct aes_gcm_ctx *ctx,
- 		if (enc) {
- 			if (likely(aes_gcm_encrypt_update_arch(
- 				    dst, src, n, &ctx->ghash.acc, ctx->ctr32,
--				    &ctx->key->aes, &ctx->key->ghash))) {
-+				    ctx->key))) {
- 				be32_add_cpu(&ctx->ctr32[3],
- 					     n / AES_BLOCK_SIZE);
- 			} else {
-@@ -1608,7 +1634,7 @@ static __always_inline void aes_gcm_crypt_update(struct aes_gcm_ctx *ctx,
- 		} else {
- 			if (likely(aes_gcm_decrypt_update_arch(
- 				    dst, src, n, &ctx->ghash.acc, ctx->ctr32,
--				    &ctx->key->aes, &ctx->key->ghash))) {
-+				    ctx->key))) {
- 				be32_add_cpu(&ctx->ctr32[3],
- 					     n / AES_BLOCK_SIZE);
- 			} else {
-@@ -1706,9 +1732,15 @@ int aes_gcm_decrypt_final(struct aes_gcm_ctx *ctx, const u8 *authtag)
- }
- EXPORT_SYMBOL_GPL(aes_gcm_decrypt_final);
- 
--void aes_gcm_encrypt(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
--		     const u8 *ad, size_t ad_len, const u8 nonce[12],
--		     const struct aes_gcm_key *key)
-+#ifdef aes_gcm_encrypt_arch
-+/* Keep struct aes_gcm_ctx out of the fast path stack frame. */
-+static noinline void
-+#else
-+static inline void
-+#endif
-+aes_gcm_encrypt_fallback(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
-+			 const u8 *ad, size_t ad_len, const u8 nonce[12],
-+			 const struct aes_gcm_key *key)
- {
- 	struct aes_gcm_ctx ctx;
- 
-@@ -1717,19 +1749,56 @@ void aes_gcm_encrypt(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
- 	aes_gcm_encrypt_update(&ctx, dst, src, data_len);
- 	aes_gcm_encrypt_final(&ctx, authtag);
- }
-+
-+void aes_gcm_encrypt(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
-+		     const u8 *ad, size_t ad_len, const u8 nonce[12],
-+		     const struct aes_gcm_key *key)
-+{
-+	WARN_ON_ONCE((u64)ad_len > AES_GCM_MAX_AD_LEN);
-+	WARN_ON_ONCE((u64)data_len > AES_GCM_MAX_DATA_LEN);
-+
-+	if (likely(aes_gcm_encrypt_arch(dst, src, data_len, authtag, ad, ad_len,
-+					nonce, key)))
-+		return;
-+	aes_gcm_encrypt_fallback(dst, src, data_len, authtag, ad, ad_len, nonce,
-+				 key);
-+}
- EXPORT_SYMBOL_GPL(aes_gcm_encrypt);
- 
--int aes_gcm_decrypt(u8 *dst, const u8 *src, size_t data_len, const u8 *authtag,
--		    const u8 *ad, size_t ad_len, const u8 nonce[12],
--		    const struct aes_gcm_key *key)
-+#ifdef aes_gcm_decrypt_arch
-+/* Keep struct aes_gcm_ctx out of the fast path stack frame. */
 +static noinline int
-+#else
-+static inline int
-+#endif
-+aes_gcm_decrypt_fallback(u8 *dst, const u8 *src, size_t data_len,
-+			 const u8 *authtag, const u8 *ad, size_t ad_len,
-+			 const u8 nonce[12], const struct aes_gcm_key *key)
++crypto_aes_gcm_encrypt_nonlinear(struct aead_request *req,
++				 const struct aes_gcm_key *key, u8 iv[12],
++				 unsigned int assoclen)
  {
  	struct aes_gcm_ctx ctx;
--	int err;
+ 	u8 authtag[16];
+@@ -805,20 +893,69 @@ static int crypto_aes_gcm_encrypt_common(struct aead_request *req,
+ 	return 0;
+ }
  
- 	aes_gcm_init(&ctx, nonce, key);
- 	aes_gcm_auth_update(&ctx, ad, ad_len);
- 	aes_gcm_decrypt_update(&ctx, dst, src, data_len);
--	err = aes_gcm_decrypt_final(&ctx, authtag);
-+	return aes_gcm_decrypt_final(&ctx, authtag);
+-static int crypto_aes_gcm_decrypt_common(struct aead_request *req,
++/*
++ * Common AES-GCM encryption helper for gcm(aes) and rfc4106(gcm(aes)).
++ * @assoclen is the number of bytes of associated data to authenticate, which is
++ * req->assoclen for gcm(aes) and req->assoclen - 8 for rfc4106(gcm(aes)) (where
++ * the 8-byte explicit IV sits between the AAD and the data in the scatterlist).
++ */
++static int crypto_aes_gcm_encrypt_common(struct aead_request *req,
+ 					 const struct aes_gcm_key *key,
+ 					 u8 iv[12], unsigned int assoclen)
++{
++	struct scatterlist *dst_sg, *tag_sg;
++	unsigned int dst_off, tag_off;
++	const u8 *ad;
++	u8 *src, *dst, *tag;
++
++	if (req->src == req->dst) {
++		if (unlikely(!aead_sg_get_linear(
++			    req->src, req->assoclen, req->cryptlen,
++			    key->authtag_len, &ad, &dst, &dst_sg, &dst_off,
++			    &tag, &tag_sg, &tag_off)))
++			return crypto_aes_gcm_encrypt_nonlinear(req, key, iv,
++								assoclen);
++		src = dst;
++	} else {
++		if (unlikely(!aead_sg_get_linear(
++				     req->src, req->assoclen, req->cryptlen, 0,
++				     &ad, &src, NULL, NULL, NULL, NULL, NULL) ||
++			     !aead_sg_get_linear(
++				     req->dst, req->assoclen, req->cryptlen,
++				     key->authtag_len, NULL, &dst, &dst_sg,
++				     &dst_off, &tag, &tag_sg, &tag_off)))
++			return crypto_aes_gcm_encrypt_nonlinear(req, key, iv,
++								assoclen);
++	}
++
++	aes_gcm_encrypt(dst, src, req->cryptlen, tag, ad, assoclen, iv, key);
++	if (dst_sg == tag_sg) {
++		sg_flush_dcache(dst_sg, dst_off,
++				req->cryptlen + key->authtag_len);
++	} else {
++		if (dst_sg)
++			sg_flush_dcache(dst_sg, dst_off, req->cryptlen);
++		sg_flush_dcache(tag_sg, tag_off, key->authtag_len);
++	}
++	return 0;
 +}
 +
-+int aes_gcm_decrypt(u8 *dst, const u8 *src, size_t data_len, const u8 *authtag,
-+		    const u8 *ad, size_t ad_len, const u8 nonce[12],
-+		    const struct aes_gcm_key *key)
++/*
++ * This handles AES-GCM decryption requests that use a nonlinear scatterlist
++ * layout or where HIGHMEM is enabled.  It is explicitly 'noinline' to keep the
++ * on-stack buffers out of the stack frame of the fast path.
++ */
++static noinline int
++crypto_aes_gcm_decrypt_nonlinear(struct aead_request *req,
++				 const struct aes_gcm_key *key, u8 iv[12],
++				 unsigned int assoclen, unsigned int data_len)
+ {
+ 	struct aes_gcm_ctx ctx;
+-	unsigned int data_len;
+ 	u8 authtag[16];
+ 	int err;
+ 
+ 	aes_gcm_init(&ctx, iv, key);
+ 	crypto_aes_gcm_auth_update(&ctx, req->src, assoclen);
+-
+-	/* crypto_aead_decrypt() already checked cryptlen >= authtag_len. */
+-	data_len = req->cryptlen - key->authtag_len;
+ 	AES_CRYPT_SG(aes_gcm_decrypt_update_helper, req->dst, req->src,
+ 		     data_len, req->assoclen, &ctx);
+ 
+@@ -829,6 +966,45 @@ static int crypto_aes_gcm_decrypt_common(struct aead_request *req,
+ 	return err;
+ }
+ 
++/*
++ * Common AES-GCM decryption helper; see crypto_aes_gcm_encrypt_common() for
++ * @assoclen.
++ */
++static int crypto_aes_gcm_decrypt_common(struct aead_request *req,
++					 const struct aes_gcm_key *key,
++					 u8 iv[12], unsigned int assoclen)
 +{
++	/* crypto_aead_decrypt() already checked cryptlen >= authtag_len. */
++	unsigned int data_len = req->cryptlen - key->authtag_len;
++	struct scatterlist *src_sg, *dst_sg;
++	unsigned int src_off, dst_off;
++	const u8 *ad;
++	u8 *src, *dst, *tag;
 +	int err;
 +
-+	if (WARN_ON_ONCE((u64)ad_len > AES_GCM_MAX_AD_LEN) ||
-+	    WARN_ON_ONCE((u64)data_len > AES_GCM_MAX_DATA_LEN))
-+		return -EBADMSG;
++	if (unlikely(!aead_sg_get_linear(req->src, req->assoclen, data_len,
++					 key->authtag_len, &ad, &src, &src_sg,
++					 &src_off, &tag, NULL, NULL)))
++		return crypto_aes_gcm_decrypt_nonlinear(req, key, iv, assoclen,
++							data_len);
++	if (req->src == req->dst || !data_len) {
++		dst_sg = src_sg;
++		dst_off = src_off;
++		dst = src;
++	} else {
++		if (unlikely(!aead_sg_get_linear(
++			    req->dst, req->assoclen, data_len, 0, NULL, &dst,
++			    &dst_sg, &dst_off, NULL, NULL, NULL)))
++			return crypto_aes_gcm_decrypt_nonlinear(
++				req, key, iv, assoclen, data_len);
++	}
 +
-+	if (likely(aes_gcm_decrypt_arch(dst, src, data_len, authtag, ad, ad_len,
-+					nonce, key, &err)))
-+		goto out;
-+	err = aes_gcm_decrypt_fallback(dst, src, data_len, authtag, ad, ad_len,
-+				       nonce, key);
-+out:
- 	if (unlikely(err) && data_len) {
- 		/*
- 		 * Clear the inauthentic decrypted data so that callers won't
++	err = aes_gcm_decrypt(dst, src, data_len, tag, ad, assoclen, iv, key);
++	if (data_len)
++		sg_flush_dcache(dst_sg, dst_off, data_len);
++	return err;
++}
++
+ static __maybe_unused int crypto_aes_gcm_encrypt(struct aead_request *req)
+ {
+ 	struct crypto_aead *tfm = crypto_aead_reqtfm(req);
 -- 
 2.56.1
 
