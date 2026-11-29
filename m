@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942591;
-	b=l84rkcwfFzdZkLAPrSir5YZRs6dLOAcdY6dzAnMcKmWNfNrRrc9qbu7wfuCcoJK8w8sr
-	 vV60oAthBp9BwlvT+W06SkAd6SqQmMA/sAIX8I0clm/7DkQdb6iaPidXXDB16D8EjQta3
-	 nl+hfTukw44Vc541CmjYVsjUco9qkQ9Zk8yG9Bq7ounh7bvcDfkuJDDwbGKkxLvIX+O6T
-	 8r2Bs+1YV/E6/eGiesw+M52gq9ePaT/kfhqSOaCRCJAlQHAZ6uxTev8BnX7rsQ9kAsp7l
-	 QGAs8XyK/88c59DEuSRyU7OhtKTovDtNRXONJJN+mQu9wX2aVg9xJXUzMD2j2BtaRBA==
+	t=1795942592;
+	b=Gqj6gih3wvNw0fpTdoAI3eC/EPdIzdfeZ9mMVjqA1c0zjBUlyQKXbzTZTC47Hd53KigK
+	 7t59ahq9BrO9F5BpkjlK1Ki5FOg4SdidjAnNzPe9xCUSjdGHV1N8EfRVSW+QFOyeIzqJo
+	 zvmGgJyFwQRgd+BsnrLd2nOQq8TWQgU19FVOfgZ2C8NSN8Tg535ke4Mj6JmTaMYXTSnDw
+	 IZPOWlCJAKAJQVZ8UlsM8jRKc/fpEYQfpP902IZyblDsJ2Ruzk42XVT5yzZgAt5By+m2s
+	 JaRfHkfAEgVdEdfTmVZPbmyOMX59rFAIEnZzBIx4Zl779hG09drr8zKkK8tSexiO5bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x8dO00KM7/VbVmy37O7gwS+8P2azZKbQ706owf+hq2Q=;
-	b=Jog4VSXcMjDMchBrkwf4sZMsfc0VtShMZDlPA8shObzIbEKla5KCqBWrvoJEMk7sJ8o+
-	 l+IDCA7uJjbEUg3n7mFXgZfAjKCt53W92gbnmSZjStApf8e8n4rQOyA7gJn7oYIzJuiiU
-	 tCKAYxdXbb8vbZaYFsJV3hwsinn5eW6hMW1aN19armnKa5THeyC+RkPuSeR0y/jvA7gJ/
-	 NF80CsmvSJBZXN9VP7dOkY4m3/+NVTegbfQqqvqtWI3CJVsr6gKuTyE/BCS4sOPkTF+aN
-	 IV53/8BrQLsjDRYHWV11ad72+Bbxkjwc+W4LS/BYhCzW9t/Sm5FdIiZl46GNY/dFR3g==
+	bh=cY0CGWUkBKcmhdmuvv0TqYf1dFcGMAkxpxoY5IqNWwI=;
+	b=myvFbc0awF2PE+Uso+F0NN52grW9gOX8Cneicm9L6V3qzjMIJdIT1zpPAqHOXQg75/Lv
+	 cpcc0h/+VvQ/OrjcEoex9me1NCSSzrQhAyfNVUVN9qQyrqa++7HoFaj3LMaPY7344/W0s
+	 M0GU4cCadvLKLstaL8xnj3JJUrGIDSgO4dNHN/Ddm9VCbUpAZEST2p2EwK0q+yoCE1251
+	 4bxijOiw2flNW8Z15W9aZ32cpQP2Xgp+Tafm+uboXQTIOUZ4DEy4P/LkmMH8LTJeL6Jcs
+	 wQ9MVbZnJmMdbn4UYt6EDctwY8rvb3ZG7gGNt41KZ6h20DG8zVqI+4hzEiPCXBfA77A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ass2bmZE;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbYACgMO;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E06F0606A681
-	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 08:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E06F0606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD0E606A6A1
+	for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 08:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD0E606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ass2bmZE
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b29b83fdf1so4822510b3a.2
-        for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 00:56:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AbYACgMO
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0458cc9easo73874115ad.3
+        for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 00:56:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795942590; x=1796547390; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795942592; x=1796547392; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x8dO00KM7/VbVmy37O7gwS+8P2azZKbQ706owf+hq2Q=;
-        b=Ass2bmZEfA8BCYvtjKy1Bi6D5/M5veBe4pWlysRGFnxOquQNmiOduNUKvbRCqYPZFz
-         FD3SAb+nQ1o8zGRNQLrPpmdVpi33IeOgfBY0HdtqupzDl1TuCRnIetPIZESz0nFfgJna
-         MfY5qZmzxNmiiLKmRskI0RjfFqlo5XtgPxAal1iCBc27sTB3g9cVCgJBKBdd6pIhVNkI
-         txNom6Q9yAkJm1efZIT8Vg21AlzenEL8RtylqtX3iSZSjT7qr7c44S5l+D1iT6NIMA8C
-         yEgwnI4ivPcc1ecR1rw6HrRH3QQvn2eY/iCoBy3BlCostYxyH9GIIhbDjfshZm2nhUdq
-         ImXw==
+        bh=cY0CGWUkBKcmhdmuvv0TqYf1dFcGMAkxpxoY5IqNWwI=;
+        b=AbYACgMOVmQGHGeD+t/Ftp4hu3X5h902DV9xqad7mXE9mFszYypznAy/se7o9HkOKt
+         5eUI2XHQuYXcUspYUBTftlJNiFlZbuyEShzpF15T983LQiB7LcgdFms1CGVN4Qh7XkA0
+         8N2zYQcY95dpdJCeq3KRtrSYDZfQsYK8MFuHJ1cYcISbFHb5oNb5XkvR4nNWvgKHGtB9
+         4la06+LRzErnx/6NZVD9WCckUpLTWWe/H9ldO+efyCnFBrVSCp7wvY3iOanVz6QS4fhx
+         7nnKryYqAU+310ALDrBx0XQh7UyK/f0y91V21aplvOdSWOPiyMlP35NRDsY5A4Bgx+vM
+         oq0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942590; x=1796547390;
+        d=1e100.net; s=20260707; t=1795942592; x=1796547392;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x8dO00KM7/VbVmy37O7gwS+8P2azZKbQ706owf+hq2Q=;
-        b=Jg8RUiD/fsdC24/ZU8C4NpxEV2f4ATsdDoIx4IvAVmVJ4JsNDMUR1pN9N4ZvP9Besr
-         MCnZGJ01GhYiRRzgipm7ela/TIGuFNW1nLtdX9O5NaDkLl8GhNT4yKzUOvO1IJsm8Qsz
-         dY/N60lD1Oh0Pc92/zRGs8HSmX88HWlu+O8dmcoF8cHb3xjFE0BFjdH/1BiWzSHly3um
-         +0lhfwFnCgkHPiyL4RLCqZeVjatNj38nyy/oQsr9qkbMeshK84nVGQm4s4Rdilu/Edux
-         SDQeJxxyRV4pFd+HILfi4myIHZiKhSUhd/okbgj72piTjo0OZ/eWUh8xM7RGepLoFBZV
-         4A1w==
-X-Forwarded-Encrypted: i=1; AL+hErGp9oXiVIhP8YBx6q8myvml3pGYgyUMXpTwIWzxgVS5I102OmQ9mSYP5PfqTV6BB0d4yT1pbNtaz4+kwFw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yKZ4x5zax5EyVaMul7lVHXaq1eGzCMX96GzZy59akUU9K7A0N
-	1pkdO8Fsl6TqDfYm4cO/nQqjgJodLu9FGVyvyypI09Cz3/+O4cjkWVg3V1y+LDBc
-X-Gm-Gg: AZFdTZdu/qZo+eDMVFEP+vw59zz2xi8bet1iC0O+OSEk7/vlqANvIQ8YiNKVqmBj5cT
-	5aCmANrifYtuhq/0cJfJyowYHls7BuquLRtnTRAFfpNE6zGTad8PUnetJIIR6tX84ZUnjDZemSM
-	FsC1qL1cPg7W5vDoNb38uf0bvUBZuQPyeKTB22IoiPDm5G4WOfTjIafalZmrvqHPxJrQM45iU5V
-	bnjFmWgmK5Wrpnp51dDHt4gWXwZt1yIehcXXVLHdCUxV6WZtUW1FU+6MMcqaQ3qndsFPo4NL8hJ
-	YpYst3jMh9qef++9QtWNXiAMwlViBW2p9Z6TBGdzYEiEaevCx3LadDUKhpy/tlfVZfAufkz13r7
-	y5REw7e1uS4WhzmMjMwZMpnReZSxMZtqYMXq14RQoVXWiyz+M9rRm7h0eiqo+BNo5h2KQnc9l4h
-	Yy4iZc48ezxYnGxAIPBeDbZfcVQDvsaG7ig3FIwg4d1/kbuvVYLGBKhhMqrYhSU711cDd25W0DP
-	38xa9D08e68G/5VDACxC4KvFAjGT0VKesrlR/Ap1FhU7tzK1Z9hx9iU2xXCB8OTI2fUb2iAXUAG
-	snZ4gm1Vknw40hpQP/B/sxBD3x5ODVW4kFvHOwsGW7jBE4G8dh1n0opQ+lJu3GTupQsmI86ofdh
-	1nBm3YoLd4vAuJe3Gfo8Cpma87h6TRoIgtd3rJPm6mEIhSwM7npF0rN2ibTC5EUr1f6878MpRQH
-	a63VjI
-X-Received: by 2002:a17:902:c949:b0:2ef:e0a1:1015 with SMTP id d9443c01a7336-2f121620114mr53624235ad.27.1795942590204;
-        Sun, 29 Nov 2026 00:56:30 -0800 (PST)
+        bh=cY0CGWUkBKcmhdmuvv0TqYf1dFcGMAkxpxoY5IqNWwI=;
+        b=hNUWddFj9DOjhsEkujuV3fJylLBtjBbqoqsB2hLRogO05FzH8qbV8UDicRZ/pnIZFV
+         NP3JECpeYdfr6fuv1ckWJSrEge5A7IGBKw1NsZhDTUa6lvh77qcSZvJD5WcxMeRHrJhV
+         cHaM7p/RJkkAIM3itOXcCDyhnJ3vrIAfl04SDH7XjOu0BBcjRTA9IZD2uZgL17MqejkT
+         Tmiy6F30IhDYCQ3umUVxqWeqh5gNEPPA3nuW9j5iFBwSjSXQE3dbNqO8ybYrjprMCy6d
+         zZcZRx1kkzPc4BUh7ZKOKRmuD5K6BUWNRsbB/UiCrNMlxFrdxk1V0kt1vi+ohBLvRljN
+         K40Q==
+X-Forwarded-Encrypted: i=1; AL+hErGdQgdBoMHkFPe+ie9iwAt2bCJIWXUtWNy+7Zu8TEo4Omn9rZ6GTmPHbyqnK4OPzTM8bwxumaSwdwj6uwA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8zeGEQmqOm2nesVX4gSVqO6NbFoHDomVDid3rBpG/pPYIYcmEb
+	+rV1yMtqsRv1ZaDOrvz+g52wxB0nwTZbU+rwLswzkMDdiTekxl1D/AHkUfCvTaog2/8=
+X-Gm-Gg: AZFdTZeCX36ccC9zMKtURjrwfaXtAbFtgTrg3c9gcCYG042th6ALbAk0Pf9sMkFL4SH
+	7hoLutUlx8se/3ly6SB7m8Zo6gjEoJvx4Qh/l0yw7RPe+tc2JCUB4pSra9Gyx77t6ZS3XyvJ0pH
+	PFYq6P4gjjx1sKnpDtgZRPQvEPeuTDPWKqsm/UK1hiuO7gijTXxhbtU+SEdPJBp/IC+hx3Svuch
+	NJKQFINt+aNUPoSRQnKX5h2iVItjzLajuYKoyP+lkowLJCp6h86ig1NOSEXLzCKEqx6XMKPd0I6
+	eqwiA4GTc+7WKg0F7jbSizrmegRNc9VYrH1xHduGFXltLA7hOeer7HO4J8ncKFTwNNMmj2RAxQq
+	XQtmxg1qqXbKy3Qxoyb0dvpew+vilVQq4Wi/0lluJZ+4p/iQMfMQIvgvQI21HtutGUerUUnMcwX
+	RadBYt2PM8QESg3YE9RwRETDqy1hNKcNXiw84zlXiCmf8YUWuzBGfS2IkQroXRWYDEPMuHTj1Vg
+	XMlxR+F4ub/dkEuDHk1LAHwXYia3E33OhtG9utuy/d/kuLlzTiP5zLLnwJRjCcvkvNL/wsxH6I6
+	dJxObRYiuh37bWWmwwtgx5ESA19y/DmM3DYeDw+FdN2bqp+X4w1CwgSReTwne4uWUlia+FzyE7n
+	2J7mGXQLyEhMzoK0xdCy7RZAgC4/tPQSrBrN45yezdHiRJ7kqwrd0r+9HV4rSg3F2kUdw9ktmN9
+	/vdlAN
+X-Received: by 2002:a17:902:ef45:b0:2e8:7686:4d46 with SMTP id d9443c01a7336-2f03f1b8118mr312849155ad.34.1795942591569;
+        Sun, 29 Nov 2026 00:56:31 -0800 (PST)
 Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.29
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.30
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 00:56:29 -0800 (PST)
+        Sun, 29 Nov 2026 00:56:31 -0800 (PST)
 From: Jack Wallner <jackwallner@gmail.com>
 To: Kees Cook <kees@kernel.org>
 Cc: linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
+	Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
 	linux-crypto@vger.kernel.org
-Subject: [PATCH 1/8] crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV from the request context
-Date: Sun, 29 Nov 2026 00:56:03 -0800
-Message-ID: <20261129085612.22266-2-jackwallner@gmail.com>
+Subject: [PATCH 2/8] crypto: nitrox, octeontx, octeontx2 - Use ALIGN() on DMA addresses
+Date: Sun, 29 Nov 2026 00:56:04 -0800
+Message-ID: <20261129085612.22266-3-jackwallner@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261129085612.22266-1-jackwallner@gmail.com>
 References: <20261129085612.22266-1-jackwallner@gmail.com>
@@ -104,39 +106,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-crypto_rfc4106_crypt() and crypto_rfc4309_crypt() keep the IV for the
-child request in the space that follows the child's request context.
-They find that space by starting from "subreq + 1", where subreq points
-to the subreq member of the request context structure.
+PTR_ALIGN() is meant for pointers. nitrox_cmdq_init(),
+copy_ucode_to_dma_mem() and otx2_cpt_alloc_instruction_queues() pass it
+a dma_addr_t. That compiles because PTR_ALIGN() casts its argument to
+unsigned long and back.
 
-"subreq + 1" is one past the end of that member, so as far as the
-compiler can tell, everything stored through a pointer derived from it
-lies outside the member: with GCC,
-__builtin_dynamic_object_size(iv, 1) is 0. The memcpy() calls that fill
-in the IV are spared a FORTIFY_SOURCE "field-spanning write" warning
-only because PTR_ALIGN() casts the pointer to an integer and back, which
-makes the compiler forget where it came from.
+A later patch in this series makes PTR_ALIGN() do pointer arithmetic on
+its argument so that the compiler can keep track of the object size,
+and documents that the argument has to be a pointer. Use ALIGN() for
+these addresses, which works in the type of its argument.
 
-A later patch in this series makes PTR_ALIGN() keep the object size.
-With it, a kernel built with GCC 13.3 reports this from the crypto
-self-tests, which is how I found these two callers:
+No functional change: all three drivers depend on 64BIT, where both
+macros give the same value.
 
-  memcpy: detected field-spanning write (size 4) of single field "iv" at crypto/gcm.c:483 (size 0)
-  memcpy: detected field-spanning write (size 8) of single field "iv + 4" at crypto/gcm.c:484 (size 0)
-
-Start from "rctx + 1" instead, as crypto_rfc4543_crypt() in gcm.c already
-does. crypto_rfc4106_init_tfm() and crypto_rfc4309_init_tfm() size the
-request from sizeof() of the request context structure, so "rctx + 1"
-is also the address that calculation is based on. subreq is the last
-member of both structures and nothing follows it, so the address does
-not change. I checked that with a temporary build-time assertion of
-sizeof() against offsetofend() of subreq, on x86-64, i386, arm, arm64,
-riscv and powerpc.
-
-No functional change. With this patch and the PTR_ALIGN() one applied,
-the self-tests run without the warning. Nothing in my test boot
-instantiates rfc4309, so for ccm.c I have no runtime report, only the
-same construct and the same compile-time finding.
+Compile tested only.
 
 The change and this changelog were written by an AI coding assistant
 (Claude, run in Claude Code) at my direction. See the cover letter for
@@ -144,36 +127,51 @@ how it was used and tested.
 
 Signed-off-by: Jack Wallner <jackwallner@gmail.com>
 ---
- crypto/ccm.c | 2 +-
- crypto/gcm.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ drivers/crypto/cavium/nitrox/nitrox_lib.c         | 2 +-
+ drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c | 2 +-
+ drivers/crypto/marvell/octeontx2/otx2_cptlf.h     | 3 +--
+ 3 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/crypto/ccm.c b/crypto/ccm.c
-index 916441e4f..f03629982 100644
---- a/crypto/ccm.c
-+++ b/crypto/ccm.c
-@@ -603,7 +603,7 @@ static struct aead_request *crypto_rfc4309_crypt(struct aead_request *req)
- 	struct crypto_rfc4309_ctx *ctx = crypto_aead_ctx(aead);
- 	struct crypto_aead *child = ctx->child;
- 	struct scatterlist *sg;
--	u8 *iv = PTR_ALIGN((u8 *)(subreq + 1) + crypto_aead_reqsize(child),
-+	u8 *iv = PTR_ALIGN((u8 *)(rctx + 1) + crypto_aead_reqsize(child),
- 			   crypto_aead_alignmask(child) + 1);
+diff --git a/drivers/crypto/cavium/nitrox/nitrox_lib.c b/drivers/crypto/cavium/nitrox/nitrox_lib.c
+index d35303857..e40fcebb3 100644
+--- a/drivers/crypto/cavium/nitrox/nitrox_lib.c
++++ b/drivers/crypto/cavium/nitrox/nitrox_lib.c
+@@ -33,7 +33,7 @@ static int nitrox_cmdq_init(struct nitrox_cmdq *cmdq, int align_bytes)
+ 	if (!cmdq->unalign_base)
+ 		return -ENOMEM;
  
- 	/* L' */
-diff --git a/crypto/gcm.c b/crypto/gcm.c
-index 5f16b237b..4ec24ff27 100644
---- a/crypto/gcm.c
-+++ b/crypto/gcm.c
-@@ -475,7 +475,7 @@ static struct aead_request *crypto_rfc4106_crypt(struct aead_request *req)
- 	struct aead_request *subreq = &rctx->subreq;
- 	struct crypto_aead *child = ctx->child;
- 	struct scatterlist *sg;
--	u8 *iv = PTR_ALIGN((u8 *)(subreq + 1) + crypto_aead_reqsize(child),
-+	u8 *iv = PTR_ALIGN((u8 *)(rctx + 1) + crypto_aead_reqsize(child),
- 			   crypto_aead_alignmask(child) + 1);
+-	cmdq->dma = PTR_ALIGN(cmdq->unalign_dma, align_bytes);
++	cmdq->dma = ALIGN(cmdq->unalign_dma, align_bytes);
+ 	cmdq->base = cmdq->unalign_base + (cmdq->dma - cmdq->unalign_dma);
+ 	cmdq->write_idx = 0;
  
- 	scatterwalk_map_and_copy(iv + GCM_AES_IV_SIZE, req->src, 0, req->assoclen - 8, 0);
+diff --git a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
+index c66cd3229..0cac7f104 100644
+--- a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
++++ b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
+@@ -853,7 +853,7 @@ static int copy_ucode_to_dma_mem(struct device *dev,
+ 		return -ENOMEM;
+ 	}
+ 	ucode->align_va = PTR_ALIGN(ucode->va, OTX_CPT_UCODE_ALIGNMENT);
+-	ucode->align_dma = PTR_ALIGN(ucode->dma, OTX_CPT_UCODE_ALIGNMENT);
++	ucode->align_dma = ALIGN(ucode->dma, OTX_CPT_UCODE_ALIGNMENT);
+ 
+ 	memcpy((void *) ucode->align_va, (void *) ucode_data +
+ 	       sizeof(struct otx_cpt_ucode_hdr), ucode->size);
+diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptlf.h b/drivers/crypto/marvell/octeontx2/otx2_cptlf.h
+index 1b9f75214..c71647c46 100644
+--- a/drivers/crypto/marvell/octeontx2/otx2_cptlf.h
++++ b/drivers/crypto/marvell/octeontx2/otx2_cptlf.h
+@@ -178,8 +178,7 @@ static inline int otx2_cpt_alloc_instruction_queues(
+ 
+ 		/* Align pointers */
+ 		iq->vaddr = PTR_ALIGN(iq->vaddr, OTX2_CPT_INST_Q_ALIGNMENT);
+-		iq->dma_addr = PTR_ALIGN(iq->dma_addr,
+-					 OTX2_CPT_INST_Q_ALIGNMENT);
++		iq->dma_addr = ALIGN(iq->dma_addr, OTX2_CPT_INST_Q_ALIGNMENT);
+ 	}
+ 	return 0;
+ 
 -- 
 2.43.0
 
