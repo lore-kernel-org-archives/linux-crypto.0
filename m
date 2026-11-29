@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795960652;
-	b=pjKUvh0S6d2cRwtLuJI108TlqatN/omrpyMmtcNO6Qs9w4LfHsqY6lywORjJoNROBSP9
-	 tGPVTK3hW3oQSDqVvwciWoW93ue8BI8WqGjzxXBxSGAnELi+WSAhosThWDwtBnKnSLyLr
-	 B9qk/5Y2qHuNBK6Fwb0suIT957y0sTAp1hAnIs7jmjUEGpIoYtmq9u3ODE9kgVOmE1uxS
-	 BCbqe93BgFuqJPAIeYVRUjpe5DhGbBb/GhPJA4Hy/toUq0a99HyWAvwmROWrjXb+gFGQK
-	 fvF5coI4DHe3IbN8TVAq0l6m/ueW4bRAHZ3i6uDiLmZ2oik/cV+KuZUKbxGiEgi8alQ==
+	t=1795964464;
+	b=4mQlK96vuWMM9g4h2uQhuWLP+ZiQk1ferha3o7H0niqgiuiig0AL9a22YGVaE9hpqpDO
+	 VANpDefuXaLIFiwFZ5IqFqaHAXBp96pFWM2Uf6jfeOFaxXfkBkF4ebkoMlU2AWqyCaWyE
+	 0+ukFRDspgvfUYnISx6Gh7gfBdZNFGjz17NIbYgl1hQG4GnYrLfYwMXROWCNE78U9dFEv
+	 arNme6ls3/7839YWO8TZTbW9OwHG9XoVQj765ixvIqHjStAyvFVdDyqSJu3581GlzLggU
+	 XnpHVzk4m6BIZ3URz/zM9DhdeZREBb7yvOXdxfQ+gkNYLRrGE+/lAISeFT8JcOqt2Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960652;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=p2+ju4gxXe6s5KRzsP7DS8WXfGSJ5OyXctDe8GYxDn4=;
-	b=jytnBKSzrT+2Vu9H2hd7LR7xI5cEKsE+AP0d6w4ZQl1ozUpRfNcFBnexMBZ51NtMMhLQ
-	 avY52uj465cWmuKxKxGbhvXkQFZ2XOQUUWvfa0T4sIDZwsBw5a+FFj0coSxD7TJRPVmVk
-	 chbLA2F6Npz1c/KwA+LK9OdLTbbpD947/1H0NsfKQNIbizdWFIWJhPc+V1ebS5cbNyui+
-	 x5b/q0yz05xG3QyWDSViI7vlNyN0R2chVnlDdoEy2vr4M6ZT2l4KgadUbYXyvK9FPwJgV
-	 EyOTqIx7exEOqoxGmPFu/3dF4QgL8Rj+UM1pvEU3KSkqgBI+hEhEKhiG/GVOST6NeuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795964464;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pYHWnwJT1OW7tBBig6wmwBnO0rOR40IPiaf5mMOvKHc=;
+	b=Nhy/jYZVhO3WukWScXFxlSCD3Va9ea90bVih+W/FG5H5Rh4y0G5M8JqxyWwGtupl2k1S
+	 CaZrFnRH/pO/D9z8//llkkUiM5iPvP3NpBAfiRSvTkMx6MuYdf1lWAIqgUaKgfUwHZ2td
+	 WKO5FwzlG58N8bm+QtQGBTcvR7sQzywD2QMejWvn2G+hFjkK2Ro4DGeOXx8pTJyocgTtC
+	 EW5LMIEtDEoFisl4GDTlc2Y8JaJC5Q2iafmkuHyAEExG80JMro36jxw1ZyADPbeA/3F8t
+	 mV/StUoh1ze5fvi/rOFqp/Ofneu5znZ6hW/5SZgn1u4O1fY1oKFfgI+u6W8UEirOdEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IO06uqmQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuciLLS0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBC2606A323;
-	Sun, 29 Nov 2026 13:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E7C606A32A;
+	Sun, 29 Nov 2026 15:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IO06uqmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52271F0089B;
-	Sun, 29 Nov 2026 13:57:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuciLLS0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DE611F00897;
+	Sun, 29 Nov 2026 15:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795960652;
-	bh=p2+ju4gxXe6s5KRzsP7DS8WXfGSJ5OyXctDe8GYxDn4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IO06uqmQssa1Dhr58TAoyz1H8ZiVkBIjHOpMUAxQHLfuQ+1DqbHvLBv34jPCOU8Iw
-	 C5sUsPyPL6Og6ud5c+brosGDlY2xYgTaEpgtVZ4S5SfJ9OkZmR80hn04s1ylqxh0WB
-	 5fqe4Ux0ipTgXyOPA09LJkEN4AOYa1elmsHiK0vd1q7ohvnkKAKr7FTzdRCDYmTu7v
-	 ByB93tn7kYR0ySzQ9b+9g84OgRr9mtkrOV3kNB5hnVV2tdfbmUWKwYIuQqwBUceFB6
-	 jDXFgWHdE5/lthHt4zyjfA7Q78pGlFkv8b9ybjw5dzAqlaEPtB4fY9z22af+UZN4pd
-	 Vs+8tpnQ0jhaw==
-Message-ID: <sashiko-outbox-239661@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] hwrng: imx-rngc - fix runtime PM setup failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <1298662399@qq.com>, "Olivia Mackall" <olivia@selenic.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "Frank Li" <Frank.Li@nxp.com>, "Sascha
- Hauer" <s.hauer@pengutronix.de>
-Cc: "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, linux-crypto@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <tencent_E83A64A52E8D1310A0E3AF63A564FD441106@qq.com>
-References: <tencent_E83A64A52E8D1310A0E3AF63A564FD441106@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 13:57:31 +0000
+	s=k20260515; t=1795964464;
+	bh=pYHWnwJT1OW7tBBig6wmwBnO0rOR40IPiaf5mMOvKHc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WuciLLS08kMZ+VbeMzrZ/7rUl34f5pQIbvReDaprVeKfHd/5wqqtm46EcUgnMoqhA
+	 q1MGTa8K18KEQPazf8Xsp3b/bzJSe6OMYYzMCVZPMPI0BlN1435Atkk9FiKEbqpUIg
+	 5eesexKTTDVwcJ6gL410JV6aqLv8RiK/JpEPZSrnbGVIGrQ0FdJciABBXhAkJ3dSAx
+	 npxiOQQiQhrnQuuEQxTiTzgSlCq//gaCbU+1l5K8O9puUkVYZqKtuATS9E4zqCWAQm
+	 8nI7tCvGi9gcvouKI5NJvXC9gaJv6pE1gQYn2VJdQR6I/h9FECT7L+uNvjGfhXaowY
+	 ZXGflhS7UJqLg==
+Date: Sun, 29 Nov 2026 16:00:59 +0100
+From: Thorsten Blum <blum@kernel.org>
+To: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] crypto: atmel-ecc - fix missing ECDH public key
+ validation
+Message-ID: <aww-K5pU7QvldhHN@kernel.org>
+References: <20261128215039.27155-1-rc4d5a@protonmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,65 +57,78 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128215039.27155-1-rc4d5a@protonmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] hwrng: imx-rngc: clock leak on devm_hwrng_register() error in
-  imx_rngc_probe()
---
+v4 fails to apply with the following error:
 
-commit a90c66e5122e753cea99f489c48d3ebf74c67153
-Author: Jiawen Liu <1298662399@qq.com>
+  patch fragment without header at line 71: @@ -146,6 +148,20 @@ static int atmel_ecdh_generate_public_key(struct kpp_request *req)
 
-hwrng: imx-rngc - fix runtime PM setup failure
+More comments below.
 
-This commit checks the return value of devm_pm_runtime_enable() in
-imx_rngc_probe() and holds a temporary runtime PM reference around the
-setup and hwrng registration.
+On Sat, Nov 28, 2026 at 09:51:00PM +0000, Ryan Prinz wrote:
+> atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
+> to the ATECC508A/608A/608B secure element without software validation;
+> only req->src_len is checked.
+> 
+> Validate the point in software before it reaches the I2C command, the
+> same check crypto_ecdh_shared_secret() performs for the generic
+> "ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
+> and reject the request if it fails.
+> 
+> Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC driver")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> ---
 
-> diff --git a/drivers/char/hw_random/imx-rngc.c b/drivers/char/hw_random/i=
-mx-rngc.c
-> index 8dfd7821225c1..948f3ef9e8d69 100644
-> --- a/drivers/char/hw_random/imx-rngc.c
-> +++ b/drivers/char/hw_random/imx-rngc.c
-> @@ -312,13 +312,21 @@ static int __init imx_rngc_probe(struct platform_de=
-vice *pdev)
->  	pm_runtime_set_autosuspend_delay(&pdev->dev, RNGC_PM_TIMEOUT);
->  	pm_runtime_use_autosuspend(&pdev->dev);
->  	pm_runtime_set_active(&pdev->dev);
-> -	devm_pm_runtime_enable(&pdev->dev);
-> +	pm_runtime_get_noresume(&pdev->dev);
-> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
-> +	if (ret) {
-> +		pm_runtime_put_noidle(&pdev->dev);
-> +		clk_disable_unprepare(rngc->clk);
-> +		return dev_err_probe(&pdev->dev, ret,
-> +				     "Failed to enable runtime PM\n");
-> +	}
-> =20
->  	ret =3D devm_hwrng_register(&pdev->dev, &rngc->rng);
->  	if (ret) {
-> -		clk_disable_unprepare(rngc->clk);
-> +		pm_runtime_put(&pdev->dev);
->  		return dev_err_probe(&pdev->dev, ret, "hwrng registration failed\n");
->  	}
+[...]
 
-[Severity: Medium]
-Does replacing clk_disable_unprepare(rngc->clk) with pm_runtime_put() leak
-rngc->clk when devm_hwrng_register() fails?
+> This has not been tested on hardware.
 
-imx_rngc_probe() enables rngc->clk manually with clk_prepare_enable() and
-relies on imx_rngc_suspend() to disable it during devres teardown.  When
-CONFIG_PM is disabled, devm_pm_runtime_enable() and pm_runtime_put() are
-no-ops and imx_rngc_driver.driver.pm is NULL via pm_ptr(), so
-imx_rngc_suspend() never runs and rngc->clk stays prepared and enabled.
+[...]
 
-Even with CONFIG_PM enabled, pm_runtime_put() only schedules asynchronous
-autosuspend.  If the autosuspend timer fires and queues RPM_REQ_AUTOSUSPEND
-before pm_runtime_disable_action() runs, rpm_idle() in
-pm_runtime_dont_use_autosuspend() returns -EAGAIN and pm_runtime_disable()
-cancels the pending work item without running imx_rngc_suspend().
+> AI Disclosure: An AI assistant was used to assist with the
+> analysis and testing. I have verified the vulnerability, the fix, and
+> the test results myself and take responsibility for this contribution,
+> per Documentation/process/coding-assistants.rst.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_E83A64A52E8=
-D1310A0E3AF63A564FD441106@qq.com?part=3D1
+The Fixes: tag should be fine, but please drop "I have verified the
+vulnerability, the fix, and the test results myself". Your notes say it
+wasn't tested on hardware, and there's no evidence the device accepts a
+bad key.
+
+> --- a/drivers/crypto/atmel-ecc.c
+> +++ b/drivers/crypto/atmel-ecc.c
+> @@ -17,8 +17,10 @@
+>  #include <linux/of.h>
+>  #include <linux/scatterlist.h>
+>  #include <linux/slab.h>
+>  #include <linux/workqueue.h>
+> -#include <crypto/internal/kpp.h>
+> -#include <crypto/ecdh.h>
+> -#include <crypto/kpp.h>
+> +#include <crypto/ecc_curve.h>
+> +#include <crypto/ecdh.h>
+> +#include <crypto/internal/ecc.h>
+> +#include <crypto/internal/kpp.h>
+> +#include <crypto/kpp.h>
+>  #include "atmel-i2c.h"
+
+Sorry, I should have been clearer about the grouping. I'd keep
+<crypto/internal/*> as a group before the other <crypto/*> includes,
+with each group sorted. That also keeps the diff small:
+
+  +#include <crypto/internal/ecc.h>
+   #include <crypto/internal/kpp.h>
+  +#include <crypto/ecc_curve.h>
+   #include <crypto/ecdh.h>
+   #include <crypto/kpp.h>
+
+> +static int atmel_ecdh_peer_pubkey_valid(const u8 *pubkey_buf)
+
+The function name reads like a predicate, but it returns 0 or an errno.
+atmel_ecdh_validate_peer_pubkey() would be clearer imo.
+
+Thanks,
+Thorsten
