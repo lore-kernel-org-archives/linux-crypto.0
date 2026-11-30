@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046438;
-	b=dA3FBpe07Qa/p3mAfD6TNmTKIjQS7bG9TK8UXs9VMKYrK+wRfG0UWJLwtstxhRH6m1Cf
-	 xqmgGjLb+4/WpnkpuPX+lvV4/uOUV/YBZOh2iQIO+N1wJkcQ6lDhonfns2N2mszFblKog
-	 95n6q+Z6YJmeZbsIGde/fqW+zI3x4U6f9hpLOef0M3INz9i0esLCeLIqqzEDEGGFFICZZ
-	 6BYDgmRhR3/tKrcEINkPvJwaeQWpPOKJN7XSSxURffiCycKu4or/g74Ji+0wj4nFHMTj7
-	 vXUb7xTKUvo0BqUY4JX4APia+NnNYEQD+Y3qJkuzmdyv2e7pFsoBOJPVmMyngccIKJg==
+	t=1796049523;
+	b=Ydt1XGIsS6kNK+CFhTobWcp6nyzeHz/1sOIaS1c3yJGaK76LyByYg/sjLiyTPqC9fD9a
+	 KJvI0R8nfWBectsUoFsYXc5L06jPu0ppFCAr0ud3YEOoCJT3jUfo4pxJ0M/lyDeTQ49Ma
+	 b9aqn/lBlBRNa+3ZF+vjwn+Hr8ZATo2t0kgEu+oNDNLyT3SpV9knhAaThCZNSddyyXRYy
+	 YKDrTKAGeob1BPsB0egEkRLV8v3VF3HGfCzH5LLd2HQywfaUF9HCeWEsDwxboMmUKiB9R
+	 gb7p2zDOdmHM92skarnM6CIty+rb2G+8pKQ74Mg8r1CDmpOOfsUFZnIW5CIFI/k0oHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046438;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-	b=tGLBVFIFgNwSoYw9/S7uDuvGquI+Q2Zn943I3KqcKnv22B0Aul2Usm0vAZV1ZX9qu8iN
-	 hJ875OyqqXnJd21hqwUxAB/sxIfozsduZI3eP8I9bdEiOgvGSm9RRjnCd5cjrEWDdmCi8
-	 tCIuH0qlDzpwNjPUdkiyfazg/Wtkw+fjkI8BgnGH80D9B/5oNEmM3W9IQwg1f68RP5Kni
-	 O8EKvt4KfCATf1K/6FNRkcZkwOyqeKZrASO2pX9W+LtjaBwLaJhPRJq1SU7ct1N7Rosrp
-	 KaW9kyBksqur9QXBhovhWvNaxmDaOG3bb9iWunkJWz1JXsgAieLtuhumlnystamMhHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049523;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=z+BdV5Al7keMbkiXtIKOmVGiXNtdY3yhPItaKjiESqo=;
+	b=mU6/MMQXxrRM710fTZ40gzIj3995Ws3iQmZqZliYDQJmeSKs1sJZiI6mA7QunUPX67GU
+	 a5VcpI0wX9XHI7GpoyF4/c0crgzJjtyo+stCbxCJi+TM6qVKITVCBteh1eCKlBIkW0m9u
+	 iEmUnALElHOvmzUSZVKzFA4pWTHfA2HmDcfn6PZ6JfhoZ0nao9nIgc2qjAWRQhmqMssxC
+	 NBSsNs8DMU7Vw2EZ2TzFYPU7a8snrEuiaALsDP9qxVy6dJ971sXaUi7r5FQ27xnG0E+CQ
+	 zcbIDPmVppcNfm7fLOoW2wL4AYcYwjKWAjnGyAUWfXlqH6h6tZBFfegGaVkwijCd89g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1T4zlE;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diAkbAPr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86E3606A6AE
-	for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 13:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D86E3606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D3C606A325;
+	Mon, 30 Nov 2026 14:38:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mw1T4zlE
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb549so376983f8f.1
-        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 05:47:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046436; x=1796651236; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=Mw1T4zlEtlAwDQHxAQXvREJk3ILFaVSUDTjfjBLc3qFmYYY4k8KPh42dREDBzCW21b
-         d74jxwbS+fJhj+4WGTGdmpByybPOQJEaD+rvJ0UaHAk+Gw++TsECpTrpxxgxk2CGDFNi
-         RwRnz6azLDLzKcCgo+iJxAwJv4lc5zDE7s16gW60WiwHn0UqffK8Y4eOGxLfOVq2vJKG
-         t4vwT/mkI6dQwQWBRLZkNzvPrVhvXUIy0TJ8fWqvRtDGuMvrG4jNKTJVBcKfRTYFRY2S
-         zj87l++7r3ZR1xEir/siuABgvRZe5ekkmmNNr48mhyRfRRw8XBQfWPikgPw15fKHGSNp
-         7dLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046436; x=1796651236;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gKpPBMnyQAoEf1eZfWK9lMkhJsuBImrts0qFYM9hP3E=;
-        b=2Ol1vyYHgOZv1U2bsexBpmjZZJWS228u2f5+UdzqOEOk5piJsS5ar/4cw4i77FpUsF
-         LEN4LBxN9m5tb0xFFDrL9Naof7fyeGl0LNeB9ZSpIOGU0zhDfirrsk5m98EoNetagTzV
-         FBtVB8xefLj6sYdYpqJxEvQgXPt1yyBCEjW3/tNAqzMHSMKAeHNtD24UgzTFQ0PDpXPg
-         vM228KciWqO54ReBfbx2tHkZ23QmR4nnyh22Ly8VOh0FD6KCmXGaDUiXVa0LLpHMfQXD
-         UyIPKG3BHcg7rSFnfRSanRqC2RFL2G1Dbh3v7Tl302Y7xXXjA/mA6S4n3d3Ef2HGTDwS
-         1fTg==
-X-Forwarded-Encrypted: i=1; AL+hErG0IFfMXxf2sGWTnXxRojj5QKSdtf6/o6bhdiiBfwRz8WEgqN2NPLbXAo38VByveLfTo8C8xIFqiPoDizg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9afVydikRc+0EzfQClYfSmGu4naoLca1o35AZURAnrzQcL1Lcj
-	pfGnp72plpk8S8Bnpbm89QHVYZtTsMrs41Tz4UXr4+HR87JumVAZt0Tb
-X-Gm-Gg: AZFdTZeIvhfvUIjW5KBvbP06JRdoIJThfhh1yyUufyfQV3wafvfU4xAs72a0l6zU6gw
-	YQv7ac5vsV0wgU6TbgNq3n5kW0OB87dx83Pp+2PWB+RUoCG13HF70WGNOOX3RT7l2hGYmA6edqu
-	pMrqJWZ670Z4mJNgrDdNWlBuTtEOdrjOIblmUBgPdQmG9nIZR1q2LHeW0MOi56q2cGi2TJxmgab
-	HQQ/ko0PMjikRDEdcJ3x0RhfZBkFA3PPOaxABYz673DE3djlESDSDQy45mU1aXJADbZ0qZb/Ufk
-	dVYJArgYuWEOkRCicCbfzggWT+lrZkJyjzkSSlL+OU0qYelSkkDsqeO2w95Oe6OBd8ZjSBbD+ns
-	RF0f+DEpS9Bw3naTNaQHN0f+2/X10F36NCRvbsi0kQvJq9NauohH12Hf+eiWsaoGcqbP5FfddXF
-	Pi8eEvj8UgiDmRxLJ366q3+jW9btg8ko+QQMZjJjmQjbE1vhp0MdPYGBLNxegAvfJp1Ii0aiMFt
-	YYINQtOins8ts797tbU/CMLQ2Jkdq8jL/pD06UqmFC04VN3BTraDThW5eOEl6NUDU5xpPvovvTz
-	HOSn8OoisP2BSEzp0zsFTV8JuyBCn1VEi6iHUw==
-X-Received: by 2002:a05:6000:200f:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4c35e14011amr11360296f8f.11.1796046435498;
-        Mon, 30 Nov 2026 05:47:15 -0800 (PST)
-Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.47.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:47:14 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:26 +0000
-Subject: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diAkbAPr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB9B1F0092F;
+	Mon, 30 Nov 2026 14:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796049523;
+	bh=z+BdV5Al7keMbkiXtIKOmVGiXNtdY3yhPItaKjiESqo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=diAkbAPrNeCHQBatvkfznN38PCsrWV81oCcqJ8y0a3fzBMMsszgxojs4YCl9lqe2r
+	 Lw/YOO2OkYaCEI+PursdDJBPgll8N5duQ79KNUAYwZXBeSmFoK9uCwG6bMYELAREy7
+	 sU7KJDn/M5+PztaeUidjGdtXXBbNE+DqxnkvAW7o4ospdjqXvQ/3CqbPqRQwZ/na1y
+	 9J695fqb2uMUC0m+e0Ur+9bgK3wcjSQn5obFw4+hmJDdm1WR28rY3grH3YzcuAtWWe
+	 4FsnDLD7GUSv9OXO2faiC4pr1yAqegm+q7H3xiTLUvF5beyjh/8Za/xJXyhCbgNpti
+	 MKzw1RXQrNXAQ==
+Date: Mon, 30 Nov 2026 14:38:36 +0000
+From: Lee Jones <lee@kernel.org>
+To: Sahil Malhotra <sahil.malhotra@oss.nxp.com>
+Cc: herbert@gondor.apana.org.au, horia.geanta@nxp.com, pankaj.gupta@nxp.com,
+	davem@davemloft.net, kernel@pengutronix.de,
+	meenakshi.aggarwal@nxp.com, Keisuke Tsukuda <tkdkei@outlook.jp>,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 01/10] crypto: caam - Fix descriptor buffer overflow in
+ caam_process_blob()
+Message-ID: <20261130143836.GA90630@joneslee-mac.roam.internal>
+References: <20261123151055.2533735-1-lee@kernel.org>
+ <20261123151055.2533735-2-lee@kernel.org>
+ <20261130102632.4032882-1-sahil.malhotra@oss.nxp.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -92,341 +62,46 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Georgi Djakov <djakov@kernel.org>, 
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org, 
- linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org, 
- Stanislav Aleksandrov <lightofmysoul@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=8003;
- i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=0/jzbw28x2fK+F6XkamH+H90ALLhw70vTUFXLk2HSv8=;
- b=uUK72NP6kdzNDcWs8E47i6VsI36v1pOngPh5gzLNU6UW1leL3ljoIKRZpKfzBr9vsxr4nYMXP
- UbGXceDkB0qAH5MWfsTh0mhF/msn+xFczT8AoCoFcR/hYodyFrrP5vm
-X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
- pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130102632.4032882-1-sahil.malhotra@oss.nxp.com>
 
-Add the device tree for the Samsung Galaxy XR headset, which is based on
-the Qualcomm Halliday SoC (SXR2250P).
+On Mon, 30 Nov 2026, Sahil Malhotra wrote:
 
-Supported so far: the PMICs and their regulators, the power and volume
-down keys, USB in high-speed peripheral mode and UFS storage.
+> On Mon, Nov 23, 2026 at 03:09:52PM +0000, Lee Jones wrote:
+> > However, CAAM_BLOB_DESC_BYTES_MAX was not updated and still reserves
+> > only 44 or 52 bytes (for 32-bit or 64-bit DMA addresses), whereas
+> > caam_process_blob() now writes up to 60 bytes for standard blobs on
+> > 64-bit DMA platforms and up to 72 or 88 bytes when encapsulating a
+> > protected key, overflowing the kzalloc()-allocated job descriptor
+> > buffer into adjacent slab memory.
+> 
+> [...]
+> 
+> > Update CAAM_BLOB_DESC_BYTES_MAX to account for the protected-key
+> > commands and the extended sequence pointer length words.
+> 
+> Hi Lee,
+> 
+> Thanks for the patch.
+> 
+> The analysis is correct, and the new macro covers the worst case of the
+> current code.
+> 
+> Keisuke Tsukuda has posted a fix for the same overflow:
+> 
+> https://lore.kernel.org/linux-crypto/20261124002830.35444-1-tkdkei@outlook.jp/
+> 
+> It drops CAAM_BLOB_DESC_BYTES_MAX and allocates CAAM_DESC_BYTES_MAX,
+> the hardware limit for a job descriptor. I would prefer that approach.
+> The overflow came from the hand-written size falling out of sync with
+> the descriptor code, and a fixed maximum avoids the same problem the
+> next time a command is added.
+> 
+> Only one of the two should go in. Unless Herbert prefers this version,
+> please drop this patch from the series and let Keisuke's go in.
 
-The vendor firmware has separate device trees for rev22 and rev25.
-They differ in hardware that is not described here yet: the display
-panels, their supplies and the DMIC drive strength. So the two .dts
-files only set the compatible for now, and the rest is in
-halliday-samsung-xrvst2.dtsi.
-
-Tested on a headset with board id 24, which gets rev22. The rev25 one
-is not tested on hardware.
-
-Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
----
- arch/arm64/boot/dts/qcom/Makefile                  |   2 +
- .../dts/qcom/halliday-samsung-xrvst2-rev22.dts     |  12 ++
- .../dts/qcom/halliday-samsung-xrvst2-rev25.dts     |  12 ++
- .../boot/dts/qcom/halliday-samsung-xrvst2.dtsi     | 215 +++++++++++++++++++++
- 4 files changed, 241 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 19310879349d..3db0b12bb432 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -26,6 +26,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= glymur-hp-elitebook-x-g2q.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-lenovo-yoga-slim7x.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-qcb.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= glymur-sip-crd.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev22.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= halliday-samsung-xrvst2-rev25.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= hamoa-advantech-som-db5830.dtb
- 
- hamoa-advantech-som-db5830-el2-dtbs	:= hamoa-advantech-som-db5830.dtb x1-el2.dtbo
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-new file mode 100644
-index 000000000000..5f9b5e29ce84
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-new file mode 100644
-index 000000000000..1996dce79c69
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev25.dts
-@@ -0,0 +1,12 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+/dts-v1/;
-+
-+#include "halliday-samsung-xrvst2.dtsi"
-+
-+/ {
-+	compatible = "samsung,xrvst2-rev25", "samsung,xrvst2", "qcom,halliday";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-new file mode 100644
-index 000000000000..60a2049e0157
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2.dtsi
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-+ */
-+
-+#define PMK8550VE_SID 5
-+
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
-+
-+#include "halliday.dtsi"
-+#include "pm7550.dtsi"
-+#include "pm8550ve.dtsi"
-+#include "pm8550vs.dtsi"
-+#include "pmk8550.dtsi"
-+
-+/delete-node/ &adsp_mem;
-+/delete-node/ &cdsp_mem;
-+/delete-node/ &video_mem;
-+
-+/ {
-+	model = "Samsung Galaxy XR";
-+	chassis-type = "headset";
-+
-+	reserved-memory {
-+		video_mem: video-region@87c00000 {
-+			reg = <0x0 0x87c00000 0x0 0x700000>;
-+			no-map;
-+		};
-+
-+		adsp_mem: adsp-region@88300000 {
-+			reg = <0x0 0x88300000 0x0 0x3400000>;
-+			no-map;
-+		};
-+
-+		cdsp_mem: cdsp-region@8b700000 {
-+			reg = <0x0 0x8b700000 0x0 0xf00000>;
-+			no-map;
-+		};
-+
-+		sec_xbl_ramdump_mem: sec-xbl-ramdump-region@a7d00000 {
-+			reg = <0x0 0xa7d00000 0x0 0x300000>;
-+			no-map;
-+		};
-+
-+		uh_heap_mem: uh-heap-region@b0200000 {
-+			reg = <0x0 0xb0200000 0x0 0x40000>;
-+			no-map;
-+		};
-+
-+		uh_guest_mem: uh-guest-region@b1000000 {
-+			reg = <0x0 0xb1000000 0x0 0x1e00000>;
-+			no-map;
-+		};
-+
-+		splash_mem: splash-region@bfc00000 {
-+			reg = <0x0 0xbfc00000 0x0 0x7e90000>;
-+			no-map;
-+		};
-+
-+		sec_debug_pool_mem: sec-debug-pool-region@800100000 {
-+			reg = <0x8 0x00100000 0x0 0xff000>;
-+			no-map;
-+		};
-+
-+		sec_debug_log_mem: sec-debug-log-region@8001ff000 {
-+			reg = <0x8 0x001ff000 0x0 0x901000>;
-+			no-map;
-+		};
-+	};
-+};
-+
-+&apps_rsc {
-+	regulators-0 {
-+		compatible = "qcom,pm7550-rpmh-regulators";
-+		qcom,pmic-id = "b";
-+
-+		vreg_l1b_0p912: ldo1 {
-+			regulator-name = "vreg_l1b_0p912";
-+			regulator-min-microvolt = <912000>;
-+			regulator-max-microvolt = <912000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l3b_1p2: ldo3 {
-+			regulator-name = "vreg_l3b_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l10b_1p8: ldo10 {
-+			regulator-name = "vreg_l10b_1p8";
-+			regulator-min-microvolt = <1800000>;
-+			regulator-max-microvolt = <1800000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l13b_2p504: ldo13 {
-+			regulator-name = "vreg_l13b_2p504";
-+			regulator-min-microvolt = <2504000>;
-+			regulator-max-microvolt = <2504000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+
-+		vreg_l15b_3p072: ldo15 {
-+			regulator-name = "vreg_l15b_3p072";
-+			regulator-min-microvolt = <3072000>;
-+			regulator-max-microvolt = <3072000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-1 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "c";
-+
-+		vreg_l2c_1p2: ldo2 {
-+			regulator-name = "vreg_l2c_1p2";
-+			regulator-min-microvolt = <1200000>;
-+			regulator-max-microvolt = <1200000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-2 {
-+		compatible = "qcom,pm8550vs-rpmh-regulators";
-+		qcom,pmic-id = "d";
-+
-+		vreg_l1d_0p88: ldo1 {
-+			regulator-name = "vreg_l1d_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+
-+	regulators-3 {
-+		compatible = "qcom,pm8550ve-rpmh-regulators";
-+		qcom,pmic-id = "f";
-+
-+		vreg_l2f_0p88: ldo2 {
-+			regulator-name = "vreg_l2f_0p88";
-+			regulator-min-microvolt = <880000>;
-+			regulator-max-microvolt = <880000>;
-+			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
-+		};
-+	};
-+};
-+
-+&gcc {
-+	vdda-refgen-0p9-supply = <&vreg_l2f_0p88>;
-+	vdda-refgen-1p2-supply = <&vreg_l2c_1p2>;
-+};
-+
-+&pm8550vs_c {
-+	status = "okay";
-+};
-+
-+&pm8550vs_d {
-+	status = "okay";
-+};
-+
-+&pon_pwrkey {
-+	status = "okay";
-+};
-+
-+&pon_resin {
-+	linux,code = <KEY_VOLUMEDOWN>;
-+
-+	status = "okay";
-+};
-+
-+&sleep_clk {
-+	clock-frequency = <32764>;
-+};
-+
-+&ufs_mem_hc {
-+	reset-gpios = <&tlmm 224 GPIO_ACTIVE_LOW>;
-+
-+	vcc-supply = <&vreg_l13b_2p504>;
-+	vcc-max-microamp = <1300000>;
-+	vccq-supply = <&vreg_l3b_1p2>;
-+	vccq-max-microamp = <1200000>;
-+
-+	status = "okay";
-+};
-+
-+&ufs_mem_phy {
-+	vdda-phy-supply = <&vreg_l2f_0p88>;
-+	vdda-pll-supply = <&vreg_l2c_1p2>;
-+
-+	status = "okay";
-+};
-+
-+&usb_1 {
-+	dr_mode = "peripheral";
-+	maximum-speed = "high-speed";
-+	qcom,select-utmi-as-pipe-clk;
-+
-+	status = "okay";
-+};
-+
-+&usb_1_hsphy {
-+	vdda-pll-supply = <&vreg_l1d_0p88>;
-+	vdda18-supply = <&vreg_l10b_1p8>;
-+	vdda33-supply = <&vreg_l15b_3p072>;
-+
-+	status = "okay";
-+};
-+
-+&xo_board {
-+	clock-frequency = <76800000>;
-+};
+No problem.
 
 -- 
-2.55.0
-
+Lee Jones
