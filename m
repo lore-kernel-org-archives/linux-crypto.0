@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046403;
-	b=cY3m8ceVFR8iyhQZqJXLf/1dNVKuDYEVG+fUeL76FPWTM1q60xhZlUB1xDa5gboVvE90
-	 jDoQ71nvZxWLZIS2UNWgPgfLJj2VbqocfCb8YqHh7CSLDW95DyOBWNykOIcMd7SyjL8Qj
-	 9xwGFCf3kpNFoht8dhvm7FsKZD8ucUmpEjQCN1FF+cMIieDeN99gm7AwzG/AFWIbNY4Vg
-	 InyMaGhjiqo1HOhQs3G1lT77Na7EIzM6yDd7PlHlSYwZ1DmsRiX8ANE6PlKSi0YzJjIcc
-	 ja7zb7gJdDgPFulUvJaP+Bp1KhU1NgmJpsFvL4lA7NIQB8rdX6BMdUQIIXjSywAz2GA==
+	t=1796046411;
+	b=NnvE6+kuBoLam/JOtT/YCruV5eMnKVujeOXY5yr4riQZhq0bilevdI8LgZrstjSQ5Sp2
+	 QLavvoLxniF1Vt/SSU/Qu9vktxzQm7k0b0sPZmS4CfS09mcisuOhZckmT1QULmTRUV2y6
+	 DwLyAnm1xvp9Tp3uCDwKZY0UmCi4ZIXG5xZKaAbEgDr+ERrTVz3WTa6+T1EmaHI+GQDUj
+	 NBMhhZ3bJoh/8REGv7V/ExJf9LpuBuXo4LhPfz+aGVYnkt0eE4N5c8hKwkapxWn4aCAR+
+	 rVD7VVn5RX6ckaqrxs6mF9NFxal+d7ci4l+ZGckm1aeYXmP1GojFWAmb/d4+1389dHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=oXtG7unj8KPVo5ZHcswWaKsEJQuS7Y5YiwYYtQMu/f4=;
-	b=LKMjJ2+FQzwMgxKHQ+gqka9A5Z+AigLhkB1uhKqJIkVS/HQC5U+qwduTdjOwzxQsi5Wo
-	 MK+6aINz3zXPMqU9ypp0ZqXTu1Bl3IanXBpcet5e5kJYMZUH3oZfG1CueVd+DayWgk9Wa
-	 8dyskjqxddVPkf1ikf9aqtAf8f12HRqbFWEa4YYjRDEEem1ha4iPrG6IivV/XzTHrivGD
-	 2LATYXlvm9J+qTa5Eh5cgOvupL63SKldKv6bu3+TIy/oyO/+TVUJXNiLzAGwE+OurcHrk
-	 5eCuGaOFrEtyDguOhrnGNtJILx9EBXlCM/A9I0xtmipmoj60CObBtPIosVWGGs3BEJA==
+	bh=0gMkbbLOot3bX7ZvRSJsql+Zsoh4W/ttXNIHMpReErE=;
+	b=xDiny/jZjGfYtuaNvRjklDzAqI4GMFvK7rAGbJe5cGaEaGgomPqaT00vIgE+mpCi1iic
+	 3dJOFmZXTYPcvEmLJAcOexD7Kyn49Kqj53uX43PUJSS/Wp6mCFB07fqVng36KAaVCOpS0
+	 nt0INGXn26gcANLGQkKgp0VDSrL+bNqYBpbfA5b8lAgt9CSsAfH8l/fNiWa9ebjzS2NWW
+	 X99Fuo+BQ2g8kK6w+0sPiQv3t+n/kdFSPLlH/00pdL7GeeB+8K7j01DLMy5QRcw8JeGk9
+	 tEhPc+EMf/TgG+stMyFp6x/q50H0g93fG9BA1jzBZTw1RUfldiOTD/hl6eq8KUBNAmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz4SDoM6;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQfBVZVu;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB22D606A32F
-	for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 13:46:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB22D606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C945606A334
+	for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 13:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C945606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz4SDoM6
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c84abcb549so376383f8f.1
-        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 05:46:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YQfBVZVu
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c84abcb549so376546f8f.1
+        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 05:46:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796046401; x=1796651201; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796046410; x=1796651210; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oXtG7unj8KPVo5ZHcswWaKsEJQuS7Y5YiwYYtQMu/f4=;
-        b=lz4SDoM6TAZPemjof6PfvgzSM1pMNaKQVvesoh5c19H8Ak1LwofwHmv52HypPthC5L
-         qt6a/uiPcT86jOY8Zs64CBzyfVI7IISrOeZU8WdoyrtkRDPvsSCyXeFBmq6ZC15oV/AA
-         4gtdGNHlkAr3C6mu1+3wwyVBTMztnMxyXmV9e4Xu+nLeohzge8NK5zkfGsrko8iOepZp
-         gWp739BzABdmHhMIp2ZeX31WOMKQyxI6XjwyTat54hahZ9FFvu+y5r4Loy9DUah5Dsl/
-         o3a57lupAaIxP6JOYmVZNAc2zavHAmvlFVBBmJli2xxRclfBNtyGB9i2SE6yfDm1qZr6
-         aGNw==
+        bh=0gMkbbLOot3bX7ZvRSJsql+Zsoh4W/ttXNIHMpReErE=;
+        b=YQfBVZVueFSnsWJBDh8U8ta+qPnR3UvmUEfK5SgyWC1f37jwIncDEaSmnWhy/ZRuJC
+         PFJLeigXJGHZEJWjXe6EAhg7+TMFSBxSMVqfuCO3JjGQK4ojc7q4uvkgZFtOZQpNjXqc
+         COLnfQM4KOGFN7iz0uSNGnmzRDNRMDW/DIb5hhHgOFhO2aw1NY5QKYjBRhddXsYaJsjK
+         CsF0VN5jDvOrJh8rqWlgPZVolPWQxZAcNN930SNDFq83YHQ4GYb1/neW6qxOzKz8td/Q
+         IRb0mb3iqOUvUbudnBgaSfD6VyJtuvLECz1rz5806oi7vthewqUsxPgQ0aFrO9cq8kbZ
+         ajyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796046401; x=1796651201;
+        d=1e100.net; s=20260707; t=1796046410; x=1796651210;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oXtG7unj8KPVo5ZHcswWaKsEJQuS7Y5YiwYYtQMu/f4=;
-        b=EuKnWh4428JOBwo8LOkpzzsf86goXMHdF6a9LA3owWBTcfxyoy1mMUfQRNs9CQ2D9U
-         Fy8Y2Gy6nL95Bzrkm2FAtJALoeQdaP3AawXSN8j2UdCr4FL1zYFqHxSA7+3CkCQhsc/k
-         boruYQFkXBr/FXeMtsNhtetdtGdchDdi2exrqFQq5v1uIkwl4Ubn04ErVUA5oZIjriYI
-         +mjNkR5djfsb8td0xSuZeRrcGNzqfNJhnVJHUjR7ggMcUKVTO8C8B4Kra9JIxLdfd2au
-         R3KoFxYn5HrOtrozEGDHSazZ1rjFQpG8cX0ojPyKr7FpZKnsaDsdxInRXsgdIAsOO1u2
-         6EPA==
-X-Forwarded-Encrypted: i=1; AL+hErEB3l0+QkdDecTwYM+lTOXY6FD5CIYWAWXm9mstJh5qZjUNd9TmxLI79mxfG9xIGyr2V3jzr+r3q1pae54=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KXKSOyhI85UIFt9DwcenkVpuaG5HDEUhKQiCSR4a/lzzCG/Hk
-	o+cdriF4z9kww/8IuZrzm2or8dv4fxjuUbLU8R+U9ZsboVJBz5r57Km0
-X-Gm-Gg: AZFdTZcHxhIkBL64s7RRGKrVWJULIzwbu/npPYSv2rzTgZE4C61oFQTevPWUfrqMOA7
-	pzgAR/hj9QfP6vtlMnhQ1Ma0f0Pyd1HqIjzc11CpWKzCOBRy2pYGQJqIw1dofwvmd+AjT/eIAKI
-	/qqhWzQaAT6pGEZCM7jmwPTTnS77GYK70qeLIhww6QY3DVvxJXFg+ee4Rf+BMDX7BlcivK5QqCp
-	X1fqXTkP7gB4YzhbbLt9MXm3V85VSj4jZsOWunHBW/7/XnxYDIgP6Gsy42A64K/HDcHm4DK/KMb
-	wDFYExKB/so56LoFPQ5IzCNRfsTnKivOgZ0lHe+slObsREeAtqNQtVFnd0tuHOohZzAI1kiIf4a
-	xgLC5PBvKYbXQia9KM3BfLpi+cksgovlucJEfHuspZvXLuGb+7HZGfz9OBRlB3ItECpv8hLBhSO
-	NPYCF3P/13wfX6kuyUjaXpHQGzFfG6iJ3lL6JGv3/BCYDg51zkPd6/qigt30M8qkXri7SqIncLs
-	8XZWOoDsRDZ9XcdYa4v8asLKdeIHOrFWdaTMt7ZO6YknHFmg0KK3yJ29X9UdQ2E+ZRTpXlRGm1G
-	PoG9H8olc/fVRnc36FfWjZiw5UxOuN1e21GhZw==
-X-Received: by 2002:a05:6000:2313:b0:490:50c1:f359 with SMTP id ffacd0b85a97d-4abb4d70071mr67707506f8f.39.1796046401129;
-        Mon, 30 Nov 2026 05:46:41 -0800 (PST)
+        bh=0gMkbbLOot3bX7ZvRSJsql+Zsoh4W/ttXNIHMpReErE=;
+        b=Q7prRrXxLzjtADyRTQMuESZxnC8EIu/pZezMZcPoVc/EMpPcWwRo+gwY60kapbxVgI
+         TVbyXXi7wricnh6gkSFDE+zzcPcsGjab/s7K8Y3c4oaG2N/xjaxtrjEbxIfGVN/VjtRS
+         6j+xKfdlqHyMC8kmb2zDteK3HsSwOTUkV1wmXdEZIe4BI7fkABCZc2SyNrX4LIkBSmhi
+         goHK5XygHIGw3rJee1pJNrDDEmmmsz3H96W3wKILNZjAQ8cBG0abcfNPHT3/CliDCG04
+         diXOfANL5JR9q5mF5J5nQBqJNLt3zTGpNrUoCu39B90kHSnaXV7pbaJ4mfKNkC76QaIh
+         NqxA==
+X-Forwarded-Encrypted: i=1; AL+hErFPBxrutLLTjeO4vemOXmfkf6QoLc+ilGyMaHYmIcl0stMhgx32JKBQxhry/NDDihjVHZfPIJq4O/3EPLY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9vQGx23ZObCtY6burTzntzpqnb/jGL5ppUE6HlNI0osMxgqWNW
+	azE66fMwWwWcVPHLrhvsWxQNn71mxmtM0BGbLbZah32bc9yvz1w8C8mL
+X-Gm-Gg: AZFdTZftQTCATAuaFEJXD0ucJ0J6dSvW8CAIM1321EQyD09A+V3n061DU12EIEnA48N
+	7isIgq+SXO/hoXTaDNmyIbq5Gy6sdCusEGKP/5s+gQF1YpQe3j4tJ/CNku9rWykMiAJu92kBkgk
+	pIp3/w4TVyHC6p+Hoeo+Ath7U153SKOInqVeT3AdPPwDyoAmUuMa5XHqaFsYweah8ub0zRwz/5d
+	pVqoNlZ4CO+eC6YREYmvb5e5yhMQ4NsEzdX7WVhkM3HkIs9eq51F5GM+2a9SBLIIp5iTCfLqt7U
+	mh73qssXC/zvjmxRO4vtBeGRC6xDSo/cku0aGdHKUh1E9z7ELIQfC2RJUg//JvZAu9YrndVe0wS
+	tci3Gm1kg4UkXvoLvDWtuV87+4tpsu6IcGJbkj8utM3h1I+qW4jDTaOXfN4upWsy56Z3HuTZZCE
+	Od8mph+mgn3QjWZe2IFx/2yvGFJGohdqy+4La7M+gCylk6yHl7s5Quie3raxt+EyKk2hMeIJTRn
+	T9YtWseWVeRVwNqxjWqF7B3M2LoVeY3coKtVB5H3zNhW2ppvVQjawIpfk56XSjadhDwpixCdhtR
+	wNu9Me703ZXOB8L6aiCIOCdvvAyBWZ2FTDgONg==
+X-Received: by 2002:a5d:5f85:0:b0:4a7:1613:7206 with SMTP id ffacd0b85a97d-4abb57f7b6fmr66872525f8f.47.1796046409766;
+        Mon, 30 Nov 2026 05:46:49 -0800 (PST)
 Received: from [10.32.31.199] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.36
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm54102610f8f.45.2026.11.30.05.46.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:46:40 -0800 (PST)
+        Mon, 30 Nov 2026 05:46:49 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Mon, 30 Nov 2026 13:46:18 +0000
-Subject: [PATCH v4 04/12] dt-bindings: phy: qcom,usb-snps-femto-v2: Add
- Halliday HS PHY
+Date: Mon, 30 Nov 2026 13:46:20 +0000
+Subject: [PATCH v4 06/12] dt-bindings: crypto: qcom,inline-crypto-engine:
+ Add Halliday
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -95,7 +95,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-halliday-dts-v4-4-8bd36ef89b74@gmail.com>
+Message-Id: <20261130-halliday-dts-v4-6-8bd36ef89b74@gmail.com>
 References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
 In-Reply-To: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -127,35 +127,34 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=961;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046378; l=991;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=vc+yCVm63yJiTEyLJCU/ghFkRJa2TidHkMEEWzw/3Gc=;
- b=gWwu75RZh5tSMl+LYVXf2TolDngGBrpAoHM/xsVJ48w29n5sjrD73YTwLIcKgcOqmjyH7MKQX
- QbDOtEB2EWbA0hESSqCpNj6Bc8a89ixeBkxzWBxGFhFJRa9aDL0kdOb
+ bh=iODhhsd3yfvGtcciUvxgx8qkDXgsEtkBlczLh6ZRfrQ=;
+ b=cT/P1iaEthC7UfC1kDW2iao8XKyMiFiO+fMhoZxscQCJIUi9pBWNMrNy2C1vNXDxFN1gkibev
+ zzgwH9PSurcAKE1LME8v+eW/I8BXNCTcA0uCaRpbADv8a/OTj+tLlVA
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Document the Synopsys femto USB high-speed PHY on the Qualcomm Halliday
-SoC.
+Document the Inline Crypto Engine on the Qualcomm Halliday SoC.
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml | 1 +
+ Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml b/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml
-index 661759b25064..8ff1db4a1d79 100644
---- a/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,usb-snps-femto-v2.yaml
-@@ -22,6 +22,7 @@ properties:
-           - const: qcom,usb-snps-hs-5nm-phy
-       - items:
-           - enum:
-+              - qcom,halliday-usb-hs-phy
-               - qcom,qcs8300-usb-hs-phy
-               - qcom,qdu1000-usb-hs-phy
-               - qcom,sc7280-usb-hs-phy
+diff --git a/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml b/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+index 23bf98c2b9fa..1512fd1d7471 100644
+--- a/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
++++ b/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+@@ -14,6 +14,7 @@ properties:
+     items:
+       - enum:
+           - qcom,eliza-inline-crypto-engine
++          - qcom,halliday-inline-crypto-engine
+           - qcom,hawi-inline-crypto-engine
+           - qcom,kaanapali-inline-crypto-engine
+           - qcom,maili-inline-crypto-engine
 
 -- 
 2.55.0
