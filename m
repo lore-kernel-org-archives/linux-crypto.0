@@ -1,151 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.73
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796008026;
-	b=aenKO8ZM4Uz10/1ovNpyerNjS1ERB8rhDO3nEhMQlWQrRrFX9IIqsn7N/fKE9xVTgklM
-	 6OKShD917tS4vQI8DWvY3zHmbeQu4Aabl/IX90E/pGTq0yJn/vIYRgs83MoLcN8x6aBhs
-	 aYEugZ8sQrSb8M8VzAidn5wF74gyWvWsZNIx1+VXgyKAS1G8ZrtOe2slp+V8/qEE08GWA
-	 HKSJp9bMq2XALu3mKYbxjd6PEop5ryH9Qj87GyY/9fy8+CfcVpR7WcnF2+wuJqigaNSvE
-	 owDejOByT8c3vIELNQiLAfHVgfNxnPQ1LrivYEF85NoGNLRaoK+WjfYtEeguMPdESlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008026;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7NFp/lB5XfliTyiC0pGDx7lA1U62HLU+xAwz9vwTozA=;
-	b=Fb+jBTf42isOBPRc3tF4Vzs82rJNduGZB+MItMAO4m3RWgEa6SfCe1EvOKYAX8yIlj+L
-	 ldgO7bXVdIgAEt4uo98Y7SNm3G4CJYaPpFAIJ5oeay4Xh+QAAzbkCyo1MaleckDAMK3B9
-	 xWY5UXYZVpho96Az2MDyzfZ1ScjJN8dc+Fu025AK4oQAjkshcxdOT/c6SqykMzVyuk8NG
-	 +E/bthLBHFZ2pQXW1zXUoC5h/VnvHvXlRv3GybjpLl44sO/MMD1CpZcgSOYbXXF1lUJcH
-	 BaO4oVstHuWBo0L3JEhw7ncpohZNy4GRQQUoIVK32vVLylTg96is3UHZavI2fUT6AaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambus.com;
-	spf=fail smtp.mailfrom=rambus.com;
-	dkim=pass header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=hniMzy3P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.73
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020073.outbound.protection.outlook.com [52.101.46.73])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796008922;
+	b=eAjhDMXp+wcUTeI6ZC2FgoPWPuEqQpgfh/2lw3xv5aOfY1lPPFnxnwqEtaIEvJKRN4+B
+	 RZxdmNaOzvUT2D9kR2pSdfvuh8TL7wQxu+b3v9wM/CP6QilupcLrJuRZ8oLCpgiLNoUA9
+	 uzcuoF59d2DDljQUaC7OnxutqcejwAVFl5mDmODRZrnhCTMeb4/HcaN2CCt+LPBGIv6pp
+	 u/y5iIRp9HF+oCgDnVYOge9fDdIlBD0wtEwngylaA5+/INcJnDRHpITx+v30gJDk6FAg0
+	 R2zptpCpZN5WcZttBCCHw5aeD5h9NVu/TFbUaLErBIrY5t3YzVKLonlYi2gMR1e2uKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008922;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uRTQqAQU4FM0gTXf+B34cTDGtvNIvl5h2oE2kxZOxyw=;
+	b=3gEco4Enz28/0VoVipW0USmaEnLL2L/690895laP50QLp81Hj72l7z+9dQbycsqfejAy
+	 eBxsS0YPug7SRfAkN8oPvD+Eya9JfkhfrassKBZMK2Tm1xy8ZGW6cJDL0oW+85epoPNBR
+	 9cHTZy7Gtrs+1TWxla56SoFfcwSoT+ssS1TflRICbNJEvkyMML8QpA50ln/3ljv5XZ4uW
+	 eold4ttlUFsIn72EbMVDTw7IXWuoNTU3EEE40UWpwRIRIMruR/T9z2egNYe01DLAUlKW3
+	 krYDCGMDX4yDB/8SFXyYr7qxjpzS4WWPsI+nNHgMROGXMDMO+5OeUz0irH3qFGM/R1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnaaL+mn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7348606A31C;
-	Mon, 30 Nov 2026 03:07:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7348606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rambus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=rambus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901B9606A31C
+	for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 03:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rambus.com header.i=@rambus.com header.a=rsa-sha256 header.s=selector1 header.b=hniMzy3P
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=suciD7bV3NLz7F+J4BJ3UI2olxiDVF6AACtN5ayPHGbcwoS97J/JKWkjt86qCHAe0l2mjFSJoWNb7NhtInlAlKKCVVR2JBqGXLarSYSkV2kJATXi4Ag2/qnKCOA6vssJaCFl7GzLYCK7uZqUanvLRdde4O0qBRaF1xr9EUSiThQeOvRFRfzbg1c6K5872vCGFXIyy/UhaNT+jfGr90+1K33bJqun6MLo1bqCPhCGEYEpj9lhc4xzeIlUk3pz770jMt2fjAAsT0n8CeyyWbqSHv6CgSLLVSNx9n3tqmIWKZcYo6YeQB2HTWenm5ti8y9SVp/ofkPsTXaZ42n363v68g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7NFp/lB5XfliTyiC0pGDx7lA1U62HLU+xAwz9vwTozA=;
- b=Qsa0bzDIwWxEfGcrPHa6zlhLvR5nitYHQqwWHyTcaCArV7LjaAwTQekdZno0z/+uY3b1ipkoTul/iK8Nvv0zZECm+1l3iDKR2LWvryI7WXOHix64l6J89h6dZYRfjm0OPtIYT4Hu4zI2fhrgsHvdCH4KaTWW1GksHHHz4W3NayQxK9Q2+jvBGI5OO9wqtphMlyNgJZlNltC8j1/hz4T+FrxffWWTlu7Rr0RpahfZoDIJS3NodLCHvxkdmYv/7gMFtKTgwOUeKRRhEkRYW0DM/d6L40A6DHoncX+j52Uallmxfj8nrx47FgJyp3XPW0PV7KS+OCp8Vls6gYDeuPJOoQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=rambus.com; dmarc=pass action=none header.from=rambus.com;
- dkim=pass header.d=rambus.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambus.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7NFp/lB5XfliTyiC0pGDx7lA1U62HLU+xAwz9vwTozA=;
- b=hniMzy3PSmpR4IhOiZ6k83IrtSGy5+W/Ai5xh42fVOpTwePz4L1g+2IRaoyY3QauoEKIfor9Trb8J2/oQgUased92sA0lfBDOFnCae52XnfH5gaUVJ8U/X+MxHx4HPwuF6MlxEjJjcVUwoQb33rFke+v82AJm4kSWuV+a6TL5RjpkrRt14JTwfaCMLj8sZ5d+ScSAJFKEufDg0t+TU9ru/GEHn1VpZP7OcOOYlc9YjTjZuAQfefumHv+Egl8BAPLKPtycTn1rAa5IuCekp5+AhInzAEmqvvY0yfir5gMKf6gciGv9aMwY/V900ftlkGHurmMvDa5CF/hY4/cmUx6+g==
-Received: from CO6PR04MB8347.namprd04.prod.outlook.com (2603:10b6:303:136::22)
- by CY5PR04MB994668.namprd04.prod.outlook.com (2603:10b6:930:128::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 03:07:03 +0000
-Received: from CO6PR04MB8347.namprd04.prod.outlook.com
- ([fe80::b435:8025:e6cc:5233]) by CO6PR04MB8347.namprd04.prod.outlook.com
- ([fe80::b435:8025:e6cc:5233%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 03:07:02 +0000
-From: "Ousherovitch, Alex" <aousherovitch@rambus.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-CC: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
-	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>, "Nguyen, Thi"
-	<thin@rambus.com>, "David S. Miller" <davem@davemloft.net>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
-	<skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
-Subject: RE: [PATCH v9 4/5] crypto: cmh - add AES skcipher/aead/cmac
-Thread-Topic: [PATCH v9 4/5] crypto: cmh - add AES skcipher/aead/cmac
-Thread-Index: AQHdd4WKoO3M2PtYEkOUUVNuyGpd2rdBYNYAgAEhJjCAA3gygIAABlbg
-Date: Mon, 30 Nov 2026 03:07:02 +0000
-Message-ID:
- <CO6PR04MB8347B2D1E65AA97827880294D74E2@CO6PR04MB8347.namprd04.prod.outlook.com>
-References: <20261118-cmh-b4-a-v9-v9-0-70385613fd50@rambus.com>
- <20261118-cmh-b4-a-v9-v9-4-70385613fd50@rambus.com>
- <awkHPjWDibjxrb7F@gondor.apana.org.au>
- <CO6PR04MB8347789202CBBBA316F00661D7412@CO6PR04MB8347.namprd04.prod.outlook.com>
- <awzi30gxE5kL2fB1@gondor.apana.org.au>
-In-Reply-To: <awzi30gxE5kL2fB1@gondor.apana.org.au>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=rambus.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO6PR04MB8347:EE_|CY5PR04MB994668:EE_
-x-ms-office365-filtering-correlation-id: 9e3a4e78-aa8e-4df2-49ac-08df4e8f01cf
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|4143699003|11063799006|18002099003|22082099003|10067099003|56012099006|261026121527099003|38070700021;
-x-microsoft-antispam-message-info:
- Kg3DCEfwjZypc0rGH+NuzTbSuyzNpm2XfQfVnFlZTCFYYwidDC8xOba2Ft9Y1k7Tv/++QGB7E/gVozcFJuZj3fljdWijuVbc+jppPKCfR42Y4JSTlK/ZOHOQymPNZlHYhHK6RsvmqrWFvlxnJzo0CcnqgV0aHSH5R3cOjNU6+SsI+EFYiCUyY+TzycBmXCxyvCmZOgvzxn/YQDSycLeK09/rpkBJChd4ioKURtIo7v3jnv3hFm0w70mqog/GfwwYcRP8QFVZ2120ggE8oLI66iZ4k2B3AutNs8rt/8+GSdjygW7I8Or2Z8pXOWN+ckWCyXMctFUFSzQsYr0XeauckOJZbp4VO1JgNzNOOH0j4A7nx+Kb4guaqfAt42Gz0OBe/vn+7Kj9hgpGB+Be1mc3cxQjY14Zj5FSgVChe2Suu6HfNFX+vc90ljHiYuucK7bpWMWsTTzo/OVrLeaOcRBMdjkzTrct2aGVXCN3E1t5P/egFsCx2Sb78ho6n+eYT9i0vLko4af1smstV9mNQB0frTl3ASkZcQUel5Frx0tpyvC26qbdi4jnHpKc3j6lX2O1ra5W1wX0K1aLlWJ3fUKvhMJ1V/eLPr7KiuIO8eAIxtxvyNZikEEAenp0/fL0Q/nQ9+Xpm2AiwfpcLzpQzbyxvOXy2EITb/6MkRfhJE9fS1y3jGNmeCxJJQdGCeNPJ/PlKVB+jRCQjH+YKhnAuufiQyp52o0btBdFlZbcL8BHP/A=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO6PR04MB8347.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?bO9a53e2H/PAMfl7hRlYa5yG2IvaIEwXNS3qtSHxlLilYWbXoVshtSUJQEKh?=
- =?us-ascii?Q?zS3jDKLm/ZpgFl8qDp0No/FT9Ypf9GdISIEKln5ppBHrV2DipP/0ULG/aia4?=
- =?us-ascii?Q?Wp1cvLoqF6PzfgkbiDQAK7VET5I5d2v2jExsYRd8fc6XneYvmJdadWQAYFSn?=
- =?us-ascii?Q?19MN/7FYCs2XRjq9u2cSHA/l4bWC+AsIlSLO30Qzdu8LVCR5ewahEvsklWnC?=
- =?us-ascii?Q?VRhKWTjqkFYU/44jyfFDUYrMXRnWV5EgYGVeCCAfXVHPznIMoNkBbgrEPLXj?=
- =?us-ascii?Q?tZpSXa4ugqu7tnBUvg03KIK7wMSjhhkz7HVIWZU3p3u/tXwCE58hkvL6ZeC6?=
- =?us-ascii?Q?Pyy+Otr6Q7+qRQBPANGeEATx6F5Yyvn+pFrlo3nErjWZ+Xit1gxuDy36xMtn?=
- =?us-ascii?Q?dOHlzSzKWb0RzaaSClWY7AZGnY0P1e5k1FDYCUaluLItgC/3/4vMf1QCNVxm?=
- =?us-ascii?Q?Fz9iK2pmWkp22xq6I1nAXjPjDd3JtJ7rwz5G09ENgGHZ7wObaTQ9InDKEK2r?=
- =?us-ascii?Q?fX2sHImyZeNp7BjCyrSUoaElhAHKatOCzt/yfn2QB+exneTZ/sjjniuSFURC?=
- =?us-ascii?Q?KfSwqTfH2hKAHuI3sbUJuvvqRKNXm1uVJxJL6TRI151Hr83m4/cwxNynfNuF?=
- =?us-ascii?Q?qmqoaHv9HIwxxzSQG6JAd1cJusVLWvTM1e+6ka+8W2qCQ5nPF0AXS7EnEEH+?=
- =?us-ascii?Q?1gHdbp7+W2aQo0555Y+U5V3VK8gAuD9eMdWWOgjTigJj1GKDyt/j/5nwpZwn?=
- =?us-ascii?Q?eyRCLcxngvViG5SFFsy3hl0oEZQ+7fXRa73Wx7WnmwAnd8ufvQuyBXSRhRAX?=
- =?us-ascii?Q?qwtJAdPQfip3d1dOKyUX0wFCI+cIoH6kYeKQZor/3oCbXfq6oGyCzAL86aWj?=
- =?us-ascii?Q?njXm0GWR8uj5I99vEPqTDQwMnkFmF82NDV6ej1aK+q92WD2EKQ9Jn8gmf7c+?=
- =?us-ascii?Q?MBDog1cZw3VOTrbPmrjpH/TiXfskvb/uvWeQua1ZbXEI9gp8Gmvm8Xl/RqJK?=
- =?us-ascii?Q?vo+njnWyBHWzWr4kOzy7aGFgVL6NRSvjFUfjaeneRDRMMGit8drc72gwZ6Z/?=
- =?us-ascii?Q?NzVLB/7o/FpZF+jL29W/5TAm48y+cmpLLUvNwxcbSkT/LmQJRKpiCyOCZV2q?=
- =?us-ascii?Q?xWLC4MwYSIJzyTkX7WWOafTuX1SMm7RE7Py6OiEJd+DgdZnFLt4WwNTyjq6Q?=
- =?us-ascii?Q?+D5c4y+Q9pkFo5OL7sHgxKoeCkLXCzCnBGPAyTTEvt1PQWkLqnVvA5RQR0Yb?=
- =?us-ascii?Q?DypI3ypqKze5yXA/q3NwAcXjNfFs1pkLZAbJcHjaJZ2aHJWMW1L0tOWAFTil?=
- =?us-ascii?Q?wF2UC5prIKF3BOhjZOohg34UmgszyxPl+t1IzvWkrxUQAWr+0+8UHfMGtal9?=
- =?us-ascii?Q?VG3BplLkM6oZeGBU8wZ/bYhL74Jjz45BXyUNFtP/Qb+K60POHLV9opLAgvXU?=
- =?us-ascii?Q?Vh1pd+qexvHrScWvQwysA9sdO15Yrhy3ZHAl+VzG6Z9Ow2bR76AdnQTw6PDk?=
- =?us-ascii?Q?ruBpXvjIHN6HjgmJYAUtmi2QUXY8VAHrb7rce16yMaPNXRhEgqMUEYtc5bBp?=
- =?us-ascii?Q?3f78rnvpZSjAJHsHk+ACQxra5DADbXgt6ofc6ppoS/Yz6Z9ZqKLZNS9Iy/lx?=
- =?us-ascii?Q?g5MigVTsukxKMKqAPgnEshyuoXSQoyLxNyE7llAqMToXHNTMnL3Ve39d9fS5?=
- =?us-ascii?Q?vfN6fAkw+2uN2lesp0iXrJhF+uIeVnjnFWMIZ/oAIcwmRHd0zDOqffaLwmey?=
- =?us-ascii?Q?FUPiCWCfVg=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnaaL+mn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FB5C1F00898
+	for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 03:22:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796008922;
+	bh=uRTQqAQU4FM0gTXf+B34cTDGtvNIvl5h2oE2kxZOxyw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=XnaaL+mnb0oANdhvm0nytVcl9b6+eDtZ5vgEbXA1cVLfyqoZwg49A8N65nd7VUDB/
+	 2A7Yjn2zcD1yGRSRZbwrdS0sHYqWwjzaZayTHwCfHRXKS7benIj2gIyclsX7xeftEy
+	 oamxf7wccsPRDolwtXxfSnoZmcSNmkNcFQWxO3PUujXE3es+x/CAkk9iG1ckjrWjvJ
+	 5dLcnezo9LHwuDnNaVJq79Lcdz+bLbZg0FIMASt9Osp/QT2MqT7d87BbVVUmF0+9Mo
+	 11CIpMuvW7I0ShQe+0IGnVFHcEDOCnuG95s2hzUi1WUmq2y0J6YDjWKlL9krNEFEpL
+	 abplwXZaMldOw==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae0a5c1715so95730451fa.1
+        for <linux-crypto@vger.kernel.org>; Sun, 29 Nov 2026 19:22:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHpK0TpmAQm9ybHjot/QqzbSepM5DXY6CFjJ2leW2HRHUgblnlDvIvn+s1LQ19yyxJ3xVq8Pu10Ea7bI5o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LgSDx78SJhzgr1tsjxIn5RqExA5UYD5/KFD2jQ6+HqkbRZWvx
+	osfhFatKlA6VoK9kWo6d8jIElcrMmClQH+1yb3xiGMl7moTme6kwZrjA51Nt6/03TVGhLkMsHZ5
+	IY8SKj132swWzdePfPCSWqk53dWPEF1g=
+X-Received: by 2002:a2e:a590:0:b0:3ac:43b3:d926 with SMTP id
+ 38308e7fff4ca-3ae7facf693mr82192171fa.8.1796008920725; Sun, 29 Nov 2026
+ 19:22:00 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -155,25 +59,116 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: rambus.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO6PR04MB8347.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e3a4e78-aa8e-4df2-49ac-08df4e8f01cf
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 03:07:02.7030
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bd0ba799-c2b9-413c-9c56-5d1731c4827c
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: TtGFWrxoZdRJGJnGpO6pw8CzLwm/9Rnj4r/hc1BLyQi+VYTHTWv3mYsy2Hi8t30Mc/XphUo6gRIYyu35wlv69GbD0GIKVyfQZ6VQpCgt6FU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR04MB994668
+References: <20261130020253.3574516-1-alastair@d-silva.org>
+In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Mon, 30 Nov 2026 11:21:48 +0800
+X-Gmail-Original-Message-ID: <CAGb2v65DktjDoB8=nJCvRE-JaZRgVubU0DU=Erp7Te46OQ_wcQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ptf6CnI7qw2T-aC3vsZ1sA_SGDK5Bc8ylFj2uvdyXCCVvL22XZctBp-xs
+Message-ID: <CAGb2v65DktjDoB8=nJCvRE-JaZRgVubU0DU=Erp7Te46OQ_wcQ@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] crypto: sun55i-ce: Add Allwinner A733 CE v5 TRNG support
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
+	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-crypto@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 10:43:43AM +0800, Herbert Xu wrote:
-> Can you please drop the no-fallback algorithms for now.  Let's
-> get the basic stuff working first and then figure out what to do
-> with these ones later.
+On Mon, Nov 30, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
+.org> wrote:
+>
+> This series adds True Random Number Generator (TRNG) support for the
+> Allwinner Crypto Engine v5 on A523 and A733 SoCs. It also enables the
+> device on all supported A733 boards.
+>
+> This series is rebased on linux-next (next-20261125) and builds on the
+> following unmerged prerequisite series:
+> - [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
+>   https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+> - [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the fir=
+st one that has IRQs
+>   https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
+> - [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
+>   https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+> - [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
+>   https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@b=
+aylibre.com
+> - [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
+>   https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa=
+@gmail.com
+> - [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 suppo=
+rt
+>   https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+> - [PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro suppor=
+t
+>   https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
+>
+> Tested on Xunlong OrangePi 4 Pro (/dev/hwrng).
+>
+> Changes in v2:
+> - Move the driver from drivers/char/hw_random/ to
+>   drivers/crypto/allwinner/sun55i-ce/ (Andre Przywara).
+> - Rebase onto next-20261125 + A733 SoC DTSI v6 (&hosc, 4-cell GIC
+>   interrupts) and OrangePi 4 Pro v2.
+> - Enable Crypto Engine on Radxa Cubie A7A, Cubie A7S, and Cubie A7Z in
+>   addition to OrangePi 4 Pro.
+> - Add base-commit and prerequisite-patch-id footer and lore URLs.
+> - Link to v1: https://lore.kernel.org/r/20261125210532.695823-1-alastair@=
+d-silva.org
+>
+> Alastair D'Silva (4):
+>   dt-bindings: crypto: Add Allwinner A523/A733 Crypto Engine
+>   crypto: sun55i-ce - Add Allwinner CE v5 TRNG driver
+>   arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
+>   arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
+>
+>  .../crypto/allwinner,sun55i-a523-crypto.yaml  |  68 ++++
 
-Will do.  v10 drops cmac(aes), and the later series will not
-include cmac(sm4) or xcbc(sm4).
+This binding does not exist in linux-next. You are missing at least one
+dependency.
 
-Thanks,
-Alex
+>  MAINTAINERS                                   |   7 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |   4 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |   4 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |   4 +
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |   4 +
+>  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  12 +
+>  drivers/crypto/allwinner/Kconfig              |  13 +
+>  drivers/crypto/allwinner/Makefile             |   1 +
+>  drivers/crypto/allwinner/sun55i-ce/Makefile   |   2 +
+>  .../allwinner/sun55i-ce/sun55i-ce-trng.c      | 377 ++++++++++++++++++
+>  11 files changed, 496 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/crypto/allwinner,su=
+n55i-a523-crypto.yaml
+>  create mode 100644 drivers/crypto/allwinner/sun55i-ce/Makefile
+>  create mode 100644 drivers/crypto/allwinner/sun55i-ce/sun55i-ce-trng.c
+>
+> base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
+> prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
+> prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
+> prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
+> prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
+> prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
+> prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
+> prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
+> prerequisite-patch-id: 079d60101e1b9e5425458060314bde3e9cc2fe4c
+> prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
+> prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
+> prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
+> prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
+> prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
+> prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
+> prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
+> prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
+> prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
+> prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
+> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
+> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
+> --
+> 2.53.0
+>
