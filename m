@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004207;
-	b=wmBKFMRsfRK6v9gNrK0GH28ioflnyysya38VAeQOw1PGnlER0tVgUPglTDXlQOFQKn5N
-	 qkXr7FhqS6PvesJhQcrJKjZhbGSXRJ6R7Dg0vDQAdNIrj45H/Dc6G7DXbnKhe5fNP8EOR
-	 v/rfrTSNPijEhcDM+c4d0ZqiJg6XBxfAx7kBohKF+WavayJ+/X+R2cMmo2HLP+TTzSRyA
-	 9hc53HCD0dSXZsUfeSfP70vvUvUQsqxuL7Lp7syI+0Go60g2PGSXHnmL2BDv2zlHydjiC
-	 Y9o4wpc0OeyXQl9GLVW7tlbdcUuJE5pxARtcXsetmqdJOf3qRHBpftxF2LrF5eJpLfw==
+	t=1796004214;
+	b=MgdQ1qlhIwrXSw9Cpk0wcDA0D0on8NFO0CsbVMuQu+r4hAbGgIS1RDPKVOXb/fAsQAha
+	 3KC9n7g/oGl5Vc7kzI9pYXC1FjwbyyYL6Cdox0Pa5FFRzsvHOwbEdZemnPjZWwMRnJFX9
+	 +IWoesEqWQRraFISTMRbuY9r+BMx9iIiKQh43d77tzbBXu8jKAo6JUnkJ9L1tyYDTiqK2
+	 +TTl2kp53oRd+K+idirgca2RcIJC/o2glcjrJDNX5+68Z+TtA6PeMZ3lboqbOKaNEzjRD
+	 dRP7q2omIpt1idpDhFNVNZbJImRR1sfbQS/BNGZBWrAlzPT8vpd9LWWbWMvlEj8+gow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hb8V2X8s5is0p2GQiX9RJPopOFz83Yebr4TgjvHRw5w=;
-	b=Iqgyxe1P5NQy4Wh6NICpG30A6kzSenvGcrYN/MCeUDG0MPp7UW5uGanSTSJz6Vbuq1Vf
-	 XYZNsHVyEhwOGkQPNl/fHKwXxhayfwynEASynxVvLh4xEaydmsC1FGJbREB6xOlePIXki
-	 4t/tITp6NPJEjA1vsGNTcs0tjokbMyD9zPwT5dLn1f9nQnkQG8xB+6YB9OeqCFN4oyibI
-	 6ztx9r8MXCw5XL3pHp9yJgZ7k+gZL7mKzhDrzg6HWZUSN+MEaHxv3pO6xmVBV60KXeOwt
-	 cT93S9wqudXqJJVq9W3h2Ak3Qag9u0AwvIq0722eaInUQwL6YDrx9ZG2XntUQo/PFAQ==
+	bh=2IcmynDhcuymEjvez2ex4HrDJIXyoy0SeNEUZYR+jB0=;
+	b=3N98wyC0yKDqIblwvPZqb78HpUlk2gvaQ8nzGZ7uKmcZq4u0wzfXmymmvFSTSvggGYwn
+	 1psoI0Ilv0gZ2FtWcKv9Aufk38DZi/+lhnNW8YzGw3xFtLMJGj05ES9zidv9A1qFkOFj3
+	 VgTIZeqeFbxARO1IYpZu9kQX0kv0jCarX8/jFBsq8eGOxPM+E9n+hst/eTulJ8kyyBK//
+	 FY4UGm/f7wxUmP4HcYwq7jXCdiS8ZCdKXlRJ2LojL9psO/UwTaKSIce1D3E36HEga0bVp
+	 xGu19uxexiAAGsVTtN/oXDuh1DgbrMCgyt2nOnXmwf8xqyukNKDb1QccAs/3jLR1cuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=TBTNHF4b;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=d4iEFByx;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8D0606A31D;
-	Mon, 30 Nov 2026 02:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D8D0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E669D606A32A;
+	Mon, 30 Nov 2026 02:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E669D606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=TBTNHF4b
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=d4iEFByx
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 7CB9E4585C;
-	Mon, 30 Nov 2026 13:03:16 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 6109745A6B;
+	Mon, 30 Nov 2026 13:03:25 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004196;
+	t=1796004205;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=hb8V2X8s5is0p2GQiX9RJPopOFz83Yebr4TgjvHRw5w=;
-	b=TBTNHF4b1d40+VZQr6UVIMJbiH0x9LrPpxcBpy6Z4+aD5hclwVIUGm277lFBGtHGmHo46v
-	2ZaEflq+LzN4gH1r5wBNsMlAwF/rv0ENn/HdTzPS/8WndCivY9PACsahtqzg6L/nhylrar
-	mCkfCtCPzbgb0WFinSjodU7uyPHDukCDHlQpSYaAcXs1xz2ZrFTgNMCGV7XOgit5gDux0L
-	KfPC+GZ4tZoL6s6KegNO4/GOTMaSU9ioNkOhKXpHs4DGpGQqPxd/6xOwalSdaq/1xshOID
-	tbw9uW334bPz9Oz4KU70rS5S/ABodWootHztsCPuTgCFn/3eQLK+DkyQBZW8AQ==
-X-GPT-Reason: legitimate_personal_technical_communication: The
-	email is a technical patch submission (Linux kernel style) regarding
-	an "arm64" device tree node, which is a highly specific, non-commercial
-	topic. The sender's domain (d-silva.org) perfectly matches the
-	recipient's domain (d-silva.org), indicating a personal or professional
-	correspondence between known parties. There are no phishing indicators,
-	urgency/scare tactics, or suspicious links; the message content
-	is purely functional and aligns with the technical nature of the
-	"arm64" and "Allwinner A733 SoC" subject matter.
+	bh=2IcmynDhcuymEjvez2ex4HrDJIXyoy0SeNEUZYR+jB0=;
+	b=d4iEFByxcbIEqy8vyf2a94mVy7B2HV5Ij5w87CGdKyre7QryJ95o1J8VlVjebH9sK2RzxZ
+	236mnBKNjKOx0Xm5Wl/bHSIrTbxh04/7Dr9T4DUa+ypVC6lbL9xbnlWKBwYSXxoODMMVmc
+	YYDrrOHCa5iG6UNjqDzPiNfO+Lg9kn4CuUouVdz17CMCRL5N4sLaPwR84IgiQCLRnwk5e4
+	96atWi88Ezl9ptoY9CHGnNQy+LDucAGaU8u/oi9Y0gdQ41uy4NDKhN5DicYC0S9SVQWO6M
+	b6JMUUnlivYXfWEK+fV3i7uoGyFjQOwzFQuFlNyJBOrmkMcr68kqStxXcc0a0w==
+X-GPT-Reason: legitimate_personal_communication: The email is
+	a technical patch submission consistent with the personal mailbox
+	alastair@d-silva.org, the sender's identity (alastair@d-silva.org)
+	perfectly matches the From domain and the mailbox owner, the subject
+	line describes a specific technical hardware update (arm64: dts:
+	allwinner), and there are no phishing indicators, urgency tactics,
+	or suspicious external links.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -74,9 +72,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 3/4] arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
-Date: Mon, 30 Nov 2026 13:02:51 +1100
-Message-ID: <20261130020253.3574516-4-alastair@d-silva.org>
+Subject: [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
+Date: Mon, 30 Nov 2026 13:02:52 +1100
+Message-ID: <20261130020253.3574516-5-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
 References: <20261130020253.3574516-1-alastair@d-silva.org>
@@ -91,36 +89,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the Crypto Engine v5 node to the Allwinner A733 SoC dtsi.
+Enable the Crypto Engine TRNG on all supported A733 boards: Radxa Cubie
+A7A, Cubie A7S, Cubie A7Z, and Xunlong OrangePi 4 Pro.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts      | 4 ++++
+ arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts      | 4 ++++
+ arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts      | 4 ++++
+ arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts | 4 ++++
+ 4 files changed, 16 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index e062b08006da..bb0556ddee76 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -546,6 +546,18 @@ mmc2: mmc@4022000 {
- 			status = "disabled";
- 		};
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 9017cadf6c6a..fb12a430933e 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -71,6 +71,10 @@ reg_vcc5v: regulator-5v {
+ 	};
+ };
  
-+		ce: crypto@4603000 {
-+			compatible = "allwinner,sun60i-a733-crypto",
-+				     "allwinner,sun55i-a523-crypto";
-+			reg = <0x04603000 0x1000>;
-+			interrupts = <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&ccu CLK_BUS_CE>, <&ccu CLK_CE>,
-+				 <&ccu CLK_MBUS_CE>, <&hosc>;
-+			clock-names = "bus", "mod", "ram", "trng";
-+			resets = <&ccu RST_BUS_CE>;
-+			status = "disabled";
-+		};
++&ce {
++	status = "okay";
++};
 +
- 		r_ccu: clock-controller@7010000 {
- 			compatible = "allwinner,sun60i-a733-r-ccu";
- 			reg = <0x07010000 0x250>;
+ &cpu0 {
+ 	cpu-supply = <&reg_dcdc5>;
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+index 98a878a2d739..a318aa698bd5 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+@@ -68,6 +68,10 @@ reg_vcc5v0_sys: regulator-vcc5v0-sys {
+ 	};
+ };
+ 
++&ce {
++	status = "okay";
++};
++
+ &cpu0 {
+ 	cpu-supply = <&reg_dcdc5>;
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 049e6b67c23a..14e899b85af6 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -70,6 +70,10 @@ reg_vcc5v0: regulator-vcc5v0 {
+ 	};
+ };
+ 
++&ce {
++	status = "okay";
++};
++
+ &cpu0 {
+ 	cpu-supply = <&reg_dcdc5>;
+ };
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+index 374287d962a8..332b3fcf6941 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+@@ -23,6 +23,10 @@ chosen {
+ 	};
+ };
+ 
++&ce {
++	status = "okay";
++};
++
+ &hosc {
+ 	clock-frequency = <26000000>;
+ };
 -- 
 2.53.0
 
