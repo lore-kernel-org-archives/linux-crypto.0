@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042248;
-	b=GjRkKPuZsEI0Lg18HaNwiv0atAw34A+Pal8gIFtYHsC+3953SdAzUBUcTwy4+nLIZK0f
-	 /8OaSHP87RlUzJ3HGLza90Tj89yHdbqBZQaOLitv1K26j7S7hMlG4D+I9Diqi8/ikdOqU
-	 iQn8qHqztmCgysaTplWErYk5PMEodGX0zAKHNNtWEEZRfry/ME4KTHnejGozVSPUCYSl4
-	 Dgbr+rudHGfQkXeDWUfI0BaPYIdmQUJWJgP55xi9eft1N/2lTgt6te4QRZEHowO6g2/5o
-	 4asybxIklkWsJ/dyp71lIdcdrZqwBJhe8vvi0/fi5DtHbtfqvmGlXyzt6mTsF/++EXg==
+	t=1796042644;
+	b=JVr6e6mK8gxWph8J4TZ1a+WjBaIpSyk6fBU2o/0vwBR+224hY1Bka7n00mItlWMGXALN
+	 Rtit7w/47JnadklRfYRI4IqKbAJWrN/v48neRWyWEYkpRPWBRGO+sr72JSWfB35N8M9q7
+	 Hs+rvD0hao0Dww4fptjNw3m4ArDjeXbje8qO0AXJ8m09IhyBJtMdVUuy5CzFl91nVr75v
+	 eQ8ePMpdJhy+F4Gf2zZO+aEbWW94oHWejxjLdnBQrXzf65fS1U4MMws2k0w6lxnOugOrQ
+	 0aT1h7p8PiJzgaAF7d7SC/448Ic5zM17VUKy43RhpruIesZt9bJ6jVMPvUCUrZfTlQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042248;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=O+f8oto26MxMhaeQZENeLzl2rhNI3tDAcXcymZT8PBY=;
-	b=rQTrpjc1+AAQ3XbXr2JT4l+mArIZPqn69QqiPTdDc0JLziwz6RKAOGU6HMBrm7uQvCbi
-	 omnAxExq9LuR5Zvl8atXCOL/F7QoStfonPsUNMbr8k3lFhOAVYO4TUY5ucAI5/gSTtX8W
-	 eT8CJnGiayqKrtZ49r0qLbzyIJmHNkcTo9U8EJ4/LMr2yowxoO4naMG/q7LuecaWVPv0l
-	 klqGaKQzftx4LpWKqx1KyOPIaQ9Di72N0Z1rEquu8eU31W2drZ7z2jpA1v9zo4VWCq161
-	 T2s+mqm3CrQG1ei71ldP/N/vIOxdQ6Exn890DOeyXL4fCLuwjAG4Y9P6gBhBrMMMvMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042644;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IvNG0IVdh6a3p63fNsNNH7rvPStbJ9CnmHoEOkvfQG0=;
+	b=IEiawY3LcaP9aO1IkSAeXMzC4hnOYCMtWppFrtomg5Ag6y5/AxaJgYYU4l5VbgU9pBp6
+	 4vZgCTOd9C5ng1iJVwlghcWFe1Y6U/sMrdbnVbQ5+v2S063wjO85QjDglBQcz7hj0+ns4
+	 IPJ6FzRqVgcACSS8xaP7lv6l+DdvV91sWjl9pSc0udNTpA62TVSThHdkLwFQJjSlfxbhB
+	 olI/5+LvBC6i9MztklQBsgNQbvu8rzYtup4QwWSo7gzfDpP4G2b+rVvAwPz4L4tolGzTT
+	 KVM2fqHnflTUahqgUUzARryjHEoqUzOS9qFp+9QxAkRSRquN4aSfkUe+rsNc2+QIUQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G+Sqzh2A;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rjYqgAii;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34290606A31C;
-	Mon, 30 Nov 2026 12:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34290606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A27606A32F
+	for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 12:44:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00A27606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=G+Sqzh2A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=O+
-	f8oto26MxMhaeQZENeLzl2rhNI3tDAcXcymZT8PBY=; b=G+Sqzh2A6u2hlbXLiJ
-	KVs2ERgbUSeFRqVyXjgYA/v/dNYmnjmdtQQ8sI4wxmeBcoC96rZQ6VuqXjQxCoZx
-	0dZQ24sECKMZ04+mM4Qmnjc7O8YCwgPWZ7wSlB+5fbB95SbuRjQGSF1YOdKr3leO
-	a9vgSZqYJGFGmlrOErLYLfSfk=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3Hz29bQ1rsEJkMA--.48199S2;
-	Mon, 30 Nov 2026 20:36:13 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: herbert@gondor.apana.org.au
-Cc: davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	ebiggers@kernel.org,
-	linux-kernel@vger.kernel.org,
-	hppiscas@163.com
-Subject: [PATCH] crypto: aegis128 - select the skcipher API
-Date: Mon, 30 Nov 2026 20:36:11 +0800
-Message-ID: <20261130123611.72886-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=rjYqgAii
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796042639; x=1796301839;
+	bh=IvNG0IVdh6a3p63fNsNNH7rvPStbJ9CnmHoEOkvfQG0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=rjYqgAiiur3iy7jxP5qZZkeGpeiRUCQ9YqNfZrnZRchHw+Kv1xjzPtNHLqZrFfFHI
+	 BXjc6326vvMAz1OjLbrmvvykJn3jjiLXG6FE9vm6mKq/K5zGnH71hCyCOPNGSrgVq6
+	 UEbZR2uDGD2pbT/8ewixXdrVY36ARBNHsYMZVGwvkAfFSoZboW29h7WreW8UCkxAzg
+	 f3fAJ/vbJjao9ZJNNPnoNRdlt/me/VVGaqvNaVIs14UMkurw4OKVeE0LUhc0BfDjEi
+	 BEeRaDw5pSYDj1wZzHxUJzhan14hYwwBjoXHBOnWakuqhuhh3WquGWEmnZhI2FqRvJ
+	 evtQrc3x0eapg==
+Date: Mon, 30 Nov 2026 12:43:51 +0000
+To: Thorsten Blum <blum@kernel.org>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH v5] crypto: atmel-ecc - fix missing ECDH public key validation
+Message-ID: <20261130124327.200984-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 2cfc62e4326fb716bc122e61aabc4fbc56ec9d33
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,50 +61,129 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3Hz29bQ1rsEJkMA--.48199S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrWfKw4DGw4kAFW7CFyxGrg_yoW8JF43pr
-	s3Kw4kGrZ7AF40y393JFWxGFyfX3s3Ca15CF4rJw4I9as8ZrW8Z39avFW7CFyDAanrAF4U
-	X340kF1avw4UGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRJGYQUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7R6ocWsNbb5PngAA3O
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The generic AEGIS-128 implementation uses
-skcipher_walk_aead_encrypt(), skcipher_walk_aead_decrypt() and
-skcipher_walk_done(), but CRYPTO_AEGIS128 does not select their
-provider.
+atmel_ecdh_compute_shared_secret() passes the peer's ECDH public point
+to the ATECC508A/608A/608B secure element without software validation;
+only req->src_len is checked.
 
-The AEAD dependency previously selected CRYPTO_NULL2, which in turn
-selected CRYPTO_SKCIPHER2. Splitting geniv into its own Kconfig
-option removed that indirect dependency. AEGIS-128 can now be
-enabled without the skcipher implementation at the linkage level it
-needs and fail to link.
+Validate the point in software before it reaches the I2C command, the
+same check crypto_ecdh_shared_secret() performs for the generic
+"ecdh-nist-p256" implementation: call ecc_is_pubkey_valid_partial()
+and reject the request if it fails.
 
-Select CRYPTO_SKCIPHER to provide the walk helpers at the required
-linkage level.
-
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: ba51738fa789 ("crypto: geniv - Split geniv out of AEAD Kconfig option")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Fixes: 11105693fa05 ("crypto: atmel-ecc - introduce Microchip / Atmel ECC d=
+river")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
 ---
-AI assistance: gpt 5 (patch preparation and review).
+v5: Regenerated the diff and verified. Renamed
+atmel_ecdh_peer_pubkey_valid() to atmel_ecdh_validate_peer_pubkey(), since
+it isn't a predicate. Grouped the crypto/internal/* includes together
+before the other crypto/* includes, each group alphabetized. Removed
+personal validation claim that could be confused with the vulnerability
+having been verified on hardware. (Thorsten Blum)
 
- crypto/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+v4: Clarified that the missing check is software validation, since the
+device may still validate internally in hardware. Reordered the
+crypto/ includes alphabetically. Dropped the curve-NULL check
+(ecc_get_curve(ECC_CURVE_NIST_P256) never returns NULL) and the length
+check (the caller already validates req->src_len). Validate directly
+from the already-populated ECDH command buffer (work_data->cmd.data)
+instead of a second sg_copy_to_buffer() from the scatterlist, avoiding
+the extra copy. (Thorsten Blum)
 
-diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 981d5dc..b246e01 100644
---- a/crypto/Kconfig
-+++ b/crypto/Kconfig
-@@ -747,6 +747,7 @@ config CRYPTO_AEGIS128
- 	tristate "AEGIS-128"
- 	select CRYPTO_AEAD
- 	select CRYPTO_LIB_AES  # for AES S-box tables
-+	select CRYPTO_SKCIPHER
- 	help
- 	  AEGIS-128 AEAD algorithm
- 
+v3: Shortened the commit message, moving supporting detail below
+this line. No functional change.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+Both implementations register as crypto_kpp "ecdh-nist-p256"; this
+driver's higher cra_priority (300 vs. the generic implementation's
+100) is why it's selected instead whenever an Atmel/Microchip ECC
+device is bound, so the generic validation never runs for this
+driver.
+
+v2: Fixed the crypto/ecdh.c function names (ecdh_compute_value() is
+the registered callback; validation happens in
+crypto_ecdh_shared_secret()) and dropped the unsupported Bluetooth
+SMP reachability claim. (Thorsten Blum)
+
+This has not been tested on hardware. The ATECC608A-TFLXTLS datasheet
+(Microchip DS40002138A) describes the ECDH command (opcode 0x43)
+combining the stored private key with the input coordinates directly,
+with no on-curve or range check documented. Its "Public Key
+Validation Support" feature is the Verify command's
+Validate/ValidateExternal modes (AN8932), which validate a
+persistently stored key against a certificate chain at provisioning
+time, which is a different operation from validating the ephemeral
+peer public key given as live input here.
+
+Verified by applying this patch to an unmodified kernel tree and
+building drivers/crypto/atmel-ecc.o directly (make drivers/crypto/
+atmel-ecc.o), confirming it compiles cleanly with no new warnings or
+errors. The point validation reuses ecc_is_pubkey_valid_partial()
+unmodified, reading X and Y directly out of work_data->cmd.data, which
+atmel_i2c_init_ecdh_cmd() already documents and populates as
+big-endian X (32 bytes) || big-endian Y (32 bytes) -- the same layout
+crypto_ecdh_shared_secret() expects from req->src before this driver
+ever sees it.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ drivers/crypto/atmel-ecc.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
+index b538e818a26f..c0883ef5bf5a 100644
+--- a/drivers/crypto/atmel-ecc.c
++++ b/drivers/crypto/atmel-ecc.c
+@@ -18,7 +18,9 @@
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+ #include <linux/workqueue.h>
++#include <crypto/internal/ecc.h>
+ #include <crypto/internal/kpp.h>
++#include <crypto/ecc_curve.h>
+ #include <crypto/ecdh.h>
+ #include <crypto/kpp.h>
+ #include "atmel-i2c.h"
+@@ -146,6 +148,20 @@ static int atmel_ecdh_generate_public_key(struct kpp_r=
+equest *req)
+ =09return 0;
+ }
+=20
++static int atmel_ecdh_validate_peer_pubkey(const u8 *pubkey_buf)
++{
++=09const struct ecc_curve *curve =3D ecc_get_curve(ECC_CURVE_NIST_P256);
++=09u64 x[ECC_CURVE_NIST_P256_DIGITS], y[ECC_CURVE_NIST_P256_DIGITS];
++=09struct ecc_point pk;
++
++=09ecc_swap_digits(pubkey_buf, x, ECC_CURVE_NIST_P256_DIGITS);
++=09ecc_swap_digits(pubkey_buf + ATMEL_ECC_NIST_P256_N_SIZE, y,
++=09=09=09ECC_CURVE_NIST_P256_DIGITS);
++=09pk =3D ECC_POINT_INIT(x, y, ECC_CURVE_NIST_P256_DIGITS);
++
++=09return ecc_is_pubkey_valid_partial(curve, &pk);
++}
++
+ static int atmel_ecdh_compute_shared_secret(struct kpp_request *req)
+ {
+ =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
+@@ -182,6 +198,12 @@ static int atmel_ecdh_compute_shared_secret(struct kpp=
+_request *req)
+ =09=09return ret;
+ =09}
+=20
++=09ret =3D atmel_ecdh_validate_peer_pubkey(work_data->cmd.data);
++=09if (ret) {
++=09=09kfree(work_data);
++=09=09return ret;
++=09}
++
+ =09atmel_i2c_enqueue(work_data, atmel_ecdh_done, req);
+=20
+ =09return -EINPROGRESS;
+--=20
+2.51.2
 
