@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.216.61.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026695;
-	b=P5c9UIsZgfpXIwMkwpbOyEXbI+Xu4QrvKO9rzWaWxW8roXrweVUNsGe8oxRPI+uBczM9
-	 KRZyNU2YwoNIOXKNCk2nH2fTUMo19JbWH1if9cPDQ8pkcNgHluaf/4f9lmTOpzzlcCbHU
-	 PQOUmGA7hyhGHjF9ZtTSCGiyaHedGjteNLkbqHUXS34ucIWxcwHXNxG2ycRlU+ALbVa4K
-	 jIB96aIlShYQLK90nztYiMzWYZM8TwJ+s1TPeFBVWTpUrBzawpFyRVxdWssxWiANOJ2rQ
-	 VHqyESmU+WnmvapTMcQ3gnCtOwLuR9+5D9rY/GaSTvmupnCwSmm4fh13ad0mLdpS7+g==
+	t=1796026810;
+	b=X+3Z6WuUd+GdEzQqBvAdCybaHJHdE04QqTgvXVjTN2+MHfD/IvmvL0sDdn1TtZc4APlR
+	 aGowL+CToqHcrLhC9l9ezFJ2gza3f17v0KlrP3QeKnhY639l1QlWTs/RWBD+HTZRs549P
+	 OK/WXDD7VXnR/vtydGOWAulg5VlY8ZjQWJBl3Rytas8gh3rJSo9p3jz0fjuN+jhGmlG0v
+	 YVklwVpWaThNhh6TYvx5yFF+H2Ze8/YWr040wtd2AbkuzEbBZBf1CNFE/P6phuGfglI/F
+	 6DcQlOSgpL8ykHi7+l/897u1FEx837NK0M1dS8mv4ckz3PkxBWPgqiqNzMEQtM67PKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026695;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=x9+oifTQQY5GH7XKqtsMS6PIMwNMxcJ6amkxuAWPTGZn+4g7hmOdP1qyTVpxC+U88Zrn
-	 MaNEdcTxs/JadKUDMKifZeiqJR6sYOWdodjuFztQ2o1Eo7QRuC9NFwCDXIF376IelNeL4
-	 7ZetH7+r8xzKIzhnDLq/pCc1DmSGaCxwYTZ4D9gf8NbZAh8u35E4ObN78pzorWC4tXuph
-	 pTqTFJH77DEyOc2XTiaw1GoFzpYTdK6VjmDuSrE1dCGZnc/fMZ4FGzsrzPKga4bT0eaJQ
-	 vqfe0EDdTArdIbcg+g1l+/TTjR6BL8o2tHGfy9P28Qq5k0/gjwaaJpgEj8RMW6soijA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026810;
+	h=DMARC-Filter:Received-SPF:Received:From:To:Cc:Subject:
+	 X-TERRACE-DUMMYSUBJECT:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
+	 X-TERRACE-SUPERWHITEIP:X-TERRACE-SID:X-TERRACE-CLASSID;
+	bh=5D+H6y3ud+57PYcN5gUqt1ccZmUM9Q78uTOnQs/3vys=;
+	b=MiB0S4iZXDcw3kgEBaM4+g8pdIEhjYhVcPhf42JggMKV10NBH+139880ZPvzYWBk2/zj
+	 Y+72IoWf1k0Nfsvy2u0p6+jIppKOzGZVVmrxhDYBTi4UtHvhq0gOcUTgUk6j1EC/BAwH0
+	 DKghGyzN8v5qIs96wEsMePxTh/8sHSGMtXIrupZPMkxZGvtxxJ/mov7p+Xq/fHl5KYLUH
+	 UOZ5rYTVX86CV06kP0DMPIVrsn78ZiFqsCYWLZXrdPRDlAYT5vgx8GVfGOW8zZv9dD2qw
+	 Di8jHOETbqbapCS0HB7URCXpE3kTIhHwKX6FFzISdQ+CaNoCcXhBKA73WgAjPJTzFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pribit.com;
+	spf=pass smtp.mailfrom=pribit.com;
+	arc=none smtp.remote-ip=35.216.61.236
+Received: from prod-dose-smtp-1.daouoffice.com (prod-dose-smtp-1.daouoffice.com [35.216.61.236])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B633C606A31C;
-	Mon, 30 Nov 2026 08:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B633C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 10B7F68BEB; Mon, 30 Nov 2026 09:18:10 +0100 (CET)
-Date: Mon, 30 Nov 2026 09:18:09 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Jens Axboe <axboe@kernel.dk>, Eric Biggers <ebiggers@kernel.org>,
-	"Theodore Y. Ts'o" <tytso@mit.edu>,
-	Jaegeuk Kim <jaegeuk@kernel.org>,
-	syzbot+20d60aafd9a0d1f2a380@syzkaller.appspotmail.com,
-	linux-block@vger.kernel.org, linux-fscrypt@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] blk-crypto: use a NOIO scope while holding
- profile->lock
-Message-ID: <20261130081809.GA8567@lst.de>
-References: <20261125081417.77674-1-laveeshb@laveeshbansal.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 892F9606A31C;
+	Mon, 30 Nov 2026 08:20:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 892F9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pribit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pribit.com
+Received-SPF: SoftFail 
+	client-ip="106.245.249.210" envelope-from="his1415@pribit.com" 
+Received: from [106.245.249.210] ([106.245.249.210]) 
+          by prod-dose-smtp-1.daouoffice.com ([10.37.10.8]) 
+          with ESMTP id 1796026723.804631.139660940445248.prod-dose-smtp-1
+          for <>; 
+          Mon, 30 Nov 2026 17:18:43 +0900 (KST) 
+From: Hong In-su <his1415@pribit.com>
+To: antony@phenome.org
+Cc: steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	sd@queasysnail.net,
+	andrew+netdev@lunn.ch,
+	csh0052@gmail.com,
+	oss-drivers@corigine.com,
+	linux-crypto@vger.kernel.org,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	his1415@pribit.com
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
+Date: Mon, 30 Nov 2026 08:18:43 +0000
+Message-ID: <20261130081843.48485-1-his1415@pribit.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aw0p2zjsQtSZeCyG@bern>
+References: <aw0p2zjsQtSZeCyG@bern>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -53,12 +72,42 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125081417.77674-1-laveeshb@laveeshbansal.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-TERRACE-SPAMMARK: NO       (SR:12.29)                     
+  (by Terrace)                                                  
+X-TERRACE-SUPERWHITEIP: pribit_com_packetgoOS
+X-TERRACE-SID: 1796026723.804631.139660940445248.prod-dose-smtp-1
+X-TERRACE-CLASSID: Terrace Spam system                                      
 
-Looks good:
+Hi Antony,
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Thanks for your questions.
+
+ARIA is not supported by upstream strongSwan. The tests were
+performed using a locally modified version of strongSwan.
+I should have made this clear in the cover letter.
+
+We use ARIA in VPN products developed for the Korean market,
+where there is a practical need for ARIA support.
+
+There are currently no IANA-assigned IKEv2 transform IDs for
+ARIA. Our implementation uses locally defined transform IDs,
+and interoperability with standard IKEv2 implementations
+has not been tested.
+
+The motivation for this series is to allow the existing
+ARIA implementations in the Linux crypto API to be used
+through XFRM without maintaining local kernel patches.
+
+The proposed XFRM changes are independent of IKEv2 transform
+ID assignments and can also be used with manually configured SAs.
+
+As a VPN software developer, my current work is focused on
+implementation rather than protocol standardization.
+I am not currently in a position to pursue IETF standardization
+or IANA code point assignments for ARIA.
+
+Thanks,
+Hong In-su
+
 
