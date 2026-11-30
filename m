@@ -1,84 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004370;
-	b=F8LK6Y0idBIifnMUPZcJnUPgO6JXqTvO7PU+q0yqFTjZ87t+ShyKXH7IWigAnXe/1F6f
-	 sVc7AT1O7APAW4Rdnn7ND9DdrlZfZOpyw700UCdTQQnLdcCCn5I0LVyLR6E6VC4yevE7V
-	 6eSv7z+OK9lnz54s6MxDlJBlvd34JdAesZz+2dHHnGC9+h8vEArG4CKNJoW7YwXGH1lon
-	 IoFfK6qFVKdmuKMx17KktU2PTPpQBMXpNB21LSB6sL5WXlcjLo75TFQSlJwcBD3zPAdw4
-	 4gM8pPGHh2SmK0YlZAschwqpIYwqr8xWwSSxVCKWoiFfvZH9IKjDRPV/O3QFVyO9FQw==
+	t=1796006646;
+	b=uC0dNhXRcscrX1dXNaMUv9DiPTFPqyEvvf4NDTGTDwMahXr9ac+aa9W805uDi1/k4k6U
+	 wQ0zpnmx3Vp1li0SlaHc6ACivV/hZIjRS3Ltbbh6M6SyiUri4Q55vbWx65P0cXg+w7//4
+	 id14APH6kFqNirUyIeAXFS8l2TXodf/pBOdHKxShor1CcpomUSBMwfVbT2/Eg1YvjTd+q
+	 LayzHufrftj/yg9tJ69O1noCx1MaGkUPujff+lu+aCVj6yqwegtn5dMXJo0gu3UTNzN1A
+	 ItKEgK3NIGZ/H+p0eznFZIwpsJTNwh0YWpEYRFk6MK1MLPodVKwRy2lnh9m3e6olSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=If45xZ1mmNfgVHW6XdzdNx1QQrTSiam4R9lZlccAcxQ=;
-	b=z73inF3TwI+lPV5ooo2s1TabtUyso8GqtnpJs2s5Gjuqylbmg5dKThII895K0swmLCi2
-	 AZjwWQphFJH5TWUFPkXI0EjqvY5GJtCKNnQ8GeW8CfYOiSMBOteIRD+GfMTVEIltmiDt+
-	 2lSQL9gjWclnaFBotaXzPD+o3UX7lRTFfzSM1n9WOr9s92CT6kiaSMVeH3rZEhoXg5zXz
-	 2jS17f53wEdk+x69vqdew6kpBWBH1dYGrTfubVnewwNtdlxdbaabYnV8WTnKZYDR1fDBa
-	 ZYRpgliBZST0cJrLiG+gF0K2ntnusmubVlRx8HytxMAFkCi3GJUfCbgW2QnYrAbUoww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006646;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=LOx+0vgwEFCvIuP5/yYIajcSteif7NaqxHTKOo/nTuQ=;
+	b=XO4TOAnt+Fp7z+T8IVxEAws4RRLOY2617K+oChpcfLKgisgA7qXfpVQJAVn/rVDUf7hq
+	 O1ZGMmVWkpijo0ArA4sXfjq9jrV6sofEs82gJqXkQBWhqZUQUyTmyot8AdShDyb7EFtwV
+	 jsQAPjeIC6mriLOIMdccWUBMQmssdUXhmvI/ste5pL4pmk/eoodmZhAOJOD188+hc/fP+
+	 j92sAqVikuvjw9IzYau97PzncmUF72Zr8Oy7hFCGXm0wvGiKxHgecxoQpEuYhfgIECXJv
+	 0Pqd1i9kJauvFfadMGjEXhyLkff5S3TQOEv3heagjlaRJosJ4eGS64PKoXf4h0f1yeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1c9Q030;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=EaeROHUa;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B096606A31C;
-	Mon, 30 Nov 2026 02:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B096606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932D9606A31C;
+	Mon, 30 Nov 2026 02:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932D9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1c9Q030
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D240844BB3;
-	Mon, 30 Nov 2026 13:06:01 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004361;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=If45xZ1mmNfgVHW6XdzdNx1QQrTSiam4R9lZlccAcxQ=;
-	b=k1c9Q030ve5cypiVwmwtpgaU89/q9c5xkusawcHZfd1o5msXPv9WZ38pr879F3bHV5ljF9
-	76zOo8h6GCNzKetZxU1Ls9sbi0VBSjk8PAk8q9o5z5hq7Sg7qcgFrDsAogfRvqG69t6+1j
-	Nuu4EoLDoQZexnrpH0nPS1YyAURWV2sn4CgBnt67A3qcPU1mjZMnKAMTD1unYe4fFop4j2
-	wAP7UwkVlZZas9c1hhopYju4GTSCuHKkqp30uqjUCz09i7z2eY+XoWvLOHCrDClxEYkdqv
-	AhR5vbkGdwcOJ+XvmNuGjwN5+kS/On2RtoglVGZw5npmAnkf0yPsSt0WWcFqsQ==
-X-GPT-Reason: legitimate_personal_communication. The email is
-	a technical follow-up regarding a Linux kernel patch, which aligns
-	perfectly with the sender's identity (alastair@d-silva.org) and
-	the personal mailbox (alastair@d-silva.org). The content refers
-	to a specific technical change (arm64: dts: allwinner) and provides
-	a valid link to lore.kernel.org, which is the standard repository
-	for kernel mailing lists. There are no signs of marketing, phishing,
-	or urgency, and the interaction is consistent with developer workflow.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Olivia Mackall <olivia@selenic.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=EaeROHUa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=LOx+0vgwEFCvIuP5/yYIajcSteif7NaqxHTKOo/nTuQ=; 
+	b=EaeROHUa/kLb1hV0rZQFLrOxUGlXKSftz3EQz0VTM23RA5KITcGnEVslcSaBgBl9hghzrJhbAYD
+	JEqt9pERPExybBqVZi6q+MAcyLvcDuKI/U+jtbQV+1t9WiabxkPTOshkp5egZ2g+nrhDjI8ttKGgI
+	Tf7gENJ+i1OR+dR94eiO7FibP5X/1SnKsf8IG0WEpVSK60tQBx/Si7HWWMvFFebwPACAjzANzw8Lc
+	q2mEdjezD5iApvzyeOZTJWlB8xh3FSlN0tJ3lQkjjJS9d2S7cWh8prNfZRh3OMBiVb4czFSQT8j81
+	Vj9v7U/juY512TzcQS1oY3gqBeJB7cY5xLvQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xXrMl-00000003Lvk-2fIR;
+	Mon, 30 Nov 2026 10:43:44 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 30 Nov 2026 10:43:43 +0800
+Date: Mon, 30 Nov 2026 10:43:43 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: "Ousherovitch, Alex" <aousherovitch@rambus.com>
+Cc: "Krishnamoorthy, Saravanakrishnan" <skrishnamoorthy@rambus.com>,
+	"Wittenauer, Joel" <Joel.Wittenauer@cryptography.com>,
+	"Nguyen, Thi" <thin@rambus.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	linux-crypto@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable Crypto Engine
-Date: Mon, 30 Nov 2026 13:06:01 +1100
-Message-ID: <20261130020601.3588372-1-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130020253.3574516-6-alastair@d-silva.org>
-References: <20261130020253.3574516-1-alastair@d-silva.org> <20261130020253.3574516-6-alastair@d-silva.org>
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+Subject: Re: [PATCH v9 4/5] crypto: cmh - add AES skcipher/aead/cmac
+Message-ID: <awzi30gxE5kL2fB1@gondor.apana.org.au>
+References: <20261118-cmh-b4-a-v9-v9-0-70385613fd50@rambus.com>
+ <20261118-cmh-b4-a-v9-v9-4-70385613fd50@rambus.com>
+ <awkHPjWDibjxrb7F@gondor.apana.org.au>
+ <CO6PR04MB8347789202CBBBA316F00661D7412@CO6PR04MB8347.namprd04.prod.outlook.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -88,10 +79,23 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CO6PR04MB8347789202CBBBA316F00661D7412@CO6PR04MB8347.namprd04.prod.outlook.com>
 
-Please disregard this stale duplicate 4/4 patch.
+On Fri, Nov 27, 2026 at 09:45:22PM +0000, Ousherovitch, Alex wrote:
+> 
+> Will do in v10.  cmac(aes) is NO_FALLBACK and allocates its own
+> fallback, so it will use HASH_REQUEST_ON_STACK on that tfm, as will
+> cmac(sm4) and xcbc(sm4) in a later series; the hashes and HMAC there
+> will use HASH_FBREQ_ON_STACK.
 
-The intended 4/4 patch for v2 is:
-  [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
-  https://lore.kernel.org/r/20261130020253.3574516-5-alastair@d-silva.org
+Can you please drop the no-fallback algorithms for now.  Let's
+get the basic stuff working first and then figure out what to do
+with these ones later.
+
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
