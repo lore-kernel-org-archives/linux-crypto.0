@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106622;
-	b=TfQELmWTZ1yhK4NyjNYV/+n36Rl47uS3JtltL0UzdFCDcxKsEWV/UMcqNh2UTXoO9FzR
-	 J5F5rjSI0fpF5qNOWbLVjbaamXDb1AzZTraXURh8R8sj1RaikH5EcTQwY4wna9l7BnpRM
-	 mRBKuT9Y2pOqU1UuHBeSHQrmi8p3OdL4kKCOEteSqUff10UYg0Y5RxE9KQfluAdKcW+fH
-	 82QVdEYclMjK2NWdCUarUCC364yLXwAMoRK165rYTkZjL3xlrqpjbQ6WXlsp5eIOrghIH
-	 c/ih8+B+FOexsybuoM7iqQlwZ/SNCWk62NyBidOLGyn7r0D7rzO7CdrVpjIlbO64mDQ==
+	t=1796106623;
+	b=2W7gMZMca1W/95XGWL8hPVVDxeXW1h1o2Xek/oEpp/O841I49tBJ5EKZ7y3AcA8nt0Th
+	 0XgcaDFADCCDOaObkYDn93157fp1MSDBQnbtBv23CwKYKbpak91gluvOjerQ/3B/HlHlL
+	 AUXZiYZin574thgObJj20+bA/hy7247gA4W+pW8tki0jVAaKz0J2UO/PZlEZiOWrtFykB
+	 zU0EXzX1/rXu5rA9kMDCI0nbfbrmGbDPf6IVOxVrpAf5AuS66RwzonnSjP/SD0BHM3BuL
+	 T8DjTOyi5qMl7mmNofnvbjak+NgyYRiGL/Uxhs79mtC77XzY/yxRdsvPp9F7MaV2HRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106623;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
-	b=giK3hb9b3XoJvauPW0M/tX2Ic8JhPPxgzFKRjknYjw6QHWhDpXeqWfE9lSok2r/lXgeT
-	 rCaqFiS2bLqFnyIAGTqy3qzE2wmkAzfZfqhIe6+kAulAcDNOUwGEZEGyB+gd6sp11LiMK
-	 /UW8P/nsYz92/5a37i/tkft8v2ePrMdzTVgjDpsLYZP97pSAxZruObbBma6b0JCOUZISp
-	 MQ9Il7VYK+LCCMKycckD+3ngYUSTr83fiXkGkiVCNl0eWVu+CGYWF3Qev6xFO5eCu1vym
-	 w6ED20vLY5UOnXMiG+hOz/F6vPQhtCuG22NRKe2PwnUNDle5LmcGE+EkaE8wa2bO0BA==
+	bh=dpNTad6+ZCwuQk/hmwvZ65rMUiH/2DeWv2M1lw38dno=;
+	b=iYfFUc9USpSdaXJSl3xeL30xxkUufCmmNmLxGEg3Ht9uKXFrjNN3qTg7wUi8ADsiynna
+	 JbojLmf5IWJoebRtmzUf/4cRDn2DwRHNA48J5PHbzkzc/yNHGst3vm1jV5PiWrfLech1S
+	 9V0fTkPzH/lqOlPsIN1ekZBFxquqYC9z8FavaTtzMtw04+o7Ul/YugPENW9o7t42K1dfK
+	 Ovs6KthCHmOVJNd8YXg/xxl66egIp1/Eege/GrQy0d+J6DWHsJG8YANsfov//xw99kY4R
+	 5QcWtMjHJlC4iP0QYLm/MMaKB5Uwde+0iHc8MFU39nVSYO/pmbQVJmVZPb5zlOS7bfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7j6cQy8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FDA606A325;
-	Tue,  1 Dec 2026 06:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAE1606A681;
+	Tue,  1 Dec 2026 06:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBDE1F000C1;
-	Tue,  1 Dec 2026 06:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7j6cQy8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CEFA1F00893;
+	Tue,  1 Dec 2026 06:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796106621;
-	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
+	s=k20260515; t=1796106623;
+	bh=dpNTad6+ZCwuQk/hmwvZ65rMUiH/2DeWv2M1lw38dno=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FIZggVmut9VklagkKWuGKEJVyN7zCqrKGAxr08F2DqLPZDoX6sTnkDTZH24X8k/3v
-	 ZI1IXuR1VrSE/qRkiChSDNrDFo43zE5gPMKAsGZzfGmd9uqJljW/seA770P34eLDHG
-	 8bw89w5d9jaTQ0j+dJ8m97d5lVQy/hpmb7/nkVZ/b6hgqmemqYY+4glzaNjU8im7I7
-	 JMuIJTm9OiJ89fgMDGho+mJJGAkhwanYwLPP5Ji2Ga8GGJgiRaWGv7yQ0/dUBwQRBQ
-	 ub47HTTekF5MMsNdtsYyMKQ5l/YFu6/dgfg7iUypKpeCGJcy6OUjqkAiHaUYmOR36w
-	 XCXZPYmgAc4GQ==
-Subject: Re: [PATCH ipsec-next v4 1/4] nfp: reject unsupported IPsec
- encryption algorithms
+	b=I7j6cQy8KAZXb9Qw7A0LXA1Q/D6xuyp7ToETgRbd19ZGNYKqk/8dgmSM4XjA3YEHT
+	 XhSC3taMmni+XkgCGLJANNgOdcRhuvPXg3qkA1l2DhhUO5aWN/dHi/Y4O8ODEVBaXU
+	 a2pHataagpoJuNVrABfsJe+wuchgKEn1qUcaBP2sbtVR5o411WBVFGYfn1vDd1F7zt
+	 g/HovrK8JMiUCb/l452LNc3zaS9Vb7YvlY4lcxqCYf5kXYBa3dt9rWj7/KY9Uj90BC
+	 zKupOASf3rCax+94R1If8CKhrnttH0pRibxcKPdCIuWW35KQ9v5Rc4qv2ZC7AujzTt
+	 CIvUCrwj2YZzg==
+Subject: Re: [PATCH ipsec-next v4 4/4] xfrm: add ARIA GCM support
 From: netdev-bot+sashiko@kernel.org
 To: his1415@pribit.com
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
@@ -49,11 +48,11 @@ Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  horms@kernel.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
  csh0052@gmail.com, oss-drivers@corigine.com, linux-crypto@vger.kernel.org,
  netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 06:30:20 +0000
-Message-ID: <179610662054.3146.46804203861944222@kernel.org>
-In-Reply-To: <20261130062722.7504-2-his1415@pribit.com>
-References: <20261130062722.7504-2-his1415@pribit.com>
-X-sashiko-severity: Low
+Date: Tue, 01 Dec 2026 06:30:22 +0000
+Message-ID: <179610662211.3146.5510763653346854323@kernel.org>
+In-Reply-To: <20261130062722.7504-5-his1415@pribit.com>
+References: <20261130062722.7504-5-his1415@pribit.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -66,93 +65,132 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The patch makes nfp_net_xfrm_add_state()
-  (drivers/net/ethernet/netronome/nfp/crypto/ipsec.c) handle…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch adds three aead_list entries for
+  "rfc4106(gcm(aria))" with geniv "seqiv", ICV 64/96/128 and no .desc,…
 
 --
 
-nfp: reject unsupported IPsec encryption algorithms
+xfrm: add ARIA GCM support
 
-This patch makes nfp_net_xfrm_add_state() reject an SA whose
-props.ealgo is SADB_EALG_NONE when an aead or ealg other than
-ChaCha20-Poly1305 is attached. Before, such an SA fell through to the
-NULL cipher case. The new branch returns -EOPNOTSUPP so the xfrm core
-can fall back to software crypto.
+This commit adds XFRM AEAD algorithm descriptors for rfc4106(gcm(aria))
+with 64-bit, 96-bit and 128-bit ICV lengths. The kernel crypto API
+already supports this algorithm. The new entries are netlink-only
+(pfkey_supported = 0) and have no sadb_alg_id.
 
-> diff --git a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
-> index 960d7513aa8dd..5d861e5c46659 100644
-> --- a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
-> +++ b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
-> @@ -405,6 +405,11 @@ static int nfp_net_xfrm_add_state(struct net_device *dev,
->  			cfg->ctrl_word.cipher = NFP_IPSEC_CIPHER_CHACHA20;
->  			break;
->  		}
-> +		if (x->aead || x->ealg) {
-> +			NL_SET_ERR_MSG_MOD(extack,
-> +					   "Unsupported encryption algorithm for offload");
-> +			return -EOPNOTSUPP;
+> diff --git a/net/xfrm/xfrm_algo.c b/net/xfrm/xfrm_algo.c
+> index 98ef2c48982a2..d74f86d4e6722 100644
+> --- a/net/xfrm/xfrm_algo.c
+> +++ b/net/xfrm/xfrm_algo.c
+> @@ -82,6 +82,42 @@ static struct xfrm_algo_desc aead_list[] = {
+
+[ ... ]
+
+> +{
+> +	.name = "rfc4106(gcm(aria))",
+> +
+> +	.uinfo = {
+> +		.aead = {
+> +			.geniv = "seqiv",
+> +			.icv_truncbits = 96,
 > +		}
+> +	},
+> +
+> +	.pfkey_supported = 0,
+> +},
+> +{
+> +	.name = "rfc4106(gcm(aria))",
+> +
+> +	.uinfo = {
+> +		.aead = {
+> +			.geniv = "seqiv",
+> +			.icv_truncbits = 128,
+> +		}
+> +	},
+> +
+> +	.pfkey_supported = 0,
+> +},
 
-[Severity: Low]
-Should the other sites in nfp_net_xfrm_add_state() that set this same
-extack message also return -EOPNOTSUPP?
+[Severity: Medium]
 
-Three older sites in the function use the same message but return
--EINVAL. The first is ChaCha20-Poly1305 on a device that is not
-NFP3800:
+Can an ARIA-GCM SA now be offloaded to Chelsio inline IPsec hardware and
+end up running as AES-GCM?
 
-    if (nn->pdev->device != PCI_DEVICE_ID_NFP3800) {
-        NL_SET_ERR_MSG_MOD(extack,
-                           "Unsupported encryption algorithm for offload");
-        return -EINVAL;
-    }
+These new entries have the same geniv, ICV and key length profile as
+rfc4106(gcm(aes)). They have no .desc, so attach_aead() leaves
+x->props.ealgo at 0:
 
-The second is 3DES on NFP3800, under case SADB_EALG_3DESCBC:
+net/xfrm/xfrm_user.c:attach_aead() {
+    ...
+	x->props.ealgo = algo->desc.sadb_alg_id;
+    ...
+}
 
-    if (nn->pdev->device == PCI_DEVICE_ID_NFP3800) {
-        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
-        return -EINVAL;
-    }
+cxgb4_xfrm_add_state() passes the SA straight to
+ch_ipsec_xfrm_add_state(). That function never checks x->props.ealgo or
+x->aead->alg_name. Its only AEAD checks are these:
 
-The third is the switch default:
+drivers/net/ethernet/chelsio/inline_crypto/ch_ipsec/chcr_ipsec.c:ch_ipsec_xfrm_add_state() {
+    ...
+	if (x->aead->alg_icv_len != 128 &&
+	    x->aead->alg_icv_len != 96) {
+    ...
+	if ((x->aead->alg_key_len != 128 + 32) &&
+	    (x->aead->alg_key_len != 256 + 32)) {
+    ...
+	if (strcmp(x->geniv, "seqiv")) {
+    ...
+}
 
-    default:
-        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
-        return -EINVAL;
+An rfc4106(gcm(aria)) SA passes all of these if it has a 128 or 256 bit
+key plus salt and a 96 or 128 bit ICV.
 
-For crypto offload, xfrm_dev_state_add() in net/xfrm/xfrm_device.c
-treats these two errnos differently:
+ch_ipsec_setkey() then treats the key as an AES key. It picks ck_size
+from the AES key size and builds the GHASH subkey by running AES over the
+ARIA key bytes:
 
-    if ((err != -EOPNOTSUPP && !is_packet_offload) || is_packet_offload) {
-        NL_SET_ERR_MSG_WEAK(extack, "Device failed to offload this state");
-        return err;
-    }
+ch_ipsec_setkey() {
+    ...
+	ret = aes_prepareenckey(&aes, key, keylen);
+    ...
+	aes_encrypt(&aes, ghash_h, ghash_h);
+    ...
+}
 
-On -EOPNOTSUPP the core clears the offload state and the SA is
-installed with software crypto. Any other errno fails the whole
-XFRM_MSG_NEWSA. nfp rejects every offload type except
-XFRM_DEV_OFFLOAD_CRYPTO, so this split always applies.
+If so, egress ESP on the offloaded SA would be AES-GCM under the ARIA key
+bytes, while the xfrm state still reports ARIA-GCM. An ARIA-GCM peer would
+then fail ICV verification on every packet.
 
-As a result, algorithms with no SADB ID (such as the ARIA modes, once
-the rest of the series lands) now fall back to software. Other
-unsupported algorithms that do have a SADB ID still fail the SA add with
-the same message. Examples are rfc4309(ccm(aes)), rfc3686(ctr(aes)),
-cbc(camellia), cbc(serpent), cbc(twofish) and cbc(sm4).
+The other offload drivers seem to reject this SA:
 
-Before this patch, all of these sites returned -EINVAL. The commit
-message says "Return -EOPNOTSUPP to allow fallback to software crypto",
-so should the peer sites be changed to -EOPNOTSUPP as well? The other
-option is for the new site to match them.
+- mlx5 and cn10k require props.ealgo == SADB_X_EALG_AES_GCM_ICV16.
+- nfp switches on ealgo.
+- ixgbe, ixgbevf and netdevsim compare alg_name against
+  "rfc4106(gcm(aes))".
 
->  		fallthrough;
->  	case SADB_EALG_NULL:
->  		cfg->ctrl_word.cimode = NFP_IPSEC_CIMODE_CBC;
+The missing cipher check in the Chelsio driver is older than this patch.
+rfc7539esp(chacha20,poly1305) and rfc4543(gcm(aes)) SAs also pass it.
+However, ARIA SAs could not be created before this patch, so the ARIA
+misprogramming is new here.
+
+Would a prerequisite patch make sense? It could make
+ch_ipsec_xfrm_add_state() require x->props.ealgo to be
+SADB_X_EALG_AES_GCM_ICV12 or SADB_X_EALG_AES_GCM_ICV16, or require
+x->aead->alg_name to be "rfc4106(gcm(aes))".
+
+>  {
+>  	.name = "rfc4309(ccm(aes))",
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130062722.7504-1-his1415%40pribit.com
