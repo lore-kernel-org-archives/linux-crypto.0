@@ -1,65 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142428;
-	b=fQPcUESolH5IYM4Ikkl1Gl/dDH0CWpDOpE9yIO/cF6OI9SK83U+JX5hnwLyw1vZC0V+z
-	 SeHcrQA7klPa/SecF5o9bAIBYiY/S1qcI8ew7hGfSGjGlWgGGoMWsl4xQfFzBzTAeJeyd
-	 WCKKsqJ+deO4pt7lSHPcagyYGo1AXiHD/gdDeHVfwRANa3AdpB/REZy3HWmNYedwdL2Bh
-	 q/gjwrtesxiaDOxtT/3CYkw78THSyGD2fMliEcy/Rh/qEA+26DJiTUbaReg78GzEOlo2W
-	 +QxT417Xu34nrLlGdmW5FvnWB6N1veEfzqiNThXsKgVKpREnECad6aVdywJxpCmuRZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142428;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=NUsE+3ZQURdt1aqSKhcdsXqM+6lTB0PpMcnHZvffSnk=;
-	b=4wRxACAJam8fRhgmywD6TrZsEIwox59rlztv1v9XBCb9cyq2i0hRNZ0b4w7Illo8+Cxa
-	 Gp2sPtx7VXUl+z+WhJg4yGlmZHuEGDwSVEV1KkfuwiuffwyxDdbdU30FReEAj9Yam2/fO
-	 AAqyB+gcDwsdQzX5GMh1XYkmkoOHgOnz97pquPbdkY/Rbza7n8vJRBYE3M1WQvTh9X5St
-	 KGldFPXkbxOyljNpGw3hIBr6OhuXfxm7ZLmfurKNjNczHOCtbBQuGGo9lTwsQcwwcR/wy
-	 nOVSjTi5YCiUyIGCMLOrJRk9UeqhR/OrXI1e2kts5qmOpWyrgm3ZYgd6sapAEoa/fMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inuZDBNQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796142566;
+	b=ZcUoWrRiq4QWK+N5O+XaQz+LVeBX0sWHPipocpk3zhfZVJ7rYm0UcGLuK+jq7K6PDEDf
+	 bEE5Im6axVgzxaVhZY58DrmnpjNd2Rn276Z5bdPelIAqZEIJ3LpqOv9xZMi8ZvVoU7HBZ
+	 tgKxab+Shl2DDXF4ZvYywBRZ2pMO6DNRpke8I1/E8uHppX+CezdlO5en/XZHRGdZnqSlH
+	 t2oN0S9MRPU+3Fjck5ndIBHpJYc2nLTX1hlrbkplgttEBIALIzMjOogxMCSSp6qceToJ3
+	 XXLvSPJZOSayQwb4wQ5zXK53t6ob89z+y+6swyUzlLfbReRtSYQGSAbUhMxNzhnJzow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142566;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=9a3k+VAMkVfIoD3QIB049oHPdbqAKxHQwlH2J6c4Kzg=;
+	b=o4EeQTSJbdrYMeAmIxGYUR1mVuzDP8jxVAMYFkGf7tCI2AqdQlZFqeMDLq8rn3a0qbqU
+	 DwymMG0J+ez48/H9Jvan4/A5wyc/JneKalu/nTaShCLotdfkzXZ7Q4KbDRYtBpPfxk+Aa
+	 0VLh2QGgujowpBrsQA6WgS6SeHoMZEHrNj72+nezrMu0DNs6fugdndiaCVphgQxggRSXU
+	 3qHkJA3g/4CnK41RPH541ojUPvBCvr7rsLBcf20DCDaS7OpByxluRFqlINSWbLKgXkB/j
+	 cJe20qkOcTR2uNzLe5mMK3fPG+tX6T19GasIiJnEMi1xwpXgZRK77IxxSJWlhcIbZhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=GUcnMnAV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.16
+Received: from sender6-op-o16.zoho.com (sender6-op-o16.zoho.com [165.173.180.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D74606A331
-	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 16:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39310606A33A
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 16:29:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39310606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=inuZDBNQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60AE11F00897;
-	Tue,  1 Dec 2026 16:27:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142428;
-	bh=NUsE+3ZQURdt1aqSKhcdsXqM+6lTB0PpMcnHZvffSnk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=inuZDBNQEjQ/1dJRo/HCIu5MQEiLzS82oe73SqcxIkM6BoxUPLcIxom2IVQqIwJ1j
-	 h1//DsHurO9zjtOCeq18gNjIEmgIP2Ot18Om5oCK+Goj4ias5jIwNlsEHsKYCOZFlT
-	 c3ilJUnf3sHAswMt2K+73I0lpCKHIfMAtmJ0hbkXKZA0t9dPPO3a6On5nU7X3GLemY
-	 tL63Gg4XR5qd0Szur7w1jpQavbY6djYV5RmpC/CZMLcpgv5GgccD0iw22lAhFvBH28
-	 wKC3/qG3s7k3RxqX+jg1Rm5qHOEZUTaoyKo8EwdeQrMkXFNMO/6WP1YId0CrGfsZCo
-	 86G1PkTa9hROQ==
-Message-ID: <sashiko-outbox-243705@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 2/2] crypto: qce - split the crypto driver into core
- and crypto parts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Thara
- Gopinath" <thara.gopinath@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Stanimir Varbanov" <svarbanov@mm-sol.com>, "Eneas
- U de Queiroz" <cotequeiroz@gmail.com>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "Demi Marie Obenour" <demiobenour@gmail.com>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Russell
- King" <linux@armlinux.org.uk>, "Abel Vesa" <abelvesa@kernel.org>, "Udit
- Tiwari" <udit.tiwari@oss.qualcomm.com>
-Cc: linux-crypto@vger.kernel.org, brgl@kernel.org, "Jesse Casco" <jesse.casco@gmail.com>, "Pankaj
- Patil" <pankaj.patil@oss.qualcomm.com>
-In-Reply-To: <20261201-qce-fix-self-tests-v14-2-7323f051aa50@oss.qualcomm.com>
-References: <20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com>
- <20261201-qce-fix-self-tests-v14-2-7323f051aa50@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 16:27:06 +0000
+	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=GUcnMnAV
+ARC-Seal: i=1; a=rsa-sha256; t=1796142559; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=Q/QXVQEIEXsFdlR9l5x5V+S7hfzZqavBMwTcgYoipmN9AwaeDY/N847XCWLGm5bvVSYDjJlxkWD/GOk+RTiQFHLKonrph7BglIF8KvdiRn7KBwdxNCUjt/sjW8mAqkK8nupyTSkxrNArzzqIqGO2PFRfP6eneiFVM0hMh67EZKY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796142559; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=9a3k+VAMkVfIoD3QIB049oHPdbqAKxHQwlH2J6c4Kzg=; 
+	b=RJQWUDpwYnM/yH7mzs0fTrl/mWSIZVYYmmuAofYGcMtao6VncjRWSqppBFiO74ft80cLcNX65mufEV3DxROkfPuDgR5eHMBS4d9YhXJ44/7L8hAq50cgexw7llz+TrqJThsrKpkZ07JZwuscOHFpnHXVeeLjt0/YSi75ezdUnGI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=GUcnMnAVfK42XOvzB+t8eyuuiUmJP2VdQMPBKanVaMdtPKZB8gnTboUITaIXW9lrpYaqjcSHF12WmLFGajX3uFuDOe0tt1Yj4G8DARRzvZRCPdid9eaI134IR9oFVJa6GvN0FLY0AXApr1Jh/+kEl1M2q3KnWHqd2lVPDp+sMOE=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=9a3k+VAMkVfIoD3QIB049oHPdbqAKxHQwlH2J6c4Kzg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796142557057255.47386071581104;
+	Tue, 1 Dec 2026 08:29:17 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH] crypto: adiantum - Use the AES library
+Date: Tue,  1 Dec 2026 08:28:54 -0800
+Message-ID: <20261201162854.2416-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261125032407.126634-1-ebiggers@kernel.org>
+References: <20261125032407.126634-1-ebiggers@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,47 +65,16 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: qce: missing QCOM_CRYPTO_CORE dependency and stale
-  Kconfig help
---
+Hi Eric
 
-commit b37984a6ef85715b408c0ae31d1de0c37570e2ec
-Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+This line at the end of adiantum.c is no longer needed as your patch
+removed all the crypto_cipher_*() calls.
 
-crypto: qce - split the crypto driver into core and crypto parts
+	MODULE_IMPORT_NS("CRYPTO_INTERNAL");
 
-This commit splits the Qualcomm Crypto Engine driver into a core platform
-driver in drivers/soc/qcom/qce-core.c that manages interconnect bandwidth
-voting via runtime PM and creates the "qce.crypto" auxiliary device, and
-converts drivers/crypto/qce to an auxiliary driver.
-
-> diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
-> index f6b083ed284e5..e2bbdc60ee7a5 100644
-> --- a/drivers/crypto/Kconfig
-> +++ b/drivers/crypto/Kconfig
-> @@ -513,6 +513,8 @@ config CRYPTO_DEV_QCE
->  	tristate "Qualcomm crypto engine offloader"
->  	depends on ARCH_QCOM || COMPILE_TEST
->  	depends on HAS_IOMEM
-> +	depends on PM
-> +	select AUXILIARY_BUS
->  	help
->  	  This driver supports Qualcomm crypto engine offloader hardware. To
->  	  compile this driver as a module, choose M here. The module will be
-
-[Severity: Low]
-Should CRYPTO_DEV_QCE depend on QCOM_CRYPTO_CORE (or QCOM_CRYPTO_CORE ||
-COMPILE_TEST)?  Without QCOM_CRYPTO_CORE enabled, nothing binds to the QCE
-devicetree node or creates the "qce.crypto" auxiliary device, so qcrypto
-loads but can never bind to any device.
-
-Also, the help text below still says that by default qcrypto will "scale
-down the interconnect bandwidth", which is now handled by qce-core.c
-instead.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-qce-fix-se=
-lf-tests-v14-0-7323f051aa50@oss.qualcomm.com?part=3D2
+Thanks
+Laveesh
