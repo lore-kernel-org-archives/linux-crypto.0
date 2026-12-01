@@ -1,64 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796100024;
-	b=4nyMWTzdn1OHvqt26ionUzFDSutO0rBSbrLJMo8cXcJMz6ZsBvnfG+CJhc7l072EQ6i3
-	 4kDIg+oKcSVY+866eiDZwE37v9yyKM1Hs2VcKBC7UiMRt5jL0vLOiogFC4DsonUGs1v6c
-	 VCHl7MW17Pil5Z+N5TtPkHU57RoCtqMcGXLkfg/+MCH5WlSd4TUOQftGELA0sncPcak+R
-	 LMkf5qXm8vH09hLFVwlR1jiwOzqtusZq6pTrRKE+oEOWPL6XsMM7srDr/+HMblQzpKglj
-	 BoPlnhCkxR+Bbw4vrzG72Lk+gZ8s+ycSZu6mVKUAsb5OvQM4Ll4M9QA8u4ZwfGxFMJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796100024;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=LylvRUOSGplUcDrPXcpTfDLy00GxoFRES1urL/hvVk8=;
-	b=ievzw1SAfumZBUsS0dvT5kpL3r7Uz9SZZD45yz2A1HN5e55E1/5t0N0eGZuSNgqoy3vx
-	 vFFJogReLX0e++LYSs5TfoQvDUppQsrJGU2shdOLRqdyN6CzRVfCFXJ2VT8tpIZXWy6C7
-	 rGUtqrs1DJMDQWxW66B442vbJpNIsi8vO6HGJ2u4VxOfKOHsVvFp2PlUoolgbZaLyN/mm
-	 NtKEM2irmY4a8OzokmOvo4Q6xsyO1QR4CxtTjh0vN4stKH3g4VUxuTfzzksgcHVRxDfhD
-	 OxAdwi+AxO4tJ1MqDC4f41y3oDuQpRk8F+80aWtNJg1mQ7QxakuVuLq0Lo9fIHFl4Ww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=BYjByYpj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796101605;
+	b=Opqk/qpg873+SXw3gxKhnTpgChwoyGiRaWR798LPaMYr/m2YMdhwywI+QvIMmOVZBgTF
+	 4zy7brnqgRelGr2FMFTYZHx8YKU3+TQd/0OyZodAkOvMopJWrqdksfFTkk9T0AG8/ekmG
+	 77fNcK3vr6xyNeyBGOTS5RtpVa/qISzZ2HO2lnZK0O9Xrw7j0vJtFFg/HdjU3TyKcovsV
+	 e3P9Y5R9qCiWajSGjN62NWlDleXd3oJMJM6Pwu2an4Bg40DSwFJt9XGIrlvvmmccddQy4
+	 9SfeNLo7w48fwO/LpAPIt7UTQNnix6t64uqEn61ucSQhO3HIGf5q572ncFGtTJTJvzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796101605;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=;
+	b=xca+5lS9De5zuF3iLBZ573+VhEC6moMm2rJC1jxSF6eHZiV79GQJP/0sSN7OhSTJN7Hr
+	 mxrmX9oVrPMqdRS728WV4nEfVzGvw5RgIg6+SJR8fRpINfBrHr50TGyo0MUVyI7GC9mbp
+	 a5mjC27cMaIWjhT2s3xrLInk8Cy0iW5SiXUtNb5k42vdj8Rh1w8tPtkF3qMsy6NQ5PH8w
+	 4JUcGpH9gKMBNmWHuYfdAa1oUBVn3EBuVFc0TRSVTg+XAsPfoVnjdfuty+lMToeAtCNop
+	 HAnyzKIdry2+GMZAhWfYJdL6F6lSimORxqP5nZw+hOGyS3+EeuX61Rtu7mypjkPEcvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W9NcH1WU;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QKjwJTJX;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79440606A329;
-	Tue,  1 Dec 2026 04:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79440606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AF6606A31A
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 05:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7AF6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=BYjByYpj
-ARC-Seal: i=1; a=rsa-sha256; t=1796099993; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=JYW50j0YGn0ZXRXIKFCAGZDPdnNLxLsvZU9RH3jWiOrSOilM4FURYahF6/ex8A0AChXPseSIOjU17AHRfdc5Fv6JouViM4S3sHvx3a2Rnu3ochjKFXxNY1sWXBejR5NPvvffYM/lvMQMpcH8Pyzy8Bto+Q2l4ACKccBTuqpJTp4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796099993; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=LylvRUOSGplUcDrPXcpTfDLy00GxoFRES1urL/hvVk8=; 
-	b=bKrAfza/CrQf1IPuQqw75FBvaIFeS2rVB7qWmv/lo3dgXbssc05MTsbEloXvaJygidaNsYKKHI2ELostZFTSahwUS18hGMuYklfqkWJY9qckM6FLOzKpQXDqWWaTRVGxgMETGzSI4laQC4k+rdPsyAtb7TCgQrPxWWrUwGj30jE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=BYjByYpjDFxjyXgrWfTUuXxcq7pjx3sXoQX4Kl88VO23ppr340gEDBVE79pwImUYArs/t71h2nN3hpLCqbc8WBbJ16bl5Nx5OR/PeW2DYfr5RTLUwdLfpGpsagm2BO+ZrekY7eGAQLtjkJQvcWzlym618t3GOghFOiLMP6db79M=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=LylvRUOSGplUcDrPXcpTfDLy00GxoFRES1urL/hvVk8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796099989534794.624059272044;
-	Mon, 30 Nov 2026 20:39:49 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] crypto: adiantum - Use the ChaCha library
-Date: Mon, 30 Nov 2026 20:39:45 -0800
-Message-ID: <20261201043945.50022-3-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201043945.50022-1-laveeshb@laveeshbansal.com>
-References: <20261201043945.50022-1-laveeshb@laveeshbansal.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=W9NcH1WU;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QKjwJTJX
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12LJYP1240132
+	for <linux-crypto@vger.kernel.org>; Tue, 1 Dec 2026 05:06:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=; b=W9NcH1WUw6hPfm3h
+	yU1G2LVd/oYnOgHfWU5xgB9AG2mQueKqnkjfPWTMzvl/y3pHiSGqcUqQiLiUEaC8
+	V1+8wScMnFqm2Rw8ZN0WH4cIaIbo9n9bm8zdUhJWxRauONNmhxAZfnzVpCwRaY0+
+	XJzm91rAIzAS2qUIoDOQJZgSJTUE45Sgcm9LCYljq+a6Lyq6EY7ECqJCeavoJq2k
+	K3Hju0U4U77wZu55OpGOVIb5uLJNuW/7MawcknSpF4cjz528BMhGWxS88nL4npJj
+	vDdamwyF6OM1CHukWRSQYD2aB/OytueYhTxSWKoQ4CatbzXkIxfU8csSpXudGQLA
+	crxk8g==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9nb60gf3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Tue, 01 Dec 2026 05:06:43 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so8857902a91.1
+        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 21:06:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796101603; x=1796706403; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=;
+        b=QKjwJTJXJ7xqDjOCCkPXWEoPFP0qZqDXWVaMfNfQRJScwBdWVFC/evIu+Z/ybKhx9Z
+         r8ZjcEF4eRy7BJpsxrb5cg/aa2ZW1WJn4YDQzAsKfirgVrbNuxn0aRxjwpZc0DQj+7Lx
+         HqbwN66ON/yrt2ZR2DT7BiuuT9tK/J2GJjmZ4Wou6v/GWRSMY+FGWHJr3d1PrjS1Ho71
+         oJLn4SU/iDIfz8CySEdLKAp27OPVWDsgFdb1MjdLbbw5nAihe3IgIOynnYgJbTb7gBx+
+         edLVXkQzyWdjZRL5snBaIIw6rI3JfADm3EhPKboCLTy+q5CP2AK1SD6qRNdj7JtCr52y
+         p6xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796101603; x=1796706403;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j15KlJhYLVnYJMuQlSTlaBjsEDvGesMcb7E0lkTWdnA=;
+        b=TqZWD2qRQTnrS3wVBJ1TDP18CJUAWrzUPGeqBv8e18SKPA4zhFv6IKJoCQsgu7PIyH
+         VkhTs3IMTnzS0jdPj7qrZBguunmvMczwClP6waXaXutc9KPNCxIP1xEYQTYS6Wm+jwQl
+         f2KsA4qkPAQL30cLmEW4BzKuzh2UzlrWP9kgnP58Ns60QeWE/+71U4qLM9fMgWMTVPSb
+         41vx/6YwN8FRJSTRVXtwej+j/obQjtNk9ygQ+2WN5IEplZWfTzG1UEedaHZ3JvdDQbP+
+         8RB/0hpI3GI2mcJTuVyBxdgbsqzekNhVehc+hvBz9uT8frCeEUTUZkAEDSJ1Ky/GL2Tb
+         LdMA==
+X-Forwarded-Encrypted: i=1; AL+hErFOeSvu99gFCzDbBhVg06vfh4PyFvPzi4HcogZNnlFHSOYhuRixuKBK+u1FROwF+/+dIPAkfvarkUKK5ww=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZdcrqC8+mt7c41owqAxKo4lJu3UOZVK6RY+jto3q7PSlPzHHR
+	q3/ghMO5wcyytzV4PDX9kgngUHV3H//lrBzpu2PzcwkTXBqBsDqCIQ8yPCAUnV25aFSidNFTOy/
+	3wXvtYjWRvFD+AZX0jNovqRCYkeMSQtyOfmdySk4V463kx2yYtGFqukJfMHn3xa2xIUw=
+X-Gm-Gg: AZFdTZebifDi81bR9oajVSPWxVhsUkYYjgBvWzK1SmtkwmXJX3AKuiiVtEkeaFs/dE4
+	4aabW8XciSTeS89aBlnDRnNMujAxw2vEXQSFVANDgvh6R8JluhHHBXMu4/CzlFIykm3QhXsPH8i
+	0DuIxxZtaFnOCPHdBGnzjvciEzTdl4NIOMkgyowDrZPTpwYcxQO5kUc2l2UFsXLpxqc4lDRL3Ew
+	ux/tuau4TwYwzuym6AGoC30YOqfPG591n5pnDeCt9fjKd6xZNru52kodz6M5Q90Vmkx7k3Kgpbp
+	JW5uSxbSQFeySWnMyD/dpcKohf1N1sNlupcYs1M4Yo25aNsjyK7X02VyyouMFbtOHGUbn4/CagP
+	8qQ+BwXuq9/qleF3IkzScZZUfJ8ncHkUBPRgtG3IM2CtTOUY9YkfiCSaCSU9TSwZsOrrLH0DBtF
+	lHdeQ=
+X-Received: by 2002:a17:90b:3810:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b41c9cf6famr33696779a91.27.1796101602976;
+        Mon, 30 Nov 2026 21:06:42 -0800 (PST)
+X-Received: by 2002:a17:90b:3810:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b41c9cf6famr33696748a91.27.1796101602360;
+        Mon, 30 Nov 2026 21:06:42 -0800 (PST)
+Received: from [10.92.180.119] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b73b2b3sm27716701a91.2.2026.11.30.21.06.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 21:06:41 -0800 (PST)
+Message-ID: <67ee24a7-c39a-425c-85f0-4a2adec83eeb@oss.qualcomm.com>
+Date: Tue, 1 Dec 2026 10:36:38 +0530
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,550 +116,292 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] crypto: qce - Bound AEAD input DMA to the programmed
+ segment
+To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>
+Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+        Wenjia Zhang <wenjz@qti.qualcomm.com>
+References: <20261201-codex-qce-dma-bounds-upstream-20261201-v1-0-c15d01b45bce@oss.qualcomm.com>
+ <20261201-codex-qce-dma-bounds-upstream-20261201-v1-1-c15d01b45bce@oss.qualcomm.com>
+Content-Language: en-US
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+In-Reply-To: <20261201-codex-qce-dma-bounds-upstream-20261201-v1-1-c15d01b45bce@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMCBTYWx0ZWRfX1CZ2Z80GjyXK
+ r2KdXVR9T6QpcTB1GY8vzWAdlYIFrIxWAggpBaBsLThGxNg3IRb4cmURwnPvgzQZNGwBqBh51OQ
+ gPTrouZ4qZQoZJpRoHBW3ey1ySExNCc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMCBTYWx0ZWRfX+brzyAv9eS/u
+ IX1+pWTCjECpCHyh7jwPt0uumizn+5eD+NmNXFuEA5emlszRxMfpO86BA9tmLxL1/4qH5nY/0ej
+ JI26i7dw1gzCCV8jUVNSzLwcpwdWwVxk820qvyu6wAipg0Ptp72Ah4LGWZxf4gl4guA7K93w36A
+ 3c2lPjA7tDmgBhgUsEDjylfzsO/oixYeJWwKwa4nKbra0oW+RSwJbxQNhHzOQ9b87UxyPFTNUtm
+ q8nqlKxIoxwlZ0xLB1TkQdkHs5i4xaH2Hu8FHOWgRq7Ah0/Q2YLAVCXqx/Ip7O1frO7GH60utqz
+ 8lkmaLTW+5Fzrw47xvgqadj7WInFz9SWGXfENbyFIIuMOvKSwRh2OuDXCHjx+eCT/U5pS4Ti5vv
+ W4NnbvtWF0CN9uShBUy4tcynelf7FwfRMmUws5FCSEwsGT9H3w7udQx8OqE9iQ/dDch9nbWz8mG
+ ZXGZ2Jub+u1+S7sae/w==
+X-Authority-Analysis: v=2.4 cv=fc44WEQF c=1 sm=1 tr=0 ts=6b0e55e3 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=J_GMnFMhFVqKdFKspk8A:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-ORIG-GUID: sXEjaf25Na-GsY0n3wc_sjbjPHThRHF1
+X-Proofpoint-GUID: sXEjaf25Na-GsY0n3wc_sjbjPHThRHF1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 phishscore=0 adultscore=0
+ suspectscore=0 clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010020
 
-adiantum runs the XChaCha step through a child crypto_skcipher. That
-needs a spawn, a child tfm and a request sized for the child;
-adiantum_setkey() puts a request on the stack for it.
-SYNC_SKCIPHER_REQUEST_ON_STACK() reserves much more stack
-than it needs.
+On 01-12-2026 08:24, Wenjia Zhang wrote:
+> From: Wenjia Zhang <wenjz@qti.qualcomm.com>
 
-Call the ChaCha library directly and remove the child. The library
-works on plain buffers, so adiantum walks the src and dst
-scatterlists itself. adiantum_setkey() only needs a small chacha
-state on the stack. adiantum is no longer a template; only
-adiantum(xchacha12,aes) and adiantum(xchacha20,aes) are accepted.
+Please check below.
 
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
+> 
+> An AEAD source scatterlist can contain bytes beyond the input segment,
+> such as space reserved for an output authentication tag.
+> sg_nents_for_len() counts the entries covering a length but does not
+> shorten the final entry. Mapping the original list can therefore pass
+> those trailing bytes to BAM, exceeding the programmed crypto segment and
+> causing transfer errors or timeouts.
+> 
+> Build a bounded source table for separately mapped input lists,
+> referencing the original pages and limiting the final entry to the
+> required length. Validate the total mapped input length against the
+> configured segment. Include the authentication tag for CCM decryption,
+> where hardware consumes it, but exclude it for authenc decryption, where
+> software verifies it.
+> 
+> Handle the zero return from dma_map_sg() as a mapping failure and
+> release the allocated scatterlist tables on completion and preparation
+> or submission errors.
+> 
+> Signed-off-by: Wenjia Zhang <wenjz@qti.qualcomm.com>
 
-Notes:
+Please fix your S-o-b/From email address for all the submissions.
+No submissions should be from qti email.
 
-1. A side effect of this patch is that an odd combination such as
-   adiantum(xchacha12-lib,aes) now fails with "not found" instead of
-   "already exists".
+Did you run full selftests and userspace kcapi_convenience test both?
 
-2. There are already two places where we have similar code to do
-   xchacha initialization --
-   xchacha_init() in lib/crypto/chacha20poly1305.c and
-   crypto_xchacha_crypt() in crypto/chacha.c.
+> ---
+>  drivers/crypto/qce/aead.c | 117 +++++++++++++++++++++++++++++++---------------
+>  1 file changed, 79 insertions(+), 38 deletions(-)
+> 
+> diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
+> index 2065c46162c217484016021bbe3ee2f2db082e65..793913b33da6fc01f96a1e7612807f5e5d413439 100644
+> --- a/drivers/crypto/qce/aead.c
+> +++ b/drivers/crypto/qce/aead.c
+> @@ -48,18 +48,8 @@ static void qce_aead_done(void *data)
+>  
+>  	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+>  
+> -	if (IS_CCM(rctx->flags)) {
+> -		if (req->assoclen) {
+> -			sg_free_table(&rctx->src_tbl);
+> -			if (diff_dst)
+> -				sg_free_table(&rctx->dst_tbl);
+> -		} else {
+> -			if (!(IS_DECRYPT(rctx->flags) && !diff_dst))
+> -				sg_free_table(&rctx->dst_tbl);
+> -		}
+> -	} else {
+> -		sg_free_table(&rctx->dst_tbl);
+> -	}
+> +	sg_free_table(&rctx->src_tbl);
+> +	sg_free_table(&rctx->dst_tbl);
+>  
+>  	error = qce_check_status(qce, &status);
+>  	if (error < 0 && (error != -EBADMSG))
+> @@ -291,11 +281,40 @@ qce_aead_ccm_prepare_buf_assoclen(struct aead_request *req)
+>  	return ret;
+>  }
+>  
+> +static int qce_aead_prepare_src_buf(struct aead_request *req,
+> +				    unsigned int len)
+> +{
+> +	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+> +	struct scatterlist *sg;
+> +	gfp_t gfp;
+> +	int ret;
+> +
+> +	rctx->src_nents = sg_nents_for_len(req->src, len);
+> +	if (rctx->src_nents < 0)
+> +		return rctx->src_nents;
+> +
+> +	gfp = (req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP) ?
+> +		GFP_KERNEL : GFP_ATOMIC;
+> +	ret = sg_alloc_table(&rctx->src_tbl, rctx->src_nents, gfp);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/* The last entry may include tag space or unrelated trailing bytes. */
+> +	sg = qce_sgtable_add(&rctx->src_tbl, req->src, len);
+> +	if (IS_ERR(sg)) {
+> +		ret = PTR_ERR(sg);
+> +		sg_free_table(&rctx->src_tbl);
+> +		return ret;
+> +	}
+> +	sg_mark_end(sg);
+> +	rctx->src_sg = rctx->src_tbl.sgl;
+> +
+> +	return 0;
+> +}
+> +
+>  static int qce_aead_prepare_buf(struct aead_request *req)
+>  {
+>  	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+> -	struct qce_alg_template *tmpl = to_aead_tmpl(crypto_aead_reqtfm(req));
+> -	struct qce_device *qce = tmpl->qce;
+>  	struct scatterlist *sg;
+>  	bool diff_dst = (req->src != req->dst) ? true : false;
+>  	unsigned int totallen;
+> @@ -305,17 +324,11 @@ static int qce_aead_prepare_buf(struct aead_request *req)
+>  	sg = qce_aead_prepare_dst_buf(req);
+>  	if (IS_ERR(sg))
+>  		return PTR_ERR(sg);
+> -	if (diff_dst) {
+> -		rctx->src_nents = sg_nents_for_len(req->src, totallen);
+> -		if (rctx->src_nents < 0) {
+> -			dev_err(qce->dev, "Invalid numbers of src SG.\n");
+> -			return -EINVAL;
+> -		}
+> -		rctx->src_sg = req->src;
+> -	} else {
+> -		rctx->src_nents = rctx->dst_nents - 1;
+> -		rctx->src_sg = rctx->dst_sg;
+> -	}
+> +	if (diff_dst)
+> +		return qce_aead_prepare_src_buf(req, totallen);
+> +
+> +	rctx->src_nents = rctx->dst_nents - 1;
+> +	rctx->src_sg = rctx->dst_sg;
+>  	return 0;
+>  }
+>  
+> @@ -327,6 +340,7 @@ static int qce_aead_ccm_prepare_buf(struct aead_request *req)
+>  	struct scatterlist *sg;
+>  	bool diff_dst = (req->src != req->dst) ? true : false;
+>  	unsigned int cryptlen;
+> +	int ret;
+>  
+>  	if (rctx->assoclen)
+>  		return qce_aead_ccm_prepare_buf_assoclen(req);
+> @@ -336,8 +350,9 @@ static int qce_aead_ccm_prepare_buf(struct aead_request *req)
+>  
+>  	cryptlen = rctx->cryptlen + ctx->authsize;
+>  	if (diff_dst) {
+> -		rctx->src_nents = sg_nents_for_len(req->src, cryptlen);
+> -		rctx->src_sg = req->src;
+> +		ret = qce_aead_prepare_src_buf(req, cryptlen);
+> +		if (ret)
+> +			return ret;
+>  		sg = qce_aead_prepare_dst_buf(req);
+>  		if (IS_ERR(sg))
+>  			return PTR_ERR(sg);
+> @@ -397,6 +412,30 @@ static int qce_aead_create_ccm_nonce(struct qce_aead_reqctx *rctx, struct qce_ae
+>  	return 0;
+>  }
+>  
+> +static int qce_aead_check_input(struct aead_request *req, int mapped_nents)
+> +{
+> +	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+> +	struct qce_aead_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+> +	struct scatterlist *sg;
+> +	u64 dma_len = 0;
+> +	unsigned int expected = rctx->cryptlen + rctx->assoclen;
+> +	int nents, i, ret;
+> +
+> +	/* CCM decrypt consumes the tag; authenc verifies it in software. */
+> +	if (IS_CCM(rctx->flags) && IS_DECRYPT(rctx->flags))
+> +		expected += ctx->authsize;
+> +
+> +	nents = sg_nents_for_len(req->src, req->assoclen + req->cryptlen);
+> +	if (nents < 0)
+> +		return nents;
+> +	for_each_sg(rctx->src_sg, sg, mapped_nents, i)
+> +		dma_len += sg_dma_len(sg);
+> +
+> +	ret = dma_len == expected ? 0 : -EINVAL;
+> +
+> +	return ret;
+> +}
+> +
+>  static int
+>  qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  {
+> @@ -410,6 +449,9 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  	bool diff_dst;
+>  	int dst_nents, src_nents, ret;
+>  
+> +	rctx->src_tbl.sgl = NULL;
+> +	rctx->dst_tbl.sgl = NULL;
+> +
+>  	if (IS_CCM_RFC4309(rctx->flags)) {
+>  		memset(rctx->ccm_rfc4309_iv, 0, QCE_MAX_IV_SIZE);
+>  		rctx->ccm_rfc4309_iv[0] = 3;
+> @@ -441,7 +483,7 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  		ret = qce_aead_prepare_buf(req);
+>  
+>  	if (ret)
+> -		return ret;
+> +		goto error_free;
+>  	dst_nents = dma_map_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+>  	if (!dst_nents) {
+>  		ret = -EIO;
+> @@ -450,8 +492,8 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  
+>  	if (diff_dst) {
+>  		src_nents = dma_map_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+> -		if (src_nents < 0) {
+> -			ret = src_nents;
+> +		if (!src_nents) {
+> +			ret = -EIO;
+>  			goto error_unmap_dst;
+>  		}
+>  	} else {
+> @@ -461,6 +503,10 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  			src_nents = dst_nents - 1;
+>  	}
+>  
+> +	ret = qce_aead_check_input(req, src_nents);
+> +	if (ret)
+> +		goto error_unmap_src;
+> +
+>  	ret = qce_dma_prep_sgs(&qce->dma, rctx->src_sg, src_nents, rctx->dst_sg, dst_nents,
+>  			       qce_aead_done, async_req);
+>  	if (ret)
+> @@ -478,17 +524,12 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+>  	qce_dma_terminate_all(&qce->dma);
+>  error_unmap_src:
+>  	if (diff_dst)
+> -		dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, dir_src);
+> +		dma_unmap_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+>  error_unmap_dst:
+>  	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+>  error_free:
+> -	if (IS_CCM(rctx->flags) && rctx->assoclen) {
+> -		sg_free_table(&rctx->src_tbl);
+> -		if (diff_dst)
+> -			sg_free_table(&rctx->dst_tbl);
+> -	} else {
+> -		sg_free_table(&rctx->dst_tbl);
+> -	}
+> +	sg_free_table(&rctx->src_tbl);
+> +	sg_free_table(&rctx->dst_tbl);
+>  	return ret;
+>  }
+>  
+> 
 
-   To keep the patch focused, I have added another helper
-   that does similar logic --
-   adiantum_xchacha_init() in crypto/adiantum.c.
-
-   We should consolidate these into chacha library as a follow up.
-
-3. I did the following tests to verify this patch after applying
-   setkey, aeslib and patch 1 to the base first:
-
-   Selftests: I ran these on arm64, x86_64 and big-endian s390x
-   (all QEMU). In my setup, I had enabled CRYPTO_SELFTESTS on all 3;
-   KASAN and lockdep only on arm64 and x86_64. They passed for both
-   xchacha12 and xchacha20. I did not see any KASAN or lockdep
-   reports on arm64 or x86_64.
-
-   Random key test: I ran 400 random inputs per algorithm on the same
-   setups as the selftests. I got the same digest for each algorithm
-   with and without the patch.
-
-   Split tests: I ran a test module on arm64 and x86_64 that splits src
-   and dst at random offsets - in place and out of place - and compares
-   the result with a plain buffer. They match.
-
-   HIGHMEM test: I tested on a 32-bit x86 kernel with CONFIG_HIGHMEM=y.
-   I used a test module that puts the data in highmem pages.
-   For in-place requests, chacha_crypt() now gets the same address for
-   src and dst. The results match the run without this patch.
-
-   Speed test: I ran the tcrypt adiantum speed test on arm64 in a KVM
-   guest with debug options off. I did not find any slowness in
-   performance when compared with results on base + setkey + aeslib.
-   I can share specific test results if anybody is interested.
-
- crypto/Kconfig    |   3 +-
- crypto/adiantum.c | 336 +++++++++++++++++++---------------------------
- 2 files changed, 138 insertions(+), 201 deletions(-)
-
-diff --git a/crypto/Kconfig b/crypto/Kconfig
-index 7cac0141a73cb..93996d1240380 100644
---- a/crypto/Kconfig
-+++ b/crypto/Kconfig
-@@ -578,7 +578,8 @@ menu "Length-preserving ciphers and modes"
- 
- config CRYPTO_ADIANTUM
- 	tristate "Adiantum"
--	select CRYPTO_CHACHA20
-+	select CRYPTO_LIB_CHACHA
-+	select CRYPTO_SKCIPHER
- 	select CRYPTO_LIB_AES
- 	select CRYPTO_LIB_NH
- 	select CRYPTO_LIB_POLY1305
-diff --git a/crypto/adiantum.c b/crypto/adiantum.c
-index 5e16d2c4699b6..b0f0a45cbe18e 100644
---- a/crypto/adiantum.c
-+++ b/crypto/adiantum.c
-@@ -40,13 +40,10 @@
-  */
- #define TWEAK_SIZE		32
- 
--struct adiantum_instance_ctx {
--	struct crypto_skcipher_spawn streamcipher_spawn;
--};
--
- struct adiantum_tfm_ctx {
- 	struct aes_key aes;
--	struct crypto_skcipher *streamcipher;
-+	u32 stream_key[CHACHA_KEY_WORDS];
-+	int nrounds;
- 	union {
- 		struct {
- 			struct poly1305_core_key header_hash_key;
-@@ -75,16 +72,24 @@ struct nhpoly1305_ctx {
- 	__le64 nh_hash[NH_NUM_PASSES];
- };
- 
--struct adiantum_request_ctx {
--	/*
--	 * skcipher sub-request size is unknown at compile-time, so it needs to
--	 * go after the members with known sizes.
--	 */
--	union {
--		struct nhpoly1305_ctx hash_ctx;
--		struct skcipher_request streamcipher_req;
--	} u;
--};
-+/* The IV is the 24-byte nonce followed by the 8-byte stream position. */
-+static void adiantum_xchacha_init(struct chacha_state *state,
-+				  const u32 key[CHACHA_KEY_WORDS], int nrounds,
-+				  const u8 iv[XCHACHA_IV_SIZE])
-+{
-+	u32 subkey[HCHACHA_OUT_WORDS];
-+	u8 real_iv[CHACHA_IV_SIZE];
-+
-+	chacha_init(state, key, iv);
-+	hchacha_block(state, subkey, nrounds);
-+
-+	memcpy(&real_iv[0], iv + 24, 8);
-+	memcpy(&real_iv[8], iv + 16, 8);
-+
-+	chacha_init(state, subkey, real_iv);
-+
-+	memzero_explicit(subkey, sizeof(subkey));
-+}
- 
- /*
-  * Given the XChaCha stream key K_S, derive the block cipher key K_E and the
-@@ -99,31 +104,21 @@ static int adiantum_setkey(struct crypto_skcipher *tfm, const u8 *key,
- 			   unsigned int keylen)
- {
- 	struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
--	SYNC_SKCIPHER_REQUEST_ON_STACK(
--		req, (struct crypto_sync_skcipher *)tctx->streamcipher);
- 	u8 poly_keys[2 * POLY1305_BLOCK_SIZE];
- 	u8 iv[XCHACHA_IV_SIZE] = { 1 };
--	struct scatterlist sg;
-+	struct chacha_state state;
- 	int err;
- 
- 	/* Set the stream cipher key (K_S) */
--	crypto_skcipher_clear_flags(tctx->streamcipher, CRYPTO_TFM_REQ_MASK);
--	crypto_skcipher_set_flags(tctx->streamcipher,
--				  crypto_skcipher_get_flags(tfm) &
--				  CRYPTO_TFM_REQ_MASK);
--	err = crypto_skcipher_setkey(tctx->streamcipher, key, keylen);
--	if (err)
--		return err;
-+	for (int i = 0; i < CHACHA_KEY_WORDS; i++)
-+		tctx->stream_key[i] = get_unaligned_le32(key + 4 * i);
- 
- 	/* Derive the subkeys */
- 	memset(tctx->derived_keys, 0, sizeof(tctx->derived_keys));
--	sg_init_one(&sg, tctx->derived_keys, sizeof(tctx->derived_keys));
--	skcipher_request_set_callback(req, 0, NULL, NULL);
--	skcipher_request_set_crypt(req, &sg, &sg, sizeof(tctx->derived_keys),
--				   iv);
--	err = crypto_skcipher_encrypt(req);
--	if (err)
--		goto out;
-+	adiantum_xchacha_init(&state, tctx->stream_key, tctx->nrounds, iv);
-+	chacha_crypt(&state, tctx->derived_keys, tctx->derived_keys,
-+		     sizeof(tctx->derived_keys), tctx->nrounds);
-+	chacha_zeroize_state(&state);
- 
- 	/* Set the block cipher key (K_E) */
- 	err = aes_preparekey(&tctx->aes, tctx->derived_keys, AES_KEYSIZE_256);
-@@ -145,7 +140,6 @@ static int adiantum_setkey(struct crypto_skcipher *tfm, const u8 *key,
- 	if (err)
- 		memzero_explicit(tctx->derived_keys,
- 				 sizeof(tctx->derived_keys));
--	skcipher_request_zero(req);
- 	return err;
- }
- 
-@@ -329,27 +323,86 @@ static void adiantum_hash_message(struct skcipher_request *req,
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
- 	const struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
--	struct adiantum_request_ctx *rctx = skcipher_request_ctx(req);
-+	struct nhpoly1305_ctx *hash_ctx = skcipher_request_ctx(req);
- 	unsigned int len = req->cryptlen - AES_BLOCK_SIZE;
- 	struct scatter_walk walk;
- 
--	nhpoly1305_init(&rctx->u.hash_ctx);
-+	nhpoly1305_init(hash_ctx);
- 	scatterwalk_start(&walk, sgl);
- 	while (len) {
- 		unsigned int n = scatterwalk_next(&walk, len);
- 
--		nhpoly1305_update(&rctx->u.hash_ctx, tctx, walk.addr, n);
-+		nhpoly1305_update(hash_ctx, tctx, walk.addr, n);
- 		scatterwalk_done_src(&walk, n);
- 		len -= n;
- 	}
--	nhpoly1305_final(&rctx->u.hash_ctx, tctx, out);
-+	nhpoly1305_final(hash_ctx, tctx, out);
-+}
-+
-+static void adiantum_stream_xor(struct chacha_state *state, int nrounds,
-+				struct scatterlist *src,
-+				struct scatterlist *dst, unsigned int len)
-+{
-+	struct scatter_walk swalk, dwalk;
-+
-+	scatterwalk_start(&swalk, src);
-+	scatterwalk_start(&dwalk, dst);
-+	while (len) {
-+		unsigned int n = min(scatterwalk_clamp(&swalk, len),
-+				     scatterwalk_clamp(&dwalk, len));
-+
-+		/*
-+		 * The ChaCha counter advances in whole blocks, so every
-+		 * step except the last must be a whole number of blocks.
-+		 */
-+		if (n < len)
-+			n = round_down(n, CHACHA_BLOCK_SIZE);
-+		if (n) {
-+			const u8 *src_virt;
-+			u8 *dst_virt;
-+
-+			scatterwalk_map(&dwalk);
-+			dst_virt = dwalk.addr;
-+
-+			/* In-place: map the memory only once. */
-+			if (IS_ENABLED(CONFIG_HIGHMEM) &&
-+			    offset_in_page(swalk.offset) ==
-+				    offset_in_page(dwalk.offset) &&
-+			    sg_page(swalk.sg) + swalk.offset / PAGE_SIZE ==
-+				    sg_page(dwalk.sg) + dwalk.offset / PAGE_SIZE) {
-+				src_virt = dst_virt;
-+			} else {
-+				scatterwalk_map(&swalk);
-+				src_virt = swalk.addr;
-+			}
-+
-+			chacha_crypt(state, dst_virt, src_virt, n, nrounds);
-+
-+			if (src_virt != dst_virt)
-+				scatterwalk_unmap(&swalk);
-+
-+			scatterwalk_advance(&swalk, n);
-+			scatterwalk_done_dst(&dwalk, n);
-+		} else {
-+			u8 buf[CHACHA_BLOCK_SIZE];
-+
-+			n = min(len, CHACHA_BLOCK_SIZE);
-+
-+			memcpy_from_scatterwalk(buf, &swalk, n);
-+			chacha_crypt(state, buf, buf, n, nrounds);
-+			memcpy_to_scatterwalk(&dwalk, buf, n);
-+
-+			memzero_explicit(buf, sizeof(buf));
-+		}
-+		len -= n;
-+	}
- }
- 
- static int adiantum_crypt(struct skcipher_request *req, bool enc)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
- 	const struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
--	struct adiantum_request_ctx *rctx = skcipher_request_ctx(req);
-+	struct nhpoly1305_ctx *hash_ctx = skcipher_request_ctx(req);
- 	const unsigned int bulk_len = req->cryptlen - AES_BLOCK_SIZE;
- 	struct scatterlist *src = req->src, *dst = req->dst;
- 	/*
-@@ -366,8 +419,8 @@ static int adiantum_crypt(struct skcipher_request *req, bool enc)
- 		le128 bignum; /* interpret as element of Z/(2^{128}Z) */
- 	} rbuf;
- 	le128 header_hash, msg_hash;
-+	struct chacha_state state;
- 	unsigned int stream_len;
--	int err;
- 
- 	if (req->cryptlen < AES_BLOCK_SIZE)
- 		return -EINVAL;
-@@ -383,9 +436,9 @@ static int adiantum_crypt(struct skcipher_request *req, bool enc)
- 		/* Fast path for single-page source */
- 		void *virt = kmap_local_page(sg_page(src)) + src->offset;
- 
--		nhpoly1305_init(&rctx->u.hash_ctx);
--		nhpoly1305_update(&rctx->u.hash_ctx, tctx, virt, bulk_len);
--		nhpoly1305_final(&rctx->u.hash_ctx, tctx, &msg_hash);
-+		nhpoly1305_init(hash_ctx);
-+		nhpoly1305_update(hash_ctx, tctx, virt, bulk_len);
-+		nhpoly1305_final(hash_ctx, tctx, &msg_hash);
- 		memcpy(&rbuf.bignum, virt + bulk_len, sizeof(le128));
- 		kunmap_local(virt);
- 	} else {
-@@ -421,14 +474,11 @@ static int adiantum_crypt(struct skcipher_request *req, bool enc)
- 	if (round_up(stream_len, CHACHA_BLOCK_SIZE) <= req->cryptlen)
- 		stream_len = round_up(stream_len, CHACHA_BLOCK_SIZE);
- 
--	skcipher_request_set_tfm(&rctx->u.streamcipher_req, tctx->streamcipher);
--	skcipher_request_set_crypt(&rctx->u.streamcipher_req, req->src,
--				   req->dst, stream_len, &rbuf);
--	skcipher_request_set_callback(&rctx->u.streamcipher_req,
--				      req->base.flags, NULL, NULL);
--	err = crypto_skcipher_encrypt(&rctx->u.streamcipher_req);
--	if (err)
--		return err;
-+	adiantum_xchacha_init(&state, tctx->stream_key, tctx->nrounds,
-+			      rbuf.bytes);
-+	adiantum_stream_xor(&state, tctx->nrounds, req->src, req->dst,
-+			    stream_len);
-+	chacha_zeroize_state(&state);
- 
- 	/* If decrypting, decrypt C_M with the block cipher to get P_M */
- 	if (!enc)
-@@ -446,9 +496,9 @@ static int adiantum_crypt(struct skcipher_request *req, bool enc)
- 		struct page *page = sg_page(dst);
- 		void *virt = kmap_local_page(page) + dst->offset;
- 
--		nhpoly1305_init(&rctx->u.hash_ctx);
--		nhpoly1305_update(&rctx->u.hash_ctx, tctx, virt, bulk_len);
--		nhpoly1305_final(&rctx->u.hash_ctx, tctx, &msg_hash);
-+		nhpoly1305_init(hash_ctx);
-+		nhpoly1305_update(hash_ctx, tctx, virt, bulk_len);
-+		nhpoly1305_final(hash_ctx, tctx, &msg_hash);
- 		le128_sub(&rbuf.bignum, &rbuf.bignum, &msg_hash);
- 		memcpy(virt + bulk_len, &rbuf.bignum, sizeof(le128));
- 		flush_dcache_page(page);
-@@ -472,173 +522,57 @@ static int adiantum_decrypt(struct skcipher_request *req)
- 	return adiantum_crypt(req, false);
- }
- 
--static int adiantum_init_tfm(struct crypto_skcipher *tfm)
-+static int adiantum_init_tfm(struct crypto_skcipher *tfm, int nrounds)
- {
--	struct skcipher_instance *inst = skcipher_alg_instance(tfm);
--	struct adiantum_instance_ctx *ictx = skcipher_instance_ctx(inst);
- 	struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
--	struct crypto_skcipher *streamcipher;
--
--	streamcipher = crypto_spawn_skcipher(&ictx->streamcipher_spawn);
--	if (IS_ERR(streamcipher))
--		return PTR_ERR(streamcipher);
--	if (WARN_ON(crypto_skcipher_reqsize(streamcipher) >
--		    MAX_SYNC_SKCIPHER_REQSIZE)) {
--		crypto_free_skcipher(streamcipher);
--		return -EINVAL;
--	}
- 
--	tctx->streamcipher = streamcipher;
--
--	BUILD_BUG_ON(offsetofend(struct adiantum_request_ctx, u) !=
--		     sizeof(struct adiantum_request_ctx));
--	crypto_skcipher_set_reqsize(
--		tfm, max(sizeof(struct adiantum_request_ctx),
--			 offsetofend(struct adiantum_request_ctx,
--				     u.streamcipher_req) +
--				 crypto_skcipher_reqsize(streamcipher)));
-+	tctx->nrounds = nrounds;
-+	crypto_skcipher_set_reqsize(tfm, sizeof(struct nhpoly1305_ctx));
- 	return 0;
- }
- 
--static void adiantum_exit_tfm(struct crypto_skcipher *tfm)
--{
--	struct adiantum_tfm_ctx *tctx = crypto_skcipher_ctx(tfm);
--
--	crypto_free_skcipher(tctx->streamcipher);
--}
--
--static void adiantum_free_instance(struct skcipher_instance *inst)
-+static int adiantum_init_xchacha12_tfm(struct crypto_skcipher *tfm)
- {
--	struct adiantum_instance_ctx *ictx = skcipher_instance_ctx(inst);
--
--	crypto_drop_skcipher(&ictx->streamcipher_spawn);
--	kfree(inst);
-+	return adiantum_init_tfm(tfm, 12);
- }
- 
--/*
-- * Check for a supported set of inner algorithms.
-- * See the comment at the beginning of this file.
-- */
--static bool
--adiantum_supported_algorithms(struct skcipher_alg_common *streamcipher_alg,
--			      const char *blockcipher_name)
-+static int adiantum_init_xchacha20_tfm(struct crypto_skcipher *tfm)
- {
--	if (strcmp(streamcipher_alg->base.cra_name, "xchacha12") != 0 &&
--	    strcmp(streamcipher_alg->base.cra_name, "xchacha20") != 0)
--		return false;
--
--	if (strcmp(blockcipher_name, "aes") != 0 &&
--	    /* This is to support the usage by testmgr. */
--	    strcmp(blockcipher_name, "aes-lib") != 0)
--		return false;
--
--	return true;
-+	return adiantum_init_tfm(tfm, 20);
- }
- 
--static int adiantum_create(struct crypto_template *tmpl, struct rtattr **tb)
--{
--	u32 mask;
--	struct skcipher_instance *inst;
--	struct adiantum_instance_ctx *ictx;
--	struct skcipher_alg_common *streamcipher_alg;
--	const char *blockcipher_name;
--	int err;
--
--	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SKCIPHER, &mask);
--	if (err)
--		return err;
--
--	inst = kzalloc(sizeof(*inst) + sizeof(*ictx), GFP_KERNEL);
--	if (!inst)
--		return -ENOMEM;
--	ictx = skcipher_instance_ctx(inst);
--
--	/* Stream cipher: "xchacha12" or "xchacha20" */
--	err = crypto_grab_skcipher(&ictx->streamcipher_spawn,
--				   skcipher_crypto_instance(inst),
--				   crypto_attr_alg_name(tb[1]), 0,
--				   mask | CRYPTO_ALG_ASYNC /* sync only */ |
--					   CRYPTO_ALG_SKCIPHER_REQSIZE_LARGE);
--	if (err)
--		goto err_free_inst;
--	streamcipher_alg = crypto_spawn_skcipher_alg_common(&ictx->streamcipher_spawn);
--
--	/* Block cipher: "aes" */
--	blockcipher_name = crypto_attr_alg_name(tb[2]);
--	if (IS_ERR(blockcipher_name)) {
--		err = PTR_ERR(blockcipher_name);
--		goto err_free_inst;
--	}
--
--	/*
--	 * Originally there was an optional third parameter, for requesting a
--	 * specific implementation of "nhpoly1305" for message hashing.  This is
--	 * no longer supported.  The best implementation is just always used.
--	 */
--	if (crypto_attr_alg_name(tb[3]) != ERR_PTR(-ENOENT)) {
--		err = -ENOENT;
--		goto err_free_inst;
--	}
--
--	/* Check the set of algorithms */
--	if (!adiantum_supported_algorithms(streamcipher_alg,
--					   blockcipher_name)) {
--		err = -ENOENT;
--		goto err_free_inst;
-+#define ADIANTUM_ALG(rounds)						\
-+	{								\
-+		.base.cra_name = "adiantum(xchacha" #rounds ",aes)",	\
-+		.base.cra_driver_name =					\
-+			"adiantum(xchacha" #rounds "-lib,aes-lib)",	\
-+		.base.cra_priority = 300,				\
-+		.base.cra_blocksize = AES_BLOCK_SIZE,			\
-+		.base.cra_ctxsize = sizeof(struct adiantum_tfm_ctx),	\
-+		.base.cra_module = THIS_MODULE,				\
-+		.setkey = adiantum_setkey,				\
-+		.encrypt = adiantum_encrypt,				\
-+		.decrypt = adiantum_decrypt,				\
-+		.init = adiantum_init_xchacha##rounds##_tfm,		\
-+		.min_keysize = CHACHA_KEY_SIZE,				\
-+		.max_keysize = CHACHA_KEY_SIZE,				\
-+		.ivsize = TWEAK_SIZE,					\
- 	}
- 
--	/* Instance fields */
--
--	err = -ENAMETOOLONG;
--	if (snprintf(inst->alg.base.cra_name, CRYPTO_MAX_ALG_NAME,
--		     "adiantum(%s,aes)",
--		     streamcipher_alg->base.cra_name) >= CRYPTO_MAX_ALG_NAME)
--		goto err_free_inst;
--	if (snprintf(inst->alg.base.cra_driver_name, CRYPTO_MAX_ALG_NAME,
--		     "adiantum(%s,aes-lib)",
--		     streamcipher_alg->base.cra_driver_name) >=
--	    CRYPTO_MAX_ALG_NAME)
--		goto err_free_inst;
--
--	inst->alg.base.cra_blocksize = AES_BLOCK_SIZE;
--	inst->alg.base.cra_ctxsize = sizeof(struct adiantum_tfm_ctx);
--	inst->alg.base.cra_alignmask = streamcipher_alg->base.cra_alignmask;
--	inst->alg.base.cra_priority = streamcipher_alg->base.cra_priority;
--
--	inst->alg.setkey = adiantum_setkey;
--	inst->alg.encrypt = adiantum_encrypt;
--	inst->alg.decrypt = adiantum_decrypt;
--	inst->alg.init = adiantum_init_tfm;
--	inst->alg.exit = adiantum_exit_tfm;
--	inst->alg.min_keysize = streamcipher_alg->min_keysize;
--	inst->alg.max_keysize = streamcipher_alg->max_keysize;
--	inst->alg.ivsize = TWEAK_SIZE;
--
--	inst->free = adiantum_free_instance;
--
--	err = skcipher_register_instance(tmpl, inst);
--	if (err) {
--err_free_inst:
--		adiantum_free_instance(inst);
--	}
--	return err;
--}
--
--/* adiantum(xchacha12,aes) or adiantum(xchacha20,aes) */
--static struct crypto_template adiantum_tmpl = {
--	.name = "adiantum",
--	.create = adiantum_create,
--	.module = THIS_MODULE,
-+static struct skcipher_alg adiantum_algs[] = {
-+	ADIANTUM_ALG(12),
-+	ADIANTUM_ALG(20),
- };
- 
- static int __init adiantum_module_init(void)
- {
--	return crypto_register_template(&adiantum_tmpl);
-+	return crypto_register_skciphers(adiantum_algs,
-+					 ARRAY_SIZE(adiantum_algs));
- }
- 
- static void __exit adiantum_module_exit(void)
- {
--	crypto_unregister_template(&adiantum_tmpl);
-+	crypto_unregister_skciphers(adiantum_algs, ARRAY_SIZE(adiantum_algs));
- }
- 
- module_init(adiantum_module_init);
-@@ -647,5 +581,7 @@ module_exit(adiantum_module_exit);
- MODULE_DESCRIPTION("Adiantum length-preserving encryption mode");
- MODULE_LICENSE("GPL v2");
- MODULE_AUTHOR("Eric Biggers <ebiggers@google.com>");
--MODULE_ALIAS_CRYPTO("adiantum");
--MODULE_IMPORT_NS("CRYPTO_INTERNAL");
-+MODULE_ALIAS_CRYPTO("adiantum(xchacha12,aes)");
-+MODULE_ALIAS_CRYPTO("adiantum(xchacha12-lib,aes-lib)");
-+MODULE_ALIAS_CRYPTO("adiantum(xchacha20,aes)");
-+MODULE_ALIAS_CRYPTO("adiantum(xchacha20-lib,aes-lib)");
 -- 
-2.43.0
+Regards
+Kuldeep
 
