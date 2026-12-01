@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103446;
-	b=2IVQty+IlE7zndJsN+rKy+HmMRKlpQzRHzM1dtbJvK8bnkGKt/BINdHHH6Er411nC4XX
-	 7N43Murgk+W7Jq3VHsKMp7mTAHf/aXpdZsW1mx+1ndvhDTF1nd2Qucras2+w5MJvsuoGg
-	 TWuf0dQ4EdylXcHDH+ZX0qA4qUcYKJUGFuaJcws/qgou4ZXd15JIzQBMx/aJPWWBZRKjW
-	 Uv7ZjKzE9NLkdTSA0nO5V9f5Yva8/UZ7Bz/D2Tf/Pjda/CKsv1DnMX9JFX2GUZPA2Cbg8
-	 rBlNoZrnRQUwJyuvzI6HcpUB6o8PgCGOjfaO4yY9BbJ9KKZ8vq5Os+ePUQG86GqRTJw==
+	t=1796103448;
+	b=SsMMoFH/5duPM5b0lUXSeTxA56nQofgo816zwiZgQ7CE2LK1VfdnpWXRdaHT7ZHqPJ00
+	 4M6PsYAdj8HxzRwGHd7RUNbPMWAcJMRin3j1AD7jQjBEFuCODxqzjeTVV30BQ12K4SSm/
+	 WBZa74ACQWmrVnCEc66nyf4cS8QegfQZRX5gPY7A7I5Tz879srn1OWphuFmEtJ62g21sB
+	 L0lP0cA9FY3qJs5D6KyfRxVIkaFWaAqH71QD00Jy5HJIf5e6hpkKFqTyviGoDGYOaip6j
+	 epwjBflwmEAks4PIAseK96QrI2rZ53YrSncO/GnLkmLCI9pJ9HR+2qYGrdP1nBN57mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103448;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-	b=chH084Prk8QGHweZdHRuVtgI6+wkCfGknFLycx+hU91nTjRa8w25hNQatyDEffGRS6H9
-	 18HvNpYEr6fg7gbza4ykEiNx8QPMwqNDgLtLytVlWYQZs1uYd0Y7ByzTRV+/64MzQ8Qch
-	 IdPUx6YutmqggaGly9TH7NunRM1yjU8s8Ur+rf98cKTzGS9PHFpjw7Tcg1oPOX0TqlB3N
-	 Bf+214qp7sZgd0qHfqVj5TmYqcRPY1QcS4KUX2dizn+dqJ/OJ+zsFWi2e/fxo4RIXfDSs
-	 F2vvmTwTis6ZfNLDsANbKAywsuG0ixN1Poim1/U0QMANpgQySwA5jgDcfSjIb7G4I7g==
+	bh=d4l25LmNgC3lpu1cQnaMK/ynTA3YBW7WCXZCeaGFz5Q=;
+	b=HOnXdyTMvafo3rKFYdJRoU0EekhL28HZ9sMF88La9OxJ0oRHF+RR2efApBCau9TTd5n4
+	 /0WFf/cMy+8vS/hb24uuWM6uTDbLnlaVSaUnypnSMt2Ml86i1YiLgAgMeLrN7ck/+vPlU
+	 UjeQngj+gh66Y5bbdKExCL0w1d41iBjVaqcaiM7r6ow5UPSFvGXLGvJrpG3qfvXe9v/cI
+	 YZSuFbS8mtmdZkaiqTeZYjENX+o9DhceTfJrIQhTFj2JTY0BBnAMUmxA4eqOTJ8YCOtUj
+	 M7/qLE+/ob0VajZ4mKXsU5d+PMYHdnu9av79DCtOr4YsAnkfLCJnNIIJS1dKT9liF9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bl2D5mSP;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0YaViTn;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46250606A33E
-	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 05:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46250606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCF0F606A693
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 05:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCF0F606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bl2D5mSP
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so17299755c88.0
-        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 21:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0YaViTn
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4642276c88.1
+        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 21:37:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796103445; x=1796708245; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796103447; x=1796708247; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-        b=Bl2D5mSPDVQrH3/Fmg5sIQlBzE06zfgVKZHVXUmF3qA58g17kHiTC1SBf9N5axps10
-         oiRl0R9LOch+psu5Vn08oIdoCdhFZfuFM1+EVWPCV3r2OnKYjIWpXgNQ7cUh6IdsvW3v
-         P5Qfh3GqS61qeajvKOvbZ4YRbpnKmJfw2SKw3k0sYJarb3uOCfCfBKZ10XjeHmmMyS2Q
-         5R9hwpbE8aTE8A6F1ozXNEBmVorr6+gFaGR0PfixT/rzv4loHuC5T2fy7/QH+kCHc/66
-         Rs6XZeQTEfID+wvsdZ5ACguSZn6H7cX8PyMvVL4dcGLint1pz8SizUEwHbJHP546PhNl
-         KI+Q==
+        bh=d4l25LmNgC3lpu1cQnaMK/ynTA3YBW7WCXZCeaGFz5Q=;
+        b=X0YaViTnLhDrXNfWx9c4qFN4Rw7HytYGnEs3VBeZYNjVpy1Lgg0gCctnLLz9W35xoA
+         qOQkTEMW/EQvf3m74EjWAAZILh4mxAKvpkQpYnPKBrNtPQHrzxHLONuoJwRGOTxFpiQA
+         0VfFYJubCcr7ePa9cXlXflPd+HHC5HKb8g+4pvxCrPfeEtNoaHE/7RqIMWye+YhWTATo
+         O6xt4dWZ+RwfuXZEeli7rPDr2opqAH284GX+7xKp6A49nfxDvbG6qnebVWDtPV8jN+vC
+         n/bLqSrLzOISfNChKk3xXDWaWQhQQPIwCDW+3cFKSlgoQL/iYk7AoNyPuVRqVARK8O7q
+         ZZzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796103445; x=1796708245;
+        d=1e100.net; s=20260707; t=1796103447; x=1796708247;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=utdVWrZ7wDvsHiY5NKnbSY5PtnmQf+otNqNinuRgHkM=;
-        b=I6/1c0VtENPu5ymNi7lFmNcF72wqC1iRYX91bZL4ogMnBMQM7txHK5O022A0Dh4ULX
-         JlyMin+6oBbHRS5xo5y4vx5WzV5ErMs6yCKdqmJkqLhsGPyaz5VhVFlQkH9jf8EqFkO4
-         DiotMc8x2zB0KySXYLqRUf7FqxFBzbNIaFMjN9Wz3TDqZFghgipyMSsFWkBnzRsQGO4d
-         GlT9mX2DLWb2I6339BMiTWHTeGR5qK+4JBLmHl06ZJHOmCK8SmL2dr4YpmlEfoYWRbcF
-         35weZTGwF7w91yGYTgfJCOIVm317kYmjhMloYfSifdi8nlkqWXUq3q7A9qcPESkUKRV6
-         /iXA==
-X-Forwarded-Encrypted: i=1; AL+hErF+OWG0A5F3FO0UUZ/jtTMhAaecS/nObr4lbABjhyOIzh1W1+keMMnQiLEi6CT9n68DrzOCKSos9gn/GEk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cotjhzkACbhAaJw8SIAEacO4gdYVGxLBeRCAASNC/5aiS+rZh
-	ESNMDzsscXdX6K4lEtlexBo9kIOo6S8wYPjLFQ4ck9hJ8bCGtuFN2e5i
-X-Gm-Gg: AZFdTZf0opCz4Ro7ZFpPPh0l7Jkj2dmQNPEC2OWwNvx9xr4g2GS4rTCsUsPVBdceEkK
-	kOCRDD39Q+mKx9hL//YWL4a0EOHq5hgp6kZ8IDPmwW0MflNJoD8uSfUMYKbwvnla5xKBbWw1rJY
-	Hbj+QZ9/7zxjvXuhW6AzyBbqEBLUSv/pVhcZYghG3T+cnaGH6TtOXFThhQpZFCMuoR52CtEiOgZ
-	EN30UV74CfAPpuWjfozqFk3tKWnF9Cv+FAAirfWWryfvZoVxrXlCiz4HQcuQK1nchJNcL1J0JYb
-	Mmd1zgzIhHiyjdJKpINsSFJ/rGsETsX9d+6FwStY/h5osiPDc7Ct32IVBUDKipTkgkATSDfMswZ
-	DiShBByRB/4Cei7/ibbr8DakmrFTNzsD8ueR2gc7wsi1NvFf6IMFX6YBGaj4biQ0/GQmHu+0eeD
-	vKoi7hZ6J8wSy1DFLOeRTxCGJU5hCIFloRNnzJKFRtb8KainfDFlLsUx5SLmEoVGT9y676PluhN
-	H5fNe56thLYnDYRWwvfA2Lov2gWvmmN5/QuqzU8utfO4JXNGNzxdV/GbBx2AJTAKEoVMgQhPfuV
-	4MhVqmmCjxe0D5EZnT+HE50qio0V4R3GWT/FhtY2Sw==
-X-Received: by 2002:a05:7022:62b:b0:14d:3c0c:79e9 with SMTP id a92af1059eb24-1b55686d67fmr47456389c88.11.1796103445276;
-        Mon, 30 Nov 2026 21:37:25 -0800 (PST)
+        bh=d4l25LmNgC3lpu1cQnaMK/ynTA3YBW7WCXZCeaGFz5Q=;
+        b=MYcCteLJCKsf4gOV6sUIO2lKduzl+WjwKmGnb01Tsagvz2Jots2ElrWzJxcLpsaKOm
+         wgKWpnUsuW+fwhup9lm11q8opo6sd0svn655tJC51FrNvFCiuvw5djtu5NFztRciCYcd
+         ks2654/rcqTHc0WmnKbotNNurIrX5b2VUECfZNgPp7pioPTZbs5Sq5pqJBgCC3/iSdeE
+         E4OfIQdX+vOE/aCKPaRFYc2oLTDKlFxOxXLwJ8P/GjH6v0xpRJvNbR+Ho8mklf77kZo3
+         5wgP8liarbXWhS/P8EKen95uUm578WOc5/ebzNVQhzTILoMmtQDsdaKMFeFx4LYGD6Xk
+         Ucig==
+X-Forwarded-Encrypted: i=1; AL+hErFcJCZBU76aBbT1fYLRh1ZP1EoAKDfbz6ftyqjPYD3YB+kpNG5EzNdIfERZ09zpb837oKu7EztXa1WBh64=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pUVTeRXWPIClWLLYaaUG7lMRgvYHMfuiEiGCCZhZr9Zk0yZJG
+	OOcq8qtm46q2nvcJwtrSENqcHpWV81sqI5mkXQI975rQn8WzQoJ18t1V
+X-Gm-Gg: AZFdTZd7Ha++zAtpOUk8sYAzSBB8EZT2Cf6vu31axOexEnLBkxvEKzSxwyI2gL5CBgl
+	GKcOrJc031Q5BqCITy8la0vg9Q7fIvubwxK90jydbUntWFjw9zRU1dtlXbixGJ4sW7jGWq/CrzU
+	ZsLE4Nv5m3aWIry52HEysE0kkMKNaMxCpdFtxTVTBFo9JGyOnewkH63gaVPMgu5vITYfcuNhln/
+	tnhkYjBSPm9wd1I94lxwXYQ2VKoDDrMgQTRAJkPmNizW4uacEW5OgaegjBSKuqjLUr9e0reG3Wd
+	S3o72NcqqcRgMtSeRMfX/19RTyOsYwiNckEKyUqfQVdXUl1lWOxMMtPAWnppXqlYi2RNJs/kK3v
+	l49gyTor3J7l+Q0STFa3xFjV6sKUfvjHKjAnW9cnd2UISTixbRUJ6Jfz8soupQCA9Sb8QEj5Lyc
+	YJ3z+/LIDfpiZ6hwWUfdKdpf4+BGi7o/OLML9X7kZHkcs/SE5euKqEXKnWCU4/mnTOJ2GE6st7L
+	N9neXiOU20/9fjQBLjbVB4R+QMZP0dd93kxc8jhPl/qSWQIWq20AMcioUC7am/ICVEk5fA8Uzxl
+	cEa/gLXLpuWNo3PVjsiXHVaQkYGlIYpXiu9BqIpMnw==
+X-Received: by 2002:a05:7022:b90a:b0:199:4f68:7710 with SMTP id a92af1059eb24-1b5567b347cmr38173570c88.2.1796103446862;
+        Mon, 30 Nov 2026 21:37:26 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm81183292c88.1.2026.11.30.21.37.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm81183292c88.1.2026.11.30.21.37.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:37:24 -0800 (PST)
+        Mon, 30 Nov 2026 21:37:26 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -93,9 +93,9 @@ To: hannes@cmpxchg.org,
 Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org
-Subject: [PATCH v5 2/9] crypto: acomp - Add bit to indicate segmentation support.
-Date: Mon, 30 Nov 2026 21:37:04 -0800
-Message-Id: <20261201053711.8090-3-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v5 3/9] crypto: acomp - Add trivial segmentation wrapper.
+Date: Mon, 30 Nov 2026 21:37:05 -0800
+Message-Id: <20261201053711.8090-4-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
 References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
@@ -110,68 +110,199 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patch adds segmentation support for compression.
+This patch provides a wrapper for existing algorithms so that they can
+accept a single segment while returning the compressed length or error
+through the dst SG list length.
 
-Add a bit to the crypto_alg flags to indicate support for segmentation.
-Also add a helper for acomp to test whether a given tfm supports
-segmentation.
+This trivial segmentation wrapper only supports compression with a
+segment count of exactly one.
+
+The reason is that the first user zswap will only allocate the
+extra memory if the underlying algorithm supports segmentation,
+and otherwise only one segment will be given at a time.
+
+Having this wrapper means that the same calling convention can
+be used for all algorithms, regardless of segmentation support.
+
+To gain latency in the zswap_store() hot path impacted by this patch:
+
+1) The most common code path is invoked first in
+   crypto_acomp_compress().
+
+2) The helper functions used in (1) are made __always_inline.
 
 Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- include/crypto/algapi.h             | 5 +++++
- include/crypto/internal/acompress.h | 5 +++++
- include/linux/crypto.h              | 3 +++
- 3 files changed, 13 insertions(+)
+ crypto/acompress.c                  | 45 +++++++++++++++++++++++++++--
+ include/crypto/acompress.h          |  5 ++--
+ include/crypto/internal/acompress.h |  4 +--
+ include/linux/crypto.h              |  2 +-
+ 4 files changed, 48 insertions(+), 8 deletions(-)
 
-diff --git a/include/crypto/algapi.h b/include/crypto/algapi.h
-index 05deea9dac5e..7d406cfe5751 100644
---- a/include/crypto/algapi.h
-+++ b/include/crypto/algapi.h
-@@ -280,6 +280,11 @@ static inline bool crypto_tfm_req_virt(struct crypto_tfm *tfm)
- 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_VIRT;
+diff --git a/crypto/acompress.c b/crypto/acompress.c
+index c8b4b8589769..fb9672ebbe69 100644
+--- a/crypto/acompress.c
++++ b/crypto/acompress.c
+@@ -166,14 +166,18 @@ static void acomp_save_req(struct acomp_req *req, crypto_completion_t cplt)
+ 
+ 	state->compl = req->base.complete;
+ 	state->data = req->base.data;
++	state->unit_size = req->unit_size;
++
+ 	req->base.complete = cplt;
+ 	req->base.data = req;
++	req->unit_size = 0;
  }
  
-+static inline bool crypto_tfm_req_seg(struct crypto_tfm *tfm)
-+{
-+	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_SEG;
-+}
-+
- static inline u32 crypto_request_flags(struct crypto_async_request *req)
+ static void acomp_restore_req(struct acomp_req *req)
  {
- 	return req->flags & ~CRYPTO_TFM_REQ_ON_STACK;
+ 	req->base.complete = req->chain.compl;
+ 	req->base.data = req->chain.data;
++	req->unit_size = req->chain.unit_size;
+ }
+ 
+ static void acomp_reqchain_virt(struct acomp_req *req)
+@@ -242,6 +246,10 @@ static int acomp_reqchain_finish(struct acomp_req *req, int err)
+ {
+ 	acomp_reqchain_virt(req);
+ 	acomp_restore_req(req);
++
++	if (req->unit_size)
++		req->dst->length = unlikely(err) ? err : req->dlen;
++
+ 	return err;
+ }
+ 
+@@ -269,7 +277,7 @@ static int acomp_do_req_chain(struct acomp_req *req, bool comp)
+ 	acomp_save_req(req, acomp_reqchain_done);
+ 
+ 	err = acomp_do_one_req(req, comp);
+-	if (err == -EBUSY || err == -EINPROGRESS)
++	if (unlikely(err == -EBUSY || err == -EINPROGRESS))
+ 		return err;
+ 
+ 	return acomp_reqchain_finish(req, err);
+@@ -279,10 +287,36 @@ int crypto_acomp_compress(struct acomp_req *req)
+ {
+ 	struct crypto_acomp *tfm = crypto_acomp_reqtfm(req);
+ 
++	if (likely((req->unit_size == req->slen) && acomp_request_issg(req) &&
++		    !crypto_acomp_req_seg(tfm) && !acomp_is_async(tfm))) {
++		int err = tfm->compress(req);
++
++		req->dst->length = unlikely(err) ? err : req->dlen;
++		return err;
++	}
++
++	if (unlikely(req->unit_size && acomp_request_dst_isvirt(req)))
++		return -EINVAL;
++
+ 	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
+ 		return -EAGAIN;
++
++	if (req->unit_size && acomp_request_issg(req)) {
++		if (crypto_acomp_req_seg(tfm))
++			return tfm->compress(req);
++
++		if (unlikely(req->slen > req->unit_size))
++			return -ENOSYS;
++
++		return acomp_do_req_chain(req, true);
++	}
++
++	if (unlikely(req->unit_size && (req->slen > req->unit_size)))
++		return -ENOSYS;
++
+ 	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
+-		return crypto_acomp_reqtfm(req)->compress(req);
++		return tfm->compress(req);
++
+ 	return acomp_do_req_chain(req, true);
+ }
+ EXPORT_SYMBOL_GPL(crypto_acomp_compress);
+@@ -293,8 +327,13 @@ int crypto_acomp_decompress(struct acomp_req *req)
+ 
+ 	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
+ 		return -EAGAIN;
++
+ 	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
+-		return crypto_acomp_reqtfm(req)->decompress(req);
++		return tfm->decompress(req);
++
++	if (unlikely(req->unit_size))
++		return -ENOSYS;
++
+ 	return acomp_do_req_chain(req, false);
+ }
+ EXPORT_SYMBOL_GPL(crypto_acomp_decompress);
+diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
+index 6462fc46f4ec..93fa02ce818b 100644
+--- a/include/crypto/acompress.h
++++ b/include/crypto/acompress.h
+@@ -67,6 +67,7 @@ struct acomp_req_chain {
+ 		struct folio *dfolio;
+ 	};
+ 	u32 flags;
++	u32 unit_size;
+ };
+ 
+ /**
+@@ -199,7 +200,7 @@ static inline void acomp_request_set_tfm(struct acomp_req *req,
+ 	crypto_request_set_tfm(&req->base, crypto_acomp_tfm(tfm));
+ }
+ 
+-static inline bool acomp_is_async(struct crypto_acomp *tfm)
++static __always_inline bool acomp_is_async(struct crypto_acomp *tfm)
+ {
+ 	return crypto_comp_alg_common(tfm)->base.cra_flags &
+ 	       CRYPTO_ALG_ASYNC;
+@@ -294,7 +295,7 @@ static inline void *acomp_request_extra(struct acomp_req *req)
+ 	return (void *)((char *)req + len);
+ }
+ 
+-static inline bool acomp_req_on_stack(struct acomp_req *req)
++static __always_inline bool acomp_req_on_stack(struct acomp_req *req)
+ {
+ 	return crypto_req_on_stack(&req->base);
+ }
 diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index 9cd37df32dc4..93ae59623f13 100644
+index 93ae59623f13..0c0d3fc8a9fc 100644
 --- a/include/crypto/internal/acompress.h
 +++ b/include/crypto/internal/acompress.h
-@@ -189,6 +189,11 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
+@@ -146,7 +146,7 @@ void crypto_unregister_acomp(struct acomp_alg *alg);
+ int crypto_register_acomps(struct acomp_alg *algs, int count);
+ void crypto_unregister_acomps(struct acomp_alg *algs, int count);
+ 
+-static inline bool acomp_request_issg(struct acomp_req *req)
++static __always_inline bool acomp_request_issg(struct acomp_req *req)
+ {
+ 	return !(req->base.flags & (CRYPTO_ACOMP_REQ_SRC_VIRT |
+ 				    CRYPTO_ACOMP_REQ_DST_VIRT));
+@@ -189,7 +189,7 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
  	return crypto_tfm_req_virt(&tfm->base);
  }
  
-+static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
-+{
-+	return crypto_tfm_req_seg(&tfm->base);
-+}
-+
- void crypto_acomp_free_streams(struct crypto_acomp_streams *s);
- int crypto_acomp_alloc_streams(struct crypto_acomp_streams *s);
- 
+-static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
++static __always_inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
+ {
+ 	return crypto_tfm_req_seg(&tfm->base);
+ }
 diff --git a/include/linux/crypto.h b/include/linux/crypto.h
-index b7c97f1c47c9..78c699ac3f82 100644
+index 78c699ac3f82..0628b62e4946 100644
 --- a/include/linux/crypto.h
 +++ b/include/linux/crypto.h
-@@ -139,6 +139,9 @@
- /* Set if the algorithm cannot have a fallback (e.g., phmac). */
- #define CRYPTO_ALG_NO_FALLBACK		0x00080000
+@@ -492,7 +492,7 @@ static inline bool crypto_tfm_is_async(struct crypto_tfm *tfm)
+ 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_ASYNC;
+ }
  
-+/* Set if the algorithm supports segmentation. */
-+#define CRYPTO_ALG_REQ_SEG		0x00100000
-+
- /* The high bits 0xff000000 are reserved for type-specific flags. */
- 
- /*
+-static inline bool crypto_req_on_stack(struct crypto_async_request *req)
++static __always_inline bool crypto_req_on_stack(struct crypto_async_request *req)
+ {
+ 	return req->flags & CRYPTO_TFM_REQ_ON_STACK;
+ }
 -- 
 2.39.5
 
