@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796142566;
-	b=ZcUoWrRiq4QWK+N5O+XaQz+LVeBX0sWHPipocpk3zhfZVJ7rYm0UcGLuK+jq7K6PDEDf
-	 bEE5Im6axVgzxaVhZY58DrmnpjNd2Rn276Z5bdPelIAqZEIJ3LpqOv9xZMi8ZvVoU7HBZ
-	 tgKxab+Shl2DDXF4ZvYywBRZ2pMO6DNRpke8I1/E8uHppX+CezdlO5en/XZHRGdZnqSlH
-	 t2oN0S9MRPU+3Fjck5ndIBHpJYc2nLTX1hlrbkplgttEBIALIzMjOogxMCSSp6qceToJ3
-	 XXLvSPJZOSayQwb4wQ5zXK53t6ob89z+y+6swyUzlLfbReRtSYQGSAbUhMxNzhnJzow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142566;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=9a3k+VAMkVfIoD3QIB049oHPdbqAKxHQwlH2J6c4Kzg=;
-	b=o4EeQTSJbdrYMeAmIxGYUR1mVuzDP8jxVAMYFkGf7tCI2AqdQlZFqeMDLq8rn3a0qbqU
-	 DwymMG0J+ez48/H9Jvan4/A5wyc/JneKalu/nTaShCLotdfkzXZ7Q4KbDRYtBpPfxk+Aa
-	 0VLh2QGgujowpBrsQA6WgS6SeHoMZEHrNj72+nezrMu0DNs6fugdndiaCVphgQxggRSXU
-	 3qHkJA3g/4CnK41RPH541ojUPvBCvr7rsLBcf20DCDaS7OpByxluRFqlINSWbLKgXkB/j
-	 cJe20qkOcTR2uNzLe5mMK3fPG+tX6T19GasIiJnEMi1xwpXgZRK77IxxSJWlhcIbZhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=GUcnMnAV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.16
-Received: from sender6-op-o16.zoho.com (sender6-op-o16.zoho.com [165.173.180.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796143018;
+	b=LYQ6246dN7vDRngxo5YxQ6P4GNFe4tua/aV5rk9mezg2jy64YjRgcmMvVyOYOLhSUT+4
+	 i8z7Gn+uscEpTrZZdgwODsue1uc2xDdvL9t1u/1ImLpZmHANxbJFYSzZgof3s/oaHPSfB
+	 xXfohBUNaFIBHqCpFidXiFUzwQXm5/fw7MHakQWLsxCScKUkxLt/nLbXxVK72bbKQUGIf
+	 5+s52L/0VI0QUP772BCzHSOCcmWSruQoo74OcAk0I5N4rZ9Qg6KreNWxk+KauUQKuOVUZ
+	 a0k2g6ca2YaUG1YPTgczUddWIpdFSaAeLjh4ojT+YuO9/zNoTtPRWGN9AMRsPIy6FnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143018;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=46JlvAC0ZAluRFmIP1lMVPkanTuYrLQ1YtYXRdUHhvg=;
+	b=graY5Z5VvxvGoC0RygYorwvCqgtngdBgDjkuj1d3IFzCv9UFTXopE831FzEy7HlxldXV
+	 srets/65cC32d/OyzUosyVjb2/5MJAv21ewVhE6h3M6UPsjDfu4Sdq11ATRNJfiuZUCnh
+	 aqDXfwooyMaa+af/GR8ifUwXV0p0MaZCmFhpxm5UKzxH5xOyF+r3Rf99lrUeDefKYdbyD
+	 TIjRdinigmiHpGoYtmlKinXbBAYcGC88iChQjw7bGQatohBr4XLGgSz9pgFWqnDmu8W/1
+	 hAUbuoj5bBrRkDUTcQiOHYOalLfJs4mYOIJjJOdGShx7kNKuqkoY82ecFNRnM3WHA4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=WwJjXHUl;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39310606A33A
-	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 16:29:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39310606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29C4606A31A
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 16:36:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B29C4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=GUcnMnAV
-ARC-Seal: i=1; a=rsa-sha256; t=1796142559; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Q/QXVQEIEXsFdlR9l5x5V+S7hfzZqavBMwTcgYoipmN9AwaeDY/N847XCWLGm5bvVSYDjJlxkWD/GOk+RTiQFHLKonrph7BglIF8KvdiRn7KBwdxNCUjt/sjW8mAqkK8nupyTSkxrNArzzqIqGO2PFRfP6eneiFVM0hMh67EZKY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796142559; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=9a3k+VAMkVfIoD3QIB049oHPdbqAKxHQwlH2J6c4Kzg=; 
-	b=RJQWUDpwYnM/yH7mzs0fTrl/mWSIZVYYmmuAofYGcMtao6VncjRWSqppBFiO74ft80cLcNX65mufEV3DxROkfPuDgR5eHMBS4d9YhXJ44/7L8hAq50cgexw7llz+TrqJThsrKpkZ07JZwuscOHFpnHXVeeLjt0/YSi75ezdUnGI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=GUcnMnAVfK42XOvzB+t8eyuuiUmJP2VdQMPBKanVaMdtPKZB8gnTboUITaIXW9lrpYaqjcSHF12WmLFGajX3uFuDOe0tt1Yj4G8DARRzvZRCPdid9eaI134IR9oFVJa6GvN0FLY0AXApr1Jh/+kEl1M2q3KnWHqd2lVPDp+sMOE=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=9a3k+VAMkVfIoD3QIB049oHPdbqAKxHQwlH2J6c4Kzg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796142557057255.47386071581104;
-	Tue, 1 Dec 2026 08:29:17 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH] crypto: adiantum - Use the AES library
-Date: Tue,  1 Dec 2026 08:28:54 -0800
-Message-ID: <20261201162854.2416-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261125032407.126634-1-ebiggers@kernel.org>
-References: <20261125032407.126634-1-ebiggers@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=WwJjXHUl
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11548113f8f.2
+        for <linux-crypto@vger.kernel.org>; Tue, 01 Dec 2026 08:36:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796143016; x=1796747816; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=46JlvAC0ZAluRFmIP1lMVPkanTuYrLQ1YtYXRdUHhvg=;
+        b=WwJjXHUlaY6RZckpsRkaT1A7TMmI4NWBuIykMoqy7PQh6Bz1lTF8y/HLHZBUSNd81f
+         peRa59sdcgHrmTzyuicGqP4B6euTLHHGkVHfTlcpkbWXnpCFjtEwPOFfNnHK6WQgeVQQ
+         obIOjQf8qi4J+GmpJucWig2WwM33syLN4UfIhT2iiHma0X2sT6lTZF7wZpPb85KD8Fz5
+         NbVCrnnJyva0Wpp60TklCvUeZ+E7Bs3Bmz/hxIwUUOZuSe2McCdXVmQFiw1Awnn58JWc
+         j1DAegCa16EEQz1JKnJiN/5y22p3B668CjWonzdY3qpxA7RiXzzxjbhqTAkWc4ZSPG4Q
+         kmTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796143016; x=1796747816;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=46JlvAC0ZAluRFmIP1lMVPkanTuYrLQ1YtYXRdUHhvg=;
+        b=Vs9ZyzIgExiDHd5ZncrejO/9IqBI3NOpXPxNnQvgAjXG+WXWPEccWTpUOieyI8CpMv
+         r6UBrw1Pv/1jkefn+d3d5eRY9lzkpSjx1vqJH/fBOZ5wVD9u1b548PgKHfAxOzD6nNN3
+         5UMcjYWarqBJumlMK4ir+9wpyRYzJrbBLnS6Jf4nT7xk+qSOAo+0mPlouIlecZnVSYDv
+         rmx1lr4cgEd+3KNY9HEoAxD3H2FOcUp8vvVR12rMhQtbVHsNBP0lnDLlAr/7oTPN0F3h
+         CBU9vD7egoM4yC3VEHeUWCZx1qhU1++A/S521eNu7eAuxIoT/z/dMloVAOEjSoiC0OwC
+         vWWg==
+X-Forwarded-Encrypted: i=1; AL+hErG61LUVUXwKi8puJk/XbbfSU17dbMm4zEI+oIQ4gHRZbwl4Xfy9b7/1YXIG+/qNPWXO8Zd+rmqajJeD/6w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/YeaE0RBfZsb81XBTfOAoLiEw1UmXQwUb4YIY0R/l7P4fOaGVG
+	YJkDdIJVhWMutNwqiTN1UeVbfph8LXmdMq8Uw/7llGKwsXacwB9H0Jk1ILWEUQ78I2E=
+X-Gm-Gg: AZFdTZfNkvmM4UCORnPRDPyBCDDb3VgppymVhGInMAxQW9j7LIsf6+uMdoC8RDlHlLP
+	ZFgsKShUOwyUMZ4q+tGwv9l3QWyipl3LCozCkJgyE1LJaPM//TA8iUfopDup289Sb3khm1D3SIB
+	SzwDzdBFOuJ9S+g0KkHKk01YZRYcdSEzkeOxW/Shtq+sPwPxdX7GGDp+cAXCCtkhaNeMjW4al7n
+	f7zkIqV9/CkuD3ku/3d2Q4lijZAsJpwEMXifVEK0tXIDVbZS6ajEEKgX5iOJshuBibhWGjb5C8g
+	CgSNRsyBFBOX94fD9shpTTrse9qaoxHy2rhlkpINd6OjiL2bp8fFIbW2OJIeoLvM05YSzbDMUno
+	2KEerz4QkV4zoBA1g1PLEgWjN/to4FIomDvTsVk7jw+bj6AAwAQ8TG2LbX6lpMP2IvnBxDfoI3S
+	glBhKFCHuR9fFU/o/U32ezDmA6RAn+/IWq+IvKj+6vU5ca5vGX+1bncExiGVHIxDjhyxbbwrgCG
+	mVGfbv3Zxn9GA0VRzEnKvw7vm1qreK12H3JP+VVetw6rd36W5c+oAtZA9rFYirgh73l13lnTJVx
+	90IV4pfAaFf09eazO7sd1Se0NpB36gbnd1VQmkI=
+X-Received: by 2002:a05:6000:26cb:b0:4ac:f59:60de with SMTP id ffacd0b85a97d-4ac0f596109mr82673380f8f.18.1796143015949;
+        Tue, 01 Dec 2026 08:36:55 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm82348869f8f.14.2026.12.01.08.36.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 08:36:55 -0800 (PST)
+Date: Tue, 1 Dec 2026 19:36:51 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>,
+	Ignat Korchagin <ignat@linux.win>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Karthik Bhargavan <karthik@pereq.eu>,
+	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+	keyrings@vger.kernel.org, linux-crypto@vger.kernel.org
+Subject: Re: [PATCH 4/5] pkcs7: Reset the signer identifier fields and check
+ them
+Message-ID: <aw73owig1ADRB_iF@stanley.mountain>
+References: <20261201-pkcs7-v1-0-ace9edcd1a53@pereq.eu>
+ <20261201-pkcs7-v1-4-ace9edcd1a53@pereq.eu>
+ <aw71FjQrrlN-NhrD@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -66,15 +106,21 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw71FjQrrlN-NhrD@kernel.org>
 
-Hi Eric
+On Tue, Dec 01, 2026 at 06:25:58PM +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 01, 2026 at 11:22:30AM +0300, Dan Carpenter wrote:
+> > This bug isn't very serious.
+> 
+> Why I need to think about this?
+> 
 
-This line at the end of adiantum.c is no longer needed as your patch
-removed all the crypto_cipher_*() calls.
+It's the same as patch 3.  You shouldn't re-use garbage data left
+from the previous call even though the result ends up being the same
+either way.
 
-	MODULE_IMPORT_NS("CRYPTO_INTERNAL");
+regards,
+dan carpenter
 
-Thanks
-Laveesh
