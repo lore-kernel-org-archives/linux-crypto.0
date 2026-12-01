@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796157407;
-	b=AWE8UU5ID3OutdMg7qbjZGlBWRna9wW+o48fJ7vSzlM95HOQjJjNDa41VQWRWQo2bVcf
-	 Fa7nQx804y5lunjLjnhf3zMV4CLuBUPA6ut4lz0+m6IA/4Gbkk+9tR/pl8p0q/4h6OPO5
-	 FjUHqPaZQsCyDo3jbltRegVublJN9ECwO8JswRAOUIwgY5vXvLU6fmobaFngb3V6wFOaQ
-	 JoGRifWEl2d5DswEBXdeJJgxlT1lmIP6i9nMtQCN4ZSaE2hIS6PI8232ymhBrjG6h5aH2
-	 TAOvGTdDKj2KeQ+hGW3QuHpDatVAQauS9aarBnumsruyt9BsRdtLqVitiX2fgFhGfAg==
+	t=1796160056;
+	b=IcI1eyolvjgTnG6Ou2h7kNVyKw6CgvBHt8XDSz2JXC3EHqjPP6T4iSG4pmxZCY7yluxh
+	 wSFkjhnJQXGtLKlM0gR7ooDcS9j2sX3Roe9LabkBp1XayLUwFksgSJIkLEQaTP/qMgK/K
+	 FEwTKqkz1cRfzRoXLqu3aycSNSzLD/Fzbw0IYAjWqVR5/suWp8UwlLJ5VIoKoPf0VLwAT
+	 7OgfWvqJzUDWDtC4Z4hSFSYhn4ttvz7evhWd6Pp2y8G8AyqVO6G/V5go4sssY6M9K3KKP
+	 jfQzTBMfyk0IBIJ5xM7f6z61gLy64YScuzJ3t2S+hb9COV8uKDb4ZqhKJcju0X6nf5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157407;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gX5iP+sDP0rd3M5ksTodiKxRKjIohDsuMlQvUr7pjQc=;
-	b=cxgMfv/XOZZKC/X6v4qfqi16qrNSfqvPUc2VNs3tsiGZtfj7fgfRxBxOOuE+chr9UY9V
-	 iW/WlybMkShF27NYCFqhF65bhEK2I6JoJvD5LAqTd3dxAksl1Fmuhpiei4F6kxIJR8AYW
-	 bdBUGOjMwevIfM663yY7obZIR04hd/Lf07BiHToRZ+yMsPeuvDaEMoTVrIswoCybBO6ge
-	 0GSMyIOgslKrnibHADpW4PhJHDm+GtwFfhim1bc+s7+375tsMqFxIY3q66KpnobF/tRFD
-	 3F+ivnaojuQZ2/uvJ8bn6IR3w4/y3pP3swQReD1wnp+06J2xrHXdbsUWX9KmCPPXL6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=5dvqAcd209rEHq/Ox82SroW5IwCVLNDrqVn4yJcVexY=;
+	b=xamUMxz6J+O1zcUJ51/6GJktAc06DaaA3lYokJFkGzjZj+lICHHzYli55DFefEzbeuJ8
+	 o/qdqFac6gH3G10RrK/7MSxE08S0ciaHkIauVzUNPRiPld8R3hGdmH7vn4o2qfedm5NWK
+	 dj1ZKuEGnADYlMNmfptn9sX6VOnOXKMmAPQT610IFfU2WQ3wr6sVYx6H9VbdIan7xVtWU
+	 Os1vO6vU16UryctoS+gPgCP84bRbWWMBfY2gRqWk+CD62ESPfX8GyNsdUdKRbEk4ZBR8Z
+	 ZtyPP0FScZ9jjPiR4k+jxJeX+wqivvw6eaopYdPdP1fDK+tv6LiPOZZR88qTuf81npA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1umKEJD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA84606A31A;
-	Tue,  1 Dec 2026 20:36:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T1umKEJD
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796157407;
-	b=XoW71GJbg4PCqOiAKW3kAnU/OG6eOOrIqV4CJiNpen3EPr3+vVAaToQa7wDPHf7Af7Nh
-	 2nA8JtA5J3r83vR0qm5TePH9YsVnqMN78lZRm4uDzUl/z3md1yHDxYCtKe0/3RzztVsAG
-	 xbzEi/NN+CmSLSFMnVDfAYC58OuFod5YiTiKDwKUZd3OpSjrQQdwKanRnZuobS/tBJ5zX
-	 oucRYYNseFfT/A76g6U5rBjVjRKIDTR1PB+ZMUyBVaag34OsbNmfBS0GRLlVM8mD91Arl
-	 RT1VXI0dPbLnGeWgmeYdl0jie+sVgwSt4GQpqlBgMclecwy9sxMW5xuMZNEqkP3cgbg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796157407;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gX5iP+sDP0rd3M5ksTodiKxRKjIohDsuMlQvUr7pjQc=;
-	b=1HwfYH38YPD8UQF2fjiKV7z0yff8VY2vdgx5WkjUVxRsyJDeUIZsvCbSziOWdygikPwp
-	 ObZXiB1fQVNwkzFOPaketXyoNPbHdEtRqVL57esHJjdC8kerLYuPFmofNE4AlQA39g+fX
-	 mqHlZvPg6ptEB5iwRCgYiSQruLmQO/t5Dkm+HkJ+wJsnvLDMnC5P/G+0d/djfYP2rBqzV
-	 a92StaYBYlWtHMMlUAql32YSJ7RQhJdIQki6Kea8TVL0/+50gm10u/LxtWTx6VMuvZKFi
-	 qubc+IP+pke4yDMV0sVqauM2nFA0Wtr8LkuDnKHk82Y4RJQH0NWwLdUERiUKybPpeVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Oc8bycEc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E7811F00897;
-	Tue,  1 Dec 2026 20:36:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157407;
-	bh=gX5iP+sDP0rd3M5ksTodiKxRKjIohDsuMlQvUr7pjQc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=T1umKEJDLBvamxC64KFkzPTWf5feNJJhPCKiM0w4bdVNHNY1JzCirp9+meaX96+xB
-	 /30ALx42Ikj3T6UXPZvJDyEohSjSaSUOtA8iIcAsl0nCga3pbJ5oXktnW1zsGN2BlV
-	 Yws57dRV0x79UZJB7+JfO3FQDvxTRA4BQh2aAwCWlNhUZE3DqpY4W3cwR+1ODqqC0m
-	 A75EPydlzYRZNA6bCaCY+CWHsUuwtLYFuuI05PJqJpBceKEwdn/KuE+4m9g/xnOAbt
-	 5QTHbF4HNRj2rUki04uCkb1uzTWxEvwOrMZImfybsUkWF1WtAUmhaid/1IV/GKJ2av
-	 /EfIKrtMqFteA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F011C4F0A3;
-	Tue,  1 Dec 2026 20:36:43 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 14:36:44 -0600
-Subject: [PATCH] crypto: nx - Fix double of_node_put() in
- find_nx_device_tree()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17AE606A320
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 21:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17AE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Oc8bycEc
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so657a12.1
+        for <linux-crypto@vger.kernel.org>; Tue, 01 Dec 2026 13:20:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796160054; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Gd+4oDf7WGMbW29bPIVi21OqQ/+T34fywSCE5HX/J178BUGvctMmrwaR3r8rY+SdXH
+         +alg8yPYoyntQB8DmHFvcz/W1opu1HdkojmCFXbSc79dhOYSc0zSl1/urKtfypkdg9/L
+         hnqKz8qXiw+XkuD6c86r9fvd3oafer/IbIQb8dB8r5geuqESZ/w+EgGqd7aI+Ly8Kldg
+         n4ZyRwUirwfGEjHlzAFwLMwkDBfwfQxbcW+GhUMNolVs0CUZOeV8gwJdiptndlOpzZzZ
+         kKloozGlrE9IzFL7iR8BfvCw2Wjh6Psz7FUI/YspLI07dLiMtzxdg9KAlOR3VdsB/bFO
+         rumQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=5dvqAcd209rEHq/Ox82SroW5IwCVLNDrqVn4yJcVexY=;
+        fh=Wu1uoDN1oa66BIqbZE9waOTId5unfLeq7QI/bGeG18M=;
+        b=iss5dEoO75dITabdWypm83V6ctMAFaqR0pJmedku22UjXZGuMyqtgXqqAfEZ/tYsHl
+         hXsvlACGRUGJwiu/pFSl/MOu52fEFSaKEmzYvqGj7y8T1hSwGJEqDYz6F2rwIn75+VPZ
+         FlVd9p+oI5RfZ2/LAlATPzu8DZl04jbGH2v6s4idH1sob2TrDUc7SbV2yxQKs0W2ENgn
+         x3YTQiRsYmK8HdMaCQWVWkUyBvUWOSxTw47xBsOzWEPsXrhR2k8HiYkKaVclVexmgKgO
+         f31KiQs9bh4trOsKMmXqwizaLLlJoC53zapIKDQgPG+NdGB2ua47JuhtBOTtsh8wwiXE
+         o8gw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796160054; x=1796764854; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5dvqAcd209rEHq/Ox82SroW5IwCVLNDrqVn4yJcVexY=;
+        b=Oc8bycEcVVOIGPyZfoBfGWVHuCFtp89qqg7N6FA1Z5xt03D9aZRTeanNrXaAsTiNHl
+         kNTgZoUX54tPS9cF4OCLU1qMtbpnuLh4i3ITRJOW1cRo8rm1O3puWR1PRZFpfhxpO7Na
+         92cHq5U3ASa9Zi2Ue/Z5JUfIpsSQZi2bGdNW4acTdqFxLq9WAoItaBgBuk32BwAdyRr/
+         6ZnmxntsB5Rk+BCg9d4atGYFJHfLz4vI5JZvdxTlUxajW4l1eNUrXiVjPDDtxLiF4/k1
+         yPDbExCfwxSN8NpGoFRkycEa/DqIbdQzJ0GIZGpkTB2jLRIjP3wHlFXHujAFB5mXFjVS
+         3ZBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796160054; x=1796764854;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5dvqAcd209rEHq/Ox82SroW5IwCVLNDrqVn4yJcVexY=;
+        b=FIrcIQmQU0QYAlubhq2kPGF6uM2NsvMvhxDoebZEmeqipI2vfqutGoQFfxMde0xt6i
+         Fqu8TQD/qK/a0p/lSKFQy/ScxUx5FJXysakJVlvJ9qjM/9P/hxkLdJLdCbykHbzDuYU9
+         ddEnWKxHfs8t7ADu9p27Em6MueRxyg8AREQrFMhEO639V0s64QHFjJlwVG1rUJSJ8UfL
+         OHSYpZVbRlkZFiM+T8D1lulX4PBE9MqwwWDXAR9j8wVP81b1/nKvAjP57lO64TYCEXN1
+         ADThkAB8y7B7KjnWD0IQ3B77Xlwa388JbX+sN7y0ZPX2HpKm0bhO52iocfq5l0Iayiwg
+         K75Q==
+X-Forwarded-Encrypted: i=1; AL+hErFGPVBTn5wRzCcgatIYybp1GDGouixkkOQ9P9sXEZx8Kg7Qt9ES80dxlM0hDF9FCd9qzp7Eyq6YUT8rz2c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+EGBrdW/NY0LA6YaEcx457pfy7+WOVbkOucJQL/pkh0GnMF/CS
+	fOFUSpgQZbNrrFQLRR6kzJm9DulmBLKpvbSW9Rfbq7BL5YXscdNiwJ9Nqtoo+LOzV0VM5+c6jlO
+	cF285CsJidi/ag0ezqNA6p9WD1xtr/FAtn71xlFk=
+X-Gm-Gg: AZFdTZexHitd1XjCvkz1Ls0mwHm5ek3NZ8OO6pKyruWzr2eqa1E4LPQXyLQcz0C9Qa9
+	d3K93jatHU6GWEuk3uw1QpE/z5EPBTmGidkoKt8Xj0eLECvun4JGgzanxALw4/rsWYZPYYvrYg+
+	lMUoFKK5fFSiugoaTWhw1hfgju9cSXhrcEmg6OGaZJ7f8M04rRTsL8Z1Kh6MQNPaslAX5rAdXg1
+	hYlsZXNCkz04iuX1xpxEHb6oh9UoShR8AwKFqfV6j8riTdb0lP8NCjtFpoZNsdxH6JUg1O0Zsom
+	e+n7UkQoggj4Rf9d6t9hUDGr2kUu/4+do+t0dhgJ1tu3Tn65/gVDFg3Rfd+U7kBSXfSLkw/+VsS
+	Z/1Rzlrx0v2K8U5Jpmi8BES+ceGdMIZLE6f57xefnyeBXwUnq7jJKF1/hzyYshpE58g==
+X-Received: by 2002:a05:6402:501d:b0:6a6:7dff:61ab with SMTP id
+ 4fb4d7f45d1cf-6ba6edb6a8cmr960803a12.15.1796160053709; Tue, 01 Dec 2026
+ 13:20:53 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,111 +103,99 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-kbug-l002-nx-powernv-v1-1-88a8525bb802@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANsvD2sC/yXMTQqDMBBA4avIrDuQiSKtV5EukjjaaUuUxD8Q7
- 27U5bd4b4PIQThClW0QeJYovU+gRwbuY3zHKE0yaKVL0orwZ6cO/0pp9CsO/cLBz5i71tinKeh
- VEqR0CNzKem3r9+042S+78XzBvh/fi7NqeAAAAA==
-X-Change-ID: 20261201-kbug-l002-nx-powernv-3cfab8a41961
-To: Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, 
- Yang Li <yang.lee@linux.alibaba.com>, Jonathan Cameron <jic23@kernel.org>, 
- linux-crypto@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796157403; l=2951;
- i=zzjas98@gmail.com; s=20261126; h=from:subject:message-id;
- bh=hkXq6JrF7R+T1UalvR3b1JkKkLwFeNj4C2bSox9+rvo=;
- b=jq1qrcpAFxKEgjgRFSY5F9FLpk6Za1lxCurpptKYKipPM2JiBqdi+UJp8nLi/rUyrD1aZD9Df
- VX7Zco6KRMgBpN4nX25SXTxm2Qt8F2p3Ob0wl/QHF8Fucez7kLHPH9k
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=JH1SXIjc6vLfCjl6NzH9q8FTNJnOj4FyHWYhz1uELOE=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261126 with
- auth_id=1645
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261201052947.2306233-1-gokul02k@gmail.com>
+In-Reply-To: <20261201052947.2306233-1-gokul02k@gmail.com>
+From: Jacky Li <jackyli@google.com>
+Date: Tue, 1 Dec 2026 13:20:41 -0800
+X-Gm-Features: Aa3M54pwRoB8yRS3_vfCnVtmKgchgrRgaXJHGvRdcppKY5ngx9amE20RVnL9lgk
+Message-ID: <CAJxe5cuYaUJFBOmvC72TSK9Nc10Jh=b2s9TO9sto0VVXrvu+1Q@mail.gmail.com>
+Subject: Re: [PATCH v2] crypto: ccp - Do not hand a short INIT_EX file to the firmware
+To: Gokul K <gokul02k@gmail.com>, Ashish Kalra <ashish.kalra@amd.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, John Allen <john.allen@amd.com>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
+	linux-crypto@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>, David Rientjes <rientjes@google.com>, 
+	Peter Gonda <pgonda@google.com>, Jacky Li <jackyli@google.com>, Atish Patra <atishp@meta.com>, 
+	linux-kernel@vger.kernel.org, Tom Lendacky <tom.lendacky@amd.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Hi Gokul,
 
-nx_powernv_probe_vas() walks the children of an NX node with
-for_each_child_of_node_scoped() and passes each child to
-find_nx_device_tree(). When the child is a matching NX FIFO node and
-vas_cfg_coproc_info() fails, find_nx_device_tree() drops the child
-reference with of_node_put(). The caller then returns the error, and
-the scoped iterator drops the same reference again when it goes out of
-scope.
+Thanks for the patch, and for the Cc.
 
-The helper never took a reference of its own, so the put there is
-wrong. It was correct when the caller just returned, but
-commit 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
-added a second put in the caller's error path, which
-commit f7738c07b5fe ("crypto: nx - Simplify with scoped for each OF
-child loop") later turned into the scoped iterator cleanup.
+I have no objection to the code change -- treating a short read the same
+way as a missing file is reasonable hardening.  My comments below are
+only about the changelog and tags (I wrote d8da2da21fdb, so I may well
+be biased about what it intended).
 
-With CONFIG_OF_DYNAMIC the node refcount is decremented once too often
-when NX VAS configuration fails at init, which can make
-of_node_release() complain about a bad of_node_put() on a node that is
-still in the tree.
+On Tue, Dec 01, 2026 at 10:59:47AM +0530, Gokul K wrote:
+> sev_read_init_ex_file() reads the INIT_EX non-volatile state from
+> init_ex_path into sev_init_ex_buffer. When the read returns anything other
+> than NV_LENGTH it logs the fact and then returns 0, so the caller carries
+> on and __sev_init_ex_locked() passes the buffer to the PSP as the
+> platform's saved state.
 
-Remove the put from find_nx_device_tree() and leave the reference to
-the iterator that owns it.
+Calling this "the platform's saved state" is a bit misleading.  In
+__sev_platform_init_locked(), the driver relies on the PSP's integrity
+check and the SEV_RET_SECURE_DATA_INVALID retry path to reset invalid NV
+state.  On a valid read, sev_init_ex_buffer holds "the platform's saved
+state", whereas on a missing/invalid read, it is just zeroed/garbage
+data that is meant to trigger the PSP reset and retry.
 
-Jonathan Cameron pointed out this double put in 2024 while reviewing an
-earlier conversion of this loop to the scoped iterator, but no fix
-followed.
+> For a truncated file that buffer holds a prefix of the old contents
+> followed by the zeroes the page was allocated with, which is not a state
+> the firmware ever wrote.
 
-Found by a static analysis tool.
+An all-zero buffer isn't a state the firmware ever wrote either (per the
+SEV spec a fresh NV buffer is 32KB of 0xFF, and that is also what the
+PSP resets it to).
 
-The fix and this changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+> This dates from commit d8da2da21fdb ("crypto: ccp - Initialize PSP when
+> reading psp data file failed"), which stopped a failed read from failing
+> the init, so that the PSP is still initialized, but left whatever had
+> been read in the buffer. Before it, a short read returned -EIO.
 
-Fixes: 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
-Link: https://lore.kernel.org/all/20240204210804.0febf2fc@jic23-huawei/
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The put is removed from the helper rather than the caller because, since
-the switch to for_each_child_of_node_scoped(), the caller no longer has
-an explicit put to drop. The same one-line removal also applies to trees
-that still have the explicit of_node_put() in nx_powernv_probe_vas().
+That is an accurate description of what the commit changed.  Leaving the
+contents in the buffer was deliberate, though.  From its changelog:
 
-Testing:
-- Compile-tested on powerpc (allmodconfig, W=1):
-  drivers/crypto/nx/nx-common-powernv.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/crypto/nx/nx-common-powernv.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+  Before the first INIT_EX call, if the content is invalid or missing,
+  continue the process by feeding those contents into PSP instead of
+  aborting. PSP will then override it with 32KB 0xFF and return
+  SEV_RET_SECURE_DATA_INVALID status code. In the second INIT_EX call,
+  this 32KB 0xFF content will then be fed and PSP will write the valid
+  data to the file.
 
-diff --git a/drivers/crypto/nx/nx-common-powernv.c b/drivers/crypto/nx/nx-common-powernv.c
-index d6185740ff93..92995af3ff29 100644
---- a/drivers/crypto/nx/nx-common-powernv.c
-+++ b/drivers/crypto/nx/nx-common-powernv.c
-@@ -895,11 +895,8 @@ static int __init find_nx_device_tree(struct device_node *dn, int chip_id,
- {
- 	int ret = 0;
- 
--	if (of_device_is_compatible(dn, devname)) {
-+	if (of_device_is_compatible(dn, devname))
- 		ret  = vas_cfg_coproc_info(dn, chip_id, vasid, type, ct);
--		if (ret)
--			of_node_put(dn);
--	}
- 
- 	return ret;
- }
+> This is not what the interface promises. Documentation/virt/kvm/x86/
+> amd-memory-encryption.rst says of init_ex_path:
+>
+>   If the file specified by ``init_ex_path`` does not exist or is invalid,
+>   the OS will create or override the file with PSP non-volatile storage.
+>
+> A file that cannot be read in full is invalid, so discard what was read
+> and let INIT_EX run from a zeroed buffer, exactly as it does when the file
+> does not exist yet. The firmware then repopulates the buffer and
+> sev_write_init_ex_file_if_required() writes it back, which is the
+> "override" half of the documented behavior.
 
----
-base-commit: e1ec0b1e859b0f2261d64b3db95991c2da627af4
-change-id: 20261201-kbug-l002-nx-powernv-3cfab8a41961
+A truncated file is expected to fail the PSP's integrity check, the
+retry path re-initializes the NV state, and
+sev_write_init_ex_file_if_required() overrides the file.  A zeroed
+buffer takes the exact same retry path, so I don't think the current
+behavior violates the documented contract.
 
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
+> An interrupted write leaves a full-length file holding a
+> mix of old and new bytes, which a length check cannot detect, so the
+> reported failure is not fully fixed by this patch.
+>
+> Fixes: d8da2da21fdb ("crypto: ccp - Initialize PSP when reading psp data file failed")
+> Reported-by: Sean Christopherson <seanjc@google.com>
+> Closes: https://lore.kernel.org/all/abSWm4wyY91I4zf8@google.com/
 
+As you note, this patch doesn't fully fix the reported issue, so Closes:
+is probably not accurate here (maybe Link: instead).  I realize the v1
+feedback pointed you at d8da2da21fdb, but since that behavior was
+intended and I'm not aware of a failure it causes, this feels more like
+hardening than a fix, so I'd lean towards dropping the Fixes: tag.
 
+Thanks,
+Jacky
