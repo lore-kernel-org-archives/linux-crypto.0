@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796103008;
-	b=VaG9F1eF7n3qDQhyXJhVFozdoNGoImHsjULd/VyiXar9wMhXDo04U1iPZPq4SgLljjsR
-	 4Uzob34+kNI3IdxzegPOaeFzXPdqALW0IeUz5lZQJgxCHBFP77o2U55FGwhwKolSghSG0
-	 4TWJ/7JsVpOdxzgw+y1jB7oqeOnhAWMai34WlBOeVulPZ6rrKMr8Hpe3l3cQ5BqbQ4T3k
-	 EezsLqsZ6L3rZtOkeQuNh7jxWiCxYC6q4R97ToVi12zqo5R3bu7wRkQ5UdWqvkD43Fz/A
-	 zDtgbinH3rWy6UeS5DSr3nAXj1kfMX1tPZnvyYk/OMdh5g/DVlAtHp8oTDovVVEZflg==
+	t=1796103444;
+	b=EEibz+on3QdD8oJCIkKPO7Hkq9wjGnfiKSwNJnbBZ1Zxx43rtpLlKfCqnUEp+5TE2kNZ
+	 m5mDh6AC9yNxgWUbySyrBwzKBpwEtSgU6avVtMEVE9+QExhOn0BKJP8/Ta7gHk7dhQJwn
+	 cjeZWsxRW4Km8hHxlaxwjaBbVSuJ9GbIYHHfMuNBGgmfZhLuaqVH4p5KSm2NKHq7Rf8dB
+	 vEWo3R6qwSuRMNRlZoiZPdEBM7pkxkKurDjKgieA0eG3Q8hmrJd0SPBAVmoZn20kPGBgc
+	 1CNugSi+BQvZyNY6kvtjjokkNPQM8Eq4xba7cjyI58dy4bNawzqZ9yixW8tZAMmH1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796103008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796103444;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TTGfsqH1JcjlbPK4svPq/LveUAZmomuOSbVslUPFfGQ=;
-	b=dCbj5VQ4DzKQuhzLhpwTFMGRuERoTSAc5U/PL2KwSAGKLtnXaFAv7pyuR567Cg9E+hkn
-	 el9IcpzMtptydjFgivHKArat6G6QQdiS7MJWh2iSH+iGECPE+ar/+2sPcXgw6zjsmA0xp
-	 PANCAUKKw1Fmr4dL60CgAGz0k/saezgQOPlcGRVwdvXKT+w0zqIuyqj+1gHbdxRJM5C8Z
-	 /IAIx1xNmAZXlPF9tmhYGBdZwYrtmaFcM5CEyP9lwR7S0CalSNYHjwno9CSYNin+tnten
-	 4uz/jz4Mwr1vVpndjkYyr7cRcGJBAJdrOQZNzN48Ol6mvSXMka5U/hmAt9vJ4RCBi8w==
+	bh=xFn4MLOXlmYgktRAaX1zzc9+9xZ8hqz6M/pTpqHaQqQ=;
+	b=xEnUrx2x0s0jvaNXtlAvq34CDYUSh/NOe5sosaSXU1G19Oum6q6Biznalh1QEobNgfTq
+	 EzZ+L3bvaDTYuJr8iafXAjA6Wpj+S4rK5mDV+0HufpyplVmdJBHDmT5pDf5q5gXn6dYYY
+	 akISb1oct37J9f9KREnGpvVWou1FNjgVxLtpEAUWo5Wsj8nnyHB83ZJy1dzrObPFnqOkw
+	 SYQGQOTvO1zrT63yKejBItURkzG6l8+Y4caCItLeZ2s1fwO9K9mOwg7E9betWS6ciRYEn
+	 q4pA8R+grYDRnA6/dS/9EPqbdrdWCdXMSghKqC1sYWC1w50+WZNtu3uGc8NZVzzttDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ca8f+2U;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CAkNZtkg;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CF9606A32A
-	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 05:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13CF9606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C125F606A31A
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 05:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C125F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Ca8f+2U
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386c71feeeaso8591902eec.0
-        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 21:30:07 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CAkNZtkg
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15dd124bbe7so19211191c88.1
+        for <linux-crypto@vger.kernel.org>; Mon, 30 Nov 2026 21:37:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796103007; x=1796707807; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796103443; x=1796708243; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TTGfsqH1JcjlbPK4svPq/LveUAZmomuOSbVslUPFfGQ=;
-        b=0Ca8f+2UKtYVs6aA/ISa4q/oOxD2BQicIMhHusxGc8KIdHDD6sZQJkFs4uU/86+U72
-         tbVzN2VEaeCBhhNyngoq2XJXjCyFUQxrvqpEksFLYvimSHD2NWebiXoP9X65V2jmhJ/5
-         Tld6q07Pey8AqahiMPSZjT7WpzaJgiky1Q/I8JchqENubd28Ilg/SIaR3ZaLMx12ciGJ
-         1Hu6lPiZH6YfFQeJru883WxvIokl0B+O+a2icCva98RxRXOgBIiEPxIyMTCBeWpY5ylb
-         s2EB25FyiDCh58RiwL70rRJTQ2umfVp4UvaTYJ/DPx95XQv5v0a8s48xwO+OpOl24J+n
-         d9nA==
+        bh=xFn4MLOXlmYgktRAaX1zzc9+9xZ8hqz6M/pTpqHaQqQ=;
+        b=CAkNZtkgeyKmtMmv1Ep95Qx+oSCSxhBbM2vLLJaGSIk3yHFJyojKM4BexaG2t2Jiw9
+         +/Gh0XrhP8+y3nUF3o3l8/rUmXdsyEyE0o6RRyRItf62rbhX0/BLVgljZ97tva2QQULu
+         GbfwEW9VXGazWG1DhGb3RbCbUuPSbzpBdmTpAacYoXn2CY+LMckd7iUZ+iPv1ORaaVkb
+         DpBKaReSYaTqhcqju7yD0oO2atLoQ3ObsIPoidWeSe5IE6Z1qvpEa9Sj0o9c28AsBrsL
+         wxc19C207EQ1vSOUu5VhAuhahnV+8EuZfQtcIqSch+W9yHOXZu+99fbDwDWQ26eX2RxB
+         5qng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796103007; x=1796707807;
+        d=1e100.net; s=20260707; t=1796103443; x=1796708243;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TTGfsqH1JcjlbPK4svPq/LveUAZmomuOSbVslUPFfGQ=;
-        b=fARs0nQbLoe/MEiJ2xlx0C2wvu/3v7to3KFUlb1/tggM3B+SQpMlXloD1ChSHDu9OA
-         b28WEpT4Cnwt6Ex3zzjTDDwqn9ycPw4Uoj9eARJ+nElQ8VdLCbKG3UJQRZd8yuKL6UCF
-         CIZe//CminboSLHwDEur4/yG88leTTVEUA+gQm45mf1PjecQu1lkNCc8hPrYA/LT+DS8
-         e5zEYy8RiHC2IjhtjDgRCxpQ9QFOknhaVpuUistWV2A8XO+U//WsBKHpK86vdW6ym7EL
-         xQZsXwdamfh6tOmGcNsKBjFLDE1T0jygG5yX1sW6B6jL3NRt6Lx/wjIs9PCMhlkLQSC4
-         dveA==
-X-Forwarded-Encrypted: i=1; AL+hErHm/5yIkw86KoExiqo17flPi3Q4GD9/LGzVgsSTYAvHkpktjaOplUkQ4VUPsgARIb/tQLb9j0SdNDXzYDY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+i+bD+708m4AK6pckGdAeL/DnCxwOp5V0n9iCR1o9nx4EmyTWH
-	1ulob8Zz36al9EMMj+2L765RSyvzk+tVNFYxYGl2yoYiCOvYNbbZ3UYR
-X-Gm-Gg: AZFdTZfwzFuOq5KsuDNthDpVDfmYZcIBED8XankTO3jlR2Y/JiVczCHik1qab6Lo7bH
-	VglWhnih5gNhkdy/gtcWow5yaCNPSpv3bGmi5v3kJtNE4HBtlAqTCcNLqIYeD51hyoLAcbbJJvC
-	K3w0BnauKKh7US/5VYkE1CN8y+eGDurp7IXQJmrCOKnD8HmkTME5XPY3TdeT8uZCeHrldezAALz
-	SXq2maopibHuvPVohXyBrky59aykQFFPvlNeq/xSw8E0hZJ3PoYOy7k5rOhZI70NSB1C0r8DTrk
-	11GnCaMxEFaC0Jcvcboc9l2O8RXCUXPBqSPGzqck7yst4zGWHj77YtKhoHNp6c7gUNl8vIZtgZF
-	TrJbuoSbprrTyupUesFiyCRguIFW7Tjh1ZNLpgvAW2ilcxGd9VNhPil/lE+aJbRzC6ULW8qd4ll
-	1Swl0gFDY0Hz2eXJd56isPmvS5qrv2iIcnxrQsEAR2E1KkEHLeR8JI3HqG7MiLeLBpHLus9b4Bb
-	n2Iy+FwuhFWVNvKay9/hDM018HBKJ6aL+5yOu8AxHwsNhWbe6ZeaVIpNj07MNu1sZOjx0lgJYmx
-	2FlmgZeIncnRHNR6I1PGtqWkxNO7hKOwFDQsYPPnWUEWDdXw++nxkTcWLOlUdsk=
-X-Received: by 2002:a05:7300:1486:b0:369:d8e1:7bb6 with SMTP id 5a478bee46e88-38570e24c35mr48239067eec.25.1796103006978;
-        Mon, 30 Nov 2026 21:30:06 -0800 (PST)
-Received: from 10-86-27-207.ban-spse ([165.204.217.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm103101247eec.15.2026.11.30.21.30.02
+        bh=xFn4MLOXlmYgktRAaX1zzc9+9xZ8hqz6M/pTpqHaQqQ=;
+        b=Fn0r4vEDrCkYYYk4IepbrYW1GivMQ6HvwmJYDO5L93GX9ocLa3xNwI3rcuQqLCNGY6
+         49d7orM4N99zx4Em/L74iigyjyKq3CfkGa+AmVQNcv4XBgkZp5anD7DSzCakgZ+obx2a
+         /qQrcl6YVIT2sHwnM+koOQD5GEQ9Z41p/HksEVOo5iYWp0pNdXQrdcZOpavTyXbqfhhU
+         6yLMYciu1NzzirRMNH637PHMFA10IbkiudQ3bMMa4uD9NbW53uptHsEsVfpunc2Zyrot
+         7cjCEsyEjhb0LeXoukl/Boxjy5OJEj7MBLLOvFj0C/8kPQ7kRkTO94IJew5vY8b2+D/8
+         bdHg==
+X-Forwarded-Encrypted: i=1; AL+hErHOWp5JRGzhrCUdWy6KtBssaNz2PFy4pbItTTSBUgzmp85SiLRIYqIc2hdqYWCUiQEL0xdI/c99M2R2wZ4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+YMbaIKMWH0urJJISoxUZ3QwoeUq093fRUe725o1wRZzybxPWG
+	g8futJhGuUS7WKhvxTBAbLoDC5G/g1RRJvPJeJfR609tHJ1b1zzoqY3D
+X-Gm-Gg: AZFdTZePYfTnitywJDS+J7mhWcxlWiceh/IJB/8goHCrCeS5OoWNPmNMyfNUd+hwXiN
+	y7RkEtacsY1krl1cOytt0SaOsby5x7EhvLBNNrtmiQUXQyMI9Y+p/sseFazi+r8kBJiPvMWehEq
+	6MdKNcgydNYm+7NYjHDcakbTUAMzzHvqgTeyH/SLvlOm92utvBTN4cHok+s67kyJX/dtX9G70hr
+	6zR0nIq4TsZFxydIuutymT0/nPayyxEcZioEG3jZCtaalsR/gsfdqtMkxaSvmub+nMg0DXeN/5s
+	0p1C3+AWVeFxtEyO4243Ke/OZNoY6/0aNkaCB8JRVdRm9hRk1MYFMvWKX+QoIkTku8UW4dScD3i
+	qDwrhuY8mvFT6KbecwU8rPc4Ujh4ejbjCSvj/1fL4HWh0B86jdvuOCC6DEA+wvW6qNjLCNHc4RB
+	VZCjr4v8CoVNgJHOwcPLIct+V1280iLsgM5VUE79dE1wBR15MSvZ7gp/TJvnCBkOGxcWsyt4T2F
+	mv3iL1rgDLl5ZkQPD908NhJnJLW2i960Gas2bmNy43nebXdBZUyBMCbZHS+NO9QSQVMdqWJVFGk
+	DVy27Yx5DaxR8I+OEVZk0/hIsGCgSEB1CHEh6QOEjg==
+X-Received: by 2002:a05:701b:4593:b0:177:9a5b:a89 with SMTP id a92af1059eb24-1b556906925mr36043778c88.29.1796103442447;
+        Mon, 30 Nov 2026 21:37:22 -0800 (PST)
+Received: from penguin.lxd ([12.187.136.98])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c3052sm81183292c88.1.2026.11.30.21.37.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:30:06 -0800 (PST)
-From: Gokul K <gokul02k@gmail.com>
-To: Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	John Allen <john.allen@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	David Rientjes <rientjes@google.com>,
-	Peter Gonda <pgonda@google.com>,
-	Jacky Li <jackyli@google.com>,
-	Atish Patra <atishp@meta.com>,
-	linux-kernel@vger.kernel.org,
-	Tom Lendacky <tom.lendacky@amd.com>
-Subject: [PATCH v2] crypto: ccp - Do not hand a short INIT_EX file to the firmware
-Date: Tue,  1 Dec 2026 10:59:47 +0530
-Message-ID: <20261201052947.2306233-1-gokul02k@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        Mon, 30 Nov 2026 21:37:21 -0800 (PST)
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+To: hannes@cmpxchg.org,
+	yosry@kernel.org,
+	nphamcs@gmail.com,
+	chengming.zhou@linux.dev,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	kanchanapsridhar2026@gmail.com,
+	linux-kernel@vger.kernel.org
+Cc: rientjes@google.com,
+	willy@infradead.org,
+	senozhatsky@chromium.org
+Subject: [PATCH v5 0/9] Batched zswap_store() framework with compression batching
+Date: Mon, 30 Nov 2026 21:37:02 -0800
+Message-Id: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -106,116 +107,920 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sev_read_init_ex_file() reads the INIT_EX non-volatile state from
-init_ex_path into sev_init_ex_buffer. When the read returns anything other
-than NV_LENGTH it logs the fact and then returns 0, so the caller carries
-on and __sev_init_ex_locked() passes the buffer to the PSP as the
-platform's saved state.
 
-For a truncated file that buffer holds a prefix of the old contents
-followed by the zeroes the page was allocated with, which is not a state
-the firmware ever wrote. A negative return from kernel_read() is treated
-the same way, and then the buffer holds nothing but zeroes while the code
-still reports success.
+v5: Batched zswap_store() framework with compression batching
+=============================================================
 
-This dates from commit d8da2da21fdb ("crypto: ccp - Initialize PSP when
-reading psp data file failed"), which stopped a failed read from failing
-the init, so that the PSP is still initialized, but left whatever had
-been read in the buffer. Before it, a short read returned -EIO.
+This series is a spin-off of "v14: zswap compression batching with optimized
+iaa_crypto driver" [1], and focuses on the generic crypto_acomp and zswap
+compression batching enablers. Resuming work on this series following a gap
+since v14 (January 2026). Please note that my email address and affiliation have
+changed from kanchana.p.sridhar@intel.com to kanchanapsridhar2026@gmail.com. I
+have retained the original Intel sign-offs on prior patches for historical
+attribution while signing off v5 of this series with my current address.
 
-This is not what the interface promises. Documentation/virt/kvm/x86/
-amd-memory-encryption.rst says of init_ex_path:
+The main focus of v5 was to validate zswap_store() latency gains with
+compression batching using BPFTRACE measurements, and co-relate those gains with
+high level Sys time workload metrics. This was done using an Intel Sapphire
+Rapids bare-metal instance with 48 physical cores and by running "usemem30",
+i.e., 30 concurrent usemem processes, each of which allocates 10G, in a 150G
+memory.high contrained cgroup, for 10 iterations. Both, unmodified usemem, and a
+locally modified version that reads the Silesia dataset [2] were run at scale
+under stringent 2x memory over-commit constraints.
 
-  If the file specified by ``init_ex_path`` does not exist or is invalid,
-  the OS will create or override the file with PSP non-volatile storage.
+The environment was set up to minimize performance jitter so we can understand
+the system-level/workload-level advantages of zswap compression batching when
+running workloads at scale.
 
-A file that cannot be read in full is invalid, so discard what was read
-and let INIT_EX run from a zeroed buffer, exactly as it does when the file
-does not exist yet. The firmware then repopulates the buffer and
-sev_write_init_ex_file_if_required() writes it back, which is the
-"override" half of the documented behavior.
+To summarize the main contribution of this patch series: Batching is introduced
+in zswap_store() of large folios: we carve out a large folio into batches of
+ZSWAP_MAX_BATCH_SIZE (4 pages) for software compressors, and store each
+batch. Moving the fundamental operations that need to be happen to store a page
+to now work at the granularity of a batch offers opportunities to optimize them
+from these perspectives:
 
-Doing this for a negative kernel_read() return means a transient read
-error costs the platform its persisted state rather than failing the
-init. That is the deliberate trade: the documented contract allows the
-file to be overridden, and feeding the firmware a buffer it did not write
-is worse than starting over.
+1) Utilize existing kernel API that minimize obtaining locks for bulk
+   operations, e.g. kmem_cache_alloc_bulk()/kmem_cache_free_bulk().
 
-This was found while looking at the INIT_EX failure reported by Sean
-Christopherson, where an interrupted writeback leaves the platform
-unusable. It addresses only the case of a file that is short or unreadable
-on the next init. An interrupted write leaves a full-length file holding a
-mix of old and new bytes, which a length check cannot detect, so the
-reported failure is not fully fixed by this patch.
+2) We keep the working set for each of the core store functionalities
+   (alloc/initialize zswap entries, compress pages, store pages in zsmalloc,
+   pool/objcg reference increments, objcg charging) to be focused on a
+   batch, thereby minimizing cache evictions and benefiting from cache
+   locality.
 
-Fixes: d8da2da21fdb ("crypto: ccp - Initialize PSP when reading psp data file failed")
-Reported-by: Sean Christopherson <seanjc@google.com>
-Closes: https://lore.kernel.org/all/abSWm4wyY91I4zf8@google.com/
-Tested-by: Tom Lendacky <tom.lendacky@amd.com>
-Signed-off-by: Gokul K <gokul02k@gmail.com>
----
-Changes in v2:
-- Fixes: now names d8da2da21fdb. 3d725965f836 still returned -EIO on a
-  short read; d8da2da21fdb is the commit that dropped it (sashiko-bot).
-  The commit message says so in a new paragraph.
-- Shortened the comment as Tom suggested, saying INIT_EX rather than
-  SNP_INIT_EX, since this buffer is passed to SEV_CMD_INIT_EX.
-- Kept Tom's Tested-by: the code is unchanged apart from that comment.
-- Cc Jacky Li, author of d8da2da21fdb.
+3) Along the lines of (1), the main zswap_compress() batching routine obtains
+   the comp_ctx mutex lock once per batch, and releases it after it has
+   processed all pages in that batch.
 
-v1: https://lore.kernel.org/all/20261126092001.2099312-1-gokul02k@gmail.com/
+4) Any zswap store functionality that works on a batch can potentially be
+   optimized via bulk-processing/parallelized as a next step, to further improve
+   performance.
 
-Tom Lendacky tested v1.  I built v2 at W=1 with CONFIG_CRYPTO_DEV_SP_PSP=y,
-and confirmed sev-dev.o is not built with it =n.
+Validation was done with mm-unstable as of 11-17-2026 (Baseline: commit
+866f761fd414) and with this patch series.
 
-What this does not cover, and I would rather say so up front than have it
-found in review: the failure in the report starts with an interrupted
-kernel_write() in sev_write_init_ex_file().  That file is opened without
-O_TRUNC, so a partial overwrite leaves a full-length file whose head is new
-and whose tail is stale.  Such a file passes the length check this patch
-adds and still reaches the firmware.  Making the write side leave either
-nothing or something detectably invalid behind is a separate change, and I
-did not want to bundle an untested design decision with this one.
+========================================================================
+PERFORMANCE TESTING PHASE 1 (ZSTD): Unmodified usemem30 with 100%
+over-commit:
+========================================================================
+Validation platform: Intel Xeon Sapphire Rapids bare-metal instance
+with 48 cores.
 
-I also have no explanation yet for the widespread memory corruption in the
-report.  A zeroed or stale NV buffer should not produce corrupted page
-tables, so I assume something else is going on there and this patch does
-not claim to address it.
+ Bare-metal instance specs:
+ --------------------------
+ - 48 physical cores
+ - 190G RAM
+ - 200G SWAP disk partition
 
-I am happy to follow up on the write side.
+ Workload: 30 concurrent usemem processes, each allocates 10G:
+ -------------------------------------------------------------
+ The vm-scalability "usemem" test (unmodified version) was run in a
+ cgroup with memory.high fixed at 150G. There is no swap limit set for the
+ cgroup.
 
- drivers/crypto/ccp/sev-dev.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ To quantify the performance benefit of zswap compress batching at scale,
+ 30 usemem processes were run ("usemem30"), each allocating and writing 10G of
+ memory, and sleeping for 10 sec before exiting.
 
-diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
-index f833cb7e4da3..e3554449c477 100644
---- a/drivers/crypto/ccp/sev-dev.c
-+++ b/drivers/crypto/ccp/sev-dev.c
-@@ -302,14 +302,22 @@ static int sev_read_init_ex_file(void)
- 	}
+  usemem -w -O -b 5 -s 10 -n 30 10g
+  echo 0 > /sys/module/zswap/parameters/shrinker_enabled
+
+  ZSTD is the zswap compressor.
+
+ Performance validation methodology:
+ -----------------------------------
+ These settings were used to minimize variation:
+
+ - All cores were fixed to run at 2.4GHz with "performance" scaling governor.
+ - Turbo boost was disabled.
+ - CPU power-saving C-states restricted with:
+
+     GRUB_CMDLINE_LINUX_DEFAULT="intel_idle.max_cstate=1 processor.max_cstate=1"
+
+ The usemem30 experiments were run with the baseline mm-unstable as of
+ 11-17-2026 (commit 866f761fd414) and with this patch-series.
+
+ After booting into each kernel:
+
+  1) Constrain the cgroup's memory.high to 150G.
+
+  2) Run 2 warm-up iterations of usemem30. Don't use this data for benchmarking
+     since sys time typically skews higher for initial runs.
+
+  3) Next, run 10 benchmarking iterations of usemem30:
+     - Log these high-level metrics: Sys time and individual usemem throughput.
+
+  4) Sys time and Throughput metrics were gathered for three mTHP settings:
+
+     - 2048kB
+     - 1024kB
+     - 64kB
+
+  5) Benchmark summary data includes Sys time and Throughput components from the
+     10 iterations of usemem30:
+
+     - Total Samples
+     - Mean Value
+     - Std Deviation
+     - CoV (Variance): Coefficient of variation (relative standard
+       deviation) measures spread relative to the mean rather than
+       statistical variance.
+
+ An LLM was used to help generate the benchmarking and data processing scripts.
+
+usemem30 ZSTD Benchmarking Summary:
+===================================
+
+ ------------------------------------------------------------------
+    Improvement over mm-unstable with zswap compress batching
+ ------------------------------------------------------------------
+  mTHP enabled:       2048kB     1024kB       64kB
+ ------------------------------------------------------------------
+      Sys time:      -13.87%     -2.64%     -1.72%
+    Throughput:       +3.85%     +0.42%     +1.31%
+ ------------------------------------------------------------------
+
+Detailed usemem30 ZSTD benchmarking data:
+=========================================
+
+ 1) 2048kB mTHP:
+ ===============
  
- 	nread = kernel_read(fp, sev_init_ex_buffer, NV_LENGTH, NULL);
-+	filp_close(fp, NULL);
-+
- 	if (nread != NV_LENGTH) {
- 		dev_info(sev->dev,
- 			"SEV: could not read %u bytes to non volatile memory area, ret %ld\n",
- 			NV_LENGTH, nread);
-+		/*
-+		 * A full file wasn't read, resulting in a buffer containing
-+		 * invalid state, so let INIT_EX start with a zeroed buffer,
-+		 * similar to when the file doesn't exist.
-+		 */
-+		memset(sev_init_ex_buffer, 0, NV_LENGTH);
-+		return 0;
- 	}
+ -----------------------------------------------------------------------
+ 2048kB mTHP usemem30 benchmark suite: 10 runs (Limit: 150G).
+ -----------------------------------------------------------------------
+               Baseline mm-unstable      zswap compress
+                              (sec)      batching (sec)
+ -----------------------------------------------------------------------
+ [Run 1/10]  Sys Time:    1581.414s       1356.252s 
+ [Run 2/10]  Sys Time:    1642.874s       1478.929s 
+ [Run 3/10]  Sys Time:    1594.458s       1411.252s 
+ [Run 4/10]  Sys Time:    1580.988s       1380.959s 
+ [Run 5/10]  Sys Time:    1579.654s       1380.609s 
+ [Run 6/10]  Sys Time:    1627.765s       1345.582s 
+ [Run 7/10]  Sys Time:    1593.872s       1334.485s 
+ [Run 8/10]  Sys Time:    1623.189s       1405.471s 
+ [Run 9/10]  Sys Time:    1661.954s       1433.365s 
+ [Run 10/10] Sys Time:    1602.098s       1329.813s
+ -----------------------------------------------------------------------
  
- 	dev_dbg(sev->dev, "SEV: read %ld bytes from NV file\n", nread);
--	filp_close(fp, NULL);
+ -----------------------------------------------------------------------
+ METRIC: System CPU Time (Sys Time) : 2048kB mTHP
+ -----------------------------------------------------------------------
+               Baseline mm-unstable      zswap compress
+                              (sec)      batching (sec)
+ -----------------------------------------------------------------------
+ Total Samples    :              10                10
+ Mean Value       :        1,608.83          1,385.67
+ Std Deviation    :           28.67             47.47
+ CoV (Variance)   :           1.78%             3.43%       
+ -----------------------------------------------------------------------
+ METRIC: Per-Process Throughput : 2048kB mTHP
+ -----------------------------------------------------------------------
+               Baseline mm-unstable      zswap compress
+                             (KB/s)      batching (KB/s)
+ -----------------------------------------------------------------------
+ Total Samples    :             300               300       
+ Mean Value       :         292,261           303,508  
+ Std Deviation    :          12,946            20,806  
+ CoV (Variance)   :           4.42%             6.86% 
+ -----------------------------------------------------------------------
+
+ 2) 1024kB mTHP:
+ ===============
  
- 	return 0;
- }
+ -----------------------------------------------------------------------
+ 1024kB mTHP usemem30 benchmark suite: 10 runs (Limit: 150G).
+ -----------------------------------------------------------------------
+               Baseline mm-unstable   zswap compress
+                              (sec)   batching (sec)
+ -----------------------------------------------------------------------
+ [Run 1/10]  Sys Time:    1567.639s       1594.696s 
+ [Run 2/10]  Sys Time:    1537.577s       1456.113s 
+ [Run 3/10]  Sys Time:    1538.562s       1521.887s 
+ [Run 4/10]  Sys Time:    1626.176s       1531.962s 
+ [Run 5/10]  Sys Time:    1593.955s       1528.733s 
+ [Run 6/10]  Sys Time:    1643.519s       1558.482s 
+ [Run 7/10]  Sys Time:    1510.613s       1480.177s 
+ [Run 8/10]  Sys Time:    1632.018s       1584.093s 
+ [Run 9/10]  Sys Time:    1569.424s       1528.915s 
+ [Run 10/10] Sys Time:    1552.747s       1570.451s
+ -----------------------------------------------------------------------
+ 
+ -----------------------------------------------------------------------
+ METRIC: System CPU Time (Sys Time) : 1024kB mTHP
+ -----------------------------------------------------------------------
+               Baseline mm-unstable   zswap compress
+                              (sec)   batching (sec)
+ -----------------------------------------------------------------------
+ Total Samples    :             10                10        
+ Mean Value       :       1,577.22          1,535.55
+ Std Deviation    :          45.13             43.79
+ CoV (Variance)   :          2.86%             2.85%       
+ -----------------------------------------------------------------------
+ METRIC: Per-Process Throughput : 1024kB mTHP
+ -----------------------------------------------------------------------
+               Baseline mm-unstable   zswap compress
+                             (KB/s)   batching (KB/s)
+ -----------------------------------------------------------------------
+ Total Samples    :            300               300       
+ Mean Value       :        289,904           291,114  
+ Std Deviation    :         15,385            14,553  
+ CoV (Variance)   :          5.31%             5.00% 
+ -----------------------------------------------------------------------
+
+ 3) 64kB mTHP:
+ =============
+ 
+ -----------------------------------------------------------------------
+ 64kB mTHP usemem30 benchmark suite: 10 runs (Limit: 150G).
+ -----------------------------------------------------------------------
+               Baseline mm-unstable   zswap compress
+                              (sec)   batching (sec)
+ -----------------------------------------------------------------------
+ [Run 1/10]  Sys Time:    1914.525s       1878.483s 
+ [Run 2/10]  Sys Time:    1869.412s       1863.177s 
+ [Run 3/10]  Sys Time:    1944.049s       1863.502s 
+ [Run 4/10]  Sys Time:    1942.757s       1900.144s 
+ [Run 5/10]  Sys Time:    1866.505s       1887.285s 
+ [Run 6/10]  Sys Time:    1877.716s       1861.668s 
+ [Run 7/10]  Sys Time:    1861.741s       1868.788s 
+ [Run 8/10]  Sys Time:    1904.735s       1816.372s 
+ [Run 9/10]  Sys Time:    1891.074s       1850.435s 
+ [Run 10/10] Sys Time:    1893.366s       1849.747s
+ -----------------------------------------------------------------------
+ 
+ -----------------------------------------------------------------------
+ METRIC: System CPU Time (Sys Time) : 64kB mTHP
+ -----------------------------------------------------------------------
+               Baseline mm-unstable   zswap compress
+                              (sec)   batching (sec)
+ -----------------------------------------------------------------------
+ Total Samples    :              10               10        
+ Mean Value       :        1,896.59         1,863.96
+ Std Deviation    :           29.86            22.96 
+ CoV (Variance)   :           1.57%            1.23%       
+ -----------------------------------------------------------------------
+ METRIC: Per-Process Throughput : 64kB mTHP
+ -----------------------------------------------------------------------
+               Baseline mm-unstable   zswap compress
+                             (KB/s)   batching (KB/s)
+ -----------------------------------------------------------------------
+ Total Samples    :            300               300       
+ Mean Value       :        239,114           242,254   
+ Std Deviation    :          9,090             6,419   
+ CoV (Variance)   :          3.80%             2.65% 
+ -----------------------------------------------------------------------
+
+
+BPFTRACE of zswap_store() with ZSTD and PMD folios:
+===================================================
+Performance validation Phases 2 and 3 measure the zswap_store() latency
+gains directly with bpftrace and co-relate this to Sys time
+improvements at the workload level. PMD folios are enabled for the
+usemem30 experiments.
+
+1) Ran Unmodified Usemem and Usemem that reads in the Silesia
+   compression dataset [2] for 10 iterations.
+2) Gathered zswap_store() bpftrace kernel latencies for each iteration,
+   with the help of LLM generated scripts:
+   a) Each iteration reports Sys time along with cumulative
+      zswap_store() latency for that iteration.
+   b) bpftrace aggegrates nsec spent in zswap_store() calls.
+   c) bpftrace uses lhist windows: Much better accuracy than log2 hist:
+
+    PMD folios lhist:
+    /* 10000 us - 25000 us in 15 us steps (1000 buckets) */
+    @zswap_higher_order_folio_store_ns = lhist($lat, 10000000, 25000000, 15000);
+
+    Order-0 folios lhist:
+    /* 0 - 500 us in 500 ns steps (1000 buckets) */
+    @zswap_order0_folio_store_ns      = lhist($lat, 0, 500000, 500);
+
+3) Ran without/with zswap shrinker enabled.
+
+Results and conclusions follow.
+
+=======================================================================
+BPFTRACE PERFORMANCE TESTING PHASE 2 (ZSTD): Unmodified & Silesia
+usemem30 with 100% over-commit: without zswap shrinker:
+=======================================================================
+ zswap_compressor = ZSTD, zswap_shrinker = N:
+
+ ================================================================================
+ Unmodified Usemem (100% over-commit):
+ ================================================================================
+         usemem -w -O -b 5 -s 10 -n 30 10g
+         cgroup memory.high = 150G
+         zswap max_pool_percent = 20% (default)
+ --------------------------------------------------------------------------------
+
+ Baseline:
+ =========
+ [+] Starting benchmark suite: 10 runs (Limit: 150G).
+ ----------------------------------------------------------------------------
+ [Run 1/10] Sys Time: 2082.624s | zswap_store: 1279.346867s
+ [Run 2/10] Sys Time: 2076.123s | zswap_store: 1279.284415s
+ [Run 3/10] Sys Time: 2067.660s | zswap_store: 1279.446595s
+ [Run 4/10] Sys Time: 2087.806s | zswap_store: 1279.958761s
+ [Run 5/10] Sys Time: 2105.170s | zswap_store: 1278.988750s
+ [Run 6/10] Sys Time: 2059.407s | zswap_store: 1278.937106s
+ [Run 7/10] Sys Time: 2076.392s | zswap_store: 1279.162205s
+ [Run 8/10] Sys Time: 2078.407s | zswap_store: 1279.057718s
+ [Run 9/10] Sys Time: 2074.148s | zswap_store: 1279.366872s
+ [Run 10/10] Sys Time: 2045.885s | zswap_store: 1279.217773s
+ ----------------------------------------------------------------------------
+
+ zswap_compress_batching:
+ ========================
+ [+] Starting benchmark suite: 10 runs (Limit: 150G).
+ ----------------------------------------------------------------------------
+ [Run 1/10] Sys Time: 1980.633s | zswap_store: 1274.292791s
+ [Run 2/10] Sys Time: 2029.989s | zswap_store: 1274.619375s
+ [Run 3/10] Sys Time: 1983.237s | zswap_store: 1274.533935s
+ [Run 4/10] Sys Time: 2022.402s | zswap_store: 1274.328900s
+ [Run 5/10] Sys Time: 1989.381s | zswap_store: 1275.065320s
+ [Run 6/10] Sys Time: 1976.409s | zswap_store: 1274.698973s
+ [Run 7/10] Sys Time: 1984.453s | zswap_store: 1274.511715s
+ [Run 8/10] Sys Time: 1967.692s | zswap_store: 1274.588755s
+ [Run 9/10] Sys Time: 1984.806s | zswap_store: 1274.987864s
+ [Run 10/10] Sys Time: 1929.026s | zswap_store: 1274.268613s
+ ----------------------------------------------------------------------------
+
+ --------------------------------------------------------------------------------
+ Avg of 10 usemem30             baseline   zswap compress         Gain     Gain
+         iterations                              batching       actual       %
+ --------------------------------------------------------------------------------
+ Avg Sys time    (seconds)    2,075.3622     1,984.8028     -90.56 sec    -4.36%
+ Avg Throughput  (KB/s)          248,769        249,663        894 KB/s    0.36%
+ Avg zswap_store (seconds)    1,279.2767     1,274.5896    -4.6871 sec    -0.37%
+ cumulative latency
+ from bpftrace
+
+ --------------------------------------------------------------------------------
+ PMD folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                        894,463           894,462         -1
+ Avg (us)                  14,302.107        14,249.720    -52.387 us     -0.37%
+ p50 (us)                  14,368.092        14,310.851    -57.241 us     -0.40%
+ p95 (us)                  14,456.748        14,419.225    -37.523 us     -0.26%
+ p99 (us)                  14,602.678        14,610.077      7.399 us      0.05%
+
+ --------------------------------------------------------------------------------
+ Order-0 folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                          3,516             3,532         16
+ Avg (us)                      17.591            17.877      0.286 us      1.63%
+ p50 (us)                      14.797            15.197      0.400 us      2.70%
+ p95 (us)                      29.124            29.628      0.504 us      1.73%
+ p99 (us)                      57.710            65.340      7.630 us     13.22%
+
+ --------------------------------------------------------------------------------
+ vmstats (includes 2 warm-up iterations)
+ --------------------------------------------------------------------------------
+ pswpin                             0                 0          0
+ pswpout                            0                 0          0
+ zswpin                         3,754             3,844         90
+ zswpout                  549,561,421       549,560,490       -931
+ zswpwb                             0                 0          0
+ 2048kB-alloc               1,843,260         1,843,260          0
+ 2048kB-zswpout             1,073,354         1,073,352         -2
+ 2048kB-swpout                      0                 0          0
+ 2048kB-swpout-fallback             0                 0          0
+ zswap_pool_limit_hit               0                 0          0
+ zswap_written_back_pages           0                 0          0
+ ================================================================================
+
+ ================================================================================
+ Usemem Silesia (100% over-commit):
+ ================================================================================
+         usemem -w --read-silesia -O -b 5 -s 10 -n 30 6g
+         cgroup memory.high = 90G
+         zswap max_pool_percent = 50%
+ --------------------------------------------------------------------------------
+
+ Baseline:
+ =========
+ [+] Starting benchmark suite: 10 runs of Usemem with Silesia Dataset (Limit: 90G).
+ ----------------------------------------------------------------------------
+ [Run 1/10] Sys Time: 3843.464s | zswap_store: 2277.627313s
+ [Run 2/10] Sys Time: 3836.637s | zswap_store: 2278.318722s
+ [Run 3/10] Sys Time: 3856.074s | zswap_store: 2278.190603s
+ [Run 4/10] Sys Time: 3823.647s | zswap_store: 2278.387886s
+ [Run 5/10] Sys Time: 3813.093s | zswap_store: 2278.740563s
+ [Run 6/10] Sys Time: 3788.743s | zswap_store: 2277.697021s
+ [Run 7/10] Sys Time: 3868.892s | zswap_store: 2277.858950s
+ [Run 8/10] Sys Time: 3797.672s | zswap_store: 2278.514745s
+ [Run 9/10] Sys Time: 3865.027s | zswap_store: 2279.041594s
+ [Run 10/10] Sys Time: 3789.124s | zswap_store: 2279.485606s
+ ----------------------------------------------------------------------------
+
+ zswap_compress_batching:
+ ========================
+ [+] Starting benchmark suite: 10 runs (Limit: 90G).
+ ----------------------------------------------------------------------------
+ [Run 1/10] Sys Time: 3852.547s | zswap_store: 2266.829664s
+ [Run 2/10] Sys Time: 3824.707s | zswap_store: 2267.232763s
+ [Run 3/10] Sys Time: 3839.655s | zswap_store: 2266.313908s
+ [Run 4/10] Sys Time: 3805.258s | zswap_store: 2265.486178s
+ [Run 5/10] Sys Time: 3775.986s | zswap_store: 2266.747005s
+ [Run 6/10] Sys Time: 3842.518s | zswap_store: 2266.647259s
+ [Run 7/10] Sys Time: 3837.615s | zswap_store: 2266.726275s
+ [Run 8/10] Sys Time: 3848.061s | zswap_store: 2266.902372s
+ [Run 9/10] Sys Time: 3831.397s | zswap_store: 2266.195312s
+ [Run 10/10] Sys Time: 3826.463s | zswap_store: 2267.386639s
+ ----------------------------------------------------------------------------
+
+ --------------------------------------------------------------------------------
+ Avg of 10 usemem30             baseline   zswap compress         Gain     Gain
+         iterations                              batching       actual       %
+ --------------------------------------------------------------------------------
+ Avg Sys time    (seconds)    3,828.2373     3,828.4207        0.18 sec     0.00%
+ Avg Throughput  (KB/s)           61,506         61,383        -123 KB/s   -0.20%
+ Avg zswap_store (seconds)    2,278.3863     2,266.6467    -11.7396 sec    -0.52%
+ cumulative latency
+ from bpftrace
+
+ --------------------------------------------------------------------------------
+ PMD folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                        922,600           922,601             1
+ Avg (us)                  16,035.212        15,816.040      -219.172 us   -1.37%
+ p50 (us)                  16,916.945        16,682.504      -234.441 us   -1.39%
+ p95 (us)                  20,518.592        20,134.788      -383.804 us   -1.87%
+ p99 (us)                  20,866.739        20,474.772      -391.967 us   -1.88%
+
+ --------------------------------------------------------------------------------
+ Order-0 folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                    275,102,932       275,099,516        -3,416
+ Avg (us)                      29.043            29.351         0.308 us    1.06%
+ p50 (us)                      28.975            29.273         0.298 us    1.03%
+ p95 (us)                      31.528            31.841         0.313 us    0.99%
+ p99 (us)                      33.273            33.523         0.250 us    0.75%
+
+ --------------------------------------------------------------------------------
+ vmstats (includes 2 warm-up iterations)
+ --------------------------------------------------------------------------------
+ pswpin                             0                 0              0
+ pswpout                            0                 0              0
+ zswpin                   566,262,293       566,273,230         10,937
+ zswpout                1,446,525,371       896,978,740   -549,546,631    -37.99%
+ zswpwb                             0                 0              0
+ 2048kB-alloc               2,950,440         1,107,181     -1,843,259    -62.47%
+ 2048kB-zswpout             2,180,497         1,107,145     -1,073,352    -49.23%
+ 2048kB-swpout                      0                 0              0
+ 2048kB-swpout-fallback             0                 0              0
+ zswap_pool_limit_hit               0                 0              0
+ zswap_written_back_pages           0                 0              0
+ ================================================================================
+
+=======================================================================
+BPFTRACE PERFORMANCE TESTING PHASE 3 (ZSTD): Unmodified & Silesia
+usemem30 with 100% & 50% over-commit respectively: with zswap shrinker:
+=======================================================================
+ zswap_compressor = ZSTD, zswap_shrinker = Y:
+
+ ================================================================================
+ Unmodified Usemem (100% over-commit):
+ ================================================================================
+         usemem -w -O -b 5 -s 10 -n 30 10g
+         cgroup memory.high = 150G
+         zswap max_pool_percent = 20% (default)
+ --------------------------------------------------------------------------------
+ Avg of 10 usemem30             baseline   zswap compress         Gain     Gain
+         iterations                              batching       actual       %
+ --------------------------------------------------------------------------------
+ Avg Sys time    (seconds)    1,798.0412     1,754.8673      -43.17 sec    -2.40%
+ Avg Throughput  (KB/s)           35,794         36,239         445 KB/s    1.24%
+ Avg zswap_store (seconds)    1,243.6329     1,229.9446    -13.6883 sec    -1.10%
+ cumulative latency
+ from bpftrace
+
+ --------------------------------------------------------------------------------
+ PMD folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                        857,921         854,237        -3,684
+ Avg (us)                  14,495.816      14,398.087       -97.729 us     -0.67%
+ p50 (us)                  14,535.149      14,412.360      -122.789 us     -0.84%
+ p95 (us)                  15,012.265      14,923.469       -88.796 us     -0.59%
+ p99 (us)                  15,241.253      15,120.714      -120.539 us     -0.79%
+
+ --------------------------------------------------------------------------------
+ Order-0 folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                          3,602           3,607             5
+ Avg (us)                      17.660          18.530         0.870 us      4.93%
+ p50 (us)                      14.939          14.801        -0.138 us     -0.92%
+ p95 (us)                      29.822          30.622         0.800 us      2.68%
+ p99 (us)                      58.990         182.465       123.475 us    209.32%
+
+ --------------------------------------------------------------------------------
+ vmstats (includes 2 warm-up iterations)
+ --------------------------------------------------------------------------------
+ pswpin                           2,325           2,215          -110
+ pswpout                     12,976,001      13,093,265       117,264
+ zswpin                           1,881           1,952            71
+ zswpout                    526,979,887     524,858,122    -2,121,765      -0.40%
+ zswpwb                      12,976,001      13,093,265       117,264
+ 2048kB-alloc                 1,843,259       1,843,258            -1       0.00%
+ 2048kB-zswpout               1,029,249       1,025,105        -4,144      -0.40%
+ 2048kB-swpout                        0               0             0
+ 2048kB-swpout-fallback               0               0             0
+ zswap_pool_limit_hit                 0               0             0
+ zswap_written_back_pages    10,852,812      10,656,928      -195,884      -1.80%
+ zswap_reject_reclaim_fail            2               0            -2
+ ================================================================================
+
+ ================================================================================
+ Usemem Silesia (50% over-commit):
+ ================================================================================
+         usemem -w --read-silesia -O -b 5 -s 10 -n 30 3g
+         cgroup memory.high = 60G
+         zswap max_pool_percent = 50%
+ --------------------------------------------------------------------------------
+ Avg of 10 usemem30             baseline   zswap compress         Gain     Gain
+         iterations                              batching       actual       %
+ --------------------------------------------------------------------------------
+ Avg Sys time    (seconds)    1,484.1499       1,423.1080     -61.04 sec   -4.11%
+ Avg Throughput  (KB/s)           20,286           26,221      5,935 KB/s  29.26%
+ Avg zswap_store (seconds)      931.9412         899.9983   -31.9429 sec   -3.43%
+ cumulative latency
+ from bpftrace
+
+ --------------------------------------------------------------------------------
+ PMD folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                        443,054           442,711          -343
+ Avg (us)                  16,133.793        15,843.956      -289.837 us   -1.80%
+ p50 (us)                  16,995.086        16,690.560      -304.526 us   -1.79%
+ p95 (us)                  20,599.966        20,175.044      -424.922 us   -2.06%
+ p99 (us)                  20,985.086        20,519.836      -465.250 us   -2.22%
+
+ --------------------------------------------------------------------------------
+ Order-0 folios: zswap_store() latency distribution across 10 usemem30 iterations
+ --------------------------------------------------------------------------------
+ Calls                     72,463,111        65,014,011    -7,449,100
+ Avg (us)                      29.964            30.542         0.578 us    1.93%
+ p50 (us)                      29.148            29.585         0.437 us    1.50%
+ p95 (us)                      40.240            41.857         1.617 us    4.02%
+ p99 (us)                      46.286            48.478         2.192 us    4.74%
+
+ --------------------------------------------------------------------------------
+ vmstats (includes 2 warm-up iterations)
+ --------------------------------------------------------------------------------
+ pswpin                     16,738,539       15,222,068      -1,516,471
+ pswpout                    17,397,394       15,573,879      -1,823,515
+ zswpin                    255,766,769      253,289,826      -2,476,943
+ zswpout                   364,661,348      349,709,030     -14,952,318    -4.10%
+ zswpwb                     17,397,394       15,573,879      -1,823,515
+ 2048kB-alloc                  554,218          554,266              48     0.01%
+ 2048kB-zswpout                535,430          534,030          -1,400    -0.26%
+ 2048kB-swpout                       0                0               0
+ 2048kB-swpout-fallback              0                0               0
+ zswap_pool_limit_hit                0                0               0
+ zswap_written_back_pages   14,180,330       12,753,257      -1,427,073   -10.06%
+ zswap_reject_reclaim_fail           4                4               0
+ ================================================================================
+
+
+Conclusions based on the BPFTRACE results:
+==========================================
+1) Gains in zswap_store() latency are unambiguously established with
+   zswap compress batching, both, for unmodified usemem and usemem
+   reading Silesia.
+
+2) Gains in zswap_store() latency are seen without and with zswap
+   shrinker enabled.
+
+3) More significant zswap_store() latency gains are seen with the zswap
+   shrinker:
+
+   Unmodified usemem:   Sys time -2.4%, zswap_store() total latency -1.10%
+   Usemem with Silesia: Sys time -4.11%, zswap_store() total latency -3.43%
+
+4) With zswap shrinker, up to 4.10% fewer zswpout and up to 10.06% fewer
+   zswap_written_back_pages are observed with the patch-series wrt
+   baseline.
+
+5) Without zswap shrinker, the usemem30 Silesia experiments show
+   38% fewer zswpout, 62% fewer PMD folio allocations and 49% fewer PMD
+   THP zswpouts, with 0 pswpout/zswpwb/pool_limit_hit. This is
+   indicative of the zswap_store() speed-up resulting in less memory
+   pressure.
+
+6) zswap_store() bpftrace avg, p50, p95, p99 latency distributions
+   improve consistently for PMD folios.
+
+
+Analysis of performance improvements with zswap store batching and zswap
+compress batching:
+========================================================================
+
+The batching of zswap_store() phases and compress batching optimizations benefit
+zswap_store() latency overall. The benefits are attributable firstly to the
+store batching framework added in patches 7-8, that is fully utilized in patch 9
+to improve zswap_compress() latency by giving it a batch of pages to be
+compressed.
+
+Gains seen from store batching alone (patches 7-8) are due to:
+
+1) Bulk allocating the zswap entries for the batch,
+2) Minimizing computes by getting the wb_enabled once per PMD folio, rather than
+   per-page,
+3) Fewer function calls: zswap_store_pages() called once every 4 pages, rather
+   than per-page.
+
+Furthermore, the batch compression added in patch 9 improves latency for these
+reasons:
+
+a) Minimizes computes, especially conditionals. For e.g. crypto API that set
+   things up for a batch, rather than for a page.
+b) The working set is kept focused on batch-centric data pertaining to a handful
+   of operations on the batch, to minimize cache evictions and benefit from
+   cache locality.
+c) Each block of compute in zswap_compress() is doing checks/state changes for a
+   batch, which I believe simplifies the architecture and allows us to build
+   further optimizations.
+
+The mechanisms used by batch compression to improve latency, are:
+
+1) Per-CPU sg_table with ZSWAP_MAX_BATCH_SIZE scatterlists that are statically
+   mapped to compression dst buffers for that CPU, thereby minimizing local SG
+   lists initialization, and using compact new crypto_acomp API introduced in
+   patches 1-4 that set up an acomp_req's src/dst to be SG lists.
+
+2) Patch 7 allocates ZSWAP_MAX_BATCH_SIZE destination buffers in the per-CPU
+   acomp_ctx, for an added memory overhead of ~12 KB per-CPU. However, it allows
+   us to not have to immediately call zs_store() with the compressed buffer, but
+   instead continue to compress the next page. The hypothesis is that this
+   minimizes cache evictions because we run a focused set of computes on a
+   specific data set.
+
+3) A one-shot zswap_update_entries() does all the zsmalloc handle allocation
+   and copying for the batch. The key concept driving efficiency is that the
+   working set is kept focused on batch-centric data pertaining to a handful
+   of operations on the batch, to minimize cache evictions and benefit from
+   cache locality.
+
+4) Bulk accounting for the batch instead of per-page.
+
+5) Single point error-handling in zswap_store_pages() to avoid conditionals, so
+   as to not wash away batching gains.
+
+6) By making zswap_compress() more efficient, we are able to lock the comp mutex
+   per batch of ZSWAP_MAX_BATCH_SIZE (4) pages instead of per-page.
+
+7) Optimize most-likely-to-succeed fast paths, move conditionals and error
+   processing to less-likely code (which is also consolidated to a single error
+   handling label).
+
+8) The batching code doesn't proceed to the next stage of batch processing until
+   this stage is successful for its specific functionality scope. This minimizes
+   computes by failing a batch at the earliest error at functionality scope,
+   rather than completing the full store loop per-page, only to re-wind upon an
+   error in an intermediate page of a large folio.
+
+
+Conclusions:
+============
+ The data demonstrates how the low-level zswap_store() bptrace latency
+ savings translate to performance improvements at the system level and
+ workload level. Performance validation is done at scale with
+ 30 concurrent usemem processes, with Sys time and Throughput being the
+ key high-level metrics.
+
+ Sys time measured across 10 consecutive iterations of usemem30 improves
+ significantly with zswap compress batching, -13.87% lower than
+ mm-unstable for PMD THP. Per-process Throughput increases by 3.85% for
+ PMD folios. As this patch-series impacts batching within folios, the
+ Sys time savings reduces for lower order folios.
+
+ The immediate benefit of zswap compress batching is saving CPU compute
+ cycles, that can imply lower power consumption and existing kernel
+ optimizations with reduced CPU compute cycles spent in critical
+ paths. This patch-series delivers modest throughput improvements.
+
+ As other kernel components related to mTHP become more efficient, the
+ net realized performance benefit can only be better with this
+ patch-series than without, given the significant Sys time reduction
+ with zswap store and compress batching.
+
+ The batching framework established in this series allows us to make
+ locking and bulk-processing improvements in each stage of
+ zswap_store(). One of the ideas that has shown very promising results
+ is to replace zsmalloc with SLUB compressed caches and an RFC will be
+ submitted separately. This will be directly optimizing
+ zswap_update_entries(), where compressed buffers can be binned based on
+ size and bulk allocated from SLUB.
+
+ The speedup with zswap store batching of large folios has a propelling
+ effect on other parts of mm, especially, by enabling large folios to be
+ swapped out without splitting, as the higher-order folio vmstat data
+ shows. This enables other mm components that are optimized for large
+ folios, such as munmap(), folio refcounts/mapcounts updates, PTE
+ invalidation upon freeing memory, zswap_invalidate(); which benefit
+ from xarray offsets/range continuity. As a result, subsequent large
+ folio swapouts are more likely to find contiguous swap slots, there are
+ fewer large folio splits during reclaim and the cycle continues. As the
+ data demonstrates, this directly contributes to more memory over-commit
+ opportunity.
+
+
+Architectural considerations for the zswap batching framework:
+==============================================================
+The zswap batching framework is designed to be hardware-agnostic.
+It can be leveraged by any hardware accelerator or software-based
+compressor.
+
+Potential future clients of the batching framework:
+===================================================
+This patch-series demonstrates the performance benefits of compression
+batching when used in zswap_store() of large folios. Compression
+batching can be used for other use cases such as batching compression in
+zram, batch compression of different folios during reclaim, kcompressd,
+file systems, etc. Decompression batching can be used to improve
+efficiency of zswap writeback (Thanks Nhat for this idea), batching
+decompressions in zram, etc.
+
+[1]: https://patchwork.kernel.org/project/linux-mm/cover/20260125033537.334628-1-kanchana.p.sridhar@intel.com/
+[2]: https://wanos.co/assets/silesia.tar
+
+Changes since v4:
+=================
+1) Validated zswap_store() bpftrace latency gains, co-related to high level
+   Sys time metrics without/with zswap shrinker, for unmodified usemem30 and for
+   usemem30 reading the Silesia dataset. All experiments were done under 100%
+   over-commit, except usemem30 Silesia with shrinker=Y, which was run at 50%
+   over-commit.
+2) Rebased to mm-unstable as of 11-30-2026, commit cee8d70a6bb5.
+3) Addressed Nhat's code review comments:
+   - Fixed "nid" description in struct zswap_entry comment header.
+   - Separate patch to obtain folio's zswap writeback enabled status once, and
+     pass it to zswap_store_page()/zswap_compress() to minimize compute overhead
+     for large folios.
+   - Drop "gfp" parameter to zswap_entries_cache_alloc_batch(), use GFP_KERNEL
+     directly when calling kmem_cache_alloc_bulk().
+   - Delete obj_cgroup_charge_zswap().
+   - Added comment in zswap_tree_stores() error handling path, explaining local
+     cleanup vs. batch-level cleanup happening in zswap_store().
+4) Addressed Sashiko's comment on batch compression checks needing fix to cast
+   sg->length to int before checking (int)sg->length >= PAGE_SIZE, to
+   disambiguate between an error code and a real case of an invalid compress
+   length in error stats.
+5) Incorporated Herbert's suggestion to add the high-level API guards inside the
+   crypto compression/decompression routines.
+
+
+Changes since v3:
+=================
+1) Rebased to latest mm-unstable as of 11-17-2026, commit 866f761fd414.
+
+2) Sashiko's v3 code review comments addressed in v4:
+
+   - Patch 7:
+     - Modified obj_cgroup_charge_zswap() to call obj_cgroup_charge_zswap_many()
+       to avoid the charging code duplication.
+     - memcontrol.c: Added a stub for obj_cgroup_get_many() in the #else section
+       of the #ifdef CONFIG_MEMCG block.
+     - We skip the incompressible page updates in zswap_tree_stores() and
+       obj_cgroup_charge_zswap_many() if the nr_incomp_pages is 0.
+
+  - Patch 8:
+    - Clamp nr_batch_pages to zc->nr_pages - batch_start on each
+      iteration over zc->nr_pages in zswap_compress(). Calculate slen
+      accordingly, before proceeding to use slen for the subsequent crypto()
+      API calls.
+    - In the post-crypto_acomp_compress() !wb_enabled block that checks for
+      negative errors codes in sg->length, cast sg->length to (int) before
+      checking for sg->length <= 0.
+
+3) Gathered high-level metrics (Sys time, throughput) as suggested by Yosry.
+
+
+Changes since v2:
+=================
+
+Resolved v2 code review issues highlighted by Sashiko. Baseline mm-unstable as
+of 10-25-2026, commit a2abad0d7f45.
+
+1) Patch 3:
+  - Re-wrote the fast path conditional to be !acomp_is_async(tfm) instead of
+    !acomp_req_on_stack(req).
+  - Moved the state-flag changes from acomp_save_req() back to
+    acomp_virt_to_sg().
+
+2) Patch 4:
+  - Replaced the ambiguous use of "cra_flags & CRYPTO_ALG_TYPE_ACOMPRESS" with
+    directly checkinf for "cra_type == &crypto_acomp_type" to detect an
+    acomp_alg.
+
+3) Patch 5:
+  - Fixed the off-by-one bitfield width by modifying
+    ZSWAP_MAX_COMPR_LENGTH_SHIFT to 19U and the build time assertion check for
+    BUILD_BUG_ON(ZSWAP_MAX_COMPR_LENGTH_SHIFT <= PAGE_SHIFT)).
+
+4) Patch 6:
+  - Moved the "u8 compr_batch_size" to struct zswap_comp_ctx, which is
+    per-CPU to address the "unsynchronized write to pool->compr_batch_size on
+    CPU hotplug" issue Sashiko highlighted.
+
+5) Patch 7:
+  - The special casing for comp_ret=0 with dlen == PAGE_SIZE (among other
+    end-cases) when writeback is disabled, is replicated in the batched
+    version of zswap_compress() as well.
+
+6) Patch 8:
+  - Added obj_cgroup_charge_zswap_many() to correctly account for MEMCG_ZSWAP*
+    counters with bulk-charging total compressed bytes to zswap.
+  - Resolved zsmalloc() handles leak issue in case of compress batch failures
+    in zswap_update_entries().
+  - Deleted zswap_pool_get().
+
+
+Changes since v1:
+=================
+1) Rebased to mm-unstable as of 10-25-2026, commit a2abad0d7f45.
+
+2) Addressed Herbert's comments on checking for the req->unit_size being equal
+   to the req->slen to identify singleton acomp_reqs and to quickly
+   short-circuit with setting the dst SG list length instead of going through
+   the request chaining flow. Further, the most common code path is the very
+   first check, with the short-circuit, in crypto_acomp_compress().
+   
+3) Addressed Yosry's comments wrt:
+   - struct zswap_entry "length" field build-time assertion to have sufficient
+     bit-fields for the architecture's PAGE_SIZE.
+   - Use kmem_cache_alloc() instead of kmem_cache_alloc_node() in
+     zswap_entry_cache_alloc().
+
+4) Established a reliable and accurate performance validation methodology, based
+   on Yosry's comments.
+
+5) Refactored the sub-components of zswap_store_pages() where each routine
+   processes a batch. The new zswap_account_stores() gets refs, updates
+   statistics and charges cgroup for the batch, rather than for a page at a
+   time. zswap_store_pages() is more readable and maintainable. This batching
+   framework can be immediately useful for implementing more ideas such as SLUB
+   bulk allocation of compressed data, reclaiming a batch of folios from
+   shrink_folio_list(), etc.
+
+
+Changes since [1]:
+==================
+1) Better cacheline placement of struct zswap_pool and struct zswap_entry
+   members for temporal memory access efficiency in zswap store/load hot paths,
+   while minimizing holes.
+
+2) Refactored the core compression batching functionality to a separate
+   __zswap_compress() function, which is called by zswap_compress(), as per
+   Nhat's and Yosry's comments. Hopefully this helps explain the outer "store
+   batching" zswap_compress() vis-a-vis the inner "compress batching"
+   __zswap_compress() distinction.
+
+3) The acomp_ctx is locked once and is passed to the routine that compresses a
+   batch, per the algorithm's batch-size. Similarly, the folio's node id and
+   writeback_enabled status are computed once and passed to the routines that
+   implement the different store functionalities, to save latency by avoid
+   localized recomputes of information that doesn't change.
+
+4) Moved the folio node id being stored in zswap_entry to a separate patch, per
+   Yosry's comment.
+
+5) Addressed the kunmap_local() issue flagged by Jixin He in the
+   IS_ERR_VALUE(handle) error path
+   (https://patchwork.kernel.org/comment/27095925) - thanks!
+
+6) Moved comments inline, per Yosry's suggestions.
+
+
+Thanks,
+Kanchana
+
+
+Kanchana P. Sridhar (9):
+  crypto: acomp - Define a unit_size in struct acomp_req to enable
+    batching. mm: zswap: Set the unit size for zswap to PAGE_SIZE.
+  crypto: acomp - Add bit to indicate segmentation support.
+  crypto: acomp - Add trivial segmentation wrapper.
+  crypto: acomp - Add API to get a compression algorithm's batch-size.
+  mm: zswap: Store the folio's node id in the zswap_entry.
+  mm: zswap: Obtain folio's wb_enabled status once in zswap_store().
+  mm: zswap: Store large folios in batches.
+  mm: zswap: Refactor and optimize zswap_store_pages() batch operations.
+  mm: zswap: Batched zswap_compress() for storing large folios in
+    batches.
+
+ crypto/acompress.c                  |  59 ++-
+ include/crypto/acompress.h          |  66 ++-
+ include/crypto/algapi.h             |   5 +
+ include/crypto/internal/acompress.h |  10 +-
+ include/linux/crypto.h              |   5 +-
+ include/linux/memcontrol.h          |  13 +-
+ mm/memcontrol.c                     |  16 +-
+ mm/zswap.c                          | 664 +++++++++++++++++++++-------
+ 8 files changed, 662 insertions(+), 176 deletions(-)
+
 -- 
-2.54.0
-
+2.39.5
 
