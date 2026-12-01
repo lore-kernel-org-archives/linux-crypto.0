@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796164386;
-	b=ncSKUut1yZU4q1taC+rlVHRAM1VSD/G86t14yVgy8q2SJxwsgWHRKF8Ox2RtkBjloPjh
-	 V65IFtoZXMijnE67+hxmkLWKVKzALXhWZ3Gvdt1BffUl6f5dKmAy8HsTgb1e9EPAPigHS
-	 9qem3PNc43pIRg6X39U+C37Trb/zb7KtiTnD/6DZKrMbg6fiNRv59+n5wBtK1t9+MuIn8
-	 xg/d202enDvV2z5rNe/Lr3zvjJrtFmBmmOo42DIQoFnaOVPbggAp5rLI95GxwNSYyG8en
-	 CBmtAtkAlvgP8nfXmC/JwzPA4nqVwpmYo9VS/bml+vY5d/+8Xp+JOx8fsFRLZewlTIQ==
+	t=1796164388;
+	b=C5dMDVzDy3xtuZTbhBXk3Q5Kk4paKP42Fc7aQI5/40dGmOL9WLE2D/Hr2HK4854xpmKv
+	 RqS5XNRW/TTM6BLZNLGD/ptzSyrFuhQP7zlPivXoIyyU/4n0JVdmrrbc0pQoackTPw0Fm
+	 JC5dyv9FURZfxaimKj+B3SqXu8DDqG/Gf6c9p836jGRt2YvYjYJ31dpMS/kiMVtL5H4yE
+	 mkStW7AhNzOJPB+LZJM1tQyc71u1ubU0zmculoN3nHLuT1D+T7d+vLp/HniIdtZAkcLZ6
+	 siJhKO3J0aeW/h4JQCyfLBJYUPaZA8qc6lCB9fV/7uU0NSerFFpfCfOZgALWPrhgirg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164388;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dNzk52VvT+ieD7HHNJgyt12mlMnxt57ONA25ZqvsUgs=;
-	b=sDmcwjvqw3JBWL7N6yIS9tRHfi3eE7QeQnshhAYBY61v1VqC1nYwR6orsEHX212bmEEG
-	 kffeUfP3ykaM3p2boGVZgXl9qDlaZJynSes7tcKNRQI/9qk6NEaAj7E80ji8rS2MixxNP
-	 2TL9BUG/THJdPc+utWWPaTmpqiJ7PsAT1BUnxVaYDpLP/5KmjH6S6E+uF6YK+HfI+i+FR
-	 McoHmzJaeEdJObJe3TEP1M6/8qPjMC0QzSYaI4SYpS2paQGWAXIO9YafN6mkC3shqWxCT
-	 c6XDmDrChfLDGiOgH6AtJtwZAz9qAXJDysdsIk6KWeHgPYddnP3mg7Xv2bMwyFt39dw==
+	bh=ahIOi1dfAE7AHrCT72E6VLZ8kHcb1pYKy8z7XBhJ3ew=;
+	b=UKaGLZNl9WRpOyu/WZCJWQuMrrfJBmYtKJybJqmegou5kzM/vbA80x42+hegyeV4dAjW
+	 Jco7AjzFnIFbQ2Y71cFoRihZ1O5y/02c42xI8NxF/pAvF+xBbOwXqFrc0f1r6aF3DU2ar
+	 ypQi0+9Ef8+LCGRsCyx6uW3lfecR8Mv0XccVJIXEZlD+qlI/NKov+u5sNEJaiLIBHkqya
+	 Px8JB/a7+nLcw1B+G4GxhB1kvCRk5Gz7T3ZfMWjuNxftpdfCumJwkWcfVAVJ5/+H9qtoB
+	 pv1PSUbCWlxC7HGe2eLwJzxSiLi0Y1EhnSYKvBhSSLF/pmZ47THYRq//i7CAxAsuZ5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dikZnMjI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtWFRk2a;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E027606A32D;
-	Tue,  1 Dec 2026 22:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52CA606A685;
+	Tue,  1 Dec 2026 22:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dikZnMjI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtWFRk2a
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796164386;
-	b=QRxZJpm98H+XT77GmF/hPiv/mArwxx5zT7LX8hO4BX48ZLxsJLH0KPcWtsUD1k///qvk
-	 F0HhyfRCFXzJNNvhhPtI2egC7iinE7pUCsAnJJEsS+Hh3MPTVLvTYAEMGe4XDxPeILRAx
-	 StcZS2FeJcJjJmn82/KokJeVrLbzPUSZrqfjtrPzuABGVUlAu8hTUEbZZA7B9ctA9QN9X
-	 g7mG60E8G0V0/PrXVl+1vsLRn5TAG+hSUCGCssaDRNLTM7ju4YGWGkys9K3AoXlXxhC2c
-	 bOpDkl1m/VIraFTHHDnunTfUzNrHND+tu6eBfjuHwi2ZDiTfrrpAwxegEqsSXHbetfA==
+	t=1796164387;
+	b=mTR0qb0uZsxTCDM0XafsohDrUljbm/FFPT9h1nLtQzNq/Bks6Ng6Zhru2OJKkPEpRrrs
+	 IRVrZloWyW2qe+mRcAIfcyjMzyxUWKuGt+Z5cbsc3st9FEG0avBzlhFQRGOYhl5neXSZF
+	 IGO6d3SukUavg8dK8o41HgkVBoW8/vMGNM0FKMdOhEob/faLAX9TukI8JRngMG9XGJmL7
+	 Lj7JYheZggdW/kfvTFGIpNXH1UGTlbkr6caS/QksNvtdi181UzKGbwXeE+K0h6L0N/lhN
+	 cgE6bIdwpF+aoMpi/bJLkiMN1bWGoO8G+UnUdp8RCGijRsNOnKAE+yuLEhtVIYi583g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796164386;
+	c=relaxed/relaxed; t=1796164387;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dNzk52VvT+ieD7HHNJgyt12mlMnxt57ONA25ZqvsUgs=;
-	b=neU3zERcnFsM57iO5rhtXl0U5NOB2gJP+eYm15FHuENH35b5YIyB1QpZDzQjSZTnv+Uc
-	 mOYi4D344CfMWZx5f3PNxVEiIfRzpK4NVScaiBEZYNuUB9m7j1wO6nl6/F3uRzQgXjWIQ
-	 Obqstdb5yQmOfbb5oIJzJQAqmk+6WVOgzBrhqok3ogK4zqa6AlbBD7HdKWz8xuBlGr6SW
-	 5Ckg1ul5CbS5rc6NplVTIx09Ot89e/pFbwlc2rFUjmzWn70IDnaRfr8uM/HcOv6ltMG9O
-	 EBbrjz3lsTVkgKY8gQ2FAmd5R7bHqAZlxboUHkliIVTlOGjrFRZWlFb8QQJFwth5keg==
+	bh=ahIOi1dfAE7AHrCT72E6VLZ8kHcb1pYKy8z7XBhJ3ew=;
+	b=Pkp/HS/dr4ZXnMyw2ZTbEwZC11N74pS04wxlSCloaX+D2ktR8RNn43qg/Bd4G9ucii6J
+	 xzl8QAFw70CcS4L6dQXsWsjfb91Eor9+Y41GYvDQWHSzNCKZQ4BWWuafnoYOZiSBfoUsC
+	 AyamrmVIhrxQPmz9fy+qWqA3gVGWijfk7ewyEFmkNBLhePSEXGkOXPCNn3q6/lNbW9+cU
+	 c2cgf+Pb+6Z+26tp3tAJ7hQgAi1F5Kuxg69BgjzDEDvNznJs/5XvwH3snRr+U0fuF3zmm
+	 UUPmFofJ/vMlY9M0K/KG0vEL9y0meF9cwa+Yt5C3dw66QedSXYYUu/rZvy9XxI0vncQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 992E81F0089C;
-	Tue,  1 Dec 2026 22:33:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796164386;
-	bh=dNzk52VvT+ieD7HHNJgyt12mlMnxt57ONA25ZqvsUgs=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dikZnMjIdrQjNPiSCP+A1WOr7jHu0l5bO+Ng2fYIA5b2nCUpl4V7DN7zQQ7TqgnTI
-	 slGpfrlY8PJQcEG1mbUNx9wWDIrHmWK1njJb3YshRPpTBcZQXDoqqoaq8XJy3UfBtv
-	 RsrIKGNnlRY2+eNdlYZMFn8Vd9ZpGXcRAUJtxIyFoHXPkdkuRaWOxTO6JYHcYrSAzw
-	 VQB2j4CoTY4twcqp728sG5Q1RRvnVeQmjyeOYr3mh762t+2sM2LWFZ7DE4GGSjecsW
-	 voJc6nsB9bXv1rz1dWLDHcEde2GBicCDNziJd0oYWOtDbrQFWNSF3bBfE0eypjmRdL
-	 s+fThA7oKVcBg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35A074F134;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5FB671F00899;
 	Tue,  1 Dec 2026 22:33:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796164387;
+	bh=ahIOi1dfAE7AHrCT72E6VLZ8kHcb1pYKy8z7XBhJ3ew=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=YtWFRk2aG+IG2foW7p6bYSvUR6gY+kxhNG+16DZsdyuBe0h0JK67NcKOByIslqnZA
+	 DGQxHChTwaOnwOAkqKAWqPLgh09hg5jwL9YaOzFVozzqZag5LhVQtYr/Ey9G7FwFad
+	 /con8TBLIeEcl8R8UPiLD/pL2rii0RFX6mz4sluSh2iWKQFPqGInKWLfsVHmSMA2E6
+	 2/6cihQuB1Gs49CBnnxpXxgYv/taHAz7PdVj8loOOt8SKEDfob8bIKegCgwg7AW8Vk
+	 ED/crxklQGWqXnKQRwCFq7vAQqfTe2IZ4mCD2n2lzk31Bpdwap/0xlY5F3eKYePeYY
+	 1JR3WTYzPX+KA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E21B44F12C;
+	Tue,  1 Dec 2026 22:33:03 +0000 (UTC)
 From: Alex Ousherovitch via B4 Relay <devnull+aousherovitch.rambus.com@kernel.org>
-Date: Tue, 01 Dec 2026 14:32:51 -0800
-Subject: [PATCH v10 5/5] MAINTAINERS: add Rambus CryptoManager Hub (CMH)
+Date: Tue, 01 Dec 2026 14:32:49 -0800
+Subject: [PATCH v10 3/5] crypto: cmh - add key/datastore infrastructure
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-cmh-b4-a-v10-v10-5-400aeae79195@rambus.com>
+Message-Id: <20261201-cmh-b4-a-v10-v10-3-400aeae79195@rambus.com>
 References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
 In-Reply-To: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
 To: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>, 
@@ -98,11 +98,11 @@ Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, 
  Alex Ousherovitch <aousherovitch@rambus.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796164382; l=1310;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796164382; l=13968;
  i=aousherovitch@rambus.com; s=20261026; h=from:subject:message-id;
- bh=Bd9aCgWNbaQADX7NBB116ORW6UoH7r2h1um/oYEgcMw=;
- b=DqFTuS/Vh9GAp/Ywo9hWaQ9xIhHG6fr/mS52Xn+B5FbBx4BS49I2H/zCmx2GErsv5aIjHbxA0
- m1v2TfP92cmAJyklSeu0Wf/dq3h/vW7E+rR4iLcgcEhScEADD5/Sm/Q
+ bh=eLKs+a0iG5Iby1i79sWQiy6SwPq1i8QmfTT9mJabmaQ=;
+ b=AL4pxu7hflTsQHSSvyG0da5rWuHhXWD0qS6rlvnwSOpafq/tXfR+KPema0uvnXQzEWri+vU7f
+ iGO+eaWgn7EBhu/BLllYXeJ4IYXkZlwr1E3E4ofGfixfwSRYXwe3KjX
 X-Developer-Key: i=aousherovitch@rambus.com; a=ed25519;
  pk=ECFtTdQUPAolK+qGZ6v7Xm3sRf7rnM7wxpTeFzbqpmA=
 X-Endpoint-Received: by B4 Relay for aousherovitch@rambus.com/20261026 with
@@ -113,40 +113,370 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ousherovitch <aousherovitch@rambus.com>
 
-Add MAINTAINERS entry for the Rambus CryptoManager Hub (CMH) hardware
-crypto accelerator driver under drivers/crypto/cmh/.
+Add the CMH key and datastore (system object) layer shared by the
+algorithm drivers.  cmh_key.c stages a raw key into a per-transform
+context and DMA-maps it for the lifetime of the transform; cmh_sys.c
+builds the SYS_WRITE datastore command that loads such a key into the
+per-mailbox temporary datastore slot (SYS_REF_TEMP) of a request's VCQ.
+
+The AES driver that follows is the first user.  Builders for the other
+SYS datastore commands are added together with the drivers that use
+them.  No crypto API algorithm is registered by this patch.
 
 Co-developed-by: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>
 Signed-off-by: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>
 Signed-off-by: Alex Ousherovitch <aousherovitch@rambus.com>
 ---
- MAINTAINERS | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/crypto/cmh/Makefile          |   4 +-
+ drivers/crypto/cmh/cmh_key.c         | 149 +++++++++++++++++++++++++++++++++++
+ drivers/crypto/cmh/cmh_sys.c         |  57 ++++++++++++++
+ drivers/crypto/cmh/include/cmh_key.h |  77 ++++++++++++++++++
+ drivers/crypto/cmh/include/cmh_sys.h |  21 +++++
+ 5 files changed, 307 insertions(+), 1 deletion(-)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..0dc921a090ec 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -23305,6 +23305,19 @@ L:	linux-wireless@vger.kernel.org
- S:	Maintained
- F:	drivers/net/wireless/ralink/
+diff --git a/drivers/crypto/cmh/Makefile b/drivers/crypto/cmh/Makefile
+index 742e65e3917e..485247405cb2 100644
+--- a/drivers/crypto/cmh/Makefile
++++ b/drivers/crypto/cmh/Makefile
+@@ -12,7 +12,9 @@ cmh-y := \
+ 	cmh_txn.o \
+ 	cmh_rh.o \
+ 	cmh_dma.o \
+-	cmh_sysfs.o
++	cmh_sysfs.o \
++	cmh_sys.o \
++	cmh_key.o
  
-+RAMBUS CRYPTOMANAGER HUB (CMH) HARDWARE CRYPTO ACCELERATOR
-+M:	Alex Ousherovitch <aousherovitch@rambus.com>
-+M:	Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>
-+R:	Joel Wittenauer <Joel.Wittenauer@cryptography.com>
-+R:	Thi Nguyen <thin@rambus.com>
-+L:	linux-crypto@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/debugfs-driver-cmh
-+F:	Documentation/ABI/testing/sysfs-driver-cmh
-+F:	Documentation/crypto/device_drivers/cmh.rst
-+F:	Documentation/devicetree/bindings/crypto/rambus,cmh-v1030.yaml
-+F:	drivers/crypto/cmh/
+ ccflags-y += -I$(src)/include
+ 
+diff --git a/drivers/crypto/cmh/cmh_key.c b/drivers/crypto/cmh/cmh_key.c
+new file mode 100644
+index 000000000000..b4bfe59f8ebf
+--- /dev/null
++++ b/drivers/crypto/cmh/cmh_key.c
+@@ -0,0 +1,149 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2026 Cryptography Research, Inc. (CRI).
++ * CMH LKM -- Raw key context
++ *
++ * Keys come from the crypto API .setkey() as raw key bytes:
++ *
++ * Raw key:  key bytes -> stored in tfm context ->
++ *   SYS_CMD_WRITE(SYS_REF_TEMP) packed into every crypto VCQ.
++ *   The raw key buffer is DMA-mapped once at setkey time and remains
++ *   mapped until the key is replaced or the transform is destroyed
++ *   (cmh_key_destroy()).
++ *
++ * Raw key DMA lifetime rationale
++ * ------------------------------
++ * Raw keys are DMA-mapped at setkey time and the mapping is reused by
++ * every request until the key is replaced or the transform is
++ * destroyed.  This is a deliberate design choice, consistent with
++ * upstream HW crypto drivers (CAAM, ccree) that also keep the key
++ * buffer DMA-mapped across requests:
++ *
++ *   - The Linux crypto framework expects setkey to prepare the
++ *     transform for repeated encrypt/decrypt calls.  Remapping the
++ *     same key on every request would add DMA API overhead per crypto
++ *     operation with no security benefit.
++ *   - On destroy, kfree_sensitive() scrubs the key buffer and the
++ *     DMA mapping is released, unless the device may still read it
++ *     (see cmh_key_destroy()).
++ *   - The key layer never logs key material.
++ *
++ * Hardware-required behaviors (not driver policy)
++ * ------------------------------------------------
++ * - SYS_REF_TEMP lifetime:  a temporary object lives in a per-mailbox
++ *   area until a command consumes it or the area is reset (a SYS flush,
++ *   MBX_COMMAND_FLUSH, or a failed or aborted VCQ); it is not tied to a
++ *   VCQ.  The driver packs SYS_CMD_WRITE into every VCQ to re-provision
++ *   the raw key for each operation.
++ *
++ * Net-zero temp invariant (driver policy that MUST hold)
++ * ------------------------------------------------------
++ * Each crypto VCQ stages its raw key with SYS_CMD_WRITE(SYS_REF_TEMP) and
++ * consumes it in the SAME VCQ (the core key-load drops it on use), leaving
++ * the mailbox temporary memory unchanged.  A mailbox can also carry
++ * commands that keep temporary objects across VCQs; that memory is a
++ * per-mailbox stack that persists until it is freed (by a SYS flush,
++ * MBX_COMMAND_FLUSH, or a failed or aborted VCQ, on which the eSW clears
++ * it), so an op that left a temp object behind would march toward
++ * exhaustion (SYS_CMD_WRITE to SYS_REF_TEMP then fails) and could shadow
++ * a live object.  Never carry SYS_REF_TEMP across VCQs here.
++ */
 +
- RAMDISK RAM BLOCK DEVICE DRIVER
- M:	Jens Axboe <axboe@kernel.dk>
- S:	Maintained
++#include <linux/kernel.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++
++#include "cmh_key.h"
++#include "cmh_sys.h"
++#include "cmh_txn.h"
++#include "cmh_dma.h"
++#include "cmh_sys_abi.h"
++
++/**
++ * cmh_key_setkey_raw() - Store a raw key in the key context
++ * @ctx: Key context to populate
++ * @key: Pointer to the raw key bytes
++ * @keylen: Length of @key in bytes
++ * @core_id: Logical core ID for SYS_TYPE tagging
++ *
++ * Duplicates the raw key, DMA-maps the copy, and stores the mapping in
++ * @ctx.  Any previously held key is destroyed first.
++ *
++ * The DMA mapping persists until cmh_key_destroy() is called (on a
++ * successful key replacement or from the algorithm .exit_tfm
++ * callback).  This avoids per-request DMA mapping overhead, as other
++ * upstream HW crypto drivers (CAAM, ccree) do by keeping their key
++ * buffer mapped.  The key buffer is freed via kfree_sensitive() on
++ * destroy, unless the device may still read it (see cmh_key_destroy()).
++ *
++ * Return: 0 on success, -EINVAL for an empty or NULL key, -ENOMEM on
++ * allocation or mapping failure.
++ */
++int cmh_key_setkey_raw(struct cmh_key_ctx *ctx, const u8 *key,
++		       u32 keylen, u32 core_id)
++{
++	dma_addr_t dma;
++	u8 *copy;
++
++	if (!keylen || !key)
++		return -EINVAL;
++
++	copy = kmemdup(key, keylen, GFP_KERNEL);
++	if (!copy)
++		return -ENOMEM;
++
++	dma = cmh_dma_map_single(copy, keylen, DMA_TO_DEVICE);
++	if (cmh_dma_map_error(dma)) {
++		kfree_sensitive(copy);
++		return -ENOMEM;
++	}
++
++	/* Clean up any previous key */
++	cmh_key_destroy(ctx);
++
++	ctx->mode = CMH_KEY_RAW;
++	ctx->raw.data = copy;
++	ctx->raw.len = keylen;
++	ctx->raw.dma = dma;
++	ctx->raw.sys_type = SYS_TYPE_SET(SYS_TYPE_FLAG_PT, core_id);
++
++	return 0;
++}
++
++/**
++ * cmh_key_destroy() - Destroy and zero-fill a key context
++ * @ctx: Key context to destroy
++ *
++ * For raw keys, unmaps the DMA buffer and securely frees the key material.
++ * If the device may still be reading memory (cmh_tm_dma_quiescent() is
++ * false: a retired mailbox, or an abandoned synchronous command still on
++ * the device), the key buffer is zeroed and quarantined instead of freed,
++ * since such a VCQ may still reference it.
++ * Resets the key mode to CMH_KEY_NONE.
++ */
++void cmh_key_destroy(struct cmh_key_ctx *ctx)
++{
++	if (ctx->mode == CMH_KEY_RAW && ctx->raw.data) {
++		if (cmh_tm_dma_quiescent()) {
++			cmh_dma_unmap_single(ctx->raw.dma, ctx->raw.len,
++					     DMA_TO_DEVICE);
++			kfree_sensitive(ctx->raw.data);
++		} else {
++			/*
++			 * The device may still read this mapping, so it is not
++			 * freed.  Wiping it first is a CPU write to a buffer
++			 * the device may still own, contrary to the DMA API
++			 * ownership rule, and deliberate: a late device read
++			 * then sees zeros or the old key, and its result lands
++			 * in quarantined memory, while without the wipe the key
++			 * would stay in memory if the quarantine is never
++			 * released.  A SWIOTLB bounce copy is not wiped.
++			 */
++			memzero_explicit(ctx->raw.data, ctx->raw.len);
++			cmh_tm_dma_quarantine_buf(ctx->raw.data, ctx->raw.dma,
++						  ctx->raw.len, DMA_TO_DEVICE);
++		}
++		memzero_explicit(&ctx->raw, sizeof(ctx->raw));
++	}
++	ctx->mode = CMH_KEY_NONE;
++}
+diff --git a/drivers/crypto/cmh/cmh_sys.c b/drivers/crypto/cmh/cmh_sys.c
+new file mode 100644
+index 000000000000..3b402f2b0dbf
+--- /dev/null
++++ b/drivers/crypto/cmh/cmh_sys.c
+@@ -0,0 +1,57 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2026 Cryptography Research, Inc. (CRI).
++ * CMH LKM -- VCQ Command Builders
++ *
++ * VCQ command builders.  Each function populates a single vcq_cmd slot.
++ * Callers assemble complete VCQs by combining header + command(s) +
++ * flush, then submit them through the transaction manager.
++ *
++ * Hardware-required datastore semantics
++ * --------------------------------------
++ * The SYS builders are direct mappings of the eSW firmware SYS core
++ * command set.  The eSW maintains per-mailbox datastore namespaces
++ * with two object classes:
++ *
++ *   SYS_REF_TEMP   -- Temporary objects in a small per-mailbox area.
++ *                      Held until a command consumes them or a SYS
++ *                      flush or mailbox FLUSH resets the area, so they
++ *                      can outlive the VCQ that created them (see
++ *                      cmh_key.c).  Used for raw-key provisioning.
++ *
++ *   Persistent     -- Objects that survive across slots;
++ *                      a grant with no access wipes one, but its space
++ *                      is reclaimed only by a device reset.  Identified
++ *                      by a 64-bit Content ID (CID) and resolved to
++ *                      a per-MBX ref via SYS_CMD_FIND.
++ *
++ * These semantics are hardware requirements, not driver policy.
++ * The per-MBX temp-stack and per-MBX ref namespace are eSW firmware
++ * design constraints that cannot be changed by the kernel driver.
++ */
++
++#include <linux/string.h>
++
++#include "cmh_sys.h"
++
++/**
++ * vcq_add_sys_write() - Build a SYS_WRITE VCQ command
++ * @slot: VCQ command slot to populate
++ * @ref: Datastore object reference handle
++ * @src_dma: DMA address of source data buffer
++ * @wrap_key: Wrapping key reference (0 if none)
++ * @len: Length of data to write in bytes
++ * @sys_type: Datastore object type identifier
++ */
++void vcq_add_sys_write(struct vcq_cmd *slot, u64 ref, u64 src_dma,
++		       u64 wrap_key, u32 len, u32 sys_type)
++{
++	memset(slot, 0, sizeof(*slot));
++	slot->magic = VCQ_CMD_MAGIC;
++	slot->id = VCQ_CMD_ID(CORE_ID_SYS, 0, 1, SYS_CMD_WRITE);
++	slot->hwc.sys.cmd_write.ref = ref;
++	slot->hwc.sys.cmd_write.src = src_dma;
++	slot->hwc.sys.cmd_write.key = wrap_key;
++	slot->hwc.sys.cmd_write.len = len;
++	slot->hwc.sys.cmd_write.type = sys_type;
++}
+diff --git a/drivers/crypto/cmh/include/cmh_key.h b/drivers/crypto/cmh/include/cmh_key.h
+new file mode 100644
+index 000000000000..e711b41754cd
+--- /dev/null
++++ b/drivers/crypto/cmh/include/cmh_key.h
+@@ -0,0 +1,77 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (c) 2026 Cryptography Research, Inc. (CRI).
++ * CMH LKM -- Per-transform key context
++ *
++ * Per-transform key context used by the keyed crypto algorithms.  Stores
++ * raw key bytes supplied via the crypto API .setkey() callback: the key
++ * is DMA-mapped once at setkey time and written to SYS_REF_TEMP in every
++ * VCQ.
++ *
++ * Each keyed algorithm driver embeds a struct cmh_key_ctx in its
++ * per-transform context and calls cmh_key_setkey_raw() from its
++ * .setkey() callback.
++ *
++ * Raw-key atomicity (SYS_REF_TEMP)
++ * ---------------------------------
++ * SYS_CMD_WRITE to SYS_REF_TEMP is packed into the same VCQ as the
++ * algorithm command that uses it (e.g. AES_CMD_INIT).  SYS_REF_TEMP
++ * is per-MBX -- the CMH eSW allocates it in the tail of each mailbox's
++ * own VCQ buffer (mbx_alloc_temp), so concurrent raw-key requests on
++ * different MBXes do not interfere.
++ */
++
++#ifndef CMH_KEY_H
++#define CMH_KEY_H
++
++#include <linux/types.h>
++#include "cmh_config.h"
++#include "cmh_vcq.h"
++
++/* Key context mode */
++enum cmh_key_mode {
++	CMH_KEY_NONE = 0,	/* no key set yet */
++	CMH_KEY_RAW,		/* raw key bytes in memory */
++};
++
++/* Per-transform key context */
++struct cmh_key_ctx {
++	enum cmh_key_mode mode;
++	struct {
++		u8 *data;	/* kmemdup'd raw key bytes */
++		u32 len;	/* key length in bytes */
++		u32 sys_type;	/* SYS_TYPE_SET(flags, core_id) */
++		dma_addr_t dma;	/* pre-mapped DMA addr (DMA_TO_DEVICE) */
++	} raw;
++};
++
++/**
++ * cmh_key_setkey_raw() - Store raw key bytes in the transform context
++ * @ctx: Per-transform key context
++ * @key: Raw key bytes
++ * @keylen: Key length in bytes
++ * @core_id: Target algorithm core (e.g. CORE_ID_AES)
++ *
++ * The key is host-supplied plaintext, so it is tagged SYS_TYPE_FLAG_PT
++ * (readable as plaintext), as the eSW tags its own raw-key writes to
++ * SYS_REF_TEMP; the object is consumed in the VCQ that writes it.  The
++ * actual SYS_CMD_WRITE
++ * to SYS_REF_TEMP is deferred to each encrypt/decrypt VCQ, where it
++ * is packed inline for atomicity.
++ *
++ * Return: 0 on success, -EINVAL for an empty or NULL key, -ENOMEM on
++ * allocation or mapping failure.
++ */
++int cmh_key_setkey_raw(struct cmh_key_ctx *ctx, const u8 *key,
++		       u32 keylen, u32 core_id);
++
++/**
++ * cmh_key_destroy() - Free key resources
++ * @ctx: Per-transform key context
++ *
++ * Zeroises and frees the raw key buffer, or zeroises and quarantines it
++ * if the device may still be reading memory (see cmh_tm_dma_quiescent()).
++ */
++void cmh_key_destroy(struct cmh_key_ctx *ctx);
++
++#endif /* CMH_KEY_H */
+diff --git a/drivers/crypto/cmh/include/cmh_sys.h b/drivers/crypto/cmh/include/cmh_sys.h
+new file mode 100644
+index 000000000000..cb08607fc386
+--- /dev/null
++++ b/drivers/crypto/cmh/include/cmh_sys.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (c) 2026 Cryptography Research, Inc. (CRI).
++ * CMH LKM -- VCQ Command Builders
++ *
++ * VCQ command builders.  Each builder populates one vcq_cmd slot with
++ * the appropriate magic, command ID, and payload.
++ *
++ * Callers combine these with vcq_set_header() + vcq_add_flush()
++ * and submit them through the transaction manager.
++ */
++
++#ifndef CMH_SYS_H
++#define CMH_SYS_H
++
++#include "cmh_vcq.h"
++
++void vcq_add_sys_write(struct vcq_cmd *slot, u64 ref, u64 src_dma,
++		       u64 wrap_key, u32 len, u32 sys_type);
++
++#endif /* CMH_SYS_H */
 
 -- 
 2.43.7
