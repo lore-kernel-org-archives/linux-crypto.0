@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796150860;
-	b=ZO0CSItwtb63AH2mwMo+gMsBFNd+xbsIS8Lhwr9J191yogvu2Zp45CFjvxWvp0eQxEuf
-	 y+CihQAC3cRsWiukjWHVWjzmMfppyVwel/8rPvx/6hQDEbuc6HuU1ienGvfHDM8ba+Hw7
-	 AUV7+13PfnCW4tjl1sKOoXxqZCcGZ+Dxs44U/ebYe4IWJU4l1aJHZwiJ6bQiMPoEC0Gqj
-	 5pSNpJg9pS2/F+d37VaU/WcEFnSwKrErS3t+dBfxr4CoOoPBen2AGmMBIdJbzPXFfPBJU
-	 GAgDiU8zv4ZcD1AeSVvTRNyA5ac89jvqwoUmxKqqAj17bVihNXst9ur3J0I1eLCJ50A==
+	t=1796151143;
+	b=du340weg02okDRC6rMctBwokJSUUSi2I6lI/6IJbm4QzAgPNjnNctFE8iRNSnOaIRCWJ
+	 XHYR5DrN/GjE/DEnYJh1S34Je7GoY2Stxc+g5Dukrnxx+tL8cLlFhpfZdnNsU5yEvGfaW
+	 mtbaa+GRA2+hSaMn9CcSqQUz5zSqNzgv3oDnmli5+uc+e2XilbJquimY/ANG8X9YXJHYZ
+	 2iYnGApvV8Lvk4167QzKq7C3F+XKpICnd+1A2Thish2I5uP+7jGdVkwakJdIKQasx3m1v
+	 V9M0T8YaRW6ND5qqbfdASrM+oHwt02hX5htyNek3DhdZqdn0qrOcTF0eBLuWkDrrfyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796150860;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=rvAJSWZBRIpDnrUn21f9q5R1/mJ1G7psaYPQgc68uqs=;
-	b=ebLZybCRE5OiLqF8ANmiUZ91OZwxybJCoKMALZqIw3BO/+f1UqoTQNcc1u0Zp0pgr6/r
-	 imSubK3rdsZm4+jkL+C70U8R2PCJ4VXVk/1kFmRG5Iw9DLMhj8sL6EcM+iUuPDtlspz0f
-	 v3xyRJXI20I9l4YjdiCrTcNEXpiZm+hIbLV/a7E+XVBl2kNSC2zuo6V38X/NTR64NrbOg
-	 0O+7X+9MMiLoUBG/+zHYIFJ1Sy/1BeJgsIRdSy+pNBcQ3QoFzUlqGzlj2Lv+z+XrbrVvz
-	 GZ31vVitUtReBaDCsUfWst7PXizoCNXOKFo5wj/3vJ66qJX1GBPvQo8IMFsba3sSmRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151143;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=iMzjdARZOR39vgEQAsIBvWr1jY0hHJ00DuCWAiUE3ho=;
+	b=RCgvcQx4ROLVMCjO6I/6CDXS9rAvOPGA9LtQXufFBxVWlvk0nYcETbDfHJ/PGcaZCspi
+	 YehPpDTb9jwThff8l2EltVbobyQucZF6ZSPXy+EvItYuC+YdacusTDMCkM/U12hpf+vPS
+	 yeyDljv0WjWgLjyFQIOzxh7c+8Mff7W4rzgcgFDhqupaw8uST1UGR7lOES1z07SHJIK46
+	 HY2YxmFbIgfdbtBnhaxC3aRPdvwipvQE/JzW0Rl/QtUkNg+UUzL3qT0wneTaK4CeUjyVu
+	 1UOr3sBiGHzDhvdc/SD0FZWZduogOlxzBDRUDzveZhK9/3zhTlopVtNMxYKZvDaezlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=biBDewrh;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCAE6Bds;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7004606A32E
-	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 18:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7004606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42A3606A31A
+	for <linux-crypto@vger.kernel.org>; Tue,  1 Dec 2026 18:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=biBDewrh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796150860;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rvAJSWZBRIpDnrUn21f9q5R1/mJ1G7psaYPQgc68uqs=;
-	b=biBDewrhd7go1yAXLElscr3vR5fLQYPD5Jvg8k01RtZ34hAbH4NOYTL/AMCJ0eLKqbXoRC
-	u1jrKvwNZRshLqEAGotGM8ckhMEqRbi17HtvlGWD10KzqyelNkSLJa4iJFOKo9c0Z50Xq9
-	LOkW4w+Po19E0iSPWb9aBShQQFysXBo=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-440-Bv7dV_wxPue6R4yaRlUsUg-1; Tue,
- 1 Dec 2026 18:47:36 +0000
-X-MC-Unique: Bv7dV_wxPue6R4yaRlUsUg-1
-X-Mimecast-MFC-AGG-ID: Bv7dV_wxPue6R4yaRlUsUg_1796150855
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 50B4919775A1;
-	Tue,  1 Dec 2026 18:47:35 +0000 (UTC)
-Received: from thuth-p1g4.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9D7801955E72;
-	Tue,  1 Dec 2026 18:47:33 +0000 (UTC)
-From: Thomas Huth <thuth@redhat.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Biggers <ebiggers@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/4] crypto: Add back the lost FIPS key length check to the hmac(sha512) algorithm
-Date: Tue,  1 Dec 2026 19:47:22 +0100
-Message-ID: <20261201184722.887139-5-thuth@redhat.com>
-In-Reply-To: <20261201184722.887139-1-thuth@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCAE6Bds
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755E91F000C1;
+	Tue,  1 Dec 2026 18:52:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796151143;
+	bh=iMzjdARZOR39vgEQAsIBvWr1jY0hHJ00DuCWAiUE3ho=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kCAE6BdsllPnKZ6DIwhgNVgS0Zppllk38y0xbcgzsfrrMmuY4u+j0PIqJ3CoTCKTv
+	 /KquEVBf55uJAmDnLFBwpyEeX+fblv6H6RIbeHJ20M6yZTc0EHGy+ijCRODQ6CVduo
+	 DY2Qn3PPijJKqBnLlN8oObLrDuRkxLb5x1szLwYFVCJ8Wx9cdhw1k0WNG7I5EqEsmI
+	 t3vdnE8+KMe0sUniVsJupU7FyuF+g60NLNPj8t4QFYVgrZKjgHd5nwk8ee7OTYOJsk
+	 xpCd9TxyuHvonjr5mrCuaHsQ0eZlZtnta+3G0lWzIGgQB4uRAZlc3/005BRHom+lNO
+	 P95jN5keEpHuA==
+Message-ID: <sashiko-outbox-244002@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/4] crypto: Add a wrapper function for checking the
+ HMAC key length in FIPS mode
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Thomas Huth" <thuth@redhat.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, "Eric Biggers" <ebiggers@kernel.org>
+In-Reply-To: <20261201184722.887139-2-thuth@redhat.com>
 References: <20261201184722.887139-1-thuth@redhat.com>
+ <20261201184722.887139-2-thuth@redhat.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 18:52:23 +0000
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -79,54 +60,49 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
-keys with less than 112 bits in FIPS-compliance mode. However, this
-check got lost when the hmac(sha512) algorithm was implemented via
-libcrypto. Thus add the key length check to the crypto/sh512.c file,
-too, to be compliant again with the FIPS requirements.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] crypto: hmac - use fips_hmac_keylen_disallowed() in
+  hmac_setkey()
+--
 
-Fixes: 469acaa12502e ("crypto: sha512 - Replace sha512_generic with wrapper around SHA-512 library")
-Signed-off-by: Thomas Huth <thuth@redhat.com>
----
- crypto/sha512.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+commit 4ffb5320ef4c37faa3b0412bbad1381631271b73
+Author: Thomas Huth <thuth@redhat.com>
 
-diff --git a/crypto/sha512.c b/crypto/sha512.c
-index d320fe53913fa..4551f4bd31830 100644
---- a/crypto/sha512.c
-+++ b/crypto/sha512.c
-@@ -9,6 +9,7 @@
-  */
- #include <crypto/internal/hash.h>
- #include <crypto/sha2.h>
-+#include <linux/fips.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- 
-@@ -193,6 +194,9 @@ static int crypto_sha512_import_core(struct shash_desc *desc, const void *in)
- static int crypto_hmac_sha384_setkey(struct crypto_shash *tfm,
- 				     const u8 *raw_key, unsigned int keylen)
- {
-+	if (fips_hmac_keylen_disallowed(keylen))
-+		return -EINVAL;
-+
- 	hmac_sha384_preparekey(HMAC_SHA384_KEY(tfm), raw_key, keylen);
- 	return 0;
- }
-@@ -260,6 +264,9 @@ static int crypto_hmac_sha384_import_core(struct shash_desc *desc,
- static int crypto_hmac_sha512_setkey(struct crypto_shash *tfm,
- 				     const u8 *raw_key, unsigned int keylen)
- {
-+	if (fips_hmac_keylen_disallowed(keylen))
-+		return -EINVAL;
-+
- 	hmac_sha512_preparekey(HMAC_SHA512_KEY(tfm), raw_key, keylen);
- 	return 0;
- }
--- 
-2.56.1
+crypto: Add a wrapper function for checking the HMAC key length in FIPS mode
 
+This commit introduces a fips_hmac_keylen_disallowed() helper in
+include/linux/fips.h and converts hmac_setkey_ahash() in crypto/hmac.c
+to use it.
+
+> diff --git a/crypto/hmac.c b/crypto/hmac.c
+> index 807e08b252c55..53ed48deb4b5a 100644
+> --- a/crypto/hmac.c
+> +++ b/crypto/hmac.c
+> @@ -246,7 +246,7 @@ static int hmac_setkey_ahash(struct crypto_ahash *par=
+ent,
+>  	u8 *ipad =3D &tctx->pads[0];
+>  	int err, i;
+> =20
+> -	if (fips_enabled && (keylen < 112 / 8))
+> +	if (fips_hmac_keylen_disallowed(keylen))
+>  		return -EINVAL;
+
+[Severity: Low]
+Should hmac_setkey() in this file also use fips_hmac_keylen_disallowed()?
+
+crypto/hmac.c:hmac_setkey() {
+    ...
+	if (fips_enabled && (keylen < 112 / 8))
+		return -EINVAL;
+    ...
+}
+
+Leaving the shash path open-coded means the shash and ahash HMAC
+setkey callbacks will diverge if fips_hmac_keylen_disallowed() is
+updated in the future.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201184722.8871=
+39-1-thuth@redhat.com?part=3D1
