@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206045;
-	b=EmfAuaDtZMXcRL4oqsUamNHvrWsF27ChNv1WJgDnx2ycZ8VamhyUKgY/5UwNqCD+we1Y
-	 pQHNz90Mpb/gx+NjAXJTaBdhutTGRZXci9nG694PyK1USRXm/MvwYIJKVa/d/cXaD1fIg
-	 dmhxMm4JeoyXCukG5Hlcr1W1ei+EgIpCIpjdPR85NV1kKbP5SeJ2ru441l1aat3UXpuOY
-	 PqFKyKS49xdwdKfQ0yVYE20TP0U5Vh/hIcwvMNup82yLulQLfRSPH4bPQF11okZ4eYiY7
-	 4cnBkNmQ0KXhxV9YnfTScO47C4QyZ9NIqhwmH4f8gldsb36qN6rrYz1GuUaZ4T3GqPg==
+	t=1796206047;
+	b=QRTnDH62EPvGg9RPnnWmL/1snyirbbucD5XLHATij4z/CxVaUj1JvEQW4VI54uocto1z
+	 hp4UHPfckcmS5oVYrEelpAcLzQpjq4ISgiiQ2ZyuhhZ6prqcumvsR+kOYgPHPNIrQaxKJ
+	 aLQWo/3GAZaW4aa2lx/LOAYVtEBTjyWP+YG58hefCBGEBB7npgF3oICLfI+YbZIt43Ibb
+	 sIiAsY/u8hM2PchIJ7bEhhLFrSNQNURmUSDmpQ9fKu2y5+Qf6Huc3nJb8Mtwt1p9oc28E
+	 l1xEAq38ZKIQ0wJ9ETFYhY7/Vu0Q8Qi3MRAbn2hcDdgw+DmVDCc9hzmjC4LIxzSZouA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206047;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
-	b=vbKgsJHQqwTqQIErpsjtgH4wtwtuTc9GAUu6ZzV83AV6sXt1jdwR7ZOLPfBpmtX0kLAN
-	 d3ImARzKdjeBZ72Wujq0LNU8rQCYnOWDPotP1GmwYIJnqmOC6Zl2dxU5/YYYwAHf0Mo0t
-	 qO/e8XALtNGSZ9d2H8+mwKGaWZtk4zqb6+BSTGXFxKfTAollLjRaOAWFeA1tUDIThFLrW
-	 JBWjHe6x7XlSQvsNLtkBQbVm4qM8H9Ssd7+y9/r6TwF0u6+WpnNNnIBc7yWFSt8YdATxb
-	 RKS/QDdQMAe8yMMnbvk0L2rA7zJgNZmds9GskkBl03YxsaUYYqh2ymUGfx+LfW5tPfA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+	b=eNvTSl+AEYipkshV0E/hbBh3Tuj1Sajepo9S0wzgC6sZbF7fCR4n/nbhmiBZFSHZh9Rp
+	 MSy8f6q+PAX2N0knJ7ftS5pMAqR7l2rbxCItU7Lg4dHkeTFG1Hnk56npjBvF0n/h0FWEw
+	 7HAAMVovnO9/g/BpB5bzYgkOkqpnCeR5k6BG6jFBQXsVkERxYPhSoqBIV+B98JFg0pt3E
+	 /KcH7doGUD9gakmkb7Ks+42dbhC+6r6fC6MFT8j0n4D+tJqpovyZQIlmArBXPGIChJOHn
+	 5aLioPAkl8k2kz+Hy7RsS/4XlHQihn8kn2NwgyMZ5GGX9q42vzQtpKNCZYZim/u4Vuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1rKMoXC;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+rtnOpO;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B158606A32C
-	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 10:07:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B158606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6DD606A33A
+	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 10:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6DD606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1rKMoXC
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e47347279so7857614f8f.1
-        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 02:07:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+rtnOpO
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c40e30c26a4so2379862666b.0
+        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 02:07:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206043; x=1796810843; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
-        b=P1rKMoXCiv+fR2dzdtypEAVIgEWTc4cpV0LeiJIEFli4TqAqRl+dG4VKbBChtu8gPg
-         vYAXvrRxGfLGmt6YwdTNth2B4fP+SiXjnNiDi0VWUjiz0BBa0beD+JWmBaDVrBOTBBhK
-         SjN3gAe5Aig3s92qwyPjZoPobO17pU+q+FTZluDxLlz6PdpEHsfMUk4p31HUz77uHbbJ
-         dbrkboMxsnIx8qBnTY6nyQ0V8GHN717MeCEy6CS379oL7P9Lhp8dElR1IUn+TAdUfGBu
-         gKyzlOjCyHNOkKkyfwebvGjej+zPPoGgrsqjv6q9XYV4RFIhAIFjeOlN9CrHXt474yEu
-         PFZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206043; x=1796810843;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796206045; x=1796810845; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
-        b=z7o626Qms9he0XR26WymF1w0H2N+WrS+yJ1uIQDQsE5mK6TUCrUtLU7+10aOBkq148
-         CYt0a5emeZM85eTGlUDNHsNSeIYw7nt3w0jAEE/Sw0sczS1M6yFM6i5AN/whnENgSc7K
-         byHDQZ8pSTu3mmFpMq9CwHNpJNB1QBKljQRd/k8NZhuI9ptlh6Pmy8yo1DjbtBDVh709
-         wozrEvXHMEmq8K5L46RKZFv0hg7lSys/Oin6lliv5TydbFsqC1PoPjQuTvpNrmi1jWsN
-         N0wKmul/yZhG4X1z77cdhFABIaeVHEslLH/HnihjbgT5mpV9FSrdKIfBt5U2sUwd76rl
-         iKRA==
-X-Gm-Message-State: APuU4Z9m93IHxfj/HDPnjnOjkdGeceoNa+wH5MRTjKS3lZFAGmPDxQz/
-	OSTp6A+/naz/28SDADCDokbhWSDwgKcfiqtYwZWZNkd5YeZwU02tWwn4
-X-Gm-Gg: AZFdTZej+uBxII84aGnb9Kfdke36Cm6oHAflQz7bJR0sAKDQy5aMAzckfCtUSsmC1uZ
-	tfIzcd2N8rFYgPbWdTCk4M9EB11rJBt1FMUrNvYn3wqxHRgPDjor/uiL4yoGkK3M3NXSpmY7vS3
-	XMS5MbJ0zFfexLJT2DPR42MdeMMMRsPoWQcMQZ1iZ5onTVvZlb7lGGUGweJ9ekd6ulofHeVFQOx
-	6Wx+CgfCSfftOWm7M+19qPSGF5yikVaR8CMvldYFodRhFxKH+5h2gb/iHzDR4JIpPD00EqsoQHJ
-	PQ2qU52rCIYapNXEy+MASVzZRGmfhhWXsvqhb4ySRU9X1PpmmW5qgfnzV5lcsH9Q3S6jxPGZZF1
-	eE7OjeZ5nB0Be3ppWx8xLC+PUCmrayfIj7VAduM+4UcCyBRGjqvbrTCWJBbVQOt6+pL4HNZ5gtN
-	tcTyTwr83yfDdEwC2v0b8h8vd1GWD5ZHq8aSpF2HeXCXPVlOoC9NM3ujOQ8JkYvAFNBhXIBvRya
-	EEC5REhSJPG19il68QQER+PgqBys2psVMeMBIT/oPxfAaWWRlhkw1yEmYeTchdk2R3jFK2EofX2
-	uU4bJ2FYx1rQliZOtGnrFfR/gVgsgcRVFfblVRem4brEYBK0Jafk0sRpfTq+feHLhZI=
-X-Received: by 2002:a05:6000:4008:b0:4b6:8c1:bc3d with SMTP id ffacd0b85a97d-4b608c1bc69mr52667220f8f.57.1796206043409;
-        Wed, 02 Dec 2026 02:07:23 -0800 (PST)
+        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+        b=X+rtnOpOGstzqZA1WzxCWkSJ340hjcm1b4zoIUMXHpU76NQy8qoHBMMDIt5L6sIeBU
+         BIdTvqoNLNUhxao/60e/QZ7OFk4WpWV7cAAuI158pFQRhjIe4npNjjd/fo0KVYOstdir
+         qQMuSOqTgKH3gm0XBxXzgPH2U+HM1t7rZ46Q/kP1khY1itoIjPPjySqKsNjV9/HrkPMJ
+         6jgnunb6d06JQ18ZsSqu7spJG/w0ntjcFDPXWlvBgynuCnb4tS5EmQsXtqiNLw9oLw6F
+         Q8+WFiUKoGj0uM2pLkvGBoLNird65LhFCBQVT9PMBPJIbKZu62CcDalgEJ56MdC9I/Dj
+         IIBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206045; x=1796810845;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
+        b=L57RxY9mtCYefiVX3xLae3TuEYYZSITceKwwghKszB2Z2ySggsoNOgoBd6sVZn4GCG
+         R37MFrP9bZAmnCrP+k2UeQKR6qd+YeA3UhAHDpOpX3sBJxzDqsw5H0hY1CUv1CG4D7uj
+         uB8NCwaWD1/LG6JNnQ2afpIG5+1zlH19hHvX3DHUsodiZ4uXMTVyoaGeG/NoU3fPlmfo
+         DJ7rSjxpGJwRAu37KHPStEgVAJjTRWLu3dBqKongelCIfxc9ibp5177n1/nQF/4qkHQi
+         fK8biRnhW2XHQvWca8Yvwft3djQpCopzffDbvywmY1dR4kCM/ZWDFopy+0JxWA9g0b/f
+         4xsw==
+X-Gm-Message-State: APuU4Z+jZBu+/hrCDFGrlfGPWggHqBJ9r4VyetN7RXRt6aAZ8ZFHj+9K
+	O6WfApt5bIIe3TzDs1j69HivX5tQeHI1qS4lXpDiqNfxmFO9CrLRXnd1
+X-Gm-Gg: AZFdTZe0eDj5Zz/LdMJWpsEdkdxFlZGNUUrzeOYVNlryOIMkfJy+WC4nwx4MbQ0bNdW
+	4XyuJXdbZXyF6vG41yNoErQRI2TE89HajHvE4hrX6CPn7nk2g2K6B5niMZtwkOnCrPfHR6RFYnk
+	40KRtetsSXM2AeBYvkQtSFwdcPdZ5zAEHv6ya9TLlAcHpE6t1Ys7hnKMFAPnWDsbn9wZBvr6v1f
+	Ok9oXvK9kcZjYpqHRCAgaeb3M3CI2PGejlLke5Mx+wGV5GrYCDkamJNlYAFWTaqqIPxuoKqmlYv
+	fm1uf2YTYCmVD9fHK5D8UwpksbbzqNP5QjNuLCFSJ+UDq4rYQex+9Tm/DC99tb7dJjR37LdQv5u
+	JNHv2ggQYEonz1y+QfyFC+LX7QL1c7vECDaNshFr/rT8pWlwhUFu84tr59zU+S9iApsS8BhJfj2
+	o0C1vB5hgBeoob3T/dqDxqiPMSB1m7VaMac/Ep4DVCwvgwuZSI6PCRxZvVIs3PKrXnuviVzdpR6
+	IMnUGs2neqk6tTUD+cT8PzrAi7Y7M55k/kCuUDYqPZj7iZKcxIPkrJATm9EWrqKcj6AzdfFZOlu
+	wV/EaqG9m+D/zTNwqRzLUlAbB9+7FHl+/Z3RDmCk3xnPNKanSkhyAKo89QG/XwLnVx4=
+X-Received: by 2002:a17:907:7b8c:b0:c42:4557:4532 with SMTP id a640c23a62f3a-c51317e487bmr3186028466b.5.1796206045011;
+        Wed, 02 Dec 2026 02:07:25 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:22 -0800 (PST)
+        Wed, 02 Dec 2026 02:07:24 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -91,11 +93,14 @@ Cc: linux-crypto@vger.kernel.org,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
+	Alexey Romanov <romanov.alexey2000@gmail.com>,
 	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 00/35] crypto: amlogic: add support for G12/AXG/A1/S4 and misc fixes
-Date: Wed,  2 Dec 2026 11:06:39 +0100
-Message-ID: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 01/35] dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt lines
+Date: Wed,  2 Dec 2026 11:06:40 +0100
+Message-ID: <20261202100714.115460-2-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -107,128 +112,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is v15 of the Amlogic crypto driver series originally posted by
-Alexey Romanov.  It rebases the series onto linux-next (next-20261123) and
-adds, on top of the original patches, the fixes required for the current
-tree and the corrections raised during review.
+From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-This version is sent as its own thread, as requested.
+GXL and newer SoC's uses the DMA engine (not blkmv) for crypto HW.
+Crypto HW doesn't actually use the blkmv clk. At RTL level, crypto
+engine is hard-wired to a clk81 (CLKID_CLK81). Drop clock-names
+field from schema: name "blkmv" is invalid and "clk81" is confusing
+and sounds like something global.
 
-The original 22 patches by Alexey Romanov are kept untouched (authorship is
-preserved); I only appended my own Signed-off-by trailer, so the DCO is
-complete now.
+Also, GXL crypto IP isn't connected to the second interrupt line.
+This binding is useless, there are no users of this line.
+We must remove it from dt-bindings.
 
-On top of them:
+Fixes: 7f7d115dfb51 ("dt-bindings: crypto: Add DT bindings documentation for amlogic-crypto")
+Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
+---
+ .../devicetree/bindings/crypto/amlogic,gxl-crypto.yaml | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-  - the fixes that landed in the driver since v12 are preserved (IRQ
-    handler return value and fallthrough, devm clock management, DMA SG
-    unmap on the cipher error path, probe cleanup, devm_kmalloc_obj
-    conversion);
-  - three patches add what is needed for the current code (drop
-    CRYPTO_ALG_ALLOCATES_MEMORY so dm-crypt can select the hardware engine,
-    the ahash ->digest one-shot path, and a small cleanup);
-  - the review fixes: probe/registration error paths, key/IV descriptor
-    sizing and CBC IV reload, the redundant A1 platform data, the A1/S4
-    crypto clock, hasher request completion and DMA context, algorithm
-    pointer cleanup on unregister, per-flow completion init before the IRQ,
-    a per-request key/IV buffer, and keeping the bus clock enabled.
-
-Changes in v15:
-  - add my Signed-off-by to every patch carried from Alexey (DCO);
-  - drop the "keep standard property order" binding patch: clocks may stay
-    after interrupts;
-  - sent as a new thread (not attached to v13/v14);
-  - hasher: return 0 after finalizing the request (the crypto engine also
-    completes it on a negative return, causing a double completion), use
-    ahash_request_ctx_dma(), always unmap the partial buffer, and guard a
-    NULL request scatterlist;
-  - core: clear algs[i].mc on unregister, initialize the per-flow
-    completion before requesting its IRQ, and get/enable the device tree
-    bus clock;
-  - cipher: size the key/IV setup descriptors from the actual key/IV
-    length (fixing an out-of-bounds DMA read in ECB mode on GXL/AXG),
-    reload the CBC IV on every hardware kick (fixing multi-batch CBC),
-    keep the DMA-mapped key/IV buffer per request (removing a race between
-    concurrent requests on the same transform), zero the unused tail of the
-    per-tfm key buffer on re-key and make meson_handle_cipher_request()
-    static.
-
-Tested on Khadas VIM3 (A311D / G12B), booted with a linux-next kernel
-built from this series:
-  - the crypto self-tests (known-answer tests) pass for ecb/cbc(aes) and
-    sha1/224/256;
-  - dm-crypt with aes-cbc-plain runs on top of cbc-aes-gxl and the
-    driver's request counter accounts for the I/O;
-  - the hardware hasher matches a software SHA-256 for both the one-shot
-    and the streaming (init/update/final) paths, including a >8 MiB
-    multi-batch CBC request.
-
-A note on the automated review reports against v13/v14 (Sashiko):
-  - the claim that ctx.keyiv.len does not cover the CBC IV is not correct
-    for this series: for CBC, ctx.keyiv.len is extended to
-    AES_MAX_KEY_SIZE + ivsize before the buffer is mapped;
-  - the sg_virt()/sg_dma_len() coalescing concern does not apply on these
-    SoCs: there is no IOMMU, dma_map_sg() keeps the scatterlist entries and
-    the DMA segments 1:1, and the key/IV buffer is separate request memory.
-
-Thanks,
-Jose
-
-Alexey Romanov (22):
-  dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt
-    lines
-  dt-bindings: crypto: amlogic,gxl-crypto: support new SoC's
-  crypto: amlogic - Don't hardcode IRQ count
-  crypto: amlogic - Add platform data
-  crypto: amlogic - Remove clock input
-  crypto: amlogic - Add MMIO helpers
-  crypto: amlogic - Move get_engine_number()
-  crypto: amlogic - Drop status field from meson_flow
-  crypto: amlogic - Move algs definition and cipher API to cipher.c
-  crypto: amlogic - Cleanup defines
-  crypto: amlogic - Process more than MAXDESCS descriptors
-  crypto: amlogic - Avoid kzalloc in engine thread
-  crypto: amlogic - Introduce hasher
-  crypto: amlogic - Use fallback for 192-bit keys
-  crypto: amlogic - Add support for G12-series
-  crypto: amlogic - Add support for AXG-series
-  crypto: amlogic - Add support for A1-series
-  arm64: dts: amlogic: gxl: correct crypto node definition
-  arm64: dts: amlogic: a1: add crypto node
-  arm64: dts: amlogic: s4: add crypto node
-  arm64: dts: amlogic: g12: add crypto node
-  arm64: dts: amlogic: axg: add crypto node
-
-Jose Nieto (13):
-  crypto: amlogic: g12: drop CRYPTO_ALG_ALLOCATES_MEMORY
-  crypto: amlogic: hasher: add one-shot digest path
-  crypto: amlogic: drop unused field and stale includes
-  crypto: amlogic: fix probe and algorithm registration error paths
-  crypto: amlogic: fix setup descriptor lengths and CBC IV reload
-  crypto: amlogic: drop redundant A1 platform data
-  arm64: dts: amlogic: use the system clock for A1/S4 crypto
-  crypto: amlogic: fix hasher request completion and DMA context
-  crypto: amlogic: clear algorithm pointers on unregister
-  crypto: amlogic: minor cipher cleanups
-  crypto: amlogic: initialize flow completion before requesting IRQ
-  crypto: amlogic: keep the cipher key/IV buffer per request
-  crypto: amlogic: keep the bus clock enabled
-
- .../bindings/crypto/amlogic,gxl-crypto.yaml   |  32 +-
- arch/arm64/boot/dts/amlogic/meson-a1.dtsi     |   8 +
- arch/arm64/boot/dts/amlogic/meson-axg.dtsi    |   7 +
- .../boot/dts/amlogic/meson-g12-common.dtsi    |   7 +
- arch/arm64/boot/dts/amlogic/meson-gxl.dtsi    |   6 +-
- arch/arm64/boot/dts/amlogic/meson-s4.dtsi     |   7 +
- drivers/crypto/amlogic/Makefile               |   2 +-
- drivers/crypto/amlogic/amlogic-gxl-cipher.c   | 621 ++++++++++++------
- drivers/crypto/amlogic/amlogic-gxl-core.c     | 274 ++++----
- drivers/crypto/amlogic/amlogic-gxl-hasher.c   | 512 +++++++++++++++
- drivers/crypto/amlogic/amlogic-gxl.h          | 121 +++-
- 11 files changed, 1224 insertions(+), 373 deletions(-)
- create mode 100644 drivers/crypto/amlogic/amlogic-gxl-hasher.c
-
-base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+diff --git a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+index 948e11ebe4ee..fdc39797a2a9 100644
+--- a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
++++ b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
+@@ -20,20 +20,15 @@ properties:
+   interrupts:
+     items:
+       - description: Interrupt for flow 0
+-      - description: Interrupt for flow 1
+ 
+   clocks:
+     maxItems: 1
+ 
+-  clock-names:
+-    const: blkmv
+-
+ required:
+   - compatible
+   - reg
+   - interrupts
+   - clocks
+-  - clock-names
+ 
+ additionalProperties: false
+ 
+@@ -46,7 +41,6 @@ examples:
+     crypto: crypto-engine@c883e000 {
+         compatible = "amlogic,gxl-crypto";
+         reg = <0xc883e000 0x36>;
+-        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 189 IRQ_TYPE_EDGE_RISING>;
+-        clocks = <&clkc CLKID_BLKMV>;
+-        clock-names = "blkmv";
++        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>;
++        clocks = <&clkc CLKID_CLK81>;
+     };
 -- 
 2.47.3
 
