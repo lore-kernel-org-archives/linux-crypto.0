@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796189917;
-	b=TPHPA8bsPEL2aWDe30xCm5sgi8iyrkCtSr6QJxXCkHGOqf48kMlu1/HIpZxA/QRK8tpl
-	 h9wH8cKM0PZhQQeG7Mhc5+OZiiFkXqtpLJpiD8fG3LW8vZO2G7tWyYRRZKaQ8yhn4oCJE
-	 jWN4ITOw6Z10q9jY2on5YKlfWpbNoSQ8+BBml7XeMSCWNCdHHbDvFBOSQk2n4a+6WL372
-	 GpOhZ4vWGlhH5KtD+244qgf8LnNWqtjAyChuUI+1ABzem1azpCYxmYH7YreXrCWevrITv
-	 U8d59imW33l7nM79MsX1Dbi/Bcolxnx5DMN3nXMC/HNIzDp1kd2luCbgvVYMnyrTFaw==
+	b=nPId0Nvkg/pvsCVVKwRZObcsR/BO3Bj78cQPywU4gtrmUBpoRz772e/qiy1msBlVVZSF
+	 rQfOb3QTt5WrbbKgMOUSu+HCgCKjGhGTtTzQ6c8NKFldjzK8J/lyn/XtKGppdBfiomPla
+	 Z7Yg7BJ3vs+zCQCeYQA0p8m+1BvQRj+UuTArKDkYPWnqHzhwmavFe6aJtGndxBNSRsaVb
+	 NZUf8zs9NLVsbltKjeF3UeaqtMyPXSKxkXoq1Gz9wSQG1RyG2effZuDVdJ+bBBz/uPCjA
+	 qDCfhfgc4sjVDdlRWp/SjUdqz/GU9vks3NjHRyVy3lTLa8YST+qF5r+lCD/U/3DSbxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796189917;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cSHPBYnZNG2wfYUsD5K645Llu7zQ6V4Im7ATSnnhjBA=;
-	b=vgKBykb1sU46OWDHC4EZW2jEPl/2z/3X8GnnOsoHrp0Fx2rGpdjdJZRsx3dK63J3xZIY
-	 Ff3WLC/7E1mMUmyqrS8n273VhGuxVP0fLWFERQCJ6GoN5tztwa3N6Fv1NPKW+FVeINNcw
-	 vFOjLo3nfqqszNkmkSsB/frCqIMQcfjN4IhAwlbZvQyRtoLUAxWWtgPY9GCuPpL/at9Iv
-	 pPaxIHAW7cZmrT0R0L5xxYPIsHz2jrzlwbzHK+ZCCQKntjHBaq2a0J/s4p9ox3XZ2yECB
-	 rE85h0k2j6GzKz+7JZltWTT0Tf6eXDSahmgLeJazBLlBKXegm4+hpiJ6rwGODj7pG4Q==
+	bh=8XWGmMO4Ix3I2MUTEZ5HN0tCTKxTrb/utCts3FDBeEQ=;
+	b=w0ICIL0Hhl7Lxyl4UakzgUuk8iyslLylM90RwVwtskENm5i0K9zzOfrPE5/TrI0VO69N
+	 fy6E8j9ixqLu4MV1DZPjU2qDO/BN6KgLDM/N7vwmpkCCRUtzhFe4UBV+9qvwx8dvHxn76
+	 XnObMVizdhw6xvOCklsypuyGMfAhRQSz0K9QehhgcerbCckbl5VPVtmw2GK/Np3j0D/Bp
+	 5N5xixwYaCUuL5J/j3NIhRkqgwnkO6rwirGECM8HSXQtgiNNZtUFAk6XPeMigS4RuV9AI
+	 sgkyO6YwOZpVbIpYDDXgoWixT0hjpvx/pfwUrP/lwUUFGDdPQ7cjsNGuL1TQq8qxj0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV70r6CV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRS+6l1w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 446AA606A31A
-	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 05:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC04606A327
+	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 05:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV70r6CV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAEB41F00893;
-	Wed,  2 Dec 2026 05:38:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cRS+6l1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EAD71F0089A;
+	Wed,  2 Dec 2026 05:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796189916;
-	bh=cSHPBYnZNG2wfYUsD5K645Llu7zQ6V4Im7ATSnnhjBA=;
+	s=k20260515; t=1796189917;
+	bh=8XWGmMO4Ix3I2MUTEZ5HN0tCTKxTrb/utCts3FDBeEQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lV70r6CV019JtynWWonEUYn+Q/wDRPXWHCd23/HnHjZPyMreqrOzZ0VJQa3gNljUO
-	 myawwfJQS8hm452gzM51EfVzp+B4AOmFG5+FNjOouYcobcehwzXofAhTFBQQnyaDFO
-	 P1IvrOQ7I1TU8H0ThUw9i3f7WKYJJthvPnAkjeu5qHTawSWhd7n0FBKJm7EFDVnCnD
-	 uCo2Q1sX8lnJ0EMNquzvE7hlsoVrHlK2k1igmix2PPRnsq5AReJgKB+FcnI+aOiwLA
-	 ovZyoxDWEM/KzvrRDJhIIuVDeP8ZnbhEoFotaE1R9fVzYVOlGi1NCL915QkBrMh2sG
-	 aBRbmVANrMIAQ==
-Message-ID: <sashiko-outbox-244913@kernel.org>
+	b=cRS+6l1w+swJtZd2MtpEbgrYTyqM5XeIzqOmJfJCyPzeM2R144HGL7OcocxdynXEh
+	 QxvVnsFL////u8BUjElaPrj/jFGI57FAO2vTTkoNhu2usvpzJVI9+M7eKjF+U4mvv1
+	 oZqx2cK6vxVdg0fC1Xa1KO0LbAqXodzB8OK0NNQRHgRJa7ES5cOhV2wETJOoQIEA9A
+	 TgUTWFvnlc21LW9sBtMVr/EJIFzdUJlTcbHECQBXYtMONE+HrtbyQ70t9CqhRlp9of
+	 Q/0IwVSDJgZfrXWDZsUuKPsSm+XhjFX1YCtVK6t2V3mUqEVHCq0HJi7sH3WA9xFWG/
+	 CEkLWjf/XDp1Q==
+Message-ID: <sashiko-outbox-244914@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the
- zswap_entry.
+Subject: Re: [PATCH v5 6/9] mm: zswap: Obtain folio's wb_enabled status once
+ in zswap_store().
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
 References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 05:38:35 +0000
+Date: Wed, 02 Dec 2026 05:38:36 +0000
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,96 +63,71 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: zswap: shrink_memcg() skips non-N_NORMAL_MEMORY nodes in
-  zswap_list_lru
+- [Medium] mm: zswap: unconditional memcg walk in zswap_store() on
+  compressible folios
 --
 
-commit 3dca6b735f1c7e1dee1dc2d9901ad7cbacbdefc6
+commit b0a698a16636e6d780852601de469cf0d0c4e0bf
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-mm: zswap: Store the folio's node id in the zswap_entry.
+mm: zswap: Obtain folio's wb_enabled status once in zswap_store().
 
-This commit stores the folio's NUMA node ID in struct zswap_entry for
-list_lru indexing and makes zswap_entry slab allocations node-agnostic.
+This commit queries mem_cgroup_zswap_writeback_enabled() once in
+zswap_store() and passes the result down through zswap_store_page() to
+zswap_compress().
 
 > diff --git a/mm/zswap.c b/mm/zswap.c
-> index 9ee20b576eff8..cdca497ef8dbb 100644
+> index cdca497ef8dbb..c0c00696599b1 100644
 > --- a/mm/zswap.c
 > +++ b/mm/zswap.c
+
 [ ... ]
-> @@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val,
->  * lru functions
->  **********************************/
-> =20
-> -static inline int entry_to_nid(struct zswap_entry *entry)
-> -{
-> -	return page_to_nid(virt_to_page(entry));
-> -}
-> -
->  static void zswap_lru_add(struct zswap_entry *entry)
->  {
-> -	int nid =3D entry_to_nid(entry);
->  	struct mem_cgroup *memcg;
-> =20
->  	/*
-> @@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *entry)
->  	rcu_read_lock();
->  	memcg =3D obj_cgroup_memcg(entry->objcg);
->  	/* will always succeed */
-> -	list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
-> +	list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
->  	rcu_read_unlock();
->  }
-[ ... ]
-> @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio, =
-long index,
->  {
->  	swp_entry_t page_swpentry =3D folio_swap_entry(folio, index);
->  	struct zswap_entry *entry, *old;
-> +	int nid =3D folio_nid(folio);
-> =20
->  	/* allocate entry */
-> -	entry =3D zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-> +	entry =3D zswap_entry_cache_alloc(GFP_KERNEL);
->  	if (!entry) {
->  		zswap_reject_kmemcache_fail++;
->  		return false;
-> @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, l=
-ong index,
->  	 * to an unrelated live pool.
+
+> @@ -942,12 +943,8 @@ static bool zswap_compress(struct folio *folio, long=
+ index,
+>  	 * to the active LRU list in the case.
 >  	 */
->  	entry->pool_idx =3D pool->idx;
-> +	entry->nid =3D nid;
+>  	if (comp_ret) {
+> -		rcu_read_lock();
+> -		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+> -			rcu_read_unlock();
+> +		if (!wb_enabled)
+>  			goto unlock;
+> -		}
+> -		rcu_read_unlock();
+>  		comp_ret =3D 0;
+>  		dlen =3D PAGE_SIZE;
+>  		dst =3D kmap_local_folio(folio, index * PAGE_SIZE);
+
+[ ... ]
+
+> @@ -1658,8 +1657,12 @@ bool zswap_store(struct folio *folio)
+>  		mem_cgroup_put(memcg);
+>  	}
+> =20
+> +	rcu_read_lock();
+> +	wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(folio));
+> +	rcu_read_unlock();
+> +
+>  	for (index =3D 0; index < nr_pages; ++index) {
+> -		if (!zswap_store_page(folio, index, objcg, pool))
+> +		if (!zswap_store_page(folio, index, objcg, pool, wb_enabled))
+>  			goto put_pool;
+>  	}
 
 [Severity: Medium]
-Can shrink_memcg() miss zswap entries queued on nodes without normal
-memory?
+Does hoisting mem_cgroup_zswap_writeback_enabled() into zswap_store()
+add an unconditional cgroup hierarchy walk on the hot swap-out path for
+compressible folios?
 
-Previously, entry_to_nid() derived the list_lru node ID from the
-GFP_KERNEL slab page backing struct zswap_entry, so entries were always
-queued on a node in N_NORMAL_MEMORY.  Now entry->nid is set to
-folio_nid(folio), which for movable user folios can be a node in N_MEMORY
-that has only ZONE_MOVABLE (such as a CXL memory-tier node or hotplugged
-movable node) and is not in N_NORMAL_MEMORY.
-
-However, shrink_memcg() only walks N_NORMAL_MEMORY nodes:
-
-mm/zswap.c:shrink_memcg() {
-    ...
-	for_each_node_state(nid, N_NORMAL_MEMORY) {
-		unsigned long nr_to_walk =3D SWAP_CLUSTER_MAX;
-
-		shrunk +=3D list_lru_walk_one(&zswap_list_lru, nid, memcg,
-					    &shrink_memcg_cb, &ctl, &nr_to_walk);
-		scanned +=3D SWAP_CLUSTER_MAX - nr_to_walk;
-	}
-    ...
-}
-
-As a result, both per-memcg and global zswap pool limit reclaim in
-shrink_memcg() will skip entries originating from non-N_NORMAL_MEMORY
-nodes.  Should shrink_memcg() iterate over N_MEMORY instead?
+In zswap_compress(), wb_enabled is only checked inside the if (comp_ret)
+fallback when a page fails to compress below PAGE_SIZE.  On the common
+fast path where all pages in the folio compress normally (comp_ret =3D=3D 0=
+),
+mem_cgroup_zswap_writeback_enabled() was previously not called at all,
+whereas zswap_store() now walks parent_mem_cgroup(memcg) up to the root
+memcg on every folio store even when wb_enabled is never used.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201053711.8090=
--1-kanchanapsridhar2026@gmail.com?part=3D5
+-1-kanchanapsridhar2026@gmail.com?part=3D6
