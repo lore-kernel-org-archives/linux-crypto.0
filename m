@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189920;
-	b=TzH8XEyfChX+MeivFS/8u5B73RCK6X368K8KljsKgMD/Aa+7BYWaAs+Gym4gPPVIbMjH
-	 qFIpq+DZqH5dVRPStxSOVJitbCMvCdDLDapPtTc4mYe91HqUjXvecu+v+X/+qQFlrFBEx
-	 /70UbN86bRatXgGvk8qWUefnbyWp/GAxwyIKXxsCJ0SBzSuEGu2JsDW7Yyo3jQbA90XD6
-	 ZsV1ooYs598o3LIb8geAaeWv6y0N2pTHnHXOWsAeVYCJDbh2e9xzW93O/R4ExPGavH/kX
-	 SdtIqpkHYdNrvJ8XGOrk4LVJoTItamMkokWOwbxtIm6BxgjmVPee8YFE7MLGjgI+WEw==
+	t=1796194005;
+	b=Hx7D74aHxXKbQThlINlrn/1u4foq5+nu6CGG/5gaYk8aTGvNHhK6ozi8a+TY6O1FnkBg
+	 23s5TVXGSsQAKVJ7vNWHnS5KWU3jJdAB4Lh7S8sZl7HrMIFoFBResqyRh62ZrvZ2tNFTV
+	 kKG523njizcfS9RYxWLpFvu0K7NUINGD7gy3kVYvMex8UblXMGuplVPOgNbq1NiobModZ
+	 l5W/NEzdYQ7N1ZkIkgS3E05ZiOHO6v3QdBCyqvg1WbZypEBM/EYTqOTYJvV9Jg+y5roHa
+	 FR/7ZGxqsVJDq+Ec+8bOQ7cADpYs7F4tkxh6HHePJrWlV7vpDhPQllPvkTUlxRuBSiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189920;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XCeae4MZ3UO4BMC3RcXeOSw8GI/XLs0J+roV5+VVawM=;
-	b=VK09SeqmysBRI1hxBQZcb23gXcwjVkaopIiT8JMtbGWoxb36pp/uxrCbVmNiVMI8vQXt
-	 9w/oxoESCwKxKhncq0a0hB1xACB1MpBQTcpiJBRKYDYgHHw4oAEM48So5FI/WwU3Gz0Gv
-	 Wy+ZH/FkV1cMMfgiW67iUuJP505PLe13+Y8cKi2B/lYdEnLPi2K/fS1kh1VwPYoqBW8TJ
-	 C+Qhqg0C3TecmTOw5bVodTFirFWLQLbv0Vc+pMqr0IZe0nGs3k8onlRcYhem8NmnaZthk
-	 wJynFa6rdijvuDoFgX63YA8pqjFoKsa7JgUVUVUkbCVigDtv7fDx9iLCX8l29DIbT1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194005;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XHd/rp/EjtIkx0yOjPC7bNcgaNFMqln0DzLqZ0exS0o=;
+	b=qLVOQNDzF4unxx1+f32AtCPs69l7wfbggcA3YyZuvcdVFP7NWnVsC7cY4SPbiSZjjqhy
+	 m/X3avQ7WRVYLBWSBCpTCAWCXF+jJBlcHdYIzxWUTbSz7S38UyEAP0wB11K49vuH2F/Iw
+	 kokyz2KP51IvjonG1AJVzuDP67WhxGzlXYDSaZa7mPgG/NO1hV2UW7ky/oKOphMSNIUc3
+	 xm27k3zCbdKNDyYPxVPgiKGn1Yhcp6QpDyrkrOTkveq5GZgUB58/4ka83UH3uZyp5IEgc
+	 CwgchyD0qKxj//cifFsDM07CJRQdpZ6wL42uLwEUuguPQpBb3XkFI3ep7sOp5JBXNjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khlk7GLm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Poz7qSHr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E310606A31A
-	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 05:38:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC63606A322;
+	Wed,  2 Dec 2026 06:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Khlk7GLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12CF01F0089A;
-	Wed,  2 Dec 2026 05:38:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Poz7qSHr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD9C51F0089B;
+	Wed,  2 Dec 2026 06:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796189919;
-	bh=XCeae4MZ3UO4BMC3RcXeOSw8GI/XLs0J+roV5+VVawM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Khlk7GLm5k0PFihYpHK13fe81PfGqMtvRjc+xiXxc2xL9rcaV5hdF2v+4UyX3+KtU
-	 0NPUv8ThDp21dkror0xxaPfAJSiuMxqBask8qWRUhIKHGFtdOBu6Btqw9UEtUT8F5r
-	 Gj9y/E1qBKBxiZeV0i35JJmYff6wwlls5j6t5qdciQ4vBnmZkr+pjRS8lS+gla7c3D
-	 Eff6iLfqp3o92wheHRK0BnA/eIvaSjGJMxl7pZsA6YXRQtOlglxf323nJomImfWzgn
-	 RnKjgnd1+0NM82HQ22vptiTdFxFhiNq4L6SnDzWjih/KZbya0dMLocezxVtVwuwT6i
-	 8a4Htdu53WPqw==
-Message-ID: <sashiko-outbox-244917@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 9/9] mm: zswap: Batched zswap_compress() for storing
- large folios in batches.
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
-Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
-References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 05:38:38 +0000
+	s=k20260515; t=1796194003;
+	bh=XHd/rp/EjtIkx0yOjPC7bNcgaNFMqln0DzLqZ0exS0o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Poz7qSHr9a1ezc4frNRf5BRZOGmtbS1CywTFUhK3YnvmCfIRxBJMlDcu5Fm+yS4CQ
+	 VpDF1ZuI/Eryrs6bOHW4Urng8SR10raFhr3oKRNGQM2gGlRscT6XTIYm2NgQDZ+N6Y
+	 xkXv9Ua/Mvr9ExBbeNWVnhxUA8ztanreL406nSBQaLVpWjTVZr2eJ09Q3ohKJVUw8x
+	 mmhRFoF1DJVtvsmg+/yB4f9tP1OE5YupqGcL1hxVISduyVWbIhu6axSAOI/1Un1BSe
+	 y5ksZvWuGTUUskNgxqIicWPJyBBddgsFnlmwgBG4lVrmqwkj3f8ECqI1RJLSN3DKUq
+	 4zfQDi6/kcrIQ==
+Date: Tue, 1 Dec 2026 22:46:42 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Thomas Huth <thuth@redhat.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] crypto: Add a wrapper function for checking the HMAC
+ key length in FIPS mode
+Message-ID: <20261202064642.GA6603@sol>
+References: <20261201184722.887139-1-thuth@redhat.com>
+ <20261201184722.887139-2-thuth@redhat.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,297 +58,69 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201184722.887139-2-thuth@redhat.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] mm: zswap: invalid and unreset dst scatterlist lengths in
-  zswap_compress()
-- [High] mm: zswap: unterminated dst scatterlist slice passed in
-  zswap_compress()
-- [Medium] mm: zswap: unhandled request-level error from
-  crypto_acomp_compress()
-- [Medium] mm: zswap: signed int dlen promoted to unsigned long in
-  zswap_compress()
---
-
-commit a77c5e5885be01b07e755de49f91856a93af9170
-Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
-
-mm: zswap: Batched zswap_compress() for storing large folios in batches.
-
-This commit replaces single-page compression in zswap_store_pages() with a
-batched zswap_compress() using per-CPU destination scatterlists and adds
-zswap_update_entries() to store the compressed batch in zsmalloc.
-
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 8a80b6e8e2359..f391edb380160 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-[ ... ]
-> @@ -947,6 +969,26 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, =
-struct hlist_node *node)
->  		}
->  	}
-> =20
-> +	acomp_ctx->comp.sg_table =3D kmalloc(sizeof(*acomp_ctx->comp.sg_table),
-> +					   GFP_KERNEL);
-> +	if (!acomp_ctx->comp.sg_table) {
-> +		ret =3D -ENOMEM;
-> +		goto req_fail;
-> +	}
+On Tue, Dec 01, 2026 at 07:47:19PM +0100, Thomas Huth wrote:
+> We are going to need this check in multiple locations. To avoid that
+> we have to update each location in the future in case of changes in
+> the FIPS requirements, let's introduce a proper wrapper function for
+> this check first.
+> 
+> Signed-off-by: Thomas Huth <thuth@redhat.com>
+> ---
+>  crypto/hmac.c        | 2 +-
+>  include/linux/fips.h | 9 +++++++++
+>  2 files changed, 10 insertions(+), 1 deletion(-)
+> 
+> diff --git a/crypto/hmac.c b/crypto/hmac.c
+> index 807e08b252c55..53ed48deb4b5a 100644
+> --- a/crypto/hmac.c
+> +++ b/crypto/hmac.c
+> @@ -246,7 +246,7 @@ static int hmac_setkey_ahash(struct crypto_ahash *parent,
+>  	u8 *ipad = &tctx->pads[0];
+>  	int err, i;
+>  
+> -	if (fips_enabled && (keylen < 112 / 8))
+> +	if (fips_hmac_keylen_disallowed(keylen))
+>  		return -EINVAL;
+>  
+>  	ahash_request_set_callback(req, 0, NULL, NULL);
+> diff --git a/include/linux/fips.h b/include/linux/fips.h
+> index c6961e932fef3..75b9ed6ec49be 100644
+> --- a/include/linux/fips.h
+> +++ b/include/linux/fips.h
+> @@ -2,17 +2,26 @@
+>  #ifndef _FIPS_H
+>  #define _FIPS_H
+>  
+> +#include <linux/types.h>
 > +
-> +	if (sg_alloc_table(acomp_ctx->comp.sg_table, ZSWAP_MAX_BATCH_SIZE,
-> +			   GFP_KERNEL)) {
-> +		ret =3D -ENOMEM;
-> +		goto req_fail;
-> +	}
-> +
-> +	/*
-> +	 * Statically map the per-CPU destination buffers to the per-CPU
-> +	 * SG lists; crucial for performance.
-> +	 */
-> +	for_each_sg(acomp_ctx->comp.sg_table->sgl, sg, ZSWAP_MAX_BATCH_SIZE, i)
-> +		sg_set_buf(sg, acomp_ctx->comp.buffers[i], PAGE_SIZE);
-[ ... ]
-> +static bool zswap_compress(struct zswap_store_context *zc)
+>  #ifdef CONFIG_CRYPTO_FIPS
+>  extern int fips_enabled;
+>  extern struct atomic_notifier_head fips_fail_notif_chain;
+>  
+>  void fips_fail_notify(void);
+>  
+> +static inline bool fips_hmac_keylen_disallowed(unsigned int keylen)
 > +{
-> +	u8 nr_batch_pages, batch_start, comp_batch_iter;
-> +	struct scatterlist *sg, *dst_sg;
-> +	unsigned int slen;
-> +	int err;
-> =20
->  	/*
-> -	 * it maybe looks a little bit silly that we send an asynchronous reque=
-st,
-> -	 * then wait for its completion synchronously. This makes the process l=
-ook
-> -	 * synchronous in fact.
-> -	 * Theoretically, acomp supports users send multiple acomp requests in =
-one
-> -	 * acomp instance, then get those requests done simultaneously. but in =
-this
-> -	 * case, zswap actually does store and load page by page, there is no
-> -	 * existing method to send the second page before the first page is done
-> -	 * in one thread doing zswap.
-> -	 * but in different threads running on different cpu, we have different
-> -	 * acomp instance, and compression and decompression use separate
-> -	 * requests, so multiple threads can do (de)compression in parallel.
-> +	 * @nr_batch_pages is constrained by the per-CPU comp_ctx's compressor
-> +	 * batch size and the @zc->nr_pages in this store batch. @slen indicates
-> +	 * the total source length bytes for @nr_batch_pages.
->  	 */
-> -	comp_ret =3D crypto_wait_req(crypto_acomp_compress(comp_ctx->areq.req),
-> -				   &comp_ctx->areq.wait);
-> -	dlen =3D comp_ctx->areq.req->dlen;
-> -	if (!comp_ret) {
-> -		if (dlen =3D=3D PAGE_SIZE)
-> -			comp_ret =3D -ENOSPC;
-> -		else if (WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE))
-> -			comp_ret =3D -EINVAL;
-> -	}
-> +	nr_batch_pages =3D min(zc->comp_ctx->compr_batch_size, zc->nr_pages);
-> =20
->  	/*
-> -	 * If a page cannot be compressed into a size smaller than PAGE_SIZE,
-> -	 * save the content as is without a compression, to keep the LRU order
-> -	 * of writebacks.  If writeback is disabled, reject the page since it
-> -	 * only adds metadata overhead.  swap_writeout() will put the page back
-> -	 * to the active LRU list in the case.
-> +	 * Compress the @nr_pages in @folio starting at index @folio_start
-> +	 * in batches of @nr_batch_pages.
->  	 */
-> -	if (comp_ret) {
-> -		if (!wb_enabled)
-> -			goto unlock;
-> -		comp_ret =3D 0;
-> -		dlen =3D PAGE_SIZE;
-> -		dst =3D kmap_local_folio(folio, index * PAGE_SIZE);
-> -		mapped =3D true;
-> +	for (batch_start =3D 0; batch_start < zc->nr_pages;
-> +	     batch_start +=3D nr_batch_pages) {
-> +		/*
-> +		 * Clamp the last iteration's batch size if the compressor's
-> +		 * batch_size does not evenly divide @zc->nr_pages.
-> +		 */
-> +		nr_batch_pages =3D min(nr_batch_pages, zc->nr_pages - batch_start);
-> +		slen =3D nr_batch_pages * PAGE_SIZE;
+> +	return fips_enabled && keylen < 112 / 8;
+> +}
 > +
-> +		/*
-> +		 * Send @nr_batch_pages to crypto_acomp for compression:
-> +		 *
-> +		 * These pages are in @zc->folio's range of indices in the
-> +		 * interval:
-> +		 *     [@zc->folio_start + @batch_start,
-> +		 *      @zc->folio_start + @batch_start + @nr_batch_pages).
-> +		 *
-> +		 * The source folio pages in the batch are directly submitted to
-> +		 * crypto_acomp via acomp_request_set_src_folio().
-> +		 */
-> +		acomp_request_set_src_folio(zc->comp_ctx->areq.req, zc->folio,
-> +				(zc->folio_start + batch_start) * PAGE_SIZE,
-> +				slen);
+>  #else
+>  #define fips_enabled 0
+>  
+>  static inline void fips_fail_notify(void) {}
+>  
+> +#define fips_hmac_keylen_disallowed(x) false
 > +
-> +		dst_sg =3D zc->comp_ctx->sg_table->sgl + batch_start;
-> +		dst_sg->length =3D slen;
+>  #endif
 
-[Severity: High]
-When nr_batch_pages > 1, doesn't setting dst_sg->length =3D slen assign
-nr_batch_pages * PAGE_SIZE to dst_sg[0].length while leaving
-dst_sg[1 .. nr_batch_pages - 1].length unreset?
+The real definition can just go outside the #ifdef CONFIG_CRYPTO_FIPS
+section.  It will get optimized out, since fips_enabled is defined to 0
+when !defined(CONFIG_CRYPTO_FIPS).  That would eliminate the stub macro
+(which does not have the same prototype as the real version).
 
-Each entry in acomp_ctx->comp.sg_table->sgl is backed by a single
-PAGE_SIZE slab buffer in acomp_ctx->comp.buffers[i], and its sg->length
-is overwritten in place by each compression call.  On a multi-page batch,
-dst_sg[0].length advertises up to ZSWAP_MAX_BATCH_SIZE * PAGE_SIZE bytes
-for a PAGE_SIZE buffer, while dst_sg[1 .. nr_batch_pages - 1].length
-retain stale compressed lengths or negative error codes from previous
-calls on that CPU.  In addition, if compression fails while
-zc->wb_enabled is true without updating every dst_sg[i].length, any entry
-holding a stale positive length (< PAGE_SIZE) bypasses the PAGE_SIZE
-fallback and causes zswap_update_entries() to store stale compressed data
-from an earlier folio.
-
-Should each entry in dst_sg[0 .. nr_batch_pages - 1] have its sg->length
-reset to PAGE_SIZE before calling acomp_request_set_dst_sg()?
-
-> +
-> +		/*
-> +		 * The per-CPU @zc->comp_ctx->sg_table scatterlists are statically
-> +		 * mapped to the per-CPU dst @buffers at pool creation time.
-> +		 * There are ZSWAP_MAX_BATCH_SIZE per-CPU SG lists and dst
-> +		 * buffers allocated for all compressors.
-> +		 */
-> +		acomp_request_set_dst_sg(zc->comp_ctx->areq.req, dst_sg, slen);
-
-[Severity: High]
-Does passing dst_sg from the 4-entry sg_table without terminating
-dst_sg[nr_batch_pages - 1] with SG_END break hardware acomp drivers when
-batch_start + nr_batch_pages < ZSWAP_MAX_BATCH_SIZE?
-
-Because sg_alloc_table() only sets SG_END on sgl[ZSWAP_MAX_BATCH_SIZE - 1],
-sg_nents(req->dst) is ZSWAP_MAX_BATCH_SIZE - batch_start (4, 3, or 2)
-instead of nr_batch_pages whenever the batch does not reach the end of
-sgl.  In iaa_comp_acompress(), sg_nents(req->dst) > 1 forces a fallback to
-software deflate_generic_compress() for all order-0 folios and the first
-three pages of every 4-page batch:
-
-drivers/crypto/intel/iaa/iaa_crypto_main.c:iaa_comp_acompress() {
-	/* Fall back to software if src or dst has multiple sg entries */
-	if (sg_nents(req->src) > 1 || sg_nents(req->dst) > 1)
-		return deflate_generic_compress(req);
-}
-
-In QAT (__qat_bl_sgl_to_bufl()) and HiSilicon ZIP
-(hisi_acc_sg_buf_map_to_hw_sgl()), the driver walks and DMA-maps all
-sg_nents(req->dst) entries up to SG_END using each entry's sg->length.
-If an earlier call failed at batch_start >=3D 1 and left sgl[batch_start].l=
-ength
-set to a negative error code such as (unsigned int)-ENOSPC (~4 GiB), the
-next call starting at batch_start =3D=3D 0 only resets sgl[0].length and
-leaves the trailing entries chained to req->dst, causing those drivers to
-attempt a ~4 GiB DMA mapping on a PAGE_SIZE buffer.
-
-> +
-> +		err =3D crypto_wait_req(crypto_acomp_compress(zc->comp_ctx->areq.req),
-> +				      &zc->comp_ctx->areq.wait);
-> +
-> +		/*
-> +		 * If a page cannot be compressed into a size smaller than
-> +		 * PAGE_SIZE, save the content as is without a compression, to
-> +		 * keep the LRU order of writebacks.  If writeback is disabled,
-> +		 * reject the page since it only adds metadata overhead.
-> +		 * swap_writeout() will put the page back to the active LRU list
-> +		 * in the case.
-> +		 */
-> +		if (err && !zc->wb_enabled)
-> +			goto compress_error;
-> +
-> +		/*
-> +		 * For each output SG list in @acomp_ctx->req->sg_table->sgl,
-> +		 * the @sg->length should be set to either the page's compressed
-> +		 * length (success), or it's negative value compression error.
-> +		 */
-> +		for_each_sg(dst_sg, sg, nr_batch_pages, comp_batch_iter) {
-> +			int dlen =3D (int)sg->length;
-> +
-> +			if ((dlen <=3D 0) || (dlen >=3D PAGE_SIZE)) {
-> +				if (!zc->wb_enabled) {
-> +					if (dlen =3D=3D PAGE_SIZE)
-> +						sg->length =3D -ENOSPC;
-> +					else if (WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE))
-> +						sg->length =3D -EINVAL;
-> +					goto compress_error;
-> +				}
-> +
-> +				sg->length =3D PAGE_SIZE;
-> +			}
-> +		}
-
-[Severity: Medium]
-In WARN_ON_ONCE(!dlen || dlen > PAGE_SIZE), doesn't comparing signed int
-dlen against unsigned long PAGE_SIZE promote negative error values to
-unsigned long?
-
-When dlen < 0 (such as -ENOSPC from a failed page in the batch) and
-!zc->wb_enabled, dlen > PAGE_SIZE evaluates to true after integer
-promotion, firing a spurious WARN_ON_ONCE() and overwriting sg->length
-with -EINVAL so that compress_error counts the failure as
-zswap_reject_compress_fail instead of zswap_reject_compress_poor.  Placing
-the WARN_ON_ONCE() inside if (!zc->wb_enabled) also skips the warning
-when zc->wb_enabled is true and a compressor returns dlen =3D=3D 0 or
-dlen > PAGE_SIZE.
-
-> +	}
-> =20
-> -	gfp =3D GFP_NOWAIT | __GFP_NORETRY | __GFP_HIGHMEM | __GFP_MOVABLE;
-> -	alloc_ret =3D zs_store(pool->zs_pool, &entry->handle, dst, dlen, gfp,
-> -			     folio_nid(folio));
-> -	if (alloc_ret)
-> -		goto unlock;
-> +	return zswap_update_entries(zc);
-> =20
-> -	entry->length =3D dlen;
-> +compress_error:
-> +	for_each_sg(dst_sg, sg, nr_batch_pages, comp_batch_iter) {
-> +		if ((int)sg->length < 0) {
-> +			if ((int)sg->length =3D=3D -ENOSPC)
-> +				zswap_reject_compress_poor++;
-> +			else
-> +				zswap_reject_compress_fail++;
-> +		}
-> +	}
-> =20
-> -unlock:
-> -	if (mapped)
-> -		kunmap_local(dst);
-> -	if (comp_ret =3D=3D -ENOSPC || alloc_ret =3D=3D -ENOSPC)
-> -		zswap_reject_compress_poor++;
-> -	else if (comp_ret)
-> -		zswap_reject_compress_fail++;
-> -	else if (alloc_ret)
-> -		zswap_reject_alloc_fail++;
-> -
-> -	mutex_unlock(&comp_ctx->areq.mutex);
-> -	return comp_ret =3D=3D 0 && alloc_ret =3D=3D 0;
-> +	return false;
->  }
-
-[Severity: Medium]
-What happens when crypto_acomp_compress() returns a request-level error
-without writing negative error codes into dst_sg[i].length?
-
-crypto_acomp_compress() can return early request-level errors (such as
--EINVAL, -EAGAIN, or -ENOSYS when req->slen > req->unit_size without
-CRYPTO_ALG_REQ_SEG) or fail inside a segmented driver's tfm->compress(req)
-without setting negative error values in each dst_sg[i].length.  When
-!zc->wb_enabled, jumping to compress_error only checks if
-(int)sg->length < 0, so the rejection counters are not incremented if
-sg->length is still positive.  When zc->wb_enabled is true, err is ignored
-and the post-compression loop inspects each sg->length, treating any entry
-whose sg->length happens to be in (0, PAGE_SIZE) as a valid compressed
-page instead of falling back to uncompressed PAGE_SIZE storage for the
-failed request.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201053711.8090=
--1-kanchanapsridhar2026@gmail.com?part=3D9
+- Eric
