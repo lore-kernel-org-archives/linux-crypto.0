@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210673;
-	b=RIqcJfAIyd5wUT5i8pV+hrF+fKzns8e/VNp9HGz3yefFfnNMrFKrQw4jXj1SfZzp6PBi
-	 1Rh5Yjdsxxu3l/JENMK/w8MxV31WnhQdP172Zq+2MP2opexAAMmSCV7dmdrPQ6xMniWcN
-	 I5ddvDT1Vvrt+hMs5U1//PVd5ZKNq22M4c3u6YX0QbqgFJni3ORdBa4HyOtKf/E7TaJEu
-	 Mmf2ljAFQBlvzwpmxpactEofhsqzRAYe78rP5OgJ1dN8ld0Xkj8JjET0AGWJma7FWcg6y
-	 cL35DyiEfOx0zYqT4hjho1szfZLw4t+w9/aPoK+e3nONMcy8yO87T1XBF1cWZA5wnPg==
+	t=1796211894;
+	b=J3BqRYL+U+cM4Ymv2uB3tJKYGCM9BqnPW4pXaXqdwGutdGIF24QzJKd7X02JDcZ5KwDz
+	 rx1C9DVxyfJGB3uafgSXEpYxbJhR7u3PTXSmS0mOBgOiBdPTLt0j2ub+wimkSM3+Q8B9M
+	 fPZiLTSfghDppF1z4mS4el6Bjv/LKRhVp9o8xJSS+NFSKOnaHTq03X9C0SiIGfrUFC9ql
+	 Qw/cv7I5VglGFqB56ez9T8Zx+r9HMiL5Ke1Gqo2xJJkYMMAvOxtlVpy3h6VtAirJbM8gj
+	 IiycN1ZMWrhMCrOJDnsWoafiEPTGadiVrP+DE3Kn09fq/GFivyBh3PQboRP/6ViWG7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210673;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=BdlMIBONPRkonc3HXG/YrGRelsxvYE3cspNHFHdicL4=;
-	b=yNXAoDcp244VDH3wuSLu0MtmoUq2yErHg9xG+p6ByW5Br7TiZ09a22vq9fghQz0ORXYk
-	 5efFCv4h426gVsobwbb0Maf3WtE62QuY59s6ZqrqRiRNmGjN/rLiodbzB+TdL9QRAE93u
-	 /ZYAPzSdQ7E5kdeSy4kTv1A7AIKggpsP5VR9DGJyP1vcNzJ7zBDWSTLG3z747mUZQsa6i
-	 0ps2KKS6+YxNRojDnfDOsTRwEUhsoDVJhHS7YVyAgPuFNWs0sALlox5tZBZWqCxMBEK7+
-	 y8aX2EF+h3mOgGbfv3qe6Q7BotpApBVyIeUipNuRUxdpg4CBNereZswrK8yOxdNgPng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211894;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=W1j10uoXs3rgkvjvXO24lGrmkNSx4M5lSG3NrEdKHJk=;
+	b=hozyzO7WqlBqI0IljdLZUfMRveB10203t0+VX3myg1uVHzelBAk0dJbmOnoO3l8aC1yn
+	 PTtaA8pc2F35DDB+5MH5Gy2Bb8JNhg0Qr6lkng2GnxALwA1qfNdT8myp26Y8nmcmp37HS
+	 56vXklStgTAvdjTkpj/W0tKi3DB8IPunR5yD5nc3vgcO6V4k67zI9gH6gN7GZdWLIFqJw
+	 KD9D8Eap7iHga4BtIQLWqVAVhHzjjh7EAKb8qXvjEM7jfQeKiftytTPXIk9FBaGWjiGTU
+	 ttmRvcgnFFfG9a5JGlLZ7UVJgaQWgvLNEZzn9nQY/Y+xRzERrLJ0Wwf8Qcys/8U7yrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SN+E/xMa";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WcdpIqJM;
+	arc=none smtp.remote-ip=115.124.28.196
+Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5699606A32F;
-	Wed,  2 Dec 2026 11:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA1B606A322;
+	Wed,  2 Dec 2026 11:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDA1B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SN+E/xMa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F0C1F00899;
-	Wed,  2 Dec 2026 11:24:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796210673;
-	bh=BdlMIBONPRkonc3HXG/YrGRelsxvYE3cspNHFHdicL4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SN+E/xMamAUI5x3PL+cB86hEh9hsFSYZS+MVO1KbXPX5t25vz4GczdaF8hu0Q9U0s
-	 GTSZJH1HpAjqLH3VsdhmmFfqamyFBzz4WyeXK1YlBqEbtPW+OXagFYKJ5xde2qMAM0
-	 YZjh0do9970oyLa+Sh6VvX2MwVyNc5hBhXpJ9ZGeV0NgJkBhz27d1IWY4zjjmGxyVT
-	 3r4ifzo4s92Kb0bMmruy5zSToUG07/oXh6xnHH4+DV8AMxQV+xysLKLWhlWjEEppaC
-	 6+5MFdQJkuqXwGWFwO/+D/s/5VNG9M4N9UHWHf8SlRrcZ3J7OQPf/xqt9DwJSkwohu
-	 9uftX3mf9t7yA==
-Message-ID: <sashiko-outbox-245591@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v15 30/35] crypto: amlogic: fix hasher request
- completion and DMA context
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
- Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
- Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>
-In-Reply-To: <20261202101036.116145-10-jnieto.alaber@gmail.com>
-References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
- <20261202101036.116145-1-jnieto.alaber@gmail.com>
- <20261202101036.116145-10-jnieto.alaber@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 11:24:32 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WcdpIqJM
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796211888; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=W1j10uoXs3rgkvjvXO24lGrmkNSx4M5lSG3NrEdKHJk=;
+	b=WcdpIqJMYkt+JWFlcWJaJrKV7CmJMtrp3S8s66yh57RlRSZzYmPSB/sK+W4xVfcBeFrybuzVL5pATm3wy9hPeuEnuSSaHy/vMBotFT0cShiG1LpDaRtNaIu6r0wqPZZwdso3QhjaKyo7xXKYNX8k9KEZo6mvNnTPXbtFdkEQVr8=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07155123|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00155726-0.000564291-0.997878;FP=13704562644704914650|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kF2vgwk_1796211886;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kF2vgwk_1796211886 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 19:44:47 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	Yinggang Gu <guyinggang@loongson.cn>,
+	Lee Jones <lee@kernel.org>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH v3] tpm: loongson: reject an undersized DMA window
+Date: Wed,  2 Dec 2026 19:44:45 +0800
+Message-ID: <20261202114445.37551-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -66,98 +67,106 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] crypto: amlogic: wrong src/nbytes checks in
-  meson_hasher_req_map()
---
+The Loongson Security Engine MFD driver splits the DMA region described by
+the ACPI "dmam_size" property into 16 equal windows, so the TPM engine gets
+dmam_size / 16 bytes for a response, while the TPM core passes recv() a
+buffer of up to TPM_BUFSIZE (4096) bytes.  A dmam_size below
+16 * TPM_BUFSIZE therefore leaves the engine window too small for the
+largest response the core can request.
 
-commit 06867dbbd9dd4f6ba89b65f5368bc69072bde740
-Author: Jose Nieto <jnieto.alaber@gmail.com>
+tpm_loongson_recv() bounds the response against the caller's count only.
+When the window is smaller than count, a response longer than the window
+but no longer than count passes that check, and memcpy() reads past the end
+of the TPM engine's window into the following engine windows of the shared
+DMA region.  The over-read bytes are then returned as response payload.
 
-crypto: amlogic: fix hasher request completion and DMA context
+Reject such a configuration at probe time: if the TPM engine's window is
+smaller than TPM_BUFSIZE, report the value and return -EINVAL instead of
+registering a chip that cannot hold a valid response.  Read data_len once
+with READ_ONCE() as well, so the bounds check, the copy length and the
+returned length all refer to the same value.
 
-This commit updates the hardware hasher to use ahash_request_ctx_dma(),
-return 0 from meson_hasher_do_one_request() after finalizing the request,
-unmap the partial buffer on error, and check req->src before DMA mapping.
+Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
+Suggested-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Changes v2 -> v3:
+- Check the TPM engine's DMA window in probe and refuse to register the
+  chip when it cannot hold a TPM_BUFSIZE response, instead of reporting an
+  error on the receive path.
+- Drop the buffer_size bound from tpm_loongson_recv(); the probe-time
+  invariant covers it.
+- Subject and commit message now describe the DMA window sizing.
 
-> diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto=
-/amlogic/amlogic-gxl-hasher.c
-> index 710dd413bd513..c8216de207846 100644
-> --- a/drivers/crypto/amlogic/amlogic-gxl-hasher.c
-> +++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
-[ ... ]
-> @@ -77,7 +77,7 @@ static int meson_hasher_req_map(struct ahash_request *r=
-eq)
->  	struct meson_dev *mc =3D tctx->mc;
->  	int ret;
-> =20
-> -	if (!req->nbytes)
-> +	if (!req->nbytes || !req->src)
->  		return 0;
-> =20
->  	ret =3D dma_map_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE=
-);
-> @@ -95,7 +95,7 @@ static void meson_hasher_req_unmap(struct ahash_request=
- *req)
->  	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
->  	struct meson_dev *mc =3D tctx->mc;
-> =20
-> -	if (!req->nbytes)
-> +	if (!req->nbytes || !req->src)
->  		return;
-> =20
->  	dma_unmap_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
+Base: d998a300b881 (mainline).
 
-[Severity: High]
-Can returning 0 from meson_hasher_req_map() when req->src is NULL while
-ctx.nbytes > 0 cause meson_hasher_do_one_request() to spin forever in the
-crypto_engine worker?
+v2 discussion:
+  https://lore.kernel.org/all/20261202011913.65166-1-fangxy@xiaopeng.com/
 
-When req->nbytes =3D=3D 0, !req->nbytes already returns 0, so checking
-!req->src only changes behavior when req->nbytes > 0 and req->src is NULL.
-In that case meson_hasher_do_one_request() enters its loop with
-ctx.nbytes > 0 and ctx.src_sg =3D=3D NULL, where len is 0, ctx.todo stays 0,
-ctx.nbytes is never decremented, and "if (!ctx.todo && ctx.nbytes)
-continue;" loops infinitely:
+Boundary analysis: the probe-time check establishes
+buffer_size >= TPM_BUFSIZE before tpm_chip_register(), and
+tpm_try_transmit() clamps the buffer handed to recv() to TPM_BUFSIZE, so
+count <= TPM_BUFSIZE.  Rejecting data_len > count then keeps data_len
+within the TPM engine's own window, so memcpy() reads [0, data_len) from
+inside that window.  READ_ONCE() folds the former repeated loads of
+cmd_ret->data_len into a single load.
 
-drivers/crypto/amlogic/amlogic-gxl-hasher.c:meson_hasher_do_one_request() {
-	...
-	struct hasher_ctx ctx =3D {
-		.tloffset =3D 0,
-		.src_offset =3D 0,
-		.nbytes =3D (rctx->final_req && !rctx->digest_req) ? 0 : req->nbytes,
-		.src_sg =3D req->src,
-		.areq =3D areq,
-	};
-	...
-	for (;;) {
-		unsigned int len =3D ctx.src_sg ?
-			min(sg_dma_len(ctx.src_sg) - ctx.src_offset, ctx.nbytes) : 0;
-		...
-		if (!ctx.todo && ctx.nbytes)
-			continue;
-	...
-}
+Testing: builds with W=1 for ARCH=loongarch (defconfig plus
+CONFIG_MFD_LOONGSON_SE=y and CONFIG_TCG_LOONGSON=y).  No runtime test, as
+no Loongson platform with a Security Engine is available.
 
-Also, for a pure final request (rctx->final_req && !rctx->digest_req),
-ctx.nbytes is forced to 0, but meson_hasher_req_map() and
-meson_hasher_req_unmap() still check req->nbytes and ctx.src_sg is still
-set to req->src.  When crypto_ahash_finup() runs via ahash_def_finup(),
-ahash_def_finup_finish1() calls meson_sha_final() without clearing
-req->nbytes or req->src, redundantly DMA-mapping and unmapping req->src;
-when crypto_ahash_final() is called after crypto_ahash_update(),
-req->nbytes is 0 while req->src still points to the already-unmapped (or
-freed) scatterlist, which the loop then accesses via sg_dma_len() and
-sg_next().
+ drivers/char/tpm/tpm_loongson.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Should meson_hasher_do_one_request() ignore req->src whenever ctx.nbytes
-is 0 (for example, by passing ctx.nbytes into meson_hasher_req_map() /
-meson_hasher_req_unmap() and initializing ctx.src_sg to NULL when
-ctx.nbytes =3D=3D 0), and reject requests where ctx.nbytes > 0 && !req->src
-with -EINVAL?
+diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+index 9e50250763d1..bbb131097d39 100644
+--- a/drivers/char/tpm/tpm_loongson.c
++++ b/drivers/char/tpm/tpm_loongson.c
+@@ -4,6 +4,7 @@
+ #include <linux/device.h>
+ #include <linux/mfd/loongson-se.h>
+ #include <linux/platform_device.h>
++#include <linux/tpm_command.h>
+ #include <linux/wait.h>
+ 
+ #include "tpm.h"
+@@ -19,13 +20,14 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ {
+ 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+ 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
++	u32 data_len = READ_ONCE(cmd_ret->data_len);
+ 
+-	if (cmd_ret->data_len > count)
++	if (data_len > count)
+ 		return -EIO;
+ 
+-	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
++	memcpy(buf, tpm_engine->data_buffer, data_len);
+ 
+-	return cmd_ret->data_len;
++	return data_len;
+ }
+ 
+ static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
+@@ -58,6 +60,13 @@ static int tpm_loongson_probe(struct platform_device *pdev)
+ 	tpm_engine = loongson_se_init_engine(dev->parent, SE_ENGINE_TPM);
+ 	if (!tpm_engine)
+ 		return -ENODEV;
++
++	if (tpm_engine->buffer_size < TPM_BUFSIZE) {
++		dev_err(dev, "TPM DMA window too small: %u < %u\n",
++			tpm_engine->buffer_size, TPM_BUFSIZE);
++		return -EINVAL;
++	}
++
+ 	cmd = tpm_engine->command;
+ 	cmd->cmd_id = SE_CMD_TPM;
+ 	cmd->data_off = tpm_engine->buffer_off;
+-- 
+2.50.1
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
-60-1-jnieto.alaber@gmail.com?part=3D30
