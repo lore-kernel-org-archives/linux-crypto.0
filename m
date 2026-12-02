@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174359;
-	b=Db4DcrxW/jeMihhJAB+GAU/F+4hUQuUzoMDkFIj2pe2FIBMe4y1uhjJ2iR2wjsEr8acf
-	 QHO99QRASBtj0MPTOLE28ACRKJgmORRmdBnPFQw0piY4HWnfnwc/blMGgQUMFoWrOQmd2
-	 DOWENIhGfAhrQSjwmuqBOdw89pJDE6KTSweCLRXr0R7zLjUT2E6YwiS5o2fGS+Zh4Znb1
-	 0+462qd6lCCvXHit6t+UZ06YmzCUNJnEeoB7/brUGDcQMd3Ps1Wfc1skUZ8DqD1P7APLD
-	 LwLh0yvVW7TiKyP0v0M5vngYuFL2loDm45tllIs4kfcYh/Z4X8IkYE8UQ0ojST5hH0Q==
+	t=1796174872;
+	b=qtfiitkZJny5z0+ueMedJyLG9WBGGIINVpg+gXUnpNUAqc3rFbZRZOTvXlxQtTMfadzW
+	 I9xHn1nYSUxd7CBQmqQVuf9AjVAqTeQ+jXp2SzV2WTOCmIAqg3CbrTq7feQ7Kz7nBin+R
+	 Wh59HCzQ9Tu5S/SSThAunMyqYZGD/bZ30cZhmZA/5wqtxvJX26f5XS+7/ox8EibbxpK8Q
+	 RVRJ6rGD8kT3LWxlKvuujL1cTzy1hojLEFRTE4kxsyV+Q3d1Wca6ENyXEJFsGT2uTUa6Z
+	 3UCOXwZ/k6v+TmTVuuoXac98vFNShXbG8ncHJDu/1jVN/WR2B5HUxkHmmlelOMW/fHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174359;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UHMH91WaWbavqIzagZe+TkfnL2CiZE9vXGDG4hsw3I8=;
-	b=rBvlQMleu/XcV40ySdXMLKv1X1vd7ciH7xdUmnwEtPYe7FejQhgJ7zu3MqH1VI+hFVKc
-	 UuISFZ4jMzLQZ/6S5D6qhIWRPWmg2eDtDI0lKDgnnipaiXYgpbWbkIz6PLMrdvWcC7mme
-	 1UzUvAgOMB53tkJVv2MH+Gb0CMfxouruk5gaTfdQuGh3gODs4rMcCxgpN907qYI2XUAvH
-	 X1n+8UJ0jMBENc8KLKuzVRlS4JH2mr6n9mzCMi9eC/iLmOZy8JRheCcs0U8Jznjw+rcfH
-	 uH2J9apC5ihUJttBt0GzolgyK9spyZVn6Vb7XX2RT81XS6KHLoG3iKurLkXcIRPLi8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174872;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
+	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=aIway9RM1ij3MVYf1XR0g9HIxzFLDg9h3XdH5AXwUx4=;
+	b=K+w6Jpvo2lSryXjMLGLo2S0wmbtfSMmFvviJACRwPCjag5rIB/DTLEm+h518T7ok4qs4
+	 heASJxbj3bNmKgUpITeC3iZM2Qb5ZtCCFMMUlRaSs9LNkWSmTNs3b7tsCmLLeikOO+tOz
+	 KZbXMjHuIcObs3EJvEaYvsDRWTQFPcqkYVk6FMhFHD45849EEy9sirabK8NF62o7Oufb3
+	 g2jGh4CkNvGtDt78G3IiX+lZBZwO/18F6Np4FhZCr6uh/Ulv//5mHq2btifX+oS4xwx0i
+	 VPMFkUePfUPW4mJubV7wcT7CFg0FTkSf0dERoGhuPgPj77M0xLBhO1XvIdMIkz01dsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=SOMaWo5S;
-	arc=none smtp.remote-ip=115.124.28.76
-Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="gpLG5XR/";
+	arc=none smtp.remote-ip=113.46.200.219
+Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D482F606A31A;
-	Wed,  2 Dec 2026 01:19:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D482F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A68B606A31A;
+	Wed,  2 Dec 2026 01:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A68B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=SOMaWo5S
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796174355; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UHMH91WaWbavqIzagZe+TkfnL2CiZE9vXGDG4hsw3I8=;
-	b=SOMaWo5SioYo4mTn8RP3TZO6RKGUKyRjLAyEVH5EWmrGtANOSCdqy5WMjjxkIRprWVvYzeWp3YSo4DmXaxWGd87o6HpOGXwo121EISq9fuE4gaCOlDUGpBaOjqu1Xx36sWtC+XKCugFM/GnEZ05pOqeEt4dQbc2qeUTpUn+ynzA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04512517|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00208775-0.0009193-0.996993;FP=11219675093824791770|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kEXzHnX_1796174353;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kEXzHnX_1796174353 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 09:19:14 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	linux-crypto@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: [PATCH v2] tpm: loongson: bound the response by the shared buffer size
-Date: Wed,  2 Dec 2026 09:19:13 +0800
-Message-ID: <20261202011913.65166-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gpLG5XR/
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=aIway9RM1ij3MVYf1XR0g9HIxzFLDg9h3XdH5AXwUx4=;
+	b=gpLG5XR/p54OO9YQqVi+fVFzTqaASlLlYfbAsxpKFDA73bXKy8KBrCNccSpIDRQfdjC+Qdwua
+	xU4oHC0QfbO5GQwg5JJn1LApjFp6w5qeUiB/e3lYc9ww9xwCnxuen6AmY8n1uMrT34gAfJUq5Gv
+	Zm49oTPsKgFj9D6xjy7XfXI=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jfKpl2sRbz1prLM;
+	Wed,  2 Dec 2026 09:26:23 +0800 (CST)
+Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
+	by mail.maildlp.com (Postfix) with ESMTPS id 396EC40561;
+	Wed,  2 Dec 2026 09:27:47 +0800 (CST)
+Received: from [10.67.121.110] (10.67.121.110) by
+ whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 09:27:46 +0800
+Subject: Re: [PATCH v2] crypto: qat - fix missing DH public key validation
+To: Giovanni Cabiddu <giovanni.cabiddu@intel.com>, Ryan Prinz
+	<rc4d5a@protonmail.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+	<davem@davemloft.net>, <qat-linux@intel.com>, <linux-crypto@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261124141238.1743680-1-rc4d5a@protonmail.com>
+ <awcjJ8/jvscOuCLl@gcabiddu-mobl.ger.corp.intel.com>
+From: liulongfang <liulongfang@huawei.com>
+Message-ID: <339b4365-d60d-2c4f-66bf-c6d1fcf4c64f@huawei.com>
+Date: Wed, 2 Dec 2026 09:27:45 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
+ Thunderbird/60.8.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -65,106 +73,40 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <awcjJ8/jvscOuCLl@gcabiddu-mobl.ger.corp.intel.com>
+Content-Type: text/plain; charset="gbk"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ whupemk100014.china.huawei.com (7.152.184.20)
 
-tpm_loongson_recv() reads the response length from the SE engine's
-command_ret->data_len and copies that many bytes out of the engine's
-shared data buffer into the caller's buffer.  The length is checked
-against the caller-supplied count but not against
-tpm_engine->buffer_size, which is the size of the source window the
-copy reads from.  A faulty or compromised engine can report a length
-larger than its own window.
+On 2026/11/26 2:04, Giovanni Cabiddu wrote:
+> On Tue, Nov 24, 2026 at 02:12:54PM +0000, Ryan Prinz wrote:
+>> qat_dh_compute_value() passes the peer's DH public value into the
+>> hardware queue without checking it. The only checks on req->src are
+>> on length (req->src_len > ctx->p_size); never on the value itself.
+>>
+>> crypto/dh.c's dh_is_pubkey_valid() is the generic software check for
+>> this: it rejects a value outside [2, p-2], but only when FIPS mode
+>> is enabled, and only for callers using the software implementation.
+>> QAT's hardware path has no equivalent check in either mode.
+>>
+>> QAT registers "dh" at cra_priority 1000, versus the generic software
+>> implementation's 100, so any caller requesting "dh" gets this
+>> unvalidated path whenever a QAT device is present and the requested
+>> modulus size (1536/2048/3072/4096 bits) is one QAT supports;
+>> qat_dh_set_secret() only falls back to software for sizes outside
+>> that set.
+> Would it make sense to have a provider-independent check for the public
+> key in crypto/dh_helper.c instead?
+> 
+> This way, software DH, QAT and HiSilicon HPRE, which all register "dh",
+> could use the same check (regardless of FIPS mode).
+>
 
-A reported data_len above buffer_size makes memcpy() read past the
-end of the TPM engine's DMA window into subsequent portions of the
-shared SE DMA region.  The over-read bytes are copied into the
-caller's response buffer, and the returned length makes the TPM
-core treat them as response payload.  Large values can also run off
-the end of the entire DMA region.  In addition, data_len sits in
-DMA-coherent memory the engine can rewrite; without a single-read
-discipline, the value that passes the bounds checks and the value
-that reaches memcpy() or the return can differ.
+Yes, I also think it makes sense to make the change centrally in the common file,
+rather than duplicating it in every driver that registers the "dh" algorithm.
 
-Read data_len once with READ_ONCE() so the bounds checks, the copy
-length and the returned value refer to the same number, and bound
-data_len against tpm_engine->buffer_size on the receive path,
-matching the check the send path already applies against the same
-buffer.
+Thanks.
 
-Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
-Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
-Changes v1 -> v2:
-- Read cmd_ret->data_len once via READ_ONCE() into a local so the two
-  bounds checks, the memcpy() length and the return value all operate
-  on the same number; the field lives in DMA-coherent memory the SE
-  engine can rewrite between reads (sashiko-bot, Medium).
-- Commit message: third paragraph now describes both actions; second
-  paragraph notes the double-fetch consequence alongside the
-  over-read.
-
-Base: d998a300b881 (mainline).
-
-v1 discussion:
-  https://lore.kernel.org/all/20261130122041.59360-1-fangxy@xiaopeng.com/
-  sashiko review:
-  https://sashiko.dev/#/patchset/20261130122041.59360-1-fangxy@xiaopeng.com?part=1
-
-The receive path is unchanged from the code introduced by
-5c83b07df9c5.
-
-Boundary analysis: data_len is loaded once from the shared DMA
-reply region via READ_ONCE(), so both bounds checks, memcpy() and
-the return value refer to the same number; the engine rewriting
-cmd_ret->data_len after that load cannot cause a value that
-passed a check to differ from the value used at the sink.  With
-the checks in place, data_len <= count and data_len <= buffer_size
-hold before memcpy() runs, so the copy reads [0, data_len) inside
-the TPM engine's own DMA window and writes [0, data_len) inside
-the caller's buffer.  READ_ONCE() addresses the CPU-side repeated
-load of the length field; it does not stop the engine from
-rewriting data_buffer contents during the copy, which is outside
-the scope of this fix.
-
-Testing: the over-read source (tpm_engine->data_buffer) is
-dmam_alloc_coherent() memory rather than a KASAN-tracked slab, so
-a KASAN harness would only fire by mocking the buffer with
-kmalloc(), which would be weaker evidence than the real allocation
-path.  No QEMU device model of the Loongson Security Engine
-exists.  Verified by the static bound analysis above; the driver
-builds cleanly for ARCH=loongarch with W=1 (loongson64
-defconfig) with the fix applied, and no new warnings appear.
-
- drivers/char/tpm/tpm_loongson.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
-index 9e50250763d1..2dc3c9270873 100644
---- a/drivers/char/tpm/tpm_loongson.c
-+++ b/drivers/char/tpm/tpm_loongson.c
-@@ -19,13 +19,17 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
- {
- 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
- 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-+	u32 data_len = READ_ONCE(cmd_ret->data_len);
- 
--	if (cmd_ret->data_len > count)
-+	if (data_len > count)
- 		return -EIO;
- 
--	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-+	if (data_len > tpm_engine->buffer_size)
-+		return -EIO;
-+
-+	memcpy(buf, tpm_engine->data_buffer, data_len);
- 
--	return cmd_ret->data_len;
-+	return data_len;
- }
- 
- static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
--- 
-2.50.1
-
+> Thanks,
+> 
