@@ -1,54 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178615;
-	b=ITMvBtx1yFmmc4O9o4YecEiUCl3YaQ/x9937BGFYHMONOf2eLaeTTmq91PrSsnw2HXEN
-	 tIpWb6fSdTaIHYEPr04txnhp8PMLjkWMZwkeaJXA17lX/D7z/K+CJeUPxOGS8dDauJ17+
-	 Gb/0YvUGRZcAM3K0/lZ0OYhA5MPpMLo4zqoPRb8SmIcQLpUDtqtoMMh3aPm4ilAdyZL8D
-	 U1NJCL/tRsSTg9ZjgmPbFQxGNBCJ1DAsphpGbrJz3PaFzscW03jcsFWPFB5httI/OSFB5
-	 O+1So+wz1Ot1l8ugGC231cOU91HaK1Ol6cjXK0SSzxlB2h/EWT83upios6zCCK9g0YQ==
+	t=1796181034;
+	b=FErUCeMJh+9P15YJJQNXcVPUz/hmuzdA6y/4UCqYHPGYCLsp9Dvppj6rHSdX/n30/vt0
+	 uhWMYYYIh2qjUTwEstV5GGVRUbZ8pQfYF3MbfPk2IzUQ5YBMfTtaRR/kGfcgaVMUt4TPI
+	 KKJ8dctojPF9ftcK/bFAMWb6cZqQh+tclBdxl1Kl0Q+jdINtw3dzXtkS6/eN0S9VCxXZ5
+	 W91eASHJ8AmmSMgwaMvatqY8+f0jQds+sc4g4Hfxsar4v6SfCSyEXDQQ6V0rd02wiIp8N
+	 KS6SHrNg+XbMAOM8F4ffZ1l3LXwE5IA4E+IyWMDJOiqgx/WHeQ8PXef0S5l/brnLDug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178615;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vK+Rf18hEATAR5611tvNvWRVWLEy+8oTTlEj/GZ66BA=;
-	b=bMbLaqkfPYtHxMArTOFWKfj34MSgjDmQcslSZamdyEV6oBkgYmeqATS3u5N7JlNDKiNA
-	 uJywWaDbbC1es81vEifuLP0HoXb/crU1iIF6aWgej4wH/PhFNI44K3j8fevY3aVQ48r7u
-	 7kzlVekDGk+lk8OGI+7VJPji/5ZMdDK2mo1UW0ZszvLTHmh1cfL3Ftyzp4PDWEeNPiiYt
-	 KjqfKF+DBgjuJz4qSdsXHOnUo0w+o3RUaDgRtCjJO3NZP3j4lKg9TAu0FFaLTJvKu2yHM
-	 msHnh7BunlPMKsz1bxcfvpMVF16eapSPNtVYxaCySdretCx9DtvOuty/WYZO9tDuYHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181034;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=DkzpJ/aG2D6lGZJQRWUxfMjRWjrE6en0WVXEixyVV9A=;
+	b=z/vhdrEJUTmxyaqvNlTddgnpvs7G1YDLVNSTxzmYVxHorxJWrRCbU86kA9S1YKbY+Gjj
+	 C3Xw3e3mybt/V6I3r9+wW4epJe6v9XXd+jFEEM1mvgNQHEeh6OfEayXpwMdTEp+h431X/
+	 5mmlH14EB/6BOz45rppQzCgfYBvUkSyHIzBjBOBqk9TKFAupGuR/28olJd44jLcA72xzE
+	 lUnWYH3MN7G0XTsRxjzKd4brwi304t7SkvREgsut94o/7ifJfbQnD3EByHeigCb0KFYXp
+	 R9gOjm6cCNYgrO/ASi2eB/Rh4fOdyoEs4db2A1ZyTP4dnzVrdWOLs906Vb7xyUKF/2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZNoW0tv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13D4606A68C;
-	Wed,  2 Dec 2026 02:30:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZNoW0tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BE401F0089A;
-	Wed,  2 Dec 2026 02:30:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796178615;
-	bh=vK+Rf18hEATAR5611tvNvWRVWLEy+8oTTlEj/GZ66BA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SZNoW0tvdtbO/flQrkMzVOJykxJqJXvi+t6sm19Q1Zr88KD/EBUKyP2vNX6ndmFtr
-	 0nZKd7X+S4WHVJkR891AWV+lSNPMj+RFZP0mBx0kuLz7olSGHCt+GoMIa06UYIMVag
-	 fTlxrgmhO+oDhWRSiF5CXQwFn5z1SGmgIzMELGcn47F02uXIDBO4e8MtuxRaqQjgpe
-	 raJxZ6IFa6M6FeFjZjLGTE4RP5EejtEwE/blLMWYFURB8mosJQ4uDYV78CY7xq1AV9
-	 hTO73+qtmgohWi0/fpDRn0HljaqCErb+IcvXZms7z/MBDaFmQIOfBadsdNvl+TWo7n
-	 ovK8kfRzIckHA==
-Date: Wed, 2 Dec 2026 02:30:13 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] crypto: adiantum - Use the ChaCha library
-Message-ID: <20261202023013.GC2427638@google.com>
-References: <20261201080825.56171-1-laveeshb@laveeshbansal.com>
- <20261201080825.56171-3-laveeshb@laveeshbansal.com>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E26B0606A31A;
+	Wed,  2 Dec 2026 03:10:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E26B0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.102])
+	by gateway (Coremail) with SMTP id _____8DxOvAbjA9rpeokAA--.38472S3;
+	Wed, 02 Dec 2026 11:10:19 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJAxmM0XjA9ry6k4AA--.44630S2;
+	Wed, 02 Dec 2026 11:10:17 +0800 (CST)
+Message-ID: <b83386e4-907c-4cc9-83ca-bca7dcdacf4f@loongson.cn>
+Date: Wed, 2 Dec 2026 11:07:25 +0800
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -58,65 +45,89 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201080825.56171-3-laveeshb@laveeshbansal.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] tpm: loongson: bound the response by the shared buffer
+ size
+To: Fang Xieyan <fangxy@xiaopeng.com>, Peter Huewe <peterhuewe@gmx.de>,
+ Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-crypto@vger.kernel.org,
+ linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Lin Qiaojie <linqj@xiaopeng.com>
+References: <20261202011913.65166-1-fangxy@xiaopeng.com>
+Content-Language: en-US
+From: Qunqin Zhao <zhaoqunqin@loongson.cn>
+In-Reply-To: <20261202011913.65166-1-fangxy@xiaopeng.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJAxmM0XjA9ry6k4AA--.44630S2
+X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
+X-Coremail-Antispam: 1Uk129KBj93XoW7CF13CF47KFykWFykZw1UArc_yoW8Cr18pF
+	WrC3y7Cry5Jr1xCw15tr45Zry3Arn8J34qgaykAa48AF1UJr4FgryUXry2gry7Cr4kGr17
+	K3yvgF48uF1qvrcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUyCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
+	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
+	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j0FALUUUUU=
 
-On Tue, Dec 01, 2026 at 12:08:25AM -0800, Laveesh Bansal wrote:
-> diff --git a/crypto/adiantum.c b/crypto/adiantum.c
-> index 5e16d2c4699b6..a78bf9f8d6145 100644
-> --- a/crypto/adiantum.c
-> +++ b/crypto/adiantum.c
 
-Maybe add <linux/unaligned.h> for the new use of get_unaligned_le32(),
-rather than relying on a transitive inclusion.
-
-> +/* The IV is the 24-byte nonce followed by the 8-byte stream position. */
-> +static void adiantum_xchacha_init(struct chacha_state *state,
-> +				  const u32 key[CHACHA_KEY_WORDS], int nrounds,
-> +				  const u8 iv[XCHACHA_IV_SIZE])
-
-Both callers use a starting stream position of 0.  The
-'iv = nonce || stream_pos' packing is an unnecessary holdover from
-crypto_skcipher.  Perhaps simplify this to take just the 24-byte nonce,
-and make it assume that the starting stream position is 0?
-
->  /*
->   * Given the XChaCha stream key K_S, derive the block cipher key K_E and the
-> @@ -96,34 +101,26 @@ struct adiantum_request_ctx {
->   * get indirectly by encrypting a buffer containing all 0's.
->   */
->  static int adiantum_setkey(struct crypto_skcipher *tfm, const u8 *key,
-> -			   unsigned int keylen)
-> +			   unsigned int keylen, int nrounds)
-
-keylen is never actually used.  Now that this function is no longer
-installed directly as skcipher_alg::setkey, it would make sense for it
-to take 'const u8 key[CHACHA_KEY_SIZE]' and no keylen.
-
-> +			u8 buf[CHACHA_BLOCK_SIZE];
-
-Should add __aligned(sizeof(long)), like lib/crypto/chacha.c has.
-
->  	if (round_up(stream_len, CHACHA_BLOCK_SIZE) <= req->cryptlen)
->  		stream_len = round_up(stream_len, CHACHA_BLOCK_SIZE);
+在 2026/12/2 09:19, Fang Xieyan 写道:
+> @@ -19,13 +19,17 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+>  {
+>  	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+>  	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
+> +	u32 data_len = READ_ONCE(cmd_ret->data_len);
 >  
-> -	skcipher_request_set_tfm(&rctx->u.streamcipher_req, tctx->streamcipher);
-> -	skcipher_request_set_crypt(&rctx->u.streamcipher_req, req->src,
-> -				   req->dst, stream_len, &rbuf);
-> -	skcipher_request_set_callback(&rctx->u.streamcipher_req,
-> -				      req->base.flags, NULL, NULL);
-> -	err = crypto_skcipher_encrypt(&rctx->u.streamcipher_req);
-> -	if (err)
-> -		return err;
-> +	if (bulk_len) {
-> +		adiantum_xchacha_init(&state, tctx->stream_key, tctx->nrounds,
-> +				      rbuf.bytes);
-> +		adiantum_stream_xor(&state, tctx->nrounds, src, dst,
-> +				    stream_len);
-> +		chacha_zeroize_state(&state);
-> +	}
+> -	if (cmd_ret->data_len > count)
+> +	if (data_len > count)
+>  		return -EIO;
+>  
+> -	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
+> +	if (data_len > tpm_engine->buffer_size)
+> +		return -EIO;
 
-The calculation of stream_len should be moved into the new if statement.
+The hardware returns correct data and the transfer itself succeeds. 
 
-- Eric
+The issue is that the DMA buffer allocated by the kernel is too small, 
+
+hence -EIO should not be returned here. I guess we can do it like this:
+
+
+@@ -20,9 +20,12 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+        struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+        struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
+
+-       if (cmd_ret->data_len > count)
++       if (data_len > TPM_BUFFSIZE)
+                return -EIO;
+
++       if (count < data_len)
++               return -EINVAL;
++
+        memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
+
+        return cmd_ret->data_len;
+@@ -58,6 +61,10 @@ static int tpm_loongson_probe(struct platform_device *pdev)
+        tpm_engine = loongson_se_init_engine(dev->parent, SE_ENGINE_TPM);
+        if (!tpm_engine)
+                return -ENODEV;
++
++       if (tpm_engine->buffer_size < TPM_BUFSIZE)
++               return -ENOMEM;
++
+        cmd = tpm_engine->command;
+        cmd->cmd_id = SE_CMD_TPM;
+        cmd->data_off = tpm_engine->buffer_off;
+
+Qunqin,
+
+Thanks.
+
