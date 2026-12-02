@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200492;
-	b=mv8NRhDQ779ps8kuM8fMUY2FN5E7MkU6l7OMpcv0nEpPBbc1iHY5gqlNTi9He5gPj+lD
-	 11pfBTSOoCiAK9f1P/0fzVtEPXvGOYuu5Id4pQU6dI4fhewmi2eR/0R6+uW0KDac0J6bx
-	 c8wfLT1dC6WrA2cw8AsCQ0OP/EjXS+uOVXLjzNw4gEiVk3EwNYzCQoVKB1+H2V/hzysXO
-	 2xiB6wy40DSWEb3bShf2l0CXucxZKXq5DILqjXmhxq25bxOPXe+tS5Bt6iLF+o4TixCyn
-	 BaB5nbL/lK47GGK/eVR3KJAxL+m0KMJ3h1i8Ogj6Tio+NQBuhIbYO1F+9hkPCI9kWkg==
+	t=1796200585;
+	b=IQ9kD7Th28m7Dmy4Jh3YYCtdN2ho9Xva0/CCL7g3j9F0gg8wg5oG1M9m2dr2gpP7od4R
+	 1HMP1hlLKP0/IS1sR1INDdhAiJ0PIooL4pUdC1iiFQwvynZpDdoHPyRHgz93sPAca/nAb
+	 LRAs75y27LV8bLZpG82c17NnCnrqbNGwtOw0QR8KyoDwQFXCkZtTBiofYTUbGN2/+XLs+
+	 NsvQkUIvhJKAttZ9RdM+WxXe/z8d4cFkrsKIVbLre/bCTQnTPSUblOcqfmeP45gxz3Tj/
+	 3QxWJGlQ5Zpyg88NFe5bvK9/gJxsFiYcDTKYQ0XH77R2Tn6pMTf8Yi+a+2n3L1FI70A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200492;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
-	b=FgVJhi4/hhjOa3sNT8oUOG9ByD6zk7UniEXk/+N70eMvC2Q6olQ5GtowgrpwqgMukl7V
-	 BOD8kJUiSWA0PDBVFBrDDbg26QyXA7js5MbP/EcpfsmBn8hxvoZgf3wQ1AsN8pia7WBZK
-	 lb47jYOewoYWxzLPXbWIiO3O225c+OLcY+FJkhqtQ8iExxax2SxwKpj4WsdXbT4rjCeCi
-	 uh71HOIP9anVautGDuUalKMXDU39tSmol6FQ6tV6A4zyxGKEw+3AeOpJM2COAfvtmyh/a
-	 4Vl93wfwoqB+JoCz18OIUCdsrnIV4SPVAoGNEJoFcmYpDL0r1/XMCz8owSRp0L0JEYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200585;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lfTyhHQ4M8RdQSYMnzWMg0iVi2PHO637eLRzi4xiRGM=;
+	b=eWXjdWH6wxK1D+myEfD4KSBkObbAijC0dOFKe8v20sxJNqXiWGpgYOoUuhEjAmQhbCPa
+	 Pn7z6ZRMxDFQnYSSf3nK48nN+nYTKctN1Z/q1P8/UnVl2kw8XWNomol3esAoKY7eNbpBC
+	 Uu2D2EDoE5EQ3JxDcDWM8KrHYtplFhulPEnhG6erN41zRkKIyad81Dvzb6n4zzu7Qhrqe
+	 4pVdwg2XeRTZoYNYG0+r9fiXaWZX24WIB/83c4Mw89sdQiCFpk4gTu/mjiAuQhLP3+bdp
+	 jaeUEbVTgVTy5rqy7R7aLxUKYrKvq59wNCaIIRa4/GQzD2CvfhXEx5gb7y1diq9+92Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="oe/s9QBe";
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH+08ELx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F195606A329;
-	Wed,  2 Dec 2026 08:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F195606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 067CF606A31A;
+	Wed,  2 Dec 2026 08:36:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=oe/s9QBe
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id EA8C920841;
-	Wed,  2 Dec 2026 09:34:42 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id aL8p1nbfxjhW; Wed,  2 Dec 2026 09:34:42 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id C43522085F;
-	Wed,  2 Dec 2026 09:34:41 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C43522085F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796200481;
-	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=oe/s9QBeBmboVyf993KCfz/mZLwoWHo7hGL/5Vy1ehjbqNFYfytgn6BKpnCfcLMCL
-	 lB13yK73iiEfISP2jfSZERr+XSudSnc20fQTvS6RGVmx4DF42qcjxpja1SPhyRQlbF
-	 nXEbJHCPV0V6/Qw95BZZQK4bnvHtDszmsqxIEq1r92NMoWZIXcLrM3ABWrmJwmlTWa
-	 6gfw0wW11aUEdwCm+bjQAfiwjOIQG7NqNKqasLk03nqe4st8e0ksMJcvTI8vFbR1MA
-	 wMqODDld+YRqY+zRpR3YlVeXKIjobhPSsQDqETd/IJAjqmL8O7PKrcGmZTdeSFRQWU
-	 +ezt6vqKpdFdQ==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 2 Dec
- 2026 09:34:41 +0100
-Received: (nullmailer pid 2402856 invoked by uid 1000);
-	Wed, 02 Dec 2026 08:34:40 -0000
-Date: Wed, 2 Dec 2026 09:34:40 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Eric Biggers <ebiggers@kernel.org>
-CC: Hong In-su <his1415@pribit.com>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <horms@kernel.org>, <sd@queasysnail.net>,
-	<andrew+netdev@lunn.ch>, <csh0052@gmail.com>, <oss-drivers@corigine.com>,
-	<linux-crypto@vger.kernel.org>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-Message-ID: <aw_YINcm2NPEPSl4@gauss4>
-References: <20261201065711.GC7060@sol>
- <20261201090916.52414-1-his1415@pribit.com>
- <20261201171549.GA2023@sol>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH+08ELx
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5A8C71F0089F;
+	Wed,  2 Dec 2026 08:36:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796200584;
+	bh=lfTyhHQ4M8RdQSYMnzWMg0iVi2PHO637eLRzi4xiRGM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HH+08ELx1OeN0H4xoSQyXoyGqkGYpNhmNNLHeWcsCB25utQiG77/CxGN5cSTCWcNx
+	 RqVGWX1b/OMw8MifVdAj1k2Oj+vW3NEDuSJh0CkjM7m9qmOrLTkXrXIyBAYQFkivSv
+	 y86U4OJBvZ3UlDEuu6YisKmLM49NUGOWA2zcDwr5BigrLLyDuefD58Waa5X0I55lex
+	 sDHWTpw52AmegKDGxhakiBk6J1AXQbaSWxEnA29XEpV1Kp33/6bdwVUvyCcvGUH0s9
+	 ZBRbmwr5vgD8DiuUaOE2nlO/TDDbjBpUGeCSHaGC68bGGBVSNrYf3B/19C/pBLmVmh
+	 b2svV+Mbm1tzg==
+Date: Wed, 2 Dec 2026 09:36:20 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Stanimir Varbanov <svarbanov@mm-sol.com>, 
+	Eneas U de Queiroz <cotequeiroz@gmail.com>, Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, 
+	Eric Biggers <ebiggers@kernel.org>, Demi Marie Obenour <demiobenour@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Russell King <linux@armlinux.org.uk>, Abel Vesa <abelvesa@kernel.org>, 
+	Udit Tiwari <udit.tiwari@oss.qualcomm.com>, linux-crypto@vger.kernel.org, 
+	Jesse Casco <jesse.casco@gmail.com>, Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+Subject: Re: [PATCH v14 2/2] crypto: qce - split the crypto driver into core
+ and crypto parts
+Message-ID: <ymnzpzb7ckkjyv522krgcy5kzdczmqp663cofglock237hugjh@e6vl7o7x33ps>
+References: <20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com>
+ <20261201-qce-fix-self-tests-v14-2-7323f051aa50@oss.qualcomm.com>
+ <sashiko-outbox-243705@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -85,45 +66,52 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201171549.GA2023@sol>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
+In-Reply-To: <sashiko-outbox-243705@kernel.org>
 
-On Tue, Dec 01, 2026 at 09:15:49AM -0800, Eric Biggers wrote:
-> On Tue, Dec 01, 2026 at 09:09:16AM +0000, Hong In-su wrote:
-> > Hi Eric,
-> > 
-> > I agree that AES has much broader support. I am not claiming
-> > any performance or cryptographic advantage of ARIA over AES.
-> > 
-> > The motivation is to support cryptographic algorithm
-> > requirements in VPN products developed for the Korean market.
-> > 
-> > Similar to Camellia and SM4, which are already supported by
-> > XFRM, ARIA is a nationally standardized block cipher with
-> > existing implementations in the Linux crypto API.
-> > 
-> > The benefit is not to replace AES, but to allow users with
-> > specific algorithm requirements to use the existing ARIA
-> > implementations through XFRM without maintaining local
-> > kernel patches for each kernel version.
-> > 
-> > I believe this is a useful addition for environments where
-> > ARIA support is needed.
+On Tue, Dec 01, 2026 at 04:27:06PM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] crypto: qce: missing QCOM_CRYPTO_CORE dependency and stale
+>   Kconfig help
+> --
 > 
-> Camellia and SM4 are mistakes too and should be phased out too.  Every
-> country does not need their own ciphers.
+> commit b37984a6ef85715b408c0ae31d1de0c37570e2ec
+> Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > 
-> South Korea (and I have to say South specifically, since North Korea has
-> their own ciphers) is also pushing an entirely different block cipher,
-> LEA.  And SEED is already in the kernel too.  So that's three block
-> ciphers for just one country, so they do not even agree on one.
+> crypto: qce - split the crypto driver into core and crypto parts
 > 
-> At this point I think we should just say no.  There is a huge
-> maintenance cost to supporting all of these in the crypto layer.
-> (And as Antony pointed out this has no codepoint allocated in IKEv2.)
+> This commit splits the Qualcomm Crypto Engine driver into a core platform
+> driver in drivers/soc/qcom/qce-core.c that manages interconnect bandwidth
+> voting via runtime PM and creates the "qce.crypto" auxiliary device, and
+> converts drivers/crypto/qce to an auxiliary driver.
+> 
+> > diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
+> > index f6b083ed284e5..e2bbdc60ee7a5 100644
+> > --- a/drivers/crypto/Kconfig
+> > +++ b/drivers/crypto/Kconfig
+> > @@ -513,6 +513,8 @@ config CRYPTO_DEV_QCE
+> >  	tristate "Qualcomm crypto engine offloader"
+> >  	depends on ARCH_QCOM || COMPILE_TEST
+> >  	depends on HAS_IOMEM
+> > +	depends on PM
+> > +	select AUXILIARY_BUS
+> >  	help
+> >  	  This driver supports Qualcomm crypto engine offloader hardware. To
+> >  	  compile this driver as a module, choose M here. The module will be
+> 
+> [Severity: Low]
+> Should CRYPTO_DEV_QCE depend on QCOM_CRYPTO_CORE (or QCOM_CRYPTO_CORE ||
+> COMPILE_TEST)?  Without QCOM_CRYPTO_CORE enabled, nothing binds to the QCE
+> devicetree node or creates the "qce.crypto" auxiliary device, so qcrypto
+> loads but can never bind to any device.
+> 
+> Also, the help text below still says that by default qcrypto will "scale
+> down the interconnect bandwidth", which is now handled by qce-core.c
+> instead.
+>
 
-Right, and without IKEv2 codepoints this is pretty useless. I don't
-apply this without the needed codepoints.
+Ah, damn you Sashiko! But yes, it does make sense.
+
+Bartosz
