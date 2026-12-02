@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200585;
-	b=IQ9kD7Th28m7Dmy4Jh3YYCtdN2ho9Xva0/CCL7g3j9F0gg8wg5oG1M9m2dr2gpP7od4R
-	 1HMP1hlLKP0/IS1sR1INDdhAiJ0PIooL4pUdC1iiFQwvynZpDdoHPyRHgz93sPAca/nAb
-	 LRAs75y27LV8bLZpG82c17NnCnrqbNGwtOw0QR8KyoDwQFXCkZtTBiofYTUbGN2/+XLs+
-	 NsvQkUIvhJKAttZ9RdM+WxXe/z8d4cFkrsKIVbLre/bCTQnTPSUblOcqfmeP45gxz3Tj/
-	 3QxWJGlQ5Zpyg88NFe5bvK9/gJxsFiYcDTKYQ0XH77R2Tn6pMTf8Yi+a+2n3L1FI70A==
+	t=1796206045;
+	b=EmfAuaDtZMXcRL4oqsUamNHvrWsF27ChNv1WJgDnx2ycZ8VamhyUKgY/5UwNqCD+we1Y
+	 pQHNz90Mpb/gx+NjAXJTaBdhutTGRZXci9nG694PyK1USRXm/MvwYIJKVa/d/cXaD1fIg
+	 dmhxMm4JeoyXCukG5Hlcr1W1ei+EgIpCIpjdPR85NV1kKbP5SeJ2ru441l1aat3UXpuOY
+	 PqFKyKS49xdwdKfQ0yVYE20TP0U5Vh/hIcwvMNup82yLulQLfRSPH4bPQF11okZ4eYiY7
+	 4cnBkNmQ0KXhxV9YnfTScO47C4QyZ9NIqhwmH4f8gldsb36qN6rrYz1GuUaZ4T3GqPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200585;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lfTyhHQ4M8RdQSYMnzWMg0iVi2PHO637eLRzi4xiRGM=;
-	b=eWXjdWH6wxK1D+myEfD4KSBkObbAijC0dOFKe8v20sxJNqXiWGpgYOoUuhEjAmQhbCPa
-	 Pn7z6ZRMxDFQnYSSf3nK48nN+nYTKctN1Z/q1P8/UnVl2kw8XWNomol3esAoKY7eNbpBC
-	 Uu2D2EDoE5EQ3JxDcDWM8KrHYtplFhulPEnhG6erN41zRkKIyad81Dvzb6n4zzu7Qhrqe
-	 4pVdwg2XeRTZoYNYG0+r9fiXaWZX24WIB/83c4Mw89sdQiCFpk4gTu/mjiAuQhLP3+bdp
-	 jaeUEbVTgVTy5rqy7R7aLxUKYrKvq59wNCaIIRa4/GQzD2CvfhXEx5gb7y1diq9+92Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
+	b=vbKgsJHQqwTqQIErpsjtgH4wtwtuTc9GAUu6ZzV83AV6sXt1jdwR7ZOLPfBpmtX0kLAN
+	 d3ImARzKdjeBZ72Wujq0LNU8rQCYnOWDPotP1GmwYIJnqmOC6Zl2dxU5/YYYwAHf0Mo0t
+	 qO/e8XALtNGSZ9d2H8+mwKGaWZtk4zqb6+BSTGXFxKfTAollLjRaOAWFeA1tUDIThFLrW
+	 JBWjHe6x7XlSQvsNLtkBQbVm4qM8H9Ssd7+y9/r6TwF0u6+WpnNNnIBc7yWFSt8YdATxb
+	 RKS/QDdQMAe8yMMnbvk0L2rA7zJgNZmds9GskkBl03YxsaUYYqh2ymUGfx+LfW5tPfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH+08ELx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1rKMoXC;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 067CF606A31A;
-	Wed,  2 Dec 2026 08:36:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B158606A32C
+	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 10:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B158606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HH+08ELx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5A8C71F0089F;
-	Wed,  2 Dec 2026 08:36:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796200584;
-	bh=lfTyhHQ4M8RdQSYMnzWMg0iVi2PHO637eLRzi4xiRGM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HH+08ELx1OeN0H4xoSQyXoyGqkGYpNhmNNLHeWcsCB25utQiG77/CxGN5cSTCWcNx
-	 RqVGWX1b/OMw8MifVdAj1k2Oj+vW3NEDuSJh0CkjM7m9qmOrLTkXrXIyBAYQFkivSv
-	 y86U4OJBvZ3UlDEuu6YisKmLM49NUGOWA2zcDwr5BigrLLyDuefD58Waa5X0I55lex
-	 sDHWTpw52AmegKDGxhakiBk6J1AXQbaSWxEnA29XEpV1Kp33/6bdwVUvyCcvGUH0s9
-	 ZBRbmwr5vgD8DiuUaOE2nlO/TDDbjBpUGeCSHaGC68bGGBVSNrYf3B/19C/pBLmVmh
-	 b2svV+Mbm1tzg==
-Date: Wed, 2 Dec 2026 09:36:20 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Stanimir Varbanov <svarbanov@mm-sol.com>, 
-	Eneas U de Queiroz <cotequeiroz@gmail.com>, Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, 
-	Eric Biggers <ebiggers@kernel.org>, Demi Marie Obenour <demiobenour@gmail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Russell King <linux@armlinux.org.uk>, Abel Vesa <abelvesa@kernel.org>, 
-	Udit Tiwari <udit.tiwari@oss.qualcomm.com>, linux-crypto@vger.kernel.org, 
-	Jesse Casco <jesse.casco@gmail.com>, Pankaj Patil <pankaj.patil@oss.qualcomm.com>
-Subject: Re: [PATCH v14 2/2] crypto: qce - split the crypto driver into core
- and crypto parts
-Message-ID: <ymnzpzb7ckkjyv522krgcy5kzdczmqp663cofglock237hugjh@e6vl7o7x33ps>
-References: <20261201-qce-fix-self-tests-v14-0-7323f051aa50@oss.qualcomm.com>
- <20261201-qce-fix-self-tests-v14-2-7323f051aa50@oss.qualcomm.com>
- <sashiko-outbox-243705@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1rKMoXC
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e47347279so7857614f8f.1
+        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 02:07:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206043; x=1796810843; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
+        b=P1rKMoXCiv+fR2dzdtypEAVIgEWTc4cpV0LeiJIEFli4TqAqRl+dG4VKbBChtu8gPg
+         vYAXvrRxGfLGmt6YwdTNth2B4fP+SiXjnNiDi0VWUjiz0BBa0beD+JWmBaDVrBOTBBhK
+         SjN3gAe5Aig3s92qwyPjZoPobO17pU+q+FTZluDxLlz6PdpEHsfMUk4p31HUz77uHbbJ
+         dbrkboMxsnIx8qBnTY6nyQ0V8GHN717MeCEy6CS379oL7P9Lhp8dElR1IUn+TAdUfGBu
+         gKyzlOjCyHNOkKkyfwebvGjej+zPPoGgrsqjv6q9XYV4RFIhAIFjeOlN9CrHXt474yEu
+         PFZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206043; x=1796810843;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
+        b=z7o626Qms9he0XR26WymF1w0H2N+WrS+yJ1uIQDQsE5mK6TUCrUtLU7+10aOBkq148
+         CYt0a5emeZM85eTGlUDNHsNSeIYw7nt3w0jAEE/Sw0sczS1M6yFM6i5AN/whnENgSc7K
+         byHDQZ8pSTu3mmFpMq9CwHNpJNB1QBKljQRd/k8NZhuI9ptlh6Pmy8yo1DjbtBDVh709
+         wozrEvXHMEmq8K5L46RKZFv0hg7lSys/Oin6lliv5TydbFsqC1PoPjQuTvpNrmi1jWsN
+         N0wKmul/yZhG4X1z77cdhFABIaeVHEslLH/HnihjbgT5mpV9FSrdKIfBt5U2sUwd76rl
+         iKRA==
+X-Gm-Message-State: APuU4Z9m93IHxfj/HDPnjnOjkdGeceoNa+wH5MRTjKS3lZFAGmPDxQz/
+	OSTp6A+/naz/28SDADCDokbhWSDwgKcfiqtYwZWZNkd5YeZwU02tWwn4
+X-Gm-Gg: AZFdTZej+uBxII84aGnb9Kfdke36Cm6oHAflQz7bJR0sAKDQy5aMAzckfCtUSsmC1uZ
+	tfIzcd2N8rFYgPbWdTCk4M9EB11rJBt1FMUrNvYn3wqxHRgPDjor/uiL4yoGkK3M3NXSpmY7vS3
+	XMS5MbJ0zFfexLJT2DPR42MdeMMMRsPoWQcMQZ1iZ5onTVvZlb7lGGUGweJ9ekd6ulofHeVFQOx
+	6Wx+CgfCSfftOWm7M+19qPSGF5yikVaR8CMvldYFodRhFxKH+5h2gb/iHzDR4JIpPD00EqsoQHJ
+	PQ2qU52rCIYapNXEy+MASVzZRGmfhhWXsvqhb4ySRU9X1PpmmW5qgfnzV5lcsH9Q3S6jxPGZZF1
+	eE7OjeZ5nB0Be3ppWx8xLC+PUCmrayfIj7VAduM+4UcCyBRGjqvbrTCWJBbVQOt6+pL4HNZ5gtN
+	tcTyTwr83yfDdEwC2v0b8h8vd1GWD5ZHq8aSpF2HeXCXPVlOoC9NM3ujOQ8JkYvAFNBhXIBvRya
+	EEC5REhSJPG19il68QQER+PgqBys2psVMeMBIT/oPxfAaWWRlhkw1yEmYeTchdk2R3jFK2EofX2
+	uU4bJ2FYx1rQliZOtGnrFfR/gVgsgcRVFfblVRem4brEYBK0Jafk0sRpfTq+feHLhZI=
+X-Received: by 2002:a05:6000:4008:b0:4b6:8c1:bc3d with SMTP id ffacd0b85a97d-4b608c1bc69mr52667220f8f.57.1796206043409;
+        Wed, 02 Dec 2026 02:07:23 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:07:22 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jose Nieto <jnieto.alaber@gmail.com>
+Subject: [PATCH v15 00/35] crypto: amlogic: add support for G12/AXG/A1/S4 and misc fixes
+Date: Wed,  2 Dec 2026 11:06:39 +0100
+Message-ID: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -66,52 +105,130 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-243705@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 04:27:06PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] crypto: qce: missing QCOM_CRYPTO_CORE dependency and stale
->   Kconfig help
-> --
-> 
-> commit b37984a6ef85715b408c0ae31d1de0c37570e2ec
-> Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> 
-> crypto: qce - split the crypto driver into core and crypto parts
-> 
-> This commit splits the Qualcomm Crypto Engine driver into a core platform
-> driver in drivers/soc/qcom/qce-core.c that manages interconnect bandwidth
-> voting via runtime PM and creates the "qce.crypto" auxiliary device, and
-> converts drivers/crypto/qce to an auxiliary driver.
-> 
-> > diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
-> > index f6b083ed284e5..e2bbdc60ee7a5 100644
-> > --- a/drivers/crypto/Kconfig
-> > +++ b/drivers/crypto/Kconfig
-> > @@ -513,6 +513,8 @@ config CRYPTO_DEV_QCE
-> >  	tristate "Qualcomm crypto engine offloader"
-> >  	depends on ARCH_QCOM || COMPILE_TEST
-> >  	depends on HAS_IOMEM
-> > +	depends on PM
-> > +	select AUXILIARY_BUS
-> >  	help
-> >  	  This driver supports Qualcomm crypto engine offloader hardware. To
-> >  	  compile this driver as a module, choose M here. The module will be
-> 
-> [Severity: Low]
-> Should CRYPTO_DEV_QCE depend on QCOM_CRYPTO_CORE (or QCOM_CRYPTO_CORE ||
-> COMPILE_TEST)?  Without QCOM_CRYPTO_CORE enabled, nothing binds to the QCE
-> devicetree node or creates the "qce.crypto" auxiliary device, so qcrypto
-> loads but can never bind to any device.
-> 
-> Also, the help text below still says that by default qcrypto will "scale
-> down the interconnect bandwidth", which is now handled by qce-core.c
-> instead.
->
+This is v15 of the Amlogic crypto driver series originally posted by
+Alexey Romanov.  It rebases the series onto linux-next (next-20261123) and
+adds, on top of the original patches, the fixes required for the current
+tree and the corrections raised during review.
 
-Ah, damn you Sashiko! But yes, it does make sense.
+This version is sent as its own thread, as requested.
 
-Bartosz
+The original 22 patches by Alexey Romanov are kept untouched (authorship is
+preserved); I only appended my own Signed-off-by trailer, so the DCO is
+complete now.
+
+On top of them:
+
+  - the fixes that landed in the driver since v12 are preserved (IRQ
+    handler return value and fallthrough, devm clock management, DMA SG
+    unmap on the cipher error path, probe cleanup, devm_kmalloc_obj
+    conversion);
+  - three patches add what is needed for the current code (drop
+    CRYPTO_ALG_ALLOCATES_MEMORY so dm-crypt can select the hardware engine,
+    the ahash ->digest one-shot path, and a small cleanup);
+  - the review fixes: probe/registration error paths, key/IV descriptor
+    sizing and CBC IV reload, the redundant A1 platform data, the A1/S4
+    crypto clock, hasher request completion and DMA context, algorithm
+    pointer cleanup on unregister, per-flow completion init before the IRQ,
+    a per-request key/IV buffer, and keeping the bus clock enabled.
+
+Changes in v15:
+  - add my Signed-off-by to every patch carried from Alexey (DCO);
+  - drop the "keep standard property order" binding patch: clocks may stay
+    after interrupts;
+  - sent as a new thread (not attached to v13/v14);
+  - hasher: return 0 after finalizing the request (the crypto engine also
+    completes it on a negative return, causing a double completion), use
+    ahash_request_ctx_dma(), always unmap the partial buffer, and guard a
+    NULL request scatterlist;
+  - core: clear algs[i].mc on unregister, initialize the per-flow
+    completion before requesting its IRQ, and get/enable the device tree
+    bus clock;
+  - cipher: size the key/IV setup descriptors from the actual key/IV
+    length (fixing an out-of-bounds DMA read in ECB mode on GXL/AXG),
+    reload the CBC IV on every hardware kick (fixing multi-batch CBC),
+    keep the DMA-mapped key/IV buffer per request (removing a race between
+    concurrent requests on the same transform), zero the unused tail of the
+    per-tfm key buffer on re-key and make meson_handle_cipher_request()
+    static.
+
+Tested on Khadas VIM3 (A311D / G12B), booted with a linux-next kernel
+built from this series:
+  - the crypto self-tests (known-answer tests) pass for ecb/cbc(aes) and
+    sha1/224/256;
+  - dm-crypt with aes-cbc-plain runs on top of cbc-aes-gxl and the
+    driver's request counter accounts for the I/O;
+  - the hardware hasher matches a software SHA-256 for both the one-shot
+    and the streaming (init/update/final) paths, including a >8 MiB
+    multi-batch CBC request.
+
+A note on the automated review reports against v13/v14 (Sashiko):
+  - the claim that ctx.keyiv.len does not cover the CBC IV is not correct
+    for this series: for CBC, ctx.keyiv.len is extended to
+    AES_MAX_KEY_SIZE + ivsize before the buffer is mapped;
+  - the sg_virt()/sg_dma_len() coalescing concern does not apply on these
+    SoCs: there is no IOMMU, dma_map_sg() keeps the scatterlist entries and
+    the DMA segments 1:1, and the key/IV buffer is separate request memory.
+
+Thanks,
+Jose
+
+Alexey Romanov (22):
+  dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt
+    lines
+  dt-bindings: crypto: amlogic,gxl-crypto: support new SoC's
+  crypto: amlogic - Don't hardcode IRQ count
+  crypto: amlogic - Add platform data
+  crypto: amlogic - Remove clock input
+  crypto: amlogic - Add MMIO helpers
+  crypto: amlogic - Move get_engine_number()
+  crypto: amlogic - Drop status field from meson_flow
+  crypto: amlogic - Move algs definition and cipher API to cipher.c
+  crypto: amlogic - Cleanup defines
+  crypto: amlogic - Process more than MAXDESCS descriptors
+  crypto: amlogic - Avoid kzalloc in engine thread
+  crypto: amlogic - Introduce hasher
+  crypto: amlogic - Use fallback for 192-bit keys
+  crypto: amlogic - Add support for G12-series
+  crypto: amlogic - Add support for AXG-series
+  crypto: amlogic - Add support for A1-series
+  arm64: dts: amlogic: gxl: correct crypto node definition
+  arm64: dts: amlogic: a1: add crypto node
+  arm64: dts: amlogic: s4: add crypto node
+  arm64: dts: amlogic: g12: add crypto node
+  arm64: dts: amlogic: axg: add crypto node
+
+Jose Nieto (13):
+  crypto: amlogic: g12: drop CRYPTO_ALG_ALLOCATES_MEMORY
+  crypto: amlogic: hasher: add one-shot digest path
+  crypto: amlogic: drop unused field and stale includes
+  crypto: amlogic: fix probe and algorithm registration error paths
+  crypto: amlogic: fix setup descriptor lengths and CBC IV reload
+  crypto: amlogic: drop redundant A1 platform data
+  arm64: dts: amlogic: use the system clock for A1/S4 crypto
+  crypto: amlogic: fix hasher request completion and DMA context
+  crypto: amlogic: clear algorithm pointers on unregister
+  crypto: amlogic: minor cipher cleanups
+  crypto: amlogic: initialize flow completion before requesting IRQ
+  crypto: amlogic: keep the cipher key/IV buffer per request
+  crypto: amlogic: keep the bus clock enabled
+
+ .../bindings/crypto/amlogic,gxl-crypto.yaml   |  32 +-
+ arch/arm64/boot/dts/amlogic/meson-a1.dtsi     |   8 +
+ arch/arm64/boot/dts/amlogic/meson-axg.dtsi    |   7 +
+ .../boot/dts/amlogic/meson-g12-common.dtsi    |   7 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi    |   6 +-
+ arch/arm64/boot/dts/amlogic/meson-s4.dtsi     |   7 +
+ drivers/crypto/amlogic/Makefile               |   2 +-
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c   | 621 ++++++++++++------
+ drivers/crypto/amlogic/amlogic-gxl-core.c     | 274 ++++----
+ drivers/crypto/amlogic/amlogic-gxl-hasher.c   | 512 +++++++++++++++
+ drivers/crypto/amlogic/amlogic-gxl.h          | 121 +++-
+ 11 files changed, 1224 insertions(+), 373 deletions(-)
+ create mode 100644 drivers/crypto/amlogic/amlogic-gxl-hasher.c
+
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+-- 
+2.47.3
+
