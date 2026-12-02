@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232830;
-	b=IgGY2on0RJUf0q0YADXaCZS9VQEnsbfOr4+mpKSO1P7ixEZtAjyCUzDaWOgsl4U7fsUY
-	 5eKhF4lQ/PnlAGBLa18rexQGHXEEwT0wZe6LCnpV0cHGBKiaaYA3OIl/GrVKsZT7P0+YP
-	 3IeOeSOrBdm+hxQYGBu+8Gx2gJgJuvzGrvFB6hTbq8lNNxXx4LQo4sjJg1xvgoI3l63im
-	 GCxOc1lKDejMVfcMoTmxDi3VJW1Twf0Te3SFpVpJ6gUwxfkgH5IJesZSqoRY1TUiFaTw1
-	 aoLswP4dMTEFCYVAAXa24Itl9Irrg6rZB20wpLFIa6PXyefpInH6p7uAJGyHnxe25Jw==
+	t=1796232832;
+	b=jjYnQ18jYlSnQJf5sJpjLXdpFim7+iqgcJIndrVgr+Z7hUGsAp62afPeStT7belDF0lE
+	 oAmP/97NVa92CDpk6FMfvD2tMq32Eql9AijvcX/nZKdQOhwbnQmqqMqdcR6Z1XC3sBgGQ
+	 lsPyyNnXN2EZYW7pTd6y8KG6Jq5VWdmSCejtqMn06H5e0GJMQ80uVv6rKUU6aqndRKhbx
+	 XZPzYbgFTCQoOSYg6YpoCcuafEIbzSO0m1NHdhF1vWfUV3L1uB1B167JCSVnWsPVxnV2U
+	 RloFUQnCXeLU9YKoDAyJVT2+SZU+w5nsGDCkZcWWT5tZnVNlREK4uNVC2+3BdLCkAVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232832;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
-	b=ncN7H9kFg1FGHK785Z5A9EPu9SZJ2gM8zqFYz6MO4vV6l3t33yyXUExyxR3Iz8sTAVTs
-	 8fFHMrGhWAGM3Txf0JMTsAmpGYOmJeglifKfPtA/bP2syzcIc7OfD3gmn7bAtUZuWhdAc
-	 IhaGzbdhthuLggAVPx5IsUtiqO5Cd1XhgBWAWJhVgrOBUwfeayyTxj98+eoMbqItAvHWH
-	 JtenVOE6QZn0ZCnBmrVj8v2TgSHsQJT+aquw+aJFJmuvgud9I1cXm9k3HLmZEbhR7QDJh
-	 O2IKvaWNs4WllfwWyzqJSv6z7N4T3BvHfAvUDFrmQgVuCIjmVUnfYMdgZSmREjW0QOw==
+	bh=78E49OBy2vOoRp7AN/TR4ZTGCJZbMDDSfbiqD0uAN1c=;
+	b=AgIi2hnBitNSlwdoaoUm/zb+Fv8ZBQwYHGuhbchauWzzNLeldGsOkMFuBTxPXDicaKZi
+	 ijtm43qbKELI20VMt66RVc5TCRbETdz10B9y0vXrSI9lOmD7B1FEAjvU/VQ8Oh7w4OPgf
+	 hZ16cpZ3VlDM+ECadiAbiSGLMTvqjJvpL2zKDjkPgCk8HvnRI3YN0x8cZzAY/k6QeMmAG
+	 326ZAmULq4MzhplBOTuCyb09+8zfWCcbTH5DEJHW5fnTED7IAY0MQuCLO/y3Bi6YR//tM
+	 0752AdC42eKfbULNhrOcWIO28fWgejg1Ps/hr91BYGCvdUzjb9TgV/yrhKL5tUg1PcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OZV0CdCF;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eoCv8ojq;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8D3606A33B;
-	Wed,  2 Dec 2026 17:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8D3606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F518606A697;
+	Wed,  2 Dec 2026 17:33:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F518606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=OZV0CdCF
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eoCv8ojq
 Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173347euoutp02afbeb7662d78a078ad8e9d13bef84ae5~tgD1T9_5-0309303093euoutp02V;
-	Wed,  2 Dec 2026 17:33:47 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173347euoutp02afbeb7662d78a078ad8e9d13bef84ae5~tgD1T9_5-0309303093euoutp02V
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173349euoutp02be79f4e40b87c84e50b14263e221666e~tgD28LQWz0728507285euoutp02v;
+	Wed,  2 Dec 2026 17:33:49 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173349euoutp02be79f4e40b87c84e50b14263e221666e~tgD28LQWz0728507285euoutp02v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232827;
-	bh=zU7su/Gira4nXVpGLg7gv0LtQlNy4dNikMLeaZMKvHI=;
+	s=mail20170921; t=1796232829;
+	bh=78E49OBy2vOoRp7AN/TR4ZTGCJZbMDDSfbiqD0uAN1c=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=OZV0CdCF6q4W5aA5bFExKJJgWmxO2i5BLAEHKmaMhMuTnQ81hlMW/+NQ1h3IOsg0k
-	 tuxQ9IPtSlOE6Ul/y2bmdyNfddeWOa/6blIYyy6Ku+ERQWS+Iq/cJOcQdDMkvzMToX
-	 JUUoaJ3JlLiZPNW6JUimTm77hLgBQlag5YRekmuU=
+	b=eoCv8ojqibfd0o97PUxzeL/BefNrbobjgX77pFFSOICMYDcZsAFI6sy40d1IT7I3J
+	 D9xtuAXGqFbc4uCAIJ2GdR6WBKwvfIMxZ3CD/ofqag99VBZYq61iNc6uBjQ0s6c20S
+	 NiWTDdOSOk/j7IVThd1GvlP94b7h3iwuC3ujcH98=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b~tgD0wogRL2221322213eucas1p1F;
-	Wed,  2 Dec 2026 17:33:46 +0000 (GMT)
+	20261202173348eucas1p1a52e078a86a8c3c9d41e25f44f762ac0~tgD2q8kOH2210522105eucas1p1H;
+	Wed,  2 Dec 2026 17:33:48 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173344eusmtip2fcb8496f17d41873bbaa59c01e338f9c~tgDy64RUH1047710477eusmtip2H;
-	Wed,  2 Dec 2026 17:33:44 +0000 (GMT)
+	20261202173346eusmtip200ea40f46baa0c4955ce7a305fe45de3~tgD00eItu1224412244eusmtip2_;
+	Wed,  2 Dec 2026 17:33:46 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:32:45 +0100
-Subject: [PATCH v3 01/18] lib/decompress_unlz4: use LZ4_decompress_safe()
- before boot
+Date: Wed, 02 Dec 2026 18:32:46 +0100
+Subject: [PATCH v3 02/18] lib/lz4: remove LZ4_decompress_fast() and its
+ variants
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-1-a53bffa82fbb@samsung.com>
+Message-Id: <20261202-lz4-vendor-upstream-v3-2-a53bffa82fbb@samsung.com>
 In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -98,80 +98,275 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1908;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10729;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=S2UWHcSgaAX71pb2+4hjD0+sLmUM/o2lpjf0h09YJPM=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJXa2T38WFMV7BB44Ne7Nb5Ntn+mlLz8flai1HlS0
-	q/1S8QFO0pZGMQ4GGTFFFnObow2kvzH8LT8+ONfMHNYmUCGMHBxCsBFvjP84dT5s5JzWQufyaX2
-	WScu/l55fg5HpkEPw7YWd88l8bar9zH8lZzfseEaI/e3TL+eNe/5r4e8y555uX7L3dscL/fe5PM
-	+zQAA
+	bh=BKqLz3nPV4nIxU4/LOt8w19Fm/2lu9lum9paP/eOwAI=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJXG1gRNf/a+oI3Dyia4T9FxTTnbxbbyfq/JE6q7H
+	lyUnra9o5SFQYyDQVZMkeXsxmgjyX8MT8uPP/4FM4eVCWQIAxenAExk4g5Ghm79V6/CehuaTbMZ
+	zryqf7N1g2pOyuENm6pDj93xCxDvYGX4p7bNVrUhgd9NeFeTRPPGK9/iJBia3j3NS9o786xK7iI
+	xbgA=
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b
+X-CMS-MailID: 20261202173348eucas1p1a52e078a86a8c3c9d41e25f44f762ac0
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b
+X-RootMTR: 20261202173348eucas1p1a52e078a86a8c3c9d41e25f44f762ac0
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b
+X-CMS-RootMailID: 20261202173348eucas1p1a52e078a86a8c3c9d41e25f44f762ac0
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173346eucas1p1c791d7b765981150b7318ab49ba39d0b@eucas1p1.samsung.com>
+	<CGME20261202173348eucas1p1a52e078a86a8c3c9d41e25f44f762ac0@eucas1p1.samsung.com>
 
-The pre-boot decompressor is the only in-tree user of
-LZ4_decompress_fast(), which upstream has deprecated since v1.9. It
-never checks the input against the chunk length in the header.
+LZ4_decompress_fast(), LZ4_decompress_fast_continue() and
+LZ4_decompress_fast_usingDict() have no users left. Upstream has
+deprecated all three since v1.9: they take only the decompressed size,
+so a corrupt or malicious stream has nothing to stop the decoder from
+reading past the end of its input.
 
-Decode with LZ4_decompress_safe() instead, bounded by the chunk length
-and by the output expected of the chunk. Count every chunk against the
-size the image ends with: fail a chunk that decodes to any other size
-or comes after that size is reached, and an image that ends before it.
-
-x86 decompresses in place; the margin arch/x86/boot/header.S reserves,
-(output >> 8) + 128K, is well above the safe decoder's overshoot.
+Remove them, their exports and their declarations in <linux/lz4.h>,
+along with the two helpers only they used. Doing it before lib/lz4 moves
+to upstream LZ4 keeps them out of the glue that move adds.
 
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- lib/decompress_unlz4.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ include/linux/lz4.h      | 81 ----------------------------------------------
+ lib/lz4/lz4_decompress.c | 84 ------------------------------------------------
+ 2 files changed, 165 deletions(-)
 
-diff --git a/lib/decompress_unlz4.c b/lib/decompress_unlz4.c
-index 86e9aaec04f6d3b7c49e5ad113a172779884149a..fa8d0615dd290b1a93ceb1f4325f38400e5c9adc 100644
---- a/lib/decompress_unlz4.c
-+++ b/lib/decompress_unlz4.c
-@@ -155,14 +155,16 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
- 			}
- 		}
- #ifdef PREBOOT
--		if (out_len >= uncomp_chunksize) {
-+		if (out_len >= uncomp_chunksize)
- 			dest_len = uncomp_chunksize;
--			out_len -= dest_len;
--		} else
-+		else
- 			dest_len = out_len;
-+		out_len -= dest_len;
+diff --git a/include/linux/lz4.h b/include/linux/lz4.h
+index ad6042a718b5428792b795db7a8d4ad44c24a985..0df69e2b1ad523c291e3a96ab5595df9239f7252 100644
+--- a/include/linux/lz4.h
++++ b/include/linux/lz4.h
+@@ -249,27 +249,6 @@ int LZ4_compress_destSize(const char *source, char *dest, int *sourceSizePtr,
+  *	Decompression Functions
+  **************************************************************************/
  
--		ret = LZ4_decompress_fast(inp, outp, dest_len);
--		chunksize = ret;
-+		ret = LZ4_decompress_safe(inp, outp, chunksize, dest_len);
-+		/* A chunk once the image's stated size is reached is corrupt. */
-+		if (!dest_len || ret != (int)dest_len)
-+			ret = -1;
- #else
- 		dest_len = uncomp_chunksize;
+-/**
+- * LZ4_decompress_fast() - Decompresses data from 'source' into 'dest'
+- * @source: source address of the compressed data
+- * @dest: output buffer address of the uncompressed data
+- *	which must be already allocated with 'originalSize' bytes
+- * @originalSize: is the original and therefore uncompressed size
+- *
+- * Decompresses data from 'source' into 'dest'.
+- * This function fully respect memory boundaries for properly formed
+- * compressed data.
+- * It is a bit faster than LZ4_decompress_safe().
+- * However, it does not provide any protection against intentionally
+- * modified data stream (malicious input).
+- * Use this function in trusted environment only
+- * (data to decode comes from a trusted source).
+- *
+- * Return: number of bytes read from the source buffer
+- *	or a negative result if decompression fails.
+- */
+-int LZ4_decompress_fast(const char *source, char *dest, int originalSize);
+-
+ /**
+  * LZ4_decompress_safe() - Decompression protected against buffer overflow
+  * @source: source address of the compressed data
+@@ -561,44 +540,6 @@ int LZ4_decompress_safe_continue(LZ4_streamDecode_t *LZ4_streamDecode,
+ 	const char *source, char *dest, int compressedSize,
+ 	int maxDecompressedSize);
  
-@@ -197,6 +199,12 @@ STATIC inline int INIT unlz4(u8 *input, long in_len,
+-/**
+- * LZ4_decompress_fast_continue() - Decompress blocks in streaming mode
+- * @LZ4_streamDecode: the 'LZ4_streamDecode_t' structure
+- * @source: source address of the compressed data
+- * @dest: output buffer address of the uncompressed data
+- *	which must be already allocated with 'originalSize' bytes
+- * @originalSize: is the original and therefore uncompressed size
+- *
+- * This decoding function allows decompression of multiple blocks
+- * in "streaming" mode.
+- * Previously decoded blocks *must* remain available at the memory position
+- * where they were decoded (up to 64 KB)
+- * In the case of a ring buffers, decoding buffer must be either :
+- *    - Exactly same size as encoding buffer, with same update rule
+- *      (block boundaries at same positions) In which case,
+- *      the decoding & encoding ring buffer can have any size,
+- *      including very small ones ( < 64 KB).
+- *    - Larger than encoding buffer, by a minimum of maxBlockSize more bytes.
+- *      maxBlockSize is implementation dependent.
+- *      It's the maximum size you intend to compress into a single block.
+- *      In which case, encoding and decoding buffers do not need
+- *      to be synchronized, and encoding ring buffer can have any size,
+- *      including small ones ( < 64 KB).
+- *    - _At least_ 64 KB + 8 bytes + maxBlockSize.
+- *      In which case, encoding and decoding buffers do not need to be
+- *      synchronized, and encoding ring buffer can have any size,
+- *      including larger than decoding buffer. W
+- * Whenever these conditions are not possible, save the last 64KB of decoded
+- * data into a safe buffer, and indicate where it is saved
+- * using LZ4_setStreamDecode()
+- *
+- * Return: number of bytes decompressed into destination buffer
+- *	(necessarily <= maxDecompressedSize)
+- *	or a negative result in case of error
+- */
+-int LZ4_decompress_fast_continue(LZ4_streamDecode_t *LZ4_streamDecode,
+-	const char *source, char *dest, int originalSize);
+-
+ /**
+  * LZ4_decompress_safe_usingDict() - Same as LZ4_setStreamDecode()
+  *	followed by LZ4_decompress_safe_continue()
+@@ -623,28 +564,6 @@ int LZ4_decompress_safe_usingDict(const char *source, char *dest,
+ 	int compressedSize, int maxDecompressedSize, const char *dictStart,
+ 	int dictSize);
  
- exit_3:
- 	ret = 0;
-+#ifdef PREBOOT
-+	if (out_len) {
-+		error("data shorter than its stated size");
-+		ret = -1;
-+	}
-+#endif
- exit_2:
- 	if (!input)
- 		large_free(inp_start);
+-/**
+- * LZ4_decompress_fast_usingDict() - Same as LZ4_setStreamDecode()
+- *	followed by LZ4_decompress_fast_continue()
+- * @source: source address of the compressed data
+- * @dest: output buffer address of the uncompressed data
+- *	which must be already allocated with 'originalSize' bytes
+- * @originalSize: is the original and therefore uncompressed size
+- * @dictStart: pointer to the start of the dictionary in memory
+- * @dictSize: size of dictionary
+- *
+- * This decoding function works the same as
+- * a combination of LZ4_setStreamDecode() followed by
+- * LZ4_decompress_fast_continue()
+- * It is stand-alone, and doesn't need an LZ4_streamDecode_t structure.
+- *
+- * Return: number of bytes decompressed into destination buffer
+- *	(necessarily <= maxDecompressedSize)
+- *	or a negative result in case of error
+- */
+-int LZ4_decompress_fast_usingDict(const char *source, char *dest,
+-	int originalSize, const char *dictStart, int dictSize);
+-
+ #define LZ4_DECOMPRESS_INPLACE_MARGIN(compressedSize)          (((compressedSize) >> 8) + 32)
+ 
+ #ifndef LZ4_DISTANCE_MAX	/* history window size; can be user-defined at compile time */
+diff --git a/lib/lz4/lz4_decompress.c b/lib/lz4/lz4_decompress.c
+index 3a2cd9acada4a09ef70a344090d48167c46088a1..f89b0e547f2156990c16770f69f89e0d8b46156d 100644
+--- a/lib/lz4/lz4_decompress.c
++++ b/lib/lz4/lz4_decompress.c
+@@ -474,14 +474,6 @@ int LZ4_decompress_safe_partial(const char *src, char *dst,
+ 				      noDict, (BYTE *)dst, NULL, 0);
+ }
+ 
+-int LZ4_decompress_fast(const char *source, char *dest, int originalSize)
+-{
+-	return LZ4_decompress_generic(source, dest, 0, originalSize,
+-				      endOnOutputSize, decode_full_block,
+-				      withPrefix64k,
+-				      (BYTE *)dest - 64 * KB, NULL, 0);
+-}
+-
+ /* ===== Instantiate a few more decoding cases, used more than once. ===== */
+ 
+ static int LZ4_decompress_safe_withPrefix64k(const char *source, char *dest,
+@@ -517,17 +509,6 @@ static int LZ4_decompress_safe_forceExtDict(const char *source, char *dest,
+ 				      (const BYTE *)dictStart, dictSize);
+ }
+ 
+-static int LZ4_decompress_fast_extDict(const char *source, char *dest,
+-				       int originalSize,
+-				       const void *dictStart, size_t dictSize)
+-{
+-	return LZ4_decompress_generic(source, dest,
+-				      0, originalSize,
+-				      endOnOutputSize, decode_full_block,
+-				      usingExtDict, (BYTE *)dest,
+-				      (const BYTE *)dictStart, dictSize);
+-}
+-
+ /*
+  * The "double dictionary" mode, for use with e.g. ring buffers: the first part
+  * of the dictionary is passed as prefix, and the second via dictStart + dictSize.
+@@ -546,18 +527,6 @@ int LZ4_decompress_safe_doubleDict(const char *source, char *dest,
+ 				      (const BYTE *)dictStart, dictSize);
+ }
+ 
+-static FORCE_INLINE
+-int LZ4_decompress_fast_doubleDict(const char *source, char *dest,
+-				   int originalSize, size_t prefixSize,
+-				   const void *dictStart, size_t dictSize)
+-{
+-	return LZ4_decompress_generic(source, dest,
+-				      0, originalSize,
+-				      endOnOutputSize, decode_full_block,
+-				      usingExtDict, (BYTE *)dest - prefixSize,
+-				      (const BYTE *)dictStart, dictSize);
+-}
+-
+ /* ===== streaming decompression functions ===== */
+ 
+ int LZ4_setStreamDecode(LZ4_streamDecode_t *LZ4_streamDecode,
+@@ -636,45 +605,6 @@ int LZ4_decompress_safe_continue(LZ4_streamDecode_t *LZ4_streamDecode,
+ 	return result;
+ }
+ 
+-int LZ4_decompress_fast_continue(LZ4_streamDecode_t *LZ4_streamDecode,
+-	const char *source, char *dest, int originalSize)
+-{
+-	LZ4_streamDecode_t_internal *lz4sd = &LZ4_streamDecode->internal_donotuse;
+-	int result;
+-
+-	if (lz4sd->prefixSize == 0) {
+-		assert(lz4sd->extDictSize == 0);
+-		result = LZ4_decompress_fast(source, dest, originalSize);
+-		if (result <= 0)
+-			return result;
+-		lz4sd->prefixSize = originalSize;
+-		lz4sd->prefixEnd = (BYTE *)dest + originalSize;
+-	} else if (lz4sd->prefixEnd == (BYTE *)dest) {
+-		if (lz4sd->prefixSize >= 64 * KB - 1 ||
+-		    lz4sd->extDictSize == 0)
+-			result = LZ4_decompress_fast(source, dest,
+-						     originalSize);
+-		else
+-			result = LZ4_decompress_fast_doubleDict(source, dest,
+-				originalSize, lz4sd->prefixSize,
+-				lz4sd->externalDict, lz4sd->extDictSize);
+-		if (result <= 0)
+-			return result;
+-		lz4sd->prefixSize += originalSize;
+-		lz4sd->prefixEnd  += originalSize;
+-	} else {
+-		lz4sd->extDictSize = lz4sd->prefixSize;
+-		lz4sd->externalDict = lz4sd->prefixEnd - lz4sd->extDictSize;
+-		result = LZ4_decompress_fast_extDict(source, dest,
+-			originalSize, lz4sd->externalDict, lz4sd->extDictSize);
+-		if (result <= 0)
+-			return result;
+-		lz4sd->prefixSize = originalSize;
+-		lz4sd->prefixEnd = (BYTE *)dest + originalSize;
+-	}
+-	return result;
+-}
+-
+ int LZ4_decompress_safe_usingDict(const char *source, char *dest,
+ 				  int compressedSize, int maxOutputSize,
+ 				  const char *dictStart, int dictSize)
+@@ -693,26 +623,12 @@ int LZ4_decompress_safe_usingDict(const char *source, char *dest,
+ 		compressedSize, maxOutputSize, dictStart, dictSize);
+ }
+ 
+-int LZ4_decompress_fast_usingDict(const char *source, char *dest,
+-				  int originalSize,
+-				  const char *dictStart, int dictSize)
+-{
+-	if (dictSize == 0 || dictStart + dictSize == dest)
+-		return LZ4_decompress_fast(source, dest, originalSize);
+-
+-	return LZ4_decompress_fast_extDict(source, dest, originalSize,
+-		dictStart, dictSize);
+-}
+-
+ #ifndef STATIC
+ EXPORT_SYMBOL(LZ4_decompress_safe);
+ EXPORT_SYMBOL(LZ4_decompress_safe_partial);
+-EXPORT_SYMBOL(LZ4_decompress_fast);
+ EXPORT_SYMBOL(LZ4_setStreamDecode);
+ EXPORT_SYMBOL(LZ4_decompress_safe_continue);
+-EXPORT_SYMBOL(LZ4_decompress_fast_continue);
+ EXPORT_SYMBOL(LZ4_decompress_safe_usingDict);
+-EXPORT_SYMBOL(LZ4_decompress_fast_usingDict);
+ 
+ MODULE_LICENSE("Dual BSD/GPL");
+ MODULE_DESCRIPTION("LZ4 decompressor");
 
 -- 
 2.34.1
