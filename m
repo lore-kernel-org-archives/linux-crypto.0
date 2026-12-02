@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210262;
-	b=wsoKNvkOYIM0mSYocarzuy94snNoJSykSvIS+2cbTa0lftf698UzPpIzkunjSoaB/yE4
-	 WlUN+b0sdiiOkZr+4RvmooEmdpZ7Ow+CkIUwfklc7iTxeCjZRCfw7ryoYqwM0WScZCyJW
-	 tq9C1U1CYdEgjbSDDAV6je60GKXXE87TPjnP+4K4wK53fGmaegSsz557IbT3cPlTYVjG3
-	 iWrnBrxifuwBgYtSSLu/7Bw2C+gGiJwA6S70PolgsH+fzzcfCgxblkF3GLsbd3kDIGCwB
-	 XQo4wuBvS5IQ2sSads12FhGaHV/M876M5xzAN1f4uOUsoLNzQ7fLAV4GFpfTFuvNrSw==
+	t=1796210673;
+	b=RIqcJfAIyd5wUT5i8pV+hrF+fKzns8e/VNp9HGz3yefFfnNMrFKrQw4jXj1SfZzp6PBi
+	 1Rh5Yjdsxxu3l/JENMK/w8MxV31WnhQdP172Zq+2MP2opexAAMmSCV7dmdrPQ6xMniWcN
+	 I5ddvDT1Vvrt+hMs5U1//PVd5ZKNq22M4c3u6YX0QbqgFJni3ORdBa4HyOtKf/E7TaJEu
+	 Mmf2ljAFQBlvzwpmxpactEofhsqzRAYe78rP5OgJ1dN8ld0Xkj8JjET0AGWJma7FWcg6y
+	 cL35DyiEfOx0zYqT4hjho1szfZLw4t+w9/aPoK+e3nONMcy8yO87T1XBF1cWZA5wnPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210262;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4aAFeCmcWddlLXKXQVTU/ZER8nKtmIUfOp43v/L3tZA=;
-	b=iQgs6VsfQUrT9L05RPoD/31R1PWBmYeSHWLgurmqKdlENMIJ/Ahv6m3lYV7AsT2Ij+3U
-	 3/vBOyKIdoefkK1g0wTq3qns4WHb4uMINIJmNupyWu3O9q37JYcaANUr+FHlfRtkbNUDW
-	 CMB4wTOO50iMjgUg480fmqHHya+vx6PlAcsYj4ryP2y+WS+b5gOU48qildxU9b+FIU7s+
-	 DM0HhBm9QXzu0HoviFHt+XtPTZPXITs/P0kyOeznz8aDvKD2A1nYqQRN5F515Sy2sDjTQ
-	 AEuj17cWm0cAGONeRzefgbQQFMw++YRWJ6UDvtPFYUqf1y6Y79+ulCNJpO8uZCzwXiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210673;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=BdlMIBONPRkonc3HXG/YrGRelsxvYE3cspNHFHdicL4=;
+	b=yNXAoDcp244VDH3wuSLu0MtmoUq2yErHg9xG+p6ByW5Br7TiZ09a22vq9fghQz0ORXYk
+	 5efFCv4h426gVsobwbb0Maf3WtE62QuY59s6ZqrqRiRNmGjN/rLiodbzB+TdL9QRAE93u
+	 /ZYAPzSdQ7E5kdeSy4kTv1A7AIKggpsP5VR9DGJyP1vcNzJ7zBDWSTLG3z747mUZQsa6i
+	 0ps2KKS6+YxNRojDnfDOsTRwEUhsoDVJhHS7YVyAgPuFNWs0sALlox5tZBZWqCxMBEK7+
+	 y8aX2EF+h3mOgGbfv3qe6Q7BotpApBVyIeUipNuRUxdpg4CBNereZswrK8yOxdNgPng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BBaZw5Rm;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11037606A31A;
-	Wed,  2 Dec 2026 11:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11037606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SN+E/xMa";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5699606A32F;
+	Wed,  2 Dec 2026 11:24:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BBaZw5Rm
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 09E5C1570;
-	Wed,  2 Dec 2026 03:17:37 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2EB8E3F7D8;
-	Wed,  2 Dec 2026 03:17:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796210259; bh=BD8d7KA+79T9+79z+OxW1UfcZDINEEjXtPf6g3HPSEo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=BBaZw5RmmY/gFU2tELr03VWGtVKsaqoE40G8hObFXBtQK/JVTAxhopfgcMRIC4GO0
-	 MxMvdyrT/g6vKDvCsXthsBkD2xa5NN4inrcIvH7T1G5QgpvGWzn6eNoil5iIEVKIuB
-	 iZ+2gDWTEb69X87+64i2zM0lPPkWTzlFCJp7c3p4=
-Message-ID: <31614877-c6ba-4b6f-a036-60a17b0805c8@arm.com>
-Date: Wed, 2 Dec 2026 12:17:35 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SN+E/xMa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4F0C1F00899;
+	Wed,  2 Dec 2026 11:24:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796210673;
+	bh=BdlMIBONPRkonc3HXG/YrGRelsxvYE3cspNHFHdicL4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SN+E/xMamAUI5x3PL+cB86hEh9hsFSYZS+MVO1KbXPX5t25vz4GczdaF8hu0Q9U0s
+	 GTSZJH1HpAjqLH3VsdhmmFfqamyFBzz4WyeXK1YlBqEbtPW+OXagFYKJ5xde2qMAM0
+	 YZjh0do9970oyLa+Sh6VvX2MwVyNc5hBhXpJ9ZGeV0NgJkBhz27d1IWY4zjjmGxyVT
+	 3r4ifzo4s92Kb0bMmruy5zSToUG07/oXh6xnHH4+DV8AMxQV+xysLKLWhlWjEEppaC
+	 6+5MFdQJkuqXwGWFwO/+D/s/5VNG9M4N9UHWHf8SlRrcZ3J7OQPf/xqt9DwJSkwohu
+	 9uftX3mf9t7yA==
+Message-ID: <sashiko-outbox-245591@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v15 30/35] crypto: amlogic: fix hasher request
+ completion and DMA context
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jose Nieto" <jnieto.alaber@gmail.com>, "Corentin Labbe" <clabbe@baylibre.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman" <khilman@baylibre.com>, "Jerome
+ Brunet" <jbrunet@baylibre.com>, "Martin Blumenstingl" <martin.blumenstingl@googlemail.com>, "Rob
+ Herring" <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
+ Dooley" <conor+dt@kernel.org>
+In-Reply-To: <20261202101036.116145-10-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-10-jnieto.alaber@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 11:24:32 +0000
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -52,142 +66,98 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/4] crypto: sun55i-ce: Add Allwinner A733 CE v5 TRNG
- support
-To: Alastair D'Silva <alastair@d-silva.org>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S . Miller" <davem@davemloft.net>, Olivia Mackall
- <olivia@selenic.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261130020253.3574516-1-alastair@d-silva.org>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Alastair,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] crypto: amlogic: wrong src/nbytes checks in
+  meson_hasher_req_map()
+--
 
-just a quick reply with some general comments. As you have probably 
-learned, this is not the right time for new drivers. So wait for any new 
-revision until after v7.5-rc1 (around beginning of January). This should 
-reduce the list of dependencies substantially.
+commit 06867dbbd9dd4f6ba89b65f5368bc69072bde740
+Author: Jose Nieto <jnieto.alaber@gmail.com>
 
-On 11/30/26 03:02, Alastair D'Silva wrote:
-> This series adds True Random Number Generator (TRNG) support for the
-> Allwinner Crypto Engine v5 on A523 and A733 SoCs.
+crypto: amlogic: fix hasher request completion and DMA context
 
-Thanks for adding the A523 to that. But please note that we should still 
-make some efforts to support the crypto operations. Please look at the 
-existing crypto driver, to see if you can at least provision for crypto 
-operations. Maybe prepare the framework, but keep the list of supported 
-algorithm empty for now, so it becomes easier to actually add them later.
-And then this still bears the question if the difference to the last 
-generation of crypto IP is really that big that it deserves a separate 
-driver. We usually try to share as much code as possible, and my feeling 
-is that there is substantial amount of code that can be reused.
+This commit updates the hardware hasher to use ahash_request_ctx_dma(),
+return 0 from meson_hasher_do_one_request() after finalizing the request,
+unmap the partial buffer on error, and check req->src before DMA mapping.
 
-> It also enables the device on all supported A733 boards.
+> diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto=
+/amlogic/amlogic-gxl-hasher.c
+> index 710dd413bd513..c8216de207846 100644
+> --- a/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+> +++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+[ ... ]
+> @@ -77,7 +77,7 @@ static int meson_hasher_req_map(struct ahash_request *r=
+eq)
+>  	struct meson_dev *mc =3D tctx->mc;
+>  	int ret;
+> =20
+> -	if (!req->nbytes)
+> +	if (!req->nbytes || !req->src)
+>  		return 0;
+> =20
+>  	ret =3D dma_map_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE=
+);
+> @@ -95,7 +95,7 @@ static void meson_hasher_req_unmap(struct ahash_request=
+ *req)
+>  	struct meson_hasher_tfm_ctx *tctx =3D crypto_ahash_ctx_dma(tfm);
+>  	struct meson_dev *mc =3D tctx->mc;
+> =20
+> -	if (!req->nbytes)
+> +	if (!req->nbytes || !req->src)
+>  		return;
+> =20
+>  	dma_unmap_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
 
-Please note that we enable the crypto engine on a SoC level, since it's 
-internal to the SoC, without any board involvement.
-So there is just the node in the .dtsi file, without any status property 
-at all. A missing status means enabled, so boards do not need to touch 
-that in any way. So no need for patch 4/4.
+[Severity: High]
+Can returning 0 from meson_hasher_req_map() when req->src is NULL while
+ctx.nbytes > 0 cause meson_hasher_do_one_request() to spin forever in the
+crypto_engine worker?
 
-> This series is rebased on linux-next (next-20261125) and builds on the
-> following unmerged prerequisite series:
+When req->nbytes =3D=3D 0, !req->nbytes already returns 0, so checking
+!req->src only changes behavior when req->nbytes > 0 and req->src is NULL.
+In that case meson_hasher_do_one_request() enters its loop with
+ctx.nbytes > 0 and ctx.src_sg =3D=3D NULL, where len is 0, ctx.todo stays 0,
+ctx.nbytes is never decremented, and "if (!ctx.todo && ctx.nbytes)
+continue;" loops infinitely:
 
-As far as the pure driver is concerned, it is independent. For patch 3/4 
-you would need the basic .dtsi, but the other patches you list below 
-(AXP, DT fixes) affect only functionality, they are no dependencies 
-code-wise.
+drivers/crypto/amlogic/amlogic-gxl-hasher.c:meson_hasher_do_one_request() {
+	...
+	struct hasher_ctx ctx =3D {
+		.tloffset =3D 0,
+		.src_offset =3D 0,
+		.nbytes =3D (rctx->final_req && !rctx->digest_req) ? 0 : req->nbytes,
+		.src_sg =3D req->src,
+		.areq =3D areq,
+	};
+	...
+	for (;;) {
+		unsigned int len =3D ctx.src_sg ?
+			min(sg_dma_len(ctx.src_sg) - ctx.src_offset, ctx.nbytes) : 0;
+		...
+		if (!ctx.todo && ctx.nbytes)
+			continue;
+	...
+}
 
-Please note that the --base option for git format-patch is only meant to 
-list some very few patches that have not been merged yet, a long list 
-like yours below is really not a good idea.
+Also, for a pure final request (rctx->final_req && !rctx->digest_req),
+ctx.nbytes is forced to 0, but meson_hasher_req_map() and
+meson_hasher_req_unmap() still check req->nbytes and ctx.src_sg is still
+set to req->src.  When crypto_ahash_finup() runs via ahash_def_finup(),
+ahash_def_finup_finish1() calls meson_sha_final() without clearing
+req->nbytes or req->src, redundantly DMA-mapping and unmapping req->src;
+when crypto_ahash_final() is called after crypto_ahash_update(),
+req->nbytes is 0 while req->src still points to the already-unmapped (or
+freed) scatterlist, which the loop then accesses via sg_dma_len() and
+sg_next().
 
-Hope that helps!
+Should meson_hasher_do_one_request() ignore req->src whenever ctx.nbytes
+is 0 (for example, by passing ctx.nbytes into meson_hasher_req_map() /
+meson_hasher_req_unmap() and initializing ctx.src_sg to NULL when
+ctx.nbytes =3D=3D 0), and reject requests where ctx.nbytes > 0 && !req->src
+with -EINVAL?
 
-Cheers,
-Andre
-
-> - [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
->    https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
-> - [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
->    https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
-> - [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
->    https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
-> - [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
->    https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com
-> - [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
->    https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
-> - [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
->    https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
-> - [PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
->    https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
-> 
-> Tested on Xunlong OrangePi 4 Pro (/dev/hwrng).
-> 
-> Changes in v2:
-> - Move the driver from drivers/char/hw_random/ to
->    drivers/crypto/allwinner/sun55i-ce/ (Andre Przywara).
-> - Rebase onto next-20261125 + A733 SoC DTSI v6 (&hosc, 4-cell GIC
->    interrupts) and OrangePi 4 Pro v2.
-> - Enable Crypto Engine on Radxa Cubie A7A, Cubie A7S, and Cubie A7Z in
->    addition to OrangePi 4 Pro.
-> - Add base-commit and prerequisite-patch-id footer and lore URLs.
-> - Link to v1: https://lore.kernel.org/r/20261125210532.695823-1-alastair@d-silva.org
-> 
-> Alastair D'Silva (4):
->    dt-bindings: crypto: Add Allwinner A523/A733 Crypto Engine
->    crypto: sun55i-ce - Add Allwinner CE v5 TRNG driver
->    arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
->    arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
-> 
->   .../crypto/allwinner,sun55i-a523-crypto.yaml  |  68 ++++
->   MAINTAINERS                                   |   7 +
->   .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |   4 +
->   .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |   4 +
->   .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |   4 +
->   .../allwinner/sun60i-a733-orangepi-4-pro.dts  |   4 +
->   .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  12 +
->   drivers/crypto/allwinner/Kconfig              |  13 +
->   drivers/crypto/allwinner/Makefile             |   1 +
->   drivers/crypto/allwinner/sun55i-ce/Makefile   |   2 +
->   .../allwinner/sun55i-ce/sun55i-ce-trng.c      | 377 ++++++++++++++++++
->   11 files changed, 496 insertions(+)
->   create mode 100644 Documentation/devicetree/bindings/crypto/allwinner,sun55i-a523-crypto.yaml
->   create mode 100644 drivers/crypto/allwinner/sun55i-ce/Makefile
->   create mode 100644 drivers/crypto/allwinner/sun55i-ce/sun55i-ce-trng.c
-> 
-> base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
-> prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
-> prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
-> prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
-> prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
-> prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
-> prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
-> prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
-> prerequisite-patch-id: 079d60101e1b9e5425458060314bde3e9cc2fe4c
-> prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
-> prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
-> prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
-> prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
-> prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
-> prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
-> prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
-> prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
-> prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
-> prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
-> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
-> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202100714.1154=
+60-1-jnieto.alaber@gmail.com?part=3D30
