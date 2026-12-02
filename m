@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199858;
-	b=T768IV3Ys3aLEOkCVML6jeD+138caqBsRABhx6CHMtSs9IglCuO5UW5bWfEVGjv7lsCL
-	 CUXIHUygkAK6Gj0IMp7+7KlI9O2MbvWvE5Y2NOZJfrvJe1LsqhMNace3NYDdRAaNO/5zR
-	 Uty1I/LOcEzaPD/nBvA+qp/UkwAIOZcZr0K3v13OuR0oIU8nLep3muwe+kLaXAyskIq3/
-	 2Rip/thI1SSWXC7RGJIEcWU0XzeaOXTR9LZCvzxzqWcG94g4cGPQ+gWdrIybMX5LuNb33
-	 56mZtLeQg/aUJFhNb4Opkc2lXiZwOPS7H2ybUj9FiTg9TSFafGAhTxNpD09gh/SK4bA==
+	t=1796200492;
+	b=mv8NRhDQ779ps8kuM8fMUY2FN5E7MkU6l7OMpcv0nEpPBbc1iHY5gqlNTi9He5gPj+lD
+	 11pfBTSOoCiAK9f1P/0fzVtEPXvGOYuu5Id4pQU6dI4fhewmi2eR/0R6+uW0KDac0J6bx
+	 c8wfLT1dC6WrA2cw8AsCQ0OP/EjXS+uOVXLjzNw4gEiVk3EwNYzCQoVKB1+H2V/hzysXO
+	 2xiB6wy40DSWEb3bShf2l0CXucxZKXq5DILqjXmhxq25bxOPXe+tS5Bt6iLF+o4TixCyn
+	 BaB5nbL/lK47GGK/eVR3KJAxL+m0KMJ3h1i8Ogj6Tio+NQBuhIbYO1F+9hkPCI9kWkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199858;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DNWpOz2i9sy122cWXwlFV5Rux+HQ/JBH4XIf19Ayv1E=;
-	b=ZXb8eJbiYAumnquRul+/znvNPEypIU0d07XziVPwjL9Rwu+pP0Gv0pNG6UPiGoCakPk4
-	 94fZI/4YOXhfjleLlAQ6bM01XPBQjpHBpzpxTbMdpxlQobQnzzN0VmAgPHyflIfgQntrM
-	 4R+UpH2QNlDWN2WkeY/BO63mucsybd0z0lCFMheAKGD1I9MtFfxew7Zs+QGm55Exq7ZCp
-	 VQE4BsIUF22108+KvUIb+c7Ld9U70ClE+z8YxwlJ1NSbuJhlHw/ug3vRA2fY33Msg3SG1
-	 4dMD2JkvW0bz+60wwg5gKo52yxswqJqgHCtUlTiQCjtAIQGZ3tcpGA6kGnzaYcYHnAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200492;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
+	b=FgVJhi4/hhjOa3sNT8oUOG9ByD6zk7UniEXk/+N70eMvC2Q6olQ5GtowgrpwqgMukl7V
+	 BOD8kJUiSWA0PDBVFBrDDbg26QyXA7js5MbP/EcpfsmBn8hxvoZgf3wQ1AsN8pia7WBZK
+	 lb47jYOewoYWxzLPXbWIiO3O225c+OLcY+FJkhqtQ8iExxax2SxwKpj4WsdXbT4rjCeCi
+	 uh71HOIP9anVautGDuUalKMXDU39tSmol6FQ6tV6A4zyxGKEw+3AeOpJM2COAfvtmyh/a
+	 4Vl93wfwoqB+JoCz18OIUCdsrnIV4SPVAoGNEJoFcmYpDL0r1/XMCz8owSRp0L0JEYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Aafk9d0k;
-	arc=none smtp.remote-ip=109.224.244.116
-Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="oe/s9QBe";
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2287D606A323
-	for <linux-crypto@vger.kernel.org>; Wed,  2 Dec 2026 08:24:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2287D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F195606A329;
+	Wed,  2 Dec 2026 08:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F195606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Aafk9d0k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796199854; x=1796459054;
-	bh=DNWpOz2i9sy122cWXwlFV5Rux+HQ/JBH4XIf19Ayv1E=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Aafk9d0kEvCLdiSkoGGtV3DBARhbDGUHRrJH1A19QRPPlGMDOau7fsSnV0Km6O3HV
-	 rSAew+VIjoWyOtIc/49p0T1YeoS3QnwRFNAystJXtccAmNLgw+oTuQMusQFMAuAcHo
-	 bt1htRaoRTSRhAVIB0xf0/gMl3O1TK2pYSxCuJ2ahSxrEufy8hDbkcSKseQ8ZU8KOn
-	 UOA9D+D17hffCOUwl+vq25JT8wujlEJZnq1xs/FyV7gAKS7v1Aon+KMbNgxuNEbpvM
-	 +qrlDmQoKItlMHPIh/zs9w2/N/KruUoC6HhPglHewk4JFaoN97LrCzrBPZ617bvU8i
-	 rXQdWsjqAv1qA==
-Date: Wed, 02 Dec 2026 08:24:08 +0000
-To: Longfang Liu <liulongfang@huawei.com>, Giovanni Cabiddu <giovanni.cabiddu@intel.com>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, qat-linux@intel.com, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: qat - fix missing DH public key validation
-Message-ID: <20261202082337.391254-1-rc4d5a@protonmail.com>
-In-Reply-To: <339b4365-d60d-2c4f-66bf-c6d1fcf4c64f@huawei.com>
-References: <20261124141238.1743680-1-rc4d5a@protonmail.com> <awcjJ8/jvscOuCLl@gcabiddu-mobl.ger.corp.intel.com> <339b4365-d60d-2c4f-66bf-c6d1fcf4c64f@huawei.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 28da6d51246a7512a2cf80be348865542b08545d
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=oe/s9QBe
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id EA8C920841;
+	Wed,  2 Dec 2026 09:34:42 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id aL8p1nbfxjhW; Wed,  2 Dec 2026 09:34:42 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id C43522085F;
+	Wed,  2 Dec 2026 09:34:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C43522085F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796200481;
+	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=oe/s9QBeBmboVyf993KCfz/mZLwoWHo7hGL/5Vy1ehjbqNFYfytgn6BKpnCfcLMCL
+	 lB13yK73iiEfISP2jfSZERr+XSudSnc20fQTvS6RGVmx4DF42qcjxpja1SPhyRQlbF
+	 nXEbJHCPV0V6/Qw95BZZQK4bnvHtDszmsqxIEq1r92NMoWZIXcLrM3ABWrmJwmlTWa
+	 6gfw0wW11aUEdwCm+bjQAfiwjOIQG7NqNKqasLk03nqe4st8e0ksMJcvTI8vFbR1MA
+	 wMqODDld+YRqY+zRpR3YlVeXKIjobhPSsQDqETd/IJAjqmL8O7PKrcGmZTdeSFRQWU
+	 +ezt6vqKpdFdQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 2 Dec
+ 2026 09:34:41 +0100
+Received: (nullmailer pid 2402856 invoked by uid 1000);
+	Wed, 02 Dec 2026 08:34:40 -0000
+Date: Wed, 2 Dec 2026 09:34:40 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Eric Biggers <ebiggers@kernel.org>
+CC: Hong In-su <his1415@pribit.com>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <horms@kernel.org>, <sd@queasysnail.net>,
+	<andrew+netdev@lunn.ch>, <csh0052@gmail.com>, <oss-drivers@corigine.com>,
+	<linux-crypto@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<ipsec@lists.linux.dev>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+Message-ID: <aw_YINcm2NPEPSl4@gauss4>
+References: <20261201065711.GC7060@sol>
+ <20261201090916.52414-1-his1415@pribit.com>
+ <20261201171549.GA2023@sol>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,26 +85,45 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201171549.GA2023@sol>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-> Yes, I also think it makes sense to make the change centrally in the
-> common file, rather than duplicating it in every driver that registers
-> the "dh" algorithm.
+On Tue, Dec 01, 2026 at 09:15:49AM -0800, Eric Biggers wrote:
+> On Tue, Dec 01, 2026 at 09:09:16AM +0000, Hong In-su wrote:
+> > Hi Eric,
+> > 
+> > I agree that AES has much broader support. I am not claiming
+> > any performance or cryptographic advantage of ARIA over AES.
+> > 
+> > The motivation is to support cryptographic algorithm
+> > requirements in VPN products developed for the Korean market.
+> > 
+> > Similar to Camellia and SM4, which are already supported by
+> > XFRM, ARIA is a nationally standardized block cipher with
+> > existing implementations in the Linux crypto API.
+> > 
+> > The benefit is not to replace AES, but to allow users with
+> > specific algorithm requirements to use the existing ARIA
+> > implementations through XFRM without maintaining local
+> > kernel patches for each kernel version.
+> > 
+> > I believe this is a useful addition for environments where
+> > ARIA support is needed.
+> 
+> Camellia and SM4 are mistakes too and should be phased out too.  Every
+> country does not need their own ciphers.
+> 
+> South Korea (and I have to say South specifically, since North Korea has
+> their own ciphers) is also pushing an entirely different block cipher,
+> LEA.  And SEED is already in the kernel too.  So that's three block
+> ciphers for just one country, so they do not even agree on one.
+> 
+> At this point I think we should just say no.  There is a huge
+> maintenance cost to supporting all of these in the crypto layer.
+> (And as Antony pointed out this has no codepoint allocated in IKEv2.)
 
-Thanks Longfang,
-
-Acknowledged. v2 has been superseded by v3
-(Message-ID: 20261125231859.1857450-1-rc4d5a@protonmail.com), which
-implements Giovanni's suggestion. The range check now lives
-in crypto_dh_pubkey_in_range() in crypto/dh_helper.c, and now calls into it=
-.
-
-That shared helper is its own separate patch ("crypto: dh - add
-shared DH public key range check", Message-ID:
-20261125231825.1857253-1-rc4d5a@protonmail.com), which v3 depends on.
-
-Thanks for reviewing!
-
-Ryan
-
+Right, and without IKEv2 codepoints this is pretty useless. I don't
+apply this without the needed codepoints.
