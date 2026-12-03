@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263674;
-	b=KUSRzBb6DbrOYo82O5vQudkKVUuCq+h9rUAUKfRHHmZOJENTmK/51LjXd5ElsMcNBc6u
-	 QXjH1WWoplZJdIlljE0ffFRgvp7XneSuhlaGQsAb4AQN5DeEz779uwPzNZJyxV5rgUNm/
-	 CyBEHPnsHUryTCCKFOo2ITm/NYfdSAS/r2yLlTwVNTEslQRl0PaEAACAtRDobrKNpCo8P
-	 5mB+88AJLZMjTM2xyhmTRBXm6ge8nzdcA7L2gUlgp36PB/V0HITw25iEAywmDgRpYuDL0
-	 /1Dm4U9Bk4y2XWYCGMDum48FIwse9cUjC5i/bHMNVhESgdZXz4hBYNnGVldPxiX61Ug==
+	t=1796263675;
+	b=TL64T3oc9WDxymY5FyztE29sPccFPhP2hrthSG88e4PIWp8SCh6G1SGZbgCpXhE+nuBb
+	 DBtpStojOEL9kzyFIaG4AyBn3zawpHirC5xCSorWlyhVdoRH3Pse5R662iWE+fDLXMLa8
+	 6pTQ5G8GIzbnMqlySnyPcGy4Z95ibafsbYZvLIwu9y0CTanqoxAfKDsd6WYRSu6sq4XQa
+	 EIH8Qner/xhxameaaZo+kLV+5RJqzeTRWWydzE085VuC3DlH3rSwGodGuWGBZFcTlgSUx
+	 1bn5itLCf43pVALKCMt91oPXt8Ll2b69pzZ37ljxsyECFNrNmzKR4KauirjTwNRELeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263675;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mpBJGru5fVBRtFtPMWi4nWU9qwL4Q/XqWqXNwHUTQ3E=;
-	b=CJte5tiXSusuofmYBk6hVzKQtDPcwFh6dNqswfJzLAzSqcEWXKBqYoXbeeI/nl4q4jwn
-	 fr+FDjJ4O0N1nf4TMjHlx0xUU7ZV0SeYUwrO67tLdV5RjxgX+vhN1/mGO0mU1g/AInuFK
-	 6jb0CII5BJYOeSbxhd24KXgl2bFHN05WmpCj+GZK4ICaN6A8mNaVRxzgltQCViOkoNGvT
-	 jehqqQ2JFlkAc74S1P3BzM8o4FDyzGba0X1odGUjQIJ7CWaAwb1GXps/F6H990r6KdTot
-	 B727eyiS7OFCUSsENwb8J9pORIYJrXGejLCgpur/fdk2FqV7Admfj+RAIBS4bkGA0xg==
+	bh=0IEWdqpi7iJ/opemLt0tqH7v//3wrpWUTqWyICITBTI=;
+	b=sn5ynpJA0/RzAtosANZWyzNjsTbJdcThPXbQDJN5bUsJjAY9yb7zoL+tNMnNzf8Jl9Pe
+	 Kw68pt74dlLHNMuhVMyBLoXrtbUiUEY+g9TXGZIWQKzwl8Rlw7AJ4kH88e0tB6QTQUMol
+	 iVwMti95239ZnwVQx/Em9/vwL/FRchSxWC1ovCjtIfwZwmDSJcnqB8mUZ2GsOrq0ZBKzY
+	 8tHGwaoNCeugKir9kG3y5/Fu3eOV5yS9S4qw2mP0zdT8N1aV7erx40T3mudgzhJRzZufX
+	 nekfqzQd6Fu/GH0fdi3XqbO2EEq6YVxVLTjfkHB7CUD2SQWn5M4N573k3xD62B+NOPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5YhOnTO;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cWwW4cfS;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7E7606A322
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 02:07:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7E7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D60606A32D
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 02:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D60606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5YhOnTO
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0213202fdso70905375ad.3
-        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 18:07:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cWwW4cfS
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f02ee04378so106953515ad.1
+        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 18:07:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796263673; x=1796868473; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796263675; x=1796868475; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mpBJGru5fVBRtFtPMWi4nWU9qwL4Q/XqWqXNwHUTQ3E=;
-        b=c5YhOnTOicKRo/J17NlxlQEJYmOm3ZAndBc5dnsVzKubc+4gAL/8zCSwsThb32hiJa
-         AK8PA4KqZ+HyA+Zjhc6h/BgKcRWqq5u9OhANAk4G3L4FM/2kESI2RVtmVWRcnAck+OSo
-         CmfHgR5DgUGv4NLXdKevKlYwO7VuXVN/1o5ZYiPdtEIO3ufY8p2OfT3+lQULzUVAVyhQ
-         L+KGRmMHULoZ6l2m0XFcbvsjtAdcqwGR7E9wC9I/uKIytWiz5xsLHAPI6ZmKIRArNdBu
-         QV+x+GPPFhy2CvmiPSSdskwObf/4UEfbLmi2MtRFOaG9xsFOCj+hHSti8u5JJYtxaWbK
-         IB+w==
+        bh=0IEWdqpi7iJ/opemLt0tqH7v//3wrpWUTqWyICITBTI=;
+        b=cWwW4cfS+hYHqXBLj0Xg0bTo0Y8p/+NhxmaIHntar9Z6uH0Rnn0K0R0n1jlndLHwXd
+         mpvygGQiDNXMxQnT/32KXLA8uQ85RjXdXkoKB5oxUN2x7+h6ot+28ubgEnpKUYhb9GfS
+         Xr8r++wJZKzDWTHaerkA3k5Azzu8pVy4lYqFH7tgiKoMlyQwdJcYhNq/RP2hMxts+Pfp
+         VUfbBHrnMNxr10n0gnPShVtgnGIwqTJWGYHTRhVIHSnVu0KqAAhE5YZjy4iQPTtbSMRz
+         Qq6klAEWEDZTJvZfzSaj+9v7nX9ldiguEGfFfToXpcc38TveGUiPTBkVWraNZTbk6vkL
+         4mVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796263673; x=1796868473;
+        d=1e100.net; s=20260707; t=1796263675; x=1796868475;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mpBJGru5fVBRtFtPMWi4nWU9qwL4Q/XqWqXNwHUTQ3E=;
-        b=fyZCZR+f8KFVZixPOxiePBwua+Fm+W0G/hlTISzpoGHc4ZvU8oJ3bEPQiAq4UBqsMr
-         ipVpVt6X4DbBYZejhE7KPx5E0Vmiw0+vPVpZZNLcZH4OBL6vG+JJB16WfLxbAXEsDEJ8
-         Lyj++6bV3MtRSw95kZ6mECZ638YarnKoKFekanf8P+x1t1SKq7MaTL3NqeOMhkWj4pdv
-         y5SFHx17AkytxuG85rVaoSsXAnGQS1xPkJNmKndowb5Iu8aQJAzx0FUHNa8/yuMX5coq
-         WFZKOkrP8TRZPJ3h1LGI1ZQz33pyWfcpP7Kb3ioGR4uOjtZMsOa1N2AzhV66e9JohpbB
-         0thw==
-X-Forwarded-Encrypted: i=1; AL+hErEwMLrlU2Nc+Ef/9foGSD8CWYyGPiCfsThBCBBzlCR/EWX9RYOkOnZpMFgPA7l6ACcaNOosdNq/2GFi+6M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91XI1of3MfQkxxJyeuUoLF46o+Vqa/6B7IWrSP1gzr2MVOEbUM
-	FD5jHPCfv0wkMbFKnkgTkbV8+gMh8Am1p1PH8JCdZY/OVySeVACHjQdn
-X-Gm-Gg: AZFdTZe49ev+3jCfTvnQeentqpB+f4/vNuDSHtjZZZk5CYVUQ82aGuK4slmwc8KoD5q
-	tn/FoCiWaWUXcHCHu14ysavvh7iNMiP02DMgiL1cYGdmKWaWiTa/7hQ8wmISLP98zraZMp82kyZ
-	s2DJBmAbIerSw54/bq0NOEtFDBrRMec0jjDZvNTOCWwh3Kduu6vQajJuDprlikIKaQPMvsvNkM1
-	lInVTgMkws5whjQcomx6qzO/Q4qSOPm+FrvKALba1rbupB5Ngm0748Q2Y9qMVLYxmFmECIfq2R7
-	cls7rBe3DxpIZzzGYX2Bg7yxD1NNg4E0tUR8P7KFJvpM5s74MNkar7XKnsCIi4W/tYj9ab7xPLJ
-	UsjaIezJ5vh3MyVQZv+Z+3zmHdORLc4Nio+7uzsbEk24hlTJ+NdoaKSMxPOlgbFDx065yvjAOTo
-	FsU1rl4hy+ewV9H+zX8XlpyRNbFRt0hB8nFExSHHqKaBG90Bfb/AWoTLWt3/j6duWaMmjoCqkNJ
-	gilkuaQZe7yYOEwQL765LN7fwmr79UTPKhy1OlyXEW1yWmReIeap/r9z4bm0SuSZxpULtcnjxvx
-	/NI4R9FuL8PH8mnxUzBE5CSKMEVt0HFjSAFBPhAaPqHH60EpSP7dis6C1no8fIHp9z3V/Gvb/JE
-	qLpTRXn7zy4QuBD4rJ9tDDwH0NCwujTrZdjc7yNELJ2ahR8d4J9A2/gk+3WNzsqXjl1w/SYX86A
-	uNjpwXSwfYe1ghe/gd29F6KtA=
-X-Received: by 2002:a17:902:db08:b0:2ed:790:b8f8 with SMTP id d9443c01a7336-2f03ef5a24fmr466543955ad.2.1796263673336;
-        Wed, 02 Dec 2026 18:07:53 -0800 (PST)
+        bh=0IEWdqpi7iJ/opemLt0tqH7v//3wrpWUTqWyICITBTI=;
+        b=EL0YrgZzY855YFvBOo+Ahz/s2PQVhCFWL45NAGWmguT/utQXev0U3fMD21GZdlVB6Q
+         AFjbl2XqtC9Hd0E4AoYoB2HZND5VooH8lONNrmv4iroJMS2MP11aTZ+3Y3OmjbdkMgtF
+         g3wMrJEjTu5c/OGq1+WWdaZoLwvNYqn3oq25td5jhdXDMcIOgumQEkALspE7HqV3RR5R
+         BxWUpT2+ctlsmdzgqqZikl2a60zLHUszB8tofq16U7hjKzykq2XTOqVCBByFnSbYATSj
+         7fKiaIEnY1SUAH1VWRJY8Ll1DNWs9Kc4cvnXFxF7794Eu/SzSMvi6X0acGgm4KA0cgcS
+         blcA==
+X-Forwarded-Encrypted: i=1; AL+hErG0QoJ0oSAf4xpfHqhs4fv4WEIC7At0oqhFJcBkPo0Pt4qptGaHSw6+dsJDLCh6zvfy106MYikfg+JXb2I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kG42N0WHUf/tLqhB60YGoim3VZOg5L+Tf57dZdYNktpbWHTA2
+	F1KWv4R1ya0frlYitS+yd0NNhqb/pWTQ92r46ypLmYd61C94NmxG8Wgc
+X-Gm-Gg: AZFdTZdyTS36Pk6Qs3P2GsOKmHxRJSw0eBokVYgzMFcUJhTUwUQDR7DJN9ImRQ0ar22
+	B6dqn8lI6yBLURWQajcqrIyJgsBbeBw50PQguIix+DJHnxwWOR1Due+vFuyAf6yEBYpX9rQLqGR
+	i9Uhm9rfwAdRcKGnYs6HiK954+WPPLvYiAl+UWrPl+wwIf2mr+3D3mNv7QV2L5WGk51EaVHmgcb
+	bVplVofCFg+UUPljr1TWPTkdNDppvVvZMt+jVcltZEXnwZylURPZaE4wi1YLPCNo+hsZOM5n4sH
+	BlvECEvn0gVcAMV1HWuU7SlHWFOWf4fvOpLqEERHHQpMVmvzZwY6Gvk8ZA9PyYD3/73d/uW0lok
+	PcJZ1615Q3lHW4PxHBnLY4A4PE1sxS5PlDTG8tqGPwNPkkxT8MicimQoCB2eaGXG0vAl28NqhnJ
+	YDUdhpiG0wMooxDg8snMS3y6cqBKgn8yT2vXHX5hlDPUqux6jGbtDR8LPdzg0afS+lVT4lOjYWH
+	tWmRZ+7ebui2tYC6R+LuAvWH0wf+EWCzpaZw2b4v44JhDIaGnhP/WTYLgTjfRDkB3fZue3CbwcR
+	EeDqaARO1UqE/lefyjYGphZwM+AjjePP7N2nCLnflQCdbEBaV0Jo1JD4mxshtiJIUqeFN9h3af9
+	pqbawsrcps9Sq/AquOJ0dujmbJoEdeTS6F1aM1CzMPLASTgxNF/TjfFrmAmASy5m0NRkA8r1hUK
+	oOtA==
+X-Received: by 2002:a17:902:f652:b0:2e2:d77b:e587 with SMTP id d9443c01a7336-2f03f1cee76mr480491145ad.18.1796263674629;
+        Wed, 02 Dec 2026 18:07:54 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm157752485ad.45.2026.12.02.18.07.52
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm157752485ad.45.2026.12.02.18.07.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:07:52 -0800 (PST)
+        Wed, 02 Dec 2026 18:07:54 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Srujana Challa <schalla@marvell.com>,
 	Bharat Bhushan <bbhushan2@marvell.com>,
@@ -92,9 +92,9 @@ To: Srujana Challa <schalla@marvell.com>,
 	Romain Perier <romain.perier@free-electrons.com>,
 	linux-crypto@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v2 2/8] crypto: cesa - do not allow unbinding the device
-Date: Wed,  2 Dec 2026 18:07:27 -0800
-Message-ID: <20261203020733.260995-3-rosenp@gmail.com>
+Subject: [PATCH v2 3/8] crypto: cesa - hash the last full SRAM chunk before the padding
+Date: Wed,  2 Dec 2026 18:07:28 -0800
+Message-ID: <20261203020733.260995-4-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203020733.260995-1-rosenp@gmail.com>
 References: <20261203020733.260995-1-rosenp@gmail.com>
@@ -109,38 +109,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The algorithms are static and a transform holds a reference on the
-module, not on the device. Unbinding the device through sysfs therefore
-leaves every transform allocated earlier in place: crypto_unregister_*()
-only stops new lookups and warns about the algorithms still in use,
-while the driver drops the device pointer and devm frees the DMA pools,
-the SRAM mappings and the engines. The next request on such a transform
-then dereferences freed memory, and the algorithms' reference counts
-are left inconsistent for a later rebind.
+When a hash is longer than the engine's total length field (0xffff),
+mv_cesa_ahash_dma_last_req() pads it by hand. The padding is placed in
+SRAM right behind the outstanding data and the two are hashed by one
+operation, or, if only part of the padding fits, in two.
 
-With the bind attributes suppressed, mv_cesa_remove() only runs when
-the module is unloaded, which the transforms' module references keep
-from happening while any of them exists.
+If the outstanding data fills the SRAM payload exactly, none of the
+padding fits behind it. That case adds no operation for the outstanding
+data at all and transfers the padding to the start of the SRAM data
+area, overwriting the last payload-sized chunk of the message before it
+was hashed. Every message longer than 0xffff bytes whose last chunk ends
+exactly at the payload size (1920 bytes with the default 2 KiB SRAM),
+for example any one-shot digest of a multiple of 1920 bytes, gets a
+wrong digest.
 
-Fixes: f63601fd616a ("crypto: marvell/cesa - add a new driver for Marvell's CESA")
+Hash the outstanding data with its own operation first, as was done
+before the padding handling was rearranged.
+
+Verified on an Armada 385 (WRT3200ACM) against the software hashes,
+with random lengths up to 140000 bytes: about 10 of 40000 SHA1,
+SHA256, HMAC-SHA1 and HMAC-SHA256 digests were wrong before, all of
+them of that shape, and none of 60000 after.
+
+Fixes: ab270e7055e0 ("crypto: marvell/cesa - rearrange handling for sw padded hashes")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/crypto/marvell/cesa/cesa.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/crypto/marvell/cesa/hash.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/crypto/marvell/cesa/cesa.c b/drivers/crypto/marvell/cesa/cesa.c
-index 9913c850a861..e2e16f6ad8e7 100644
---- a/drivers/crypto/marvell/cesa/cesa.c
-+++ b/drivers/crypto/marvell/cesa/cesa.c
-@@ -576,6 +576,7 @@ static struct platform_driver marvell_cesa = {
- 	.driver		= {
- 		.name	= "marvell-cesa",
- 		.of_match_table = mv_cesa_of_match_table,
-+		.suppress_bind_attrs = true,
- 	},
- };
- module_platform_driver(marvell_cesa);
+diff --git a/drivers/crypto/marvell/cesa/hash.c b/drivers/crypto/marvell/cesa/hash.c
+index d2fe96d865bd..9fd3d5c32312 100644
+--- a/drivers/crypto/marvell/cesa/hash.c
++++ b/drivers/crypto/marvell/cesa/hash.c
+@@ -607,6 +607,16 @@ mv_cesa_ahash_dma_last_req(struct mv_cesa_tdma_chain *chain,
+ 			return op;
+ 
+ 		padoff += len;
++	} else if (frag_len) {
++		/*
++		 * The outstanding data fills the SRAM payload, so none of the
++		 * padding fits behind it. Hash that data on its own before the
++		 * padding transfer below overwrites it.
++		 */
++		op = mv_cesa_dma_add_frag(chain, &creq->op_tmpl, frag_len,
++					  flags);
++		if (IS_ERR(op))
++			return op;
+ 	}
+ 
+ 	ret = mv_cesa_dma_add_data_transfer(chain,
 -- 
 2.56.1
 
