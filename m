@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269870;
-	b=eltr2wIoALtIg4Na6A0ZT+7/hH6Juf9fRKG0ulSWKudnx3s5PISMHGEX5/nrYBB4wPy0
-	 Bnx4VSug/zAXGgo650VTqefJOrDAxgwICa8isolr6eIAgLb45EsXjo9DkPb4FJC2fHtFZ
-	 Buf06fkUognwbhxVdnnZPzdluZI4PGM3R+oYKsD8XD1dlbfnEt9c0BxieJeKKJbiZK1s5
-	 QELIHutEWYaHXhNHnKeA+TXSx/uVmauNRQwxgl8VmwCzNJQQh1xOf3hLfvdP/i6MKYcgy
-	 FAY2ckiYLWphkUsyuhZH7j7mTkhhS3dOHm/mzOXTIzdmfakSulkEGUMP7YjveLZ+o/Q==
+	t=1796275915;
+	b=Xbq1h1nv2ZyKBiObcaNJrScy1a3xPmPFNaGf07ZDCz10eQ8zBouV906onv7OOukB6mDg
+	 LsKrAHNIquANTyF6HWfgRjD2eul/uLhKuuzgHL3exzPvxSVq3T1rrsIEoj2RUVYqP9tsJ
+	 DkVjCI6JXWrqNJ7xkTPgQjLTtIlmryK+FaI8KB3ImbwH+rxIsZajYG+Eh1uq2kjXv224Y
+	 8YtXIt13zJ2uNYdcjVi54Rg/mlh+3gzS6L40lOzyfrdYjOl4qfBy+NuSNY8xVflpeQVvm
+	 khGE5xYbBlljCGBALaEulW/mqd2dJ2ImjwcrIuONtA1IUTOxdWZ4JWMh4t/3uze+NbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269870;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=YMOelogsz68v54ZstKi8WVZwFy3Y1VVq9KaAhFCPnCE=;
-	b=N6EpY9E6g0l7crFWon4ZHuqije88GaZ82Zozx3ooOorpNmyZzX3FDAfc6yE5M/OxQDF+
-	 E0SDkdZPgi1LTkTzHOFBpFkxAfdjOOInbJgzG6AD3fR9GS0aYQygKGfzoJZLqX1RY7HfL
-	 r8eeT7Hbl+d1LAJ97Gu1F/Ug/hAooY/2GxscB9wGCownrBYLhizYccOpj13m9hhtscNMU
-	 IA4JRa84Zwf26OKTYebdzbjmiR3TlwJNDpervNnfW+SaFFtDUAXESvHAJ8XklDDbVO7Sw
-	 7OOA+pTEUpCxYOf91x7ZlR5lRzk8BtqUuHvIBtYhaonujYDYn3HPpe3XuNsygEqZqFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275915;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MeJ5AR1hqj/LGfvFT3/lQ8xU+4Mcy8g2u4GnXK4HdPo=;
+	b=lSQ1Fd/UgtKthpkezT9CyKA8zApqrksJf9WKITzWngRJBh4rg7WeOz1JBeMe2Bxu3U4J
+	 qB0gRFkzBxISMXDBysMKUfDmijoVYd1EmZE1AUnfS+Pe2CgiYHyugzG1/y527Qtj9SNAi
+	 Suj9D9ivr4FTtxxNxm69MBA8boCMKZiRmbnvHhwjmzKO/xLT/9deWkXkXDv/m+nOeKpo1
+	 KTIud1Kj4mTwREwdqrGvMXsOdP2ZZyJpDXLSYjqHfWt0lAU4gFWU1s43a7icII6U+Cule
+	 Fhl6NhjrLm65Zv5bG19fgva8C/prZgPTTMWa/GF6fo3boL87ArOyoJG+V8+iaB/7X5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpBy+2VU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E856D606A322;
-	Thu,  3 Dec 2026 03:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E856D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAC3wJEm5xBrlMxFAg--.1928S2;
-	Thu, 03 Dec 2026 11:51:02 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Horia =?utf-8?q?Geant=C4=83?= <horia.geanta@nxp.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Gaurav Jain <gaurav.jain@nxp.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] crypto: caam: depopulate job rings on populate failure
-Date: Thu,  3 Dec 2026 11:51:00 +0800
-Message-ID: <20261203035100.65851-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <akd9affKSWuznl0U@gondor.apana.org.au>
-References: <20260616005239.6655-1-pengpeng@iscas.ac.cn> <akd9affKSWuznl0U@gondor.apana.org.au>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BF5606A322
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 05:31:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpBy+2VU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615561F000C1;
+	Thu,  3 Dec 2026 05:31:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796275914;
+	bh=MeJ5AR1hqj/LGfvFT3/lQ8xU+4Mcy8g2u4GnXK4HdPo=;
+	h=From:To:Cc:Subject:Date;
+	b=DpBy+2VU5u4oAWImB01VsCdVw6BVHYNkRYzAK8c4oq61v7zGc8FHzVHmsPQeejARc
+	 pbdkMAfCz12vFXn/Ce5bNNu2us8LkiZPj35V2vaXnn4lGujCEOMtfHy6d9boKxrmnc
+	 EWZMfhsPE9oJU8I4ax3yqPrjjg8ZDYqhGmrMkTdyrvaToAba16VliN0q9havugb+fu
+	 fILEudefDw4x1+J/kR+DvjNuy0svur118XCkIcH+5H/6G1NKKRT1jOfsty/zDE4BX8
+	 fd1q0rj0gTSHyuo7OEoPXkE7XLpgqobwybmAp+fqABTWR6hQGcrEavKaMAO7xsGdjR
+	 C6+Wq2qxZSLTA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: x86@kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 0/2] crypto: Drop the Blowfish assembly code
+Date: Wed,  2 Dec 2026 21:31:06 -0800
+Message-ID: <20261203053108.67661-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -58,34 +58,33 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAC3wJEm5xBrlMxFAg--.1928S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
-	xwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8Jw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcS
-	sGvfC2KfnxnUUI43ZEXa7VUbjQ6JUUUUU==
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Herbert,
+This series removes the x86 assembly code (and its associated glue code)
+for the obsolete Blowfish cipher.  See the first patch for details.
 
-I was looking at the fact that devm_of_platform_populate() only adds
-its release action on success. That alone doesn't establish that a
-failed call left any job rings behind. The devres allocation can fail
-before population starts, and of_platform_bus_create() returns zero
-when it can't create a platform device.
+This applies to cryptodev/master commit e1ec0b1e859b0f
 
-I don't see a CAAM-specific failure that needs this unwind. Please
-drop the driver change.
+Eric Biggers (2):
+  crypto: x86/blowfish - Drop the Blowfish assembly code
+  crypto: blowfish - Merge blowfish_common into blowfish_generic
 
-Thanks,
-Pengpeng
+ arch/x86/crypto/Kconfig                  |  12 -
+ arch/x86/crypto/Makefile                 |   3 -
+ arch/x86/crypto/blowfish-x86_64-asm_64.S | 354 --------------------
+ arch/x86/crypto/blowfish_glue.c          | 196 -----------
+ crypto/Kconfig                           |   7 -
+ crypto/Makefile                          |   1 -
+ crypto/blowfish_common.c                 | 398 -----------------------
+ crypto/blowfish_generic.c                | 360 +++++++++++++++++++-
+ include/crypto/blowfish.h                |  24 --
+ 9 files changed, 352 insertions(+), 1003 deletions(-)
+ delete mode 100644 arch/x86/crypto/blowfish-x86_64-asm_64.S
+ delete mode 100644 arch/x86/crypto/blowfish_glue.c
+ delete mode 100644 crypto/blowfish_common.c
+ delete mode 100644 include/crypto/blowfish.h
+
+
+base-commit: e1ec0b1e859b0f2261d64b3db95991c2da627af4
+-- 
+2.56.1
 
