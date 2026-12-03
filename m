@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287221;
-	b=LJ+/dTaL1F0k0ykxnNlQ+vieoxc7KH67MC0paUQ+huw4YFD84OFWBHjb0jWM7xOjD1qT
-	 zBe5SlXSPtdTqIzJiHb9ku03O3rTIyKkkEYzxLapN79/LrkavUszoMeqW022bgzT4A//p
-	 tA+apzIkSc1s6KPKIf7aPIkD/HXZ1b30bxFjUr/iTJwhiGG8qw1H8vpodBTKYfEqoPcnQ
-	 OiFIzRgzuHjCQS/QcuWih6Cd0DGldtl0FPK0la8OvJjC1fYMGSHnTKaTpIxFV+X9Dn3zo
-	 q92KTjm8eRoDw8g0DmtYS/vjh7A2ry7ZrFrzUjzvaR5QDM7tqjOtlqez7zgbGpt6zbQ==
+	t=1796287224;
+	b=wEtdHVExsUtqOl9wlDRugRwYib8HOmR9MGZ11YBAa0/6Zb4ns5VIgUvVSgKSi9KA2hHl
+	 C3YPXCjkFyq+ePE65zJERxdI5xpRZbpcXif16yCXOdVrSpPkYtf9OyafC38z1m6sMypBi
+	 kJxDygo76MpxsUPsQE4UkdL9O9oSW3SKVinzP4GMcw60/pojJ5qk5h3FBo98kuR9w2Pw5
+	 fNWaPBuqnMmBX7rPE72s+WJRARdFlW/8GWE1Pr7xUW5CHzqn/LhcmgDGRvgSCtW5rFeUz
+	 0XO5eK30uoFDccEWqiFBvLIAWHWuW8reRv8Ab9Ej08kc78XwA8gQ6jW21ZMM5mkEsAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287224;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=HsIricmhK2kyhcKzet8dK4hEYFdQ0cr7DRM01yG2oh8=;
-	b=YlKmNTNMVCrWZ7HaDXsxRHIkXThtG2Iqj13WSgrr3b+zbvm4Sgnl9KfunvHhMXxrx0vy
-	 +Zrjq4fzT5k+K+wLQwGnRLQiPrbz8Qb+Ww9Sxr244mHBgTnp9jdAT5cWwksgyDI+TuAEZ
-	 ukWjGFgq8CW3GCmz1K/P19DnXCFwI3n2yt7VqDlmaHOeOG4/c6kEuZjA3n3BEq8Gq0PJC
-	 KhHZZFvab2wB7H5szNqPxsG5zzVxM8oF+QK5Mj3nCazLLg/W6lBP0Ebhcxh3wIaRmC+tM
-	 aYofgyoJpCvN2gA7dIFdyJlWVjafoLBR5d6Fg111tLywrt7g3j0vzF4Vi5L+EmtcHXg==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=N+ie1S64exPfgPS+8iVCyA96CwoztFRy+sqDnK+nDV8=;
+	b=uiN9GrU9XjIyto4OZT456hJJYwYkUJs1jkYL1uA7OVb2OaZ/PWcs/hSyTfNGaSxCKfNj
+	 o/pHsMb22UxduWB0KmrAHVEAfdBOJj0rpiqyHKOhuggZa3cUMkzHRJU4gGv8bucCVIFMO
+	 I03uyqNVLMBheVu2NL8ivtFVHpZ5VeCgbf3gc1IETsGM11677mlTqnIAZZmDuS3JUrh6c
+	 ZTaRmfO0JR29y22bCPnmtngcwmalsWxRPj5o+7ip5A0AVCOw6EUqbLujunXhJpoQGij3k
+	 8iA4eG2qyRVi14WbFbtFiekKrlhptPQAXNbpBtJDX1k1X3wY1UadxgXIqkkmSZebzVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=rklCoG1G;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wf4WcPHK;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4EE1606A322;
-	Thu,  3 Dec 2026 08:40:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4EE1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84C3606A332;
+	Thu,  3 Dec 2026 08:40:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A84C3606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=rklCoG1G
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wf4WcPHK
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jg7Nw3vyhz3yLN;
-	Thu, 03 Dec 2026 09:40:16 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jg7Nv0PFWzLmSM;
+	Thu, 03 Dec 2026 09:40:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796287216;
+	s=MBO0001; t=1796287215;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HsIricmhK2kyhcKzet8dK4hEYFdQ0cr7DRM01yG2oh8=;
-	b=rklCoG1GWrl1CHOHrz0xgqVEt2o5iy9uTEMGYXp6S4n6gbYuCcu6axci1VGSNe0QrQAT+z
-	uabpnCs0/oHhGIeoH6Jcn0WNDRwBVNB194RCzoH9gmYnJJhjUNIpOTznkn/3jF81ol1Oof
-	6mbzDuCQvUSFU1mBQlT3gV9XHQks1yf0L4xpKJp2u6Y/G/uK03lMIWDh+XIRaDkCP4ZLzQ
-	fVwjTXynef6Bn61dlnN/KwXJcgDSgIsGirSHL9V/y3fZT71Qs5wLjQELua87Fdm1oQuEos
-	FXt9DrUhrCkriGaVKM08wcnx3nNJcwBaGvla7gpRs5AS2QMkrA69tO5crziBBQ==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=N+ie1S64exPfgPS+8iVCyA96CwoztFRy+sqDnK+nDV8=;
+	b=wf4WcPHK+XfOOePt7zGheWY95JfpaEZOH3bi0PRajkydX4g0QzsqHz0HVpeavIzVfA33VR
+	nwrfTcl1V67xj4obDxgsXjIxsKwAK9QlWoOzgJS7GUdSVIZKeUBuk9605y8flIEhyAqLdu
+	VahlnDu5N9tsi6tqTxCiJq1RFCVy290Y4NdyToK3GmyE0sElBLH3SPfp0/d5kiVxZQdrD7
+	guAHyxy95EsurjV5MP/BskHeRNm+vYFJ8aCuyGmEzKpHhEn9CvLeFeO+OvG8NVPGO7jwDn
+	BV7ikjBtK88iul/b8yK4jJLgXCJYJuWv8O8Qw9RaTm7nlbqwu7vA/wLJkIOYuQ==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -62,12 +61,10 @@ Cc: Antoine Tenart <atenart@kernel.org>,
 	Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
 	Antonio Quartulli <antonio@openvpn.net>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH crypto v2 1/2] crypto: safexcel - Avoid unmapping failed DMA mappings
-Date: Thu,  3 Dec 2026 09:40:06 +0100
-Message-ID: <946bdd199e4b8bb4fea393e3f254ce40c092118d.1796286347.git.ralf@mandelbit.com>
+Subject: [PATCH crypto v2 0/2] crypto: safexcel: fix AEAD DMA mapping and cleanup
+Date: Thu,  3 Dec 2026 09:40:05 +0100
+Message-ID: <cover.1796286347.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796286347.git.ralf@mandelbit.com>
-References: <cover.1796286347.git.ralf@mandelbit.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,104 +75,60 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jg7Nw3vyhz3yLN
+X-Rspamd-Queue-Id: 4jg7Nv0PFWzLmSM
 
-dma_map_sg undoes any partial mapping before returning zero. If mapping
-the destination of an out-of-place request fails, safexcel nevertheless
-reaches its common cleanup path with a positive destination SG count and
-calls dma_unmap_sg on the already-unmapped list.
+Hi,
 
-Track which mappings completed successfully and restrict error cleanup
-to those lists.
+This series fixes two DMA mapping bugs in the safexcel AEAD path. The
+first avoids unmapping a destination list whose mapping failed. The
+second maps each AEAD scatterlist entry with the direction its contents
+need, which fixes silent output corruption on non-coherent systems.
 
-Fixes: 87e02063d077 ("crypto: safexcel - Add error handling for dma_map_sg() calls")
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+In the v1 discussion, Herbert asked which caller is affected and whether
+mapping the destination DMA_BIDIRECTIONAL would be enough. The caller is
+in-tree ovpn: its in-place requests start with an 8-byte AAD entry that
+shares a cache line with the payload. Mapping that entry
+DMA_BIDIRECTIONAL, as the in-place path already does, is what corrupts
+the output. The entry is bounced through SWIOTLB, and copying it back at
+unmap dirties a stale cache line that the next unmap then writes over
+the accelerator output. Patch 2 has the details. This also corrects my
+earlier explanation: swiotlb fills the bounce buffer in every direction,
+so the problem is the copy-back through a stale cache line, not
+uninitialized bounce data.
+
+I tested this on a GL.iNet GL-MT6000 (MT7986 EIP97, non-coherent
+Cortex-A53) with a matrix of AES-GCM requests in the ovpn in-place and
+fragmented out-of-place layouts plus linear ones, for encryption and
+decryption, at three data offsets and queue depths up to 400. The stock
+driver failed 27 of the 72 cases, all ovpn layouts, and this series
+fixes all of them.
+
+Unfortunately no choice of direction can fix the case where two adjacent
+device-written entries share a cache line and the first is small enough
+to be bounced. While I have not seen this with ovpn or ESP, it might
+explain the kTLS failure noted in v1 (still unfixed by this series).
+
+Changes since v1 https://lore.kernel.org/linux-crypto/cover.1789469436.git.ralf@mandelbit.com/
+- Rebase onto crypto-2.6.
+- Rewrite the commit message of patch 2 to explain why
+  DMA_BIDIRECTIONAL is not safe for small entries and to name the
+  in-tree caller. (Herbert)
+
+Cheers!
+
+Ralf Lici
+Mandelbit Srl
 ---
-No changes since v1 https://lore.kernel.org/linux-crypto/88b0d054b0518f324f3d62ee7ffab589a61fcda6.1789469436.git.ralf@mandelbit.com/
 
- .../crypto/inside-secure/safexcel_cipher.c    | 36 ++++++++++++-------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+Ralf Lici (2):
+  crypto: safexcel - Avoid unmapping failed DMA mappings
+  crypto: safexcel - Map AEAD buffers with accurate DMA directions
 
-diff --git a/drivers/crypto/inside-secure/safexcel_cipher.c b/drivers/crypto/inside-secure/safexcel_cipher.c
-index b031cb9652ec..b9d8f5179de6 100644
---- a/drivers/crypto/inside-secure/safexcel_cipher.c
-+++ b/drivers/crypto/inside-secure/safexcel_cipher.c
-@@ -693,6 +693,7 @@ static int safexcel_send_req(struct crypto_async_request *base, int ring,
- 	struct safexcel_token *atoken;
- 	int n_cdesc = 0, n_rdesc = 0;
- 	int queued, i, ret = 0;
-+	bool src_mapped = false, dst_mapped = false;
- 	bool first = true;
- 
- 	sreq->nr_src = sg_nents_for_len(src, totlen_src);
-@@ -744,9 +745,12 @@ static int safexcel_send_req(struct crypto_async_request *base, int ring,
- 				max(totlen_src, totlen_dst));
- 			return -EINVAL;
- 		}
--		if (sreq->nr_src > 0 &&
--		    !dma_map_sg(priv->dev, src, sreq->nr_src, DMA_BIDIRECTIONAL))
--			return -EIO;
-+		if (sreq->nr_src > 0) {
-+			src_mapped = dma_map_sg(priv->dev, src, sreq->nr_src,
-+						DMA_BIDIRECTIONAL);
-+			if (!src_mapped)
-+				return -EIO;
-+		}
- 	} else {
- 		if (unlikely(totlen_src && (sreq->nr_src <= 0))) {
- 			dev_err(priv->dev, "Source buffer not large enough (need %d bytes)!",
-@@ -754,9 +758,12 @@ static int safexcel_send_req(struct crypto_async_request *base, int ring,
- 			return -EINVAL;
- 		}
- 
--		if (sreq->nr_src > 0 &&
--		    !dma_map_sg(priv->dev, src, sreq->nr_src, DMA_TO_DEVICE))
--			return -EIO;
-+		if (sreq->nr_src > 0) {
-+			src_mapped = dma_map_sg(priv->dev, src, sreq->nr_src,
-+						DMA_TO_DEVICE);
-+			if (!src_mapped)
-+				return -EIO;
-+		}
- 
- 		if (unlikely(totlen_dst && (sreq->nr_dst <= 0))) {
- 			dev_err(priv->dev, "Dest buffer not large enough (need %d bytes)!",
-@@ -765,10 +772,13 @@ static int safexcel_send_req(struct crypto_async_request *base, int ring,
- 			goto unmap;
- 		}
- 
--		if (sreq->nr_dst > 0 &&
--		    !dma_map_sg(priv->dev, dst, sreq->nr_dst, DMA_FROM_DEVICE)) {
--			ret = -EIO;
--			goto unmap;
-+		if (sreq->nr_dst > 0) {
-+			dst_mapped = dma_map_sg(priv->dev, dst, sreq->nr_dst,
-+						DMA_FROM_DEVICE);
-+			if (!dst_mapped) {
-+				ret = -EIO;
-+				goto unmap;
-+			}
- 		}
- 	}
- 
-@@ -901,14 +911,14 @@ static int safexcel_send_req(struct crypto_async_request *base, int ring,
- 		safexcel_ring_rollback_wptr(priv, &priv->ring[ring].cdr);
- unmap:
- 	if (src == dst) {
--		if (sreq->nr_src > 0)
-+		if (src_mapped)
- 			dma_unmap_sg(priv->dev, src, sreq->nr_src,
- 				     DMA_BIDIRECTIONAL);
- 	} else {
--		if (sreq->nr_src > 0)
-+		if (src_mapped)
- 			dma_unmap_sg(priv->dev, src, sreq->nr_src,
- 				     DMA_TO_DEVICE);
--		if (sreq->nr_dst > 0)
-+		if (dst_mapped)
- 			dma_unmap_sg(priv->dev, dst, sreq->nr_dst,
- 				     DMA_FROM_DEVICE);
- 	}
+ .../crypto/inside-secure/safexcel_cipher.c    | 173 +++++++++++++++---
+ 1 file changed, 150 insertions(+), 23 deletions(-)
+
+
+base-commit: 26ca5f34841f0a86d0883664a1c13be89a01d351
 -- 
 2.56.1
 
