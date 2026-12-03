@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285006;
-	b=s8AFhteQRmEpGDZ490+536HR0NaMmRuuElGfer9VpZW+x+Njti3JsX5v5x0bhkAHDR/v
-	 sn0/jx0nKBlzQtnE79MFjfkv/yygmo4e/x6fXgjO9sWqAlTw8dHPfUSJvCedcnRLv0lc1
-	 tNCECMNUGN2eC+CF14a15fkv6o4BuSBcoStBZluSAnyWFEo3rqdXRzqXoNamqNQK5UUOS
-	 eSgTCt+jfkDks3mvbq6i/+3MGSlQZkD4uXFshywtAPBBIqFIqvamOfLOpH+fwHgTY0wkn
-	 JICYNwTrh+Z331fgaNn15X67pXTvfNx2Q4RQ2RfJKvCvuRsyH7H0UvQxzt28suUt22w==
+	t=1796285044;
+	b=N/tHmlRD8CvL4J+scDIgK5Q9PC07/RJaMsC5CJrvTWJ1jPh2WSluuSGrYF6Pw5K4qwMx
+	 2Ufj6vTZlzrNDmR3Ycm8elTYWc+l4NbRx6b1OlmigtKQm+4x1FHDDZRyuuJ1Gs+XtWlbY
+	 i7Hmfzd+ewb2flSOpzEwujV9ZL/MqXvrOu00ZWuIAu7GUJnAGHM4HdHS/HhFF7iYDIE9+
+	 pWMTwpQZnIgIOiV8QE05+85KZpmQOslbYQBcrx/GyHTUqKy+gXXKh1s2St1q4yfagQ9k1
+	 Oj/ktwccAd4anXTW2pPTH7EKexXZjtuwF9ExpW+5hai43xIHqxR1XAur2j5nC+w0a6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285006;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
-	b=ZkG6s6UBNSbMVWXyvgXK93OcAecQE//Noh9gxhmblEC/EuTcrSiUHdYsD/qxUvYn/THD
-	 4bcXO+rjqTi5IFLs+YUMcNlPxyKjGawqvyLWshj1mZyRhPBSdJp5U9nGsgE5tbSE8sv1E
-	 gyEPD2DDGE8YuNnvhsUdRd8bEU50NNbvQR01M62/X3jdn3DFOlgopQNapF3i4/CqTVxaD
-	 KJS5WCYdid/bqEpedQ27Y+uobEpU20vPCT91wvW+TUvGGWfqR+HqG8ZYScd6h3u7PFjcL
-	 fkVXZOoYlSsoWTFgPql3RZUWeBm0o5p1HgsV4QLI8nO5U35m6jtaf9vQB8Ao+zhogWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285044;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GgNrFupHZ3sO+iW5OftRSJIyIYmAgDxwYyEkoSvQafk=;
+	b=ncRpl775fgr623+2kNSYqyzvDLVMkjTXmfCMOkubL4o2VSlxssHotfjLFvffPAPUYChC
+	 8HCgBoxHB4R/4+A2U63++SGiP52HWRIXFfDBZnSHCPJB78ZCF3n+xKS8a9rDbox1mKbWX
+	 se8Kapvy6WhIHL3cGrtEV7HxN2dGsRbNTs9BcRK8wnXoBL63kJ38yVh1+ktYxJyLkSKw0
+	 8ih51/e34cWmKBi8oGL+RRD+elkl1oLp6RnuCwMXoSGcZtXkHWrj4BHZRLpBCdeNmfFJs
+	 DflLuYi0Qmb5ndvVD6Z1elWTQ2JTOvSMyJFQTe77GO+a6qsziJqWbqk/33SlXzZxJ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RDHD5GHf;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DimqiHTa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A565A606A32C
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 08:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A565A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D23A606A330
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 08:04:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RDHD5GHf
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso6496675f8f.1
-        for <linux-crypto@vger.kernel.org>; Thu, 03 Dec 2026 00:03:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796285004; x=1796889804; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
-        b=RDHD5GHfzrH2JBc0Hq4Qvv2xtc5k5oSMlnYyn+s1Xyi5PCLtbsb+3fHsGUVV5x1wGa
-         pxcC+edbEg3wni3DLuMlHp/roDhmZys71DP6Rmf9Hk4KdnRVoxm1ry82DP9vxvzLqX+i
-         gUlsz5UvEUdWR6Dd+yYJRxre15Cpso3mKyKZVChW7zyjTVJhMnrJbB8Waf/SfVCN8di7
-         4oAECsyd+/3nvZfEiOJTOHbuYV6ojP5Nd5pBsRWVPvy28RpUSTUFuE33gSe/ehTnMJKP
-         ewEoLFcIMbX5s7I0VvqL4t+rQHrBF+bJqUKM/QB6SWu0SoPcX48KUGmitsKKvcYjgIBv
-         UZgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796285004; x=1796889804;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
-        b=xrZZhDwnFEL8qb5HWZ9Y9ydrynOPYLbr+yL9cibQhS6UKGoYIXAIPQy5M2WC/hmF/I
-         p4/hdMx6MzwGQtsNjR0ES4US8vnaJl5MMDOKzIL307oWjZtvIweL9+vaD7dn0NPK0+X8
-         EE5bQSZ1bL5P5DwI6MhzBNXRoTnhKKLM4om3sgBXT5BBKawSOKyQyikXXmJBqyzEzSCj
-         UJZNtg3z7J2OOxYG1RD/QGobTk7cdGrvf0qyjFsOmbDF3pc4k/R1Rs4jMTnrRB5VFbcQ
-         r/JqIZasmxRTJss53nmJmCWY5Ni3Aq3pkicStEhGBU2wRMCGwW8EvROOlyV76cBOyqYr
-         Nubw==
-X-Forwarded-Encrypted: i=1; AL+hErGAj/N9i2GU8vrrvcNjz2aSowdarQI1vt9W+YxgLASODFsgxjkQjIRHrTU/MQKPYwlvFzdbydaxwpNeEdc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+bKuWEyjJj9aQzYrqMn5l1TZDXVVGdYDoC1bRQcqZKeqOOVrKu
-	zyPgRz8YlP4xa1lsG25fe4Y+XzZZ2kGy/tmTd60dRdYOsqymQbXWSVQfCKepLDC7k3fZhhXIEnt
-	Y0hpUojwkuw==
-X-Gm-Gg: AZFdTZeDqsiTbTUtmh3GYljTIUhCe/U5xy7nTX6BDZKzGsr6jw35n8iYUwOqX3vdZ3F
-	mXv650AvB0l7KMTtW6RVrA6K9mb7jTWked3u3Y8zu+N7zTShM6uaEbyJ+LSJ6OUBQrHmNMaZs1b
-	SNjI85mHK7C1zx/o1IPtEQsdtja5xehMjHJqd9lPT31LvEmL9fFQQ55SupQxSVrHM8nhVtd00Ho
-	W0OOD5EPgJcWqU8I1YLEHOVrEABZRwfWMqeFELuH/GhRxmC4k/jUKDscHyaXZz5QLmiOGzTnZzY
-	zFOahtzbamLWcRCZrUtZoO/gk8Pz0y/JjRLKOMmCwltVLvUxFnXZn7Va/Pi268gdLo+0YPUZGHs
-	j8oCw7RDBk900F8XUQs2vVInlXM9m7vjDrkScBXTMBOp2AE2x4jkPk0yDOD4lS5oBTXkNBYRwLm
-	zNMzqDwpUVtRarmZ71uUpVDRTrapzWxLBW8XG5wqiM8KCWnx5YIypnAObH4S+RlkE6JitTscNW1
-	KylaXY8G3C5ElWn8Dbi5ESWtVZWj4dWQQHHLnQ4ujLQ/jSCIG6b0qGq0kGQZOf+clnw792z3xQS
-	BB+1DL7c8LnvrWRU3w==
-X-Received: by 2002:a05:6000:2283:b0:4af:e519:cccc with SMTP id ffacd0b85a97d-4b546663d5bmr64578812f8f.12.1796285003895;
-        Thu, 03 Dec 2026 00:03:23 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm78904620f8f.56.2026.12.03.00.03.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:03:23 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:03:19 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Fabrice Derepas <fabrice.derepas@canonical.com>
-Cc: Ignat Korchagin <ignat@linux.win>, David Howells <dhowells@redhat.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: asymmetric_keys - bound PE section ranges in
- pefile_parse_binary
-Message-ID: <axEiRyMvpdd9fN9Z@stanley.mountain>
-References: <CAOs+rJW1QymCXkr8-mU4kwMFvznnC98CXVvZMRjqpXwjJutdtA@mail.gmail.com>
- <20260815114533.2171445-1-fabrice.derepas@canonical.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DimqiHTa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A3A1F00893;
+	Thu,  3 Dec 2026 08:04:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796285044;
+	bh=GgNrFupHZ3sO+iW5OftRSJIyIYmAgDxwYyEkoSvQafk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DimqiHTaCfaCg2+D32sNL8IBvuhl8kLMHS2ta4ggMxSOWvX9TEtiJKt6XVqF5fxX2
+	 EHbQIuoQmrAJ3VQRuB8cEiOlyp15A1eQR+EuDDVq3koi1Vwt8kK97driZuDrtu2lh3
+	 QJVCY2rVl+touK95Q9vshJNHiGPDgS9+D0i86Yu1Om69naF7/6ID1Rl44fvqswRSoN
+	 nmpvS8ekIoT0aguBsjXWL4O6SyjNog/XcIIb9dbM7vfBvgrW9oH+UdMMdDbSURZXSZ
+	 wciYZfMhDVepmxs4OioM8eZGjA992cAz2dRbpCg95Q8Trqi9/PyKckV96tSNXzckpv
+	 hGishbGhtUD6w==
+From: Eric Biggers <ebiggers@kernel.org>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: Danny Tsen <dtsen@linux.ibm.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 2/5] crypto: cryptd - Remove unused AEAD functions
+Date: Thu,  3 Dec 2026 00:03:30 -0800
+Message-ID: <20261203080333.145409-3-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203080333.145409-1-ebiggers@kernel.org>
+References: <20261203080333.145409-1-ebiggers@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -103,30 +59,162 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260815114533.2171445-1-fabrice.derepas@canonical.com>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Aug 15, 2026 at 01:45:30PM +0200, Fabrice Derepas wrote:
-> Since we are now centralising section-table sanity in pefile_parse_binary(),
-> the natural fix is to reject n_sections == 0 there as well, e.g. by folding
-> it into the existing bound:
-> 
-> 	if (ctx->n_sections == 0 ||
-> 	    ctx->n_sections > (ctx->header_size - cursor) / sizeof(*sec))
-> 		return -ELIBBAD;
-> 
-> A PE with zero sections is malformed (a signed kernel/EFI image always has
-> at least one), so rejecting it at parse is safe and closes the
-> ZERO_SIZE_PTR write too. I will include that in v3 and cover it in the KUnit
-> case.
-> 
-> Do you prefer it folded into this patch, or kept as a separate fix for the
-> canon[0] write? Either way I will respin as v3 with the KUnit case once you
-> let me know.
-> 
+Remove functions that were used only by the now-removed crypto_simd
+module.
 
-It's been a few months...  What's the status on this?
+This eliminates the need for <crypto/cryptd.h>, so delete that too.
+(Delete the includes of it from the marvell drivers, which weren't
+necessary anyway.)
 
-regards,
-dan carpenter
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ crypto/cryptd.c                               | 51 -------------------
+ .../crypto/marvell/octeontx/otx_cptvf_algs.c  |  1 -
+ .../marvell/octeontx2/otx2_cptvf_algs.c       |  1 -
+ include/crypto/cryptd.h                       | 39 --------------
+ 4 files changed, 92 deletions(-)
+ delete mode 100644 include/crypto/cryptd.h
+
+diff --git a/crypto/cryptd.c b/crypto/cryptd.c
+index d8dbf07ab4269..9c6a7c14f0e43 100644
+--- a/crypto/cryptd.c
++++ b/crypto/cryptd.c
+@@ -15,7 +15,6 @@
+ #include <crypto/internal/hash.h>
+ #include <crypto/internal/aead.h>
+ #include <crypto/internal/skcipher.h>
+-#include <crypto/cryptd.h>
+ #include <linux/refcount.h>
+ #include <linux/err.h>
+ #include <linux/init.h>
+@@ -937,56 +936,6 @@ static struct crypto_template cryptd_tmpl = {
+ 	.module = THIS_MODULE,
+ };
+ 
+-struct cryptd_aead *cryptd_alloc_aead(const char *alg_name,
+-						  u32 type, u32 mask)
+-{
+-	char cryptd_alg_name[CRYPTO_MAX_ALG_NAME];
+-	struct cryptd_aead_ctx *ctx;
+-	struct crypto_aead *tfm;
+-
+-	if (snprintf(cryptd_alg_name, CRYPTO_MAX_ALG_NAME,
+-		     "cryptd(%s)", alg_name) >= CRYPTO_MAX_ALG_NAME)
+-		return ERR_PTR(-EINVAL);
+-	tfm = crypto_alloc_aead(cryptd_alg_name, type, mask);
+-	if (IS_ERR(tfm))
+-		return ERR_CAST(tfm);
+-	if (tfm->base.__crt_alg->cra_module != THIS_MODULE) {
+-		crypto_free_aead(tfm);
+-		return ERR_PTR(-EINVAL);
+-	}
+-
+-	ctx = crypto_aead_ctx(tfm);
+-	refcount_set(&ctx->refcnt, 1);
+-
+-	return __cryptd_aead_cast(tfm);
+-}
+-EXPORT_SYMBOL_GPL(cryptd_alloc_aead);
+-
+-struct crypto_aead *cryptd_aead_child(struct cryptd_aead *tfm)
+-{
+-	struct cryptd_aead_ctx *ctx;
+-	ctx = crypto_aead_ctx(&tfm->base);
+-	return ctx->child;
+-}
+-EXPORT_SYMBOL_GPL(cryptd_aead_child);
+-
+-bool cryptd_aead_queued(struct cryptd_aead *tfm)
+-{
+-	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
+-
+-	return refcount_read(&ctx->refcnt) - 1;
+-}
+-EXPORT_SYMBOL_GPL(cryptd_aead_queued);
+-
+-void cryptd_free_aead(struct cryptd_aead *tfm)
+-{
+-	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
+-
+-	if (refcount_dec_and_test(&ctx->refcnt))
+-		crypto_free_aead(&tfm->base);
+-}
+-EXPORT_SYMBOL_GPL(cryptd_free_aead);
+-
+ static int __init cryptd_init(void)
+ {
+ 	int err;
+diff --git a/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c b/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
+index 2f088afc536df..3a8e0b5b058d0 100644
+--- a/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
++++ b/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
+@@ -10,7 +10,6 @@
+ 
+ #include <crypto/aes.h>
+ #include <crypto/authenc.h>
+-#include <crypto/cryptd.h>
+ #include <crypto/des.h>
+ #include <crypto/internal/aead.h>
+ #include <crypto/sha1.h>
+diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
+index 8d74e0274fdf8..13aebe0dbe73c 100644
+--- a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
++++ b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
+@@ -3,7 +3,6 @@
+ 
+ #include <crypto/aes.h>
+ #include <crypto/authenc.h>
+-#include <crypto/cryptd.h>
+ #include <crypto/des.h>
+ #include <crypto/internal/aead.h>
+ #include <crypto/sha1.h>
+diff --git a/include/crypto/cryptd.h b/include/crypto/cryptd.h
+deleted file mode 100644
+index 29c5878a3609c..0000000000000
+--- a/include/crypto/cryptd.h
++++ /dev/null
+@@ -1,39 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0 */
+-/*
+- * Software async crypto daemon
+- *
+- * Added AEAD support to cryptd.
+- *    Authors: Tadeusz Struk (tadeusz.struk@intel.com)
+- *             Adrian Hoban <adrian.hoban@intel.com>
+- *             Gabriele Paoloni <gabriele.paoloni@intel.com>
+- *             Aidan O'Mahony (aidan.o.mahony@intel.com)
+- *    Copyright (c) 2010, Intel Corporation.
+- */
+-
+-#ifndef _CRYPTO_CRYPT_H
+-#define _CRYPTO_CRYPT_H
+-
+-#include <linux/types.h>
+-
+-#include <crypto/aead.h>
+-
+-struct cryptd_aead {
+-	struct crypto_aead base;
+-};
+-
+-static inline struct cryptd_aead *__cryptd_aead_cast(
+-	struct crypto_aead *tfm)
+-{
+-	return (struct cryptd_aead *)tfm;
+-}
+-
+-struct cryptd_aead *cryptd_alloc_aead(const char *alg_name,
+-					  u32 type, u32 mask);
+-
+-struct crypto_aead *cryptd_aead_child(struct cryptd_aead *tfm);
+-/* Must be called without moving CPUs. */
+-bool cryptd_aead_queued(struct cryptd_aead *tfm);
+-
+-void cryptd_free_aead(struct cryptd_aead *tfm);
+-
+-#endif
+-- 
+2.56.1
+
