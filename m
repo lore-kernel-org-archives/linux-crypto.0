@@ -1,75 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337133;
-	b=UbbV9vLw6k1ki2hIm99K4K9XI0yrJNDBT8XWXZA09R8pohn58f7SREgdgmwYMCGmnysJ
-	 o+Bi0TBELoStF/ziyjtgfU8FMghvtWxOtArA3MDOloboOt2lu+T4a03AAt0JZi3UCY9Ik
-	 3y1rkeiCRRidMUhbwSKW6PdiCrbplLOYcELCvqkbwOmhOVVmRAAx+uFEh/kiLTukc7Yyy
-	 EE1en+gqvmXDqUhbbDS62OVQqY/u+cesnbGXtc2NJP97UnJOCGG0OKnXYLE5WerwiPkYF
-	 ERtxigTMXYXZuh398HeW1N621+4XindzajiopZFvkWP3iXwvtDoVU/xZ1eo39hkNn9Q==
+	t=1796338808;
+	b=TdDoaBeOSvLS7icVbkjKtP7JdkX5xqD7UQx9Fqs5dGuqS/g2aAW1C3Q9jKIu8pdRbDXH
+	 t+SenjBZiRIf69fZH9jhOagouM7Etpm/nBKbsFWkttxOzakXp5suNE1WisOZfQiGa9gSB
+	 2GMqLymHzqpTq9Rc7sEeF3wxqhB0RI5u+hs5KBWopHwRaydjR+2LAPsHJsmZ8jLUARGCl
+	 LNY3A6eRkJGmRF+8oYLAFWULlONb1cCA0YBBenAxc7M9CY0pMmX1fX5VH6nRAyKCVmGO+
+	 E3VXMibOo8RTwGr8z/62Vxf7nKQwAozxnMJnSpAwmohSf+mTIGcBsPPbwAYN/o1dTEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337133;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=DXeJh8gmI3xlXg0vTHyGh1qaZInrqs3wjutNkMx7fOY=;
-	b=SkKaDOvkfgt6/MIIad53JGaSkDyTDJTdJyeXHGpH8/SD1cOYaKPGCVa82zEBzVcv898n
-	 ow26+dLO4uSXPLnxbjyXWqg62PTRzJIJYyKxodGPpo27+P9o5RwekYj34Um8m6iUal3lq
-	 XIgS88Ml0vyBtLb0YO1zQo5TIOmqri6a90p4IPe2qmgWaDlVWX1or7thAXPXG8PggYitY
-	 KxtZsc5ESfDCKARA3NSr0CdTE4MqzYvOZTlk9QsOUnWCIY47hePud2111clLSLdKkV0xF
-	 Zlo77JmqHUvUTwv5K/YYTcqtTpBeF8F9iOUOkXz8ORYT+XMkQ6ss/SXAD695gADTZtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338808;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qSGHGDeoD2T/3p93GZKKFHa+Kcthm/jQLn1sVSZthmE=;
+	b=JFU+yszR3NDQO/UVUWy1sTnYVwFDQ5HsxtoOy/NXC6TTc5JGD20vKFFUUsne/Pqs/ve/
+	 rUTf1piYu3F28fMrEKoWBuAK6+Ereb3IFeWjRfRXGfp9q7hh6k5hhf8HG73bjERcXv0zJ
+	 +I1xGsgiIityLiC4xUp5S8WaSO0wXF/liSOmxfpqy9SQ3R9N3HVu8AZ0fnVRyGOjEHJ3D
+	 rLDI2WwLEscwp9suQHXZOVXoHwexNcLL5dQcxfAa9bw4/41gJTBe6M+Wnja/YlkKkCYDn
+	 RUV39d/LX/vSHzd0bbVBxDfZ7kex6d+SxbTKa2eLmmKxIfYLL+ZqNxykzt1yPvet+fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3Ft0+ZS;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kiqc2Zt9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF197606A334
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 22:32:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF197606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59903606A322;
+	Thu,  3 Dec 2026 23:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=I3Ft0+ZS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796337133;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=DXeJh8gmI3xlXg0vTHyGh1qaZInrqs3wjutNkMx7fOY=;
-	b=I3Ft0+ZS4QMV5IoqPmS7XqlUHvG5hDupZVniVAPAxJanT1oV3U49PtpmRbAwTfQ3QN4PHh
-	Npl/R+7oU1uJctH91gPxaV8MH1jYdCwbZYOheK/q8IRysH8qlwEuJ6xwoElOp7F9KX3Mlc
-	wmDb5sfDefHN7dcOuBcGnSx09kdlDSE=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-224-MB2L59aeN42Cn_gC7zI9rw-1; Thu,
- 3 Dec 2026 22:32:08 +0000
-X-MC-Unique: MB2L59aeN42Cn_gC7zI9rw-1
-X-Mimecast-MFC-AGG-ID: MB2L59aeN42Cn_gC7zI9rw_1796337126
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3D36E18FDFCF;
-	Thu,  3 Dec 2026 22:32:06 +0000 (UTC)
-Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 326583002D13;
-	Thu,  3 Dec 2026 22:32:04 +0000 (UTC)
-From: Bruno Meneguele <bmeneg@redhat.com>
-To: linux-crypto@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	ebiggers@google.com,
-	Bruno Meneguele <bmeneg@redhat.com>,
-	stable@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH v2] crypto: algapi - add REQ_VIRT to shash/scomp type check
-Date: Thu,  3 Dec 2026 19:31:49 -0300
-Message-ID: <20261203223149.71733-1-bmeneg@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kiqc2Zt9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2AAE1F000CE;
+	Thu,  3 Dec 2026 23:00:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796338807;
+	bh=qSGHGDeoD2T/3p93GZKKFHa+Kcthm/jQLn1sVSZthmE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Kiqc2Zt9LSTfAVZOcv5+yjAAgcouWSE1OCIpQgi5qsh4lNR6OrSPzrtoUK0/W7S1z
+	 LpDyFivzBHT+UkYUYoEQ034jJjXMXPVNbwmyHoMAlBbsYKuTTd4/UHhKR0v69p4pdK
+	 R704FbUrCJWlWacJC4YIlCJrQdXnFsdDeI29DU3HRWraWKH/rzFZgTdLy4QBcIzBiq
+	 KvnfRla1BJA7awYxdxY9/DTkyxjnagRMXjheuvcPPNErOZBbs1THhsGuPdpQQTXMma
+	 eS0dfaFZdpcSki9xvZ1ox86WRvI+EWY3Fo2VOPXVcHQdJnSIEUX0lUBCFgSYs28F2U
+	 VxzG+hjug/yaA==
+Date: Thu, 3 Dec 2026 23:00:05 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Bruno Meneguele <bmeneg@redhat.com>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au, davem@davemloft.net,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: algapi - add REQ_VIRT to shash/scomp type
+ check
+Message-ID: <20261203230005.GB601100@google.com>
+References: <20261203223149.71733-1-bmeneg@redhat.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -79,57 +58,19 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203223149.71733-1-bmeneg@redhat.com>
 
-Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
-crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
-the CRYPTO_ALG_REQ_VIRT flag in both type and mask.
+On Thu, Dec 03, 2026 at 07:31:49PM -0300, Bruno Meneguele wrote:
+> Considering shash and scomp algorithms always carry CRYPTO_ALG_REQ_VIRT, add the
+> flag to the type for those two directly, so the check validates every template.
+> 
+> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
-However, templates like cmac, xcbc and cbcmac validates the request with:
+Acked-by: Eric Biggers <ebiggers@kernel.org>
 
-  crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
-
-which compares the whole flag word, including the previously set
-CRYPTO_ALG_REQ_VIRT flag, and fails with -EINVAL in the current code because
-REQ_VIRT flag is missing from 'type' during comparison.
-
-The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
-runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
-Tegra:
-
-  alg: hash: failed to allocate transform for tegra-se-cmac: -22
-  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
-
-Considering shash and scomp algorithms always carry CRYPTO_ALG_REQ_VIRT, add the
-flag to the type for those two directly, so the check validates every template.
-
-Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
-Cc: stable@vger.kernel.org
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
----
-v2: moved fix into crypto_check_attr_type() instead of each shash template
-v1: https://lore.kernel.org/all/20261203210119.42352-1-bmeneg@redhat.com/
-
- crypto/algapi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/crypto/algapi.c b/crypto/algapi.c
-index a6839e2a20f3..343e989a5a08 100644
---- a/crypto/algapi.c
-+++ b/crypto/algapi.c
-@@ -916,6 +916,10 @@ int crypto_check_attr_type(struct rtattr **tb, u32 type, u32 *mask_ret)
- 	if (IS_ERR(algt))
- 		return PTR_ERR(algt);
-
-+	/* shash and scomp algs always set REQ_VIRT */
-+	if (type == CRYPTO_ALG_TYPE_SHASH || type == CRYPTO_ALG_TYPE_SCOMPRESS)
-+		type |= CRYPTO_ALG_REQ_VIRT;
-+
- 	if ((algt->type ^ type) & algt->mask)
- 		return -EINVAL;
-
---
-2.55.0
-
+- Eric
