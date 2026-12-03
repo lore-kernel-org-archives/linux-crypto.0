@@ -1,54 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796329525;
-	b=iC2p/GKTCm/hpU/o4DJCf3W5zSreVFRQZPUtHy6H5+5cdw4/yd03W++8RBclT6e5ZFUk
-	 lADPVVBJab8Fyfu/OP610zH0i0+ACoMdEYgvDvCgLfxXX53X04jMe8Rszh701/EEVGrkH
-	 B8ZIGVCmsX6x9EWSjt+obJZ9rV3OnpVe68yJlFpJ5LT9yF33PTXT9npFRwwuD7mUjtZcG
-	 XkFPFsZEWM2GbNVPHy3zN7xrEHYMaeojgKVNUa7C2Xg9P8Z5v3zORXlAB/vVRAcA7F9bE
-	 bKjeH/9MDAewq55yjh1o4knXz4w6mCPp4570Iuge1Vhz8KPcIKAGKM/OVWO7axY87ZA==
+	t=1796331695;
+	b=fEOO9FDOv1YO0sgnDSonQB4DSL3a2EvNgobJHxStfycXKlJh7Amw4wROwYwGwNPBpR7T
+	 PN5mhwkxF4qr/nlmZR4spkC4EkfgjEThgU3jj2Xd5z856ZcVLw6dV+4AB9wD2ItYxJmpC
+	 4DWJ7nbYiHTIDyBpHtpp/g9KY6OL6WJl9buEZz2BUhRtN0745fEO64FIkQCfr1PNYWYcO
+	 CQPvQqL+DqO5hiV42zOeiX9LMYNNX163iOhiiI+8Md05za+tVfQx3X76RXj+f+t7N7TRW
+	 qccbks6GMLtySemix6Aids5KXUve9rmo0qwArmk9Kk9b9q8Eey5d+e8tC58lNXSzI6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329525;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4DtDBFdimBG+oObUfOubKgC6apfkZBJFzmw/56HwWIo=;
-	b=lLc7KcEsip0URaG+wo+l4l4eAr7/g6ViWv5H/MMl+aveBLg6F/ZXGXDyl3ZY3CdDplVt
-	 NL1r5ofJPIRRjr0qXkYkCB1igD8Nk4x3c54PYOewtB+47Hj0bBLeFbDxtzTFvV/cBIFZo
-	 G/TiSb3hDJEASxlqIlqe/Aw4VpqirHxh2uM/9yjv+uaSeqvVzFC0vuuC5J3rQ+IR51USE
-	 /mssYjhpAordxg+E2fJX5ozT7vEntdvSq+lTcQfqgUBC/6GLmGGnMtN6k/HP4lO+iNrpH
-	 LAh9usdhn/bjJMkdPFNw/Q13+SfrkcO4gdM/t+JxmkKpnx2WYYEgrnlBnYnp9HC1aig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331695;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=T9P1ckWKSGS3m0MdBT3pbCq5fNrmoiHKQPzVEN5Q464=;
+	b=1KoTBzQ6tAhBqGLaF2B1FJitO4LNcI6o2pVJNMXt7Vhd3WWhU+rx0g3+JiM2U0STRt5V
+	 8wrfanhED7SVYMSrJ4O3CfA+6O8L4dXAaGfEHeagdf5i5df9qeECBsQVsHG06Bi12oRDZ
+	 0er8uP81OR9RxpTvNF+aqzVw7iyAmqRVt/SgtPkL0IIVZUqyZTAUNGHVRbmfnBIG6/vdo
+	 lg4ukLzSOlBs1CwPgpH38W0aVZWDdzq4ArJK8hYEFqpyBR8QnECeiOn87D3aiHGdAvyxo
+	 XRqD+YoKCClcHq05huCUoCdTUtEGN3qItFcZrESKyCjG1J3qSwIF3z6h7aLe5Hf6R4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKoQe0Ux;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lpxh0UwJ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D7F6606A322;
-	Thu,  3 Dec 2026 20:25:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF63606A322
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 21:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AF63606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKoQe0Ux
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCD81F000CE;
-	Thu,  3 Dec 2026 20:25:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329525;
-	bh=4DtDBFdimBG+oObUfOubKgC6apfkZBJFzmw/56HwWIo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FKoQe0UxAPDE7q3iA7MnuYqz3uxB5trS8CU0jmjHtXh4Xcbcxz/JziCtTvMVJMiRA
-	 +JbJrSJim0msz2QdzurRuNg/k4EXom9CGqN5mmUNkKVCqKn1QqaO3T6g8tNzl/5n9J
-	 tFVw7MwPAIuxA8o1TH5jA7nue0aUExjll8f1YmoLZsfpEfDexsFGQZikpPGrrN/6mK
-	 QAktihXH0iOGfO+Wy2r0ydveqo6VfsqsJR3xbUlxXyQC0FLViULZY+e8yAAj7IdIiK
-	 kJG++Npf+SD12j9szAIVRdHGYx7/LAcd2n1PEZBsTiqOn7tf2rCBWM0eFHiFKVMhlG
-	 JYYLrng9m8SWw==
-Date: Thu, 3 Dec 2026 12:25:23 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Thomas Huth <thuth@redhat.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] crypto: fips - Add back the lost key length
- checks to the hmac(sha*) algorithms
-Message-ID: <20261203202523.GE2267@sol>
-References: <20261203093316.97847-1-thuth@redhat.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Lpxh0UwJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796331694;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=T9P1ckWKSGS3m0MdBT3pbCq5fNrmoiHKQPzVEN5Q464=;
+	b=Lpxh0UwJ3ciUB3J36/bbWCdaWalSjx9HYxsIbpiPRIPq+hoQWYctl8I8WuW1bEuoA6WIBO
+	1iNBeSnvSPgxZ0YvBb9uMHPdQrLv9gXAxb4d6WuYzfdZo0bTh2KOTepxRi/T2ad3ALMLG6
+	U5rVv7mGjeKbre1/ar0zQhT/sq9GdLQ=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-395-68YGOMeTNR-YoAj8rJHnxQ-1; Thu,
+ 3 Dec 2026 21:01:31 +0000
+X-MC-Unique: 68YGOMeTNR-YoAj8rJHnxQ-1
+X-Mimecast-MFC-AGG-ID: 68YGOMeTNR-YoAj8rJHnxQ_1796331690
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id BF08C18A5D94;
+	Thu,  3 Dec 2026 21:01:29 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 6CA7E18088A5;
+	Thu,  3 Dec 2026 21:01:28 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	ebiggers@google.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in template type check
+Date: Thu,  3 Dec 2026 18:01:19 -0300
+Message-ID: <20261203210119.42352-1-bmeneg@redhat.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -58,41 +78,83 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203093316.97847-1-thuth@redhat.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Thu, Dec 03, 2026 at 10:33:12AM +0100, Thomas Huth wrote:
-> The generic code in hmac_setkey() in crypto/hmac.c correctly rejects
-> keys with less than 112 bits in FIPS-compliance mode. However, this
-> check got lost when the hmac(sha*) algorithms were implemented via
-> the crypto library.
-> 
-> We noticed this behavioral change after backporting the corresponding
-> commits to an older kernel branch: One of our downstream tests checks
-> whether setting key length with less than 112 bits works in fips_enabled
-> mode, and this test started failing. Thus let's restore the same behavior
-> from kernel v6.16 and earlier by adding the key length check to the
-> crypto/sha*.c files, too.
-> 
-> Note: Please don't backport these patches to any kernel before 6.19, see:
-> https://lore.kernel.org/linux-crypto/20261201202148.GA501764@google.com/
-> 
-> v2:
-> - Moved the helper in the first patch out of the #ifdef and removed
->   superfluous macro
-> - Reworked patch descriptions and added notes to not backport this
->   to the 6.18 stable trees
-> 
-> Thomas Huth (4):
->   crypto: fips - Add a wrapper function for checking the HMAC key length
->   crypto: fips - Add back the lost key length check to the hmac(sha1)
->     algorithm
->   crypto: fips - Add back the lost key length check to the hmac(sha256)
->     algorithm
->   crypto: fips - Add back the lost key length check to the hmac(sha512)
->     algorithm
+Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API"),
+crypto_ahash_init_tfm() allocates a fallback for every async driver by setting
+CRYPTO_ALG_REQ_VIRT flag in both type and mask.
 
-Acked-by: Eric Biggers <ebiggers@kernel.org>
+However, the cmac, xcbc and cbcmac templates validate the request with:
 
-- Eric
+  crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
+
+which compares the whole flag word, including the previously set
+CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causing it to
+return -EINVAL.
+
+The error propagates to crypto_ahash_init_tfm(), even before a driver's own init
+runs, causing the driver to fail on its self-test.  For instance, on NVIDIA
+Tegra:
+
+  alg: hash: failed to allocate transform for tegra-se-cmac: -22
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+
+With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_REQ_VIRT
+instead, so requests that need REQ_VIRT set are accepted, and requests that need
+it clear, are still rejected.
+
+Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+---
+ crypto/ccm.c  | 3 ++-
+ crypto/cmac.c | 3 ++-
+ crypto/xcbc.c | 3 ++-
+ 3 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/crypto/ccm.c b/crypto/ccm.c
+index 916441e4f2b8..250af56cfe1f 100644
+--- a/crypto/ccm.c
++++ b/crypto/ccm.c
+@@ -852,7 +852,8 @@ static int cbcmac_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 	u32 mask;
+ 	int err;
+ 
+-	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
++	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
++				     CRYPTO_ALG_REQ_VIRT, &mask);
+ 	if (err)
+ 		return err;
+ 
+diff --git a/crypto/cmac.c b/crypto/cmac.c
+index 83e58937f013..74786612a6f1 100644
+--- a/crypto/cmac.c
++++ b/crypto/cmac.c
+@@ -165,7 +165,8 @@ static int cmac_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 	u32 mask;
+ 	int err;
+ 
+-	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
++	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
++				     CRYPTO_ALG_REQ_VIRT, &mask);
+ 	if (err)
+ 		return err;
+ 
+diff --git a/crypto/xcbc.c b/crypto/xcbc.c
+index 6c5f6766fdd6..50f14bd7d88d 100644
+--- a/crypto/xcbc.c
++++ b/crypto/xcbc.c
+@@ -132,7 +132,8 @@ static int xcbc_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 	u32 mask;
+ 	int err;
+ 
+-	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
++	err = crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
++				     CRYPTO_ALG_REQ_VIRT, &mask);
+ 	if (err)
+ 		return err;
+ 
+-- 
+2.55.0
+
