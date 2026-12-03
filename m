@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263677;
-	b=n0s/GO4TT3PHWXi3NLpY/yIB2ndKHAI3D6nygNljHkTsCRug+aOJxmIwlMaRkW/FcBxZ
-	 xrCYfNq13hnXpDLcL5rsmDu97o8OXkPJLoj3YEwLKGLtRT6VVRdDkeaf8ylQ/uzVn1265
-	 yLKKaVpW9zMQx1+jwyuWFcdYaGl+fi+H8jkdqczWPDCAIYqH/jn/owCRHByL2OdJmyrSF
-	 G39dTjqS1m0V68wUThtf93Lki+MzXCjGMNGprz0t5XWY9XvcE1XRqd+R61R1SnonzFVE9
-	 Qj8TVOWaF/GHV22cj1hAsXtpMwMM0E0RpALc6cIAFMejwLsBdcBinIgKqt6zF+xnVeA==
+	t=1796263678;
+	b=JuKyCaeMoLcP9l5gdt57ahCmkCY4rHHHohfViUg92tBjmGxXfz3XUNqzgtkgoxsFD8ec
+	 bKKcYXdQpeX7gF0aHlnOuuFMUjQeZuYVgfwFQzjjT5QetfdmdhpX1VyUbTeXqYYJrlZME
+	 xDTQuwkimthv9jZLHgm9dZ15GTtR7Fftk/iGFTA/jl1iiXWaGGyaqUJYzCJhwqQBq8fU9
+	 sBaRBOjhvQ2t+21K/L+YNnEkMPUjPYTiwtNVkRl06/ztOO83c8+BJ+2QcSgPKKttpk2gw
+	 1WnKlRn+PKszoLTYM4Tbkldh4HwrEe6LGWdDQnTYxORdzxk/kWTld26IQ1/Lqa4IePQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8oj67iPLPRECRKeiR2L3HdTYyoURJYpRfsbWMGt6zDo=;
-	b=FO2K8SbQkalvj/6nalQRiQI8X57cAbzpmx8kagTzbyow0UuToWFzS3rYNHqdVQSBKXsq
-	 dfDhYyo9w/XAOlJLSMU09jgbOQC6a3w2BDeG0wYOESwbMh1F9IPb31VMcF9Pe7rFbm2Gz
-	 st87L5Gek6jLu8d+mz56/7VEFFWDXf91uqRzrmpnsLYMeD9hQxNBPkC9jEe0Jr0pRlUlC
-	 bLQ/tV/0g76cD3hR5MKufNzhoBsIdaNwWUQLswpnzL9qIFropbTm4wfB5Z6lYDnK/PHHF
-	 9CgulI1gfEVCfJD5P5atnzfaNCA86mzGn1r96Q6KV40TIu43JtdOfeyACTkkNPun0Zw==
+	bh=+Us9tpfzzDLDdkUkSziqd+1j2O6M4UZEsHL8trtds4k=;
+	b=Nf3S+WQAiC54pNDa8vjK7/KRB9SLOZlqnfzOpZz4UZiCZGnnPweUoRrfvLaYeulIhG6f
+	 0SeG6xcpAsH2/4F5PcSFjU+gK8iWH3QuDYH48cDXjB6BU4lr8ialYPA8BUU7ktqngxFwA
+	 7hcclBzbPWhk4lOMsj16snLNANe01tivdsbPYxbWbZMJ3jEvYbmzsXdvHcXIf7sPi/qK1
+	 jwUslSZa6AHrM25DXYTOrmOjb97N5P5iFCni5iOk0njR7A1xRkAEPooQxTtIg0irwOCFI
+	 IoSxxju8+L3Ot7oYwlfMr7Hy/LPE8MaGPocudTWOvbVd9Y4PUGT+WhjUXE3yFQHEojQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FjHxyHLP;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FFCn7bms;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6A75606A33C
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 02:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6A75606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B9C0606A32D
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 02:07:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B9C0606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FjHxyHLP
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f066274caeso70586565ad.2
-        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 18:07:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FFCn7bms
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04ad2c46dso81923125ad.2
+        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 18:07:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796263676; x=1796868476; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796263677; x=1796868477; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8oj67iPLPRECRKeiR2L3HdTYyoURJYpRfsbWMGt6zDo=;
-        b=FjHxyHLPiiJZiILgXYfebi93wPH/JzLBSAP+ANQbxi9Tn7STsuukdVYQsy/LtIcE5e
-         ObWs2ZLVc3DpN2qndwiT3nJPaComxbEWo0zHzslOM6XNbP63w3lv0MaY0fgQI8RQ8OyB
-         Qmwb9i6+FuWcmhdJlTIqJp75k2lnNFGHTSVFCmFdx1mn+PO70sYJx4WvYJHQleqV+3zO
-         DiqljbxiZ1sq5tUk0gac59vMK8uSTRaY8KuTc+Iguv1IEHoeUwLgJ1uwm79Cs7PYx/6H
-         22EQVENcLpv0p/hXjO/qqJe5BTQ1XKcmaXy1WpOFxRYJoQ9fc5pvfYU+Hewr4wHO2Sl8
-         okBA==
+        bh=+Us9tpfzzDLDdkUkSziqd+1j2O6M4UZEsHL8trtds4k=;
+        b=FFCn7bmsrdnbjsK/llpO5Z1CnM+rq78JXFoWelrB4yB3zGS/O/qA3z1aFlYGTAZBSF
+         iElSpl3u1O1oS1wrOqgTSUGYM+AzZFvZsBFfj/pM8Nl70Bc/vuqZjhfjVTarARJsevCa
+         0EQj0930ji1E2/JbEHW2/8BbvJ5Y+F+xzav/AZUSmegzg9sG9McWxl7ouVDNTi+O04BX
+         tIBL7Jfu1g7ahHVtowIM3G0oO9BONspGHKdqPFeJ4xF2qwcACSoTawmTkl3qpZfF1CwG
+         j8Yr7YsPjsRAj3tphEfmQWpALKGq0uhM2VQM6wH/6q+/2wABjgQPWNDt1PtPuEZM+0so
+         4ZYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796263676; x=1796868476;
+        d=1e100.net; s=20260707; t=1796263677; x=1796868477;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8oj67iPLPRECRKeiR2L3HdTYyoURJYpRfsbWMGt6zDo=;
-        b=ley38qCkp84f33VYuUdQfSvihu2K1X8UqUZ9I1vgZ5qpbthwPjGAZBboTV9Q4+jkpT
-         bTZv8bvH9abD7rC2VN6M7Hz+FcwvkEeu+S4kmUcFm3BKhROY+AEdMp29QxxfWlox7+/W
-         SlrNn5ANztY7bzSG4zoDIaNnwe3kTa+FphHdKqisHNeDEKUBHVBh4q3IvPe/5y0TxbKE
-         4Arp92FahNVlhWK34EfUDV/0IfzFcEzlZw1qwVkypq2Hm8AUfR6euNTI6syzje6hckHa
-         ZQ1ZLFHYBXzIpDltatv/UpBiq9aBUkB8VMST5yZae3ZQmovtGP3foxNOBwbkEWAa+uIp
-         vHsw==
-X-Forwarded-Encrypted: i=1; AL+hErHbN6DExJQlmxvHcCGSY68RHGNFGrfScwqE1erQQMaRy/be5Y/lu2lh383KbQnOyz/Tuj6qpVAGpHAoaOY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dSlV6FzDCeEs6J4KArwWF8u4x8CXrJMif+pyOlY3dA1gMIcMz
-	URARgc1fu1GLwEu44Z8lUPtIJS7rJAAii60aOGj7bZLJ9o/i2mJ7rP3l
-X-Gm-Gg: AZFdTZfVh0rIaSxo4c73aInlnOat1iJ0E3s6338JWlAU8gve8y/AVBWJUv5g+oE71AT
-	UPVSZ2cxZ1yK/nzhOtxJZdmcii4TZMRR010SWQ4MdNU6TVvTNykKHYL+tl7rG5pnAqOd8TgE0+D
-	Zm0ywhII671WkiOtdVUrC95oVYnIITSWBm0z1+DW4RTYb6ntoZW7NVUDBicXijca2bkutXVVibb
-	6n9siI8AkrUXfF36MxyRMM5qKjAoDykHpo63/KPcMthoz9YmZUl9J4iFXTkM11Jjluak4H4gtfM
-	Z3uiGmpjiykgsYy5JF2FAGtveMNinCrcZmP7TTak1XhoHUo/KF4jydQqup6L+w846EOWvNCKxb8
-	D/RhnEVRdIeRImSbFqNhq7F0ACDvGEXddgJOvLwG/KfASJxxD8qlqciPcxfbe9RbKRYyOGwHjcO
-	lx7SI52qNhJ9xB+SalJaA3EEXxuYzgI4nnOb9RkwjRiMFWgRzT75tuA+2gSwDhn6xcBzZprNV7m
-	osvrvnWxJLIyTem+S6bzv8Paew6ZiyHIeU6tmY/5BZ1gah18MVkg3L06LVIyrRe+OaXt6hVWymh
-	PSx2eeCWmI6k0TTd5p6QYmzcBXs+at8duLaG0ZppvwNqEdUKdJ+RcrNWD/5OH/wmmmR6g0Whodp
-	un+u9P2xJLzapQ7R96Bpn8aFwL9jAPPc6HiFYdhwwFd8AXMp13Mopm0FicWzcwVXJZVmPVdAqXg
-	8i4Q==
-X-Received: by 2002:a17:902:eccf:b0:2f0:25ea:8fa8 with SMTP id d9443c01a7336-2f03f176abamr458840485ad.19.1796263675992;
-        Wed, 02 Dec 2026 18:07:55 -0800 (PST)
+        bh=+Us9tpfzzDLDdkUkSziqd+1j2O6M4UZEsHL8trtds4k=;
+        b=i5Tv1hywAH6o8o/H5Yez980WMNCfE4jDAyVpf19QGh74OcTxpvCm9AySx+oXqXCNFA
+         fOIXlvmAbLOpiakks4jCxf8oo/EvvmdS0F/BrkpihEyy5mzQs+77SyETdPmPsEa7aE6f
+         ZE0wMAWitzujFrhgwO03fNqLhUrM14qBtcYg9Wit8iHKbuOJ5hNfrEgNmyYtQyb4PgIm
+         c3zdrZsYM2n0ghnDW9ATVLBkEIWE4jCSUzHC3/veWEpHHYKrXtMQGLuod666+D+WVaj8
+         xEOiKSZ2mOS/PI1E/u6noGN4VzOY7FwUPxbxAnNmmFPEvnzoG1Mf+WjFq3F6otWJWOov
+         RFAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwanst3cjShzWeuHNZHrrphXsM93CIclLMIWoVEGmCP/JXmEskRzQmNzG1A1rmcrxD/r0J10Jh07Jjn70=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OTpZbPePLcTsibYratVZ2Xze8gloK4fZPoaWOPJRODBgJLC/E
+	ilzRMeRWMyWHKZ0VY7TYt4yGZii3C0cXrdMFj2gmmYsIDOQ65xZ1IUZw
+X-Gm-Gg: AZFdTZd/XHm5b/KbO9B1UQpAgpLdB9hE4VoOQeSOnW+1979Dno1ktD4hJQ76p4rpN5n
+	PO2sILZj6Jbaeo4IU4mYrL4j9bla4mxXHSC/xyBsHfhyPgnY7xH8GawEXT1xZkM72g+Qk7bFBSR
+	TQKBh5oGx+cBdiHouMMS6H58dqCDhrxLzq4nf9AHAxVBw5dEE4iUL5YF3EpAPSWpS8EUQi9fvg5
+	6SSk84nI/MODG8zEf6NOmoeHPKslRFfAZo7MmGZSOBLvMNg+zlqsYdV7qxL+1yZjEmNuqZgm7bh
+	XBmzOBn0ANnj1dFhMBQC9ZIae8Q5X8P47wsZSBhMVoRrL4HZQf08jNMAB/OiE5IWUet/9qjtVvE
+	xPJDjcEIdAg2PjJGwOTCkcgruNeVr8QVHUAZI65DYnByPjDJzrzCqdrS8HcrAtQd4NFBdunexiO
+	/ap4Gr8XltmjBWTmkJ90CT8rdzzWPpL/IN++o1UGsbL6PtYDrM7HTgRAoPYYBZEeXOdje5ZnXIs
+	2W30GJseviKvKCqr2s25qwvU5NDFZ1Yz6X6J9ojrqKJgfl0KnuFHd23D1PJM0WFSdgTOxgg3oqv
+	6mUIl250ESqi2moiHAKvvJB3l1vhL8GCoH/4gtN5t8oZ1nL1eO2jTiQe9BC1XVX3JppHOscLU5I
+	kZdf8hpO1RYaay64HYzm5MnDWUC4gwwtgBKWt6D4vlK2/fzSfYMIJb1SlpSzb0RG2TPjkfFOEm2
+	EXENI=
+X-Received: by 2002:a17:902:ef05:b0:2ef:f645:da1f with SMTP id d9443c01a7336-2f03f17d1c8mr288035845ad.14.1796263677364;
+        Wed, 02 Dec 2026 18:07:57 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm157752485ad.45.2026.12.02.18.07.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm157752485ad.45.2026.12.02.18.07.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:07:55 -0800 (PST)
+        Wed, 02 Dec 2026 18:07:56 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Srujana Challa <schalla@marvell.com>,
 	Bharat Bhushan <bbhushan2@marvell.com>,
@@ -92,9 +92,9 @@ To: Srujana Challa <schalla@marvell.com>,
 	Romain Perier <romain.perier@free-electrons.com>,
 	linux-crypto@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH v2 4/8] crypto: cesa - finish the HMAC outer hash when padding by hand
-Date: Wed,  2 Dec 2026 18:07:29 -0800
-Message-ID: <20261203020733.260995-5-rosenp@gmail.com>
+Subject: [PATCH v2 5/8] crypto: cesa - keep the chained IV on the non-TDMA cipher path
+Date: Wed,  2 Dec 2026 18:07:30 -0800
+Message-ID: <20261203020733.260995-6-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203020733.260995-1-rosenp@gmail.com>
 References: <20261203020733.260995-1-rosenp@gmail.com>
@@ -109,294 +109,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The engine applies the HMAC outer hash only when it finalises the
-message itself, i.e. on a last or unfragmented operation that has data
-and whose total length fits the descriptor field (0xffff). Otherwise
-the driver pads the message by hand and runs the padding as a middle
-fragment, which leaves the engine with a plain inner hash state. For
-HMAC that is wrong twice over:
+On engines without TDMA (Orion), a cipher request longer than the SRAM
+payload is processed in several steps, and for CBC the engine leaves the
+IV for the next step in the SRAM context area. Since commit 2786cee8e50b
+("crypto: marvell - Move SRAM I/O operations to step functions"),
+mv_cesa_skcipher_std_step() copies the whole operation, original IV
+included, to SRAM at the start of every step, before the copy further
+down that rightly writes the full operation for the first step only and
+just the descriptor afterwards. Every step after the first therefore
+restarts from the request IV, and every CBC request longer than 1920
+bytes (with the default 2 KiB SRAM) gives a wrong result.
 
- - the padding encodes the message length only, while the inner hash
-   also covers the ipad block, and
- - the outer hash is never computed, so the result read back from the
-   IVDIG registers is H(ipad || m) instead of HMAC(k, m).
+Drop the redundant copy.
 
-This hits every HMAC whose last request has no data left to hash, i.e.
-any update()/final() sequence over a block-aligned length and any
-finup() or digest() of an empty message, and every HMAC of 64 KiB or
-more.
+Tested on an Armada 385 (WRT3200ACM) with TDMA disabled in a test build,
+against the software implementations: CBC-AES and CBC-3DES results were
+wrong for 77% of random lengths up to 8192 bytes, i.e. all of those over
+1920 bytes, and correct for all of about 38000 after. ECB was always
+correct.
 
-Count the ipad block in the manual padding of HMAC requests, and when
-the result comes from the IVDIG registers on the last request of an
-HMAC, finish the outer hash in software: import the opad state computed
-at setkey time into a software hash, with one block already counted,
-and hash the inner digest. Each HMAC transform allocates that software
-hash at cra_init(). Select the software hashes so they are always
-available.
-
-Verified on an Armada 385 (WRT3200ACM) against the software HMACs,
-single threaded with random lengths and update splits: about 0.5% of
-HMAC-SHA1 and HMAC-SHA256 digests were wrong before, all of them with a
-block-aligned total length, and none of about 195000 after, nor of
-30000 more with lengths up to 140000 bytes. HMAC-MD5 was not tested:
-the test kernel has no software MD5.
-
-Fixes: f63601fd616a ("crypto: marvell/cesa - add a new driver for Marvell's CESA")
+Fixes: 2786cee8e50b ("crypto: marvell - Move SRAM I/O operations to step functions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/crypto/marvell/Kconfig     |   3 +
- drivers/crypto/marvell/cesa/cesa.h |   9 +++
- drivers/crypto/marvell/cesa/hash.c | 113 +++++++++++++++++++++++++++--
- 3 files changed, 119 insertions(+), 6 deletions(-)
+ drivers/crypto/marvell/cesa/cipher.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/crypto/marvell/Kconfig b/drivers/crypto/marvell/Kconfig
-index aa269abb0499..965061abec3c 100644
---- a/drivers/crypto/marvell/Kconfig
-+++ b/drivers/crypto/marvell/Kconfig
-@@ -12,6 +12,9 @@ config CRYPTO_DEV_MARVELL_CESA
- 	select CRYPTO_LIB_DES
- 	select CRYPTO_SKCIPHER
- 	select CRYPTO_HASH
-+	select CRYPTO_MD5
-+	select CRYPTO_SHA1
-+	select CRYPTO_SHA256
- 	select SRAM
- 	select CRYPTO_DEV_MARVELL
- 	help
-diff --git a/drivers/crypto/marvell/cesa/cesa.h b/drivers/crypto/marvell/cesa/cesa.h
-index 44351b252861..906d55fb6a3a 100644
---- a/drivers/crypto/marvell/cesa/cesa.h
-+++ b/drivers/crypto/marvell/cesa/cesa.h
-@@ -514,12 +514,15 @@ struct mv_cesa_hash_ctx {
-  * struct mv_cesa_hash_ctx - CESA hmac operation context
-  * @base:	base context structure
-  * @iv:		initialization vectors
-+ * @outer:	software hash used to finish the outer hash when the engine
-+ *		could not finalise the message itself
-  *
-  * HMAC context structure.
-  */
- struct mv_cesa_hmac_ctx {
- 	struct mv_cesa_ctx base;
- 	__be32 iv[16];
-+	struct crypto_shash *outer;
- };
+diff --git a/drivers/crypto/marvell/cesa/cipher.c b/drivers/crypto/marvell/cesa/cipher.c
+index 3fe0fd9226cf..fb9ea9623746 100644
+--- a/drivers/crypto/marvell/cesa/cipher.c
++++ b/drivers/crypto/marvell/cesa/cipher.c
+@@ -91,11 +91,11 @@ static void mv_cesa_skcipher_std_step(struct skcipher_request *req)
+ 	size_t  len = min_t(size_t, req->cryptlen - sreq->offset,
+ 			    CESA_SA_SRAM_PAYLOAD_SIZE);
  
- /**
-@@ -609,6 +612,10 @@ struct mv_cesa_ahash_dma_req {
-  * @src_nents:		number of entries in the scatterlist
-  * @last_req:		define whether the current operation is the last one
-  *			or not
-+ * @hmac:		HMAC request: manual padding must account for the ipad
-+ *			block and the outer hash is finished in software
-+ * @sw_outer:		the driver padded the last request by hand, so the
-+ *			engine did not apply the HMAC outer hash
-  * @state:		hash state
-  */
- struct mv_cesa_ahash_req {
-@@ -624,6 +631,8 @@ struct mv_cesa_ahash_req {
- 	int src_nents;
- 	bool last_req;
- 	bool algo_le;
-+	bool hmac;
-+	bool sw_outer;
- 	u32 state[8];
- };
++	/*
++	 * The op is copied to SRAM below, in full for the first chunk only:
++	 * later chunks must keep the IV the engine chained there.
++	 */
+ 	mv_cesa_adjust_op(engine, &sreq->op);
+-	if (engine->pool)
+-		memcpy(engine->sram_pool, &sreq->op, sizeof(sreq->op));
+-	else
+-		memcpy_toio(engine->sram, &sreq->op, sizeof(sreq->op));
  
-diff --git a/drivers/crypto/marvell/cesa/hash.c b/drivers/crypto/marvell/cesa/hash.c
-index 9fd3d5c32312..f6894ed7c1cc 100644
---- a/drivers/crypto/marvell/cesa/hash.c
-+++ b/drivers/crypto/marvell/cesa/hash.c
-@@ -140,6 +140,14 @@ static int mv_cesa_ahash_pad_len(struct mv_cesa_ahash_req *creq)
- static int mv_cesa_ahash_pad_req(struct mv_cesa_ahash_req *creq, u8 *buf)
- {
- 	unsigned int padlen;
-+	u64 len = creq->len;
-+
-+	/* The HMAC inner hash also covers the ipad block. */
-+	if (creq->hmac)
-+		len += CESA_MAX_HASH_BLOCK_SIZE;
-+
-+	/* The engine will not apply the HMAC outer hash to this. */
-+	creq->sw_outer = true;
- 
- 	buf[0] = 0x80;
- 	/* Pad out to 56 mod 64 */
-@@ -147,11 +155,11 @@ static int mv_cesa_ahash_pad_req(struct mv_cesa_ahash_req *creq, u8 *buf)
- 	memset(buf + 1, 0, padlen - 1);
- 
- 	if (creq->algo_le) {
--		__le64 bits = cpu_to_le64(creq->len << 3);
-+		__le64 bits = cpu_to_le64(len << 3);
- 
- 		memcpy(buf + padlen, &bits, sizeof(bits));
- 	} else {
--		__be64 bits = cpu_to_be64(creq->len << 3);
-+		__be64 bits = cpu_to_be64(len << 3);
- 
- 		memcpy(buf + padlen, &bits, sizeof(bits));
- 	}
-@@ -353,6 +361,59 @@ static int mv_cesa_ahash_process(struct crypto_async_request *req, u32 status)
- 	return mv_cesa_ahash_std_process(ahashreq, status);
- }
- 
-+/*
-+ * The engine only applies the HMAC outer hash when it finalises the message
-+ * itself. When the driver had to pad by hand instead (no data left for the
-+ * last fragment, or a message longer than the engine's total length field),
-+ * the IVDIG registers hold the inner digest. Finish the outer hash in
-+ * software, starting from the opad state computed at setkey time.
-+ */
-+static void mv_cesa_ahmac_outer(struct ahash_request *req)
-+{
-+	struct mv_cesa_hmac_ctx *ctx = crypto_tfm_ctx(req->base.tfm);
-+	unsigned int digsize = crypto_ahash_digestsize(crypto_ahash_reqtfm(req));
-+	SHASH_DESC_ON_STACK(desc, ctx->outer);
-+	u8 inner[SHA256_DIGEST_SIZE];
-+	union {
-+		struct md5_state md5;
-+		struct sha1_state sha1;
-+		struct sha256_state sha256;
-+	} st = {};
-+	u32 *state;
-+	u64 *count;
-+	int i, ret;
-+
-+	switch (digsize) {
-+	case MD5_DIGEST_SIZE:
-+		state = st.md5.hash;
-+		count = &st.md5.byte_count;
-+		break;
-+	case SHA1_DIGEST_SIZE:
-+		state = st.sha1.state;
-+		count = &st.sha1.count;
-+		break;
-+	default:
-+		state = st.sha256.state;
-+		count = &st.sha256.count;
-+		break;
-+	}
-+
-+	for (i = 0; i < digsize / 4; i++)
-+		state[i] = be32_to_cpu(ctx->iv[8 + i]);
-+	*count = CESA_MAX_HASH_BLOCK_SIZE;
-+
-+	memcpy(inner, req->result, digsize);
-+	desc->tfm = ctx->outer;
-+	ret = crypto_shash_import_core(desc, &st);
-+	if (!ret)
-+		ret = crypto_shash_finup(desc, inner, digsize, req->result);
-+	WARN_ON_ONCE(ret);
-+
-+	shash_desc_zero(desc);
-+	memzero_explicit(inner, sizeof(inner));
-+	memzero_explicit(&st, sizeof(st));
-+}
-+
- static void mv_cesa_ahash_complete(struct crypto_async_request *req)
- {
- 	struct ahash_request *ahashreq = ahash_request_cast(req);
-@@ -394,6 +455,9 @@ static void mv_cesa_ahash_complete(struct crypto_async_request *req)
- 				for (i = 0; i < digsize / 4; i++)
- 					result[i] = cpu_to_be32(creq->state[i]);
- 			}
-+
-+			if (creq->hmac && creq->sw_outer)
-+				mv_cesa_ahmac_outer(ahashreq);
- 		}
- 	}
- }
-@@ -452,6 +516,14 @@ static void mv_cesa_ahash_init(struct ahash_request *req,
- 	creq->op_tmpl = *tmpl;
- 	creq->len = 0;
- 	creq->algo_le = algo_le;
-+
-+	switch (mv_cesa_get_op_cfg(tmpl) & CESA_SA_DESC_CFG_MACM_MSK) {
-+	case CESA_SA_DESC_CFG_MACM_HMAC_MD5:
-+	case CESA_SA_DESC_CFG_MACM_HMAC_SHA1:
-+	case CESA_SA_DESC_CFG_MACM_HMAC_SHA256:
-+		creq->hmac = true;
-+		break;
-+	}
- }
- 
- static inline int mv_cesa_ahash_cra_init(struct crypto_tfm *tfm)
-@@ -1242,10 +1314,14 @@ static int mv_cesa_ahmac_setkey(const char *hash_alg_name,
- 	return ret;
- }
- 
--static int mv_cesa_ahmac_cra_init(struct crypto_tfm *tfm)
-+static int mv_cesa_ahmac_cra_init(struct crypto_tfm *tfm, const char *hash)
- {
- 	struct mv_cesa_hmac_ctx *ctx = crypto_tfm_ctx(tfm);
- 
-+	ctx->outer = crypto_alloc_shash(hash, 0, 0);
-+	if (IS_ERR(ctx->outer))
-+		return PTR_ERR(ctx->outer);
-+
- 	ctx->base.ops = &mv_cesa_ahash_req_ops;
- 
- 	crypto_ahash_set_reqsize(__crypto_ahash_cast(tfm),
-@@ -1253,6 +1329,28 @@ static int mv_cesa_ahmac_cra_init(struct crypto_tfm *tfm)
- 	return 0;
- }
- 
-+static int mv_cesa_ahmac_md5_cra_init(struct crypto_tfm *tfm)
-+{
-+	return mv_cesa_ahmac_cra_init(tfm, "md5");
-+}
-+
-+static int mv_cesa_ahmac_sha1_cra_init(struct crypto_tfm *tfm)
-+{
-+	return mv_cesa_ahmac_cra_init(tfm, "sha1");
-+}
-+
-+static int mv_cesa_ahmac_sha256_cra_init(struct crypto_tfm *tfm)
-+{
-+	return mv_cesa_ahmac_cra_init(tfm, "sha256");
-+}
-+
-+static void mv_cesa_ahmac_cra_exit(struct crypto_tfm *tfm)
-+{
-+	struct mv_cesa_hmac_ctx *ctx = crypto_tfm_ctx(tfm);
-+
-+	crypto_free_shash(ctx->outer);
-+}
-+
- static int mv_cesa_ahmac_md5_init(struct ahash_request *req)
- {
- 	struct mv_cesa_hmac_ctx *ctx = crypto_tfm_ctx(req->base.tfm);
-@@ -1318,7 +1416,8 @@ struct ahash_alg mv_ahmac_md5_alg = {
- 				     CRYPTO_ALG_KERN_DRIVER_ONLY,
- 			.cra_blocksize = MD5_HMAC_BLOCK_SIZE,
- 			.cra_ctxsize = sizeof(struct mv_cesa_hmac_ctx),
--			.cra_init = mv_cesa_ahmac_cra_init,
-+			.cra_init = mv_cesa_ahmac_md5_cra_init,
-+			.cra_exit = mv_cesa_ahmac_cra_exit,
- 			.cra_module = THIS_MODULE,
- 		}
- 	}
-@@ -1389,7 +1488,8 @@ struct ahash_alg mv_ahmac_sha1_alg = {
- 				     CRYPTO_ALG_KERN_DRIVER_ONLY,
- 			.cra_blocksize = SHA1_BLOCK_SIZE,
- 			.cra_ctxsize = sizeof(struct mv_cesa_hmac_ctx),
--			.cra_init = mv_cesa_ahmac_cra_init,
-+			.cra_init = mv_cesa_ahmac_sha1_cra_init,
-+			.cra_exit = mv_cesa_ahmac_cra_exit,
- 			.cra_module = THIS_MODULE,
- 		}
- 	}
-@@ -1460,7 +1560,8 @@ struct ahash_alg mv_ahmac_sha256_alg = {
- 				     CRYPTO_ALG_KERN_DRIVER_ONLY,
- 			.cra_blocksize = SHA256_BLOCK_SIZE,
- 			.cra_ctxsize = sizeof(struct mv_cesa_hmac_ctx),
--			.cra_init = mv_cesa_ahmac_cra_init,
-+			.cra_init = mv_cesa_ahmac_sha256_cra_init,
-+			.cra_exit = mv_cesa_ahmac_cra_exit,
- 			.cra_module = THIS_MODULE,
- 		}
- 	}
+ 	len = mv_cesa_sg_copy_to_sram(engine, req->src, creq->src_nents,
+ 				      CESA_SA_DATA_SRAM_OFFSET, len,
 -- 
 2.56.1
 
