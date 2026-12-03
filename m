@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332873;
-	b=L0qlCHNAOa+/j4WzJPyGBGkDA0S+2A0RSLbb64IdynGasN4Uos5iFhwNWClrLpDbF/Bq
-	 BSWwwvd3pH9SenUMqF9m8KndeeDzqOxZ/QgOOlxVFlV0JGx+ibR4EVCGgAW2lF4yl9uQR
-	 r6bpZKJFi97qnnfJFllIthOwDDfXXc8+wmYxMcP76l9j1e9/UIpKxttMKbcUPs7nYXq8A
-	 LC8FZHE63JMT3XYVip7CPGX24EyYohREOZN5jCbKUB0YaB/PtZq/pIANJgORzp76T1X+6
-	 yb00j8A611B2FKvZdV78FoMhkHs/iNhay1SSW4MiRMNUFw3vooZkGsVSdO9+vPCO7oA==
+	t=1796333809;
+	b=rCikuXMA+69fNnVhmDH1KnV0KhkUb64h0gcJ1e7X2YAjQyo+TtTdkz6byo8/SsM1X1E2
+	 xzpHygykgOjlGI7ZqDQ08G/DWYLdLLEgpn1ifG0oVp5y8Ly5LHQS5tLB2ms11ma1pGKvW
+	 8Ve0SOQa3gZXNw80fS4qyGbAwx2ApL7tHhM3KhTWDasrfxT8Udo0Uwaf65rRFHRa/fGOW
+	 ZHfeyQqwQTz0Mhii2Za1CMp9QqreJxFvVNAzgoCyqtWqcqQqwHmcOPa0UEJlWuewJnWwr
+	 XprUFXcGVM4uyzReGr8tnqpMoirndxHNaDV9uAjEGKiT9nyBr3C40B6UgcFIVa3pwBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332873;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Ck6kGQDq/Byh6MNBZ/D7Dzwv3kpByvFlFpTmdwWqDD4=;
-	b=b5bN7qJlFXqHV8nby6mCXAb9GxsFTZmd5KARTp2ZOHcW0+QLklAEO2b3zauMvk6mohU1
-	 MYNnWDGt5KZ2yUq4o69EudZypc933mLYkkFLv7NwWCmNYhJ2OyaAglOGO74imgJ6XO1zM
-	 JrLVfslrR54bnuD+XLyQXJl9XT/5zNHsEGj424zG81bs+NPgoheui142LQYkTejlS57wz
-	 73jymKY4V/QMsMSby04pC0YBCadUiiL4okHbflZ+cV0Juw4NaX1d0Up9iXfkvmWYp4Gj7
-	 tSrtNLZNW0V6vgY60+PwL5qzzkONyDd2YQPTesHES/CflgPlGQPnw31b6+m3uje72BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333809;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
+	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
+	 X-Scanned-By;
+	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
+	b=Ng2dWNfXaCHHnhLzXE5zGNilLnrINNU0ZBEGEXmPtJqvEfIaiZZrg0d42NywHDyIGrf+
+	 FXeIKGySHpvXbO9/5kGA+TzJzSP4j/6gNZNE/y11Z2yeGvWy9hG5iKGozEW861zKF6Cfw
+	 J8n6rPHu8rOar2sZDODePecUpY1clbLEcko6vnzJPo7G6n58+sdW6SIO3D9gUziwC1rpM
+	 1ThCuEq/wX2l46zQTjt6YnKdYcS56x/YKFj1+S99b/bvgJ85mWOiumCotIiCLdrVyd31D
+	 ZrSn/h9MwlJcveMSJnwfuJPxtgLq9QOsl3/58Z51i4xICxxolDlzsZAgpdaPa99iWqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZHRLchy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z1Ms3EzS;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F42606A32D
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 21:21:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F93606A322
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 21:36:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0F93606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZHRLchy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB431F000CE;
-	Thu,  3 Dec 2026 21:21:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796332873;
-	bh=Ck6kGQDq/Byh6MNBZ/D7Dzwv3kpByvFlFpTmdwWqDD4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nZHRLchyPbGRqY1C+OxOMlHgYk/qEOYBtz3baUG8oFDzGIYVVs+fxpcZRlY9FEYq4
-	 tO+wIVwv+7IGBxYyUrMiVrq/qfbXm5i9xpF6q5NNQc1VzvK+D5CKJEjr5jpiiuw6O5
-	 C/esTUnG9KtQuDsXnI4eEq7Dy88Z8eZbaWYMjyFSI3bzQe8H33DHWPmRl28wvxADVJ
-	 ISy4BH2EW8h/nH7A5Nr8Mb8kPEdgmc5eDDFAW52qbExIH3UBYknqpFutHSjKrf/Rmf
-	 6yVukhO48gUHcuOTvyDuV23PZsPXLDgGQCizVN0MIHrW0LC+cJdFQc7Cm0mofUsB6g
-	 YDeEvDjm+/ZRQ==
-Message-ID: <sashiko-outbox-248682@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
- template type check
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bruno Meneguele" <bmeneg@redhat.com>, linux-crypto@vger.kernel.org
-Cc: herbert@gondor.apana.org.au, davem@davemloft.net, ebiggers@google.com
-In-Reply-To: <20261203210119.42352-1-bmeneg@redhat.com>
-References: <20261203210119.42352-1-bmeneg@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 21:21:13 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Z1Ms3EzS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796333807;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
+	b=Z1Ms3EzSW6fIYCwCUAp4GSGrA2WoWjGr7pGZsfV557iAb1EuqD5vab3joqoHxltHgHgFFt
+	qbSGyym8KY5hvKIH63YuQ5Sb2V/NjykPJd+Q4Ml16KKQpJM/4QFQ5MnGml8ZlQL0cPUVNj
+	N5UN3+LDXNAmD0yXavc7hISqexQAQOQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-426-0YXBaEc4N2-5Icv3JprwLw-1; Thu,
+ 3 Dec 2026 21:36:43 +0000
+X-MC-Unique: 0YXBaEc4N2-5Icv3JprwLw-1
+X-Mimecast-MFC-AGG-ID: 0YXBaEc4N2-5Icv3JprwLw_1796333801
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5A47D18FE266;
+	Thu,  3 Dec 2026 21:36:41 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5A1C03002D1F;
+	Thu,  3 Dec 2026 21:36:40 +0000 (UTC)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,58 +67,118 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Thu, 03 Dec 2026 18:36:38 -0300
+Message-Id: <DNBF6QTUHJ47.1DKL5YSHI4K2V@redhat.com>
+From: "Bruno Meneguele" <bmeneg@redhat.com>
+To: "Eric Biggers" <ebiggers@kernel.org>
+Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
+ template type check
+Cc: <linux-crypto@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <herbert@gondor.apana.org.au>, <davem@davemloft.net>,
+ <stable@vger.kernel.org>
+References: <20261203210119.42352-1-bmeneg@redhat.com>
+ <20261203211816.GA601100@google.com>
+In-Reply-To: <20261203211816.GA601100@google.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: hmac_create_shash() omitted from CRYPTO_ALG_REQ_VIRT
-  type check
+--cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8; format=Flowed
+
+On Thu Dec 3, 2026 at 6:18 PM -03, Eric Biggers wrote:
+> On Thu, Dec 03, 2026 at 06:01:19PM -0300, Bruno Meneguele wrote:
+>> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API=
+"),
+>> crypto_ahash_init_tfm() allocates a fallback for every async driver by s=
+etting
+>> CRYPTO_ALG_REQ_VIRT flag in both type and mask.
+>>
+>> However, the cmac, xcbc and cbcmac templates validate the request with:
+>>
+>>   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
+>>
+>> which compares the whole flag word, including the previously set
+>> CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causin=
+g it to
+>> return -EINVAL.
+>>
+>> The error propagates to crypto_ahash_init_tfm(), even before a driver's =
+own init
+>> runs, causing the driver to fail on its self-test.  For instance, on NVI=
+DIA
+>> Tegra:
+>>
+>>   alg: hash: failed to allocate transform for tegra-se-cmac: -22
+>>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=3D-22)
+>>
+>> With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_R=
+EQ_VIRT
+>> instead, so requests that need REQ_VIRT set are accepted, and requests t=
+hat need
+>> it clear, are still rejected.
+>>
+>> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+>> ---
+>>  crypto/ccm.c  | 3 ++-
+>>  crypto/cmac.c | 3 ++-
+>>  crypto/xcbc.c | 3 ++-
+>>  3 files changed, 6 insertions(+), 3 deletions(-)
+>
+> The "Handle partial blocks in API" design is still a bit perplexing to
+> me.  But I *think* a better for this issue would actually be
+> crypto_check_attr_type() itself:
+>
+>     if (type =3D=3D CRYPTO_ALG_TYPE_SHASH || type =3D=3D CRYPTO_ALG_TYPE_=
+SCOMPRESS)
+>             type |=3D CRYPTO_ALG_REQ_VIRT;
+>
+> That would be consistent with the documentation for
+> crypto_check_attr_type()'s type parameter, which says it's the algorithm
+> type.  It doesn't say that you can pass other flags too.  It would also
+> ensure that other templates like hmac-shash aren't missed.
+>
+
+Well pointed and agreed.
+I'll prepare a v2.
+
+> Of course, if we take a step back, this issue also makes it clear that
+> ~6 drivers in drivers/crypto/ (the ones that register one of the
+> affected algorithms) haven't been tested in the last 18 months.  Such
+> untested crypto drivers do not belong in the kernel in the first place.
+>
+
+I found it while testing NVIDIA Tegra Secure Engine driver and made me wond=
+er
+the same thing (I do have another patch to submit specifically for this dri=
+ver).
+
+
+
 --
+Bruno Meneguele
+PGP Key: http://bmeneg.com/pubkey.txt
 
-commit dd045144cfb684760383283e25dcfff6615c568c
-Author: Bruno Meneguele <bmeneg@redhat.com>
 
-crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in template type check
+--cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
+Content-Type: application/pgp-signature; name="signature.asc"
 
-This commit updates cbcmac_create(), cmac_create(), and xcbc_create() to
-pass CRYPTO_ALG_TYPE_SHASH | CRYPTO_ALG_REQ_VIRT to
-crypto_check_attr_type(), so that fallback lookups from
-crypto_ahash_init_tfm() with CRYPTO_ALG_REQ_VIRT set are accepted.
+-----BEGIN PGP SIGNATURE-----
 
-[ ... ]
+iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsR4OYSHGJtZW5lZ0By
+ZWRoYXQuY29tAAoJEGHUZBUfkaJDQl8H/A2GstHfnoI4pl9qQFqulrr8stI4ixa6
+PtycfaAVoK3CDu2AC7YySwRIJ+llTIoh29nIyQHFFQdT8XAIG1Jo+n3ckfKDDtCm
+1AvDderOgV4pRb6FNE3HClpTl/ehtr98MA4+FauXuCrFxa6RBKoOLbMANVZlkXm2
+8vRl9stWEj//We2E/+t9AcjIzkaqox6a5DUCEIIJFUQ1AiXgYObNGNf5+spm5SPz
+PCkqqxRnDe6MJTz9PaiXeaF4gRJb+ceuMD79GpOGJ5Vojr6RzIBo8EPr/iTk5T12
+qlSf0lzdXhUjBS9npMOEM1w6izc+itPkrSsifcNXeSKgjuvJi1wttU8=
+=EFkd
+-----END PGP SIGNATURE-----
 
-> diff --git a/crypto/cmac.c b/crypto/cmac.c
-> index 83e58937f0136..74786612a6f16 100644
-> --- a/crypto/cmac.c
-> +++ b/crypto/cmac.c
-> @@ -165,7 +165,8 @@ static int cmac_create(struct crypto_template *tmpl, =
-struct rtattr **tb)
->  	u32 mask;
->  	int err;
-> =20
-> -	err =3D crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask);
-> +	err =3D crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH |
-> +				     CRYPTO_ALG_REQ_VIRT, &mask);
->  	if (err)
->  		return err;
+--cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee--
 
-[Severity: Low]
-Should hmac_create_shash() in crypto/hmac.c also include
-CRYPTO_ALG_REQ_VIRT?
-
-shash_prepare_alg() sets CRYPTO_ALG_REQ_VIRT on every registered shash
-instance, and hmac_create_shash() is the only remaining shash template
-still calling crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask).
-
-Via crypto_add_alg(), a NETLINK_CRYPTO CRYPTO_MSG_NEWALG request for
-hmac-shash(...) with CRYPTO_ALG_REQ_VIRT set in type and mask fails with
--ENOENT, while a request requiring it clear still registers the shash
-instance and fails re-lookup with -EAGAIN.
-
-Updating hmac_create_shash() as well, or handling CRYPTO_ALG_REQ_VIRT
-centrally for CRYPTO_ALG_TYPE_SHASH in crypto_check_attr_type(), would
-keep all four shash templates consistent and avoid repeating the flag in
-future shash templates.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203210119.4235=
-2-1-bmeneg@redhat.com?part=3D1
