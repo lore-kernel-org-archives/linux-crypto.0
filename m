@@ -1,111 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299144;
-	b=5axcf3Bg+Q40zZ3K5EKLr2iP1WqwtNS/zUiWknpxKwmzu6/7u7MHS4DUWcu23gPYJsxr
-	 fMIG18FDQCwmRP+zOALAyn9mzbYsUMre6TRKXMz4Hst97Dcxivgjkqr4fo00fI1PgJWLE
-	 gNHNbuHS5V0X/8iyyWyaDYvY5rhYjt83LgPJ4FHzoWDh/dgjCXXHIS3GVMmCDmo6HdBw/
-	 FHh48gQOiF3XjeK+rGLxro2S1mjkstqQ7D6ZgARu5WPawygpRFij3n8PRsTw1uLJ3Xu1Y
-	 AqMnAmteOw0/ZbQQflRzCEWuDZCCfxnD9i2GKxiocgICpmbxh9qW5h55LQHGCV8NW0A==
+	t=1796299296;
+	b=vX7QeFxNMe5+YcftRgu6Plw8Q83SqZpqTPNApr+nE4TJ9KcynbMVyNm7rKSBQybWmXTm
+	 /4o8kbg33TkIWEu8LnKlh8P0Zi5gBKpgA0rwdmeUhwFJ/FieWwPXqPfBL4RVGVzh5HLKc
+	 9S/b/d2R4BbmD8Mb5K6CcL3WeB9t3mqEDGPN+nj5nugxKstCPkae00TfuO6FqQ077zDw8
+	 xK98vCndE1rebbJhX9OAKHWkINsIRthe6CgbpmMEmM7QxwmHSSXAn/3bPFZeVa2zh8tMb
+	 /Chtepd9+JGy/+tSu9c84P3yrGLIZogaGDxES5ldpiaMqBIobHQLSQBM9Du0dV+pP5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299144;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=;
-	b=B4EOnXBJNewRXP57ymIESnP2dLAfwAa/+6JtUp3sdZGK2/qJLWRDNwqh7BczzE2GqHdt
-	 tegzzpGUN/Ebdhspio7ighl8pYEbxSJ+xuzsdEn0bxp36gAkPBh+K01fpRDjHJHV/h0H6
-	 tqh0XAij8YIIcJgalYCveTQr25NjRz4v1BOva0xIvYGXwlHI/HO2iz4fxKYCkKygHOHBd
-	 S5Qdu6RHDD9dzbgE11M3YQ4rkmgeBjJR5PHaPU9s2Ob85T4FVxO+8m+djIRsr+0gmF5un
-	 hFgktDIoOC69v7h/j9mQvpNgBSljGoUBrmzNtROmCEHCXYB84H/KpntP0X/jgC92KAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299296;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:
+	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=1RkatMwmDZqm4kVB6wA3j1zQ4l/RTo01YttVclzQHe8=;
+	b=A6tp+dV4KpDoqo2DGBizzwavEEzr1Kes6olbSjbu6PIBzmqZSUTSVTu6O3IO5QamZATH
+	 SJKvLCES5gf6fYkVpXSPMlDGVR5/9V/1buSSmTnXtiSpdoM0cVxwt+TRsiNMBGiEYSlcY
+	 VaQMiL9rEuz12pnDJC+2z01u7JYBKSgw3qEZzVlS7G9jjD/HNvaFttsFlVPFYzq2+GBgd
+	 DswBfPt/csGVC9QGFW6Om95WNQp2rK1cvbIMZbtvhJNt0+rAxTFkRM7kVC57xBD3deZnT
+	 Dbza7j7udnhsxDe6DDYJakLPkMHraxMiB5LGRRXa8Mi7ysnb9RWnx4R/re+njMgXtKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YHfmGqwi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dh95Mfo+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AbBuNjIy;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E21606A333
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 11:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E21606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C60B606A322
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 12:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C60B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YHfmGqwi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dh95Mfo+
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AGdtZ3324099
-	for <linux-crypto@vger.kernel.org>; Thu, 3 Dec 2026 11:59:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=; b=YHfmGqwiN2gRV5EC
-	KmqzQCFESACvgfSeYRa6tkI42VptVZw4e19diGv8yZlbVhYbq2Hz912k/ZW5bC6n
-	ELhVwrYTbAgdJvliZe6XGrlLfTZW90MjvQYpPiqX79Sze+DWRyJACyd5lIrUKjPE
-	nZ7a/87lUEpd8MbmB5MNZqPXo94nXi95o9yJcSUHXQx1R80CDDUuxpMzb51s9Wx+
-	/gUzOng7PxuEPs+SnGq7kKZZwv1N/V/mPDeOSs5lGnamGPyZMqfv3PPA8Qpr1I5w
-	wFe0SR+ZsHA1X7gHH48wkDP65IJXj68vJ/NzcN88OdClyNInefR81hOSLXjZSDdX
-	uZ29xQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb1y79qj1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-crypto@vger.kernel.org>; Thu, 03 Dec 2026 11:59:02 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53657d237ddso22749381cf.2
-        for <linux-crypto@vger.kernel.org>; Thu, 03 Dec 2026 03:59:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796299142; x=1796903942; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=;
-        b=dh95Mfo+KG76Udh0vu2VKMnWm9P01u3PXu0ablyvoxi+KD6mHbphgoddd1A8KTwVfO
-         UgKGSJi5oB6GG5OsMkrw29jCQImvYB6hzOL+yYA+izZCD8bcXKblpwhb4TU5e7VtFEfP
-         FhVnTVetgwDzuFdJp//SIpMhP0RluTBNSShFswIdqEKzM+PiwjZhcCwdiASa+onWDY3Y
-         PqqGcY41+diXwY5fGja56AXxvF9FQSJt6ON9BOPzUOvKYg0nMRTwwG7DRGB9vKB1QL2N
-         Mx0JeTJtANPjVUL0admQv2ytEkk0jR9VXqHkRmWZMjW+//dyFJbKp0PpSwU8saBS5hob
-         DoWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299142; x=1796903942;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2AHtiiMzWKMBfGMFsrUaO56FxgYw2AJl3FUb/nx38jo=;
-        b=Jcf9DrAxSJr/qNA1Ac19NDu/y1CbL5Tz2Is5aDubXyIkUHhiytiZbWrS1Gl5cqmQHZ
-         86QX/WpGbaduLCPB0CGNsUjTzLJI8uGEHvbf57kMBlon1dC8xTzDhpnWcUBuyWqeYbeW
-         3BbWNQdQrB9nB6iMzrd1j22j97DhOmj4D29J1OWWKV5AG4NBOkSbaTwBbLMUNFCYDghV
-         mVN74VAqlXj1zihzLsH9oVRaThXVEt46Zx7RFBEnDwu9NJpA2ugHXH5Ap9GF6p+KN5Wk
-         YyQfQeY4g2nybX0alOU54O/OHP07xi14RU5UdNjSjw+mCir+8qe+EWhumUlh9putImbz
-         Uw5g==
-X-Forwarded-Encrypted: i=1; AL+hErFeMy/wkHKv9+BVmo5l983Z9KWUa8126bMrpBuHjwgbJTG4u0UA2cVIJJwJg+JVz32/BzKF6mKecNT2I7c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MzSl1NpNPtdDctwBJ39Qnr0EVQZYfWKytBLFriLC60rrN/Ky4
-	rzul4oEkRT1L4p3fKp47W1UU+DCsTrJyh/vliX1evGU8qgEW5dwIdK+HlH51ggSRr9gNWmXhHxi
-	MuiJhKZbFMtvfD1+5wqmt31huGDCAqMX8Bf/AJTCuyfc2xZLIAYnxGAIuPDcnKz94gLY=
-X-Gm-Gg: AZFdTZfOqxAHHf38gtQ0zaFr7nixsY1idQ6vy21jS9pY+zqdHwcl4oNxesrCDhlki6q
-	CkeNCeDCZ1tSkkC/GSZxaDbtxWxRNMd95+Vp+jQGSn9E1zhJbqhF6w1UZvSu9amFpEFdRz0P02u
-	sTHb11+CSTuEZAXjLYMJnZFgsSmFYMTSg0c6+xi7NP4p3l7YfGQTVJBAY75i+SY2+WycB9sAuzB
-	WMThSf0OD+qHYNFvWF1FRaLUp3yRDd/RezVxqyLARsZoMcCXvV+wIHnepoumsCKTrRr7Nhaf1Ik
-	E3fEAYGON8y9/jNS1N6Pf4oeZ1B7PRL8i72hbJ+NjvszvDRB+bpzXDOl1e4/ys8ozP1zvQoYFEk
-	GpK/Izh3G5z+Jxrd/2g8Y0OyesNpB3GJ8AoVwbQdORqlFehQNgqRS+F0QXHXiBSefzUzTDA==
-X-Received: by 2002:a05:622a:e31a:10b0:536:61d4:cc80 with SMTP id d75a77b69052e-55e2ab58127mr16847311cf.5.1796299141746;
-        Thu, 03 Dec 2026 03:59:01 -0800 (PST)
-X-Received: by 2002:a05:622a:e31a:10b0:536:61d4:cc80 with SMTP id d75a77b69052e-55e2ab58127mr16847141cf.5.1796299141295;
-        Thu, 03 Dec 2026 03:59:01 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae661b3sm1447819166b.16.2026.12.03.03.58.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 03:59:00 -0800 (PST)
-Message-ID: <1e91ce1c-3774-4d47-9792-a483a95413c2@oss.qualcomm.com>
-Date: Thu, 3 Dec 2026 12:58:58 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AbBuNjIy
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=1RkatMwmDZqm4kVB6wA3j1zQ4l/RTo01YttVclzQHe8=;
+	b=AbBuNjIyPFrnszgqeo/3CWOlaTY9zGI0Bee2BnPYz8lHtsLYL0Oxui6vo1eoYC2HI7lEzxbsB
+	rzN+TB5SpuqDI4mZfgBlj+KZwyjfexsHMF1SrhRvqUnewALYp8kVDP0YfxwxDmGsPjtfwyDgCD2
+	5m7iXT095uGP7sPaRbARvmg=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jgCqQ6D5CzRhQy
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 20:00:02 +0800 (CST)
+Received: from whupemk100014.china.huawei.com (unknown [7.152.184.20])
+	by mail.maildlp.com (Postfix) with ESMTPS id 495874057D
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 20:01:28 +0800 (CST)
+Received: from [10.67.121.110] (10.67.121.110) by
+ whupemk100014.china.huawei.com (7.152.184.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 20:01:27 +0800
+Subject: Re: [PATCH v4] crypto: hisilicon/hpre - fix missing DH/ECDH public
+ key validation
+To: <linux-crypto@vger.kernel.org>
+References: <20261125231929.1857637-1-rc4d5a@protonmail.com>
+From: liulongfang <liulongfang@huawei.com>
+Message-ID: <a7b47e38-86ae-00f2-a8d0-b5ac82c99507@huawei.com>
+Date: Thu, 3 Dec 2026 20:01:26 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
+ Thunderbird/60.8.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -115,90 +69,312 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] mmc: sdhci-msm: Enable ICE before enabling crypto
- support
-To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Eric Biggers <ebiggers@kernel.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Bjorn Andersson
- <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, linux-mmc@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-scsi@vger.kernel.org, linux-crypto@vger.kernel.org
-References: <20261022-qcom_ice_pm_enable-v1-0-f7a84086c651@oss.qualcomm.com>
- <20261022-qcom_ice_pm_enable-v1-1-f7a84086c651@oss.qualcomm.com>
- <20261024182904.GD2553@quark>
- <172229a8-a4c5-4103-a38b-e4cce3f18718@oss.qualcomm.com>
- <20261113035858.GD1742@sol>
- <304e72a9-2def-40c0-9314-0b7413e45e17@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <304e72a9-2def-40c0-9314-0b7413e45e17@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+In-Reply-To: <20261125231929.1857637-1-rc4d5a@protonmail.com>
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX+j3N9rG7TAj2
- Nr5C7nEUH+d2BzigvJNcli+HOOJASrjr7iS/LRCQ+54qOic76rKqsTZXDUMxSSpVzVynl4uUXTf
- uikSSbj7Cqv3+27Y89TUCFszjBjj6q90i0Xr36ysQrtCnFAHGuLJkA7Aw3c/eMjQIxq3ujvVEjo
- LB9Q0iZV4v/+znwcjRJ3c2FKO9g3rSZMcP5+P5oSCInnJkFyvwW7zS80l2o3ZeUqKFrjV39G/Ou
- /UN3R9riEIaNCxO8yGjgiKL6yukKQwFmquMsB81+6m4ovznm5e0MOefMYqImmo3rNTYQVdyYVu/
- Ad7VMXkuFNxI2htWWQPIv7dXY3TB12jKajfzFGehVbOEV5GqcIsVLPmzkrl7sMJ3n/Xtjyj+0Ao
- gPq0cov7zn+PjNsF0YryUV/UlWHYam1djH0e01C3AG+A9RcpoiiLl9KEjME+u+vSDk/4kQ0l4xl
- bAs/eS917w0EpfV9pUw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0NyBTYWx0ZWRfX6t8g+TJBYKaB
- A67Y//uSEgSiXdZJM43W5381BggJZQ+7cKv9J65+Kd9HNdtHKTr6ZmiktG2ddZpoXdu1jSP9xYI
- g2S/ziAlSvjIrLxOYS7YrTAgqroG2As=
-X-Proofpoint-ORIG-GUID: a9JT6jZVzzAGkI1gj4l5tShGRJDMceJp
-X-Proofpoint-GUID: a9JT6jZVzzAGkI1gj4l5tShGRJDMceJp
-X-Authority-Analysis: v=2.4 cv=a+elZkSF c=1 sm=1 tr=0 ts=6b115986 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=xHN5GHsA1Xz9UORGGKQA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 suspectscore=0
- priorityscore=1501 spamscore=0 bulkscore=0 impostorscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030047
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ whupemk100014.china.huawei.com (7.152.184.20)
 
-On 11/16/26 7:57 AM, Kuldeep Singh wrote:
-> On 13-11-2026 09:28, Eric Biggers wrote:
->> On Thu, Nov 12, 2026 at 05:00:56PM +0530, Kuldeep Singh wrote:
->>> On 24-10-2026 23:59, Eric Biggers wrote:
->>>> On Thu, Oct 22, 2026 at 03:21:50PM +0530, Kuldeep Singh wrote:
->>>>> Remove ICE enable call from CQE path, since ICE is now enabled
->>>>> during SDHCI crypto initialization only.
->>>
->>> Sorry for delayed response as I was away on vacation for more than
->>> 2weeks and hence couldn't catchup on the thread!!
->>>
->>>>
->>>> This change makes the low-power and "optimization" settings in
->>>> QCOM_ICE_REG_ADVANCED_CONTROL be set only once, during probe.  Is that
->>>> correct?  Those settings never get lost at runtime?
->>>
->>> Yes, the low-power and optimization settings are set once and are
->>> retained over suspend/resume cycle.
->>
->> What about hibernation?  We recently went through this for keyslot
->> reprogramming, and it was established that keyslots need to be
->> reprogrammed after a hibernation image is restored.  See the commit
->> https://git.kernel.org/linus/8b190e9c0b36aac5
->> Doesn't the same apply to qcom_ice_enable()?  If so, this commit breaks
->> ICE upon restoring a hibernation image.
+On 2026/11/26 7:19, Ryan Prinz wrote:
+> hpre_dh_compute_value() and hpre_ecdh_compute_value() pass the peer's
+> DH/ECDH public value into the hardware queue without checking it
+> first. Neither hpre_hw_data_init() nor hpre_ecdh_src_data_init() do
+> any validation; they only format and DMA-map the buffer.
 > 
-> Ok, I didn't verify hibernation with this change.
-> Let me verify and get back with results.
+> The generic software implementations this driver falls back to do
+> check it: crypto/dh.c's dh_is_pubkey_valid() rejects a DH public value
+> outside [2, p-2], and crypto/ecc.c's ecc_is_pubkey_valid_partial()
+> rejects an ECDH public point that is zero, out of range, or not on the
+> curve. HPRE's hardware-accelerated path is the default/primary path,
+> not the fallback, so the DH/ECDH value check is normally skipped
+> rather than normally run.
+> 
+> Both algorithms are registered under their generic crypto_kpp names
+> ("dh", "ecdh-nist-p192/256/384"), so any caller requesting those names
+> gets this unvalidated path whenever the hardware is present.
+> Two in-tree callers are affected:
+> 
+> - drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
+>   in-band DH-HMAC-CHAP authentication, used by both
+>   drivers/nvme/host/auth.c and drivers/nvme/target/auth.c. Forcing the
+>   derived session key Ks to a known value lets an attacker who holds
+>   a handshake transcript perform an offline brute-force attack against
+>   the pre-shared key, which is what the DH exchange is documented to
+>   protect against on top of plain CHAP. With bidirectional
+>   authentication enabled, an attacker can obtain a transcript by
+>   connecting to the target directly and requesting it without valid
+>   credentials, exposing the target's authentication key
+>   (dhchap_ctrl_secret). Cryptographic soundness then relies solely on
+>   the strength of the target's key.
+> 
+> - net/bluetooth/smp.c allocates "ecdh-nist-p256" for LE Secure
+>   Connections pairing and performs no validation of the remote
+>   device's public key before calling compute_shared_secret(); it
+>   relies on the crypto_kpp backend. On real HPRE hardware this call
+>   fails before reaching that point today, for an unrelated reason:
+>   hpre_ecdh_msg_request_set() requires dst_len of 2 * key_sz for
+>   compute_shared_secret() as well as generate_public_key(), while
+>   compute_ecdh_secret() only ever provides key_sz. That's a
+>   pre-existing bug, not something this patch depends on or fixes.
+>   Once it's corrected, or for any caller unaffected by it, a peer
+>   can send an invalid public key and force the resulting DHKey to
+>   one of a small number of predictable values in a single pairing
+>   attempt.
+> 
+> Fixed by validating the peer-supplied value before it reaches the
+> hardware queue, in both compute_value() functions: for DH, rejecting
+> any value outside [2, p-2]; for ECDH, reusing ecc_is_pubkey_valid_partial()
+> after converting the raw big-endian coordinates HPRE already works
+> with into the digit form that function expects.
+> 
+> Fixes: c8b4b477079d ("crypto: hisilicon - add HiSilicon HPRE accelerator")
+> Fixes: 05e7b906aa7c ("crypto: hisilicon/hpre - add 'ECDH' algorithm")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+> ---
+> v4:
+>  - Giovanni pointed out (reviewing the separate QAT fix for the same
+>    bug) that the [2, p-2] range check was about to exist twice,
+>    byte-for-byte identical, in two different drivers. Moved it into
+>    crypto_dh_pubkey_in_range() in crypto/dh_helper.c, exported via
+>    dh.h, so DH backends share one implementation instead of each
+>    reimplementing it. This patch now calls that shared function
+>    instead of carrying its own private copy; the QAT fix has been
+>    updated the same way. The ECDH check already reused a shared
+>    function (ecc_is_pubkey_valid_partial()) as of v1, so that part is
+>    unchanged. Depends on the separate "crypto: dh - add shared DH
+>    public key range check" patch.
+> 
+> v3:
+>  - Corrected the net/bluetooth/smp.c paragraph above: on real HPRE
+>    hardware, that call fails before reaching this patch's code, for
+>    an unrelated, pre-existing reason (a dst_len mismatch in
+>    hpre_ecdh_msg_request_set(), not something this patch depends on
+>    or fixes). No code change.
+> 
+> v2:
+>  - Fixed a bug Sashiko's automated review found: ctx->key_sz is the
+>    hardware slot width, not the curve's own coordinate size (HPRE
+>    pads P-192's 24-byte coordinates into the 32-byte P-256 slot), so
+>    reading ecc_swap_digits() from the start of that padded region
+>    shifted every P-192 coordinate and rejected every valid P-192
+>    public key, including testmgr's self-test.
+>  - Fixed a second bug Sashiko's review found: ecc_alloc_point()
+>    allocates with GFP_KERNEL unconditionally, which could sleep in a
+>    context where CRYPTO_TFM_REQ_MAY_SLEEP is clear. Switched to a
+>    stack-allocated ecc_point via ECC_POINT_INIT(), which removes the
+>    allocation (and the sleep question) entirely.
+>  - Fixed a third bug found during further review of the above fix:
+>    for P-192, the extra bytes between the caller's half-width and the
+>    curve's own 24-byte coordinate size were accepted without checking
+>    they were zero. A value with non-zero content there is wider than
+>    P-192's prime once it reaches the hardware at its full submitted
+>    width, which is the out-of-range case this patch fixes. Now
+>    rejected unless those extra bytes are zero.
+>  - Resent as a new thread rather than a reply to the v1 thread.
+> 
+> No HiSilicon HPRE hardware was available to reproduce this. Verified
+> by applying this patch to an unmodified kernel tree and building
+> drivers/crypto/hisilicon/hpre/hpre_crypto.o directly (along with the
+> crypto_dh_pubkey_in_range() change in crypto/dh_helper.c), confirming
+> both compile and link cleanly with no new warnings or errors. The DH
+> fix now reuses crypto_dh_pubkey_in_range() unmodified (same range-check
+> logic as before, just no longer a private copy); a standalone test of
+> that function exercising the boundary values 0, 1, 2, p-2, p-1 and p
+> produced the expected accept/reject result, same as prior to this
+> move. The ECDH fix reuses ecc_is_pubkey_valid_partial() unmodified; a
+> separate standalone test confirmed its zero-padding of a
+> shorter-than-full-length coordinate produces the same byte layout as
+> hpre_ecdh_src_data_init()'s existing shift-based padding. A third
+> standalone test confirmed the coordinate-extraction offset correctly
+> accounts for curves whose coordinate size differs from the hardware
+> slot width (P-192's 24-byte coordinates inside the 32-byte P-256
+> slot), while P-256 and P-384 (where the two sizes already match) are
+> unaffected. A fourth standalone test confirmed the gap-byte check
+> rejects a crafted P-192 value with a non-zero byte outside its real
+> 24-byte coordinate while still accepting both a plain 24-byte encoding
+> and a caller zero-padded out to the full 32-byte slot.
+> 
+> AI Disclosure: An AI assistant was used to assist with the
+> analysis and testing. I have verified the vulnerability, the fix, and
+> the test results myself and take responsibility for this contribution,
+> per Documentation/process/coding-assistants.rst.
+> 
+>  drivers/crypto/hisilicon/hpre/hpre_crypto.c | 124 +++++++++++++++++++++++++++
+>  1 file changed, 124 insertions(+)
+> 
+> diff --git a/drivers/crypto/hisilicon/hpre/hpre_crypto.c b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
+> --- a/drivers/crypto/hisilicon/hpre/hpre_crypto.c
+> +++ b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
+> @@ -4,6 +4,7 @@
+>  #include <crypto/dh.h>
+>  #include <crypto/ecc_curve.h>
+>  #include <crypto/ecdh.h>
+> +#include <crypto/internal/ecc.h>
+>  #include <crypto/rng.h>
+>  #include <crypto/internal/akcipher.h>
+>  #include <crypto/internal/kpp.h>
+> @@ -471,6 +472,49 @@ static int hpre_send(struct hpre_ctx *ctx, struct hpre_sqe *msg)
+>  	return ret;
+>  }
+> 
+> +static int hpre_dh_peer_pubkey_valid(struct hpre_ctx *ctx,
+> +				     struct scatterlist *src,
+> +				     unsigned int src_len, gfp_t gfp)
+> +{
+> +	unsigned int key_sz = ctx->key_sz;
+> +	u8 *p_minus_1, *y;
+> +	size_t copied;
+> +	int i, ret = 0;
+> +
+> +	if (!src_len || src_len > key_sz)
+> +		return -EINVAL;
+> +
+> +	y = kzalloc(key_sz, gfp);
+> +	if (!y)
+> +		return -ENOMEM;
+> +
+> +	copied = sg_copy_to_buffer(src, sg_nents_for_len(src, src_len),
+> +				   y + (key_sz - src_len), src_len);
+> +	if (copied != src_len) {
+> +		ret = -EINVAL;
+> +		goto free_y;
+> +	}
+> +
+> +	p_minus_1 = kmemdup(ctx->dh.xa_p + key_sz, key_sz, gfp);
+> +	if (!p_minus_1) {
+> +		ret = -ENOMEM;
+> +		goto free_y;
+> +	}
+> +
+> +	for (i = key_sz - 1; i >= 0; i--) {
+> +		if (p_minus_1[i]-- != 0)
+> +			break;
+> +	}
+> +
+> +	if (!crypto_dh_pubkey_in_range(y, p_minus_1, key_sz))
 
-FYI hibernation on qcom is at best a PoC at the moment at the
-current ToT
+This fails to build on the local generic-version OS; this issue needs to be fixed:
 
-Konrad
+drivers/crypto/hisilicon/hpr/hpr_crypto.c: In function 'hpr_dh_peer_pubkey_valid':
+drivers/crypto/hisilicon/hpr/hpr_crypto.c:707:14: error: implicit declaration of function 'crypto_dh_pubkey_in_range' [-Werror=implicit-function-declaration]
+  707 |         if (crypto_dh_pubkey_in_range(y, p_minus_1, key_sz))
+      |             ~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Thanks.
+Longfang.
+
+
+> +		ret = -EINVAL;
+> +
+> +	kfree(p_minus_1);
+> +free_y:
+> +	kfree(y);
+> +	return ret;
+> +}
+> +
+>  static int hpre_dh_compute_value(struct kpp_request *req)
+>  {
+>  	struct crypto_kpp *tfm = crypto_kpp_reqtfm(req);
+> @@ -485,6 +529,15 @@ static int hpre_dh_compute_value(struct kpp_request *req)
+>  		return ret;
+> 
+>  	if (req->src) {
+> +		gfp_t gfp = hpre_req->flags & CRYPTO_TFM_REQ_MAY_SLEEP ?
+> +			    GFP_KERNEL : GFP_ATOMIC;
+> +
+> +		ret = hpre_dh_peer_pubkey_valid(ctx, req->src, req->src_len, gfp);
+> +		if (unlikely(ret)) {
+> +			dev_err(ctx->dev, "invalid peer public key, ret = %d!\n", ret);
+> +			return ret;
+> +		}
+> +
+>  		ret = hpre_hw_data_init(hpre_req, req->src, req->src_len, 1, 1);
+>  		if (unlikely(ret))
+>  			goto clear_all;
+> @@ -1574,6 +1627,71 @@ static int hpre_ecdh_dst_data_init(struct hpre_asym_request *hpre_req,
+>  	return 0;
+>  }
+> 
+> +static int hpre_ecdh_peer_pubkey_valid(struct hpre_ctx *ctx,
+> +				       struct scatterlist *src,
+> +				       unsigned int src_len)
+> +{
+> +	const struct ecc_curve *curve = ecc_get_curve(ctx->curve_id);
+> +	unsigned int nbytes = ctx->key_sz;
+> +	unsigned int half = src_len >> 1;
+> +	u8 coord_buf[2 * ECC_MAX_BYTES] = { };
+> +	u64 x[ECC_MAX_DIGITS], y[ECC_MAX_DIGITS];
+> +	struct ecc_point pk;
+> +	unsigned int cbytes;
+> +	size_t copied;
+> +
+> +	if (!curve)
+> +		return -EINVAL;
+> +
+> +	/* ctx->key_sz is the hardware slot width, not the curve's own
+> +	 * coordinate size: HPRE pads P-192 (24-byte coordinates) out to
+> +	 * the wider 32-byte P-256 slot.
+> +	 */
+> +	cbytes = curve->g.ndigits << ECC_DIGITS_TO_BYTES_SHIFT;
+> +	if (cbytes > nbytes)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * Src_data is gx and gy concatenated, each zero-padded up to
+> +	 * nbytes, matching the convention hpre_ecdh_src_data_init() uses
+> +	 * for the hardware submission path.
+> +	 */
+> +	if (!half || half > nbytes || 2 * nbytes > sizeof(coord_buf))
+> +		return -EINVAL;
+> +
+> +	copied = sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
+> +				    coord_buf + (nbytes - half), half, 0);
+> +	if (copied != half)
+> +		return -EINVAL;
+> +
+> +	copied = sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
+> +				    coord_buf + nbytes + (nbytes - half),
+> +				    half, half);
+> +	if (copied != half)
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * If half is wider than the curve's own coordinate size (only
+> +	 * possible for P-192 inside the wider P-256 slot), the extra
+> +	 * leading bytes of each half must be zero, or this isn't a
+> +	 * value this curve can represent.
+> +	 */
+> +	if (half > cbytes &&
+> +	    (memchr_inv(coord_buf + (nbytes - half), 0, half - cbytes) ||
+> +	     memchr_inv(coord_buf + nbytes + (nbytes - half), 0, half - cbytes)))
+> +		return -EINVAL;
+> +
+> +	/*
+> +	 * Extract each coordinate's cbytes-wide value from the end of
+> +	 * its nbytes-wide zero-padded region.
+> +	 */
+> +	ecc_swap_digits(coord_buf + (nbytes - cbytes), x, curve->g.ndigits);
+> +	ecc_swap_digits(coord_buf + nbytes + (nbytes - cbytes), y, curve->g.ndigits);
+> +	pk = ECC_POINT_INIT(x, y, curve->g.ndigits);
+> +
+> +	return ecc_is_pubkey_valid_partial(curve, &pk);
+> +}
+> +
+>  static int hpre_ecdh_compute_value(struct kpp_request *req)
+>  {
+>  	struct crypto_kpp *tfm = crypto_kpp_reqtfm(req);
+> @@ -1591,6 +1709,12 @@ static int hpre_ecdh_compute_value(struct kpp_request *req)
+>  	}
+> 
+>  	if (req->src) {
+> +		ret = hpre_ecdh_peer_pubkey_valid(ctx, req->src, req->src_len);
+> +		if (unlikely(ret)) {
+> +			dev_err(dev, "invalid peer public key, ret = %d!\n", ret);
+> +			return ret;
+> +		}
+> +
+>  		ret = hpre_ecdh_src_data_init(hpre_req, req->src, req->src_len);
+>  		if (unlikely(ret)) {
+>  			dev_err(dev, "failed to init src data, ret = %d!\n", ret);
+> 
