@@ -1,103 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263682;
-	b=s0haG1WRJ38fsrCxOWBtKJEcJsGKLIlg5276Rhm7qQqS/WAVFTpEwJ5ohRgtbzVxR5pP
-	 kq1Bmlc6X/r3Em2pcOI41TLEAYpWMBo0aFOddESahscD4W0w9tE5EybOjryJonRHWO7e6
-	 0e5kkUJL8Tt/I8vlEGU60xPhYx+IaNpjnsxw3bClx5SJ+6LZ24WDy2XmF8QUen0Muucaq
-	 VLfJONDSBvrRZfV6EdTK2kGvXNiLST0PPl4z4TQ9ujdys3g1ePk1Ya3GPawp/+Pbea1uK
-	 r7OXfRUpAAyrH2eBMXBYWVfCwKwfq3yAWBhpAvhcC5Eg4Cvl+AKaKeBLtUQEfMUppeg==
+	t=1796264818;
+	b=Lytua07/Szszrsu56Yy0grxyX6czOGrpyk9q86c/v9RfC45rQGILew2kxDtcK03nnTWt
+	 yDbhmt/pIebtM69wh27PlSZqektNdKSvCGiqm8x1iwGcdG7RFDkNnT0t/n1gsjDn/VG++
+	 ryuMOnE9ff/ztNTGtAwP14gmggIk6wJkdkSDMs/pl4Vkj7DCNb0xFIDFOuUQyelKFcXgO
+	 vcUA/OYG5dQRem/XTb01ZKwJB7DOjHEUyQM2rEzTZyG9EMHmcYt/WTC0C7h6W+8dotBD0
+	 RnZayp3S8112YiEvnPbDrZ3AsJTBpJZvYOe3JTXI7GigwmBBXvUpHPKPt5kpo9v6laA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264818;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c7UU1z8o8F8NwQI8DJ+4pVGEoECemxCq7uM6zIphBCM=;
-	b=Tuqw7EgnCZEl359mRSQg2bCdnlBYauL7UoV3zk0mHepCMCyUvc0ddw3GYWZI0pbC5A1P
-	 gk4Qz62/MjZL8Gov4gRulKyF7DAf9slbVrieT6xblA+UCIf1v8icPFwVyu7YxlE0ndyCx
-	 jckSqJaf1baqB+nHdRHt9oddqo7iELRqjBZTzeDnJgGR889jCkX/bMYTVJHmSsOHBHZJ3
-	 ZDrttvWu3ucqe36XsqLRdpOhU4TjsqldTspvtx3ZbUZFdc81V/OdpmuMSIM2f0aelInNt
-	 2jIJhUGB5AOE2eFM4YBXXlfJqueaim+7mh/TqyiRQVMpNQGGOxtUcZmnzhpB7S9fdFw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
+	b=mbg+xuzatrboER1BJRmFK4j/bsBpMhW2nkZ+vyAUeivDpqZ/7l9qFeuHYEXskY84w5KJ
+	 mE/rxSKwnFVjv0V8LK/okp2wqREsbejB+AVp0E9zKK3h9fCBM/zpwcCCjw00jG5J7Xbvi
+	 wXaFNuHK76rMbej5VeXAPBaDkzhQzTBverbGG3QH7urTpeHfpy+vJBlBdxpriHTZvG5gt
+	 /D289Ge8t/buY3Uc6kJjxfh0LetmonBxI/EWllv7Bdpo8IBSbCSOTa4674ceZimOXL1fJ
+	 5ZwmznUzZ8uJB4HfWY/N26PR/Vo7tdB/mppcOX08RKdJtW0UlQvz9p6jg8vTjPL1TQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yCVclQJ4;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WIlzO4tH;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397DA606A322
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 02:08:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 397DA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F69F606A332
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 02:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F69F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yCVclQJ4
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f11330e550so34724555ad.0
-        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 18:08:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=WIlzO4tH
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8d1aec63541so2915470b3a.3
+        for <linux-crypto@vger.kernel.org>; Wed, 02 Dec 2026 18:26:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796263681; x=1796868481; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c7UU1z8o8F8NwQI8DJ+4pVGEoECemxCq7uM6zIphBCM=;
-        b=yCVclQJ4M8IptSHomhVXoujJPVWZmpQZLNHmAq7yKj0y8hjHp7J8wwEAu41olrGq6r
-         JRUyxg2wvNmDX3jQRYRqSPyX+aSfNt1rkAtnk2cUh0aS/8VYakpt+L6oVQf874Zl/vs4
-         ZlldFnyztQuayXm/ldtuuzLCJ6+GNNv7cPJ5TXa0AsEJ/UVFgRbFDMuq9itS3xGydRzJ
-         yIQ9epvJKumeeV4LDVs2LVJLNS71OiPRYTbZD3dj9i6q0+lmzT6E42q+y8FAGtWCyXU9
-         WWdobgSdLp4iv1VkMLu2k2VMvv8rM3yw5OODYqiglkQ/laA3AIhhhZvuvByl5P8Yqezx
-         03jQ==
+        d=chromium.org; s=google; t=1796264816; x=1796869616; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
+        b=WIlzO4tHKIUWC4bUQ3VSLTRzOy2sWBDPupyMKY/n+y4wuPoRs89MMbGqpSbP50BRSA
+         DtSWLR8s3CGaKxSjRN4XoUg70o9sOnjiGqkayrUiEHfATPWjNFgaKjp+UifpQoeGkp93
+         gDXL/6EE2K9VYbzKyTRoKLvgLNWL5i9vf3I2k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796263681; x=1796868481;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c7UU1z8o8F8NwQI8DJ+4pVGEoECemxCq7uM6zIphBCM=;
-        b=mN0B3zuGnWFI8UDN405ZIprDNDet6IM68p1pwBUj5M22a2JT5xPsqnQYEksQdfpL+8
-         Eusu6v3i/VIl59ias/FuEiKp5+JHdAuUiQeoA2E2t9NzifdQ09UMQzmRVEy2jlzUAbUb
-         nLuCsL5vSRtMyxpQHjQ4LRAvRYOCbydDJSUs+9656rDpBS7B8uwWgLjXHGCbZsWEVymd
-         vehhglz9bCm53fOAn8NARO6N7XuEBlY7iLGmapx64RbJgzBrBZUKjCtZ9mhQBJkgMpbK
-         z83GqMEndXqu7BjFZjLfQwa12CUQSHOJ/EKHtarIkwi8RSBy3N3Xjbxlyb53JRk4LWOg
-         ZuZQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCfZWA8/h/m5FeHGKAyXsVidLakNTfL94sVJN5oJZ9mN4OKyMGK78LeT5g5E5Nd9KISyA2hHSVAz/luE4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VmIN2hVYLRRTF1TtdffycDmwYsYFMMXOhVKuf8V+E1pq37h2o
-	+N1NLrAK+FAsdkrnE2GM1/tMEAXLlTaAa2r5f2EX+1J9XUXMxlOmye5l
-X-Gm-Gg: AZFdTZcsRIjYHgsduWo1RDhs7y+vu6afwbDADOys7yt4tXjzyYLlO+8bBvGIGGVVJTx
-	MNWwxin9yz+Y1tbeqsI0V/MMmjKmjnEfZklQpMI34/UQv/yUpD8QUZtF031kssstY70YaATMtZo
-	XqDZmn5DKaKioyaMtkeiCp0uo7w/sT4/8R/bdTs36EXy9W8OWoId/uQWlht0Sf/Fn1LVxPlOnGX
-	+5JLLSGhu2Ry9NUGKr41u848RmIVIRYqePO98avtKfKd6uRdalFGaLrJXPN18++qxC2zpdPe9T3
-	/f7vhCqIo3AtBHgfWt2ogivfAJiJNW0QxZidebvwmIBvPG12o02eaps9WB6eooVMHN9VvyWGcoL
-	s9wXYrXFkLsOfECDEoM4APT3tedj1cSahHbvzxMSopQP61Mv/AJNzoFHUtJUsK8h6Fpygr9fQdq
-	67lTew0Ri+aaU7dSoivUvc6FErm3qOdJ6erzU6nT2Y71qr0JZHiRpSztq+EHMZf6q1QAZZq2U36
-	XaynUqBNZJmlHIZM+CdtTtzuWwqbyIdl+/RSjvWiJ6EhOo5X7YZLEmoJqhMim/CLDpeT/R4jh9i
-	IdMupAE1M3iDZlXdLjtRCluHa1jMXvh5taZ8OWOjvifErI7TOq4ItTc3try2v7NCrCG/BRF0QJX
-	VTv0aUoFdoJwy8szMInTlgLmLiPbnw+vtyo3aU5xNKxuWPsnHKRIeua0qr0hTBEhodKOFvpKtyo
-	AgTpsV/MYkIa4RwbLQA7Jfd70=
-X-Received: by 2002:a17:903:3c67:b0:2f1:639d:99d1 with SMTP id d9443c01a7336-2f1639d9a9fmr89092895ad.57.1796263681239;
-        Wed, 02 Dec 2026 18:08:01 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm157752485ad.45.2026.12.02.18.08.00
+        d=1e100.net; s=20260707; t=1796264816; x=1796869616;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZuWHotirrXo5v4RAc/fyfjDZBuY9GdPowdqT6Eyte44=;
+        b=c+41j2A2snWdzH+XumdYHTXaUtmnBi3fUpNsNawi6eXpG4nKBuFTphoa+wgmDjZiqX
+         bbbUiyHRk4xprBNMHntNQda3VKDrN2ruiwFBPD1zICpqeAWWud0i3kRBCdQrl8C/4W/1
+         Vfw0siBBIb7p5IO3GdLoO4kNaPTnNpXXa//p4ZEWiWC5hR3G1ARgU4mw80GoQ3qxPNiV
+         jI95rdFmaJ4tp0x8ugbiH8DrIxMxkI/iGUzCyyROi2sPeIpSG9ONWrxX5vVKTD43SFQR
+         GzmtKogihttmLXtTfQANm+GeJmeGN0blKfgNHarBWgnGOCaa5BUpAe160++Z+thJWf+M
+         uZnA==
+X-Forwarded-Encrypted: i=1; AL+hErFa8xzIn9B9hKZLHQH4YHqsHK+mc7pYktv01i9HbKFRIutKyQKgpEL0S53C77NqLwgLAOsN3ym9ny9SSPc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wtS/lyFJzCHk3nSiq/Gfu2cKkY/Ynzdo/LwTb0FPwd2vyYdPF
+	DB6wRCQMZ3necKnWA4dmQZmWX+jY9/SFXpiNp5zOMx6iKkvLfyNJ/C/hSbrNmtA0Jg==
+X-Gm-Gg: AZFdTZeZx+zLADkCg8s430GUvJG7E/WpSx78ue0qcFYSzY5Pd2wv5iFcUEIozNkMvkr
+	IP3COZWxUkdvpFfXXD7FXDWVS+rqqFRiwVx7i2xvzQraZJaKSLvtwe7tMZSEHkXt8gJLs4o5rBZ
+	dc03oEqstyV3lvxozcV2+azJ8Tx5PRwD486QBN+fRWJdKzuo4oqDVNS71nlZ+V4sp3Ik0twoTM4
+	QPiiOhIM51LPnewEAvGyldNC/VZJz9ZIquUhJc/eft5DvbKfNeca4wNywTQSG8NZ0fTokrIiDk8
+	s7bkLaxLMLc/uzqpeYqQKgQ1eXu89owVBj4Z2lKkA03onjuyfLzjOr85L8UU4N39EsjYR91/x8i
+	c6tF76fgSjr2x/gJ4Ahhw9k8jg8/OVzxKzF38PcXAHxCQmkrmJNcFXrFZ/s9ECh4r4OoCe2W/C5
+	V+inE0rrsHP1byhcZT2mKm+eycYGJaShGXndJksCWPbuZIvdaPai0Pxy14cGUnSG00VMY0Z4Xuy
+	k4CpyGeyRXniUH9C+WGn/ADwC64ld/gN3qEnts4NBrQWPWuGWL8hMUVYu4trWiongQtwLbg7cm9
+	lHHrmuN7AXjjQhBAqZI0q3gIthWfiBWG3NGslo3ogiJhVM+jHhjBo9CCI4SBvwP57IBzig==
+X-Received: by 2002:a05:6a00:1ca7:b0:880:4b56:dc28 with SMTP id d2e1a72fcca58-8c87b9cfac2mr43595284b3a.15.1796264816319;
+        Wed, 02 Dec 2026 18:26:56 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm19327408b3a.16.2026.12.02.18.26.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:08:00 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Srujana Challa <schalla@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Rosen Penev <rosenp@gmail.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Arnaud Ebalard <arno@natisbad.org>,
-	Russell King <rmk+kernel@arm.linux.org.uk>,
-	Romain Perier <romain.perier@free-electrons.com>,
-	linux-crypto@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 8/8] crypto: cesa - finish long hashes on the non-TDMA path
-Date: Wed,  2 Dec 2026 18:07:33 -0800
-Message-ID: <20261203020733.260995-9-rosenp@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203020733.260995-1-rosenp@gmail.com>
-References: <20261203020733.260995-1-rosenp@gmail.com>
+        Wed, 02 Dec 2026 18:26:55 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:26:46 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>, 
+	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, linux-alpha@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
+	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, 
+	Yann Collet <yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang <xiang@kernel.org>, 
+	Chao Yu <chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Eric Biggers <ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	David Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>, 
+	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	linux-erofs@lists.ozlabs.org, linux-f2fs-devel@lists.sourceforge.net, 
+	linux-crypto@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+	Jonathan Corbet <corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
+Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Message-ID: <axDTLreo7yRoRPrp@google.com>
+References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+ <CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+ <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -107,190 +116,28 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
 
-On engines without TDMA (Orion), the last request of a hash is finished
-in mv_cesa_ahash_std_step() either by the engine, when the total length
-fits the descriptor field (0xffff), or with padding built by the driver.
-Three things go wrong there:
+On (26/12/02 18:32), Michal Wilczynski wrote:
+[..]
+> +++ b/drivers/block/zram/backend_lz4hc.c
+> @@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
+>  		 */
+>  		pr_err("invalid compression level %d\n", params->level);
+>  		return -EINVAL;
+> +	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
+> +		/*
+> +		 * These levels select LZ4's optimal parser, which on a page
+> +		 * compresses 2-5 times slower than level 9 for well under
+> +		 * 1% smaller output.  It suits data compressed once and
+> +		 * read many times, not swap.
+> +		 */
+> +		pr_info("level %d compresses as level %d\n", params->level,
+> +			LZ4HC_OPT_MIN_CLEVEL - 1);
+> +		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
+>  	}
 
- - The hand-made padding is only added inside the branch for the
-   last/unfragmented operations, which is only taken when the total
-   length fits the descriptor field. Hashes of 64 KiB or more are
-   therefore never padded.
-
- - When the padding does not fit behind the data, the code keeps
-   len % 64 bytes as the amount to hash and carries 64 - padding length
-   bytes into the cache, rather than hashing the whole blocks and
-   carrying the partial one over to a step that adds the padding.
-
- - mv_cesa_ahash_std_process() completes the last request as soon as
-   its source data is used up, so a carried-over block and its padding
-   would never be hashed anyway.
-
-Enter the finishing code whenever the data of the last request is used
-up, convert only last/unfragmented operations to middle/first ones when
-padding by hand, carry the partial block over properly, and complete the
-last request only once its final operation has been started.
-
-The padding added there is now any length up to a block plus the bit
-count (CESA_HASH_MAX_PADDING_SIZE), more than the request's block cache
-it used to be built in, so build it in a buffer of its own.
-
-Tested on an Armada 385 (WRT3200ACM) with TDMA disabled in a test build,
-against the software implementations, with this and the two previous
-patches: before them, single threaded with lengths up to 140000 bytes,
-63% of MD5/SHA1/SHA256 digests were wrong and a 4 thread run hung; after
-them, none of about 240000 hashes of up to 8192 or 140000 bytes, nor of
-26000 operations of mixed cipher and hash load over 4 threads.
-
-Fixes: f63601fd616a ("crypto: marvell/cesa - add a new driver for Marvell's CESA")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/crypto/marvell/cesa/cesa.h |  5 ++++
- drivers/crypto/marvell/cesa/hash.c | 46 ++++++++++++++++++++----------
- 2 files changed, 36 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/crypto/marvell/cesa/cesa.h b/drivers/crypto/marvell/cesa/cesa.h
-index 906d55fb6a3a..71a026f5500e 100644
---- a/drivers/crypto/marvell/cesa/cesa.h
-+++ b/drivers/crypto/marvell/cesa/cesa.h
-@@ -202,6 +202,8 @@
- #define CESA_SA_SRAM_MSK			(2048 - 1)
- 
- #define CESA_MAX_HASH_BLOCK_SIZE		64
-+/* Largest hand-made hash padding: 0x80, zeroes, then the 64-bit length */
-+#define CESA_HASH_MAX_PADDING_SIZE		(CESA_MAX_HASH_BLOCK_SIZE + 8)
- #define CESA_HASH_BLOCK_SIZE_MSK		(CESA_MAX_HASH_BLOCK_SIZE - 1)
- 
- /**
-@@ -585,9 +587,12 @@ struct mv_cesa_skcipher_req {
- /**
-  * struct mv_cesa_ahash_std_req - standard hash request
-  * @offset:	current operation offset
-+ * @final_issued: the last operation of the last request (finalised by the
-+ *		engine, or followed by the hand-made padding) has been started
-  */
- struct mv_cesa_ahash_std_req {
- 	unsigned int offset;
-+	bool final_issued;
- };
- 
- /**
-diff --git a/drivers/crypto/marvell/cesa/hash.c b/drivers/crypto/marvell/cesa/hash.c
-index b51315cd01df..d568be38d434 100644
---- a/drivers/crypto/marvell/cesa/hash.c
-+++ b/drivers/crypto/marvell/cesa/hash.c
-@@ -174,6 +174,8 @@ static void mv_cesa_ahash_std_step(struct ahash_request *req)
- 	struct mv_cesa_engine *engine = creq->base.engine;
- 	struct mv_cesa_op_ctx *op;
- 	unsigned int new_cache_ptr = 0;
-+	u8 padding[CESA_HASH_MAX_PADDING_SIZE];
-+	bool final;
- 	u32 frag_mode;
- 	size_t  len;
- 	unsigned int digsize;
-@@ -221,16 +223,17 @@ static void mv_cesa_ahash_std_step(struct ahash_request *req)
- 
- 	frag_mode = mv_cesa_get_op_cfg(op) & CESA_SA_DESC_CFG_FRAG_MSK;
- 
--	if (creq->last_req && sreq->offset == req->nbytes &&
--	    creq->len <= CESA_SA_DESC_MAC_SRC_TOTAL_LEN_MAX) {
-+	/* All data of the last request is in SRAM: finish the hash. */
-+	final = creq->last_req && sreq->offset == req->nbytes;
-+
-+	if (final && creq->len <= CESA_SA_DESC_MAC_SRC_TOTAL_LEN_MAX) {
- 		if (frag_mode == CESA_SA_DESC_CFG_FIRST_FRAG)
- 			frag_mode = CESA_SA_DESC_CFG_NOT_FRAG;
- 		else if (frag_mode == CESA_SA_DESC_CFG_MID_FRAG)
- 			frag_mode = CESA_SA_DESC_CFG_LAST_FRAG;
- 	}
- 
--	if (frag_mode == CESA_SA_DESC_CFG_NOT_FRAG ||
--	    frag_mode == CESA_SA_DESC_CFG_LAST_FRAG) {
-+	if (final) {
- 		if (len &&
- 		    creq->len <= CESA_SA_DESC_MAC_SRC_TOTAL_LEN_MAX) {
- 			mv_cesa_set_mac_op_total_len(op, creq->len);
-@@ -238,8 +241,13 @@ static void mv_cesa_ahash_std_step(struct ahash_request *req)
- 			int trailerlen = mv_cesa_ahash_pad_len(creq) + 8;
- 
- 			if (len + trailerlen > CESA_SA_SRAM_PAYLOAD_SIZE) {
--				len &= CESA_HASH_BLOCK_SIZE_MSK;
--				new_cache_ptr = 64 - trailerlen;
-+				/*
-+				 * No room for the padding: hash the whole
-+				 * blocks now and carry the partial one over
-+				 * to the next step, which adds the padding.
-+				 */
-+				new_cache_ptr = len & CESA_HASH_BLOCK_SIZE_MSK;
-+				len &= ~CESA_HASH_BLOCK_SIZE_MSK;
- 				if (engine->pool)
- 					memcpy(creq->cache,
- 					       engine->sram_pool +
-@@ -252,25 +260,31 @@ static void mv_cesa_ahash_std_step(struct ahash_request *req)
- 						      len,
- 						      new_cache_ptr);
- 			} else {
--				i = mv_cesa_ahash_pad_req(creq, creq->cache);
-+				/* Up to a block plus the length: not the cache. */
-+				i = mv_cesa_ahash_pad_req(creq, padding);
- 				if (engine->pool)
- 					memcpy(engine->sram_pool + len +
- 					       CESA_SA_DATA_SRAM_OFFSET,
--					       creq->cache, i);
-+					       padding, i);
- 				else
- 					memcpy_toio(engine->sram + len +
- 						    CESA_SA_DATA_SRAM_OFFSET,
--						    creq->cache, i);
-+						    padding, i);
- 				len += i;
-+				sreq->final_issued = true;
- 			}
- 
- 			if (frag_mode == CESA_SA_DESC_CFG_LAST_FRAG)
- 				frag_mode = CESA_SA_DESC_CFG_MID_FRAG;
--			else
-+			else if (frag_mode == CESA_SA_DESC_CFG_NOT_FRAG)
- 				frag_mode = CESA_SA_DESC_CFG_FIRST_FRAG;
- 		}
- 	}
- 
-+	if (frag_mode == CESA_SA_DESC_CFG_NOT_FRAG ||
-+	    frag_mode == CESA_SA_DESC_CFG_LAST_FRAG)
-+		sreq->final_issued = true;
-+
- 	mv_cesa_set_mac_op_frag_len(op, len);
- 	mv_cesa_update_op_cfg(op, frag_mode, CESA_SA_DESC_CFG_FRAG_MSK);
- 
-@@ -299,11 +313,12 @@ static int mv_cesa_ahash_std_process(struct ahash_request *req, u32 status)
- 	struct mv_cesa_ahash_std_req *sreq = &creq->req.std;
- 	unsigned int left;
- 
--	if (creq->last_req) {
--		if (sreq->offset < (req->nbytes - creq->cache_ptr))
--			return -EINPROGRESS;
--		return 0;
--	}
-+	/*
-+	 * The last request may still hold a partial block carried over from
-+	 * the previous step, and always needs its final operation.
-+	 */
-+	if (creq->last_req)
-+		return sreq->final_issued ? 0 : -EINPROGRESS;
- 
- 	/*
- 	 * Less than a block left: keep it in the cache for the next request
-@@ -331,6 +346,7 @@ static void mv_cesa_ahash_std_prepare(struct ahash_request *req)
- 	struct mv_cesa_ahash_std_req *sreq = &creq->req.std;
- 
- 	sreq->offset = 0;
-+	sreq->final_issued = false;
- }
- 
- static void mv_cesa_ahash_dma_step(struct ahash_request *req)
--- 
-2.56.1
-
+My preference would be to just return an error.  We should not correct
+"bad" user input.
