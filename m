@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280279;
-	b=HOjLFlcUQsKz8t9u9p8dfVFKLkkXqsyhET/AwoT9aU905bQ1mY8TuudLRo7N89coYjof
-	 AFXvcHkwqRbro+HyffNLT7YrmM121qfImVZI3iTGa4zKGaEv0vvcI1mesMCri0t1bucKQ
-	 YWVTJSs7wLmZnq1uWoj5s55Zzaf7FSiSp0qo2ji414EOxZWALYLDWYHQBkbQ/n60hzutW
-	 hMIR7Q357sj/t58tcaFEP2W6qjKINHLMhoXvsTrzlR98JigN9kBUedBOEm3ah2FvgvViS
-	 qTNYzIHy2ZSIwytwTH2/mYwPzCkdoSBx0ifDhP3rqz7+SKmQfLHcnjmOBS0uRaqJp0A==
+	t=1796285006;
+	b=s8AFhteQRmEpGDZ490+536HR0NaMmRuuElGfer9VpZW+x+Njti3JsX5v5x0bhkAHDR/v
+	 sn0/jx0nKBlzQtnE79MFjfkv/yygmo4e/x6fXgjO9sWqAlTw8dHPfUSJvCedcnRLv0lc1
+	 tNCECMNUGN2eC+CF14a15fkv6o4BuSBcoStBZluSAnyWFEo3rqdXRzqXoNamqNQK5UUOS
+	 eSgTCt+jfkDks3mvbq6i/+3MGSlQZkD4uXFshywtAPBBIqFIqvamOfLOpH+fwHgTY0wkn
+	 JICYNwTrh+Z331fgaNn15X67pXTvfNx2Q4RQ2RfJKvCvuRsyH7H0UvQxzt28suUt22w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280279;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
-	b=0XohyYg73BVBL4by0V06oHV88+mCs6W9ku3kilbLdh6b5Ssxyy9VQs+QwN+UTCw3JW75
-	 9/s+fCWZklWdONDVRUwT3jork681HHW1PHq4JeHpb11XdBlt0Gqg8mBWOm09j6Y3llh1v
-	 wEBfuKD1Og//ezkMi7FmSF+GRl39QeHFDLu8fgfBViIusdXcsRxd4fEN32cu6z/OlIc7h
-	 5YzSnywRnEabb47C5aIcMgJZVwbhh4kjKFlQXsbhWN1i03bdndd78ahno4MhuAKXIJqqL
-	 nZi1Jmaonr+suBIRPTSWk9PAU6qjs+pgjUC1LsU6F+2KfpZZyR/YuWU4HjV9v+8yjXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285006;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
+	b=ZkG6s6UBNSbMVWXyvgXK93OcAecQE//Noh9gxhmblEC/EuTcrSiUHdYsD/qxUvYn/THD
+	 4bcXO+rjqTi5IFLs+YUMcNlPxyKjGawqvyLWshj1mZyRhPBSdJp5U9nGsgE5tbSE8sv1E
+	 gyEPD2DDGE8YuNnvhsUdRd8bEU50NNbvQR01M62/X3jdn3DFOlgopQNapF3i4/CqTVxaD
+	 KJS5WCYdid/bqEpedQ27Y+uobEpU20vPCT91wvW+TUvGGWfqR+HqG8ZYScd6h3u7PFjcL
+	 fkVXZOoYlSsoWTFgPql3RZUWeBm0o5p1HgsV4QLI8nO5U35m6jtaf9vQB8Ao+zhogWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/yOa6rL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RDHD5GHf;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC946606A322;
-	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A565A606A32C
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 08:03:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A565A606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/yOa6rL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4041F000C1;
-	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280279;
-	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K/yOa6rLWyaZaFmC6N0lKnTi0Lo4vIjhVnMwiBTe4LkaTp5XpsBItgQuQj32Utuk4
-	 /nzFknYNg+JFQmfG47XRv22Z4P3p+JHoBCf1tmBVYgRylz6hg8NcR3dYyt6O6Ujtzf
-	 0Y1ahBBKkgoLTMestjh4vi3ZfnXy8sYDCG43Xdwq1SbS7GrVANn/BRtLzMJgZTOFBT
-	 H7evriVNTp2qYvHB+DLwXEejIg9uA7djTOcfUhDoi4DGJdp4bfaqCBIYJJnti8Q/9b
-	 sibgrWgKQ/aChDfzGTETrsk4ak5cwK+2vIQl6w/EqYwmaXmEJlVvqvdD+RYxuVQHM5
-	 E39WQWSLlQ3lQ==
-Date: Wed, 2 Dec 2026 22:44:37 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RDHD5GHf
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso6496675f8f.1
+        for <linux-crypto@vger.kernel.org>; Thu, 03 Dec 2026 00:03:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796285004; x=1796889804; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
+        b=RDHD5GHfzrH2JBc0Hq4Qvv2xtc5k5oSMlnYyn+s1Xyi5PCLtbsb+3fHsGUVV5x1wGa
+         pxcC+edbEg3wni3DLuMlHp/roDhmZys71DP6Rmf9Hk4KdnRVoxm1ry82DP9vxvzLqX+i
+         gUlsz5UvEUdWR6Dd+yYJRxre15Cpso3mKyKZVChW7zyjTVJhMnrJbB8Waf/SfVCN8di7
+         4oAECsyd+/3nvZfEiOJTOHbuYV6ojP5Nd5pBsRWVPvy28RpUSTUFuE33gSe/ehTnMJKP
+         ewEoLFcIMbX5s7I0VvqL4t+rQHrBF+bJqUKM/QB6SWu0SoPcX48KUGmitsKKvcYjgIBv
+         UZgw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796285004; x=1796889804;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
+        b=xrZZhDwnFEL8qb5HWZ9Y9ydrynOPYLbr+yL9cibQhS6UKGoYIXAIPQy5M2WC/hmF/I
+         p4/hdMx6MzwGQtsNjR0ES4US8vnaJl5MMDOKzIL307oWjZtvIweL9+vaD7dn0NPK0+X8
+         EE5bQSZ1bL5P5DwI6MhzBNXRoTnhKKLM4om3sgBXT5BBKawSOKyQyikXXmJBqyzEzSCj
+         UJZNtg3z7J2OOxYG1RD/QGobTk7cdGrvf0qyjFsOmbDF3pc4k/R1Rs4jMTnrRB5VFbcQ
+         r/JqIZasmxRTJss53nmJmCWY5Ni3Aq3pkicStEhGBU2wRMCGwW8EvROOlyV76cBOyqYr
+         Nubw==
+X-Forwarded-Encrypted: i=1; AL+hErGAj/N9i2GU8vrrvcNjz2aSowdarQI1vt9W+YxgLASODFsgxjkQjIRHrTU/MQKPYwlvFzdbydaxwpNeEdc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+bKuWEyjJj9aQzYrqMn5l1TZDXVVGdYDoC1bRQcqZKeqOOVrKu
+	zyPgRz8YlP4xa1lsG25fe4Y+XzZZ2kGy/tmTd60dRdYOsqymQbXWSVQfCKepLDC7k3fZhhXIEnt
+	Y0hpUojwkuw==
+X-Gm-Gg: AZFdTZeDqsiTbTUtmh3GYljTIUhCe/U5xy7nTX6BDZKzGsr6jw35n8iYUwOqX3vdZ3F
+	mXv650AvB0l7KMTtW6RVrA6K9mb7jTWked3u3Y8zu+N7zTShM6uaEbyJ+LSJ6OUBQrHmNMaZs1b
+	SNjI85mHK7C1zx/o1IPtEQsdtja5xehMjHJqd9lPT31LvEmL9fFQQ55SupQxSVrHM8nhVtd00Ho
+	W0OOD5EPgJcWqU8I1YLEHOVrEABZRwfWMqeFELuH/GhRxmC4k/jUKDscHyaXZz5QLmiOGzTnZzY
+	zFOahtzbamLWcRCZrUtZoO/gk8Pz0y/JjRLKOMmCwltVLvUxFnXZn7Va/Pi268gdLo+0YPUZGHs
+	j8oCw7RDBk900F8XUQs2vVInlXM9m7vjDrkScBXTMBOp2AE2x4jkPk0yDOD4lS5oBTXkNBYRwLm
+	zNMzqDwpUVtRarmZ71uUpVDRTrapzWxLBW8XG5wqiM8KCWnx5YIypnAObH4S+RlkE6JitTscNW1
+	KylaXY8G3C5ElWn8Dbi5ESWtVZWj4dWQQHHLnQ4ujLQ/jSCIG6b0qGq0kGQZOf+clnw792z3xQS
+	BB+1DL7c8LnvrWRU3w==
+X-Received: by 2002:a05:6000:2283:b0:4af:e519:cccc with SMTP id ffacd0b85a97d-4b546663d5bmr64578812f8f.12.1796285003895;
+        Thu, 03 Dec 2026 00:03:23 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm78904620f8f.56.2026.12.03.00.03.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:03:23 -0800 (PST)
+Date: Thu, 3 Dec 2026 11:03:19 +0300
+From: Dan Carpenter <dan@pereq.eu>
+To: Fabrice Derepas <fabrice.derepas@canonical.com>
+Cc: Ignat Korchagin <ignat@linux.win>, David Howells <dhowells@redhat.com>,
+	Lukas Wunner <lukas@wunner.de>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
-	Nicolai Stange <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-ID: <20261203064437.GA69004@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
- <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
- <axEJzXaPNmEYtgSG@stanley.mountain>
+	"David S. Miller" <davem@davemloft.net>, keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org, kexec@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: asymmetric_keys - bound PE section ranges in
+ pefile_parse_binary
+Message-ID: <axEiRyMvpdd9fN9Z@stanley.mountain>
+References: <CAOs+rJW1QymCXkr8-mU4kwMFvznnC98CXVvZMRjqpXwjJutdtA@mail.gmail.com>
+ <20260815114533.2171445-1-fabrice.derepas@canonical.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,62 +105,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axEJzXaPNmEYtgSG@stanley.mountain>
+In-Reply-To: <20260815114533.2171445-1-fabrice.derepas@canonical.com>
 
-[ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
-
-On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
-> On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
-> > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
-> > 
-> > > Pereq is doing formal verification work.  These are some bugs we found.
-> > > 
-> > > * Dereferencing an error pointer on the error path
-> > > * Not implementing the RFC correctly
-> > > * Allowing garbage bytes after a signature
-> > > 
-> > > Fixing the last two bugs is just about correctness and they don't
-> > > actually affect real life.
-> > > 
-> > >  lib/digsig.c | 11 +++++++++++
-> > 
-> > Thanks.
-> > 
-> > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
-> > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
-> > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
-> > LIBRARY CODE status: Supported
-> > hp2:/usr/src/mm> 
-> > 
-> > Someone please change this!!
+On Sat, Aug 15, 2026 at 01:45:30PM +0200, Fabrice Derepas wrote:
+> Since we are now centralising section-table sanity in pefile_parse_binary(),
+> the natural fix is to reject n_sections == 0 there as well, e.g. by folding
+> it into the existing bound:
 > 
-> Someone needs to summon Greg.  Say his name three times.  :P
+> 	if (ctx->n_sections == 0 ||
+> 	    ctx->n_sections > (ctx->header_size - cursor) / sizeof(*sec))
+> 		return -ELIBBAD;
 > 
-> Realistically, it's probably going to fall to Mimi or maybe we could put
-> it under crypto?
+> A PE with zero sections is malformed (a signed kernel/EFI image always has
+> at least one), so rejecting it at parse is safe and closes the
+> ZERO_SIZE_PTR write too. I will include that in v3 and cover it in the KUnit
+> case.
 > 
-> regards,
-> dan carpenter
+> Do you prefer it folded into this patch, or kept as a separate fix for the
+> canon[0] write? Either way I will respin as v3 with the KUnit case once you
+> let me know.
+> 
 
-lib/crypto/ is for standalone cryptographic algorithm implementations.
+It's been a few months...  What's the status on this?
 
-lib/digsig.c is a high-level keyring consumer (using the keyrings
-subsystem, which lib/crypto/ has no dependency on) that implements
-support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
-hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
-v1.5 on top of the MPI library.  Only that last part is a cryptographic
-algorithm implementation (of an obsolete algorithm, of course).
-
-I think it should be moved to be alongside its only caller in
-security/integrity/ and renamed to digsig_v1.c.  That would make it be
-owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
-include/linux/digsig.h should be a local header in security/integrity/.
-Documentation/security/digsig.rst should just be deleted, I think.
-
-Mimi, Roberto, Dmitry: does that sound good to you?
-
-Note: at some point I'd like to fix the kernel's RSA code, in which case
-digsig_v1.c would have something better to call than the MPI library.
-But security/integrity/ is still the right place for this file.
-
-- Eric
+regards,
+dan carpenter
