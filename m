@@ -1,74 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292451;
-	b=GfraOkUGgjm6d2lmjTyuikvjllBxupCGCJr6/W96W2yTVHHdTvyScaf2lG/jSCX8wNeO
-	 Q/7cHudoYZQ2DWu1kXvNPPsz9SMGyd9Hy0GvBf4mazmrjp5zM0v0dRMVeWcbPBvFFkScO
-	 p7iPwwrXt46YCiY1GHnbGYf4N2l9cAIlEETc4KtCT/Bs4bhuGBg1Fjm1bYAbNcDOoGwwY
-	 BK+GTWOVktXsLPvu6jDUnoTtkFGYEDmAD5xQz3wfK3ktUyYdZx+Kr3nxFksdP3rYHYp1Y
-	 l1VDTCDsC6MCG+3m3usecZNSU7wi+AC2Rsbo2nVoQvF6ouYvbl0n2nGViUpqCXs+ccw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292451;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=ygUajoCHOhHniZIKzTlIDoSAQzyZFJzJ6L3RiRPjch0=;
-	b=a2YcRRLQiFVFuZWiV0BWL4+Mf1tYEEp1E/LOjRzMxLJT+53Odej0o0Edwy94l14BVCd1
-	 0XR226SORQ8WDledjfeUXaXYISsM42yO7jukLkovYbakcOd6PnOcH0ioAGHj9PLYVEt9p
-	 Hz/kz2XcdaML/KdU2kcnb+SryTZJ6tVxqtnsGXi7iKMyiKaizBtNdRAdBODoJnXBKmkRF
-	 ZLwkx2O+SrRNf488nQZ16xW9M5knxR0mEQPLgPfAvn6x1n+ApWIDDitghbs6QfpbSNBtB
-	 vFdZO9JoTfXhTMD8tcroLdfwXo0I+1e0jofJ7Uqq+4NTAGxjPjoUAbHZdinOB8xh8eQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=b5pO8R17;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796296542;
+	b=cDLHJCxPSL0y1iCN26PMoEMWIubTydYCBFUIeMsYvjHepRwC/Sajis6xdmFi1tkNraw4
+	 ZZqz+m4StItMidJUX+AwIjEfB2s72ngnc3MTjus9qzbB7pCeSSB0oBIA0parvuZhkR6XU
+	 sMnsZ2KrEVZwrgqcq4YfLXopumTDKLYY50FTWlQ7BmY+0JhCQTM5culiwp7q8wbYakPBT
+	 WjcdVPtAVyKVORh49ERfWZGywDoGePLXAjzIEqmvtiljXZbbqf7aZVqNc1GYaJIfPrWWp
+	 E2gWfg4+BpUDUUCooXusjGbnFSTRXKZ+XnO92RqnY2WdIQzlZ16F0yxNT3/0FL36tNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+	b=f5sF1aZzx4nC13FmYEVGGfda9zgo+hbbSE2mghMFgudcCC853N7kZBUEtoIOKDuXOeNK
+	 mMqUUfdBZ6zzfdBlvpSXMioWsO0Ml7APm9PxSXSRX0lIGnPEro2qVV8AI8FE8DWPkRaLz
+	 Lh1fuYmuQwqGVvZy60KARuMilIGKNnnejW8nCkOzjtvvCcISaCPLAUTYSK7FuUDDwyrMJ
+	 HbC733aUkxnt8egNNgKb7wZqptG0WCRNQ/GBzgecClV/Hewm4sfHGIrQ4jBSu4jKxnlsY
+	 WgfxS/+9Z6ShxaCgukpd8TwwK78gL1dM+pX6if/yz1wk+RYJQuJsM3pmYv/Xzca6Oow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pELKH6Zs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0779B606A322
-	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 10:07:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0779B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ADC9606A68C
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 11:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2ADC9606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=b5pO8R17
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jg9KN6ZYVz9ttX;
-	Thu, 03 Dec 2026 11:07:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796292441;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ygUajoCHOhHniZIKzTlIDoSAQzyZFJzJ6L3RiRPjch0=;
-	b=b5pO8R17oPZItY9PNTgHGNCh42jupiHf2P9cxwaDXeHYXA8Zf3/f712kLvAh+5sU4Qq4lO
-	kW1X4hGwYw3u012WedO6PeJk86Z+HzTl1fJ9txZsBb+Jm65rdZsoufzqDNrJPRyZ8or5EK
-	PGm42r0PX06BGJWaYJLPUyEbTqchVGRCSxBs6V7gr7mLtv/xM+wJL2vTByOh4XBo5SiSrP
-	9WBt4vdG+YY6bUXzpdUzKGg2twevujX4KjBumGwCE3Wz7cBvz4tDgaQ3cmbSONNQV+jegt
-	5JkhOuhHq0tXCbgu56I3U8CB89oBwhjmcNtUO9DETeNMScTjp0O9S6jRB12p/g==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org,
-	linux-crypto@vger.kernel.org,
-	Antoine Tenart <atenart@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
-	Antonio Quartulli <antonio@openvpn.net>
-Subject: Re: [PATCH crypto v2 2/2] crypto: safexcel - Map AEAD buffers with accurate DMA directions
-Date: Thu,  3 Dec 2026 11:07:18 +0100
-Message-ID: <20261203100718.185095-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-247427@kernel.org>
-References: <cover.1796286347.git.ralf@mandelbit.com> <b17181f83d18c6f7354eb1c17212b9347f7eb3e5.1796286347.git.ralf@mandelbit.com> <sashiko-outbox-247427@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pELKH6Zs
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae3b5b1027so12027861fa.2
+        for <linux-crypto@vger.kernel.org>; Thu, 03 Dec 2026 03:15:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796296540; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZGMW/wH0WFZ+XRCCuUU4Fb/qVVG6X5dxoCreL5YSkd7mZmanfZaGUX2CA6BWnPtZut
+         WoZ7EPDuTx8TAxkg3M2zG64GTsTZMfg6tcjnMkax4mbrpytStzikHTJC554JlwC1CpE3
+         e7h4ed4YZDG8Cl2ZbXlGQ8tgc5FtsWDylT/YE2x6L3qqPAnjVwCOdDXOQMzFmYYyll6M
+         pz08v79EsKNg6b/uV68oynY+NDFubacnlUJ3RZ8ivaWJ2q3fA5uh9SUP0gkdvXC0sUUJ
+         bw5jHg3bUO3oipWnEH8E5BTxAmQDfoItYYoHb4u9wLVGPRJeCKaaRTXzLZRbwAfWOzmV
+         FYag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+        fh=BY1yI5mmEHDX8LzSGx1owQXIhZ0s5Ux4OSs4ogVyyxk=;
+        b=EKp1lT/2b2V5Rvz/W6nEQXmzWCZOfg9y6I94ROCrAoYmEDcgn7e4EW2iDItpRBWSzB
+         rDGd3p+gBb6Gs4jL2s0YnQp/pSJtCo/OgLemh0V3XpQhifzdd2NIysakZ0iPngNxmXeZ
+         qV4kCrE0kASW4PKxX6s1LR3TEajQOO1KhT0U2UAEUZiixqKeJWKchg9R9Xf1wu5LcBwe
+         VVbzTDadrUqQ3OjgtJdWDw1RUBhTziZvFlbQ/PMV+6dGMQuU9Lo3dup37y06QA+1EVAi
+         lFRcYnJMfC6WFAMLzO3EphvXiM4qbCyUgUdHgPEZlBY4ZEOTkiaOpUenndmBovHPKSeO
+         FocA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796296540; x=1796901340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+        b=pELKH6ZsRLMaihk+znibkNsdCNC0umGqMYtLP7rDvsH3W//zGEtmxR6Z1k337MZ3iw
+         9XcpNpuGoXlIql+K6p0RwqS4rmIIPis2UEX3pzAF7qYPKqk1e7Tq968d9e9PC37y9Hz7
+         5dlmdxbb0TylbVHjljCp9DPb9uQrzfPiMzCwZndWhtGL9hYwYEc2MaGhTpRBQc0jzZB5
+         xK56GTFf7VjEWfAkE0AhH1XS3Ha31PE9/t5PgSnYuuVy5cf8bn9qx1ZfJLcrK16mfFyb
+         iNcwX19/feVX6tehR2Nqu3zpuitw3SSllQ31K5DCKX9aRE1V80VJC3cdN42a8uiQSALo
+         Cfzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796296540; x=1796901340;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+        b=pTf6mSeININvR/QpNjWHkMxnRDTVxJYXomFTDjG5I0oOp4Gh+G+In0+v2LKi/1LPBK
+         z7wNcorhOUoy6EnXb9577ve3H3MIRrWTFC7wqIET9TKzcDHc2bzLNBIgeS2St4FGIYqb
+         HcdYBg177hY4Qyy/pcGcNboV10bKssO3bBqSm8HkTqmwUDmcGH2htTSnTeh2uF97f2g+
+         mdpyXmZ2X0HmHV8s7qQGABiKvw1+OECPtsvJD+bj5KB2L/6ZlYzK3gYeIQBXmXmU2cvR
+         wGaPTTGv2+yIFRuUzJYzD0RgWtB9sazygjn5eanRMAcB1JqJF5AMcditD5b9hLVe1Tmj
+         LtQg==
+X-Forwarded-Encrypted: i=1; AL+hErHRNMeSqKqPXkw/sqxFHiI8Uh2ygEXX4/M8drxb6KZqiAGnji1KjEb4jdNNEjWStkQyt4LpZaQo1CdKs0I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z83AP8ANOVdAhVbmkqItOuESPJLSMXO380Slys6as7wMez4oo8l
+	OtS0ei2B2jKCdu6L7APelzQP+07d8dKWCP8J1ziYxBdBaNTGNiVGqatnw2OPzJDJ7awME/ZWkEH
+	oKHiVQjmAT9uOANysXnMZrD0RQ6IPpyQ=
+X-Gm-Gg: AZFdTZdRCiTaNN7Ir8rZWko4kL2POWH8dfFmG9qWrjEUH5lTE/xu7ZeNwyG5bKZIKT/
+	unvpeuT/vgy2FIuBMmBVsMNLoxE1ASKz0ECWCpscyNw4GqdwOFUOt95vTNFlSm8SnObHCp2iCPq
+	DwjX+noVx4mTF7ZHF0a12SacXVYF6zsDKfPEYKg0KJUWVHimrJtBS2YubBYcgwDltD6Z947HRLY
+	wwnOZJXhwsV38SnwNFP17GEPJBzh9KGXU8HF9iH3J1BqjJh+8ThFuHgQ1bskfKo0l66E2j2X1im
+	yYFteuRv/NiftffSqhMrOuIZxO6chB5XJr7uB6YW+mSn6vXTkKBeNUdRw7WmhTdjp9G0BMkK5Dv
+	2BqkRno+IiXtSq35dwADG9tHINu81JIfAa9SdFIW0rJRPxDvSilOSMaSueHxqjtTP4pJNDkvqJG
+	ZtoccPwcP2DCCJeljZlu4H+vq/2y+7ZjXFLi5LNLcKCrH/VPW0E1gLT9fLF0qjYoNP5bCfgYu/e
+	HRmr8d3/nESvi0uZJRf5lu+9lnBXIKLGSvrXMKcBYH9fUJqDW1gsCx3y5TVVm0X8w5i/iqx
+X-Received: by 2002:a05:6512:3d1e:b0:5c1:57b9:90b2 with SMTP id
+ 2adb3069b0e04-5c37b103562mr593420e87.1.1796296540287; Thu, 03 Dec 2026
+ 03:15:40 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,189 +106,60 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jg9KN6ZYVz9ttX
+References: <20260518130157.362555-1-stijn@linux-ipv6.be>
+In-Reply-To: <20260518130157.362555-1-stijn@linux-ipv6.be>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 12:15:28 +0100
+X-Gm-Features: Aa3M54o1BgW3b_SWqSKyFJUpP03mJhKGNsgUtnKcUFd0dpDwhy-HrkIq_CQMpT4
+Message-ID: <CANiq72m8318m+hfAQYby-SpWRHfCK=Es-Mu=_n3PrvR-jTJ3bg@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: bindgen: disable GCC latent entropy plugin
+To: stijn@linux-ipv6.be, Kees Cook <kees@kernel.org>, Emese Revfy <re.emese@gmail.com>, 
+	"Jason A. Donenfeld" <Jason@zx2c4.com>, "Theodore Ts'o" <tytso@mit.edu>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>
+Cc: ojeda@kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>, 
+	Linux Kbuild mailing list <linux-kbuild@vger.kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 03 Dec 2026 09:09:12 +0000, sashiko-bot@kernel.org wrote:
-> > @@ -606,6 +608,71 @@ static int safexcel_context_control(struct safexcel_cipher_ctx *ctx,
-> >  	return 0;
-> >  }
-> >  
-> > +/* classify each scatterlist entry by its overlap with the logical output */
-> > +static enum dma_data_direction safexcel_aead_dma_dir(unsigned int offset,
-> > +						     unsigned int len,
-> > +						     unsigned int output_offset,
-> > +						     unsigned int output_len,
-> > +						     bool inplace)
-> > +{
-> > +	unsigned int end = offset + len;
-> > +	unsigned int output_end = output_offset + output_len;
-> > +
-> > +	if (!output_len || offset >= output_end || output_offset >= end)
-> > +		return DMA_TO_DEVICE;
-> > +
-> > +	if (inplace || offset < output_offset || end > output_end)
-> > +		return DMA_BIDIRECTIONAL;
-> > +
-> > +	return DMA_FROM_DEVICE;
-> > +}
+On Mon, May 18, 2026 at 3:02=E2=80=AFPM <stijn@linux-ipv6.be> wrote:
 >
-> [Severity: Medium]
-> Should safexcel_aead_dma_dir() map out-of-place destination entries with
-> DMA_TO_DEVICE or DMA_BIDIRECTIONAL when the hardware never reads dst?
+> When CONFIG_GCC_PLUGIN_LATENT_ENTROPY and CONFIG_RUST are enabled, rust
+> bindgen fails due to latent_entropy being undeclared:
 >
-> When inplace is false, safexcel_send_req() skips pure-AAD dst entries in
-> the result descriptor loop without using their DMA addresses.  Mapping
-> and unmapping those entries with DMA_TO_DEVICE adds unnecessary cache
-> maintenance and barriers on non-coherent ARM64 and redundant IOMMU
-> mappings on hot out-of-place paths such as kTLS.
+>   BINDGEN rust/bindings/bindings_generated.rs
+> ./include/linux/random.h:24:39: error: use of undeclared identifier 'late=
+nt_entropy'
+> ./include/linux/random.h:24:62: error: use of undeclared identifier 'late=
+nt_entropy'
+> Unable to generate bindings: clang diagnosed error: ./include/linux/rando=
+m.h:24:39: error: use of undeclared identifier 'latent_entropy'
+> ./include/linux/random.h:24:62: error: use of undeclared identifier 'late=
+nt_entropy'
 >
-> Mapping uninitialized out-of-place dst buffers with DMA_TO_DEVICE or
-> DMA_BIDIRECTIONAL also triggers kmsan_internal_check_memory() under
-> KMSAN, regressing callers like generate_aead_message() in
-> crypto/testmgr.c that pass uninitialized kmalloc() buffers.  Skipping
-> non-overlapping out-of-place entries (while still setting sg_dma_len())
-> and mapping only the written sub-range of partial-overlap entries with
-> DMA_FROM_DEVICE would avoid both issues.
+> Fix this by adding DISABLE_LATENT_ENTROPY_PLUGIN to
+> bindgen_extra_c_flags.
 >
+> Fixes: f1385dc670fe ("init/Kconfig: Only block on RANDSTRUCT for RUST")
+> Signed-off-by: Stijn Tintel <stijn@linux-ipv6.be>
 
-The extra cache maintenance is not new, since the stock driver already
-maps the reserved dst AAD (with DMA_FROM_DEVICE). The testmgr example
-does not apply either, as generate_aead_message runs on the generic
-implementation and testmgr poisons its destination buffers.
+Applied to `rust-next` -- thanks!
 
-The KMSAN concern OTOH does hold for mixed out-of-place dst entries,
-which are now mapped DMA_BIDIRECTIONAL while their output part is
-usually uninitialized. Since the engine skips the dst AAD anyway, the
-cleaner option would be to fast-forward dst past assoclen and map only
-the output, DMA_FROM_DEVICE.
+    [ Made author match the Signed-off-by one. - Miguel ]
 
-> > +static void safexcel_unmap_aead(struct device *dev, struct scatterlist *sgl,
-> > +				int nents, unsigned int output_offset,
-> > +				unsigned int output_len, bool inplace)
-> > +{
-> > +	struct scatterlist *sg;
-> > +	unsigned int offset = 0;
-> > +	int i;
-> > +
-> > +	for_each_sg(sgl, sg, nents, i) {
-> > +		enum dma_data_direction dir;
-> > +
-> > +		dir = safexcel_aead_dma_dir(offset, sg->length, output_offset,
-> > +					    output_len, inplace);
-> > +		dma_unmap_page(dev, sg_dma_address(sg), sg_dma_len(sg), dir);
-> > +		offset += sg->length;
-> > +	}
-> > +}
-> > +
-> > +static int safexcel_map_aead(struct device *dev, struct scatterlist *sgl,
-> > +			     int nents, unsigned int output_offset,
-> > +			     unsigned int output_len, bool inplace)
-> > +{
-> > +	struct scatterlist *sg;
-> > +	unsigned int offset = 0;
-> > +	int i;
-> > +
-> > +	for_each_sg(sgl, sg, nents, i) {
-> > +		enum dma_data_direction dir;
-> > +
-> > +		dir = safexcel_aead_dma_dir(offset, sg->length, output_offset,
-> > +					    output_len, inplace);
-> > +		sg_dma_address(sg) = dma_map_page(dev, sg_page(sg), sg->offset,
-> > +						  sg->length, dir);
-> > +		if (dma_mapping_error(dev, sg_dma_address(sg)))
-> > +			goto err_unmap;
-> > +		sg_dma_len(sg) = sg->length;
-> > +		offset += sg->length;
-> > +	}
-> > +
-> > +	return nents;
-> > +
-> > +err_unmap:
-> > +	safexcel_unmap_aead(dev, sgl, i, output_offset, output_len, inplace);
-> > +	return 0;
-> > +}
->
-> [Severity: Medium]
-> Does unconditionally replacing dma_map_sg() and dma_unmap_sg() with
-> per-entry dma_map_page() and dma_unmap_page() regress AEAD throughput on
-> DMA-coherent and IOMMU-backed devices?
->
-> dma_kmalloc_safe() returns true when dev_is_dma_coherent(dev) is set, so
-> coherent platforms do not bounce through SWIOTLB or hit the non-coherent
-> cacheline corruption.  On IOMMU-backed safexcel devices (such as PCIe
-> EIP197 boards or coherent Armada CP11x), per-entry calls lose batched
-> IOVA allocation and segment coalescing and perform an
-> iommu_iova_to_phys() walk plus a separate __iommu_dma_unmap() per entry.
->
-> On non-coherent ARM64 dma-direct platforms, per-entry dma_map_page() and
-> dma_unmap_page() also execute arch_sync_dma_flush() (dsb(sy)) on every
-> entry, including DMA_TO_DEVICE unmaps, instead of once per scatterlist.
-> Gating the per-entry path on !dev_is_dma_coherent(priv->dev) would
-> preserve batched dma_map_sg() performance on coherent and IOMMU-backed
-> devices.
->
+Some months have passed, and I didn't hear complaints (or anything,
+really) about this one from the Cc's I did in v1. Taking a look again,
+it seems like we can't really break something else with this, but I am
+Cc'ing again here a few more folks just in case they don't want this.
 
-Coherent devices never hit the bug, so the per-entry path could be
-limited to non-coherent devices. The extra barrier per entry is real
-since v7.1, but small next to the per-request cost of the EIP97.
+Please shout if needed.
 
-> > @@ -911,16 +1014,30 @@ static int safexcel_send_req(struct crypto_async_request *base, int ring,
-> >  		safexcel_ring_rollback_wptr(priv, &priv->ring[ring].cdr);
-> >  unmap:
-> >  	if (src == dst) {
-> > -		if (src_mapped)
-> > -			dma_unmap_sg(priv->dev, src, sreq->nr_src,
-> > -				     DMA_BIDIRECTIONAL);
-> > +		if (src_mapped) {
-> > +			if (ctx->aead)
-> > +				safexcel_unmap_aead(priv->dev, src,
-> > +						    sreq->nr_src,
-> > +						    sreq->output_offset,
-> > +						    sreq->output_len, true);
-> > +			else
-> > +				dma_unmap_sg(priv->dev, src, sreq->nr_src,
-> > +					     DMA_BIDIRECTIONAL);
-> > +		}
-> >  	} else {
-> >  		if (src_mapped)
-> >  			dma_unmap_sg(priv->dev, src, sreq->nr_src,
-> >  				     DMA_TO_DEVICE);
-> > -		if (dst_mapped)
-> > -			dma_unmap_sg(priv->dev, dst, sreq->nr_dst,
-> > -				     DMA_FROM_DEVICE);
-> > +		if (dst_mapped) {
-> > +			if (ctx->aead)
-> > +				safexcel_unmap_aead(priv->dev, dst,
-> > +						    sreq->nr_dst,
-> > +						    sreq->output_offset,
-> > +						    sreq->output_len, false);
-> > +			else
-> > +				dma_unmap_sg(priv->dev, dst, sreq->nr_dst,
-> > +					     DMA_FROM_DEVICE);
-> > +		}
-> >  	}
->
-> [Severity: Low]
-> This isn't a bug, but this unmap block duplicates the same nested
-> if (src == dst) / if (ctx->aead) dispatch in safexcel_handle_req_result(),
-> differing only in checking src_mapped/dst_mapped versus
-> sreq->nr_src > 0 / sreq->nr_dst > 0.  Extracting a shared helper would
-> avoid keeping both copies in sync.
->
-
-The two unmap paths were already duplicated before this patch, as are
-other hunks in the driver, so I kept the fix consistent with the
-existing style rather than refactoring in a patch meant for stable.
-
-Addressing the first two findings would make the patch larger rather
-than smaller, which goes the opposite way of the simpler approach
-Herbert suggested in v1. So I'd rather wait for his opinion on the
-overall approach before reworking it.
-
-Herbert, would you like these changes in a v3, or do you prefer to keep
-the patch as it is?
-
--- 
-Ralf Lici
-Mandelbit Srl
+Cheers,
+Miguel
