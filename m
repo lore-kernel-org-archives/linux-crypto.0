@@ -1,64 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326621;
-	b=qXGFgvFfai6DFStju+JdvC1DGtNovh1/O2ky3+cSCEd2Jf6pVdQGZ85K5uRlbpatZhHh
-	 8HZose4OOIX+0Y0pGHbENOKSpPPFJ7ec6f/O0WtRwaRd28Zwb2TBJduc2HI0peja8WMvf
-	 Ot7BDyfcMGrPySxV+kOeIxkN2y0we/FzXLLfkiew/2pfig9TbO8Q9xBrcFysjeARpIqvy
-	 qtLF/Kx6XAyPDSdwgw/Kh9qdFeyHDYY49/Gy/77HYU1wOk/KtpmmXKxn/Pzw7BcAZfL9k
-	 vELJU9wrbSHwwHhflInCfR6/NU4dM7krlsq7f7jHs3WxkkcReDCfMZfHSNyYeWzdHIA==
+	t=1796328729;
+	b=ZB7dEzzGaNDdasLTczHPEX2lEBFj29TNsNgA2bm/97CZ0E4SYb67a93jkPDH6Rl9g+Ym
+	 oHSUnXEPXWl2Ta04GKQ5/k6cIhYtCkaB+q2IYs5gz/RXiBWHf4iCCcMGR3rp7ZeWTqKt+
+	 bkXLDfYKOT7pJP61JiI6a49rqlkLQPCUZ1Of8S9tteakyh2kbwZFXPDsLNhL0p+4gsnVY
+	 2gdVh1d5v6QFmaSbLRANZG1ab37Uszy+hWHAHVouBijFQiWs+Q2kkrV24uiLkLsdHsc/2
+	 /+p2p/JK9EIev480jU4Kl4sCr7X880K1kA3s3rhZhZddg/d13V+HoSJeGoudOmXzAcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326621;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	b=QazEW06yPBxDGYD1LLcEG2Qbbg1ON9nBwYHGlItCl8QKp2mwUgm2OD/ihRtQn169Q3k9
-	 uMba8Y+7QP2z+Z7tGToSNWaMVz2cgjI4mUa/8wk+htZqKvA+5JwdZchF1iycKjvLuaEFM
-	 q1Ubma1OEiB1WnkLj8RGrYNhaV4MQfkSwOO6zn9mSV6SfzszrR88CoRjWXs2spKWfqxzQ
-	 4ySA+ZIJP+2bdkXh0ZRdM8iM0HqBQRugIaFzuFXP8uBoZBVWczhchagoBScqb51dGqgVK
-	 RNztuh5HOOjEwW9pdgBHbhj4v0IbS9opcFaZSZY6oooI+w6c83hNDdLCXQkClCBYHvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328729;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yqFRPLuln0F7yrnkIIDfC58QW5Y6uZte61vpd4tnv9A=;
+	b=hw6CqdWNuMeasqRc7rO/xxl/IjB1WWZnkYqpWzGVD2eAHvpqPk0SBbmw0FkZ/5/yd+rS
+	 z0ydR8nlB0muGsfEloEKfGkkA8eh51VeD5aFl9r286ubzH9LPDombdi9i4w/xbYRWqSxz
+	 RN2b/Ca/hQ8NlCFChPvyAWFWgnpJQpljxk+9XO9RtyDPVBgwmEbO+7Hrc792O4nqnS5HN
+	 bZBrpXc4nP3CQZx+gHOgm4/8tWnRqMdqswMdZ0yTUCQyUUKU4QBNDLbnWybyf6JDXQJE7
+	 WUbOXlx06JUXNgVODwzopC2ynxjgw3nLjGUvTWqlo3gmIFTCQqnzARKHiYA8JrPF0mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRUWP5+N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3598360A261A;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E9A606A322
+	for <linux-crypto@vger.kernel.org>; Thu,  3 Dec 2026 20:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD6D1F000CE;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796326620;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BF36haVOnqbVrtt5iIX9FIR1s77WgdCNJbLhlcKwfwKlOAo+Ax8Q05aj9/P7LJadY
-	 BjbflPPljg42LBgTK+CCOsRt36iMlR9hzbS4TztdnZ40OVTbvHX0UW8OexHZmcKHAH
-	 Q+ltJio9qzwabo8gLPrjrbbLZbDA3cbsI5QNRNO4=
-Date: Thu, 3 Dec 2026 11:36:59 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Mimi Zohar <zohar@us.ibm.com>, Dan Carpenter <dan@pereq.eu>, Herbert Xu
- <herbert@gondor.apana.org.au>, Nicolai Stange <nicstange@gmail.com>,
- Karthik Bhargavan <karthik@pereq.eu>, =?ISO-8859-1?Q?Cl=E9ment?= Blaudeau
- <clement@cryspen.com>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
- <stable@vger.kernel.org>, "linux-crypto@vger.kernel.org"
- <linux-crypto@vger.kernel.org>, "linux-integrity@vger.kernel.org"
- <linux-integrity@vger.kernel.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-Id: <20261203113659.a6384cb3f8c412a754d9ab57@linux-foundation.org>
-In-Reply-To: <20261203184528.GD2267@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
-	<20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
-	<axEJzXaPNmEYtgSG@stanley.mountain>
-	<20261203064437.GA69004@sol>
-	<dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
-	<20261203184528.GD2267@sol>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRUWP5+N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE5E1F000CE;
+	Thu,  3 Dec 2026 20:12:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796328728;
+	bh=yqFRPLuln0F7yrnkIIDfC58QW5Y6uZte61vpd4tnv9A=;
+	h=From:To:Cc:Subject:Date;
+	b=kRUWP5+NZNjMjzTW/rKLL8MXIG96sMyEogcrHoI0GtkSnReQSYqIGlPjvB4ttjpoW
+	 VGU2XqTn4IOWn9I0ZmLT7FOwBPZFR9RQk+Ezmb9KXQAK9e0TemBucJcUDu1VxYSB7I
+	 3mYLo3sO3OHKwDcfbpm8PChTx+xvePj4k38h/fLnUmaAG74SoTefAqlubT0P13/kr0
+	 e5EAJim3Vj44uH6U4C7xOuL0MroIIfGg/vpiqtYdgJgtbVQp/9Ea9+bvXFZUTI0+/t
+	 vHuWN7WU0IxWbI5KiX1fGh1eMFrBDDVLd8SIaixXfr0n6fhyacgSmwZ1hyCvTIZ4Lh
+	 68w4cdH8+i7lw==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH 0/2] lib/crypto: gf128mul: Remove 64 KiB table support
+Date: Thu,  3 Dec 2026 12:11:50 -0800
+Message-ID: <20261203201152.76224-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,25 +57,27 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, 3 Dec 2026 10:45:28 -0800 Eric Biggers <ebiggers@kernel.org> wrote:
+This series is targeting libcrypto-next.
 
-> > Eric, that sounds fine. At some point, the original IMA v1 signature format
-> > should be deprecated and removed. It played an important role at the time, but
-> > was replaced relatively quickly with sigv2 to support other hash algorithms.
-> > 
-> > Would you be willing to review Dan's fixes?
-> > 
-> 
-> For the series:
-> 
-> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+This series removes the support for massive 64 KiB multiplication tables
+from the gf128mul module.  To do so, it updates lrw.c to use a more
+lightweight (and faster in practice) field multiplication method.
 
-Thanks.  I'll grab this series as presumably any new arrangements will
-take a bit of setup.
+Eric Biggers (2):
+  crypto: lrw - Implement field multiplication without gf128mul_64k
+  lib/crypto: gf128mul: Remove unused 64k bbe table functions
 
-As usual, if someone else merges this material I'll drop the mm.git
-copy.
+ crypto/Kconfig            |  1 -
+ crypto/lrw.c              | 90 +++++++++++++++++++--------------------
+ include/crypto/gf128mul.h | 17 --------
+ lib/crypto/gf128mul.c     | 90 ---------------------------------------
+ 4 files changed, 44 insertions(+), 154 deletions(-)
+
+
+base-commit: 7845a3cc6e006f849ff882737afbd46584168eac
+-- 
+2.56.1
+
