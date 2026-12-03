@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269260;
-	b=Lo47oHGxpxY9TuUVzHS3wgZMI3kPdYUb4/Cxsu9FzUbWsQx9slpicBSdi+e56WZZ7LxK
-	 SqYPWf7SM8E8kXZolG+/bIvGazc+SY4SenoBVpI5p1wXzFN0NimKmAEmGWf8KX3SVRWOJ
-	 tRg+sEdtthreVPFd/xHXhGjSSVApBqBUc5seseP/4I/pugjDoNwa/nUGKwXh0h5LPqwb5
-	 4Q5i1GmgRA8Soe5NH5/Dp8Slq41TDns+Z6x84NY4jJFSkumSR1ZUtt6KOAbOcLEfjrQh8
-	 sZqUWPHYnFSkHM3ez7BcHgnSqoBkIm22QR9TTNNvsMMN8S9FkmYb7lbbBNFPNniV+Tw==
+	t=1796269870;
+	b=eltr2wIoALtIg4Na6A0ZT+7/hH6Juf9fRKG0ulSWKudnx3s5PISMHGEX5/nrYBB4wPy0
+	 Bnx4VSug/zAXGgo650VTqefJOrDAxgwICa8isolr6eIAgLb45EsXjo9DkPb4FJC2fHtFZ
+	 Buf06fkUognwbhxVdnnZPzdluZI4PGM3R+oYKsD8XD1dlbfnEt9c0BxieJeKKJbiZK1s5
+	 QELIHutEWYaHXhNHnKeA+TXSx/uVmauNRQwxgl8VmwCzNJQQh1xOf3hLfvdP/i6MKYcgy
+	 FAY2ckiYLWphkUsyuhZH7j7mTkhhS3dOHm/mzOXTIzdmfakSulkEGUMP7YjveLZ+o/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269260;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A3T4F8DOsHtGwlEudUjknGt/j1TMYS7Zo7e12f8r7KE=;
-	b=FLjnYFyoLuqmwrni1RL9UbQpb5oFEkPzXgHI8InzkLs0cIITnBWOpaKBD1W7w5dQwsE1
-	 tjmfV0/HHc76+kj0DtOWDdUvd2GieGEyZUOIe3LigGM87czJrF9z9UsOCCR/6yMpRPjHx
-	 j74JYKxyaHmAnzmlPmKg8Tj87biQPPskRHE6ROe0Le3iKiGAjWFqfhO7y387jQrYEXIFb
-	 mS3HEz/6mtiOMU+8SYqAhEJERZ9HXh8OzUt/xaJ4yxkAQO4YpL4Ew/ypZYlCxYIiLPKTf
-	 BmDzmqCPWyWZpdY6PyyYyt3WnMoWCyCdM3RDNuMy7Xs+SVk8PeljTFrxVEalxdmUf6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269870;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=YMOelogsz68v54ZstKi8WVZwFy3Y1VVq9KaAhFCPnCE=;
+	b=N6EpY9E6g0l7crFWon4ZHuqije88GaZ82Zozx3ooOorpNmyZzX3FDAfc6yE5M/OxQDF+
+	 E0SDkdZPgi1LTkTzHOFBpFkxAfdjOOInbJgzG6AD3fR9GS0aYQygKGfzoJZLqX1RY7HfL
+	 r8eeT7Hbl+d1LAJ97Gu1F/Ug/hAooY/2GxscB9wGCownrBYLhizYccOpj13m9hhtscNMU
+	 IA4JRa84Zwf26OKTYebdzbjmiR3TlwJNDpervNnfW+SaFFtDUAXESvHAJ8XklDDbVO7Sw
+	 7OOA+pTEUpCxYOf91x7ZlR5lRzk8BtqUuHvIBtYhaonujYDYn3HPpe3XuNsygEqZqFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaveIaCY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82391606A322;
-	Thu,  3 Dec 2026 03:41:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaveIaCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE421F00896;
-	Thu,  3 Dec 2026 03:40:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269260;
-	bh=A3T4F8DOsHtGwlEudUjknGt/j1TMYS7Zo7e12f8r7KE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aaveIaCYEFoqXx0i9juhbzUqLavHzQZhQ/8m4cqerg2Ptb6/oiJ+ZoRiFUoW30vPL
-	 i1cdOYXAM60FLrg/IlfFfybdebxBethKqvKVetmHNYA159TR/G1Vhawn+vqJXZhLaD
-	 JazYH/q9K1mhqT0p/aUeqO6KeXq144YmkoxaoCt5GUXeGzAdH70OYwUyQ7nt5omvQJ
-	 lUtJzAedHpt7arDBNJzd1QYIO+v/yeEPHQZrmzEZKuhVTy609PoAjymLhGQu9WIcDS
-	 5Ff7ifTBya09dJVBaVCDLdaTP5cNU1gpNGOfIeSOwop1TmNqBd9d4BmViWBmRW9psr
-	 CotfnuUeY0jyw==
-Date: Thu, 3 Dec 2026 03:40:57 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Hong In-su <his1415@pribit.com>
-Cc: steffen.klassert@secunet.com, antony@phenome.org,
-	herbert@gondor.apana.org.au, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	horms@kernel.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
-	csh0052@gmail.com, oss-drivers@corigine.com,
-	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-Message-ID: <20261203034057.GG338490@google.com>
-References: <aw_YINcm2NPEPSl4@gauss4>
- <20261203023448.64310-1-his1415@pribit.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E856D606A322;
+	Thu,  3 Dec 2026 03:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E856D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowAC3wJEm5xBrlMxFAg--.1928S2;
+	Thu, 03 Dec 2026 11:51:02 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Horia =?utf-8?q?Geant=C4=83?= <horia.geanta@nxp.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Gaurav Jain <gaurav.jain@nxp.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: caam: depopulate job rings on populate failure
+Date: Thu,  3 Dec 2026 11:51:00 +0800
+Message-ID: <20261203035100.65851-1-pengpeng@iscas.ac.cn>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <akd9affKSWuznl0U@gondor.apana.org.au>
+References: <20260616005239.6655-1-pengpeng@iscas.ac.cn> <akd9affKSWuznl0U@gondor.apana.org.au>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,24 +57,35 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203023448.64310-1-his1415@pribit.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:rQCowAC3wJEm5xBrlMxFAg--.1928S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
+	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
+	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
+	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
+	xwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUCVW8Jw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
+	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcS
+	sGvfC2KfnxnUUI43ZEXa7VUbjQ6JUUUUU==
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-On Thu, Dec 03, 2026 at 02:34:48AM +0000, Hong In-su wrote:
-> To verify this, I tested ARIA-CBC ESP tunnel communication
-> with HMAC-SHA256 on Linux 6.8 with the corresponding XFRM
-> algorithm descriptor backported, using only iproute2 commands
-> without an IKE daemon.
+Hi Herbert,
 
-Interestingly, this proposal still depends on SHA-256, which is a NIST
-algorithm.
+I was looking at the fact that devm_of_platform_populate() only adds
+its release action on success. That alone doesn't establish that a
+failed call left any job rings behind. The devres allocation can fail
+before population starts, and of_platform_bus_create() returns zero
+when it can't create a platform device.
 
-Considering that, there shouldn't be any blocker to choosing AES for the
-cipher.
+I don't see a CAAM-specific failure that needs this unwind. Please
+drop the driver change.
 
-Though even if it turns out this was an accident and you actually would
-like to avoid NIST algorithms entirely, the kernel is already
-well-covered there too, due to the ChaCha20Poly1305 support.
+Thanks,
+Pengpeng
 
-- Eric
