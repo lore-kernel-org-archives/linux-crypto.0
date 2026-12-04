@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404885;
-	b=mqc2ATlohQ0HoS39GeqYyhzx3MJyyde6uYxrZP0Wx/BHX6PLhEq1B2gJacGv+Zkz7nJO
-	 JBW/N+9xJYCRRGP6UrV/zxg8vgdAXIUeVOi3RTLquclGzitmswOWg9sPnkg3owxv4nthS
-	 B7AunmGqAEMSQwRAqFkI9JfIpCIdxzOQnfNs5MjiUhwOtvvd1m3Q3slfiFVVncYCZe3GU
-	 Dl4lBGpn9qjdyHILoaNCBI1AB79A3nXbU2Q7W89ed9myHwLJY3Rnu8ihvcWXa7JQNntYg
-	 KrqSGYAcmkDg/aUlAyFyk4/l/P4Bp6DPNej2Mssel7SvrVok6KHLkgCFcGl13hR3TOQ==
+	t=1796406446;
+	b=yoLarW9L4HEmnntS8FcOb5N8nvnEzM7GDBpsFPjov7U1mcbR5G1lEs+QYjwQBpsHa+0z
+	 721PL/dZlFc87N6UrBn1r6nmq+Y296mEdI2b26MaosVD0nMVdcq//PM982iGhvZoXBKoM
+	 lHnxugBOfkdRAnbHdl1OPAyOZLTtDTvFO2ntsYsmpYqi4g6kipCoEPlIWdaIFq3CsUBxg
+	 KHW9kgrPKaXFXUlRba/T7XodsoYVov9U90Rr3Aj3UknoogZ4+oBckolRBohpZdDisyMAd
+	 G3Ji9I2xmqRJKE4dAY5VLnmrOizJBwDWCDwwhmgNrNlZiGhdWINeuK0FVgqA6mZyh/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796406446;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=M7FSdMPK+g/CAn3/xrcMvGuiYzzcEz66ROhpXjRlbag=;
-	b=drhSoJ+EB3UodH2OIikmiuWmLkTYDh3XsQLk5usPPlBKHwtL8bIeMDsnTJa/cDz+8bfj
-	 DtmLsdX/rE8PR6DYRzS8B7YqB+NBE3JWYYBFKW18wRX4UxwUZwdw9Xw4/G4KU00ZfO6RK
-	 QK+ql1NIdLWGM9M8ch1WOYn91vOJKqdTQ5fUHctr5ViV1EfiuQBki80oOMAba6FfIq1TK
-	 emvzBDxjx99NG96YzDvuDXJnoUkShrk8+nOTIUmcldqA9+zHiyki2KH3hPWAumPCFn0Xn
-	 9S/WjecQwpbC4uOErC1g3CAhpdxqPegVerSYGnNVxh3P3LDoRst3EHVdbXo0boa5C6A==
+	bh=adlJN4J5w6D1DMYxYnhUvrnd32PtehnvVONobxz+J6s=;
+	b=2JqZkK41tzkXVsH9RW0+Fj0xu8fgXgvULcWqZi8DRfz4JPAW6q7GyHd9+QhjVoNjxo9/
+	 1i2Rw4Xus51OPPLAdqL8NQ9hhOeZReV+oFQS28lZO2+b/pC1Ba65cxnsguEWju0KAW/i7
+	 wELpWTo6R1OLjm5rzYsgtxJAaYRIkb0AvmdfvfY918QO6JS+pW7FafaAL17+tfvnIwrz4
+	 my5ti7scjL0BWVkKdgwk+W/Z8RMeYlH/MWkVLB1q3/RNfi6c+pgEb54GAzWHmhm3oUstq
+	 XAmfxCQTqhEBN0fDWoHND5uJtK1bJ/LAa6c459Ht/uiRz0RgjowdCXbpX9h4Q5VA1sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVimRPdO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYB2fmVp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D1D606A680
-	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 17:21:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408B7606A322
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 17:47:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OVimRPdO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B561F0093B;
-	Fri,  4 Dec 2026 17:21:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYB2fmVp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4537A1F0093B;
+	Fri,  4 Dec 2026 17:47:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404885;
-	bh=M7FSdMPK+g/CAn3/xrcMvGuiYzzcEz66ROhpXjRlbag=;
+	s=k20260515; t=1796406446;
+	bh=adlJN4J5w6D1DMYxYnhUvrnd32PtehnvVONobxz+J6s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OVimRPdOpB/jCLRG9ZZqsEo6tufSPb49x6++3gk067RZbGKI2rlE7/AyJRjY1/3r0
-	 2lFUGDPDCO1MDJg7tiSJ/tKKNUbKYKnRUu5wB/6lgls44a59Q6g2960DruPGvwTtyQ
-	 8Q6Q8NobUfbDbAF00SqK41WX/F9fKwKeNHV3bELfESwaZn/OGaDcOv4akOA8e04vWp
-	 1rauXkm/aRLrmk9y+8cOpmLUNxUgSVF1Iw/D3zJwhZvxUgQ6xyQhlpp98pQZl+BjYs
-	 3Isekq5YfN1p31rjVChxdpI4o/QHlV+lBLz9Ri7I+EAj9jAA/cZryyVXBTH6Yn0AiD
-	 nh6Hks7aRuVhA==
-Message-ID: <sashiko-outbox-250299@kernel.org>
+	b=WYB2fmVpu0gMn9c03msHQzwJKBRSnRfh14pBXckZWty8XwDjWASmNGVIQd754659O
+	 9F9ZsigENmA4tlcXGDScsJ+PojaLEmLzjs8UYNcvNJPGBwqQ+Z+bhhh4y0YspUNQWZ
+	 lFs/mmUt7LfCKEjEh8iKoBYJ/KUYxN1KXISwp5uNJGIk28cxKNZ85NfjoiNNA4mSoV
+	 S2EkDtHLfZAVJbc0KXIHowOHD2VVciUooDpN8t4y8V7qz60weLWGrQQi0XCM5Jt7l2
+	 OKLeAwLb7jiq/U4eGXCTgpI4VJFxHVWGnZ7fncuVyykDZkqx5kNI56H33qiY99+S4A
+	 4I8A9r1y/rGLQ==
+Message-ID: <sashiko-outbox-250343@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 1/2] crypto: ti - Add support for SHA224/256/384/512
- in DTHEv2 driver
+Subject: Re: [PATCH v11 2/2] crypto: ti - Add support for HMAC in DTHEv2
+ driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "T Pratham" <t-pratham@ti.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
  S. Miller" <davem@davemloft.net>
 Cc: "Sebin Francis" <sebin.francis@ti.com>, "Manorit Chawdhry" <m-chawdhry@ti.com>, "Vishal
  Mahaveer" <vishalm@ti.com>, "Praneeth Bajjuri" <praneeth@ti.com>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261204164236.489112-2-t-pratham@ti.com>
+In-Reply-To: <20261204164236.489112-3-t-pratham@ti.com>
 References: <20261204164236.489112-1-t-pratham@ti.com>
- <20261204164236.489112-2-t-pratham@ti.com>
+ <20261204164236.489112-3-t-pratham@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 17:21:24 +0000
+Date: Fri, 04 Dec 2026 17:47:23 +0000
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,171 +63,225 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] crypto: ti: re-registering hash_algs inflates statesize and
-  cra_reqsize
-- [High] crypto: ti: unchecked 32-bit digestcnt overflow corrupts >=3D 4
-  GiB hashes
-- [Medium] crypto: ti - high-order kzalloc_objs() and double-zeroing in
-  dthe_hash_run()
-- [Medium] crypto: ti: 10 ms busy-poll with sleep_us=3D0 in SCHED_FIFO
-  engine kthreads
-- [Low] crypto: ti: dthev2: spurious CRYPTO_ALG_OPTIONAL_KEY on unkeyed
-  SHA-2 algs
+- [High] crypto: ti: HMAC key preprocess timeout clobbers aliased key
+  before fallback
+- [Medium] crypto: ti: unnecessary synchronous engine round-trip in
+  dthe_hmac_setkey()
+- [Medium] crypto: ti: unchecked 32-bit digestcnt wraparound on >=3D 4 GiB
+  hash/HMAC inputs
+- [Medium] crypto: ti: missing SYSCONFIG setup in
+  dthe_hmac_run_key_preprocess()
 --
 
-commit 114a10ac679742bd6b521e9f3aec91e9406695f5
+commit 4ec372e68a21e24f2a8b0d6b5d5729e1692ea3c5
 Author: T Pratham <t-pratham@ti.com>
 
-crypto: ti - Add support for SHA224/256/384/512 in DTHEv2 driver
+crypto: ti - Add support for HMAC in DTHEv2 driver
 
-This commit adds SHA224, SHA256, SHA384, and SHA512 hashing engine support
-to the TI DTHEv2 crypto driver, splitting the crypto engine into separate
-AES and hash engine instances.
+This commit adds HMAC-SHA224/256/384/512 support to the TI DTHEv2 hashing
+engine driver, including hardware and software key preprocessing, state
+export/import handling, and algorithm registration.
 
 > diff --git a/drivers/crypto/ti/dthev2-hash.c b/drivers/crypto/ti/dthev2-h=
 ash.c
-> new file mode 100644
-> index 0000000000000..bc5931de55378
-> --- /dev/null
+> index bc5931de55378..12cfebf251628 100644
+> --- a/drivers/crypto/ti/dthev2-hash.c
 > +++ b/drivers/crypto/ti/dthev2-hash.c
-> @@ -0,0 +1,780 @@
 
 [ ... ]
 
-> +	/* Poll output ready status register */
-> +	if (!ret)
-> +		ret =3D readl_relaxed_poll_timeout(sha_base_reg + DTHE_P_HASH_IRQSTATU=
-S, _status,
-> +						 (_status & DTHE_HASH_IRQSTATUS_OP_READY),
-> +						 0, DTHE_POLL_TIMEOUT_INTERVAL);
+> @@ -349,6 +375,47 @@ static int dthe_hash_run_dma(struct ahash_request *r=
+eq, struct scatterlist *src,
+>  	return ret;
+>  }
+> =20
+> +static int dthe_hmac_run_key_preprocess(struct crypto_ahash *tfm, struct=
+ dthe_hash_req_ctx *rctx)
+> +{
+> +	struct dthe_data *dev_data =3D rctx->dev_data;
+> +	struct dthe_hash_tfm_ctx *ctx =3D crypto_ahash_ctx(tfm);
+> +	u32 hash_mode =3D ctx->hash_mode | DTHE_HASH_MODE_HMAC_KEY_PROCESSING;
+> +	void __iomem *sha_base_reg =3D dev_data->regs + DTHE_P_HASH_BASE;
+> +	u32 _status;
+> +	int ret;
+> +
+> +	for (int i =3D 0; i < (ctx->keylen / 2) / sizeof(u32); ++i)
+> +		writel_relaxed(ctx->key[i], sha_base_reg +
+> +			       DTHE_P_HASH512_ODIGEST_A +
+> +			       (DTHE_REG_SIZE * i));
+> +	for (int i =3D 0; i < (ctx->keylen / 2) / sizeof(u32); ++i)
+> +		writel_relaxed(ctx->key[i + (ctx->keylen / 2) / sizeof(u32)],
+> +			       sha_base_reg +
+> +			       DTHE_P_HASH512_IDIGEST_A +
+> +			       (DTHE_REG_SIZE * i));
+> +	writel_relaxed(hash_mode, sha_base_reg + DTHE_P_HASH512_MODE);
+> +	writel_relaxed(0, sha_base_reg + DTHE_P_HASH512_LENGTH);
+> +
+> +	ret =3D readl_relaxed_poll_timeout(sha_base_reg + DTHE_P_HASH_IRQSTATUS=
+, _status,
+> +					 (_status & DTHE_HASH_IRQSTATUS_OP_READY),
+> +					 0, DTHE_POLL_TIMEOUT_INTERVAL);
 
 [Severity: Medium]
-Should this poll pass a non-zero sleep_us instead of busy-waiting for up to
-10 ms inside a SCHED_FIFO kthread?
+Should dthe_hmac_run_key_preprocess() configure DTHE_P_HASH_SYSCONFIG and
+DTHE_P_HASH_IRQENABLE before triggering key preprocessing and polling
+DTHE_P_HASH_IRQSTATUS?
 
-Both hash_engine and aes_engine are created with crypto_engine_alloc_init(d=
-ev,
-1), so dthe_hash_run_dma() and dthe_aead_read_tag() run at SCHED_FIFO
-priority.  With DTHE_POLL_TIMEOUT_INTERVAL set to 10 * USEC_PER_MSEC and
-sleep_us =3D 0, a slow or stalled operation (or an AEAD DMA timeout, where
-dthe_aead_run() still calls dthe_aead_read_tag()) spins on the CPU for up to
-10 ms, starving normal tasks, workqueues, and ksoftirqd.
+dthe_probe() never initializes those registers, so an HMAC setkey() before
+any DMA hash leaves them at reset defaults.  After a DMA hash,
+dthe_hash_run_dma() leaves DTHE_HASH_SYSCONFIG_DMA_EN set during this
+register-only operation.  By contrast, the sibling EIP-57 driver in
+drivers/crypto/omap-sham.c (omap_sham_write_ctrl_omap4()) explicitly
+configures SHA_REG_IRQENA and clears DMA_EN for non-DMA operations.
 
-Since readl_relaxed_poll_timeout() reads the register before sleeping, a
-small non-zero sleep_us such as 10 us avoids extra latency when the status
-bit is already set while preventing multi-millisecond real-time spins.
-
-[ ... ]
-
+> +
+> +	for (int i =3D 0; i < ctx->idigest_size / sizeof(u32); ++i)
+> +		ctx->istate[i] =3D readl_relaxed(sha_base_reg +
+> +					       DTHE_P_HASH512_IDIGEST_A +
+> +					       (DTHE_REG_SIZE * i));
+> +
+> +	for (int i =3D 0; i < ctx->idigest_size / sizeof(u32); ++i)
+> +		ctx->ostate[i] =3D readl_relaxed(sha_base_reg +
+> +					       DTHE_P_HASH512_ODIGEST_A +
+> +					       (DTHE_REG_SIZE * i));
+> +
+> +	/* Need to read this to trigger completion */
 > +	rctx->digestcnt =3D readl_relaxed(sha_base_reg + DTHE_P_HASH512_DIGEST_=
 COUNT);
-> +	dthe_hash_flag_set(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL);
+> +
+> +	return ret;
+> +}
 
 [Severity: High]
-Can streaming 4 GiB or more silently overflow rctx->digestcnt and return a
-corrupted digest?
+Does a timeout in readl_relaxed_poll_timeout() clobber ctx->key before the
+software fallback runs?
 
-DTHE_P_HASH512_DIGEST_COUNT and rctx->digestcnt are 32-bit byte counters,
-which dthe_hash_import() already enforces with a U32_MAX check.  Neither
-dthe_hash_run() nor dthe_hash_run_dma() checks whether
-(u64)rctx->digestcnt + len_to_process exceeds U32_MAX, so a streamed message
-of 4 GiB or larger wraps the hardware counter modulo 2^32 and finalizes with
-the wrong length padding while returning 0.
+In struct dthe_hash_tfm_ctx, ctx->istate and ctx->ostate share a union with
+ctx->key.  Because these loops write into ctx->istate and ctx->ostate even
+when ret is -ETIMEDOUT, dthe_hmac_setkey() then calls
+dthe_hmac_preparekey_sw(ctx) on corrupted key bytes and returns 0.
 
-If a state exported at an exact 4 GiB boundary wraps to 0, dthe_hash_import=
-()
-also takes the early return for bytecnt =3D=3D 0 and silently resets the ha=
-sh to
-its initial state without restoring rctx->idigest.
+Subsequent hardware HMAC operations will silently compute invalid tags and
+disagree with crypto_ahash_fb(tfm), which received the original key.  On
+error, the registers should be drained into a scratch variable instead of
+overwriting ctx->istate and ctx->ostate (or key should not alias them).
 
 [ ... ]
 
-> +	src =3D kzalloc_objs(*src, src_nents, GFP_KERNEL);
-> +	if (!src) {
-> +		ret =3D -ENOMEM;
-> +		goto hash_buf_all;
+> @@ -552,14 +627,20 @@ static int dthe_hash_import(struct ahash_request *r=
+eq, const void *in)
+>  		return -EOVERFLOW;
+>  	if (bytecnt > U32_MAX)
+>  		return -EOVERFLOW;
+> -	if (bytecnt % bs)
+> +	if (bytecnt < freshcnt || bytecnt % bs)
+>  		return -EINVAL;
+> =20
+>  	rctx->flags =3D 0;
+>  	rctx->digestcnt =3D bytecnt;
+> =20
+> -	if (bytecnt =3D=3D 0)
+> +	if (bytecnt =3D=3D freshcnt) {
+> +		if (ctx->keylen > 0) {
+> +			dthe_hash_state_from_sw(ctx, in, rctx->idigest);
+> +			if (memcmp(rctx->idigest, ctx->istate, ctx->idigest_size))
+> +				return -EINVAL;
+> +		}
+>  		return 0;
 > +	}
-> +
-> +	sg_init_table(src, src_nents);
+> =20
+>  	dthe_hash_state_from_sw(ctx, in, rctx->idigest);
+>  	dthe_hash_flag_set(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL);
+> @@ -569,10 +650,12 @@ static int dthe_hash_init(struct ahash_request *req)
+>  {
+> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+>  	struct dthe_hash_req_ctx *rctx =3D ahash_request_ctx_dma(req);
+> +	struct dthe_hash_tfm_ctx *ctx =3D crypto_ahash_ctx(tfm);
+> =20
+>  	rctx->flags =3D 0;
+> -	rctx->digestcnt =3D 0;
+> +	rctx->digestcnt =3D (ctx->keylen > 0) ? crypto_ahash_blocksize(tfm) : 0;
+> =20
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Can large multi-page scatterlists trigger costly high-order GFP_KERNEL
-allocations here, and does sg_init_table() redundantly zero the array a
-second time?
+Can streaming 4 GiB (or 4 GiB minus blocksize for HMAC) silently wrap the
+32-bit rctx->digestcnt?
 
-For non-contiguous requests larger than 4 MB (over 1024 4 KB pages),
-kzalloc_objs() requests a high-order contiguous allocation inside the
-SCHED_FIFO hash_engine kthread, which can stall all queued hash requests in
-direct reclaim/compaction and fail with -ENOMEM under fragmentation since
-dthe_hash_run() has no software fallback.  Switching to sg_alloc_table() and
-sg_free_table() avoids both the contiguous allocation and the double-zeroin=
-g,
-as dthe_copy_sg() and k3-udma already walk chained scatterlists with
-sg_next() and for_each_sg().
+dthe_hash_import() rejects bytecnt > U32_MAX with -EOVERFLOW, but none of
+dthe_hash_update(), dthe_hash_final(), dthe_hash_run(), or
+dthe_hash_run_dma() check whether (u64)rctx->digestcnt + len_to_process
+exceeds U32_MAX.
 
-[ ... ]
-
-> +				.cra_flags	 =3D CRYPTO_ALG_TYPE_AHASH |
-> +						   CRYPTO_ALG_ASYNC |
-> +						   CRYPTO_ALG_OPTIONAL_KEY |
-> +						   CRYPTO_ALG_KERN_DRIVER_ONLY |
-> +						   CRYPTO_ALG_ALLOCATES_MEMORY |
-> +						   CRYPTO_AHASH_ALG_BLOCK_ONLY,
-
-[Severity: Low]
-Why is CRYPTO_ALG_OPTIONAL_KEY set on the four unkeyed SHA-2 entries in
-hash_algs[] when none of them define a .setkey callback?
-
-CRYPTO_ALG_OPTIONAL_KEY is only for algorithms that provide a ->setkey()
-method with a default key; setting it here exposes a bogus flag to userspace
-via crypto_report_one() and would fail registration if ahash_prepare_alg()
-adds a consistency check.
+When DTHE_P_HASH512_DIGEST_COUNT wraps modulo 2^32, finalization computes
+padding with the wrapped length and silently returns a wrong digest or
+HMAC tag, and re-importing an HMAC state that wrapped to 0 fails in
+dthe_hash_import() with -EINVAL.
 
 [ ... ]
 
-> +int dthe_register_hash_algs(void)
+> +static int dthe_hmac_setkey(struct crypto_ahash *tfm, const u8 *key,
+> +			    unsigned int keylen)
 > +{
-> +	return crypto_engine_register_ahashes(hash_algs, ARRAY_SIZE(hash_algs));
-> +}
+> +	struct dthe_hash_tfm_ctx *ctx =3D crypto_ahash_ctx(tfm);
+> +	u8 *k =3D (u8 *)ctx->key;
+> +	unsigned int max_keysize;
 > +
-> +void dthe_unregister_hash_algs(void)
-> +{
-> +	crypto_engine_unregister_ahashes(hash_algs, ARRAY_SIZE(hash_algs));
+> +	memzero_explicit(ctx->key, sizeof(ctx->key));
+> +	ctx->keylen =3D 0;
+> +
+> +	switch (ctx->hash_mode) {
+> +	case DTHE_HASH_SHA512:
+> +	case DTHE_HASH_SHA384:
+> +		max_keysize =3D DTHE_HMAC_SHA512_MAX_KEYSIZE;
+> +		break;
+> +	case DTHE_HASH_SHA256:
+> +	case DTHE_HASH_SHA224:
+> +		max_keysize =3D DTHE_HMAC_SHA256_MAX_KEYSIZE;
+> +		break;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (keylen <=3D max_keysize)
+> +		memcpy(k, key, keylen);
+> +	else if (ctx->hash_mode =3D=3D DTHE_HASH_SHA512)
+> +		sha512(key, keylen, k);
+> +	else if (ctx->hash_mode =3D=3D DTHE_HASH_SHA384)
+> +		sha384(key, keylen, k);
+> +	else if (ctx->hash_mode =3D=3D DTHE_HASH_SHA256)
+> +		sha256(key, keylen, k);
+> +	else
+> +		sha224(key, keylen, k);
+> +
+> +	ctx->keylen =3D max_keysize;
+> +
+> +	if (dthe_hmac_preparekey_hw(tfm))
+> +		dthe_hmac_preparekey_sw(ctx);
+> +
+> +	return 0;
 > +}
 
-[Severity: High]
-Does re-registering the static hash_algs[] array inflate statesize and
-cra_reqsize on every unbind/rebind?
+[Severity: Medium]
+Is the synchronous hardware round-trip in dthe_hmac_preparekey_hw() needed
+here when dthe_hmac_preparekey_sw() already exists?
 
-Because hash_algs[] sets CRYPTO_AHASH_ALG_BLOCK_ONLY, ahash_prepare_alg()
-adds cra_blocksize + 1 to both fields in place on every registration, and
-crypto_unregister_ahash() does not undo it:
+Every HMAC setkey() allocates a dummy request, contends on
+dthe_dev_list.lock and hash_engine->queue_lock, blocks behind queued bulk
+DMA hash requests on the single hash_engine kthread, and busy-polls
+DTHE_P_HASH_IRQSTATUS for up to 10 ms just to compute two SHA blocks.
+Because the HMAC algorithms set CRYPTO_ALG_NEED_FALLBACK,
+crypto_ahash_setkey() unconditionally prepares the key in software on
+crypto_ahash_fb(tfm) right afterward anyway.
 
-crypto/ahash.c:ahash_prepare_alg() {
-	...
-	if (base->cra_flags & CRYPTO_AHASH_ALG_BLOCK_ONLY) {
-		...
-		base->cra_reqsize +=3D base->cra_blocksize + 1;
-		alg->halg.statesize +=3D base->cra_blocksize + 1;
-	...
-}
-
-After a single sysfs unbind/rebind (or probe retry after
-dthe_register_aes_algs() fails), sha512-dthev2 statesize grows from 209 to
-338, so crypto_ahash_export() copies the partial block to offsets 209..337
-while dthe_hash_export() only writes offsets 0..79.  That leaves 129 bytes
-of uninitialized stack memory in ahash_do_req_chain()'s state buffer to be
-imported and hashed into the fallback digest, and a third rebind pushes
-statesize past HASH_MAX_STATESIZE (345) and breaks ahash_do_req_chain() with
--ENOSYS.
-
-Probing a second DTHEv2 instance while one is bound also calls
-dthe_register_algs() unconditionally, which mutates the live hash_algs[] and
-runs INIT_LIST_HEAD(&alg->cra_users) in __crypto_register_alg() on the
-already-registered algorithm before returning -EEXIST.
+Calling dthe_hmac_preparekey_sw() directly with the caller's key and
+keylen (since hmac_sha*_preparekey() already hashes oversized keys) would
+avoid the contention and latency while removing dthe_hmac_preparekey_hw(),
+dthe_hmac_run_key_preprocess(), and the ctx->key union.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204164236.4891=
-12-1-t-pratham@ti.com?part=3D1
+12-1-t-pratham@ti.com?part=3D2
