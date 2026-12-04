@@ -1,103 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796384191;
-	b=H0Ktqonx1jmGN9r4RXPkrTCLmu2NdHVcQ6SIGD24n9V2BhUTdaKbE1H+uMLBflZfhLVq
-	 7FpE4PSDL+eFDvt3gRw8zLLge9TjwVAccxeK2WxnvzOUzTgJElEfsT3WlikVeXc781vSI
-	 Byq8zdqVtfVVwV+vw5GAmrpR56pRvNog0TpTC4IcXcIEZ2B9kBCvlAU1Lsl8BqQ8NdFL4
-	 DvPndofScNbnyGWjFqXWDVZPwzuYIUsXLUn5zoULpG8VL4mgIvR+yTDlGdvzvP6ZOJE05
-	 W4gcf7i7wGboCNSxrztig+3wMxsF0fRAKgD/BM5XXubAC9gikP67id2Ddm5RvpXxH5Q==
+	t=1796385277;
+	b=laj6BtRr7Ie+tZv19n1ilIezMqis1dZBZTqZ3ZRTgdCSG+EmmVqlavsRJgu5oc7iBNyI
+	 BimffpkvgrDTth9BKrO3/+ashqx4BGtTvUwBw/+VKtm0tPnlY8+c95a6w+wRjUFRiOS6a
+	 emg3IMQNu73jhCieXQTvNYxSpg4ib9t93OB6wB/HoHAP3/VsejtsD3nLhPRUx9YhAXufW
+	 hVx+2kLKvCgP7cgODEZN9GdG+YIPMhpDnLHg1tgL+kEDoWDQONjcdLQvh8DNwLoErcQN+
+	 vfvEeGjID0QTMZifpGI6F2QeAqHUSA9sAQ4fo37nE+kyDJtarGFbl3EDZW4uHFWsvfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796384191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=xkIu1PdliN+vv4AclyDoMhyjeNDKC9JR6qQT+op9LaY=;
-	b=rEGdyHwb0Tzs1VspF+uqm4IJ/REncPtA1pnyTyC9n/Uy7V7OE6H7Ms1rUbpFz2+odOkz
-	 QgI4r0DhjuIctDqWCLj6t7g+1hr6Sg0oNtYO5BJQaWDcacamAgWoxqK4aLUYKRjOXg1L5
-	 7FPAEiaikDfAvcOD83cH9qjZ4luhrjtlXwSeGPs1YICjEoTPMeu/OOjZMBgi2A9kJpLD+
-	 nu3Sh7Nd3UozFUBC/oww2y7pSa+zjwBmJ6znjtredsdrn4abaCQweN+jmDHYDsMayTIuR
-	 JJzow0EluWwREzcges4+ZyEW1KCrktnmV43/zZffJJoirj6BL091efHZ4ZSruJGq2pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796385277;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	b=eF/jwJ5UrU/jHWRe4qPa5YMTMrl6kpSdyfBP3+AQZ+F05Lz9ygKS9nuC36DLlgKsOe6G
+	 ucItJ8rfQ5zAB6IT/UIEVwQRgGjTF4vQN+zAbvQVn8MfYdoJPUa9W7iBZY2J9oPIU7KA+
+	 proJoGKc/n6fD5erRBYmT5Cfxeg8yQQgltx1znlHtrWnfxwQVw9FBzXHZ4dDTXLYpZyCC
+	 LfuYRZ9LCyv0Xje3v86xN8FMnbZTPdZyu5nN9OBBZFXUYNn3iwvzon+6s6BaykmM3p67k
+	 HlM+OHj9EOpSA5N5VIP3nWdEojLBYWGwLiT7Ki2bl6Av90GE14n4CTHmTOd4aPyo3iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BOKNfR7W;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fx3VvDc/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03ECA606A330
-	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 11:36:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03ECA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC49606A322;
+	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BOKNfR7W
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a357b1c649so469396f8f.3
-        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 03:36:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796384188; x=1796988988; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xkIu1PdliN+vv4AclyDoMhyjeNDKC9JR6qQT+op9LaY=;
-        b=BOKNfR7WgMqacekyvxmqUP5u33w4zbgi/AeaqcmtxycUKMhRnU3Fn+WGSNrg03GeVu
-         B/yYDyUU53EMbNcKg/AkzBmcKr61dxalxbpqwISXIUs7aJ4PNZtf7hIDtzSKqRjGrkYB
-         RERwEeGuPhjnTA66epi5leETETXXeMl4CjrJL9I5qmlydTHeM+UzYUKVzlfgMaSFy3u5
-         qv6PAuAh0H1qv5Q4prwkr/lScI68YUg92TpwQmwKSWAeVBpqtJjaLP9CojUKY8KRLbRz
-         4oPbabORTAiJw7HBHhyAcQyxRkWAF4yaegugvlhEUTjjlpXysaGeoWymf90FbStxL8my
-         Sp3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796384188; x=1796988988;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xkIu1PdliN+vv4AclyDoMhyjeNDKC9JR6qQT+op9LaY=;
-        b=EX71UjP2HkEUUPR4pHsecUIUCWamjPcZFE986mC0k03l0fbp0pcV80a+ld3ZsHKMcN
-         oDUmQ9iPwFYBqyBdqG42KKlYA6wlb2TRjqdwno8BmzqA9YY2vRHxLTG2RXWsZ7q0rrZS
-         BDhB4CzknugWTmrAa126yKyGrHnRJj+2d94bGvqRlSTr6rOrq0UxsyIJxFq6ld/FGUQR
-         HaDPRR5ivdf5ExHBKNCZ512dkCRkLFy2MKkJXXU6J67pQFAARmBVekkz3ko8QsHkTl+r
-         dor3hUPtatncKNrPPSZw8iMHghnLPBRwEKNR7FqZYatIYI34GjTVb9jLJVtLIldPqxQ2
-         OHWw==
-X-Forwarded-Encrypted: i=1; AL+hErGWmEVwXhfx5PftjuHNoYdX8Jj0sHQsYhfw20OtOnOKd8PqYvGVvuI495hl3X2XcvdVVsFY/WJXIim/r0k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IB8/aIP9iP5I9xmNDIvmK7nQhNyn3Fg9SIPcWPY972iB3Axc2
-	fqnQbJWnjD/ZJUqwwtvkowPKMHhxoHCn5J7W9BtNL4x6LgxC8GzR5XtCwF5ecFAe26M=
-X-Gm-Gg: AZFdTZfanWMCX+EtMNYvUgG/fWpq7I8qMw9WXVy/L5eTz7v91EYwT9G6iEO/ximDGwX
-	D/msSDDf8t8nzWgUSngEwlckZcPu9wRVVRQG3wfjfTIhzKbjDueMj7HrD23Slezk2GfR29kWOEz
-	t/rFvqnOe8iG0D3q4iOpGvJXjxu92AlNJi8aaJlB6I1d3PWGIOtiR0SqG2OnYH0NOc1ubAxEod3
-	umuOj7v1XITiEj2f9hFI4lRLziNSw8B+6XwtR4Ahq0zuUfVBdo1UZEDDWfskm98BeEY8T5CV5P1
-	IAf64o5JG1oxn6aGIimzt9t0wfzyj3ih+GRyzg8ONd0NKHjD4PhNZkf138qQlXDeVdffh1FluFe
-	60xBEPQZzJWJZFrQvgqVupJNjkzQkeRT508YPIsUFCo9Et0RpkhcQMwZr08n719BFS7J0Ml2+pM
-	nJx+2QO5hw6OLqY0Gl+aArsI8H5UK1L9JJF2HsBQ4LHGTo61atuBda6F9dEZQYxAGIA/BO/X1pE
-	QtTslP73qZGEqMJBTMRvvy2sH4dt6BwDv7SRCEHb5KOTNQQ2nxWG1vT16gnQqHIEdzinFEtzY6s
-	2+rszGUeAk+8+9ehYg==
-X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr3498312f8f.33.1796384188350;
-        Fri, 04 Dec 2026 03:36:28 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0f6sm3827752f8f.31.2026.12.04.03.36.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:36:27 -0800 (PST)
-Date: Fri, 4 Dec 2026 14:36:24 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Joy Latten <latten@austin.ibm.com>,
-	David Howells <dhowells@redhat.com>,
-	Robbie Harwood <rharwood@redhat.com>,
-	Vivek Goyal <vgoyal@redhat.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-crypto@vger.kernel.org, keyrings@vger.kernel.org
-Subject: Re: [PATCH 4/4] crypto: asymmetric_keys - Print the correct offset
- in a debug message
-Message-ID: <axKluHb6KbEVHZre@stanley.mountain>
-References: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
- <20261204-crypto_trivial-v1-4-9e0865f6d9ff@pereq.eu>
- <sashiko-outbox-249439@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx3VvDc/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F5D1F000C2;
+	Fri,  4 Dec 2026 11:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796385277;
+	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fx3VvDc/8zeDqVepmWs0WsPUx/J5Qnmqxz2+Wb4h8klHLnGFpSZ0v++G7N5EzCNoB
+	 dL1bpBN23QhDUtmsdUqkB9hRKU1Ku1OAWeeJXC8AhASSkRTl9RRxxLq0dU2pck70my
+	 0zOaiK7MXWEAHeVooMCFl11zmo4M7SomWfsZizwPAyGyCp/Mq1XhJyAF8/yeodRNp7
+	 N3LCmSs3IEDXXHyzVYMBJXwBoQlJ4DiFOd7oZhaOOw4EsPAlpEaGEYZCBC8EiCTWgZ
+	 JiLBpvkSQs5AHJO7P7yMfZVOf8k2Y7fEQAPNWWvfRiNPC/m7bq93lUXL8UP6UxdwvN
+	 +jFs5sbWNffYA==
+Subject:
+ Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
+From: netdev-bot+sashiko@kernel.org
+To: herbert@gondor.apana.org.au
+Cc: urezki@gmail.com, netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ torvalds@linux-foundation.org, liam@infradead.org, dave@stgolabs.net,
+ mhocko@suse.com, bhe@redhat.com, glider@google.com, ryabinin.a.a@gmail.com,
+ elver@google.com, mhocko@kernel.org, linux-crypto@vger.kernel.org,
+ akpm@linux-foundation.org, tgraf@suug.ch, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org, ljs@kernel.org,
+ mason@kernel.org, aliceryhl@google.com, andrewjballance@gmail.com,
+ stable@vger.kernel.org, david@kernel.org, jordan@jrife.io,
+ martin.lau@kernel.org, kuba@kernel.org
+Date: Fri, 04 Dec 2026 11:54:35 +0000
+Message-ID: <179638527524.3146.15958336218339553970@kernel.org>
+In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+References: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -107,55 +69,115 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-249439@kernel.org>
 
-On Fri, Dec 04, 2026 at 08:52:20AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] crypto: off-by-hdrlen debug offset in pkcs7_extract_cert()
-> --
-> 
-> commit f0faf0419a12880593a89a85374f99bb1edc3463
-> Author: Dan Carpenter <dan@pereq.eu>
-> 
-> crypto: asymmetric_keys - Print the correct offset in a debug message
-> 
-> This commit updates a pr_debug() call in pkcs7_extract_cert() to compute
-> the logged offset from value instead of ctx.
-> 
-> > diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
-> > index 7f00e45a33cf6..c5dd638a50fe4 100644
-> > --- a/crypto/asymmetric_keys/pkcs7_parser.c
-> > +++ b/crypto/asymmetric_keys/pkcs7_parser.c
-> > @@ -445,7 +445,7 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
-> >  
-> >  	if (tag != ((ASN1_UNIV << 6) | ASN1_CONS_BIT | ASN1_SEQ)) {
-> >  		pr_debug("Cert began with tag %02x at %lu\n",
-> > -			 tag, (unsigned long)ctx - ctx->data);
-> > +			 tag, (unsigned long)value - ctx->data);
-> >  		return -EBADMSG;
-> >  	}
-> 
-> [Severity: Low]
-> Should this subtract hdrlen from value when computing the offset?
-> 
-> asn1_ber_decoder() advances past the tag and length header before invoking
-> the action, so value points to the payload rather than the tag byte, as
-> shown right below where value is adjusted by hdrlen for x509_cert_parse().
-> The debug message therefore logs an offset hdrlen bytes past the tag.
-> 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Sashiko is correct.  It should be
-"(unsigned long)value - hdrlen - ctx->data".  I copy and pasted bad code.
-I'll fix the other code too:
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Old: PKCS7: Unknown OID: [39] 1.2.3.4
-     PKCS7: Cert began with tag 04 at 311626400
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-New: PKCS7: Unknown OID: [37] 1.2.3.4
-     PKCS7: Cert began with tag 04 at 57
+- [High] Incomplete fix: the TCP BPF iterator keeps the same
+  kvmalloc(GFP_NOWAIT)-under-BH-spinlock deadlock that this patch…
 
-regards,
-dan carpenter
+--
+
+bpf: udp: Do not call kvmalloc while holding BH spin lock
+
+With this patch, bpf_iter_udp_realloc_batch() uses kmalloc instead of
+kvmalloc when it is called with GFP_NOWAIT. That call happens while the
+UDP bucket lock is held with BH disabled. The vmalloc fallback in kvmalloc
+takes plain spinlocks, so it can deadlock against softirq users of the
+same bucket lock.
+
+> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+> index d784faf939c3b..613ea92e95b18 100644
+> --- a/net/ipv4/udp.c
+> +++ b/net/ipv4/udp.c
+> @@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
+>  {
+>  	union bpf_udp_iter_batch_item *new_batch;
+>  
+> -	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+> -				  flags | __GFP_NOWARN);
+> +	if (flags != GFP_NOWAIT)
+> +		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+> +					  flags | __GFP_NOWARN);
+> +	else
+> +		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
+> +					 flags | __GFP_NOWARN);
+
+[Severity: High]
+Does the TCP BPF iterator need the same change? The TCP twin of this
+helper in net/ipv4/tcp_ipv4.c still calls kvmalloc unconditionally:
+
+net/ipv4/tcp_ipv4.c:bpf_iter_tcp_realloc_batch() {
+    ...
+	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
+				  flags | __GFP_NOWARN);
+    ...
+}
+
+bpf_iter_tcp_batch() calls it with GFP_NOWAIT while it still holds the
+bucket lock:
+
+net/ipv4/tcp_ipv4.c:bpf_iter_tcp_batch() {
+    ...
+	/* Batch size was still too small. Hold onto the lock while we try
+	 * again with a larger batch to make sure the current bucket's size
+	 * does not change in the meantime.
+	 */
+	err = bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT);
+    ...
+}
+
+For established and request sockets, that lock is the ehash bucket lock.
+It is taken with BH disabled, as bpf_iter_tcp_unlock_bucket() shows:
+
+	spin_unlock_bh(inet_ehash_lockp(hinfo, st->bucket));
+
+The softirq path takes the same ehash lock with a plain spin_lock(). One
+example is inet_ehash_insert(), which runs from tcp_v4_syn_recv_sock() and
+from request socket hashing.
+
+Suppose the batch is larger than PAGE_SIZE (more than 512 items) and the
+GFP_NOWAIT kmalloc fails. Then __kvmalloc_node_noprof() falls back to
+__vmalloc_node_range_noprof() with the same flags. vmalloc takes plain
+spinlocks such as free_vmap_area_lock without disabling BH.
+
+Could this deadlock the same way as the UDP case described in the commit
+message?
+
+CPU0
+  bpf_iter_tcp_batch()
+    spin_lock_bh(ehash bucket lock)
+    bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT)
+      kvmalloc -> __vmalloc_node_range_noprof()
+        spin_lock(&free_vmap_area_lock)      <- spins
+
+CPU1
+  holds free_vmap_area_lock with BH enabled
+  <irq, softirq runs on irq_exit>
+    tcp_v4_syn_recv_sock()
+      inet_ehash_insert()
+        spin_lock(same ehash bucket lock)    <- spins
+
+As far as I can tell, TCP is the only other caller under net/ that passes
+GFP_NOWAIT to a realloc_batch helper. The Fixes tag points at
+c6307674ed82, which made both iterators reach this path.
+
+Would it make sense to fix bpf_iter_tcp_realloc_batch() in the same patch?
+If not, could the commit message mention TCP, so that backports don't
+treat the regression as fully closed?
+
+> 	if (!new_batch)
+> 		return -ENOMEM;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aw6KwbtmeFFSf_MS%40gondor.apana.org.au
