@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385277;
-	b=laj6BtRr7Ie+tZv19n1ilIezMqis1dZBZTqZ3ZRTgdCSG+EmmVqlavsRJgu5oc7iBNyI
-	 BimffpkvgrDTth9BKrO3/+ashqx4BGtTvUwBw/+VKtm0tPnlY8+c95a6w+wRjUFRiOS6a
-	 emg3IMQNu73jhCieXQTvNYxSpg4ib9t93OB6wB/HoHAP3/VsejtsD3nLhPRUx9YhAXufW
-	 hVx+2kLKvCgP7cgODEZN9GdG+YIPMhpDnLHg1tgL+kEDoWDQONjcdLQvh8DNwLoErcQN+
-	 vfvEeGjID0QTMZifpGI6F2QeAqHUSA9sAQ4fo37nE+kyDJtarGFbl3EDZW4uHFWsvfw==
+	t=1796389904;
+	b=iMrezIF9FKY0yiXbsY3AI3Yf0xBIDb9NRT0pJ82J28fGW1yEUKfoIQ6bTTvopeeA/Cpf
+	 JAyu7QbgL/WqgHxv0yRNN5dEsCTp7wwG5mIZSJIhYljrpkDf3LWU4qNg7ZVYmQEztHkNx
+	 Uo6dth9III+TzJhYIttqDFlYeimFGkT7ZkKWjwYKphgOmQKWUjhvSdW8V3NCBDP8jePOI
+	 6/3nrn2KBlPS5QX/PdNtGREM+tNMVqbis7lXbHrFXl85uZJPJYxP9T+lW/0JUpjQ7kOEZ
+	 8o8eo+RnPZi8fBAy6VCOddMED3m8OKC+bstdSbgOjI8wlqWgt6jpSfHzep+eR9tYSZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385277;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
-	b=eF/jwJ5UrU/jHWRe4qPa5YMTMrl6kpSdyfBP3+AQZ+F05Lz9ygKS9nuC36DLlgKsOe6G
-	 ucItJ8rfQ5zAB6IT/UIEVwQRgGjTF4vQN+zAbvQVn8MfYdoJPUa9W7iBZY2J9oPIU7KA+
-	 proJoGKc/n6fD5erRBYmT5Cfxeg8yQQgltx1znlHtrWnfxwQVw9FBzXHZ4dDTXLYpZyCC
-	 LfuYRZ9LCyv0Xje3v86xN8FMnbZTPdZyu5nN9OBBZFXUYNn3iwvzon+6s6BaykmM3p67k
-	 HlM+OHj9EOpSA5N5VIP3nWdEojLBYWGwLiT7Ki2bl6Av90GE14n4CTHmTOd4aPyo3iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389904;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=7gHPu5vo2CEODchdOwGw6Ou2hx36YsV5pQApuJ1QikE=;
+	b=Wk0jGBPqv7OxRoPNoHKX4g9CF0WOpFwrp0CrJVTynRBxQg98/NxrnBiZQcAt/0LBBg6R
+	 +qFB5FDpr8EMqTD179+eL2Irh3YGwLpYc1xNGOFfs9QrWKdK3o9CBzxkk492NiLSYCL5X
+	 CvGvkHZZlo/4bBXB+T6FBZktw3c7+B4M4aCBY8uqBV9ion7ucFIv0ZPBYjdhEAEVSXDQ2
+	 xRtfrZNr85ek93ubvcWDdGSXls2xX3B7MDfCu88FYPPiJbrAJMGeDLSQiy+lnd9oaKt4A
+	 WHpn1Yt5/76JNVBnZAZZMON8H4vLR2G/KvQIzVcE3Q/pZuv6HrQws+UTsfoPV6Y0/+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fx3VvDc/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hexcode.au;
+	spf=pass smtp.mailfrom=hexcode.au;
+	dkim=pass header.d=hexcode.au header.i=@hexcode.au header.a=rsa-sha256 header.s=sig1 header.b=0oZgjH6x;
+	arc=none smtp.remote-ip=57.103.67.34
+Received: from outbound.pv.icloud.com (pv-2006b-snip4-1.eps.apple.com [57.103.67.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC49606A322;
-	Fri,  4 Dec 2026 11:54:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E425606A32D
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 13:11:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E425606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hexcode.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hexcode.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fx3VvDc/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8F5D1F000C2;
-	Fri,  4 Dec 2026 11:54:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796385277;
-	bh=nvxWEYPgo1pZ3qhhzxTOrISOWTDamUtyFgIQ/pmRtIY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fx3VvDc/8zeDqVepmWs0WsPUx/J5Qnmqxz2+Wb4h8klHLnGFpSZ0v++G7N5EzCNoB
-	 dL1bpBN23QhDUtmsdUqkB9hRKU1Ku1OAWeeJXC8AhASSkRTl9RRxxLq0dU2pck70my
-	 0zOaiK7MXWEAHeVooMCFl11zmo4M7SomWfsZizwPAyGyCp/Mq1XhJyAF8/yeodRNp7
-	 N3LCmSs3IEDXXHyzVYMBJXwBoQlJ4DiFOd7oZhaOOw4EsPAlpEaGEYZCBC8EiCTWgZ
-	 JiLBpvkSQs5AHJO7P7yMfZVOf8k2Y7fEQAPNWWvfRiNPC/m7bq93lUXL8UP6UxdwvN
-	 +jFs5sbWNffYA==
-Subject:
- Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin lock
-From: netdev-bot+sashiko@kernel.org
-To: herbert@gondor.apana.org.au
-Cc: urezki@gmail.com, netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
- torvalds@linux-foundation.org, liam@infradead.org, dave@stgolabs.net,
- mhocko@suse.com, bhe@redhat.com, glider@google.com, ryabinin.a.a@gmail.com,
- elver@google.com, mhocko@kernel.org, linux-crypto@vger.kernel.org,
- akpm@linux-foundation.org, tgraf@suug.ch, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org, ljs@kernel.org,
- mason@kernel.org, aliceryhl@google.com, andrewjballance@gmail.com,
- stable@vger.kernel.org, david@kernel.org, jordan@jrife.io,
- martin.lau@kernel.org, kuba@kernel.org
-Date: Fri, 04 Dec 2026 11:54:35 +0000
-Message-ID: <179638527524.3146.15958336218339553970@kernel.org>
-In-Reply-To: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
-References: <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=hexcode.au header.i=@hexcode.au header.a=rsa-sha256 header.s=sig1 header.b=0oZgjH6x
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-10-percent-1 (Postfix) with ESMTPS id CC7A81800398;
+	Fri, 04 Dec 2026 13:11:39 +0000 (UTC)
+X-ICL-RepId: 01a2412e-8d90-7d0d-9035-cf1cc99e832c
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hexcode.au; s=sig1; t=1796389902; x=1827925902; bh=7gHPu5vo2CEODchdOwGw6Ou2hx36YsV5pQApuJ1QikE=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=0oZgjH6xj8fpdb4tSqnMpzHLn1AYYKfrCTme6/VHmscIu89rdChsgq+sXa5CtcSObC3i23Re9A3kuMwCf0FiqI7LWqjrplTlsdHHGWBcCek7SQyvi6pUb6nFVqvVW6gZ8N9dYt9OnDD48DfbsSbTKAsqkG/j0FX1SFmea24mWThlhc9J8oGnVxwc1ZTg35ajJmKx3QAiY5ZMno0BkUPAzvYgkJUF8uTZYBasRw9pcnBbK89u07RgICGH1htNdyX++ZStmFKyYiSebut+6Ug+LqgP24j4E6cLjQc5px07NVEmfvpdaBVr3cyrtYHNFIlVz1S4pmNgr6tAypWDxaAdyg==
+mail-alias-created-date: 1784783801439
+Received: from Fedora.mymodem (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-10-percent-1 (Postfix) with ESMTPSA id EFE0C1802337;
+	Fri, 04 Dec 2026 13:11:36 +0000 (UTC)
+From: HexCodeYT <pawan@hexcode.au>
+To: ebiggers@kernel.org,
+	Jason@zx2c4.com,
+	ardb@kernel.org
+Cc: linux-crypto@vger.kernel.org
+Subject: [PATCH] lib/crypto: tests: Annotate POLYVAL test vectors with __nonstring
+Date: Sat,  5 Dec 2026 00:11:28 +1100
+Message-ID: <20261204131128.74519-1-pawan@hexcode.au>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,115 +62,94 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX7q3Nj+gezKPG
+ DK7BimkYV6m9bkUkMsqasHS4W2vuDslD5wUjyXcud6GqwyBNnuI7QCYtfd6NNRfV7UPKSLu9hy8
+ B7aJ2CqqKq73gmfzs4c8lyk+Gu0kAVCFgwpwMCvlhXvLui3/iy+fnikFh4rQpyQHeEzGvlpP9Ck
+ QoPMSou5CWe7D0uf+dktmrwhXYqFqIhKs/ihZgMSyzAMa/dfOantmwhxU+Y8M2AeW+dsZ6zoitA
+ LOpA4WSVMVhEf35aKu9enezFa1TDWeCfsg2aWiJSMYgemGKVWhm4r98UsIkSLuxFLOwlkPQSAvC
+ CdySj8vcv/7v68AealrDofezMV81lqOWaREXNmQiS1elZn4bWNizvMvOxNa+s4=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA1MiBTYWx0ZWRfX5g5Odz65wpOY
+ CvE1VZo/lVd4edD5SyEzmzkqJEn57PjK4HYIxjZKbQjXowe0oqKo6H9kZFHrJtWgbBNoFrdUYr6
+ IoBifQFXOe7Uqy9neUFCfVTjp3P88iM=
+X-Proofpoint-GUID: 1MFy7MVhT3rAmSSR7zqpxljUUnFQAu5p
+X-Authority-Info-Out: v=2.4 cv=LKzz05W9 c=1 sm=1 tr=0 ts=6b12bc0c
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=51JdnUhQRHFq8RItG6ly:22 a=WPebEea6oYzwWx9jdHmQ:22 a=NEAV23lmAAAA:8
+ a=-mkfWPZdWKhiYyMOF4sA:9
+X-Proofpoint-ORIG-GUID: 1MFy7MVhT3rAmSSR7zqpxljUUnFQAu5p
+X-JNJ: AAAAAAABCbCZunEdHX1X/iffEw6J8NqPOPVlm+Aeddasc3vGjuyC4JH8hbQB1uSrLVPaTL
+ 5rjrAA77oHFv0HuXw5NsqKfI2O9kAL2UX4ggzSDS8qGDv9eeeQGNCa95p5oAM4FhUZkPTO
+ ucZ2xJUlsyuYF4lZs3aXtlrbV2oLx/ZFFg2Yl0PqB6sYy4Pw5/gC1w5c6KFIkuZboYj7aD
+ F2gVnGfT8uwy+qjvRdecslMJXDb27Z8nCBQhcfTTZmsxOfxucLQuSh4G4JNPCYmGrsmHbr
+ hW8vFY3FDmz2JcPCqqO1IbEU3ruC1CWTqr/s9NqZRUAQ/Z9KveeB8uA3J5g7mweho3AIaA
+ 06o7dnpV7iObUaWz9op59az8VbAIi4V8mTeUZ49nzzNSZmqea+QjtebhPKs/u2gUK/QQsf
+ TVbGu0XM6nO6uxCMVlKRnz3M4s+l5WZeQq2ew0lsKSXijbGMgmVxlomgfq+YQ6dcjAql0b
+ QwIDvbGuLznu13q09dttQbEhtkV7wqtZs5z+rMc3s242xHpwaHnLATxAaU2ARWhRfSnQ94
+ XXVswkmfYv5hD/nj64E2+/PIpjNrDq8UmHcpx3QO+r8RiKn+xpVIHx55OMv9BVsKzbXDOH
+ ZCPYdvbQVPUGgfhKhlXWfOv1Uw68V61sbN4VpwEfsKciB5yakMuCuXQ20YP8pnpM8YeYIS
+ zHHMP9fJEpba0zuXQQATNNfJcshV1KVljVazTuGwsZHQAzA+mXCebuzOXunbkP2ckTS+In
+ Xq86B9kaK+N+m8fKXnyVsyxqxkofl6coHv/+HYq28sqcuWvbOobPt8IhLQGXqLiYGwgQjG
+ DMiXO55p+dBArSdh/X1CODvIIvyZREcYlHUiprmcpB6zSjJDauLY4HyG6Hcpoo8ffpS30M
+ soTb9/kWpbF47QRYzwfdkgxLVGRdgiGN6kHWHM+OwK0Lj8MhM9j04y8VmU4vvLLixh4Njc
+ b5JAGbmRhusdKBEwcLlj3bRQHpXZtrHX2/GPRfeC2lFidhsH4/3pn9XvyFUmtwbhooCjJ0
+ KCPy/8ViruTZhrG2Dqk2+5ycv3MXOkaWC7EMjgtDFxgX5KMPBsLjqrAYQbziTxggSb+Xdv
+ TgoZVFA4q9qU4UJI1zBa/+XRKQ7fJ636o4D1kkgWhJL7Cbxf1U1Abjqsghg5ZHTcgIhOh1
+ E9vGbwmwyTJyWcvR/yoaAUUiJcnOMkCeUPmYUrB2tGTZtyMUX93hnf7rygMxZaXbP4zNZB
+ fop1BevbCS3VuOA3obd7M1BN3sj35Up9gkVaJoKgRKOu7Fy+9RvM+cQ7d5Enooi1/MG65M
+ Y=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+The RFC8452 POLYVAL test vectors use fixed-size binary arrays that
+intentionally omit the terminating NUL byte.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+GCC emits three diagnostics when
+-Wunterminated-string-initialization is enabled because these
+arrays lack the nonstring attribute.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Annotate raw_key, data and expected_hash with __nonstring to
+eliminate these diagnostics without changing the array sizes or
+test vector contents.
 
-- [High] Incomplete fix: the TCP BPF iterator keeps the same
-  kvmalloc(GFP_NOWAIT)-under-BH-spinlock deadlock that this patch…
+Verified by compiling polyval_kunit.o on arm64 with GCC 16.2.1
+using -Werror=unterminated-string-initialization and with Clang
+22.1.8. KUnit runtime tests were not run.
 
---
+ChatGPT (GPT-6.2) assisted with the proposed annotations, test
+procedure and commit message. The contributor independently
+reviewed the changes and verified the compilation results.
 
-bpf: udp: Do not call kvmalloc while holding BH spin lock
+Closes: https://github.com/KSPP/linux/issues/381
+Signed-off-by: HexCodeYT <pawan@hexcode.au>
+---
+ lib/crypto/tests/polyval_kunit.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-With this patch, bpf_iter_udp_realloc_batch() uses kmalloc instead of
-kvmalloc when it is called with GFP_NOWAIT. That call happens while the
-UDP bucket lock is held with BH disabled. The vmalloc fallback in kvmalloc
-takes plain spinlocks, so it can deadlock against softirq users of the
-same bucket lock.
-
-> diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-> index d784faf939c3b..613ea92e95b18 100644
-> --- a/net/ipv4/udp.c
-> +++ b/net/ipv4/udp.c
-> @@ -3886,8 +3886,12 @@ static int bpf_iter_udp_realloc_batch(struct bpf_udp_iter_state *iter,
->  {
->  	union bpf_udp_iter_batch_item *new_batch;
->  
-> -	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-> -				  flags | __GFP_NOWARN);
-> +	if (flags != GFP_NOWAIT)
-> +		new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-> +					  flags | __GFP_NOWARN);
-> +	else
-> +		new_batch = kmalloc_objs(*new_batch, new_batch_sz,
-> +					 flags | __GFP_NOWARN);
-
-[Severity: High]
-Does the TCP BPF iterator need the same change? The TCP twin of this
-helper in net/ipv4/tcp_ipv4.c still calls kvmalloc unconditionally:
-
-net/ipv4/tcp_ipv4.c:bpf_iter_tcp_realloc_batch() {
-    ...
-	new_batch = kvmalloc_objs(*new_batch, new_batch_sz,
-				  flags | __GFP_NOWARN);
-    ...
-}
-
-bpf_iter_tcp_batch() calls it with GFP_NOWAIT while it still holds the
-bucket lock:
-
-net/ipv4/tcp_ipv4.c:bpf_iter_tcp_batch() {
-    ...
-	/* Batch size was still too small. Hold onto the lock while we try
-	 * again with a larger batch to make sure the current bucket's size
-	 * does not change in the meantime.
-	 */
-	err = bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT);
-    ...
-}
-
-For established and request sockets, that lock is the ehash bucket lock.
-It is taken with BH disabled, as bpf_iter_tcp_unlock_bucket() shows:
-
-	spin_unlock_bh(inet_ehash_lockp(hinfo, st->bucket));
-
-The softirq path takes the same ehash lock with a plain spin_lock(). One
-example is inet_ehash_insert(), which runs from tcp_v4_syn_recv_sock() and
-from request socket hashing.
-
-Suppose the batch is larger than PAGE_SIZE (more than 512 items) and the
-GFP_NOWAIT kmalloc fails. Then __kvmalloc_node_noprof() falls back to
-__vmalloc_node_range_noprof() with the same flags. vmalloc takes plain
-spinlocks such as free_vmap_area_lock without disabling BH.
-
-Could this deadlock the same way as the UDP case described in the commit
-message?
-
-CPU0
-  bpf_iter_tcp_batch()
-    spin_lock_bh(ehash bucket lock)
-    bpf_iter_tcp_realloc_batch(iter, expected, GFP_NOWAIT)
-      kvmalloc -> __vmalloc_node_range_noprof()
-        spin_lock(&free_vmap_area_lock)      <- spins
-
-CPU1
-  holds free_vmap_area_lock with BH enabled
-  <irq, softirq runs on irq_exit>
-    tcp_v4_syn_recv_sock()
-      inet_ehash_insert()
-        spin_lock(same ehash bucket lock)    <- spins
-
-As far as I can tell, TCP is the only other caller under net/ that passes
-GFP_NOWAIT to a realloc_batch helper. The Fixes tag points at
-c6307674ed82, which made both iterators reach this path.
-
-Would it make sense to fix bpf_iter_tcp_realloc_batch() in the same patch?
-If not, could the commit message mention TCP, so that backports don't
-treat the regression as fully closed?
-
-> 	if (!new_batch)
-> 		return -ENOMEM;
-
-[ ... ]
-
+diff --git a/lib/crypto/tests/polyval_kunit.c b/lib/crypto/tests/polyval_kunit.c
+index 2835929e8..54fbde732 100644
+--- a/lib/crypto/tests/polyval_kunit.c
++++ b/lib/crypto/tests/polyval_kunit.c
+@@ -38,17 +38,17 @@ static void polyval_withtestkey(const u8 *data, size_t len,
+  */
+ static void test_polyval_rfc8452_testvec(struct kunit *test)
+ {
+-	static const u8 raw_key[POLYVAL_BLOCK_SIZE] =
++	static const u8 raw_key[POLYVAL_BLOCK_SIZE] __nonstring =
+ 		"\x31\x07\x28\xd9\x91\x1f\x1f\x38"
+ 		"\x37\xb2\x43\x16\xc3\xfa\xb9\xa0";
+-	static const u8 data[48] =
++	static const u8 data[48] __nonstring =
+ 		"\x65\x78\x61\x6d\x70\x6c\x65\x00"
+ 		"\x00\x00\x00\x00\x00\x00\x00\x00"
+ 		"\x48\x65\x6c\x6c\x6f\x20\x77\x6f"
+ 		"\x72\x6c\x64\x00\x00\x00\x00\x00"
+ 		"\x38\x00\x00\x00\x00\x00\x00\x00"
+ 		"\x58\x00\x00\x00\x00\x00\x00\x00";
+-	static const u8 expected_hash[POLYVAL_BLOCK_SIZE] =
++	static const u8 expected_hash[POLYVAL_BLOCK_SIZE] __nonstring =
+ 		"\xad\x7f\xcf\x0b\x51\x69\x85\x16"
+ 		"\x62\x67\x2f\x3c\x5f\x95\x13\x8f";
+ 	u8 hash[POLYVAL_BLOCK_SIZE];
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aw6KwbtmeFFSf_MS%40gondor.apana.org.au
+2.56.1
+
