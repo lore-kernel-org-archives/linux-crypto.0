@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380303;
-	b=w5u/NBEp2+ZV/GGmmWNkzAINMQUSPl6WEB2IA08s/o9WAZvMuJgzWaTZpH2pKfeoeY7Q
-	 ZcFpwrxFgD2PjUzwAdFRdOkj7e/IXkdy8/4OTasAhEjx8q2xMN8SN953lsQowfQQR62Au
-	 5hL9hwbHnSi94efMBAxfDl7G7kuZ+KHQdOLKro7qr8XD09WlPzbVut7V7RsICp5NqGUnc
-	 cftP6EAd/GqZpzD4s9pBew8OFKir9y6LSPmAl3pIHwQw3LdK+4w3pSG5MV3vwou5Z3Pxt
-	 QLMj+z6gU456B0TPoP8L271LhmO1WoPxufhqtruiUm0tOkcVVZG9vU3Ok2tDLcGNx0g==
+	t=1796380324;
+	b=Y0hyqL8KBy905wcAvuXfE4Mwgbw3VVr7H9RHYtmK4QbYlY8EbEccNlH+iRWyDRif3Gpd
+	 v1/gBKQ3OaVBFa8A9CC6HscpTFK4BQ4zlwla8RwRuey2jd/S3VndbCFSB5kR29I2Hpm2r
+	 4lW1qpH62GpqDH+sZzPQGH1fd50uI71bLo9fMfgPwPDvZJ1qTjDD1FYHMKe2BNsrQN3ZO
+	 fVpabrRPURpoQlFP4EMpTQhYsoUT6jHcDWpSLxJ+PRALIrerzjyEfRl6PA5mVW7NK5gjT
+	 rEEGkS/cR0eehaZpLCe6Gr8NLqzmsuCqg8VPZ5SbO0MDoTAKVzyT0+QjH1rOnJGiNMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380303;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380324;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=SuqnoHLC60tE7ycqX4KxwOkXviQCHrcpCz7RIc2p7A8=;
-	b=Fnv3+xjPFLBmOPq3jkaXUUNufeVnLtX9YSvPRJWPwL8BBpv+ZIwERuaju2upJQ5ZgwG4
-	 os1pnLoI7ld1VXz9XNOirsxfVYqD/PCmqqZ7N/DantMDvNE3ZaEaf0snlxNTQO9w4QmB5
-	 W9zkoTfO09uGh5LT5WFzs0ZMED8xxTkNVGMFOsaVeiIxrrC2YoMzfWXN7Vc3UR/wnn0kn
-	 uH1L2EvRBJAk795CVkaK6TPFEy6FnZH0JxTyuuCj39XqE2Kh1xjgQtfYqXDCHtsnvlXcE
-	 qb12aHAHOR6nQd7m4NPvyrSwkpX7hqZfzc6kCtdIz9E5ASEr2GJV+Elcrhg99OUpmOQ==
+	bh=of6r0IkcjzMwNEuHPokMYw0u68miCFizvpnDykxINJQ=;
+	b=AGq4wuzbSoMjr4XGvCDC4d62Sie09wHTFdkH2pIIgHEBUXO7PcBOfxIvnRaU2VIHxt/E
+	 FHCXlzEktrqH7ygmhS3e7YsL9PrekCZZFsgIekxWLloDavQiyWOb9xVLkpErj1dng/0uZ
+	 qgg52SfDp8pcuyKV1K2+FyDdt8pbjNTLhVaRyhsYEe5Os33uc6M2Oby1/CdSwnavlo7nU
+	 hRCl6rOczwo9PSlKbaViStwiqHShDTXmyLdvBmL2Tckg1SZOyDUwXlhqQqT4V1FZcQAKi
+	 xsy32Bsdw9r3vB2Wqs7rLwID3hvb4FSaDIVl8MZHX3uw1hOPhi8wxkGfOmBCNiSDxng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=beagleboard.org;
 	spf=fail smtp.mailfrom=beagleboard.org;
-	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=Lq12HoZs;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=oXH8Gof7;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E8B606A338
-	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 10:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8E8B606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AA2606A330
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 10:32:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AA2606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=Lq12HoZs
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38431138772so1074214eec.1
-        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 02:31:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=oXH8Gof7
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387504e1934so827662eec.1
+        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 02:32:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=beagleboard.org; s=google; t=1796380302; x=1796985102; darn=vger.kernel.org;
+        d=beagleboard.org; s=google; t=1796380323; x=1796985123; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SuqnoHLC60tE7ycqX4KxwOkXviQCHrcpCz7RIc2p7A8=;
-        b=Lq12HoZsQUgVikpV9RyUhU3egXpUHYpNRLNPObkCMaNzLiK4Zbu9QhEYcQt1egXOJC
-         cgBnvoCSDz26yrs+3LMvfKaGV8FGJpNLfKsqzkplF7RD9lNaqHTc7HalCvNiTp8CJJaq
-         huPPETzABfjlVrYBxa1s8a0WGgTjY2WOj1QBriUMzy8iGZJf2dwVzMZ5rFBnhOklJ306
-         OXY6FKjIq4WC6PwVlC3+jOe0WwtFZHvkPRSCS3xv211McERn1sEm1FoQgrh1Op5Sk9Od
-         63jAGRVbSObpMzd0njulzzzpj8UIyXdLoSRKmePZFAwWaogRqCX9p/fMEf7dtiHR5zEq
-         yZTA==
+        bh=of6r0IkcjzMwNEuHPokMYw0u68miCFizvpnDykxINJQ=;
+        b=oXH8Gof7UPoHu5WH4lFcVzjb/3r1Ovf66sfwMGZ+MLbqQHmmM98bO+90rFtbkvkhr1
+         2vLuYyPmlXGN7YUe+P4a80Focw8Y7Zttq7B1kLkwyJGE9QNAPgqqN1L6aJefyXNfnEOW
+         kLTpqxJiW2uYkPMNgqnSSUH3p2JXkNffLZJNOi4h94gvQH9oIpTcx67xN/jaLWU+97JY
+         ZjUY2lKvc0mtwQZVjpBkODzCzxiTe3bAV0cVc+9gREQlrVQrBW95IcnzPldb3vnuSNwu
+         E7GVlA1Z2erf6aMTaOwYU1I0Mr3VPwcKOUBjoHWEePowxmfP3IBhGR0AmwEJGho3Kdiq
+         hBRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380302; x=1796985102;
+        d=1e100.net; s=20260707; t=1796380323; x=1796985123;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SuqnoHLC60tE7ycqX4KxwOkXviQCHrcpCz7RIc2p7A8=;
-        b=F76K23Rj5TpX3dT/DqD78GR1n/JKxhUGLn2NfyhtpVm5CHAi6st6VHQPhaJxnaRkyS
-         9Xu5U9BN10/Nd1spZXCkpRswpE0Sb6/IlHh39/fp2XeMETkrzAFW5sIcdW3DX2KONSHG
-         rsTYbvpG5SzEbwGlyxYBevfugNuMRrVhz6jCQe0tQjzlDcgq/17DyRqtTmvZ6GGRHZQK
-         8duvF6k7G/qOoL6rUwLRlCSVKRgcPqwSRtHSQzmTvDFc2cuzdRMfY+8793Cm/8JpvVCR
-         L+sAwfapagvZgP7+4JRLOFtl0SoIrVavM+PX0Ya/H/yCyDkMVD+GBOmDSMmEhi8AtnDl
-         EubQ==
-X-Forwarded-Encrypted: i=1; AL+hErEEyzAIw7SeD0lSzP5pFyEaMakI9ZtYH6gOYloPLOwh2d/hK7B/UnSK7Tda4l9Y15K0+GNgBZ5G0jIS8cE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fGiWNIlh/7dBjxFmCwzpQdc6OFT8k2B45UPDmpBMq10kHY1n8
-	nF27Mwo+W4k0D6yvHdyCvpzV5V5J3gznLSFcep5UMpgcakEciTGgIGt1dfIFJ19krg==
-X-Gm-Gg: AZFdTZfWrXV4w/1vhn2GxOVYZEwtpCdm2y0xa4QSv99TWX8YcxR+XURTN9hd25qfx9N
-	KIQcD50AidlPimpVfIdU7EzLU3gNwF6MZhO1L/QqfoKWNB9yQNDW+PzY/wsPJLhNsSLjMhcQAby
-	aP/nGABaTs1qABGAvtDcZ7zOUZC81GGL27MeCYTh0Y0r0Cn1ucbkoMQ+c2sIkERWSt3WuOSjZCd
-	Y5pCphuUl2KMt9Idj3b0VDKBTK82ICVfJWjIDQYE/miA3dztvD1zNcypDWlLsg2i3w12kHKbh2T
-	GZod6KAXU1Lf1O1b5amXoBaoAHPXXdj+BUtSNA2q6dZzy27JbDO3XUmIL+HJ1wdBV6AI9xe/8LZ
-	WcvMnydNwJrMlRf54xVZk7ZI22zB/pFwrd9d2OimGSK61iKAh4Ni53zDZlcvf0YH01NCYc8U9mM
-	CFhy0cWkT9Xe1a5bIks+3lIf8shnNULBxIKRkr6MXwv9dKXktw4N21ZF/D3MtsaRwAOFf7PPLDZ
-	T1bVXfc1WEIPYmS22TRqzUIsLpjdzp1zUYh5vA/055ns5cqxk8S+0Z9BE/Zrm7/06yb8JQG2/rf
-	lIrUO8SJ54l5pcnilTJkc76nWSRmjqTG4dHj++iD2Q==
-X-Received: by 2002:a05:693c:8116:b0:386:319b:fb0f with SMTP id 5a478bee46e88-3875220ddf9mr1951320eec.38.1796380301673;
-        Fri, 04 Dec 2026 02:31:41 -0800 (PST)
+        bh=of6r0IkcjzMwNEuHPokMYw0u68miCFizvpnDykxINJQ=;
+        b=rJDGN1e1ypaHfHFP7oRGXc2NbHAhDW/XXvYIcB9QT6WnPJIPES97Y1UCSDATYO0/3W
+         B9fdymo+aQJAhFpuSq7ZRR/C2Lh7dyFhnBY4faql8dlIDggXhIc2a/nka4LUfutEvm1n
+         B9AZ7WPeR006wOOwCRfMN8SnS9lHFSXaF8r8v7eD10N9Aq59KJctp6/Z1Cx8YZM1yp5G
+         H1x+Q1giBmD4vzJ6lXWWPcueHTY8/dZ3QjUie3Od2J8K6EYE6WMTFEtHCsBjeVQuB2Gi
+         +TQ119sbzdluhHpKHDIClssoBGx4uF3OM2Ovm8aw/pOjOBJlMm/xu5V5wcYqutbovnWt
+         bOQw==
+X-Forwarded-Encrypted: i=1; AL+hErGo38G0WKd5lLWG4qvTXaXVT0eY5M+48VLdxnaCKGUXWB9kSlhya7M6o+ZgE3G2/FRI9vKksY8ucSHBoR4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ruxzOC5HB5ElAVNVMYr+F3M9G7VaX1NeZldyunH4RjJ3JC2px
+	a+VxUrvrLHueQVlaV/P2HpPuBmCU35A+TYYK9RdZILxOLrea3O5FJXmSlhz9keoecg==
+X-Gm-Gg: AZFdTZe/DzE+f7isX4/KijpUFZXpxycJEyD9mCFdLEEm7l4QTDcde1OjGXNAmBhjDEd
+	5kXwrUTwoVIGKf7glQ4Z867RYgRPtQPeU5fuRN5fw+durAwMLPrnERZw3Lnfz1g+uojpe1OonjN
+	LDSisiLUokgkGUn2hjx9HmxGaUMsnZpn9Pm+aukGgO0fxgpZC089hqN5XkJjenwNeSzUtBopf26
+	GB2JCDOz42N0z/QuVNLlnQHkVutvtC95IYdhHg4c5JAyL+i/oF8L3CNuGNE/SnmZ5NtRPHNlZ0u
+	7jA6L5IyDOLIV6l15BFoUXF8FlYpfbUE9wu1wMdDciG/AMshBA6iWo6P1dIo2omJwea6ESLekCt
+	VnwmXA67+zREhOQfXEh/8CA4tlEs/vE7GeqhZM+d/f+V52Okv5wz9rKpcMiAHUV1at3nd7aFpTk
+	/n5oHaf5fqszGuC8j7GIfhxcfWKPa0EhmA/tEVbWtkGNMPeVMhKjzOo1srnW45W/vTULpOEYR8W
+	LUQ/kaIU+K1Jz5T1cBNeY0gMTKmcL9sxRTbVqC/aHQsguOhj5XjA6Y8j/eVWNp8/Pbf9VyGcAeX
+	qVaYBxerXLlvAxlCJiFQd6R9R4WWe0awNa0GZSJIhyYP4Q60Wd1y1VFoLQ8jFg==
+X-Received: by 2002:a05:7301:4185:b0:386:b2ac:1f17 with SMTP id 5a478bee46e88-3875212bab3mr2322878eec.7.1796380323051;
+        Fri, 04 Dec 2026 02:32:03 -0800 (PST)
 Received: from [192.168.29.54] ([2405:201:4019:32fc:3c55:6b24:5147:322b])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm9383608eec.10.2026.12.04.02.31.31
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb368sm9383608eec.10.2026.12.04.02.31.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:31:41 -0800 (PST)
+        Fri, 04 Dec 2026 02:32:02 -0800 (PST)
 From: Ayush Singh <ayush@beagleboard.org>
-Date: Fri, 04 Dec 2026 16:00:48 +0530
-Subject: [PATCH v6 3/9] greybus: svc: add gb_svc_flush()
+Date: Fri, 04 Dec 2026 16:00:50 +0530
+Subject: [PATCH v6 5/9] rust: crc_ccitt: add CRC-CCITT abstraction
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-gb-uart-transport-v6-3-668b333ae71d@beagleboard.org>
+Message-Id: <20261204-gb-uart-transport-v6-5-668b333ae71d@beagleboard.org>
 References: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
 In-Reply-To: <20261204-gb-uart-transport-v6-0-668b333ae71d@beagleboard.org>
 To: Jason Kridner <jkridner@beagleboard.org>, robertcnelson@gmail.com, 
@@ -121,76 +121,123 @@ Cc: greybus-dev@lists.linaro.org, linux-kernel@vger.kernel.org,
  rust-for-linux@vger.kernel.org, linux-crypto@vger.kernel.org, 
  devicetree@vger.kernel.org, Ayush Singh <ayush@beagleboard.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1952; i=ayush@beagleboard.org;
- h=from:subject:message-id; bh=21SALhStB9hN3SxI6nEzKxLELTVKBBrP66H0iLB6otk=;
- b=owEBbQKS/ZANAwAKAQXO9ceJ5Vp0AcsmYgBrEpZh5mnoFQCs5GpKD8biIChLGMM+OOP873qwe
- VRvDuD+6qWJAjMEAAEKAB0WIQTfzBMe8k8tZW+lBNYFzvXHieVadAUCaxKWYQAKCRAFzvXHieVa
- dGoOEADA/kKoWAGqTcRZE/MEYDJTfzM/cQqmwduuDX3+70RPT5BJ6/HeF57PhX0H7dfWMUtKk6b
- dJaaV/SXoGvRsnccYdxTKkZHteq3mfeKvuPuR18fImzOyzpb4zTS9sdb5cb4FXCpdL1WNjO9a9w
- HsSJZlDXzNWhTEQki3TTxnm/jwFIzofCdBezygr60UkNA1gx3q/Ip3u9j76gIceZ6gUgNqfYXBx
- J5jOrOYzLlda9k+u/0HrleEAUvxyI8xn+d/AuxgPob0l4wsPMwpSzQsDXjJy6yhxxR2VtXlihmD
- CGgFQB/2op9PJv3JmMcyCfLWobdvmPScbOpARcuZelGBC9qa/V7kOPwQlZHumSL/Zfpmk9vksgi
- FOrw3soBHAk2Z96mHze7LGeqff9jG7amM/uwb94mmL9aOgfAbMZDN20HVEUGhsOnQLWATLxtiwa
- 1X8565z8E904AY3N9VmIJOuC10weaakwQz0eFyFphc60ULqYFAVH90FrWUSZpiJ3YDeKu8jC7V3
- 2k4rZNEMLKVNSyzY/2/AKnSmexnMKsiOoz/kTJFlchbxgGX4ZvvNmvTcR4P1GJlnuBiJBLiMwNa
- FOuTj/Vfto7MaxIsJ5jMmCgYCp1XwVML8DP9lM8dIpSN9DcF8UyIXzAQoIL+++Iy14huXCA7OuA
- 8Mw/ucyvFiNtKbg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3228; i=ayush@beagleboard.org;
+ h=from:subject:message-id; bh=dDM0WDwmPiJ9OeKO9/dUsSPs3MAiLWHW+9mzAe2Yw/M=;
+ b=owEBbQKS/ZANAwAKAQXO9ceJ5Vp0AcsmYgBrEpZiFTQVAKx8ibKxCjwH1Ik9gLpy4wXZrPM6n
+ v2ucdUJrlmJAjMEAAEKAB0WIQTfzBMe8k8tZW+lBNYFzvXHieVadAUCaxKWYgAKCRAFzvXHieVa
+ dCRZEADRpU2qEAXI/43Lc3lwfE8LnyxIcrbRTEIvGRbjH2vv1LWTSFlffxv+1sJ2PA7omwawI3/
+ Uhp198fv/t/c65qjMP96gREY8NZfqSba3zCg8m0p5f6JAYimNnfoY1DdqlRJTSpEtCFR1rQ8CSI
+ 22Q9qvMJLvWcet9mlLDcemODR+Y7t7jvBxTGrIH+CnXXIst0HZYS+L5aR1Wx7leIIBYYRV7r2bj
+ 0b5F9s/b/HRn63AzzB+yiALArE4mJ73IjPfDAIuUWXevI7D6h2YbGK8XpDIZFK9m0bTZpWl3SOs
+ siFgl6HhAKzOEx3eIZMdX6eDZzXdRF7dSAQq9CZ23yMk964Ssi2Dlzt0CsVuVCM7422S5Y2t4WA
+ d8a1RG175uylWbJO92/gFzX4OzGeE0W2Rof1ulSYzmf3leES8lIG+cT8KbLj5eWERfT1weKvRf6
+ H6GQIOUD5NR7S8y2iGnQPs4tq6ZiijHEqqz+WbFA4LueSWVTEaPY+ayP9mYVTEsVKPi3CtP14qD
+ 153zrRqwZMIXLVfGMzeJV1qRVhWRUQzYmdB3m04iwHba/ByxHl1cBJYO0R0thrJ4clufN7315uZ
+ bA+5HOsRjs+WTo9dNlQ1U9aTKB3WrcXQ+ONLaKkm0OYB+kMXjkgGEQHFJvHhEi15JZqai7VlDXH
+ DoAAOTCb6aVodHQ==
 X-Developer-Key: i=ayush@beagleboard.org; a=openpgp;
  fpr=DFCC131EF24F2D656FA504D605CEF5C789E55A74
 
-A host driver that is its own SVC, such as a software SVC, injects
-requests like MODULE_REMOVED through greybus_data_rcvd(). The core acts
-on them asynchronously: the request handler runs on the connection
-workqueue and queues the actual work on svc->wq. The response is sent
-before that work runs, so it cannot tell the driver that the module is
-gone.
-
-Add gb_svc_flush() to wait until every request received so far has been
-fully processed. It flushes the connection workqueue, then svc->wq.
+The module is gated behind the new RUST_CRC_CCITT_ABSTRACTIONS Kconfig
+symbol, which selects CRC_CCITT, so the C library is only built when a
+Rust user actually needs it.
 
 Signed-off-by: Ayush Singh <ayush@beagleboard.org>
 ---
- drivers/greybus/svc.c       | 14 ++++++++++++++
- include/linux/greybus/svc.h |  1 +
- 2 files changed, 15 insertions(+)
+ MAINTAINERS                     |  1 +
+ lib/crc/Kconfig                 |  7 +++++++
+ rust/bindings/bindings_helper.h |  1 +
+ rust/kernel/crc_ccitt.rs        | 26 ++++++++++++++++++++++++++
+ rust/kernel/lib.rs              |  2 ++
+ 5 files changed, 37 insertions(+)
 
-diff --git a/drivers/greybus/svc.c b/drivers/greybus/svc.c
-index 490577731a19..788d95b4b87b 100644
---- a/drivers/greybus/svc.c
-+++ b/drivers/greybus/svc.c
-@@ -1381,6 +1381,20 @@ static void gb_svc_remove_modules(struct gb_svc *svc)
- 	}
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 857ad039c997..f6d0a4fecc41 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7210,6 +7210,7 @@ T:	git https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git crc-ne
+ F:	Documentation/staging/crc*
+ F:	include/linux/crc*
+ F:	lib/crc/
++F:	rust/kernel/crc*
+ F:	scripts/gen-crc-consts.py
  
-+/**
-+ * gb_svc_flush - wait for received SVC requests to be processed
-+ * @svc: the SVC
-+ *
-+ * Requests pass through the connection workqueue on their way to svc->wq, so
-+ * both have to be flushed, in this order.
-+ */
-+void gb_svc_flush(struct gb_svc *svc)
-+{
-+	flush_workqueue(svc->connection->wq);
-+	flush_workqueue(svc->wq);
-+}
-+EXPORT_SYMBOL_GPL(gb_svc_flush);
+ CREATIVE SB0540
+diff --git a/lib/crc/Kconfig b/lib/crc/Kconfig
+index 927fc6a6b2b9..628da2d30fc8 100644
+--- a/lib/crc/Kconfig
++++ b/lib/crc/Kconfig
+@@ -32,6 +32,13 @@ config CRC_CCITT
+ 	  The CRC-CCITT library functions.  Select this if your module uses any
+ 	  of the functions from <linux/crc-ccitt.h>.
+ 
++config RUST_CRC_CCITT_ABSTRACTIONS
++	bool
++	depends on RUST
++	select CRC_CCITT
++	help
++	  This enables the Rust abstraction for the CRC-CCITT API.
 +
- void gb_svc_del(struct gb_svc *svc)
- {
- 	gb_connection_disable_rx(svc->connection);
-diff --git a/include/linux/greybus/svc.h b/include/linux/greybus/svc.h
-index da547fb9071b..ced5fc3a9c6b 100644
---- a/include/linux/greybus/svc.h
-+++ b/include/linux/greybus/svc.h
-@@ -63,6 +63,7 @@ struct gb_svc *gb_svc_create(struct gb_host_device *hd);
- int gb_svc_add(struct gb_svc *svc);
- void gb_svc_del(struct gb_svc *svc);
- void gb_svc_put(struct gb_svc *svc);
-+void gb_svc_flush(struct gb_svc *svc);
- 
- int gb_svc_pwrmon_intf_sample_get(struct gb_svc *svc, u8 intf_id,
- 				  u8 measurement_type, u32 *value);
+ config CRC_ITU_T
+ 	tristate
+ 	help
+diff --git a/rust/bindings/bindings_helper.h b/rust/bindings/bindings_helper.h
+index cc41dc946757..f2206f6e1833 100644
+--- a/rust/bindings/bindings_helper.h
++++ b/rust/bindings/bindings_helper.h
+@@ -49,6 +49,7 @@
+ #include <linux/cpu.h>
+ #include <linux/cpufreq.h>
+ #include <linux/cpumask.h>
++#include <linux/crc-ccitt.h>
+ #include <linux/cred.h>
+ #include <linux/debugfs.h>
+ #include <linux/device/faux.h>
+diff --git a/rust/kernel/crc_ccitt.rs b/rust/kernel/crc_ccitt.rs
+new file mode 100644
+index 000000000000..6042ada16967
+--- /dev/null
++++ b/rust/kernel/crc_ccitt.rs
+@@ -0,0 +1,26 @@
++// SPDX-License-Identifier: GPL-2.0
++
++//! CRC-CCITT computation.
++//!
++//! C header: [`include/linux/crc-ccitt.h`](srctree/include/linux/crc-ccitt.h)
++
++/// Computes the CRC-CCITT of `data`, starting from the seed value `crc`.
++///
++/// Pass the result back in as `crc` to compute the checksum of a buffer
++/// incrementally.
++///
++/// # Examples
++///
++/// ```
++/// use kernel::crc_ccitt::crc_ccitt;
++///
++/// let one_shot = crc_ccitt(0xffff, b"hello world");
++/// let split = crc_ccitt(crc_ccitt(0xffff, b"hello "), b"world");
++/// assert_eq!(one_shot, split);
++/// ```
++#[inline]
++pub fn crc_ccitt(crc: u16, data: &[u8]) -> u16 {
++    // SAFETY: `data.as_ptr()` is valid for reads of `data.len()` bytes for the
++    // duration of the call, since it is derived from a live shared slice.
++    unsafe { bindings::crc_ccitt(crc, data.as_ptr(), data.len()) }
++}
+diff --git a/rust/kernel/lib.rs b/rust/kernel/lib.rs
+index db238655c700..5aa46a1982df 100644
+--- a/rust/kernel/lib.rs
++++ b/rust/kernel/lib.rs
+@@ -64,6 +64,8 @@
+ #[cfg(CONFIG_CPU_FREQ)]
+ pub mod cpufreq;
+ pub mod cpumask;
++#[cfg(CONFIG_RUST_CRC_CCITT_ABSTRACTIONS)]
++pub mod crc_ccitt;
+ pub mod cred;
+ pub mod debugfs;
+ pub mod device;
 
 -- 
 2.56.1
