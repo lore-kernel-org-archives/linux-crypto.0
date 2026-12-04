@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360488;
-	b=Og2Sy/MQ9BVjYQsDJE9HtbKBetJ8WhgCuVTmsAqp1IO9+fEo5Rnn4b39koR0aloutF1i
-	 dbQhOwlPOR7CNHmFmCLHnknnE0Ju81m/UEtDzNLP4q9j2pHi2gMA3/veYLUAd+c5sT6Vl
-	 64qa+E8BHPh0mGTQDK9Yzyp9jKG4TPp6p8bTtC4rI2VMJD0DvaJTQHPMgYc4q6bLNPPPX
-	 vFbwHi52ECbiX/M6sW2mgGtVxUVlT4FLwYODbBA3sw6fgmHN+cv9Eb4ApI38VLaOA/RzX
-	 Ef/laTf7+M1wsNPavee04rMX91BvKaUhm1NsOTanTIH3iZ2twkNSyLBKq9G/MPH73ug==
+	t=1796360831;
+	b=SIV2cIX2zUcYM9mdEm/UEAWYVi65ZzbyNARH6DbKEwNyVjdV8EjX9Ojr5euzbjU2GS7K
+	 dwZh65+fyhKQb/gml4YQWk6RmZkGrwnYJbJujYsFzr11Z3H2yqVjBQo3iEu7JnY1nY42a
+	 kc5s73b8sB+YKKyL8mZd+0wzVQLnHN7bb4MZSXhUluhY5fqlZIpnBkw7Kos67xk2DfSZ4
+	 N8NYGLf/ZoPHfjnTTTF2KISVqJOh0J2P3VkRnG78hu/fDvcgaOthLyatpwZ4Qwknt9JP1
+	 7OLPV+3HESF3w70Anzd8zb2ea7NSEL4FqSEFHCuBVCeVQHXmFGD8R5F+SEa3vrgZ8/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796360831;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=t3TR4WKxQNbfA4e4EB7fFhVxWyV76UtnaoGYlAE5wJU=;
-	b=T8PUVL9A9jrA8URbPd/4m2ygteof4fdC3k+TjvnpqE/lfR8hUg9UtFmpq5gs+Zi9b08F
-	 73Lt0zw7o5c3E3an2F7r6duQNg0NFwP6mYnO3TTd+jl3IWgudGsgGvaSAAFrZ8AK+KyXS
-	 5O+IW6x0JQ5pzoQbT9/8iqJ7ChEakdO/DzXiwBTvaATGPnuwm8U0SCiECze8VnjIq63Lg
-	 dc0ZXQQGe3SqE4wWSO8PkyzLo3CgXPL/PAZnJBvipufoffJ2YBv5pQdPaGLgkhSxJ+Dmg
-	 jy+zesyj+Mxxwlo6nQwBxKdvJJbDLNqAQASxQvpAE90pjCNl8STCiPJFg9TU9xQQZIg==
+	bh=BYWgdB5inZJrGjD5Gr5FNWwSJy1g/JPmvzssq/QfoGk=;
+	b=OcdWmGKQ5mEG+JCLwJcjdfobVuuak/zbFLlQ/NH9TUNu1fcrhHTdrMaa53nqOB1LPUL0
+	 dZHbtQq3cMokmr1wG35Zxck+Gt2AO0/1wfhGWQeHzO63NuDO5gXV4RKPUa44YmKIbJHTO
+	 0soMNUnMM7LlLTq+Mw46le6X6S4puWfs7FUbdduCqBHv7tmxTej64SOA5ppfYyBvuL5T+
+	 z4mEz2ipbzYsUxqIFbp309Nl6y0Nd7iWHHI8l9Ye68v1rdr2C4WAEXh6ZOn0ORKAAvczy
+	 14q82v/3YQXh2VZcBLqyh8c1lX6b/ib9bWu1VOm1NvJyhwfdPmFs3E2HMlO58yCjbbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=XRwO4ps2;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=MHaGO+mh;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F81606A322;
-	Fri,  4 Dec 2026 05:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F81606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EBC606A32C;
+	Fri,  4 Dec 2026 05:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23EBC606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=XRwO4ps2
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=MHaGO+mh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=t3TR4WKxQNbfA4e4EB7fFhVxWyV76UtnaoGYlAE5wJU=; 
-	b=XRwO4ps2cAISo5SXGXVGSRbrKsPkZ2VCHsP+oWAR2r5rwM+S40G16R6+sReGJ81sGSqPOUvy1IL
-	ZCaUDWGK+GQyKvhQqwEaYTLSN3GGMQ2JI93EQ3JiOo5W0ZVNsIPcbPUewjHMzQQ4lOcfPIs5NsyI9
-	5eY3WwRyD03VtezkP11DKHnB9rzWenFRoyIweShzlJRetsE2jc7z9rSldsZPXswX53QK/KedGdZJY
-	R3Ro8vKQ6yMqBLy6ohwJy9gWzWO3o/rrksuusJ5VIxZ11tLMHijDEQhadjPDy8pLGCPELjOXF2gJg
-	PJUto6sPwqAzgj7izGEEFF4JPpGyla198g4Q==;
+	from:content-type:reply-to; bh=BYWgdB5inZJrGjD5Gr5FNWwSJy1g/JPmvzssq/QfoGk=; 
+	b=MHaGO+mhmfu0EF7XDw10tn07XAmFrsODD0Q44ZKjgTN2u9ekECqiRwLYl+quaMg6SuT1tsDHOZO
+	GZPqiZyGc9QYTN+/vMmlTXSLS0UUFd+VeMLC5W+1Ns4jbxwVPerI0FqVp4cwM1mlaDMJbSgabgD3H
+	iH4Sdhc53DdooJCQyHymqenAFb/Ox1z1Iav4fBroNsB99YSLcmkYhG2RVjYbqbpkCeWkk1pRG2iPn
+	XRdlAGwfe6pIIjM1hU+Atjsp48gjLYn5gle2rrFx1ueD2PuvtSpVFvSnwbpFlGsbw1FjSmH0ojVLQ
+	u6wi5z2QBxZuDZc8yPHmr7WA8EX7bbNF8VVg==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZLQ9-00000005EGn-3KUK;
-	Fri, 04 Dec 2026 13:01:22 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:01:21 +0800
-Date: Fri, 4 Dec 2026 13:01:21 +0800
+	id 1xZLVi-00000005EMp-12x8;
+	Fri, 04 Dec 2026 13:07:07 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:07:06 +0800
+Date: Fri, 4 Dec 2026 13:07:06 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: pcrypt - Refuse to wrap a pcrypt instance
-Message-ID: <axJJITX7dR0FcMLc@gondor.apana.org.au>
-References: <20261124132443.3666372-1-antonio@mandelbit.com>
+To: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	"David S . Miller" <davem@davemloft.net>, qat-linux@intel.com,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] crypto: qat - fix missing DH public key validation
+Message-ID: <axJKevov3FCeYWtT@gondor.apana.org.au>
+References: <20261125231859.1857450-1-rc4d5a@protonmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,36 +67,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124132443.3666372-1-antonio@mandelbit.com>
+In-Reply-To: <20261125231859.1857450-1-rc4d5a@protonmail.com>
 
-On Tue, Nov 24, 2026 at 02:24:41PM +0100, Antonio Quartulli wrote:
-> A pcrypt instance keeps the cra_name of the algorithm it wraps. When
-> pcrypt is requested with a generic inner name, the new instance cannot
-> be found by the requested name, so the request is retried and the next
-> instance wraps the previous one, now the highest-priority match. Each
-> retry adds a nesting level until the driver name overflows.
+On Wed, Nov 25, 2026 at 11:19:18PM +0000, Ryan Prinz wrote:
+> qat_dh_compute_value() passes the peer's DH public value into the
+> hardware queue without checking it. The only checks on req->src are
+> on length (req->src_len > ctx->p_size); never on the value itself.
 > 
-> Nesting pcrypt is pointless, so refuse it.
+> crypto/dh.c's dh_is_pubkey_valid() is the generic software check for
+> this: it rejects a value outside [2, p-2], but only when FIPS mode
+> is enabled, and only for callers using the software implementation.
+> QAT's hardware path has no equivalent check in either mode.
 > 
-> Fixes: 5068c7a883d1 ("crypto: pcrypt - Add pcrypt crypto parallelization wrapper")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+> QAT registers "dh" at cra_priority 1000, versus the generic software
+> implementation's 100, so any caller requesting "dh" gets this
+> unvalidated path whenever a QAT device is present and the requested
+> modulus size (1536/2048/3072/4096 bits) is one QAT supports;
+> qat_dh_set_secret() only falls back to software for sizes outside
+> that set.
+> 
+> drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
+> in-band DH-HMAC-CHAP authentication. Three of its five supported
+> group sizes, 2048, 3072 and 4096 bits, match QAT's hardware sizes.
+> Forcing the derived session key Ks to a known value lets an
+> attacker who holds a handshake transcript perform an offline
+> brute-force attack against the pre-shared key, which is what the DH
+> exchange is documented to protect against on top of plain CHAP.
+> 
+> Fixed by validating the peer-supplied value before it reaches the
+> hardware queue, rejecting any value outside [2, p-2].
+> 
+> Fixes: c9839143ebbf ("crypto: qat - Add DH support")
+> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
 > ---
-> Found while enabling pcrypt for rfc7539(chacha20,poly1305) on 6.18: an
-> AF_ALG bind of "pcrypt(rfc7539(chacha20,poly1305))" left 11 nested
-> instances and failed with -ENAMETOOLONG. On v7.4-rc4 the same happens
-> through crypto_user: each CRYPTO_MSG_NEWALG for that name adds a level.
-> With this patch only one instance is created.
-> 
->  crypto/pcrypt.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
+> v3:
+>  - Giovanni pointed out that this range check was about to exist
+>    twice, byte-for-byte identical, once here and once in the
+>    HiSilicon HPRE fix for the same bug. Moved the comparison itself
+>    into crypto_dh_pubkey_in_range() in crypto/dh_helper.c, exported
+>    via dh.h, so this and the HPRE fix (and the generic software path,
+>    if that's wired up too) share one implementation instead of each
+>    carrying a private copy. This driver's own zero-padding and (p - 1)
+>    computation are unchanged; only the final comparison call moved.
+>    Depends on the separate "crypto: dh - add shared DH public key
+>    range check" patch.
 
-I think this just papers over the symptom.  The real bug is the
-inability to locate the newly created algorithm with the name.
-
-Perhaps another way to fix this would be to sanity-check the
-generated algorithm name before registering it, ensuring that it
-can actually be found using the supplied name.
+This needs to go into a patch series.  Otherwise it's impossible
+for Sashiko to review this.
 
 Thanks,
 -- 
