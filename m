@@ -1,64 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796350446;
-	b=NI/4/NStBUm8D/RPs3ufjmYeXP5OdBsArxrg9pnmz3xPF1EBQazbAy9wM9odEzPBoK/a
-	 qaii49ZoR8vPCi7WybY+A0P3lD+OCZfmtqrNBlGmSeAl+pjUk+YGRQQPBghkD4hVE073c
-	 mMRSIcJg9brm5sdoul+llp53mahB2i1mGxmCmaujH/ryv9edgpw/eipeH6akIca16tXLB
-	 MZy0W+tLLXePdamV3UT+KM3noYNlAUoDwGEYrN56XQqw5E7q6wwd09DhTM9diafFTB2h/
-	 YclI0PyaFa8y7LpWJmaIELEix4bzrU1vFguFlhx5gHxw63FVcySHrTWokImcB+UJFww==
+	t=1796351203;
+	b=F4L5c+O7OCx7Yq6+fM1fsYT43KcfCVZ554nHgZ2THbM/4i7cjBY/+W11oKwzzatd7WBt
+	 WKEB7CQV/CPpgVxKKTMGDwlOiKoDC8OLhhPsTew3xjJq1+8nlUbquqaQdZdVl2Y+JDoSq
+	 bN1fvb8Q66d/Kwu3KSZkPjwqbkJ//dglR++fycrPyk8J9Z7r1J/iZz5QXLfVmMpwBfkxf
+	 bhYZ4BxVpxYveVfFnNJiskVEiU2X77awIVr0HKiOrJKad1mRxUWol7Q+4zIKyHubmwMAI
+	 K5BINF/PWHUniNS3W8diA99fXoMwsrLmZgLbo0uj/M51TMTCJWn0F+9k/obIKwty1Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350446;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=l3xxJT3227cUJ9vk3u2v6H0gsUKNNcf1I0YXjOYX7Kk=;
-	b=AFRqS2d8VGDqaIDMtnCnM30HH2EuTw2dEuWob7o7i2Fbs5kgLVGXPqA6ZsA4F9Xz+0BJ
-	 SMYOe02OM8KEqOT/9MHbxCAYHobYlOJ+tglDciBTEqBVHCGGnW1kepIjmMal0tRqJJoR1
-	 tupM/XjEPJpz6U0xSwkizvNy15sosU/F2oidw/Bj72fyAvd/mxfKEF6NK+PISVZMd4hy3
-	 pqlC3fdeMQRQyvRMlOqV5HKilCw+8MOaAqTbnB4wrKs+znkPCohZUQYGO9GVNjm2QaFaf
-	 wTLMSsuDf26yCPHu4wvvHxjCMM86rFueHfLTm0NKLE7ic1zSZi9Nf0DyTrYaewuSpSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351203;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=L/vtJXs/t1eXu46s59WloIVBY/wvKhhknr3V2HLJx5ostt0Za6bOA0Kv+DDPcaFvcJMy
+	 JZtNIsm6fLwjUEzChAGRoQFwWou6geHMnNrr8Zgoajs6H0jvsZnd+5cCBcHP+KmISHTPl
+	 xFHzMmKtvNmmXtuVoUUQR8eiBquwzo0GZGG+qYvTqtEWx+8fOiRE9pExMlxRH3Aduc9ej
+	 DrAGgwJx0M+r6/wep6gpceS170JErskAif9z6c01scVnpTV7L4g9T6cKw0o3ymGeKoaar
+	 5NRSukIj0luWOkVVpz2GkFCKu8DCwEX6ldo9kSYiHIuP7TtGby+JfGikisXAzCLKuJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Wck0yaA/";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IO3dgMar;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BDC606A32C;
-	Fri,  4 Dec 2026 02:14:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43BDC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1943606A69D
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 02:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1943606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wck0yaA/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l3
-	xxJT3227cUJ9vk3u2v6H0gsUKNNcf1I0YXjOYX7Kk=; b=Wck0yaA/oLdWuAu1d/
-	23LHIKCsAGmbFY+Fe2/oUxqaWSFGs+SvIEE8BIpwo+VKFFKLz0CoBAQzq+TVvb8b
-	s+ZKbA685KYFlVM/z0pYnocLO4/RRSBUcDthdox3ddWnNjCr1WT3J/he4pLEie8p
-	oB5tB4I55NepqiJql620OqNXg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCnrxOfIRJrHi7rMA--.54130S2;
-	Fri, 04 Dec 2026 10:12:48 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Neal Liu <neal_liu@aspeedtech.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	linux-aspeed@lists.ozlabs.org,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Pengpeng Hou <hppiscas@163.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-Subject: [PATCH] crypto: aspeed - fix debug Kconfig guard in aspeed-hace-crypto.c
-Date: Fri,  4 Dec 2026 10:12:45 +0800
-Message-ID: <179635036578.74470.16637355587084242712@163.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IO3dgMar
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796351202;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=IO3dgMarg20unhGS8IIkX6vhaDyyYlGX+nsh2eyWviv0qS3GXBvQFD+jgqGDbFHSSwy3uD
+	WK6bLkPJJ1sr2+eX87TdhWQyEzEY5SMzVbjHtr71WEqrqQo90FbJ8jqb9l9XBxtvlkwwZX
+	AvXo7QmfisyumiYvUDd517Yw7/wHgRg=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-604-UlZvSKHqNEK2tLCccL_Dqg-1; Fri,
+ 4 Dec 2026 02:26:38 +0000
+X-MC-Unique: UlZvSKHqNEK2tLCccL_Dqg-1
+X-Mimecast-MFC-AGG-ID: UlZvSKHqNEK2tLCccL_Dqg_1796351196
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2D1A5191BF1B;
+	Fri,  4 Dec 2026 02:26:36 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 319D1180A1D9;
+	Fri,  4 Dec 2026 02:26:34 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	akhilrajeev@nvidia.com,
+	thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	thuth@redhat.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: tegra - Fix empty message check on cmac final()
+Date: Thu,  3 Dec 2026 23:26:32 -0300
+Message-ID: <20261204022632.462133-1-bmeneg@redhat.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,48 +82,59 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCnrxOfIRJrHi7rMA--.54130S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uw1fuw4fGFyrAw4rAF1xGrg_yoW8WryDpa
-	yrtFWkJrW5JwsIk34vyFyFgF9Yga9IkFWagFWxJ3WUXFy3Aw4ktr4ak3yjqFyUZF1xZr13
-	X397Gr43ury8ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piT7KcUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QDPmGsSIaCnpwAA3C
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-The Aspeed cipher debug macro tests an option that does not exist. The
-driver-wide CRYPTO_DEV_ASPEED_DEBUG option controls the corresponding
-diagnostics elsewhere in HACE.
+The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+always keeps the last block of the message, full or partial, in the residue
+buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+residue.size > 0.
 
-Use that option here too. This changes the diagnostic path, not the
-cipher implementation.
+Checked on a NVIDIA Orin IGX system during its self-test:
 
-The issue was found by our static-analysis tool and manually reviewed.
+  alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+       cfg="init+update+final aligned buffer"
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
 
-Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+And no self-tests failures after the patch applied. From /proc/crypto:
+
+  driver       : tegra-se-cmac
+  module       : tegra_se
+  ...
+  selftest     : passed
+
+This commit changes the check to use the residue size instead of req->nbytes and
+also free the residue buffer on the fallback path, which was being skipped,
+leaking it on every CMAC of an empty message.
+
+Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 ---
-The original patch was prepared with Gemini. Codex assisted with this
-review and revision (Assisted-by: gpt 5).
-Built aspeed-hace-crypto.o on x86-64 with GCC 11.4 and W=1
-(CONFIG_CRYPTO_DEV_ASPEED=m, CONFIG_CRYPTO_DEV_ASPEED_DEBUG=y,
-CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y). No runtime or hardware test was
-performed.
+ drivers/crypto/tegra/tegra-se-aes.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
- drivers/crypto/aspeed/aspeed-hace-crypto.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/crypto/tegra/tegra-se-aes.c b/drivers/crypto/tegra/tegra-se-aes.c
+index 0fd1d7035899..122c3345b7e7 100644
+--- a/drivers/crypto/tegra/tegra-se-aes.c
++++ b/drivers/crypto/tegra/tegra-se-aes.c
+@@ -1647,9 +1647,11 @@ static int tegra_cmac_do_final(struct ahash_request *req)
+ 	u32 *result = (u32 *)req->result;
+ 	int ret = 0, i, cmdlen;
 
-diff --git a/drivers/crypto/aspeed/aspeed-hace-crypto.c b/drivers/crypto/aspeed/aspeed-hace-crypto.c
-index e7d3f611df05cbe3a8ed12f68f4f8e0ce0437b58..f73a46d36a760672ab38cea9dcaad6b3a9e966c3 100644
---- a/drivers/crypto/aspeed/aspeed-hace-crypto.c
-+++ b/drivers/crypto/aspeed/aspeed-hace-crypto.c
-@@ -16,7 +16,7 @@
- #include <linux/scatterlist.h>
- #include <linux/string.h>
- 
--#ifdef CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO_DEBUG
-+#ifdef CONFIG_CRYPTO_DEV_ASPEED_DEBUG
- #define CIPHER_DBG(h, fmt, ...)	\
- 	dev_info((h)->dev, "%s() " fmt, __func__, ##__VA_ARGS__)
- #else
+-	if (!req->nbytes && !rctx->total_len && ctx->fallback_tfm) {
+-		return crypto_shash_tfm_digest(ctx->fallback_tfm,
+-					NULL, 0, req->result);
++	/* After update, leftover data is kept in the residue buffer. */
++	if (!rctx->residue.size && !rctx->total_len && ctx->fallback_tfm) {
++		ret = crypto_shash_tfm_digest(ctx->fallback_tfm, NULL, 0,
++					      req->result);
++		goto out_free;
+ 	}
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+ 	if (rctx->residue.size) {
+--
+2.52.0
 
