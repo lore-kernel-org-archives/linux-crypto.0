@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796402617;
-	b=enAxlE2vfrw5Z3wK/DjMKw7OQn4eJiGpTJ9Biblk9qTzh+lTnzf8e4aX8p8L7YTx0+t9
-	 eRAWYQ2Ske2AfFPCQJ1ccZwzAIWbAZqegD/4riIRFZ+7y8k7q/YFHRYayeNWSPt6m1XK/
-	 W0SGaNssaUbf1v5pRvvcV/K1Q7QiP+/I6n4tj2A9rn/QNSuPeFi2Z+bklcGmmRlG1+zuD
-	 cGfdvr5OOdbhUkpXYzKPz+aIFZB1nZuSdfyYFfEZFUIDZA1fza8b7vqQ/+6HGfZR2VP6u
-	 +qa4UxMG6QMv3j3HOKhMY97OeMZDTA5YDqb7VpXlgp0vKH6gatNt3kgAkQutvKAGC4A==
+	t=1796402661;
+	b=B4hdLeV+rOdMU+H8JgY8sXLjHiQ7YlvHkMD+meMfxRMDBNcGfsa+YrpZxeNwQMzWqxoM
+	 UIyTEhq7Hl/JGYKFdJ1tLcOA6k8OgJsLM7l6i5lq2mOTgC+50KvXzpfF16QPbyd/0dBym
+	 +8u3yDeH51ENIA5FzEXdKR5tZGIznXno1Z3VapqQllvxBeqN4Aq0pAwOcXYurApmbCTkg
+	 yxlcsatFkmmclYVbny8sHjdY/wv97rZZ3PTIuJWlqoHYEa/w5pE5gJJZCUY9YH8xvdokE
+	 q1ghChAM8ga99nz9z0bsC781qbIwSbj+WPuLsgINnZ8HskGpYIH/vrhFm53tAYRrhwQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796402661;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
@@ -30,109 +30,113 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=HjCpVw8qWmaAkNU5FfTksqnQaQqwTpWd9WIEGshVKuA=;
-	b=N3Y6/WRaF6oBGGRhx3LRXpCIFj+o6CSQKRzqhMLWUXscFvszDrZTKC7ZYjv93ouDhdbX
-	 Hqe2L0oPrMwdFt7ds1ruj4ZUr8P0AGx7UmNW9Emkvv0hKPwX6SNHcNFFgAuM3I3Pc8bne
-	 he6aaXDOBdClUWT1qGhrEoHAw4q93rXp2lEaJWJCbN+8ctHCAXJQpjlokXJkR6yRdbjqB
-	 oGLP77gKcZ0AfJnVp5awMVjqWhldPc/tkDdS3KMhrZdYG2nt6kLR1+9V7he+sSYqM0hzy
-	 +QirFLXckwfXtRxFoQvNuv/WXTXgEiKgoIsmlQbM6W+X6wmTYBxyPEiAJWjeEN+w8Uw==
+	bh=+41zMr1TLBFTI7/N3STsg9fsxsXeStoKWcEzFNJnVdA=;
+	b=KGFylTofUDPDFx97xIugmRB6GEAYozYTqXYLQLKYRYGN2/7qgrWXEI0njeHCeBWxUtOv
+	 rFQuNE+ke6qOiHBWMp4l80A/AvLUFCiKOS+m1o2IjkMWXJTG4k34E1R7oMQ8vC6r3GC70
+	 9RC6Gofqaxuv2BLb5kn2YIGmQ/iuOb5Jdiic2zkn88PqDjYQNfAo8iclJSMY5ty0ifbq3
+	 a3T+BRBR/ZqfQ0BZD3rJvSSVLG5MEvZ4azTHKgA4bJSDQjndlArJaRKcjDAMOUW1DSExl
+	 QyWtTUCD6q6B535+bpCQoeq3QBicy2Hasc78yJjHsdWzpPHxiost4huxqzvQyy0s2zg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=nIAUar8u;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=nK0W7G6H;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=UOXQzxHL;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b="Ot0qbR/M";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37CAC606A32C;
-	Fri,  4 Dec 2026 16:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37CAC606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4918606A322;
+	Fri,  4 Dec 2026 16:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4918606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=nIAUar8u;
-	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=nK0W7G6H
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=UOXQzxHL;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Ot0qbR/M
 Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4ESl5V181343;
-	Fri, 4 Dec 2026 10:43:28 -0600
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4ESko1181266;
+	Fri, 4 Dec 2026 10:44:15 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=proofpoint-05-2026; bh=HjCpVw8qWmaAk
-	NU5FfTksqnQaQqwTpWd9WIEGshVKuA=; b=nIAUar8uKN4UTgkI0uc1lIZ71tU0I
-	0vOllWIoS7m8QTzBENPPBBJYOGONHJbvsIr3ADCwwYvHgqttvo8xt8YQ1MohOONZ
-	EG8GL5tODMiojIh5FgbL6mOGpL20NRHQulaoL2KhwzUr8Ua5HGMRCGZK3Pv8QLLy
-	vwXaqDWy/8Jl3U4QriaKe2MvjNQNB1jqls+OT+Tdoyk/+7+JMoNa8e/Z9D4jae2K
-	CNnzNmlQ1s/wxiJTAkm7JZUb+Utdi0ZRaUIMZytllgQ8RiOrmc4L9DDMe6L1Lt5P
-	PxE/0tusOFyvMy6zpa7IcSJunoLX/SfyJdi3BnV6VhG+3bGsUx018DHgw==
-Received: from ph7pr06cu001.outbound.protection.outlook.com (mail-westus3azon11010053.outbound.protection.outlook.com [52.101.201.53])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbq9s3bcq-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=+41zMr1TLBFTI7/N3STsg9fsxsXeStoKWcEzFNJnV
+	dA=; b=UOXQzxHLaePMJ0fBDODfvjs1GChtu8kFmgVFGxW+oji7YMgDZKsYSV7el
+	5NtRN9eouCMdK+dhTRvSFOpiyvx9vY28SjzSgQyzb3/EvVTEDqOWyaYgeCn0ZSU6
+	mvfgpjr8twwDqqPRBBg1IgGQO3G1i6kJ9CglkFLKxrUWajv0l8aBP++r9+v4/SUb
+	xkZVywZZ5XltpGtOO0xPALABr1wIyQx9aFYj3MyJQSjL3Pv3KyxzDTx5aekwXgLC
+	aZSzkDosRIQWn/fsnDJfnlkuC534vf2zv9EHm22IQ+yPFZJ98lqnA68yoLI6L32J
+	HS5tmunWrZlDScXA4QaC+En1BZbWw==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010001.outbound.protection.outlook.com [52.101.193.1])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jbq9s3bjw-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 04 Dec 2026 10:43:28 -0600 (CST)
+	Fri, 04 Dec 2026 10:44:15 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FCzIScxR990nICd0HyLpbW2fCM+k6FOHWjTXbGsZofbrDjFIC2LMoLMm7hPZUYEFFL1P2MwEYVdUTP6Of/wm3AQ3Fm6G09smtY6rmXKxMGciczjlUYokm+VVZsmBcdgDwMZZbvUahv4Pkpwo+6aVN+SspbBkjjPh/srDE9XLDfe4uaXbGij3HmPT3eqOghJQhlJtdUvpHqpNVcyU3mp1LFpNqos7E4GoSwMckgMt9CrD25Cb2BxqEi9b3MDnYB/1wkr8J/K5XmTI3BlKeGpNE5hvRH/CmuT4/1bQEBhtisEfAPNwg7D977NkijyyuiEcTdWEj4HhzoAwa+fon2yjUg==
+ b=nOy9MKcqclUb60wnD/CCMDQJHoV24isuPQtGHoIHN1/0MNJbReaVs9pHQ6KUSTqlsILedQUC/AWbaeWjobEc5mIaKC11p5g6/5Rv2nIlEB+gAWalacWIfNhLh6AN+8CVShsV6Qrikq7qKC8bVv0Le4v56Q7nujwp271Cc1OAn3V9H2pfUZDPmtNvgbJfgAwZKtvaS6nIWZzR+Gk9fmm/2vIXsvrTg5Jlbm71XKCvqtxKQdXG1WU8e6qI2cTe4i1y0zXS6Up4nm0eFPU+xGpNcN4jOMM8i3++b61FJs9Q3YnCZQjSGnmbCpaOSUP+UYrjAmd5o3Yq05chckyoHr9Hnw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HjCpVw8qWmaAkNU5FfTksqnQaQqwTpWd9WIEGshVKuA=;
- b=FB7Blq49TlrhjO8e6a9bYz6FEb2O0di/NlanwKE01VdVMiwrEuB4WEtguVA0UsvuBCjKsjhW4lVcvl/nXdjXfE2Iwv4QTYYwFesX1fWfcekv5RCxwYyVVFxo6RXK2gkHRM4K8HaczKsg+FKIuew7igV2peHT1YoXj6eRJ8g2bxskLjnZTwQxPx00LJtfZrQbiGH5ap6EdsH4cJjwSVoRrkqtAkialzO+eDcwoN6LSB0LV68Ujx3lBimeq72iZSXqkXBRATHV1ZyGgfQJCn7chqFg4RR2Q10wZgWn7hWBxJ02y6am7TzRNXPuYPPahQdu+Y+qpepGqStmfazxcNlnYw==
+ bh=+41zMr1TLBFTI7/N3STsg9fsxsXeStoKWcEzFNJnVdA=;
+ b=daejtPlobZJB5tZjnUf4VKIaYExncvQUJR9bfJcI/7Z1N1sTs6PIj6NHJLllt9RCUx+ZKqOOYkhLIHR86cBMfeKjGVSIf4vIFkxpGvhaORvbSpjXuu79W8c38V+q8tY5L1Cm0IA9lcc2cVXSEfVKztogKkQNeeVy3GzMsTlzZXhHKq2LzOmEHwT1fCdfH5dHlFICpC501kM3/0vq030s9VfmH3wSW4eF6yZwMgY3nuapWE8oWqbUsW5OeSkJZBU2o03NBKq+bCCcKQZAmTxLdpdEl4kKghRvo++aUXsPx5K3rO5P51E/vEuudgkkIzXK4G5PaLO3oyyw27yYTfO1kA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=gondor.apana.org.au smtp.mailfrom=ti.com;
+ 198.47.21.195) smtp.rcpttodomain=gondor.apana.org.au smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HjCpVw8qWmaAkNU5FfTksqnQaQqwTpWd9WIEGshVKuA=;
- b=nK0W7G6Hi2G1TsD7At0ImGE05sysLAIxTX+AXNS9nHFYMxFO5ZwaVZo33gKXMgLnIGbNu+VqtinK/AcprAcdD+ggHe5urvGTU6I4wc0DVJGAgsWG13qBoxIoIO219E8ZcIZiTMY34QlrbDu9UEXD4vzZ9EKc2m2LuKl6a4061+M=
-Received: from CH2PR20CA0030.namprd20.prod.outlook.com (2603:10b6:610:58::40)
- by SJ5PPFEBE40EC96.namprd10.prod.outlook.com (2603:10b6:a0f:fc02::7db) with
+ bh=+41zMr1TLBFTI7/N3STsg9fsxsXeStoKWcEzFNJnVdA=;
+ b=Ot0qbR/MZN8zD/lqVQoY2rXaJDZ0lhUUtCLRCoD4phhEILdSiVZy9PnY5OVJJ0vUvLozNokUnoXH4kfu/dpjK8zjwHroIPAWWalq1n0v2lP3PVMWUPx+b+qqaoHvQ1LLoWln9XYrNlS+V5Tmt0jQjmpfI034k9kcZgjDifQbDcw=
+Received: from MN2PR15CA0058.namprd15.prod.outlook.com (2603:10b6:208:237::27)
+ by MW5PR10MB5716.namprd10.prod.outlook.com (2603:10b6:303:1a3::7) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 16:43:20 +0000
-Received: from CH01EPF000BE943.namprd02.prod.outlook.com
- (2603:10b6:610:58:cafe::58) by CH2PR20CA0030.outlook.office365.com
- (2603:10b6:610:58::40) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 16:44:07 +0000
+Received: from IA0PEPF00000046.namprd04.prod.outlook.com
+ (2603:10b6:208:237:cafe::74) by MN2PR15CA0058.outlook.office365.com
+ (2603:10b6:208:237::27) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 16:43:20 +0000
+ Dec 2026 16:44:06 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- CH01EPF000BE943.mail.protection.outlook.com (10.167.244.135) with Microsoft
+ 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
+Received: from flwvzet201.ext.ti.com (198.47.21.195) by
+ IA0PEPF00000046.mail.protection.outlook.com (10.167.249.170) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 16:43:19 +0000
-Received: from DLEE202.ent.ti.com (157.170.170.77) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 16:44:05 +0000
+Received: from DFLE203.ent.ti.com (10.64.6.61) by flwvzet201.ext.ti.com
+ (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 4 Dec
- 2026 10:42:45 -0600
-Received: from DLEE204.ent.ti.com (157.170.170.84) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 10:42:56 -0600
+Received: from DFLE203.ent.ti.com (10.64.6.61) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 4 Dec
- 2026 10:42:44 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE204.ent.ti.com
- (157.170.170.84) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 10:42:56 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Fri, 4 Dec 2026 10:42:44 -0600
+ Transport; Fri, 4 Dec 2026 10:42:56 -0600
 Received: from pratham-Workstation-PC (pratham-workstation-pc.dhcp.ti.com [10.24.53.205])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B4GghqB1880698;
-	Fri, 4 Dec 2026 10:42:44 -0600
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B4GgsDN938811;
+	Fri, 4 Dec 2026 10:42:55 -0600
 From: T Pratham <t-pratham@ti.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller"
-	<davem@davemloft.net>
-CC: T Pratham <t-pratham@ti.com>, <linux-crypto@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, Sebin Francis <sebin.francis@ti.com>,
-        "Manorit Chawdhry" <m-chawdhry@ti.com>,
-        Vishal Mahaveer <vishalm@ti.com>, "Praneeth Bajjuri" <praneeth@ti.com>
-Subject: [PATCH v11 0/2] Add support for hashing algorithms in TI DTHE V2
-Date: Fri, 4 Dec 2026 22:12:33 +0530
-Message-ID: <20261204164236.489112-1-t-pratham@ti.com>
+To: T Pratham <t-pratham@ti.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>
+CC: Sebin Francis <sebin.francis@ti.com>,
+        Manorit Chawdhry
+	<m-chawdhry@ti.com>,
+        Vishal Mahaveer <vishalm@ti.com>, Praneeth Bajjuri
+	<praneeth@ti.com>,
+        <linux-kernel@vger.kernel.org>, <linux-crypto@vger.kernel.org>
+Subject: [PATCH v11 1/2] crypto: ti - Add support for SHA224/256/384/512 in DTHEv2 driver
+Date: Fri, 4 Dec 2026 22:12:34 +0530
+Message-ID: <20261204164236.489112-2-t-pratham@ti.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204164236.489112-1-t-pratham@ti.com>
+References: <20261204164236.489112-1-t-pratham@ti.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -146,51 +150,50 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE943:EE_|SJ5PPFEBE40EC96:EE_
-X-MS-Office365-Filtering-Correlation-Id: f21372ae-1994-440e-cffe-08df5225b3ed
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000046:EE_|MW5PR10MB5716:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3acd0d01-1760-420f-acfe-08df5225cf93
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|376014|23010399003|6133799003|18002099003|3023799007|13003099007|261021121427099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261009223027099003|261021123027099003|261102123227099003|261022075727099003|261102130727099003|261009221227099003|261022105027099003;
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021123027099003|261021130227099003|261021135927099003|261021133027099003|261026135527099003|261021121427099003|261026130827099003|261022115727099003|261026121527099003|261026140227099003|261009223027099003|261022075727099003|261022105027099003|261009221227099003|261022113327099003|261102130727099003|261102123227099003|261028144727099003|18002099003|22082099003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	bhFOUnPUQSHXV4ElTmbpo7pqz15k7Q329ER+gaxOxwTytUJeTWTT/UmtN9jJ2m80wQWWiNO4ji8qWMFTvvq80aQ/04tCS+LIHOUqimvTVghizs/v9rqtJagQ4F7kude7MYXlZDgS1DI1mA1T/5iEQgDlLt4DsdVnaCCpyuAxMfKeT0UxBvBsiLa3b+3JysTOUiFul7d5w2whfwBECopho3tFh0Eak5kTaPQC1jnrXnK1GnqkIJb5XO7fZVGZL3xSQwq8X26fniACuZTNu/Wr3MU5xZjScEodc1LeRa7HB/oaHE01ZADeWHYdxCDFhmnaU3DZS8uoBnxxvjhwpfVEtxvCGhCtyc/CF3B5OqU/e99ZtcfC1/XLHOpAH/U2Jr0/1gfz8FeLGDPmxXIrZB9ebB2F2RusCH/TgmKcUCRDNp5V/IrBfOaU20B54It1v4AN+6AfqFvCE3rCXcu0D/vJT+QE7PlPPI0j9GrAXpVAeCFrHyyuZC3wLGIoGxUh/XgY3p9dM+xd2vIx1GPrQXbdfZb2Ca6K1Ne7Ebhfuo3D82xPqxwP306O2PzxfRsj7plN9O7zY8k5FaBnh6LUtEibRC4j1zb/WoFulP+/RujVnfepfi1zhlKo3JMzWDQBH95PzTO4Db5boMujZF97wF94dM9RAQT+JNQuTxI3xBxahBU=
+	kZ1Hg9MUtl0+yJDAyMbXMJ1SSXJkzaT06vIN0YcMKbAttPy79u9inBSb5euuzqDsRIQW2DWJu0NG+Sq/f2lLiFC35D7x+fDLMNoyM9dMNrCoAm1pKABqo7bfwEmh2wB2yldJXqDgW3QmiSPO6kl5dFG1xERBFmfHjugwai91ZnO2IIy8ko61PwLY7L0MgILBumkTvYD1MnuOXu6O6ARu+3kqnq6jLARx0GTai0+vF9KXFU1LoskzvVN0P+qjL+eNhg1uK4eCl8d2XWp7nix8s4lRkmUrgudrU0VQbDolf8EyjFd95M4e5gfzIbDMYTXBnG2jGgw+E4CK+oRVVXy1aYpU85f2yD28mI7A9SyJDo+rwmQD8JdpZnO1P0dyIIkXAqUmLldvSieRzHTzryCYU312OZW/Fp2P6INytZDa/VqA1Y0uxh1SdinEKM7+Wt3EfvbuSHuWpAVtuvWGwTak3Uuiio5bMMTO9G5PV8OHZd4i2QAqe4aMvgk+3mcEHyJ5adxQKRWAwqgemioVMOcZKKgDSj9GMbAxX9r3K65/3cymOEKtH0s95rtSbi75HW/dXAd4lQlzpE3JuIbL9fb1Bq7+e10ZmPaXiFLcNR+kuI2ij27LGgkrPw8FSX6UVrZ9Lgo/Pk2IeP1sK07mxVYpvA==
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(23010399003)(6133799003)(18002099003)(3023799007)(13003099007)(261021121427099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261009223027099003)(261021123027099003)(261102123227099003)(261022075727099003)(261102130727099003)(261009221227099003)(261022105027099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021123027099003)(261021130227099003)(261021135927099003)(261021133027099003)(261026135527099003)(261021121427099003)(261026130827099003)(261022115727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261022075727099003)(261022105027099003)(261009221227099003)(261022113327099003)(261102130727099003)(261102123227099003)(261028144727099003)(18002099003)(22082099003)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	HBmUzN7zzGslXX9lk9j8tXMP9uUNZOqOrq6QPpTU/FozXy2wSPOT8cpZhJrZQfHCyqst277ezlyKgD0U6a+1V/V1wg9mNcpnRLZJW/v6MZpAKAMs2cskVwS1qCwvtO/lE4uMf7gabxbREY7w1sJtoN6XqudnZaMKxX7FmKCFZnM0Qwr70+BgLP/uY173UB0McSt5SE1mtZaORugMQy1sLlEwLbyddVdOJ6M6KVTk9LJxtECn+bhM+fDAguk1wsi9tPBhunXh5V2spRG0htTM6x5mPCvlJBe/nXAcpzJLgl/dNdG/VB8eXdc/QOsZbjX0pAOKXbVAFBZO+5qTIgqmTNFHOpFHeo4O/5wC9b+iCiiQxxpFahQxtijHNvaxA2HFdUuXySWpTZWqfumFzB9MKZrcKD7cGcA72WRtKAM35zKVoHnoeKCsRoXmzRlWHGJv
+	7nHPGPTpsM/G5d5AmlxNXJklEUQt/3avop9PSTucgP9PYua0f67V4EkXZrg1uqfPFtEhm44QkoGEQmcbinukj0xpS0mTmdP9DSY12An0fVQJKnI1BYfD0vtl5NxLqgldNQMsq72rOD1AiPaRgHSIgUBwsC35hwlug5QXYIdp2XV9AoKgsdDjiEkabX4hwE2c31ueIN7L0vC3DdquhXxVSgVuX2E1Xemqq2XCWyrweyExEGf8aKzAaJ3g4tLQT1NsH7O+wnHyEzOLEqeWdo82nHi3MSEwfsgsft8umvw5MCTW4KBHjwW/WnqmQzCy62gPT8r6A0Dzl2lzUg98iHH5taUsnaCA+GBtzJy6QYPqFVEvHDbPCsETPUlo+gs/89KQYK+UwvbZSOdqvEEzaf5Qw0A3kx0BJxBeVIVuWkah+ValJTug3YpeCtmsCctF3Jvt
 X-Exchange-RoutingPolicyChecked:
-	aid2nQ8w0Q2oevNZGnh1y2x6Wo4Kf/7Jj2ZR6bTmpAsYmXj4KFryNyrzJGCvCrPEQLL+LAUKhiBzHSCJb5ApNUxeJx7kui1r0kaD43y/hHHM0HXp7+OgmWYofEKo21BqWWmysJQ/l/i/5NDs+wGTHdhDZ3o+IBrDXSYNngCdLb8ms9cBzdsU/hiBXSXHVwzgu/uBnb/rCQ9Qi3igHgLgg7XMATwKYN/Oc7xRywBSV8lmsVIzOWbtYQhRIcGRyp9h1f0xF1GXZZlN74n5BRP8F0cpTlfTLltPJUYKLBdKQwePSNeBQDo7HRqh7X865pTQjHOvq0SkZ5PgbEwN0Lh1AA==
+	d0lUwD2i+LViBkjVcsHkEMkOouLaffbpsJcCuRTteHC0ZRBMFKiFDSBXcNU8aW4HwKrmjVZNLJ62cspQQmb1w0ou8Znla44v8OlRkUAkVLPFxVKpoL59bqE+RUV8cJ6fWCoRb+CJ3t8QgWa6Ac2AREZtPJymU1nt+PwAXlYf2gOtSQ+9zED4iemzyr9yCXBr8+kVjnYGHJYDF53AV+xWwIo+155RSdbfi0VR5lwPoRiXm1C7XEQgLfBQdEAM9YEID7hLz0JgoEnB4DFYZKlTzlAUHkxD5EfENIXZ6Irb9LvJ0aE0BsKsSXNF7hY9WFXX4xI3gN8+LQIsB5uSJT4fhg==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:43:19.4836
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 16:44:05.8531
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f21372ae-1994-440e-cffe-08df5225b3ed
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3acd0d01-1760-420f-acfe-08df5225cf93
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE943.namprd02.prod.outlook.com
+	IA0PEPF00000046.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFEBE40EC96
-X-Authority-Analysis: v=2.4 cv=TrJzFzXh c=1 sm=1 tr=0 ts=6b12edb0 cx=c_pps
- a=0vJwjWeN+wUybMchBBml3A==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8 a=sozttTNsAAAA:8 a=NEAV23lmAAAA:8
- a=snZgaE2kzfIizjYEWR0A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX3suk/x+8UXwb
- UcsFViLuxMCUZltCxEtXfORGVMpDlTy4O/OLCP5qFSa3rnq0E3Z2lELUKvcdibAGMFR3O7/fKRa
- ggHWH4e7PSD5WrnguvRwFHgWDUOMM3M=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfXw00uxD5YGVnl
- 1uhrAs6pBvxTdfjhX5wFRpxP/JgcFYQ8op5lsgFH70lxv/I36nA0hJfqNGJ86UqY4Z2ldUFULQW
- fXkfEChGG/l5blIHK2u+8T4CqyTg28AP2fAD6oKfDZkQtGNh7U7R9MNWkR6sab33+5kPgUcPRI+
- OOxu4xPQgS1eTxnh+aGvLx31Xd41Z0qiAALOrA02F55rx7mQU2iUvBdaRIfGgiQ+j2zy6+LBTxR
- jESVj5alY5dggBvu96jM08ViAlz4XFO1s+m3okcfVgpscje4vdi/95+z5qMgx62w7k5uKH3BToh
- fEfWum22eSzYqio4b1/6IZgOzc8zzlWz1RKxivGM5SJ52FlTJpVLOVu53z230s+fjTiYTrrwx7k
- 3VQ9uwBnr7PMu5VvivjU/WEKnU+CjmEVrwpRaSlKIoTYv1VQZ5SvQfbU5PJDdj/yNo8ImgmoC22
- hA7vgqdxf4nRPz05gsg==
-X-Proofpoint-GUID: QgmmAtMeYWMRT5cGEH85JUnPLLc_Ah2i
-X-Proofpoint-ORIG-GUID: QgmmAtMeYWMRT5cGEH85JUnPLLc_Ah2i
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW5PR10MB5716
+X-Authority-Analysis: v=2.4 cv=TrJzFzXh c=1 sm=1 tr=0 ts=6b12eddf cx=c_pps
+ a=DmgWn/vclFWqUiYYRim7xg==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
+ a=sozttTNsAAAA:8 a=LHHoVR5pjg4B5qGUlHAA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX9WPsgTc8SVdw
+ 6uOBjOVNlBh0N9W7mAka6XvQTrpr8puC2owDRliesVbGRdIA8W5q24HDPMBBwoh8UH/5ujpo9AX
+ oWqKAGpf/GlU1Rldh7pgozvs2G7/TkY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NiBTYWx0ZWRfX1zptiBHV+uZ1
+ CjPmc5pocKIl688dA6wQHaPirR3X8vILFF6gUJtZ3ihLXFabe4lp0QmjKOGf6gWrDEjHUSsodaG
+ Fk0kYlYpyTek3u7a9pc0IOt1HojySB+MvPIAOx5b6c3xV47yvy07d/kHAmN0G972/xs4dPtTYW/
+ L4SZO+EZSJ3yM5Ol6Y9O1a4vOEpNGbAxF3tswXlkefDHDwipLd5vxvXASJ0Oqtgk7ccj3V4Lb/v
+ 8izHdm/nL0foY210o9SeUa9a4+WIuJs8vp5Jsmmx+jIorf1/YHZuR9K1uj27EVB9Yb+YXOzhfgw
+ KDGeN1tIfFGFO7kCEag61ZLQ1pB2YMRHD7ipb76nJaisXaiLoyRcqev+Sw42mYuwuZTp73N/Kdq
+ 7Q61gQTMtQDlZzWDCM1La9WvZ1tNRaS9fkTpDHjcR9KRus5FACOBizB7jf5jOSu/9lDbFYx5Rcm
+ a+TaDcbOZMUegmwRWmw==
+X-Proofpoint-GUID: KgB_howTqlqJa9nW8LNTrL2rVJvGXD3g
+X-Proofpoint-ORIG-GUID: KgB_howTqlqJa9nW8LNTrL2rVJvGXD3g
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
@@ -200,114 +203,1355 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040066
 
-DTHEv2 is a new cryptography engine introduced in TI AM62L SoC. The
-features of DTHEv2 were detailed in [1]. Additional hardware details
-available in SoC TRM [2]. DTHEv2 includes, among its various
-sub-components, a hashing engine which is compliant with various IETF
-and NIST standards, including FIPS 180-3 and FIPS PUB 198.
-
-This patch series adds support for the hashing algorithms
-SHA224/256/384/512 as well as their HMAC counnterparts for the hashing
-engine of Texas Instruments DTHE V2 crypto driver.
-
-The driver is tested using full kernel crypto selftests
-(CRYPTO_SELFTESTS_FULL) which all pass successfully [3].
+Add support for SHA224, SHA256, SHA384, SHA512 algorithms in the Hashing
+Engine of the DTHEv2 hardware cryptographic engine.
 
 Signed-off-by: T Pratham <t-pratham@ti.com>
 ---
-[1]: [PATCH v7 0/2] Add support for Texas Instruments DTHEv2 Crypto
-Engine
-Link: https://lore.kernel.org/all/20250820092710.3510788-1-t-pratham@ti.com/
-
-[2]: Section 14.6.3 (DMA Control Registers -> DMASS_DTHE)
-Link: https://www.ti.com/lit/ug/sprujb4/sprujb4.pdf
-
-[3]: DTHEv2 kernel self-tests logs
-Link: https://gist.github.com/Pratham-T/fd15b8e0ee815bcb420a60d451a0cf18
-
-[4]: [PATCH v13 0/15] Fix several issues in DTHEv2 driver
-Link: https://lore.kernel.org/all/20261112081204.1146395-1-t-pratham@ti.com/
-
-Changelog:
-v11:
- - Separate AES and Hashing engine tfm_ctx structs.
- - Revise hash state export/import, with only exporting/inporting
-   partial state and bytecount (which the software hash uses).
- - Do endian-ness conversion of state exported/imported so that software
-   gets it in the expected format.
- - Drop NO_EXPORT_CORE flag.
- - HMAC Key preprocessing rework. The key preprocess now gets completed
-   within setkey function and not with the first request. As a result,
-   the ctx now has the processed ipad/opad values.
- - Remove zero final handling through hardware by holding back a block.
-   Thus simplifying state handling. Do software fallback for zero sized
-   final/finup.
- - Renaming of some variables.
- - Re-arranging of some functions.
- - Updated to using dmaengine_desc_set_callback() utility.
-v10:
- - Rebase on top of latest tree. 
- - Changed reqsize in algorithms to adjust for DMA padding.
-v9:
- - Added overflow check on addition of lengths
-v8: 
- - Minor fixes based on Sashiko comments on [4] and changes in [4]
-v7:
- - Minor fixes based on Sashiko comments on [4]
-v6:
- - Dropped MD5 and HMAC(MD5)
- - Fixed errors pointed by Sashiko
-v5:
- - Removed CRYPTO_AHASH_ALG_FINAL_NON_ZERO and FINUP_MAX. Implemented
-   the same mechanism in the driver itself by witholding one block in
-   the req ctx. 
-v4:
- - Export initial state when phash_available = 0
-v3:
- - Check for error in registration individualy for hash and aes driver
-   algos.
- - Fixed comment style in dthev2-common.c
-v2:
- - Completely revamped the driver to use the new CRYPTO_AHASH_BLOCK_ONLY
-   framework for handling partial blocks and crypto_engine for queueing.
- - Added HMAC as well.
-
-Link to previous versions:
-v10:
-https://lore.kernel.org/all/20261123142918.3451969-1-t-pratham@ti.com/
-v9:
-https://lore.kernel.org/all/20260910180424.2131193-1-t-pratham@ti.com/
-v8:
-https://lore.kernel.org/all/20260910105014.1552521-1-t-pratham@ti.com/
-v7:
-https://lore.kernel.org/all/20260827133542.619717-1-t-pratham@ti.com/
-v6:
-https://lore.kernel.org/all/20260827112653.530273-1-t-pratham@ti.com/ 
-v5:
-https://lore.kernel.org/all/20260807110501.975130-1-t-pratham@ti.com/
-v4:
-https://lore.kernel.org/all/20260526094355.555712-1-t-pratham@ti.com/
-v3:
-https://lore.kernel.org/all/20260226131103.3560884-1-t-pratham@ti.com/
-v2:
-https://lore.kernel.org/all/20260121132408.743777-1-t-pratham@ti.com/
-v1:
-https://lore.kernel.org/all/20250218104943.2304730-1-t-pratham@ti.com/
----
-
-T Pratham (2):
-  crypto: ti - Add support for SHA224/256/384/512 in DTHEv2 driver
-  crypto: ti - Add support for HMAC in DTHEv2 driver
-
- drivers/crypto/ti/Kconfig         |    3 +
- drivers/crypto/ti/Makefile        |    2 +-
- drivers/crypto/ti/dthev2-aes.c    |   66 +-
- drivers/crypto/ti/dthev2-common.c |   43 +-
- drivers/crypto/ti/dthev2-common.h |   86 ++-
- drivers/crypto/ti/dthev2-hash.c   | 1112 +++++++++++++++++++++++++++++
- 6 files changed, 1263 insertions(+), 49 deletions(-)
+ drivers/crypto/ti/Kconfig         |   2 +
+ drivers/crypto/ti/Makefile        |   2 +-
+ drivers/crypto/ti/dthev2-aes.c    |  66 ++-
+ drivers/crypto/ti/dthev2-common.c |  43 +-
+ drivers/crypto/ti/dthev2-common.h |  65 ++-
+ drivers/crypto/ti/dthev2-hash.c   | 780 ++++++++++++++++++++++++++++++
+ 6 files changed, 911 insertions(+), 47 deletions(-)
  create mode 100644 drivers/crypto/ti/dthev2-hash.c
 
+diff --git a/drivers/crypto/ti/Kconfig b/drivers/crypto/ti/Kconfig
+index 1a3a571ac8cef..90af2c7cb1c55 100644
+--- a/drivers/crypto/ti/Kconfig
++++ b/drivers/crypto/ti/Kconfig
+@@ -10,6 +10,8 @@ config CRYPTO_DEV_TI_DTHEV2
+ 	select CRYPTO_XTS
+ 	select CRYPTO_GCM
+ 	select CRYPTO_CCM
++	select CRYPTO_SHA256
++	select CRYPTO_SHA512
+ 	select SG_SPLIT
+ 	help
+ 	  This enables support for the TI DTHE V2 hw cryptography engine
+diff --git a/drivers/crypto/ti/Makefile b/drivers/crypto/ti/Makefile
+index b883078f203d7..a90bc97a52321 100644
+--- a/drivers/crypto/ti/Makefile
++++ b/drivers/crypto/ti/Makefile
+@@ -1,3 +1,3 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_CRYPTO_DEV_TI_DTHEV2) += dthev2.o
+-dthev2-objs := dthev2-common.o dthev2-aes.o
++dthev2-objs := dthev2-common.o dthev2-aes.o dthev2-hash.o
+diff --git a/drivers/crypto/ti/dthev2-aes.c b/drivers/crypto/ti/dthev2-aes.c
+index 3d494de552656..60a9b5e14dc80 100644
+--- a/drivers/crypto/ti/dthev2-aes.c
++++ b/drivers/crypto/ti/dthev2-aes.c
+@@ -21,7 +21,6 @@
+ #include <linux/dmaengine.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/io.h>
+-#include <linux/iopoll.h>
+ #include <linux/scatterlist.h>
+ 
+ /* Registers */
+@@ -105,11 +104,10 @@ enum aes_ctrl_mode_masks {
+ #define DTHE_AES_GCM_AAD_MAXLEN			(BIT_ULL(32) - 1)
+ #define DTHE_AES_CCM_AAD_MAXLEN			(BIT(16) - BIT(8))
+ #define DTHE_AES_CCM_CRYPT_MAXLEN		(BIT_ULL(61) - 1)
+-#define POLL_TIMEOUT_INTERVAL			HZ
+ 
+ static int dthe_cipher_init_tfm(struct crypto_skcipher *tfm)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 	const char *alg_name = crypto_tfm_alg_name(crypto_skcipher_tfm(tfm));
+ 
+ 	ctx->dev = dthe_get_dev();
+@@ -131,7 +129,7 @@ static int dthe_cipher_init_tfm(struct crypto_skcipher *tfm)
+ 
+ static void dthe_cipher_exit_tfm(struct crypto_skcipher *tfm)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 
+ 	crypto_free_sync_skcipher(ctx->skcipher_fb);
+ 	dthe_put_dev(ctx->dev);
+@@ -139,7 +137,7 @@ static void dthe_cipher_exit_tfm(struct crypto_skcipher *tfm)
+ 
+ static int dthe_aes_setkey(struct crypto_skcipher *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 
+ 	ctx->keylen = keylen;
+ 	memcpy(ctx->key, key, keylen);
+@@ -154,7 +152,7 @@ static int dthe_aes_setkey(struct crypto_skcipher *tfm, const u8 *key, unsigned
+ 
+ static int dthe_aes_ecb_setkey(struct crypto_skcipher *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 
+ 	if (keylen != AES_KEYSIZE_128 && keylen != AES_KEYSIZE_192 && keylen != AES_KEYSIZE_256)
+ 		return -EINVAL;
+@@ -166,7 +164,7 @@ static int dthe_aes_ecb_setkey(struct crypto_skcipher *tfm, const u8 *key, unsig
+ 
+ static int dthe_aes_cbc_setkey(struct crypto_skcipher *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 
+ 	if (keylen != AES_KEYSIZE_128 && keylen != AES_KEYSIZE_192 && keylen != AES_KEYSIZE_256)
+ 		return -EINVAL;
+@@ -178,7 +176,7 @@ static int dthe_aes_cbc_setkey(struct crypto_skcipher *tfm, const u8 *key, unsig
+ 
+ static int dthe_aes_ctr_setkey(struct crypto_skcipher *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 
+ 	if (keylen != AES_KEYSIZE_128 && keylen != AES_KEYSIZE_192 && keylen != AES_KEYSIZE_256)
+ 		return -EINVAL;
+@@ -190,7 +188,7 @@ static int dthe_aes_ctr_setkey(struct crypto_skcipher *tfm, const u8 *key, unsig
+ 
+ static int dthe_aes_xts_setkey(struct crypto_skcipher *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 	int ret;
+ 
+ 	if (keylen != 2 * AES_KEYSIZE_128 &&
+@@ -207,7 +205,7 @@ static int dthe_aes_xts_setkey(struct crypto_skcipher *tfm, const u8 *key, unsig
+ 	return 0;
+ }
+ 
+-static void dthe_aes_set_ctrl_key(struct dthe_tfm_ctx *ctx,
++static void dthe_aes_set_ctrl_key(struct dthe_aes_tfm_ctx *ctx,
+ 				  struct dthe_aes_req_ctx *rctx,
+ 				  u32 *iv_in)
+ {
+@@ -297,7 +295,7 @@ static void dthe_aes_set_ctrl_key(struct dthe_tfm_ctx *ctx,
+ 
+ static int dthe_aes_do_fallback(struct skcipher_request *req)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = skcipher_request_ctx_dma(req);
+ 
+ 	SYNC_SKCIPHER_REQUEST_ON_STACK(subreq, ctx->skcipher_fb);
+@@ -322,7 +320,7 @@ static void dthe_aes_dma_in_callback(void *data)
+ static int dthe_aes_run(struct crypto_engine *engine, void *areq)
+ {
+ 	struct skcipher_request *req = container_of(areq, struct skcipher_request, base);
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = skcipher_request_ctx_dma(req);
+ 	struct dthe_data *dev_data = rctx->dev_data;
+ 
+@@ -520,7 +518,7 @@ static int dthe_aes_run(struct crypto_engine *engine, void *areq)
+ 
+ aes_inval_nent_err:
+ 	local_bh_disable();
+-	crypto_finalize_skcipher_request(dev_data->engine, req, ret);
++	crypto_finalize_skcipher_request(engine, req, ret);
+ 	local_bh_enable();
+ 	dthe_put_drvdata(dev_data);
+ 	return 0;
+@@ -528,7 +526,7 @@ static int dthe_aes_run(struct crypto_engine *engine, void *areq)
+ 
+ static int dthe_aes_crypt(struct skcipher_request *req)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_skcipher_ctx(crypto_skcipher_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = skcipher_request_ctx_dma(req);
+ 	struct dthe_data *dev_data;
+ 	struct crypto_engine *engine;
+@@ -564,7 +562,7 @@ static int dthe_aes_crypt(struct skcipher_request *req)
+ 
+ 	rctx->dev_data = dev_data;
+ 
+-	engine = dev_data->engine;
++	engine = dev_data->aes_engine;
+ 	ret = crypto_transfer_skcipher_request_to_engine(engine, req);
+ 	if (ret != -EINPROGRESS && ret != -EBUSY)
+ 		dthe_put_drvdata(dev_data);
+@@ -590,7 +588,7 @@ static int dthe_aes_decrypt(struct skcipher_request *req)
+ 
+ static int dthe_aead_init_tfm(struct crypto_aead *tfm)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 	const char *alg_name = crypto_tfm_alg_name(crypto_aead_tfm(tfm));
+ 
+ 	ctx->dev = dthe_get_dev();
+@@ -611,7 +609,7 @@ static int dthe_aead_init_tfm(struct crypto_aead *tfm)
+ 
+ static void dthe_aead_exit_tfm(struct crypto_aead *tfm)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 
+ 	crypto_free_sync_aead(ctx->aead_fb);
+ 	dthe_put_dev(ctx->dev);
+@@ -741,7 +739,7 @@ static int dthe_aead_read_tag(struct dthe_aes_req_ctx *rctx, u32 *tag)
+ 
+ 	ret = readl_relaxed_poll_timeout(aes_base_reg + DTHE_P_AES_CTRL, val,
+ 					 (val & DTHE_AES_CTRL_SAVED_CTX_READY),
+-					 0, POLL_TIMEOUT_INTERVAL);
++					 0, DTHE_POLL_TIMEOUT_INTERVAL);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -754,7 +752,7 @@ static int dthe_aead_read_tag(struct dthe_aes_req_ctx *rctx, u32 *tag)
+ 
+ static int dthe_aead_enc_get_tag(struct aead_request *req)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = aead_request_ctx_dma(req);
+ 	u32 tag[AES_BLOCK_WORDS];
+ 	u64 assoclen = req->assoclen;
+@@ -784,7 +782,7 @@ static int dthe_aead_enc_get_tag(struct aead_request *req)
+ 
+ static int dthe_aead_dec_verify_tag(struct aead_request *req)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = aead_request_ctx_dma(req);
+ 	u32 tag_out[AES_BLOCK_WORDS];
+ 	u32 tag_in[AES_BLOCK_WORDS];
+@@ -818,7 +816,7 @@ static int dthe_aead_dec_verify_tag(struct aead_request *req)
+ 
+ static int dthe_aead_setkey(struct crypto_aead *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 
+ 	if (keylen != AES_KEYSIZE_128 && keylen != AES_KEYSIZE_192 && keylen != AES_KEYSIZE_256)
+ 		return -EINVAL;
+@@ -833,7 +831,7 @@ static int dthe_aead_setkey(struct crypto_aead *tfm, const u8 *key, unsigned int
+ 
+ static int dthe_gcm_aes_setkey(struct crypto_aead *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 	int ret;
+ 
+ 	ret = dthe_aead_setkey(tfm, key, keylen);
+@@ -849,7 +847,7 @@ static int dthe_gcm_aes_setkey(struct crypto_aead *tfm, const u8 *key, unsigned
+ 
+ static int dthe_ccm_aes_setkey(struct crypto_aead *tfm, const u8 *key, unsigned int keylen)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 	int ret;
+ 
+ 	ret = dthe_aead_setkey(tfm, key, keylen);
+@@ -865,7 +863,7 @@ static int dthe_ccm_aes_setkey(struct crypto_aead *tfm, const u8 *key, unsigned
+ 
+ static int dthe_aead_setauthsize(struct crypto_aead *tfm, unsigned int authsize)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(tfm);
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 
+ 	/* Invalid auth size will be handled by crypto_aead_setauthsize() */
+ 	ctx->authsize = authsize;
+@@ -875,7 +873,7 @@ static int dthe_aead_setauthsize(struct crypto_aead *tfm, unsigned int authsize)
+ 
+ static int dthe_aead_do_fallback(struct aead_request *req)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = aead_request_ctx_dma(req);
+ 
+ 	SYNC_AEAD_REQUEST_ON_STACK(subreq, ctx->aead_fb);
+@@ -900,7 +898,7 @@ static void dthe_aead_dma_in_callback(void *data)
+ static int dthe_aead_run(struct crypto_engine *engine, void *areq)
+ {
+ 	struct aead_request *req = container_of(areq, struct aead_request, base);
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = aead_request_ctx_dma(req);
+ 	struct dthe_data *dev_data = rctx->dev_data;
+ 
+@@ -1209,7 +1207,7 @@ static int dthe_aead_run(struct crypto_engine *engine, void *areq)
+ 
+ static int dthe_aead_crypt(struct aead_request *req)
+ {
+-	struct dthe_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
++	struct dthe_aes_tfm_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
+ 	struct dthe_aes_req_ctx *rctx = aead_request_ctx_dma(req);
+ 	struct dthe_data *dev_data;
+ 	struct crypto_engine *engine;
+@@ -1272,7 +1270,7 @@ static int dthe_aead_crypt(struct aead_request *req)
+ 
+ 	rctx->dev_data = dev_data;
+ 
+-	engine = dev_data->engine;
++	engine = dev_data->aes_engine;
+ 	ret = crypto_transfer_aead_request_to_engine(engine, req);
+ 	if (ret != -EINPROGRESS && ret != -EBUSY)
+ 		dthe_put_drvdata(dev_data);
+@@ -1315,7 +1313,7 @@ static struct skcipher_engine_alg cipher_algs[] = {
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_alignmask		= AES_BLOCK_SIZE - 1,
+ 			.cra_blocksize		= AES_BLOCK_SIZE,
+-			.cra_ctxsize		= sizeof(struct dthe_tfm_ctx),
++			.cra_ctxsize		= sizeof(struct dthe_aes_tfm_ctx),
+ 			.cra_reqsize		= sizeof(struct dthe_aes_req_ctx) +
+ 						  CRYPTO_DMA_PADDING,
+ 			.cra_module		= THIS_MODULE,
+@@ -1341,7 +1339,7 @@ static struct skcipher_engine_alg cipher_algs[] = {
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_alignmask		= AES_BLOCK_SIZE - 1,
+ 			.cra_blocksize		= AES_BLOCK_SIZE,
+-			.cra_ctxsize		= sizeof(struct dthe_tfm_ctx),
++			.cra_ctxsize		= sizeof(struct dthe_aes_tfm_ctx),
+ 			.cra_reqsize		= sizeof(struct dthe_aes_req_ctx) +
+ 						  CRYPTO_DMA_PADDING,
+ 			.cra_module		= THIS_MODULE,
+@@ -1367,7 +1365,7 @@ static struct skcipher_engine_alg cipher_algs[] = {
+ 						  CRYPTO_ALG_KERN_DRIVER_ONLY |
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_blocksize		= 1,
+-			.cra_ctxsize		= sizeof(struct dthe_tfm_ctx),
++			.cra_ctxsize		= sizeof(struct dthe_aes_tfm_ctx),
+ 			.cra_reqsize		= sizeof(struct dthe_aes_req_ctx) +
+ 						  CRYPTO_DMA_PADDING,
+ 			.cra_module		= THIS_MODULE,
+@@ -1393,7 +1391,7 @@ static struct skcipher_engine_alg cipher_algs[] = {
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_alignmask		= AES_BLOCK_SIZE - 1,
+ 			.cra_blocksize		= AES_BLOCK_SIZE,
+-			.cra_ctxsize		= sizeof(struct dthe_tfm_ctx),
++			.cra_ctxsize		= sizeof(struct dthe_aes_tfm_ctx),
+ 			.cra_reqsize		= sizeof(struct dthe_aes_req_ctx) +
+ 						  CRYPTO_DMA_PADDING,
+ 			.cra_module		= THIS_MODULE,
+@@ -1422,7 +1420,7 @@ static struct aead_engine_alg aead_algs[] = {
+ 						  CRYPTO_ALG_ASYNC |
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_blocksize		= 1,
+-			.cra_ctxsize		= sizeof(struct dthe_tfm_ctx),
++			.cra_ctxsize		= sizeof(struct dthe_aes_tfm_ctx),
+ 			.cra_reqsize		= sizeof(struct dthe_aes_req_ctx) +
+ 						  CRYPTO_DMA_PADDING,
+ 			.cra_module		= THIS_MODULE,
+@@ -1448,7 +1446,7 @@ static struct aead_engine_alg aead_algs[] = {
+ 						  CRYPTO_ALG_ASYNC |
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_blocksize		= 1,
+-			.cra_ctxsize		= sizeof(struct dthe_tfm_ctx),
++			.cra_ctxsize		= sizeof(struct dthe_aes_tfm_ctx),
+ 			.cra_reqsize		= sizeof(struct dthe_aes_req_ctx) +
+ 						  CRYPTO_DMA_PADDING,
+ 			.cra_module		= THIS_MODULE,
+diff --git a/drivers/crypto/ti/dthev2-common.c b/drivers/crypto/ti/dthev2-common.c
+index 0507bcf952c29..4bac096870632 100644
+--- a/drivers/crypto/ti/dthev2-common.c
++++ b/drivers/crypto/ti/dthev2-common.c
+@@ -127,6 +127,11 @@ static int dthe_dma_init(struct dthe_data *dev_data)
+ 		goto err_dma_sha_tx;
+ 	}
+ 
++	/*
++	 * Do AES Rx and Tx channel config here because it is invariant of AES mode
++	 * SHA Tx channel config is done before DMA transfer depending on hashing algorithm
++	 */
++
+ 	memzero_explicit(&cfg, sizeof(cfg));
+ 
+ 	cfg.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
+@@ -161,11 +166,21 @@ static int dthe_dma_init(struct dthe_data *dev_data)
+ 
+ static int dthe_register_algs(void)
+ {
+-	return dthe_register_aes_algs();
++	int ret = 0;
++
++	ret = dthe_register_hash_algs();
++	if (ret)
++		return ret;
++	ret = dthe_register_aes_algs();
++	if (ret)
++		dthe_unregister_hash_algs();
++
++	return ret;
+ }
+ 
+ static void dthe_unregister_algs(void)
+ {
++	dthe_unregister_hash_algs();
+ 	dthe_unregister_aes_algs();
+ }
+ 
+@@ -188,15 +203,26 @@ static int dthe_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	dev_data->engine = crypto_engine_alloc_init(dev, 1);
+-	if (!dev_data->engine) {
++	dev_data->aes_engine = crypto_engine_alloc_init(dev, 1);
++	if (!dev_data->aes_engine) {
+ 		ret = -ENOMEM;
+ 		goto probe_engine_err;
+ 	}
++	dev_data->hash_engine = crypto_engine_alloc_init(dev, 1);
++	if (!dev_data->hash_engine) {
++		ret = -ENOMEM;
++		goto probe_hash_engine_err;
++	}
++
++	ret = crypto_engine_start(dev_data->aes_engine);
++	if (ret) {
++		dev_err(dev, "Failed to start crypto engine for AES\n");
++		goto probe_engine_start_err;
++	}
+ 
+-	ret = crypto_engine_start(dev_data->engine);
++	ret = crypto_engine_start(dev_data->hash_engine);
+ 	if (ret) {
+-		dev_err(dev, "Failed to start crypto engine\n");
++		dev_err(dev, "Failed to start crypto engine for hash\n");
+ 		goto probe_engine_start_err;
+ 	}
+ 
+@@ -225,7 +251,9 @@ static int dthe_probe(struct platform_device *pdev)
+ 	dthe_put_drvdata(dev_data);
+ 	wait_for_completion(&dev_data->drain_compl);
+ probe_engine_start_err:
+-	crypto_engine_exit(dev_data->engine);
++	crypto_engine_exit(dev_data->hash_engine);
++probe_hash_engine_err:
++	crypto_engine_exit(dev_data->aes_engine);
+ probe_engine_err:
+ 	dma_release_channel(dev_data->dma_aes_rx);
+ 	dma_release_channel(dev_data->dma_aes_tx);
+@@ -248,7 +276,8 @@ static void dthe_remove(struct platform_device *pdev)
+ 	dthe_put_drvdata(dev_data);
+ 	wait_for_completion(&dev_data->drain_compl);
+ 
+-	crypto_engine_exit(dev_data->engine);
++	crypto_engine_exit(dev_data->aes_engine);
++	crypto_engine_exit(dev_data->hash_engine);
+ 
+ 	dma_release_channel(dev_data->dma_aes_rx);
+ 	dma_release_channel(dev_data->dma_aes_tx);
+diff --git a/drivers/crypto/ti/dthev2-common.h b/drivers/crypto/ti/dthev2-common.h
+index f1b0396b322a0..ec067da996fb9 100644
+--- a/drivers/crypto/ti/dthev2-common.h
++++ b/drivers/crypto/ti/dthev2-common.h
+@@ -17,6 +17,7 @@
+ #include <crypto/internal/aead.h>
+ #include <crypto/internal/hash.h>
+ #include <crypto/internal/skcipher.h>
++#include <crypto/sha2.h>
+ 
+ #include <linux/completion.h>
+ #include <linux/delay.h>
+@@ -24,16 +25,28 @@
+ #include <linux/dmapool.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/scatterlist.h>
+ 
+ #define DTHE_REG_SIZE		4
+ #define DTHE_DMA_TIMEOUT_MS	2000
++#define DTHE_POLL_TIMEOUT_INTERVAL	(10 * USEC_PER_MSEC)
+ /*
+- * Size of largest possible key (of all algorithms) to be stored in dthe_tfm_ctx
++ * Size of largest possible key (of all algorithms) to be stored in dthe_aes_tfm_ctx
+  * This is currently the keysize of XTS-AES-256 which is 512 bits (64 bytes)
+  */
+ #define DTHE_MAX_KEYSIZE	(AES_MAX_KEY_SIZE * 2)
+ 
++enum dthe_hash_alg_sel {
++	DTHE_HASH_MD5		= 0,
++	DTHE_HASH_SHA1		= BIT(1),
++	DTHE_HASH_SHA224	= BIT(2),
++	DTHE_HASH_SHA256	= BIT(1) | BIT(2),
++	DTHE_HASH_SHA384	= BIT(0),
++	DTHE_HASH_SHA512	= BIT(0) | BIT(1),
++	DTHE_HASH_ERR		= BIT(0) | BIT(1) | BIT(2),
++};
++
+ enum dthe_aes_mode {
+ 	DTHE_AES_ECB = 0,
+ 	DTHE_AES_CBC,
+@@ -50,7 +63,8 @@ enum dthe_aes_mode {
+  * @dev: Device pointer
+  * @regs: Base address of the register space
+  * @list: list node for dev
+- * @engine: Crypto engine instance
++ * @aes_engine: Crypto engine instance for AES Engine
++ * @hash_engine: Crypto engine instance for Hashing Engine
+  * @dma_aes_rx: AES Rx DMA Channel
+  * @dma_aes_tx: AES Tx DMA Channel
+  * @dma_sha_tx: SHA Tx DMA Channel
+@@ -62,7 +76,8 @@ struct dthe_data {
+ 	struct device *dev;
+ 	void __iomem *regs;
+ 	struct list_head list;
+-	struct crypto_engine *engine;
++	struct crypto_engine *aes_engine;
++	struct crypto_engine *hash_engine;
+ 
+ 	struct dma_chan *dma_aes_rx;
+ 	struct dma_chan *dma_aes_tx;
+@@ -84,7 +99,7 @@ struct dthe_list {
+ };
+ 
+ /**
+- * struct dthe_tfm_ctx - Transform ctx struct containing ctx for all sub-components of DTHE V2
++ * struct dthe_aes_tfm_ctx - Transform ctx struct for AES engine
+  * @dev: Device this transform is bound to.
+  * @keylen: AES key length
+  * @authsize: Authentication size for modes with authentication
+@@ -93,7 +108,7 @@ struct dthe_list {
+  * @aead_fb: Fallback crypto aead handle
+  * @skcipher_fb: Fallback crypto skcipher handle for AES-XTS mode
+  */
+-struct dthe_tfm_ctx {
++struct dthe_aes_tfm_ctx {
+ 	struct device *dev;
+ 	unsigned int keylen;
+ 	unsigned int authsize;
+@@ -127,6 +142,43 @@ struct dthe_aes_req_ctx {
+ 	struct dthe_data *dev_data;
+ };
+ 
++/**
++ * struct dthe_hash_tfm_ctx - Transform ctx struct for hashing engine
++ * @dev: Device this transform is bound to.
++ * @hash_mode: Hashing Engine mode
++ * @idigest_size: intermediate digest size in bytes of the hash algorithm selected
++ */
++struct dthe_hash_tfm_ctx {
++	struct device *dev;
++	enum dthe_hash_alg_sel hash_mode;
++	unsigned int idigest_size;
++};
++
++/**
++ * struct dthe_hash_req_ctx - Hashing engine ctx struct
++ * @idigest: buffer to store intermediate digest from a previous operation
++ * @digestcnt: stores the digest count (in bytes) from a previous operation; hardware only
++ *             provides a single 32-bit value even for SHA384/512
++ * @padding: padding buffer for handling unaligned data
++ * @flags: bitfield of flags for internal use.
++ *         bit 0-1: Current operation (update/finup/key preprocessing)
++ *         bit 2: If intermediate digest is available from a previous operation
++ * @hash_compl: Completion variable for use in manual completion in case of DMA callback failure
++ * @dev_data: Device data struct pointer
++ */
++struct dthe_hash_req_ctx {
++	u32 idigest[SHA512_DIGEST_SIZE / sizeof(u32)];
++	u32 digestcnt;
++
++	__dma_from_device_group_begin();
++	u8 padding[SHA512_BLOCK_SIZE];
++	__dma_from_device_group_end();
++
++	u8 flags;
++	struct completion hash_compl;
++	struct dthe_data *dev_data;
++};
++
+ /* Struct definitions end */
+ 
+ /**
+@@ -185,4 +237,7 @@ struct scatterlist *dthe_copy_sg(struct scatterlist *dst,
+ int dthe_register_aes_algs(void);
+ void dthe_unregister_aes_algs(void);
+ 
++int dthe_register_hash_algs(void);
++void dthe_unregister_hash_algs(void);
++
+ #endif
+diff --git a/drivers/crypto/ti/dthev2-hash.c b/drivers/crypto/ti/dthev2-hash.c
+new file mode 100644
+index 0000000000000..bc5931de55378
+--- /dev/null
++++ b/drivers/crypto/ti/dthev2-hash.c
+@@ -0,0 +1,780 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * K3 DTHE V2 crypto accelerator driver
++ *
++ * Copyright (C) Texas Instruments 2025 - https://www.ti.com
++ * Author: T Pratham <t-pratham@ti.com>
++ */
++
++#include <crypto/algapi.h>
++#include <crypto/hash.h>
++#include <crypto/internal/hash.h>
++#include <crypto/sha2.h>
++
++#include "dthev2-common.h"
++
++#include <linux/bitfield.h>
++#include <linux/delay.h>
++#include <linux/dmaengine.h>
++#include <linux/dma-mapping.h>
++#include <linux/io.h>
++#include <linux/scatterlist.h>
++
++/* Registers */
++
++#define DTHE_P_HASH_BASE		0x5000
++#define DTHE_P_HASH512_IDIGEST_A	0x0240
++#define DTHE_P_HASH512_DIGEST_COUNT	0x0280
++#define DTHE_P_HASH512_MODE		0x0284
++#define DTHE_P_HASH512_LENGTH		0x0288
++#define DTHE_P_HASH512_DATA_IN_START	0x0080
++#define DTHE_P_HASH512_DATA_IN_END	0x00FC
++
++#define DTHE_P_HASH_SYSCONFIG		0x0110
++#define DTHE_P_HASH_IRQSTATUS		0x0118
++#define DTHE_P_HASH_IRQENABLE		0x011C
++
++/* Register write values and macros */
++#define DTHE_HASH_SYSCONFIG_INT_EN		BIT(2)
++#define DTHE_HASH_SYSCONFIG_DMA_EN		BIT(3)
++#define DTHE_HASH_IRQENABLE_EN_ALL		GENMASK(3, 0)
++#define DTHE_HASH_IRQSTATUS_OP_READY		BIT(0)
++#define DTHE_HASH_IRQSTATUS_IP_READY		BIT(1)
++#define DTHE_HASH_IRQSTATUS_PH_READY		BIT(2)
++#define DTHE_HASH_IRQSTATUS_CTX_READY		BIT(3)
++
++#define DTHE_HASH_MODE_USE_ALG_CONST		BIT(3)
++#define DTHE_HASH_MODE_CLOSE_HASH		BIT(4)
++
++/* Size of the exported state: hash state + byte count. */
++#define DTHE_SHA256_STATESIZE	(SHA256_DIGEST_SIZE + sizeof(u64))
++#define DTHE_SHA512_STATESIZE	(SHA512_DIGEST_SIZE + 2 * sizeof(u64))
++
++static_assert(offsetof(struct __sha256_ctx, buf) == DTHE_SHA256_STATESIZE);
++static_assert(offsetof(struct __sha512_ctx, buf) == DTHE_SHA512_STATESIZE);
++
++/* rctx flag bitfields */
++#define DTHE_HASH_FLAG_OP		BIT(0)
++#define DTHE_HASH_FLAG_IDIGEST_AVAIL	BIT(1)
++
++enum dthe_hash_op {
++	DTHE_HASH_OP_UPDATE = 0,
++	DTHE_HASH_OP_FINUP  = 1,
++};
++
++static inline bool dthe_hash_has_flag(struct dthe_hash_req_ctx *rctx, u8 flag)
++{
++	return rctx->flags & flag;
++}
++
++static inline void dthe_hash_flag_set(struct dthe_hash_req_ctx *rctx, u8 flag)
++{
++	rctx->flags |= flag;
++}
++
++static inline void dthe_hash_flag_clear(struct dthe_hash_req_ctx *rctx, u8 flag)
++{
++	rctx->flags &= ~flag;
++}
++
++static inline bool dthe_hash_flag_is_op(struct dthe_hash_req_ctx *rctx, enum dthe_hash_op op)
++{
++	return FIELD_GET(DTHE_HASH_FLAG_OP, rctx->flags) == op;
++}
++
++static inline void dthe_hash_flag_set_op(struct dthe_hash_req_ctx *rctx, enum dthe_hash_op op)
++{
++	FIELD_MODIFY(DTHE_HASH_FLAG_OP, &rctx->flags, op);
++}
++
++static enum dthe_hash_alg_sel dthe_hash_get_hash_mode(struct crypto_ahash *tfm)
++{
++	unsigned int ds = crypto_ahash_digestsize(tfm);
++	enum dthe_hash_alg_sel hash_mode;
++
++	/*
++	 * Currently, all hash algorithms supported by DTHEv2 have unique digest sizes.
++	 * So we can do this. Otherwise, we would have to get the algorithm from the
++	 * alg_name and do a strcmp.
++	 */
++	switch (ds) {
++	case SHA512_DIGEST_SIZE:
++		hash_mode = DTHE_HASH_SHA512;
++		break;
++	case SHA384_DIGEST_SIZE:
++		hash_mode = DTHE_HASH_SHA384;
++		break;
++	case SHA256_DIGEST_SIZE:
++		hash_mode = DTHE_HASH_SHA256;
++		break;
++	case SHA224_DIGEST_SIZE:
++		hash_mode = DTHE_HASH_SHA224;
++		break;
++	default:
++		hash_mode = DTHE_HASH_ERR;
++		break;
++	}
++
++	return hash_mode;
++}
++
++static unsigned int dthe_hash_get_idigest_size(struct dthe_hash_tfm_ctx *ctx)
++{
++	unsigned int idigest_size = 0;
++
++	switch (ctx->hash_mode) {
++	case DTHE_HASH_SHA512:
++	case DTHE_HASH_SHA384:
++		idigest_size = SHA512_DIGEST_SIZE;
++		break;
++	case DTHE_HASH_SHA256:
++	case DTHE_HASH_SHA224:
++		idigest_size = SHA256_DIGEST_SIZE;
++		break;
++	default:
++		/* We should not reach here. Print a warning */
++		dev_warn(ctx->dev, "hash_mode not supported or corrupted! Results might be incorrect\n");
++		break;
++	}
++
++	return idigest_size;
++}
++
++static const u32 sha224_init_state[SHA256_DIGEST_SIZE / sizeof(u32)] = {
++	SHA224_H0, SHA224_H1, SHA224_H2, SHA224_H3,
++	SHA224_H4, SHA224_H5, SHA224_H6, SHA224_H7
++};
++
++static const u32 sha256_init_state[SHA256_DIGEST_SIZE / sizeof(u32)] = {
++	SHA256_H0, SHA256_H1, SHA256_H2, SHA256_H3,
++	SHA256_H4, SHA256_H5, SHA256_H6, SHA256_H7
++};
++
++static const u64 sha384_init_state[SHA512_DIGEST_SIZE / sizeof(u64)] = {
++	SHA384_H0, SHA384_H1, SHA384_H2, SHA384_H3,
++	SHA384_H4, SHA384_H5, SHA384_H6, SHA384_H7
++};
++
++static const u64 sha512_init_state[SHA512_DIGEST_SIZE / sizeof(u64)] = {
++	SHA512_H0, SHA512_H1, SHA512_H2, SHA512_H3,
++	SHA512_H4, SHA512_H5, SHA512_H6, SHA512_H7
++};
++
++static const void *dthe_hash_get_init_state(struct dthe_hash_tfm_ctx *ctx)
++{
++	switch (ctx->hash_mode) {
++	case DTHE_HASH_SHA224:
++		return sha224_init_state;
++	case DTHE_HASH_SHA256:
++		return sha256_init_state;
++	case DTHE_HASH_SHA384:
++		return sha384_init_state;
++	case DTHE_HASH_SHA512:
++		return sha512_init_state;
++	default:
++		return NULL;
++	}
++}
++
++static int dthe_hash_init_tfm(struct crypto_ahash *tfm)
++{
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++
++	ctx->dev = dthe_get_dev();
++	if (!ctx->dev)
++		return -ENODEV;
++
++	ctx->hash_mode = dthe_hash_get_hash_mode(tfm);
++	if (ctx->hash_mode == DTHE_HASH_ERR) {
++		dthe_put_dev(ctx->dev);
++		return -EINVAL;
++	}
++
++	ctx->idigest_size = dthe_hash_get_idigest_size(ctx);
++
++	return 0;
++}
++
++static void dthe_hash_exit_tfm(struct crypto_ahash *tfm)
++{
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++
++	dthe_put_dev(ctx->dev);
++}
++
++static int dthe_hash_config_dma_chan(struct dma_chan *chan, struct crypto_ahash *tfm)
++{
++	struct dma_slave_config cfg;
++	int bs = crypto_ahash_blocksize(tfm);
++
++	memzero_explicit(&cfg, sizeof(cfg));
++
++	cfg.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
++	cfg.dst_maxburst = bs / 4;
++
++	return dmaengine_slave_config(chan, &cfg);
++}
++
++static void dthe_hash_dma_in_callback(void *data)
++{
++	struct ahash_request *req = (struct ahash_request *)data;
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++
++	complete(&rctx->hash_compl);
++}
++
++static int dthe_hash_run_dma(struct ahash_request *req, struct scatterlist *src,
++			     int src_nents, size_t len)
++{
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++	struct dthe_data *dev_data = rctx->dev_data;
++	struct device *tx_dev;
++	struct dma_async_tx_descriptor *desc_out;
++	int mapped_nents;
++	enum dma_data_direction src_dir = DMA_TO_DEVICE;
++	u32 hash_mode;
++	int ds = crypto_ahash_digestsize(tfm);
++	int ret = 0;
++	u32 *dst;
++	u32 dst_len;
++	u32 _status;
++	void __iomem *sha_base_reg = dev_data->regs + DTHE_P_HASH_BASE;
++
++	u32 hash_sysconfig_val = DTHE_HASH_SYSCONFIG_INT_EN | DTHE_HASH_SYSCONFIG_DMA_EN;
++	u32 hash_irqenable_val = DTHE_HASH_IRQENABLE_EN_ALL;
++
++	writel_relaxed(hash_sysconfig_val, sha_base_reg + DTHE_P_HASH_SYSCONFIG);
++	writel_relaxed(hash_irqenable_val, sha_base_reg + DTHE_P_HASH_IRQENABLE);
++
++	/* Config SHA DMA channel as per SHA mode */
++	ret = dthe_hash_config_dma_chan(dev_data->dma_sha_tx, tfm);
++	if (ret) {
++		dev_err(dev_data->dev, "Can't configure sha_tx dmaengine slave: %d\n", ret);
++		goto hash_err;
++	}
++
++	tx_dev = dmaengine_get_dma_device(dev_data->dma_sha_tx);
++	if (!tx_dev) {
++		ret = -ENODEV;
++		goto hash_err;
++	}
++
++	mapped_nents = dma_map_sg(tx_dev, src, src_nents, src_dir);
++	if (mapped_nents == 0) {
++		ret = -EINVAL;
++		goto hash_err;
++	}
++
++	desc_out = dmaengine_prep_slave_sg(dev_data->dma_sha_tx, src, mapped_nents,
++					   DMA_MEM_TO_DEV, DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
++	if (!desc_out) {
++		dev_err(dev_data->dev, "OUT prep_slave_sg() failed\n");
++		ret = -EINVAL;
++		goto hash_prep_err;
++	}
++
++	dmaengine_desc_set_callback(desc_out, dthe_hash_dma_in_callback, NULL, req);
++
++	init_completion(&rctx->hash_compl);
++
++	hash_mode = ctx->hash_mode;
++
++	if (dthe_hash_flag_is_op(rctx, DTHE_HASH_OP_FINUP))
++		hash_mode |= DTHE_HASH_MODE_CLOSE_HASH;
++
++	if (dthe_hash_has_flag(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL)) {
++		for (int i = 0; i < ctx->idigest_size / sizeof(u32); ++i)
++			writel_relaxed(rctx->idigest[i],
++				       sha_base_reg +
++				       DTHE_P_HASH512_IDIGEST_A +
++				       (DTHE_REG_SIZE * i));
++
++		writel_relaxed(rctx->digestcnt,
++			       sha_base_reg + DTHE_P_HASH512_DIGEST_COUNT);
++	} else {
++		hash_mode |= DTHE_HASH_MODE_USE_ALG_CONST;
++	}
++
++	writel_relaxed(hash_mode, sha_base_reg + DTHE_P_HASH512_MODE);
++	writel_relaxed(len, sha_base_reg + DTHE_P_HASH512_LENGTH);
++
++	dmaengine_submit(desc_out);
++
++	dma_async_issue_pending(dev_data->dma_sha_tx);
++
++	ret = wait_for_completion_timeout(&rctx->hash_compl,
++					  msecs_to_jiffies(DTHE_DMA_TIMEOUT_MS));
++	if (!ret) {
++		dmaengine_terminate_sync(dev_data->dma_sha_tx);
++		ret = -ETIMEDOUT;
++	} else {
++		ret = 0;
++	}
++
++	/* Poll output ready status register */
++	if (!ret)
++		ret = readl_relaxed_poll_timeout(sha_base_reg + DTHE_P_HASH_IRQSTATUS, _status,
++						 (_status & DTHE_HASH_IRQSTATUS_OP_READY),
++						 0, DTHE_POLL_TIMEOUT_INTERVAL);
++
++	/*
++	 * We need to read the output registers even in case of failure (ret != 0) to clear
++	 * them properly for future operations. But the function returning a non-zero value
++	 * should indicate that something went wrong and the result value should not be used.
++	 */
++	if (dthe_hash_flag_is_op(rctx, DTHE_HASH_OP_UPDATE)) {
++		/* If coming from update, we need to read the idigest and store it for future */
++		dst = rctx->idigest;
++		dst_len = ctx->idigest_size / sizeof(u32);
++	} else {
++		/* If coming from finup or final, we need to read the final digest */
++		dst = (u32 *)req->result;
++		dst_len = ds / sizeof(u32);
++	}
++
++	for (int i = 0; i < dst_len; ++i)
++		put_unaligned(readl_relaxed(sha_base_reg +
++					    DTHE_P_HASH512_IDIGEST_A +
++					    (DTHE_REG_SIZE * i)),
++			      &dst[i]);
++
++	rctx->digestcnt = readl_relaxed(sha_base_reg + DTHE_P_HASH512_DIGEST_COUNT);
++	dthe_hash_flag_set(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL);
++
++hash_prep_err:
++	dma_unmap_sg(tx_dev, src, src_nents, src_dir);
++hash_err:
++	return ret;
++}
++
++static int dthe_hash_run(struct crypto_engine *engine, void *areq)
++{
++	struct ahash_request *req = container_of(areq, struct ahash_request, base);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++	struct dthe_data *dev_data = rctx->dev_data;
++
++	struct scatterlist *src, *sg;
++	int src_nents = 0;
++	unsigned int bs = crypto_ahash_blocksize(tfm);
++	unsigned int tot_len = req->nbytes;
++	unsigned int len_to_process;
++	unsigned int len_to_buffer;
++	unsigned int pad_len = 0;
++	u8 *pad_buf = rctx->padding;
++	int ret = 0;
++
++	if (dthe_hash_flag_is_op(rctx, DTHE_HASH_OP_UPDATE)) {
++		len_to_buffer = tot_len % bs;
++		len_to_process = tot_len - len_to_buffer;
++
++		if (len_to_process == 0) {
++			ret = len_to_buffer;
++			goto hash_buf_all;
++		}
++	} else {
++		len_to_process = tot_len;
++		len_to_buffer = 0;
++	}
++
++	src_nents = sg_nents_for_len(req->src, len_to_process);
++	if (src_nents < 0) {
++		ret = src_nents;
++		goto hash_buf_all;
++	}
++
++	/*
++	 * Certain DMA restrictions forced us to send data in multiples of BLOCK_SIZE
++	 * bytes. So, add a padding 0s at the end of src scatterlist if data is not a
++	 * multiple of block_size bytes (Can only happen in final or finup). The extra
++	 * data is ignored by the DTHE hardware.
++	 */
++	if (len_to_process % bs) {
++		pad_len = bs - (len_to_process % bs);
++		src_nents++;
++	}
++
++	src = kzalloc_objs(*src, src_nents, GFP_KERNEL);
++	if (!src) {
++		ret = -ENOMEM;
++		goto hash_buf_all;
++	}
++
++	sg_init_table(src, src_nents);
++	sg = dthe_copy_sg(src, req->src, len_to_process);
++	if (pad_len > 0) {
++		memset(pad_buf, 0, pad_len);
++		sg_set_buf(sg, pad_buf, pad_len);
++	}
++
++	ret = dthe_hash_run_dma(req, src, src_nents, len_to_process);
++	if (!ret)
++		ret = len_to_buffer;
++
++	kfree(src);
++
++hash_buf_all:
++	local_bh_disable();
++	crypto_finalize_hash_request(engine, req, ret);
++	local_bh_enable();
++	dthe_put_drvdata(dev_data);
++	return 0;
++}
++
++static int dthe_hash_transfer_to_engine(struct dthe_hash_tfm_ctx *ctx, struct ahash_request *req)
++{
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++	struct dthe_data *dev_data;
++	int ret;
++
++	dev_data = dthe_get_drvdata(ctx->dev);
++	if (!dev_data)
++		return -ENODEV;
++
++	rctx->dev_data = dev_data;
++
++	ret = crypto_transfer_hash_request_to_engine(dev_data->hash_engine, req);
++	if (ret != -EINPROGRESS && ret != -EBUSY)
++		dthe_put_drvdata(dev_data);
++
++	return ret;
++}
++
++/*
++ * DTHE uses the same digest-byte stream order for every algorithm; convert it
++ * to the native software state words using each hash's word encoding.
++ */
++static void dthe_hash_state_to_sw(struct dthe_hash_tfm_ctx *ctx,
++				  const u32 *hw_state, void *sw_state)
++{
++	union {
++		const u32 *u32;
++		const u64 *u64;
++	} src = { .u32 = hw_state };
++	union {
++		u32 *u32;
++		u64 *u64;
++	} dst = { .u32 = sw_state };
++	int i;
++
++	switch (ctx->hash_mode) {
++	case DTHE_HASH_SHA512:
++	case DTHE_HASH_SHA384:
++		for (i = 0; i < ctx->idigest_size / sizeof(u64); i++)
++			put_unaligned(get_unaligned_be64(&src.u64[i]), &dst.u64[i]);
++		break;
++	case DTHE_HASH_SHA256:
++	case DTHE_HASH_SHA224:
++		for (i = 0; i < ctx->idigest_size / sizeof(u32); i++)
++			put_unaligned(get_unaligned_be32(&src.u32[i]), &dst.u32[i]);
++		break;
++	default:
++		/* We should not reach here. Print a warning */
++		dev_warn(ctx->dev, "hash_mode not supported or corrupted! Results might be incorrect\n");
++		break;
++	}
++}
++
++static void dthe_hash_state_from_sw(struct dthe_hash_tfm_ctx *ctx,
++				    const void *sw_state, u32 *hw_state)
++{
++	union {
++		const u32 *u32;
++		const u64 *u64;
++	} src = { .u32 = sw_state };
++	union {
++		u32 *u32;
++		u64 *u64;
++	} dst = { .u32 = hw_state };
++	int i;
++
++	switch (ctx->hash_mode) {
++	case DTHE_HASH_SHA512:
++	case DTHE_HASH_SHA384:
++		for (i = 0; i < ctx->idigest_size / sizeof(u64); i++)
++			put_unaligned_be64(get_unaligned(&src.u64[i]), &dst.u64[i]);
++		break;
++	case DTHE_HASH_SHA256:
++	case DTHE_HASH_SHA224:
++		for (i = 0; i < ctx->idigest_size / sizeof(u32); i++)
++			put_unaligned_be32(get_unaligned(&src.u32[i]), &dst.u32[i]);
++		break;
++	default:
++		/* We should not reach here. Print a warning */
++		dev_warn(ctx->dev, "hash_mode not supported or corrupted! Results might be incorrect\n");
++		break;
++	}
++}
++
++static int dthe_hash_export(struct ahash_request *req, void *out)
++{
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++	union {
++		u8 *u8;
++		u64 *u64;
++	} p = { .u8 = out };
++
++	if (dthe_hash_has_flag(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL))
++		dthe_hash_state_to_sw(ctx, rctx->idigest, out);
++	else
++		memcpy(out, dthe_hash_get_init_state(ctx), ctx->idigest_size);
++
++	p.u8 += ctx->idigest_size;
++	put_unaligned(rctx->digestcnt, p.u64++);
++
++	if (ctx->idigest_size == SHA512_DIGEST_SIZE)
++		put_unaligned(0, p.u64);
++
++	return 0;
++}
++
++static int dthe_hash_import(struct ahash_request *req, const void *in)
++{
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++	unsigned int bs = crypto_ahash_blocksize(tfm);
++	union {
++		const u8 *u8;
++		const u64 *u64;
++	} p = { .u8 = in };
++	u64 bytecnt;
++
++	p.u8 += ctx->idigest_size;
++	bytecnt = get_unaligned(p.u64++);
++
++	/* Hardware digest count is a 32-bit byte count, including the HMAC key block. */
++	if (ctx->idigest_size == SHA512_DIGEST_SIZE && get_unaligned(p.u64))
++		return -EOVERFLOW;
++	if (bytecnt > U32_MAX)
++		return -EOVERFLOW;
++	if (bytecnt % bs)
++		return -EINVAL;
++
++	rctx->flags = 0;
++	rctx->digestcnt = bytecnt;
++
++	if (bytecnt == 0)
++		return 0;
++
++	dthe_hash_state_from_sw(ctx, in, rctx->idigest);
++	dthe_hash_flag_set(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL);
++
++	return 0;
++}
++
++static int dthe_hash_init(struct ahash_request *req)
++{
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++
++	rctx->flags = 0;
++	rctx->digestcnt = 0;
++
++	return 0;
++}
++
++static int dthe_hash_update(struct ahash_request *req)
++{
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++
++	if (req->nbytes == 0)
++		return 0;
++
++	dthe_hash_flag_set_op(rctx, DTHE_HASH_OP_UPDATE);
++
++	return dthe_hash_transfer_to_engine(ctx, req);
++}
++
++/*
++ * Hardware cannot do CLOSE_HASH on zero bytes of data. Fallback to software for this.
++ */
++static int dthe_hash_final_zero_fb(struct ahash_request *req)
++{
++	HASH_FBREQ_ON_STACK(fbreq, req);
++	u8 state[DTHE_SHA512_STATESIZE];
++	int ret;
++
++	ahash_request_set_crypt(fbreq, NULL, req->result, 0);
++
++	ret = dthe_hash_export(req, state) ?:
++	      crypto_ahash_import_core(fbreq, state) ?:
++	      crypto_ahash_final(fbreq);
++
++	memzero_explicit(state, sizeof(state));
++	HASH_REQUEST_ZERO(fbreq);
++	return ret;
++}
++
++static int dthe_hash_final(struct ahash_request *req)
++{
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct dthe_hash_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
++	struct dthe_hash_req_ctx *rctx = ahash_request_ctx_dma(req);
++
++	/* With AHASH_ALG_BLOCK_ONLY, nbytes includes the API's partial block. */
++	if (req->nbytes == 0)
++		return dthe_hash_final_zero_fb(req);
++
++	dthe_hash_flag_set_op(rctx, DTHE_HASH_OP_FINUP);
++
++	return dthe_hash_transfer_to_engine(ctx, req);
++}
++
++static int dthe_hash_finup(struct ahash_request *req)
++{
++	/* With AHASH_ALG_BLOCK_ONLY, final becomes same as finup. */
++	return dthe_hash_final(req);
++}
++
++static int dthe_hash_digest(struct ahash_request *req)
++{
++	dthe_hash_init(req);
++	return dthe_hash_finup(req);
++}
++
++static struct ahash_engine_alg hash_algs[] = {
++	{
++		.base.init_tfm	= dthe_hash_init_tfm,
++		.base.exit_tfm	= dthe_hash_exit_tfm,
++		.base.init	= dthe_hash_init,
++		.base.update	= dthe_hash_update,
++		.base.final	= dthe_hash_final,
++		.base.finup	= dthe_hash_finup,
++		.base.digest	= dthe_hash_digest,
++		.base.export	= dthe_hash_export,
++		.base.import	= dthe_hash_import,
++		.base.halg	= {
++			.digestsize = SHA512_DIGEST_SIZE,
++			.statesize = DTHE_SHA512_STATESIZE,
++			.base = {
++				.cra_name	 = "sha512",
++				.cra_driver_name = "sha512-dthev2",
++				.cra_priority	 = 299,
++				.cra_flags	 = CRYPTO_ALG_TYPE_AHASH |
++						   CRYPTO_ALG_ASYNC |
++						   CRYPTO_ALG_OPTIONAL_KEY |
++						   CRYPTO_ALG_KERN_DRIVER_ONLY |
++						   CRYPTO_ALG_ALLOCATES_MEMORY |
++						   CRYPTO_AHASH_ALG_BLOCK_ONLY,
++				.cra_blocksize	 = SHA512_BLOCK_SIZE,
++				.cra_ctxsize	 = sizeof(struct dthe_hash_tfm_ctx),
++				.cra_reqsize	 = sizeof(struct dthe_hash_req_ctx) +
++						   CRYPTO_DMA_PADDING,
++				.cra_module	 = THIS_MODULE,
++			}
++		},
++		.op.do_one_request = dthe_hash_run,
++	},
++	{
++		.base.init_tfm	= dthe_hash_init_tfm,
++		.base.exit_tfm	= dthe_hash_exit_tfm,
++		.base.init	= dthe_hash_init,
++		.base.update	= dthe_hash_update,
++		.base.final	= dthe_hash_final,
++		.base.finup	= dthe_hash_finup,
++		.base.digest	= dthe_hash_digest,
++		.base.export	= dthe_hash_export,
++		.base.import	= dthe_hash_import,
++		.base.halg	= {
++			.digestsize = SHA384_DIGEST_SIZE,
++			.statesize = DTHE_SHA512_STATESIZE,
++			.base = {
++				.cra_name	 = "sha384",
++				.cra_driver_name = "sha384-dthev2",
++				.cra_priority	 = 299,
++				.cra_flags	 = CRYPTO_ALG_TYPE_AHASH |
++						   CRYPTO_ALG_ASYNC |
++						   CRYPTO_ALG_OPTIONAL_KEY |
++						   CRYPTO_ALG_KERN_DRIVER_ONLY |
++						   CRYPTO_ALG_ALLOCATES_MEMORY |
++						   CRYPTO_AHASH_ALG_BLOCK_ONLY,
++				.cra_blocksize	 = SHA384_BLOCK_SIZE,
++				.cra_ctxsize	 = sizeof(struct dthe_hash_tfm_ctx),
++				.cra_reqsize	 = sizeof(struct dthe_hash_req_ctx) +
++						   CRYPTO_DMA_PADDING,
++				.cra_module	 = THIS_MODULE,
++			}
++		},
++		.op.do_one_request = dthe_hash_run,
++	},
++	{
++		.base.init_tfm	= dthe_hash_init_tfm,
++		.base.exit_tfm	= dthe_hash_exit_tfm,
++		.base.init	= dthe_hash_init,
++		.base.update	= dthe_hash_update,
++		.base.final	= dthe_hash_final,
++		.base.finup	= dthe_hash_finup,
++		.base.digest	= dthe_hash_digest,
++		.base.export	= dthe_hash_export,
++		.base.import	= dthe_hash_import,
++		.base.halg	= {
++			.digestsize = SHA256_DIGEST_SIZE,
++			.statesize = DTHE_SHA256_STATESIZE,
++			.base = {
++				.cra_name	 = "sha256",
++				.cra_driver_name = "sha256-dthev2",
++				.cra_priority	 = 299,
++				.cra_flags	 = CRYPTO_ALG_TYPE_AHASH |
++						   CRYPTO_ALG_ASYNC |
++						   CRYPTO_ALG_OPTIONAL_KEY |
++						   CRYPTO_ALG_KERN_DRIVER_ONLY |
++						   CRYPTO_ALG_ALLOCATES_MEMORY |
++						   CRYPTO_AHASH_ALG_BLOCK_ONLY,
++				.cra_blocksize	 = SHA256_BLOCK_SIZE,
++				.cra_ctxsize	 = sizeof(struct dthe_hash_tfm_ctx),
++				.cra_reqsize	 = sizeof(struct dthe_hash_req_ctx) +
++						   CRYPTO_DMA_PADDING,
++				.cra_module	 = THIS_MODULE,
++			}
++		},
++		.op.do_one_request = dthe_hash_run,
++	},
++	{
++		.base.init_tfm	= dthe_hash_init_tfm,
++		.base.exit_tfm	= dthe_hash_exit_tfm,
++		.base.init	= dthe_hash_init,
++		.base.update	= dthe_hash_update,
++		.base.final	= dthe_hash_final,
++		.base.finup	= dthe_hash_finup,
++		.base.digest	= dthe_hash_digest,
++		.base.export	= dthe_hash_export,
++		.base.import	= dthe_hash_import,
++		.base.halg	= {
++			.digestsize = SHA224_DIGEST_SIZE,
++			.statesize = DTHE_SHA256_STATESIZE,
++			.base = {
++				.cra_name	 = "sha224",
++				.cra_driver_name = "sha224-dthev2",
++				.cra_priority	 = 299,
++				.cra_flags	 = CRYPTO_ALG_TYPE_AHASH |
++						   CRYPTO_ALG_ASYNC |
++						   CRYPTO_ALG_OPTIONAL_KEY |
++						   CRYPTO_ALG_KERN_DRIVER_ONLY |
++						   CRYPTO_ALG_ALLOCATES_MEMORY |
++						   CRYPTO_AHASH_ALG_BLOCK_ONLY,
++				.cra_blocksize	 = SHA224_BLOCK_SIZE,
++				.cra_ctxsize	 = sizeof(struct dthe_hash_tfm_ctx),
++				.cra_reqsize	 = sizeof(struct dthe_hash_req_ctx) +
++						   CRYPTO_DMA_PADDING,
++				.cra_module	 = THIS_MODULE,
++			}
++		},
++		.op.do_one_request = dthe_hash_run,
++	},
++};
++
++int dthe_register_hash_algs(void)
++{
++	return crypto_engine_register_ahashes(hash_algs, ARRAY_SIZE(hash_algs));
++}
++
++void dthe_unregister_hash_algs(void)
++{
++	crypto_engine_unregister_ahashes(hash_algs, ARRAY_SIZE(hash_algs));
++}
 -- 
 2.34.1
 
