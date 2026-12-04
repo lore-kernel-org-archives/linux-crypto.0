@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423867;
-	b=nFobmnN+8LnKmrEOSIK+4/j5T2vDL0w0XMQS38L+gpVNdhNqqRtIp2NpMedYiMjhHJms
-	 qhIroc9xAHLZf8lnaeKXroD9oHavRRnZP0ceh5bITOXJmMzdLEr03EsjWDW0oiC5LrIyM
-	 mxkr32+xcx0rPHNcD2NNQ5kN0VNUmFh0XU58ujEBmiCSRKso+Ts0PhF82cWyNrt0Pb/tR
-	 /i2AUBoTU/FKbpR+nEWf5Fxdbk6Us+iJ6RhAK5niyAbZEn1KBhYaP87QzLWYoVpZP9Xf4
-	 XjJ0XDCFALhAt8zhPE57AY8CN1wOWnb2ZwUy2wMeSDC0JdpVhx6gVa3HAdDUvKtbDgg==
+	t=1796423868;
+	b=tEvmZLVPeUDv8bNMduJl6OuEje0hIEBBUIsInbNa5UiPKmAxmjuDX/RBMV2tiQEXA6EZ
+	 T6+MjFzhcIc0UQi7M3Ra3i/F/kFxc/gFormEKPFoxXHEcWRV5KOmgeNp2PqaV58lvXuxg
+	 KjnBHjGWW3gPzjOgqVmRruOzMjiqxUsN0fgYJlUnDvuD+E8L+joXjZapSANjsXdIPj3kL
+	 KD7VqWTxLRoGdbP7Oy/Olqbh+X00QPR/PU4fo2XH9+w+iu+tYJkrGeRnZ1XO5G6F0qyiY
+	 TLnyMchgFaDYOFopHEPvVy6LUVAmLMTb2TvYTLDgmD3V7nsfdVWjdJU2H+TzdvKnw8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423868;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=Zwh7l2m98STQ1AfSyn27OJuxKUdzQ3Ga7en3jFq4Prg=;
-	b=2ZM8CgtD6XaCBvBhUU4ZBn1/Bedju0XWda7ZTHTkH/Ccu1e63743Kek09bCLSIt4OCom
-	 LCQ4HGbgO2POsD4QXgjooi7QWYszGf8qFNYDoYVh4VBw73MYKC1mXF5V0/cl3Kr34ammd
-	 Q3L3QReBikYGlqSyKs/7pmwm2HlILz3WP7a5DB35GliP3j7eKwe6/M99wZNCS74qg13gw
-	 KtrSdMUf3Kap+HeQlTd/OlDUscMJnE0rnFHmQYNFP/8UE8MokzfLqAx5Hp2plYuGjWCD8
-	 /G5K7vBQf8ZQadxCVk9Wml+AbDjQ9gXIOoglSsSGLlZNT6AMYyDCSkhbmu3PAj2UF2Q==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=pJ8elDVe7v/L38NtjP0nxiGF+S8LRw9U9k7dYMiQKk8=;
+	b=ociOcHe7TJ0F6nnKcpmk9c0w+fRi7FSWMvqA4lFo5TDnnTymPICWnxje6gvvr+T12f4m
+	 eakxrMrf5e7jify4a7NBRFe8RRP5sMNW9P6bi3hW4W95l4LwTWYEVnFSyPcfE/LP5H6K1
+	 TgNsAxlC+BIFUnD74zHPxDS4C3vsa737imBBKX9GRAK3paBD2zOWyyx6HIyrNJFMQppgu
+	 czoqhn18aOVoqTztQ/nsfuHZ7vtrz9JucXrL6FzQ65lf//xVLIhILdc4NfkXGOtFxUcOF
+	 aZqjVGpQHScqNz4P5QGE0WbJrSHpJGapE38M4SJIV3uBZKRLzve4naJ90TfdLeMMMbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=gSoup3NE;
-	arc=none smtp.remote-ip=195.10.208.46
-Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="bZl/A74K";
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3EBA606A322;
-	Fri,  4 Dec 2026 22:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3EBA606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0862606A32C
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 22:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0862606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=gSoup3NE
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bZl/A74K
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jh5wd6SVrzNlQ3;
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jh5wd2l9Zz9tT7;
 	Fri, 04 Dec 2026 23:37:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
 	s=MBO0001; t=1796423857;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Zwh7l2m98STQ1AfSyn27OJuxKUdzQ3Ga7en3jFq4Prg=;
-	b=gSoup3NEw/dwxLdF7Ba2Uc7U391nIvWDHa531CwfBTLnSsaU0WoYzc7gVZ10a5W8bLXuHu
-	93cTe2XMwXae071X/TlYkJJWZithNGe2cd8ENiAnLw648zI4vPuhtgXSdEWVw5y3KbhgEB
-	wXL+nI63v8XeVcyyiW+uVX1dgUcdgT+Mnow9DsayjyFOabHQgLXTyldHqRlqNacCZTk5Fe
-	98Bt9DIkIRpuZdI9rsMQ45diQMQCfem/qWZq05zU9GMK9QB0A2nh3z03FgS0nqiIJtiy10
-	7CdsJrq4tHj/ZMtUFW5lNHrKlX4zUtcoDSV3femfRQs2HKZZfFWKJ5Pg78POAw==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=pJ8elDVe7v/L38NtjP0nxiGF+S8LRw9U9k7dYMiQKk8=;
+	b=bZl/A74K47KC1eURhyqLELTP+B3Ip6JAwuq6Dqz3e327ebX3dhaomh6G3r/iA5WZRLKtOz
+	ZAJWRwRXKvpHeUV65sT3H/lXPDdvgzq6/wDjUqhJVhy17vbe0H6pTQDHBEUlqnmNS8WTnz
+	mELPdNYjWytGpf3S5ELt92x45maZA0964nPEVO8YpBr58/9smQdDDtDLxzeUwjA8NoFvk7
+	jKBLCN/IMdjJkxJusUJ/JJ8v2KduiEhOjh2LMr4WXn2XMXiZpBhfK60mmVJe24khrf9UlA
+	V6qqzfH9XNNMnZx65rApFbyEb0gtwnDAt8i1bhF5kS2sq+F6txUogRg5GMbr3A==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -60,14 +59,11 @@ To: Herbert Xu <herbert@gondor.apana.org.au>,
 Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Wang Jinchao <wangjinchao@xfusion.com>,
-	linux-crypto@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] crypto: pcrypt - Make sure the instance can be found by the requested name
-Date: Fri,  4 Dec 2026 23:37:32 +0100
-Message-ID: <20261204223734.4111964-2-antonio@mandelbit.com>
+	linux-crypto@vger.kernel.org
+Subject: [PATCH v2 0/2] crypto: pcrypt - Make sure the instance can be found by the requested name
+Date: Fri,  4 Dec 2026 23:37:31 +0100
+Message-ID: <20261204223734.4111964-1-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204223734.4111964-1-antonio@mandelbit.com>
-References: <20261204223734.4111964-1-antonio@mandelbit.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,78 +74,49 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jh5wd6SVrzNlQ3
+X-Rspamd-Queue-Id: 4jh5wd2l9Zz9tT7
 
-A pcrypt instance keeps the cra_name of the algorithm it wraps and
-derives its driver name from the inner driver name. When pcrypt is
-requested with a generic inner name, neither name matches the request,
-so the new instance cannot be found and the lookup is retried. The next
-instance then wraps the previous one, now the highest-priority match,
-until the driver name overflows.
+v1 refused to wrap a pcrypt instance. As Herbert suggested, patch 1
+instead refuses to create an instance that cannot be found under the
+requested name. pcrypt keeps the inner cra_name, so this means the inner
+algorithm must be named by its driver name.
 
-Refuse to create an instance that cannot be found under the requested
-name, i.e. require the inner algorithm to be named by its driver name.
+This can break existing setups, so please decide whether that is
+acceptable. Requesting pcrypt with a generic inner name, e.g.
+pcrypt(rfc4106(gcm(aes))), has always returned an error (-EAGAIN, or
+-ENAMETOOLONG once nesting overflows the name), but as a side effect it
+registered a pcrypt instance, which later allocations by the generic name
+pick up by priority. Setups may rely on that despite the error. With
+patch 1 such requests fail with -EINVAL and register nothing, so those
+setups silently stop using pcrypt.
 
-Fixes: 5068c7a883d1 ("crypto: pcrypt - Add pcrypt crypto parallelization wrapper")
-Cc: stable@vger.kernel.org
-Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-v2:
-- check that the instance can be found under the requested name instead of
-  refusing to wrap a pcrypt instance (Herbert)
+The only in-tree example is the setup in tcrypt_speed_compare.py. Under
+virtme-ng on v7.4-rc4, its mode 211 run benchmarks
+pcrypt(rfc4106-gcm-aes-lib) before patch 1 and rfc4106-gcm-aes-lib after.
+Patch 2 makes it wrap the driver name.
 
- crypto/pcrypt.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+If generic names should keep working, an alternative is to name the
+instance after the request (driver name pcrypt(rfc4106(gcm(aes)))) so the
+lookup finds it, at the cost of the driver name no longer identifying the
+inner implementation.
 
-diff --git a/crypto/pcrypt.c b/crypto/pcrypt.c
-index 9f372442981e..292466f92063 100644
---- a/crypto/pcrypt.c
-+++ b/crypto/pcrypt.c
-@@ -226,8 +226,16 @@ static void pcrypt_free(struct aead_instance *inst)
- }
- 
- static int pcrypt_init_instance(struct crypto_instance *inst,
--				struct crypto_alg *alg)
-+				struct crypto_alg *alg, const char *name)
- {
-+	/*
-+	 * The instance keeps the cra_name of the inner algorithm, so it can
-+	 * only be found under the requested name through its driver name.
-+	 * That requires the inner algorithm to be named by its driver name.
-+	 */
-+	if (strcmp(alg->cra_driver_name, name))
-+		return -EINVAL;
-+
- 	if (snprintf(inst->alg.cra_driver_name, CRYPTO_MAX_ALG_NAME,
- 		     "pcrypt(%s)", alg->cra_driver_name) >= CRYPTO_MAX_ALG_NAME)
- 		return -ENAMETOOLONG;
-@@ -248,6 +256,7 @@ static int pcrypt_create_aead(struct crypto_template *tmpl, struct rtattr **tb,
- 	struct aead_instance *inst;
- 	struct aead_alg *alg;
- 	u32 mask = crypto_algt_inherited_mask(algt);
-+	const char *name;
- 	int err;
- 
- 	inst = kzalloc(sizeof(*inst) + sizeof(*ctx), GFP_KERNEL);
-@@ -265,13 +274,15 @@ static int pcrypt_create_aead(struct crypto_template *tmpl, struct rtattr **tb,
- 	if (!ctx->psdec)
- 		goto err_free_inst;
- 
-+	name = crypto_attr_alg_name(tb[1]);
- 	err = crypto_grab_aead(&ctx->spawn, aead_crypto_instance(inst),
--			       crypto_attr_alg_name(tb[1]), 0, mask);
-+			       name, 0, mask);
- 	if (err)
- 		goto err_free_inst;
- 
- 	alg = crypto_spawn_aead_alg(&ctx->spawn);
--	err = pcrypt_init_instance(aead_crypto_instance(inst), &alg->base);
-+	err = pcrypt_init_instance(aead_crypto_instance(inst), &alg->base,
-+				   name);
- 	if (err)
- 		goto err_free_inst;
- 
+Tested on v7.4-rc4 with virtme-ng: generic-name requests through
+crypto_user NEWALG and AF_ALG fail with -EINVAL and register nothing
+(before: one more nesting level per NEWALG); driver-name requests work
+as before and pass the selftests; a generic-name request with a pcrypt
+instance present no longer nests.
+
+v1: https://lore.kernel.org/linux-crypto/20261124132443.3666372-1-antonio@mandelbit.com/
+
+Antonio Quartulli (2):
+  crypto: pcrypt - Make sure the instance can be found by the requested
+    name
+  crypto: tcrypt - Wrap the driver name in the pcrypt speed example
+
+ crypto/pcrypt.c                             | 17 ++++++++++++++---
+ tools/crypto/tcrypt/tcrypt_speed_compare.py | 13 +++++++++++--
+ 2 files changed, 25 insertions(+), 5 deletions(-)
+
 -- 
 2.56.1
 
