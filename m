@@ -1,88 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373486;
-	b=Og7iP+OZVPq6FfotKfxA/0k+JmbsSNO/WJogRIpg+y4eFhfQztYJ2UhM0tpq7crJuChS
-	 ruaysRUcFgwO4358lxkAJDUcl/ofzrmbZGeB2BZ10bJB/GqJpVc38MiwVAxaddmmTjsI+
-	 RuiqaauNnuhuaZyi355dbsImrvyogBPdPU0+1L2RjEulOmfce4DRM/H10sm/2luSxmmZJ
-	 fhhWa5COoXFA4IBYfXPGYVzvyhZUAmkgDg6BH2J5O6/z+d8X7IYQyQanK+H+y2M34SqQr
-	 i611oM5PKs/ueXVl4XGuGjWj7y7Kux8vLC/9iJHIgx4cD8gl2qLEyoXBsWkZvl5BaGg==
+	t=1796374066;
+	b=kwfC0PBu3IBnV1mXgYlMSbh+2hXBMVGHEDRk3V/OTzmYnyjjZMdkwo/08IE0kfNffqO+
+	 N+ZtH5NZAP5i6x8Us/WBh3Jy5ghcR3vYV+oFsyRVy/HaazV7W2rNDz4Wq89Shs2IOwwc7
+	 MPgjH8dQnWD8AUe3FgzqAq4zJXFlok3Pr0Ms1aqGkv8MaSbAw2pcfvIpiaQ5YTyL9snK1
+	 7w5DOvZR80OLD5yJ3XwexqtypGUAoHbH3KhnALNuwy4aCnSUYZ8iOoZ/pL9s4OLQC/q70
+	 3D/xvkAseKYd6NRRWGjIVpp2I3vXifkZ+xUQtPJF3n6OOhicPzwGBjkS6gEdoQb0isw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373486;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wLKIqXKZfTWBQoQ8z90VFc6RnJqcD+DU94fiMNdSKWk=;
-	b=QMi4dylhiAcT8rPCM7FNvIAUbA5Hi/Bv71J93FYRnLFMYEAZ9UuVC/BAw1PqfcDY9yuo
-	 X/Mclh6GjkrrfTWRFBsYKJEBFrXC8J6pYWnc0IrapccUUook8Na/ZsanKqNRoPT8EwtUH
-	 M0XAUlnoz9L7F5aPy/7R44rX0WZ+qdM3hH+bvrDYQbQQjV9WxEo4uABT2Q8138TZiejgg
-	 Ap8b/2h+qt99XvUEX9iqDPzkUYTnTh78Ca57+l1ZjoXj3VuGk7TS8PB5grdon8BtzU/5a
-	 2p7vkxpQy5O5RWuuwo9B16lPNzKBkbB6kfIuXudWT+EEOaDacYZKc+q3adMYCOyKfog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374066;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=+e7Ofo1MQpZtcdbPZL14JWHEDJJmNwR+YfUzqVnHhYU=;
+	b=GC7xBan41PdZzvhES0eFN8/Ue+nkHomMJlayYIhT8kw+Kw5bJG00/0TJ3h1CfP805v/R
+	 UwDl20ZEZKUD4uPfPbywhmn91LfUB1YvaKQmikaup6N3tEu2OMZz5gd/TOaet4iAtEBeJ
+	 fUb2aTRPLOAF6An9TEVqeGdKCGOMQlnOo8FnRdRFb5HNLHPt2HibYI5gF8clSKu0b9S+e
+	 dvQiWvNIstslSgAWs2zbruFBr/CWhrC/Hz0ukXJYM+u1xqTQolg7EXniOk/217TidFUdx
+	 sEOG3ZQwfJYAsWzrC/iYw/8wrWBq/t6QVA/dASc0IhXhXQdG0weyPrF5q3aqF5MyOjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=CCqUmjX8;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=Dk+TLxCR;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="J2KAFig/";
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADDF60A2612
-	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 08:37:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADDF60A2612
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C2D606A681
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 08:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C2D606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=CCqUmjX8
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so4148615e9.2
-        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 00:37:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796373478; x=1796978278; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wLKIqXKZfTWBQoQ8z90VFc6RnJqcD+DU94fiMNdSKWk=;
-        b=CCqUmjX8rBN79NvnsMIYFPtw8wlMfsA6j8iydaz6tnBLABv+3Ea2oSG5yup0VUoFOr
-         bHYnP7lmoVKAjFwiI/77ZcuOsCqrg5u4bmvObpbgOeell6WJ8pPom+q0PIwk/m6vOh5z
-         0sFKw//KASM9f4bhAnlvefR/AmttQKKGx4T1d3K/UOcy+g0dDjj2gLCzIiO7cg/eHoyC
-         O4ll5ENmCCbPgvvbGHlDoLTNLDdbahvzgEn4fQzXaDhz5kbAq9FObttRrPjnRWm9DL09
-         gjeM8hwNvoLlNEplymGShNDn4ufnEfueI+OFKXuTdd2/eHTFX2V7OFNFWEJkECaQEFOW
-         m+Eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373478; x=1796978278;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wLKIqXKZfTWBQoQ8z90VFc6RnJqcD+DU94fiMNdSKWk=;
-        b=Lq0mV6/c3pljnma29jYp7FsAUV8lsRZn9HOtd+geubiA5LB/6k0/FClkV5AHKUxtcn
-         FsGkQvQd0V3/J1PSQJZqScm27RlOy7s1CpP24uEqughDoI1YYN5EljVGWG89BwivTUoc
-         z8CQG9g7gudasE2ssqQw7qdaiT0t2zKAMukF3hC//wZC/nMWpVi9nQlZb/hMfkrTS780
-         SnsDbo6CbhrrMnhtNR4dEgicSIU/10ve7qiBxVUTEfWFNhbDqsSlPI2WTuLjk/YdycEU
-         APZocyStJti1XyZTLwOE/SdRJ5Y6OBKRTSA2sLmYbVdzCdp5ggkKM5Ihaw6S1BjUzd2E
-         UlDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEi2JV3seFRQ/NzskH6e+89mnVX8JRVQR7ZJhizK08Ic9LeZgwH5hIAXbc9l5Z3c5xpigMsy06EdaB/cPo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9xxiwL1OBGbBaA5EqZFfcT3DrAmSMKXBmIpA6Suy/g1kmt6++H
-	e/yMG+ecXMMiY72HqW+9MHrsli+T1o4qmsAko3uvU/Th6rQA6yh8USE6yfbKguI7T9k=
-X-Gm-Gg: AZFdTZfQl8SZCFLgpew0/n5twR25vUtUDZFwKt/VU5+4HCguHXqRMa2p8hU43GiKDhB
-	Jcd7qJFjrw1Ying9Ssz4horoTvc+XALM7fEn8ZbAM9TLU3G2B7M16+rsWd8h2YUzdaLJ7iJLVKJ
-	1lZmPGbZOOvGvH884MtZLCf/Fwo0XLsXKi7hQmS3gP4uPt+4cT2WQl+gD5hBWP/BhOs4ZKBIoOj
-	rKzgefvNIbNrFkWfTm5NUsSikjhtEGbHQnef55X/nyrLaNaG+XW2x4/2d9MJKVBBEISUZftOFh7
-	EMttrU8+SEQNiY2nZdQg4d139UYIgStBbTA+bP/E/QjnFwtDPzDGG1Hr1n2QMOQ43aQEw62Vzsn
-	X+vniDownjcq7YFoonVJVNktDLvcUQDmsmXWW3mrrtNwFJZxH+Ra8viN5PqYIbJ00LC/0DCRlYd
-	z2PlOnrxTL1/5CJY70zjvAx2Kih+yFZ6VpTi8ep/tJ/xCVkP0AHTaCnkbogFtaqkCsdEUS6WTPv
-	DYcoWrbSgfv7emsYHOCAiy0MrW5AZKthQwozk676O5Jt8pZEYn2KuBaNgy2fWQPeuFvET1ovgrM
-	uGvq2A87ZGMgfjqN/K/Hl96+V5Kg/R3gzdmKXed8
-X-Received: by 2002:a05:600c:848d:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bbeb8eb88amr18559075e9.20.1796373477704;
-        Fri, 04 Dec 2026 00:37:57 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm132608255e9.1.2026.12.04.00.37.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:37:57 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 04 Dec 2026 11:37:40 +0300
-Subject: [PATCH 4/4] crypto: asymmetric_keys - Print the correct offset in
- a debug message
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=Dk+TLxCR;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=J2KAFig/
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 86721EC01AE
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 03:47:44 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Fri, 04 Dec 2026 03:47:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796374060;
+	 x=1796460460; bh=+e7Ofo1MQpZtcdbPZL14JWHEDJJmNwR+YfUzqVnHhYU=; b=
+	Dk+TLxCRphDy5rmXKHQdGvJTkdti8fs5fUNLMnvYjgukiTP+WTCu7Flza5RTx9vv
+	1KQj2wUzNOQ4rnudgyKViQ3KoZrgsKF5uC5XXuo12IQ43TWgOwwz8RUYkRvV4Jo9
+	Wggv9oaLGnMuvD8ezyvHo6Hnd7Yz4/ZpAhPwb25HCw/spdGU7OIwSbnmkATYkPHS
+	TMWBqBRiqgmm2KZaEgs83xRcJGGaMOTkZGptASM7FPcnTbulvpKiZgAJKgNaoTv4
+	OWMyf6cApSbDJMgUqZoBtrBHPNnOXvI8oGp1jCoj/3rR6Ltm2mv1iVoRt1oXLWMG
+	mEb5D7Wmb6tnA5K2gyu6Lw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796374060; x=
+	1796460460; bh=+e7Ofo1MQpZtcdbPZL14JWHEDJJmNwR+YfUzqVnHhYU=; b=J
+	2KAFig/7L2xOe+izFUAiIctyHv0kTu+YzO8YOPFr+yB7senfATKnX/RbGuz3kwBM
+	2MBYrk3ibNqrdwale++gCAZ1k0Sr6PTq6o88toiykW9n3UMVsdaaZ6ISPv6u/EzA
+	J1Ss3qTdedUI1qXnqOtoDaAp+Ou/QC+vNiv0xdL+evS1u6wEZRdHEaML9FzbR/8H
+	0M3a+ycK0jrGpAjZvh9uivs1iDu4xzAqWgeor+qih8uWwxqLu4zlIGabhsHvr4Dx
+	PoEnjPPrnIx2gGOj7qqL2+lXYOQjAOZXr5Cr70ShV0O7AwtALuZOYAFaqH675pRN
+	Mug/9hNp6vWtxJMe4xE0A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796374060; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWNyeXB0b0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:rU6Aj3CESu70Imt6TgYV6vydsAfrk9pp5TPXJHBOJNR5Dhi
+	S7epGdbleZDUC1Hr9TI+QexqAyo+cbUxLckf7jN/ILkuAqzdwefRc8l8gSkbZ/Sm
+	2A8kZBRDKVRvtBn1VrMmGxXc3px1q/YWYgG7umugYinvYObNCcsasGqIpBgsYL6f
+	UmG/6m1I/Z+6Jepz1bWAlgVOuUY13t29HDILKKnZFRYmj9MxF1z7SvfCyDFX12Ql
+	dzW/hXA65MOQG0YjoS1dH6rU0RiWddIZsDtJrs6SxCQcgoaSNcojZBoSPvbbQSIk
+	tn1lTtEmV8E9njYQ0LwdMIwVWkGrrMHTL9xVV1w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1IPjm+2oHF+TJSCUpreuGX5wgHyFQlNogFpwM3LtEnU=:oNCoOpxoJ1koQ5uHXpOObxZX5YGUWdVkwbJF/UROXk0=;
+X-ME-Sender: <xms:KH4Sa4qLb39QAkXgVEvwtUjNwic_i_ROxQ_plaiI1-wb54JiDc1cOQ>
+    <xme:KH4Sa5c5o6QYuoybb74T7GpmcxFaDBBqi6LV4APSfdSN4XrybWNeRiFknviPMJ1Ss
+    qfSyZRt6IfioUoHUPn2k4Akl9h2106MjEmpPdQ3QbgxpxH5QB49R8Qx9g>
+X-ME-Proxy-Cause: dmFkZTEJTuJZD8spVvkSI6YvypNpnSu5yiiN3zv4lp6gsY0WWZIJX8X/CVrDCH6PP4Yyff
+    lmaGHaYiti/RefMBiqwhqB+AA4nbV+FdXmfMslaYFBK0EVpkMWUtnNTDAQvqaeNssfdYjC
+    9eX7Ns9b/OJZcNfMWa0exK6SZADGQ+/blyGcEqoxEsD7IUFZv2pEYoCOv18J0G46+13rR/
+    jzmwPiE1LFr2zzzSM9vJ/qFYkAQEaO5POqp00ny4IbgXXmaGeNUjPVzZ+ztxOgB+pWu/Tp
+    2qLYb1UWSG2b5DjkqfmCW2aosrnmHzSy2o0sQ8MSNAjVdUu3gB8RALY8d15LLPBp6Lt2mm
+    XQmYYd1sl6OUm3k2s4/HG1Bu8DH913s3PXygNja4JTc8/RQgiO2K8N6t+KrnTsLC84eNAW
+    65BVT0gBFbGyG8sMmGLSo6V03w8zkNkyo9g/O8eE2L6HayNjJtHYzPE2teCGWI6BjXzMbp
+    3rxNw19LBF6Z6hZKR6CPkjIyWoqWWETw1ydXGzcSiPcf4DDypwTTkgwi8CxKkDkuIW+29T
+    xeA9nxx9XBy9tKGW7dWhgj0M4syxMiUudTwvFIiG6ulSBT9CSeW+3ynPzYYFFbxqPFi8Bi
+    pblq+ktqXJDt8BBQak+jVj/XaqAHjkikcJ7jp4DTJ6Da8b/cjoz2vqwkqhmw
+X-ME-Proxy: <xmx:Kn4Sa1nM3k0uQZ0lf38xVdo6bDal9SHQxgEuFyhqhZRalJ8WqZYKHQ>
+    <xmx:Kn4Sa1ytDfGWilSAIfMw6wVh0jyA3fNDLs9N1h-sS5gsEAKpYU078Q>
+    <xmx:Kn4Sa_6n4wbXILVQ7mF5xqSuaVu8vQBsv3ljlzOtO-ppYmDhE0rIPA>
+    <xmx:Kn4Sa1Vxpqu402EN1s_jiMsegVho6sse1tg2CEUZJWQxAhr0lqz_9A>
+    <xmx:LH4Sa3MNX-Q3UQsCSbYd__r4s4uEsuUmeicrnXfM7y6F0VeAlSMnjfGR>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 7BD8032A0099; Fri,  4 Dec 2026 03:47:36 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -92,47 +115,58 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: Aklw5chBCjt-
+Date: Fri, 04 Dec 2026 09:46:26 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Eric Biggers" <ebiggers@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org
+Cc: linux-geode@lists.infradead.org, "Florian Bezdeka" <florian@bezdeka.de>,
+ "Gert Robben" <t2@gert.gr>, x86@kernel.org,
+ "Paul Fertser" <fercerpav@gmail.com>
+Message-Id: <0d0a9545-980f-4feb-925c-1c0ab9b675c6@app.fastmail.com>
+In-Reply-To: <20261204052433.2864924-1-ebiggers@kernel.org>
+References: <20261204052433.2864924-1-ebiggers@kernel.org>
+Subject: Re: [PATCH] crypto: geode-aes - Remove driver
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-crypto_trivial-v1-4-9e0865f6d9ff@pereq.eu>
-References: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
-In-Reply-To: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
-To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Joy Latten <latten@austin.ibm.com>, 
- David Howells <dhowells@redhat.com>, Robbie Harwood <rharwood@redhat.com>, 
- Vivek Goyal <vgoyal@redhat.com>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
- Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
 
-This debug message prints the wrong offset:
+On Fri, Dec 4, 2026, at 06:24, Eric Biggers wrote:
 
-Old: PKCS7: Cert began with tag 04 at 259674912
-New: PKCS7: Cert began with tag 04 at 52
+> In summary: given the lack of evidence of any current users, the
+> orphaned and discontinued status of the platform itself, the remaining
+> bugs, and the presence of well-tested generic implementations of the
+> same algorithms, this driver isn't worth keeping.  Remove it.
 
-Fixes: 2e3fadbf730f ("PKCS#7: Implement a parser [RFC 2315]")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
- crypto/asymmetric_keys/pkcs7_parser.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi Eric,
 
-diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
-index 7f00e45a33cf..c5dd638a50fe 100644
---- a/crypto/asymmetric_keys/pkcs7_parser.c
-+++ b/crypto/asymmetric_keys/pkcs7_parser.c
-@@ -445,7 +445,7 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
- 
- 	if (tag != ((ASN1_UNIV << 6) | ASN1_CONS_BIT | ASN1_SEQ)) {
- 		pr_debug("Cert began with tag %02x at %lu\n",
--			 tag, (unsigned long)ctx - ctx->data);
-+			 tag, (unsigned long)value - ctx->data);
- 		return -EBADMSG;
- 	}
- 
+Agreed in principle on the removal, but it is hard to tell whether
+any of the remaining Geode users would be broken by this given that
+Geode support itself is marginal already. We probably don't want
+to break Geode users accidentally rather than deliberately dropping
+the entire platform support when the time has come.
 
--- 
-2.53.0
+None of the bugs you mentioned would have prevented it from working
+already, right?
 
+Two more data points on this:
+
+- As far as I can tell, the OLPC XO-1 as the most prominent Geode user
+  decided against disk encryption because this was still too slow.
+  While there was extensive use of crypto features on the the OS,
+  I don't think any of that depended on hardware support in the end.
+
+- OpenWRT does support a geode image with the crypto module enabled.
+  I found two reference to using this for disk encryption, both for
+  the PC engines Alix board:
+  https://openwrt.org/toh/pcengines/alix?rev=1520110574
+  https://www.twam.info/hardware/alix/using-geodes-aes-engine-on-alix3d3
+  Apparently this is usable with the crypto driver but not using
+  the very slow CPU for software AES.
+  The Alix hardware platform was actively marketed from 2007 to 2017
+  when it became "Not recommended for new designs" and "EOL" in 2021.
+
+Paul Fertser enabled the crypto module in OpenWRT in 2022, adding
+him to Cc in case he has more information on who might still be
+using this.
+
+      Arnd
