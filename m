@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373010;
-	b=xxaqen+j7DW3NHtvV8VoIbV4deaOyP6QhrVIIQKSSHkSEjFC5KJT+/tmqeT6blISwXQq
-	 B4zr/FWSTzdn+gAdo8Fu7BxX6UgfEjkG3GhGA4rEetFkk7ez2Dk1Un/aO0x0drycjGyAN
-	 qDqwwuVX4iZo8d8toKowUWg1ztlLC/k22PgvMWvA8aXW35VUL+3XXrl2lz2t4mg5xfIqr
-	 yml1uApR60SVPRQ+mXXDjU2SLCG8hWD/bqwhP/egfLb2/N9P5RZ779rZH4+HSuI0ehkrj
-	 GOyZMM0rKCbJnvh6mPrxQ0m5lLgs57nYWIpFvQ+Fd85raKLNhkcKNcoxyJFg05cHbZg==
+	t=1796373469;
+	b=tJyIV9Dk3Z355KhBIQxzlzrRV/Jzh5IPPVy2eqonM7DOSEKFMzmBNBIU6OfAKqptdoxq
+	 IP3b637AEhBvSOdDvr5jOVOhgrfCDO8o369fGhhUfskcQBexvkSvgTT1Kyhc+bJMZ6ppM
+	 lufS1D8nD9bNCEs8ZJofrhpr0w0qsxSB0myQfLfOdtgOTb5BcV9P0ZRPsp8U7VAAoaSrp
+	 iL8fpKfmrWvc91Ods1vPcOd70ml09TmsNogT9s8BCX453OxbuiZYkLKQsOm/NHWdQVNyk
+	 0a/qHEANljXiJRuU65y0VJyexxIMXOYkkUmmoxjUpgNFWL5UP5tltxvqKf1pYBreQBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373010;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=a1pffu0J8jp89ARMn4ICjbde7xyLU+CJ93Ir1VBv70c=;
-	b=28A5LTzaZhcTkH20TXoSBoOHZtRfBrOoh55HhA3jKokYuV/3/lZijDdsFdTZC0eGQkqj
-	 i7wHC8mKRudmo22rBp8mPCmZypCAvjzaw+ncdoxiUxBkx/iXgLMP+7pSD98lhHVlvNUHk
-	 PORnOXtjUOuu3n8O6hmkAuZVFRgIBnmZc3+K7Q5ev2EpXElRNkEgG901CBvGQFw+BQVnB
-	 tXK9fTAO+g8AcA+bsvbMA9tCFP+XQyfybsLURyYAFB8BIywJPQmWxoOgOOFmpBGegdfPD
-	 6MqXO0jvjwTUp8GVQrmukNcW2hTNpX0vfoZ4Gn1aEyQwASodrDX6GucHINi+yOoEtvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373469;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=mrAHseairiSTnn4sa5XzzQdWio7mFE+uL0DB6UIQ3RM=;
+	b=fRtpkTTp9zVOSVaS0+tjEQRbCd++sfQM5CZ/qjyAvnXRfe8iPcUHf8PQ2dXJP+blUdNh
+	 gGzZIjHw8BgwyB8rI8P2nNIg66ngAqX4IBtnVZSEEcw2I93BEEcrPqOj4adLo+Dxe3ksW
+	 S5jTn8O+KT2cxtEOs4noe01aKQ5hUv/B9RboofZpVpx0ppEYqIjeNwGmY/B/5VDkPZXgF
+	 rqd4CcVRkq6/1nYp+FMOEglwuPwk+1+d/sahLwQ3kqnP8fel7SLMrKev0E3vWt2IIf95+
+	 2VRUFnZprcDUxi9LouEPgrXtfk4LQfhcxjGiqBD/cQ9zH6Au+zHAGix0yh3soGQ8P+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itspjKDX;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=cUDMheKf;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E6B606A32F
-	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 08:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E6B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACA2606A33B
+	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 08:37:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ACA2606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=itspjKDX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=a1
-	pffu0J8jp89ARMn4ICjbde7xyLU+CJ93Ir1VBv70c=; b=itspjKDXT+R4oqHYe4
-	9FuJ14EVxKE764rA3qAfJRsvnEvi0PmZqKOXFmYyJJMg3LKpz6wpJodjmqJqXB0S
-	5teuUKxamLZYAeyVT4z6Oy89+lPsj6DTw5N49+YDjvqSryFCWYhqaZ0NC5bbqCQP
-	+lQGntXwPc11cT/puuX931rgk=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3H6bSeRJrkSBsMQ--.20345S2;
-	Fri, 04 Dec 2026 16:29:08 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: giovanni.cabiddu@intel.com,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	ahsan.atta@intel.com,
-	tadeusz.struk@intel.com
-Cc: qat-linux@intel.com,
-	linux-crypto@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>
-Subject: [PATCH] crypto: qat - fix error handling in adf_devmgr_add_dev()
-Date: Fri,  4 Dec 2026 16:29:05 +0800
-Message-Id: <20261204082905.1607915-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=cUDMheKf
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so392166f8f.0
+        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 00:37:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pereq.eu; s=google; t=1796373466; x=1796978266; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=mrAHseairiSTnn4sa5XzzQdWio7mFE+uL0DB6UIQ3RM=;
+        b=cUDMheKftrgCyFn7mVy8R6zhBnKrVzmLTUDlC+o1VXMoRGnzbDwpPf7qcEkH2R8xGH
+         ujLMQxn4ivd8NwBZMGwYp4oMxulnfUODk1QSVN/9+f+p2f0uaOJnyUeNkrIcRPf0uW5B
+         wK6DJQjOF+Qz+nwv07Ar9qQ1nq79atkLMe96pgcJXXmgbF9GCfMJU330k6CYt9WlwHoG
+         fi88hCdY0n0osh/GqUn+HRy5pgyOBq/ZqEQqft6nUd+qDuVDCKiORfExjctQT3+wasUW
+         muUR/h/q9iYM1GjzcGE5RHCjcq5YzzZVDnG77AYOLhrQo0f/9m8bSwzTBJWcay23nHrS
+         Vs0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796373466; x=1796978266;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mrAHseairiSTnn4sa5XzzQdWio7mFE+uL0DB6UIQ3RM=;
+        b=lcV7EWsfi4LZKN/OjmZ6qD5qYXYnWsxJEahls1p9C7nwd9ah8RmBcsi0pE2rYNfSp2
+         eopl75CGAPYB7NGi8BYB1Ve+X5QedZTfQEGXA5pK+q3BBFG5tzBBEqyEbmyhM7YQNax8
+         Bj5EjU6pI3rb/nvRivkQOtqwAl7IiveDOsBYM8a6aIOtx8EkEiRuMSBg9k3nsbO8iA8X
+         +gQwO7r6LomkQAVbZoFvxPoXTogHEJIN1dAUDgsflbyTiunvxR0FY+70chrqyMO6jniv
+         ueVjvgporXYpEJOfkJdA5Cp09PNzsVFi89giY2dX3LFanCOJTRipH5w9HlFPSbA+n1Hd
+         2Fzg==
+X-Forwarded-Encrypted: i=1; AL+hErHrXHBA2vqjUQ4kOCzBoclglTFxNfbtagA/QpFzSYS0fYl37jcRaSFckEWj2T9b8XqLsV6mOYZqEBgFOPE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AezdzNdFRWYgbRXqIq8RpIxcGGAoVMZwkGap09qfvY4Yuv+4M
+	2vjADOQVzhIugoVXT9+cazkbqMkuo//1hQRR4IsyrOiYtpSsgs/5suvXdkok2Ex0wr1tFGu7e1N
+	Drfi+rck/LQ==
+X-Gm-Gg: AZFdTZfOiUz45EqIsIK8Ax4dqrl0D9l0Yk9dPp0ASLiZMPFbYgNoqdt4AfzmtcmTQJL
+	1KsrKK3BkMpuuXHg/NIXMlmhGSSJXlZmFABZ9CDJWdzz4TGh8W8isSD+0N5fh3THf1dNZ+MGqZd
+	jXop55/3x5H0xIxR37B2w1lPOn+U3qsDS49hpL8lr3nnImbOMuuwVBQ+FzONjm/ceL4J9XR8pSe
+	hQaWA9iBxA3eapjxucjLrkuPVuV9wM/AIegTCMCplkGzYm4yp3cPB5vv8Gr+wZjNHmXpYCQdDuO
+	kpiiSohqSRc67aSCE7GMbG9u0pIpBx92kR+Hsz6eGM3Kh+b1Fyq84rGysk9hc+HxGch3jVNLrl/
+	GncTiGJHb0opgm370+BXGme18PT2SWQTIPaw8YsCr9J4+zkbEl5qtZHpsB66b8tc438p8eWnpgL
+	Y9a72/FIaCp/W39uj8pkJmYsg5WBeeYPDOuNSURZ+dZEKqdV5F3iZ4pPWtvt9XwHRCxOe7JX4z6
+	MWz4OfojbBv4hsIDl+E0kyrD0Z4sR4VoCNkfpHdxPfMAJIm1s3wUdP+wfKvhBaneQY8E7ry1UEO
+	O2bvG1+og5owaw7xC93I
+X-Received: by 2002:a05:6000:2881:b0:4b8:5ccc:eed7 with SMTP id ffacd0b85a97d-4d1eccedf36mr2298458f8f.51.1796373466354;
+        Fri, 04 Dec 2026 00:37:46 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302edc3sm3875698f8f.32.2026.12.04.00.37.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 00:37:45 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH 0/4] crypto: miscellaneous small fixes
+Date: Fri, 04 Dec 2026 11:37:36 +0300
+Message-Id: <20261204-crypto_trivial-v1-0-9e0865f6d9ff@pereq.eu>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,64 +92,50 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H6bSeRJrkSBsMQ--.20345S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uFWUXw4ruF47Wrykur15Arb_yoW8Ww17pF
-	Z3Xas8Kr98trsrWrWjqw48W3W5Wayqvw13CFyjkw1I9w1avF1xG343KFyUtF98CFW8ZF4Y
-	qFWYya17WrWkJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U-TmgUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7RTykmsSedSjXgAA3w
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/12MTQrCMBBGr1JmbaATpIhXEZFJMrEjkpZJLErp3
+ ZvozuX7ft4KmVU4w7lbQXmRLFOqgIcO/EjpzkZCZbC9HdD2R+P1M5fpVlQWoacJ1p+QHEYMEep
+ pVo7y/gov1x/nl3uwL83SFo4yG6eU/NiiP19rYdt2yjBG3pgAAAA=
+X-Change-ID: 20261204-crypto_trivial-d2c81ab1f1df
+To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Joy Latten <latten@austin.ibm.com>, 
+ David Howells <dhowells@redhat.com>, Robbie Harwood <rharwood@redhat.com>, 
+ Vivek Goyal <vgoyal@redhat.com>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
+ Dan Carpenter <dan@pereq.eu>
+X-Mailer: b4 0.16.0
 
-The PF and guest VF path adds the device to accel_table before
-allocating its ID map. If either allocation fails, the caller may
-free the device while it is still linked in the table. A VF map
-allocation failure also leaves the allocated ID reserved and
-num_devices incremented.
+These are some small bugs found by an audit at Pereq.  We found a bunch
+of other place which didn't implement the RFC correctly or whatever.
+But they didn't have a security impact and the code is old and it's not
+clear that any users will ever hit them.
 
-Allocate the VF map before reserving an accelerator ID. Free the
-map if ID allocation fails. Increment num_devices and add the
-device to accel_table only after both steps succeed.
+However, these are small obvious one liners.  I have tested these with
+live reproducers except the patch 3 where just I changed
+"smaller > bigger" to "bigger > smaller" in the warning output.
 
-Found by a self-developed static analysis tool and compile-
-test passed.
-
-Fixes: ed8ccaef52fa ("crypto: qat - Add support for SRIOV")
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Dan Carpenter (4):
+      crypto: rsassa-pkcs1 - Fix check for no hash prefix
+      crypto: ccm - Fix off-by-one in set_msg_len()
+      crypto: asymmetric_keys - Fix warning in pefile_strip_sig_wrapper()
+      crypto: asymmetric_keys - Print the correct offset in a debug message
 
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c b/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c
-index 4e6d860c9a60..9d76d64d7722 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c
-+++ b/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c
-@@ -159,18 +159,20 @@ int adf_devmgr_add_dev(struct adf_accel_dev *accel_dev,
- 			}
- 		}
- 
--		list_add_tail(&accel_dev->list, &accel_table);
-+		map = kzalloc_obj(*map);
-+		if (!map) {
-+			ret = -ENOMEM;
-+			goto unlock;
-+		}
-+
- 		accel_dev->accel_id = adf_find_free_id();
- 		if (accel_dev->accel_id > ADF_MAX_DEVICES) {
-+			kfree(map);
- 			ret = -EFAULT;
- 			goto unlock;
- 		}
- 		num_devices++;
--		map = kzalloc_obj(*map);
--		if (!map) {
--			ret = -ENOMEM;
--			goto unlock;
--		}
-+		list_add_tail(&accel_dev->list, &accel_table);
- 		map->bdf = ~0;
- 		map->id = accel_dev->accel_id;
- 		map->fake_id = map->id;
--- 
-2.25.1
+ crypto/asymmetric_keys/pkcs7_parser.c  | 2 +-
+ crypto/asymmetric_keys/verify_pefile.c | 2 +-
+ crypto/ccm.c                           | 2 +-
+ crypto/rsassa-pkcs1.c                  | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+---
+base-commit: a9c48428cbd8d96b26f92631d0db6f8519c5fcc5
+change-id: 20261204-crypto_trivial-d2c81ab1f1df
+
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
 
