@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363424;
-	b=NgTkpDDIGUxXatih8gu/W0DyTONx1waoYmfuCmJwaDc8I5Pf8BYg6Rg83vU/i4jH672r
-	 skOkKXyhOATVNryezoforo4vCMYxAET2zmpxZ9s6y5x23TM5utnrLwkCXQHlLMLwmUiDQ
-	 fASMqzx1eXVbRhKv4V1Aqd1Z+cQJKpvixp014df7ryReb006TNjWKWkUUnecr/bXS6Sz8
-	 qapGXUaFNU5gVuaKWiMgzL78SmZTJIUDssi+NEk5YKKkiO+3Um4s8PzCXV/BZYPpphiyT
-	 FLD1v+AfMhus7FwLaD1XBPAHEXCsZeJJyB7w+kVZuxnh221gcgwAcDXwdpaaSyvDhVg==
+	t=1796363441;
+	b=DgHQUWWx0+OxIP6x5gO5OjtGhTF+Z9EtC98kdq1fUKHJYuETPePrd4WdV4B/UU1FH0lW
+	 7G9fiihc3cnNC28LnQoqfjGNUwl95gOgYOU/4lIq2foz21XHP2KVv2c2v1q13z7yP0kTs
+	 G1gbmr9oKCeFp8IJh3wWGfvyGaPNDJfgTCgXDbDvurqTKJhtUir0vGPttA6BSGDcFLe8L
+	 okWs+kQVLKT6sRPTwnJLO2BHvXNd67TJ2SzG5aDsdTq7ezamKjfcIHxG8v4fXVZ+ZkUBY
+	 TWunzw0zvNiq2Z0TgeD8kniyFAJeg9NYtfOYWE8Rjk0Fcy0+KCcZC8EqX2scMy5CF2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363441;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Newsgroups;
-	bh=T+Kc2EbtEBmm4L6qRfrlzE9JigbiSXidGNsKo5qI6gg=;
-	b=fQPR6coDd/ar2h0DGffUZlo8GVaGmIRHQDME0X24ZKnoGlhdnxAEPPM4s/YY//dIY3OB
-	 4yiHC+ISTd5FEl9wBfp8jGLsqakjWfTwI3BlTefocylzL92mvoSQAkjYUEfI3E89hCnsR
-	 GqCSto+JFCorPAlTWfYoIotyekPepGFXdo6Aeruy0WEnJRxYRJ+oaZfxrlB3nhpVzOz5y
-	 UmMOcZ604/U9VeQiWBojr5URJfWZ6f1YDk4QeUTbW4PyVKStAnsHmQ3JRisUYoyuO4QHH
-	 vQgH7d14qTdrPSvCa+V3cYvPDm9HlfuiOfM6S2NEevjcbJxjhBOVrbK5MpPPPYYCICA==
+	bh=SXnoVdYN0v+Ztcvn3mSk2nQALsZ6kmsyD0IpM+rabhc=;
+	b=WasqNJOHAPRlhZ1ojXao/sX2PG6q97UlyqbHzhFcq0R99ZiScUP4XZ4i39i92RSCiQ8M
+	 mS67scB32v9usIoLDO8YGI5oDb8smL7tyQTDcndLv8rc8VXbsyx8TI4n5RypacJUWKkHX
+	 yyiMQd87ejXtGerNm3Cuvqj9Fw6Y+2X1bRuy5cN7c+iCMkvHxWiFjkPjqlXWapnI8aW6s
+	 3B5M3P2TO4e/mRkg8zTu/UXGoiBnCBixU+5QDsVUSi7zWH4Wtn9UyTIZeaJzhs42Ot4sM
+	 GSRmDUr1YFs+0XXJHuph+TPJfBM7Q02s3D389WxsAawdXqvKNYNPAp7893P6PzQq1hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IMrZNI0f;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=OKerqc+j;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115C606A322;
-	Fri,  4 Dec 2026 05:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1115C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBEB606A336;
+	Fri,  4 Dec 2026 05:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBEB606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IMrZNI0f
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=OKerqc+j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
 	content-type:references:reply-to;
-	bh=T+Kc2EbtEBmm4L6qRfrlzE9JigbiSXidGNsKo5qI6gg=; b=IMrZNI0fLEan8GFX5JjGuTmggZ
-	EJDXMnvgrk4GT5FUKwuXOTj6hsWr7r/w7eq7KUeBVO7CgZZsykM8gI3wU+ePb6Ln9vWOisc4/zprE
-	q/gQCbfT6gffLG7asdGtu+usVV6b4TAJWbjwoCrKDttP0Hl1gU2awQNxRZlFVoSPLJBM8P/WhWzLJ
-	1GVNvnLlQZWVJuNxik29EiZRrccaWo4LStcS1vlqZ4DxaW1AojBN6pYV2CixalmoO6k46v6CFs7Iv
-	nBmF+Ozj1gR607rjua8+2Yb5WkbMFt3z7QBjjP5/ovNXuBrvhM8aseTX3H5Q3zrmcQiIqk/uIilN5
-	L5uu50nw==;
+	bh=SXnoVdYN0v+Ztcvn3mSk2nQALsZ6kmsyD0IpM+rabhc=; b=OKerqc+jJZCZtG2DrxqFpQSeL6
+	bJboiuAQMzYfvv+9RElkU32pUNrbBbi894KHJfBifQSvBLUbqqiae/aLwpSBvkW3u7YoiU0+QQKLr
+	zw1UMPlL8lc+KClOIvV3dfbfKKDCSVB5P6zqKxykz64E32uhZv9Y817dEz5Rj67rzFEEW9Jc5+pdc
+	hWbXK3KLHuJ0L2a1Yr+7vy7eRKwIannz5litoVz+MS1HnE4XliAqKEmQbDnxXFcHJYowXL8zOr4kv
+	6jhiKg046/AJMls6QueXNgBrzJcyAmHpARVt6ObntHL9pj3ogABkK/fsEwiYD2YFhWTKInkIG0Tuq
+	xIeH/gKA==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMBX-00000005EoO-4Ar9;
-	Fri, 04 Dec 2026 13:50:21 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:50:19 +0800
-Date: Fri, 4 Dec 2026 13:50:19 +0800
+	id 1xZMBo-00000005EoV-2uxS;
+	Fri, 04 Dec 2026 13:50:37 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:50:36 +0800
+Date: Fri, 4 Dec 2026 13:50:36 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
 To: Jack Wallner <jackwallner@gmail.com>
 Cc: kees@kernel.org, linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org, davem@davemloft.net,
+	schalla@marvell.com, bbhushan2@marvell.com,
 	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH 1/8] crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV
- from the request context
-Message-ID: <axJUm6FG_lJS4voP@gondor.apana.org.au>
+Subject: Re: [PATCH 2/8] crypto: nitrox, octeontx, octeontx2 - Use ALIGN() on
+ DMA addresses
+Message-ID: <axJUrMZiEb-h_sDA@gondor.apana.org.au>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,43 +69,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261129085612.22266-2-jackwallner@gmail.com>
+In-Reply-To: <20261129085612.22266-3-jackwallner@gmail.com>
 X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
 
 Jack Wallner <jackwallner@gmail.com> wrote:
-> crypto_rfc4106_crypt() and crypto_rfc4309_crypt() keep the IV for the
-> child request in the space that follows the child's request context.
-> They find that space by starting from "subreq + 1", where subreq points
-> to the subreq member of the request context structure.
+> PTR_ALIGN() is meant for pointers. nitrox_cmdq_init(),
+> copy_ucode_to_dma_mem() and otx2_cpt_alloc_instruction_queues() pass it
+> a dma_addr_t. That compiles because PTR_ALIGN() casts its argument to
+> unsigned long and back.
 > 
-> "subreq + 1" is one past the end of that member, so as far as the
-> compiler can tell, everything stored through a pointer derived from it
-> lies outside the member: with GCC,
-> __builtin_dynamic_object_size(iv, 1) is 0. The memcpy() calls that fill
-> in the IV are spared a FORTIFY_SOURCE "field-spanning write" warning
-> only because PTR_ALIGN() casts the pointer to an integer and back, which
-> makes the compiler forget where it came from.
+> A later patch in this series makes PTR_ALIGN() do pointer arithmetic on
+> its argument so that the compiler can keep track of the object size,
+> and documents that the argument has to be a pointer. Use ALIGN() for
+> these addresses, which works in the type of its argument.
 > 
-> A later patch in this series makes PTR_ALIGN() keep the object size.
-> With it, a kernel built with GCC 13.3 reports this from the crypto
-> self-tests, which is how I found these two callers:
+> No functional change: all three drivers depend on 64BIT, where both
+> macros give the same value.
 > 
->  memcpy: detected field-spanning write (size 4) of single field "iv" at crypto/gcm.c:483 (size 0)
->  memcpy: detected field-spanning write (size 8) of single field "iv + 4" at crypto/gcm.c:484 (size 0)
-> 
-> Start from "rctx + 1" instead, as crypto_rfc4543_crypt() in gcm.c already
-> does. crypto_rfc4106_init_tfm() and crypto_rfc4309_init_tfm() size the
-> request from sizeof() of the request context structure, so "rctx + 1"
-> is also the address that calculation is based on. subreq is the last
-> member of both structures and nothing follows it, so the address does
-> not change. I checked that with a temporary build-time assertion of
-> sizeof() against offsetofend() of subreq, on x86-64, i386, arm, arm64,
-> riscv and powerpc.
-> 
-> No functional change. With this patch and the PTR_ALIGN() one applied,
-> the self-tests run without the warning. Nothing in my test boot
-> instantiates rfc4309, so for ccm.c I have no runtime report, only the
-> same construct and the same compile-time finding.
+> Compile tested only.
 > 
 > The change and this changelog were written by an AI coding assistant
 > (Claude, run in Claude Code) at my direction. See the cover letter for
@@ -112,9 +94,10 @@ Jack Wallner <jackwallner@gmail.com> wrote:
 > 
 > Signed-off-by: Jack Wallner <jackwallner@gmail.com>
 > ---
-> crypto/ccm.c | 2 +-
-> crypto/gcm.c | 2 +-
-> 2 files changed, 2 insertions(+), 2 deletions(-)
+> drivers/crypto/cavium/nitrox/nitrox_lib.c         | 2 +-
+> drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c | 2 +-
+> drivers/crypto/marvell/octeontx2/otx2_cptlf.h     | 3 +--
+> 3 files changed, 3 insertions(+), 4 deletions(-)
 
 Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 -- 
