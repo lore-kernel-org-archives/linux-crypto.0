@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796484785;
-	b=0uxJn33tHy7xTEZTEnN1/DQdeVMJTHqFzVVBitNkbBSTRy55qV2bf6sWTxmzIPn62fB5
-	 qm3eXjHRIv/COXNL4rZKgIrsHS2ZMD4GvDvo5NE0E9rb/U1MbW1GXWaVyQ6wRpqDmq4C0
-	 NkYb65Cpp1+CKkVkjWceKlcYkYyipAEW9uZTPTpR4LgTzurs88UTRGzrvZipEOgq1jPKI
-	 lFjlG+9o8Gs7N+2hrZmrjixWVJmjr8bji0sfms5ax/iCwxFeDVyHaX+8RvP2q1BuupNol
-	 XyBFwtPVXzr25ui2dMv00RQZKln/O+iNAPKlFEvRFeEc9YIa3ouyz27wJ3geqwRDJhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796484785;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KuBIV+YCgRyo4axB2RWQbMecAqVyRbDO51i6qPeL3j4=;
-	b=hDnUcXvqPAuJ2lzG1m5Iftucq5q3tPf0uB585KIrrRMNP5Z2jzDlBFBbT27db+NjhWkz
-	 ftdSCVhY6A2kmBxVe2d3MH8p8nTHwcw5kj76BgA8dKMa8zBNcfspnoHzqVc5o92n9ZZ4H
-	 MNyb4oCmPJiTJ6nVqCJIPQfifj3SGBgHW9NfqZVnn/mMhAwpwFK7ZK/AMTRtg/hQcAcHA
-	 d+AV0kN6pmpnH0S4h91fv+EBxrnJSmxhq05T98tHze1uZkp/hyfOsoE1dhK4WOZLomzGd
-	 0YWBozjGl+VPuPwkH2MwzaNaG2tlPCAHsstEEdb7RdMkVx2RU3y6iZekSdFaJmQr5dg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJTLnwXV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA0D606A322
-	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 15:33:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EJTLnwXV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796484784;
-	b=DYfBv6qASdKGrvLRKfmxt55cFNqArmkaMO87uByN0JiDiwzoaLQRoXkVTUkRRH5r9VxL
-	 xbkCYGCe99dt+wgcp3xKnDxZShSDMsIaY1z7lNR4nkGNc2nkBccnaaN76bN3l9NWmHnJZ
-	 BoSWo2pfJO+4a+GTA4pqBxpZMsJTYhA47fcATw2/Q3OwnyFypqWlGqxHhT+QiAN7VtHrE
-	 0IWhNwnhxxbzyd17clHvKxTUMw0s2Ftu3DCtLiz1KCeHDQYvlrVG726LydXrp5Q3d+/BX
-	 Px/dAnA+vzSi3r7AFlAKAhsJcNBC8Sa8gdE6XwN0MrOm1Ycj3Zq8VIHvKN2dMQW5aOQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796484784;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KuBIV+YCgRyo4axB2RWQbMecAqVyRbDO51i6qPeL3j4=;
-	b=zwpDifsEWzGRSFP22jj1XgRtGXNdd6UDwH7MeWENnWdD7UT2ZqqYZR0R1XeJoy2DWQMI
-	 ELkmq0wb9f3tZ1LMSnyFITUy9cobNy0I2dml77MsfF9vARGQBfeOiuW4Rk8njPaG8eiT4
-	 oc2/3MTng/GlcAEcIQqlCBCNElD5htUTQUs+tfilA8707fsmCA9ERxNzZpoIAaWPMP7rX
-	 i6wZnbPfeh6/i3cyCg+4PV5rBSNLwuwaJCuYdEfUNkehAr2JtPpB+IqNxHwb00xxvdv4E
-	 1Ms/4VOcHUfj4RT9I7AHcRU1XFe9B4V0+6hjcx8dDNDXwkzlyCQ07j4BRv9kXMMTcng==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796489849;
+	b=V0E8bdIrce6exsgpe48Dx2wXd/yjw6jpp7Ynrsw2iJiK44rpboEjUal3o9fclF1Uy7yz
+	 THxPtr/oz7RTGlxBpBSziG5QaH+RLTdzROIt9X4KriQuqhV+myHQ0okUOYDg4fdW91+G9
+	 UEzVOnHlEKpmgoFgaO2GC2qb9+zmOgh84Tm7aS57cATvXvD/zy+B5gRuh7523BqwJ0nxo
+	 ZpPElI3tv6PXbcNeBEzxU66b+d6/+Eg1htBzADXV9ztaEpHrsz/T1/ilO1yIi4RCcvul3
+	 cqcIvloTndH3qlIQhNZu39HHpHfArrzJmbLbdAM1fKdh/bPxqjpMJ6N9KRNU9n0jR3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796489849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EisiAMM2mka5WiTqdV7O/GedS5nDQjY7uTmQ1g/Tehg=;
+	b=M3oDIG/qkpD0htEXBKZOaM8cyPAyGK4Z0KbHzs/PjZE6QatBdjfLUsjtlm5sYAoxcjM5
+	 VYpHsu3yklclTvFNw6r+2Q6LSZ4FRrXubXywv3Xxr/UCIfVUccXUhmOm9vhf7d2nN1apn
+	 6Fllp6z6JqHO7bZKYkA1xhns4XIxfV/R0nFBIxQMLMMJxN4NdkLHMx2P0brK4NUgakKtt
+	 L4CtUMW3QtG6a4rW7zoj2NbYZcTMBOyVX6tB1rfZttQMlSdQex5JKMogxLmmVDshmKolA
+	 iXDpR9z/jqUC/SIDnF+bziKQX9RhWUhgtcDsiSE8w0EGcBJp+fugt+L2qF6Bc3n6lrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsWT0TRZ;
+	arc=none smtp.remote-ip=209.85.208.171
+Received: from mail-lj1-f171.google.com (mail-lj1-f171.google.com [209.85.208.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 288CF1F00936;
-	Sat,  5 Dec 2026 15:33:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796484784;
-	bh=KuBIV+YCgRyo4axB2RWQbMecAqVyRbDO51i6qPeL3j4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EJTLnwXVGG9+MK1P3dIIuCY2+QBDtRYh7+9ioVYlTa60gVKgH27pui6t5pFIlqfmL
-	 6tgtW/E7pLdj0V1Fn43noUipJuCYl3iZvsKIAOkZ23AYvKrV0SPtBrEcTT9PUPSPIf
-	 rnxplz7YHVcpzVgfqFMBi0Ks3n9M2/EtL3EEkK4Z6BiZyLF14V7ngwRyX5N8Z1bYj0
-	 KRYQxyBupWUxfXhu5kOvoRLDsGuCQ719cT2fyfp+EasYENoiOtWDFdUTZCNDh72ZPF
-	 vgRYCtDPNMfyX8XBLDO89mi6DzPPqcGR95Z2t7ulLwZCwRVf+iB+cJfX5+xyiftb4R
-	 AATYqbRf5zmqw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D4EB5038A;
-	Sat,  5 Dec 2026 15:33:03 +0000 (UTC)
-From: Rani Hod via B4 Relay <devnull+rani.hod.gmail.com@kernel.org>
-Date: Sat, 05 Dec 2026 17:32:54 +0200
-Subject: [PATCH v2] crypto: tcrypt - restore request length in multi-update
- ahash speed tests
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C555606A31F
+	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 16:57:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C555606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsWT0TRZ
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b00573377eso10832321fa.1
+        for <linux-crypto@vger.kernel.org>; Sat, 05 Dec 2026 08:57:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796489847; x=1797094647; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EisiAMM2mka5WiTqdV7O/GedS5nDQjY7uTmQ1g/Tehg=;
+        b=hsWT0TRZ6fcdv7vtXlUGeBcFFihgaI0+NoQIA2vIpqcE02x6XzEtn1DsAj5Sd+WS4i
+         1uq9EDtyC3/3m47fPHe11fo9NK1i5e9Ge59Z1NgC3mKhZiE0S7bZ5jnrBzQQJFhxHCOm
+         ScFbS6EbuS/cdWjea8Z8k/qX6bjWyN4NKtmsVsIdF0WCV8FTnfOjnI+fGjKgb9cmolxt
+         h6lHi9AlNY0mYfPFOLqgir0cmjnOCQdVEGp00ZTDE6rWdzksXaMS3oS/MyM1SR3vAErx
+         FM5yy3iEi06tUiCue1hychCKNy524RAm5LnVvcnrOPiM0s1H9V/XZQCB9JcsVrT0m+Nd
+         vLOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796489847; x=1797094647;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EisiAMM2mka5WiTqdV7O/GedS5nDQjY7uTmQ1g/Tehg=;
+        b=gNeTBJq8HiYHFbSS5UnbADQ/+P1wPToo8XosiBDW5/6vFGeyRk2ggreRfg+Zekdq+P
+         3NKRyLH9SYtP0UOE8ybG+nbCB5fVRqdj1YCR+FbBvPlRThAAt2+bOFNw0RQ/CQk8tEH8
+         0TwWUY6mGJO9yN4zea1zvrYWGMfoUeoOyy7qKxaRy8v83Bzvyrh1JqOZtbAyZ6lQfDIx
+         Zc6Zm6tuprfQtvET0yeo3IhEOpe2Rt6DnK6GV4fNPkFk6jhVyXgMd1lEv5FPtD9PCLvf
+         YPES4dJshcAw8X3YQLGbFbdWv8DWq8P6u6psr/TqVtzGoJ7tJhuZGeGdOQLLYJPBHKpJ
+         lVMQ==
+X-Forwarded-Encrypted: i=1; AL+hErHoVu2q1xhBAluyvCUFL215Niw+qj5F7zA8Bc2vb5xoVY5dl0SZUCgP0ESwy3kqalOLmC6uOZ2QmZao+eo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+lMXFOyizeOw7ucpT4mSqsfi7lRLcU784lf9Tf7zSmFeNiH38
+	7jsuAA6Hm0u2P1plYY15Wj1LC041d0e9s0s6AEmjGaYvVvD9o1m1SnhP
+X-Gm-Gg: AZFdTZfO8GWhhY5+U3SihpRv4MrpfEGapkR3lsTIP4aiKofyRcjiYjwFP+J09riczb9
+	7xBxEuRfrc3H2Pji0lqHnaR0KgO2r9MFARdzpPeCtsjX9rz86Aj1tZPUy9XuI9RZut/gAAf1gYB
+	26M1ptGjK1OsLsAZgiNgrXmpjt1FBIeOGJY+7xYAc301uqmbqgongugn/pRdV3JOxz7Vc++7XJt
+	izpTxwCQWGvX1DznhzdDcW+AjsmUnEz480FSy720qS+MdbIWhse8TzS8oHJoPNBCFwkbF5c6yQe
+	hYXG0ET7ygs93ofxBpx4XgEqw00EMyEDFh1MDrLuA+2hlKk25cvKXvRB2ARjyMQQOE4XFyu1S2s
+	LneBpJnGlOiV1w3yE9I45v8pe6/gU8mYm76IfjkLTWzvCzLYwS0WvhciJDNZDYuChs+5jteqPQT
+	fjK+DCiK7+St2nZSL+vkGWzxiqOShs8oOX/uNh005o/UjGR2aqdk4yr+Y3jULY1UOhh/hkVFx9r
+	5qB/QZny0kD5AWDzoNwYeV/Ujm2UDOkCp9aOeirdN52mjYEDAqh7X/6qpiQcEGSopdlS9Vwseek
+	5knOs/FxMmVTNIRHbpgBbapXsQXIa1eH23Vkm/q3
+X-Received: by 2002:a2e:bd0f:0:b0:3aa:fa3e:21bd with SMTP id 38308e7fff4ca-3b00442fa1amr13454621fa.12.1796489847235;
+        Sat, 05 Dec 2026 08:57:27 -0800 (PST)
+Received: from home.paul.comp (paulfertser.info. [2001:470:26:54b:226:9eff:fe70:80c2])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b00376fcc4sm20274221fa.13.2026.12.05.08.57.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 08:57:24 -0800 (PST)
+Received: from home.paul.comp (home.paul.comp [IPv6:0:0:0:0:0:0:0:1])
+	by home.paul.comp (8.15.2/8.15.2/Debian-22+deb11u3) with ESMTP id 6B5GvKd5015919;
+	Sat, 5 Dec 2026 19:57:21 +0300
+Received: (from paul@localhost)
+	by home.paul.comp (8.15.2/8.15.2/Submit) id 6B5GvIG3015918;
+	Sat, 5 Dec 2026 19:57:18 +0300
+Date: Sat, 5 Dec 2026 19:57:17 +0300
+From: Paul Fertser <fercerpav@gmail.com>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+        Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+        linux-geode@lists.infradead.org, Florian Bezdeka <florian@bezdeka.de>,
+        Gert Robben <t2@gert.gr>, x86@kernel.org
+Subject: Re: [PATCH] crypto: geode-aes - Remove driver
+Message-ID: <axRCbV/dQcIYPDbi@home.paul.comp>
+References: <20261204052433.2864924-1-ebiggers@kernel.org>
+ <0d0a9545-980f-4feb-925c-1c0ab9b675c6@app.fastmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,137 +105,49 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261205-tcrypt-ahash-nbytes-v2-1-b988b85e2085@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAKUuFGsC/32NywrCMBBFf6XM2pFmNKG68j+ki7xsBuyDJARL6
- b8b+wEuz4F77gbJR/YJ7s0G0RdOPE8V6NSADXoaPLKrDNSSEtRKzDauS0YddAo4mTX7hK4zN7p
- 2ROQU1OUS/Ys/R/XZVw6c8hzX46SIn/3fKwIFKm3kRUpLRrePYdT8Ptt5hH7f9y9AJGestgAAA
- A==
-X-Change-ID: 20261205-tcrypt-ahash-nbytes-d8b9248222d6
-To: "David S. Miller" <davem@davemloft.net>, 
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: linux-crypto@vger.kernel.org
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796484781; l=4554;
- i=rani.hod@gmail.com; s=20261205; h=from:subject:message-id;
- bh=JCVTVD1sL7xMVuw2QW5dbi4wC20TasDwfwBz3tNe2os=;
- b=Zhm3gaY1L+fuhHO91IxxSeKj9HnqX6EnwPR538ndbjzsJBn7vBr2mnRM3x7jQNiPJYOffhFVL
- hJEK3SEVSt2CSCxNFLgXODh5RQPrFTeshfBNBKnNYOTSx5fUSzEyt2s
-X-Developer-Key: i=rani.hod@gmail.com; a=ed25519;
- pk=msKXubzoM08p8l4HL893riqpqYVT0Ju8EW8Df0H3xJQ=
-X-Endpoint-Received: by B4 Relay for rani.hod@gmail.com/20261205 with
- auth_id=1754
-X-Original-From: Rani Hod <rani.hod@gmail.com>
-Reply-To: rani.hod@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0d0a9545-980f-4feb-925c-1c0ab9b675c6@app.fastmail.com>
 
-From: Rani Hod <rani.hod@gmail.com>
+Hi everybody,
 
-Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in
-API"), crypto_ahash_final() is an inline wrapper that sets req->nbytes
-to zero and calls crypto_ahash_finup().
+On Fri, Dec 04, 2026 at 09:46:26AM +0100, Arnd Bergmann wrote:
+> On Fri, Dec 4, 2026, at 06:24, Eric Biggers wrote:
+> 
+> > In summary: given the lack of evidence of any current users, the
+> > orphaned and discontinued status of the platform itself, the remaining
+> > bugs, and the presence of well-tested generic implementations of the
+> > same algorithms, this driver isn't worth keeping.  Remove it.
+...
+> 
+> - OpenWRT does support a geode image with the crypto module enabled.
+>   I found two reference to using this for disk encryption, both for
+>   the PC engines Alix board:
+>   https://openwrt.org/toh/pcengines/alix?rev=1520110574
+>   https://www.twam.info/hardware/alix/using-geodes-aes-engine-on-alix3d3
+>   Apparently this is usable with the crypto driver but not using
+>   the very slow CPU for software AES.
+>   The Alix hardware platform was actively marketed from 2007 to 2017
+>   when it became "Not recommended for new designs" and "EOL" in 2021.
+> 
+> Paul Fertser enabled the crypto module in OpenWRT in 2022, adding
+> him to Cc in case he has more information on who might still be
+> using this.
 
-test_ahash_speed_common() sets the request length once with
-ahash_request_set_crypt(), and test_ahash_jiffies() and
-test_ahash_cycles() then run several init/update/final rounds on that
-request. The final() at the end of the first round clears req->nbytes,
-so every update() in later rounds hashes zero bytes. The results are
-still reported as if blen bytes had been hashed in each round, which
-inflates the multi-update figures (plen < blen) by up to two orders of
-magnitude. The single-update cases (plen == blen) go through
-crypto_ahash_digest() and are not affected.
+Alas I can't tell much more, I added it on request from an IRC user,
+and the last time he joined the channel was on 21 Aug 2022, and that
+was an an issue back from 2020[0]. I highly doubt he's still using
+that Alix board.
 
-For example, sha256-lib under QEMU (x86_64, TCG), "tcrypt.mode=404
-tcrypt.sec=1", in bytes/sec:
+My subjective impression is that dropping individual platform driver
+can be critical for system performance for certain usecases and that
+essentially violates the "we do not break userspace" rule. When
+someone tries to remove the whole platform that will bring more
+attention from the real users if any left and then you will see what's
+actually still needed I guess.
 
-  test  block  per update      before       after
-    15   4096        1024  1652248576    46739456
-    16   4096        4096    49266688    52375552
-    20   8192        4096  3241795584    52166656
-    21   8192        8192    45522944    54394880
+[0] https://github.com/openwrt/openwrt/issues/7794
 
-Tests 16 and 21 are single-update cases and serve as a baseline.
-
-The cycles mode (tcrypt.sec=0) shows the same: test 15 went from
-1 cycle/byte to 92 cycles/byte, against 106 cycles/byte for test 16.
-
-Restore the request length at the start of every round. In
-test_ahash_cycles() this is done before get_cycles(), so it is not
-counted in the measurement.
-
-The problem was found while testing an out-of-tree hash driver. A
-counter in the driver showed that a whole tcrypt run issued only as
-many update requests to the hardware as the first round needs. The
-analysis, the fix and this changelog were prepared with the help of an
-AI coding assistant (Claude Opus 5.5) and reviewed by the submitter.
-
-Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
-Signed-off-by: Rani Hod <rani.hod@gmail.com>
----
-Testing: x86_64 defconfig with CONFIG_CRYPTO_BENCHMARK=y, booted under
-QEMU (TCG), "tcrypt.mode=404" with sec=1 and sec=0, with and without
-this patch (the numbers above). crypto/tcrypt.o builds without warnings
-with W=1.
-
-A backport to v6.18.64 was also run on a Banana Pi BPI-RV2 (Siflower
-SF21H8898, riscv64) with an out-of-tree driver for the SoC's hash
-engine, "mode=400 alg=siflower-ce-sha1 sec=1". For each block size, the
-multi-update tests now report lower throughput than the single-update
-test, as expected, since they hash the same data in more calls; before
-this patch they reported higher throughput. The driver's count of update
-requests sent to the hardware (418263) matches exactly the number
-expected from the reported opers/sec of each test.
-
-Not tested with any in-tree hardware ahash driver.
-
-The bug only affects benchmark output, so I have not added a Cc to
-stable; v6.16 and later are affected if you want it backported.
----
-Changes in v2:
-- Drop the Co-authored-by: tag; the AI assistance is disclosed in the
-  changelog.
-- Link to v1: https://lore.kernel.org/r/20261205-tcrypt-ahash-nbytes-v1-1-6ab5355c2ba0@gmail.com
----
- crypto/tcrypt.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/crypto/tcrypt.c b/crypto/tcrypt.c
-index e6834bdde9b99232134c82e04e0270ccf8e1df10..2a137d63476f3bededd62eee048f63cd7bd746f1 100644
---- a/crypto/tcrypt.c
-+++ b/crypto/tcrypt.c
-@@ -763,6 +763,8 @@ static int test_ahash_jiffies(struct tcrypt_ahash_request *treq, int blen,
- 
- 	for (start = jiffies, end = start + secs * HZ, bcount = 0;
- 	     time_before(jiffies, end); bcount++) {
-+		/* crypto_ahash_final() clears req->nbytes, so restore it */
-+		ahash_request_set_crypt(req, req->src, out, plen);
- 		ret = do_one_ahash_op(treq, crypto_ahash_init(req));
- 		if (ret)
- 			return ret;
-@@ -834,6 +836,7 @@ static int test_ahash_cycles(struct tcrypt_ahash_request *treq, int blen,
- 
- 	/* Warm-up run. */
- 	for (i = 0; i < 4; i++) {
-+		ahash_request_set_crypt(req, req->src, out, plen);
- 		ret = do_one_ahash_op(treq, crypto_ahash_init(req));
- 		if (ret)
- 			goto out;
-@@ -851,6 +854,8 @@ static int test_ahash_cycles(struct tcrypt_ahash_request *treq, int blen,
- 	for (i = 0; i < 8; i++) {
- 		cycles_t start, end;
- 
-+		ahash_request_set_crypt(req, req->src, out, plen);
-+
- 		start = get_cycles();
- 
- 		ret = do_one_ahash_op(treq, crypto_ahash_init(req));
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261205-tcrypt-ahash-nbytes-d8b9248222d6
-
-Best regards,
 -- 
-Rani Hod <rani.hod@gmail.com>
-
-
+Be free, use free (http://www.gnu.org/philosophy/free-sw.html) software!
+mailto:fercerpav@gmail.com
