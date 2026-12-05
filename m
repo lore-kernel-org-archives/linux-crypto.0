@@ -1,69 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796423868;
-	b=tEvmZLVPeUDv8bNMduJl6OuEje0hIEBBUIsInbNa5UiPKmAxmjuDX/RBMV2tiQEXA6EZ
-	 T6+MjFzhcIc0UQi7M3Ra3i/F/kFxc/gFormEKPFoxXHEcWRV5KOmgeNp2PqaV58lvXuxg
-	 KjnBHjGWW3gPzjOgqVmRruOzMjiqxUsN0fgYJlUnDvuD+E8L+joXjZapSANjsXdIPj3kL
-	 KD7VqWTxLRoGdbP7Oy/Olqbh+X00QPR/PU4fo2XH9+w+iu+tYJkrGeRnZ1XO5G6F0qyiY
-	 TLnyMchgFaDYOFopHEPvVy6LUVAmLMTb2TvYTLDgmD3V7nsfdVWjdJU2H+TzdvKnw8g==
+	t=1796435799;
+	b=wDo/ZNt7ogAXGfjJnIs+LO3rBjzdHjF7IQePB6C67hpZVHCqFPBhcm4dpFnqObP/KI2x
+	 MPyR2pdk2d0+jRrOaRtNwWquPaHMeHBIfyLfz0BI0qOBHdcF3hexfAeFcTI8D2CXVLI2o
+	 8CUZiLLI+NwQNvxBV0vhu8HBAa3A1uk/cWJhzi5a7eZMve7NIJFVrnOxSPIXZE3LS5dli
+	 N9rykHZ+VBuZhAmk/6NPrxcDT/923zftezaoNXkEqJjV0DU4X47zP4FrRE9beaE0S/wR8
+	 ZTFqeFBkSl5EbyskamSPOYUa8keq4iPExfPgPgf1QCKjF49klLBj1ECLeFR1b0JRSGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423868;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=pJ8elDVe7v/L38NtjP0nxiGF+S8LRw9U9k7dYMiQKk8=;
-	b=ociOcHe7TJ0F6nnKcpmk9c0w+fRi7FSWMvqA4lFo5TDnnTymPICWnxje6gvvr+T12f4m
-	 eakxrMrf5e7jify4a7NBRFe8RRP5sMNW9P6bi3hW4W95l4LwTWYEVnFSyPcfE/LP5H6K1
-	 TgNsAxlC+BIFUnD74zHPxDS4C3vsa737imBBKX9GRAK3paBD2zOWyyx6HIyrNJFMQppgu
-	 czoqhn18aOVoqTztQ/nsfuHZ7vtrz9JucXrL6FzQ65lf//xVLIhILdc4NfkXGOtFxUcOF
-	 aZqjVGpQHScqNz4P5QGE0WbJrSHpJGapE38M4SJIV3uBZKRLzve4naJ90TfdLeMMMbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796435799;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=E5xL6f8cEPskyReXLV7UpVCsM/OWROtXCD2SJXmC/yQ=;
+	b=lMpqq4ETJPO1Qzn9NA8jNh9IwI9YQkKUfevT+tyBgzzkuiNPLz3jOKFqXC9PjL0lnQpd
+	 Aee63FXVZ8+/bAmJ4Q2XfF64Q15Y4d6Jvwo28vhxlOv+DbNIMzxUCY984ul9c1XR2DPHT
+	 d9GDMzJ2qD0cn1sp595ORrzCKkIKkjth4zrfjTrV0TX6J/JOo0aF2uLUXUNTepuk21kms
+	 LpV/H9EL0zhzPUeQrnTaH2MJwu2skRy2nC1daZztRHM/Ylk0TVdiJkhwZEYLt6Nqh/75B
+	 oPSR/g5WJWtALO1Jr6IFTuYgCfx0euRoZSE+jD3E833rTEqF1mmQnJ9WTHPHOEKrkeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="bZl/A74K";
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E01L9pjs;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0862606A32C
-	for <linux-crypto@vger.kernel.org>; Fri,  4 Dec 2026 22:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0862606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C78B606A322
+	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 01:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C78B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bZl/A74K
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jh5wd2l9Zz9tT7;
-	Fri, 04 Dec 2026 23:37:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796423857;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=pJ8elDVe7v/L38NtjP0nxiGF+S8LRw9U9k7dYMiQKk8=;
-	b=bZl/A74K47KC1eURhyqLELTP+B3Ip6JAwuq6Dqz3e327ebX3dhaomh6G3r/iA5WZRLKtOz
-	ZAJWRwRXKvpHeUV65sT3H/lXPDdvgzq6/wDjUqhJVhy17vbe0H6pTQDHBEUlqnmNS8WTnz
-	mELPdNYjWytGpf3S5ELt92x45maZA0964nPEVO8YpBr58/9smQdDDtDLxzeUwjA8NoFvk7
-	jKBLCN/IMdjJkxJusUJ/JJ8v2KduiEhOjh2LMr4WXn2XMXiZpBhfK60mmVJe24khrf9UlA
-	V6qqzfH9XNNMnZx65rApFbyEb0gtwnDAt8i1bhF5kS2sq+F6txUogRg5GMbr3A==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E01L9pjs
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f03920c477so14391885ad.2
+        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 17:56:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796435799; x=1797040599; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E5xL6f8cEPskyReXLV7UpVCsM/OWROtXCD2SJXmC/yQ=;
+        b=E01L9pjsJo3oF5Gf8qHRjbHYhrmlhwjG2H1KghfCTJKzeBkw9C0mD4Qcd+YiIdBqep
+         wMN1I+zKsUfmRvrOU1x+jkoUB/AeGaDizq4HbrUOHjdqfGRODi2aUrin8QpJHDwYELRM
+         kGV6n1+hr7P+DUDC5yLH46vHnMVJd2Y14tBOIO/VPv46+BKubA5L8dXe5uduOOLE+Z7R
+         hvmhkSVPZb87cc6jD6rvEeMRScWUAWnmONaRXnCyIHkle/V5P/tDyApwFgNBpaLqu/Xq
+         GtVghLdVZuez8dvHCAxJ1r3i/xHSBeVDvZTtVCU2FJd4l16LRUJtEkGyLodHqgwegZaa
+         uyag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796435799; x=1797040599;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E5xL6f8cEPskyReXLV7UpVCsM/OWROtXCD2SJXmC/yQ=;
+        b=wnBL88lrH9uqcPnzpaufFI9hiT+pOmhyfvuqoB0EaQJjmGEROsnX13ZVpHjcZO8qhn
+         /VjCDug29AdP4a+Vvk0u+8ay+msfdLrf+ujAxAeA6O56DkEtk8/1s/ruJdnspgbbFyrZ
+         +ZVIFFbeHWdqKddI5TnpiIT94FTwqRForRUuf6rkHGJGnVBYc822rY66rVE6+AG8PeBq
+         Y5tbprj1uQ+hNRqKmqNjHkvmcabiky3czq0IRuQgA2AoxSdGVLUAoBL624N28dFnFdey
+         Z5fhk2QLdTIFB892swpUFCSKSgN0ZcudXH4pTj21PrQWVF9SoD8rfr6cLWSfhc6t7/ts
+         x2Dw==
+X-Gm-Message-State: AB4q+uF6dLOrjAbin3D+ZQxhh2dbT7HRnVV0FoL+0lX1JzTpD84Hvn/H
+	woKNa44jZIWZu1W2Sk9DvP11iD1+ZeUMKYR2onyLKQST39X+sZjMMAus04xhUCZwdaI=
+X-Gm-Gg: AZFdTZcC1SvMtMa1o3CuEGVpkX9yCk8bfu4wQ6YtqvMpj8NUrb0QqzQtMd7YXzLs6rD
+	+w4QRRSw6FTAGOfqjiXBLc+fG+s+LuKyVxIuGu8elnOVq7C78ZCM81xBagkkZmabZfGIO3MxX0M
+	1cu67nCheyudGUJwJ3PdAGwK+Ysvi5isO+cjy/QiQaUIa9n6UzNcLhjF8r5eWGttNuPRQZ9qT6A
+	yxCUCZ+2ji1lUiYH2w10o9aC7t59LzOb4+uthCJanVmjWzR1L3nOO44t+nGW2r1ifCbACHMpyCm
+	QY+xbUXbJTJMT8uVZSjYOmfGS6JyzfTzhcs7mLlR2guDcNW2HPFh9Zy/IRoptbadjU+VD8+GrQu
+	QKbCblhjoHmHLWiXKIIp62UvEyB3FZw9qb1aoUOtN8DuBfISKSLwUWZDXMngHB/9pLHh99Ntymp
+	aLBQmuNvG9LMFTdaVXoMiS0wh9BPJBVHRvZlgIKOKt0AcHfeSzBjow5aNhdIt3FKd4LLbGOkrIp
+	q929v+eKrFAbFPeZTf5r/S0u8Lh3Imzyg+SAoJLZ1rVX1a9MkwmrN3nMhqhWzweE5O0Rk/yeWHm
+	3v2eTYuFDHDVu43860lSjcG933hB1v7s9AHj7JehYYORPte8U6rf/g==
+X-Received: by 2002:a17:90b:4c4d:b0:3a8:59d3:5317 with SMTP id 98e67ed59e1d1-3b5e067af58mr3229544a91.32.1796435798468;
+        Fri, 04 Dec 2026 17:56:38 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm12056097a91.0.2026.12.04.17.56.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 17:56:38 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Wang Jinchao <wangjinchao@xfusion.com>,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH v2 0/2] crypto: pcrypt - Make sure the instance can be found by the requested name
-Date: Fri,  4 Dec 2026 23:37:31 +0100
-Message-ID: <20261204223734.4111964-1-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: crypto4xx - fix double-free in crypto4xx_destroy_pdr()
+Date: Sat,  5 Dec 2026 09:56:33 +0800
+Message-ID: <20261205015633.1478657-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -74,49 +95,68 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jh5wd2l9Zz9tT7
 
-v1 refused to wrap a pcrypt instance. As Herbert suggested, patch 1
-instead refuses to create an instance that cannot be found under the
-requested name. pcrypt keeps the inner cra_name, so this means the inner
-algorithm must be named by its driver name.
+In crypto4xx_build_pdr(), if kzalloc_objs() fails for dev->pdr_uinfo,
+the error path frees dev->pdr via dma_free_coherent() and returns
+-ENOMEM without clearing dev->pdr to NULL.
 
-This can break existing setups, so please decide whether that is
-acceptable. Requesting pcrypt with a generic inner name, e.g.
-pcrypt(rfc4106(gcm(aes))), has always returned an error (-EAGAIN, or
--ENAMETOOLONG once nesting overflows the name), but as a side effect it
-registered a pcrypt instance, which later allocations by the generic name
-pick up by priority. Setups may rely on that despite the error. With
-patch 1 such requests fail with -EINVAL and register nothing, so those
-setups silently stop using pcrypt.
+Its sole caller, crypto4xx_probe(), jumps to err_build_sdr: on error
+and invokes crypto4xx_destroy_pdr(), which checks if (dev->pdr) and
+frees the same coherent DMA buffer a second time:
 
-The only in-tree example is the setup in tcrypt_speed_compare.py. Under
-virtme-ng on v7.4-rc4, its mode 211 run benchmarks
-pcrypt(rfc4106-gcm-aes-lib) before patch 1 and rfc4106-gcm-aes-lib after.
-Patch 2 makes it wrap the driver name.
+  DMA-API: crypto4xx: device driver tries to free DMA memory it has not allocated
+  Call Trace:
+   check_unmap
+   debug_dma_free_coherent
+   dma_free_attrs
+   crypto4xx_destroy_pdr
+   crypto4xx_probe
 
-If generic names should keep working, an alternative is to name the
-instance after the request (driver name pcrypt(rfc4106(gcm(aes)))) so the
-lookup finds it, at the cost of the driver name no longer identifying the
-inner implementation.
+  Trying to vunmap() nonexistent vm area
+  Call Trace:
+   vunmap
+   dma_direct_free
+   crypto4xx_destroy_pdr
+   crypto4xx_probe
 
-Tested on v7.4-rc4 with virtme-ng: generic-name requests through
-crypto_user NEWALG and AF_ALG fail with -EINVAL and register nothing
-(before: one more nesting level per NEWALG); driver-name requests work
-as before and pass the selftests; a generic-name request with a pcrypt
-instance present no longer nests.
+Remove the redundant dma_free_coherent() call in crypto4xx_build_pdr()
+so all PDR cleanup is handled uniformly by crypto4xx_destroy_pdr() on
+probe error, matching commit 746c908c4d72 ("crypto: crypto4xx - fix
+double-free in crypto4xx_destroy_sdr").
 
-v1: https://lore.kernel.org/linux-crypto/20261124132443.3666372-1-antonio@mandelbit.com/
+Fixes: 5d59ad6eea82 ("crypto: crypto4xx - fix crypto4xx_build_pdr, crypto4xx_build_sdr leak")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Cross-compiled for PowerPC 44x (ARCH=powerpc) with W=1 (0 warnings) and
+verified on v7.4-rc5 in QEMU sam460ex (canyonlands.dtb) with
+CONFIG_KASAN=y, CONFIG_DMA_API_DEBUG=y, and fail_page_alloc injected on
+dev->pdr_uinfo allocation: before the fix, probing fails with DMA-API
+and vunmap double-free warnings in crypto4xx_destroy_pdr(); after the
+fix, 10/10 failed probe iterations return -ENOMEM cleanly with 0 errors
+or warnings.
 
-Antonio Quartulli (2):
-  crypto: pcrypt - Make sure the instance can be found by the requested
-    name
-  crypto: tcrypt - Wrap the driver name in the pcrypt speed example
+ drivers/crypto/amcc/crypto4xx_core.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
- crypto/pcrypt.c                             | 17 ++++++++++++++---
- tools/crypto/tcrypt/tcrypt_speed_compare.py | 13 +++++++++++--
- 2 files changed, 25 insertions(+), 5 deletions(-)
-
+diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
+index 5b5b76882..83f9938e7 100644
+--- a/drivers/crypto/amcc/crypto4xx_core.c
++++ b/drivers/crypto/amcc/crypto4xx_core.c
+@@ -172,13 +172,8 @@ static u32 crypto4xx_build_pdr(struct crypto4xx_device *dev)
+ 		return -ENOMEM;
+ 
+ 	dev->pdr_uinfo = kzalloc_objs(struct pd_uinfo, PPC4XX_NUM_PD);
+-	if (!dev->pdr_uinfo) {
+-		dma_free_coherent(dev->core_dev->device,
+-				  sizeof(struct ce_pd) * PPC4XX_NUM_PD,
+-				  dev->pdr,
+-				  dev->pdr_pa);
++	if (!dev->pdr_uinfo)
+ 		return -ENOMEM;
+-	}
+ 	dev->shadow_sa_pool = dma_alloc_coherent(dev->core_dev->device,
+ 				   sizeof(union shadow_sa_buf) * PPC4XX_NUM_PD,
+ 				   &dev->shadow_sa_pool_pa,
 -- 
-2.56.1
-
+2.53.0
