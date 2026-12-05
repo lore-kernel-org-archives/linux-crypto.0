@@ -1,73 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796500290;
-	b=1C4suqRT1SM+gL8kU7p46H2eceWELLo4OOsFf2ygAmcOisB3gnkjX7Zy2DVGB3Q2FdCG
-	 VgPfFY2szixM4stsrErBiJF6Jjxg0uGePh5GlcoErcMku02Uq1oI5brNokAzWaXeq5mpT
-	 /cJuShQlmfl770a6YDmLB2/pl4wIvPP852f4xBShgBOxOdMjy/TOcBmdVcjDu+wkorNmq
-	 aWe0h5Y37LFYjTeOSTpBEbFAA4iMD9SiOWFPJ1gM8Ir6DhhgCdfRl4q4qqoPUGBj8vqLS
-	 YcV6hF8PEYdRSrCWK/wCi1AnGYv8ox0GKcMaCRhwzna9PFjwwMlqpFQPu6XUoZVlgOQ==
+	t=1796503128;
+	b=wD1kpjeBDbvXMm973xH61ispdSeYP9Eg9+UC0TLjchwkEv4kJ3NTniV9L9CtmvR86sqd
+	 5xBBobQhwFdEDzF3p3k+wltuextMYupxLUywgA49Yck0RaYD+hkRlJ08WUquAAOJHTTi1
+	 rYGowMvCKE7B7htXupOyT1S/mTFXJ7of7JbLV16qTti2CC8xDYVmxQqxr9TEBgiFKWIcd
+	 6bnYnG3ppTAQd/kTt30v8oRm+0VZC+CKDVT6Y3fFgporHvOV3tnPdgNhqaxijwCcSgbSF
+	 F0BFuIqrcBHYU1CY17OGPOYDxvRogaZi9P52/nyhlJ6jEl8/KijduUYgshDy4prDimQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796500290;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=Out5h3ZFrznOMpYONq6PPk7CaRaMHB8xdr7KmgJSnS8=;
-	b=R7BCdR1zvoJPlwDIk0kPOGzBsc135EqD3C5Twfg/vsaDvKGZuzYCDJmohTg5yG4fchJc
-	 uzJBjRhkhJHU0ByrqjQsIvqT06fHQ0IijH6gSYHiPxrSTnYG4FgQAHwSThtiFraZ0uh67
-	 NZGmQtFVm7SBHs4QGjddcdoX4B/M1xmve8Xjovl0QMumrSjysJhLrp3Ow0Hsa1mh1lrwQ
-	 9aC8kKtWQMgJtSLxuKoimKCBrDbVtSIy+96GRMgQaLS2WUyGq+2jEmYKsIQbNW7BFxBPw
-	 kggTXgyyq2TUBRhA8DVrvxIlQBLWXy4wdY9Rq84NY+hXiY959T/1/QPxrNUQjNnU6BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796503128;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZGTT2LYoQOa2SIbsW2140DdhBQZOgTs29dnxnRuV16I=;
+	b=WmkkLBx7igRCnXmlqlAIlmWuyVMttdy3KMUHZCZOYYc/7fITbt11a1jcAVudsiLsaltq
+	 Jn1JNKKfM24S5Yt8+TSP/cxliiHUtvgALTCGuQNFf0cR16L2U3mB6rKUMVA8qZQcilb1O
+	 ksJWvz+p4oBag3HHMAZQOCPgaR1SjFf8S0HIvnYSojf4LT42TIFfH8q4+9CNoSvNmVSSC
+	 F3xYjB2r65cACDiARR3x6LI8Oc6whAJlIKGPoiAvsnbmk3AfKzQH5ciilcNa0iMpPXgFu
+	 uHSEgPFgWax/BgAx+OmoTKzckBAzmfruB8Hfb9PYrJPIBs++BVElhDy6uJHoh6qhNdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="x6Bx/Xis";
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWx+tfWP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F27A606A31F
-	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 19:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F27A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0CD606A31F
+	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 20:38:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=x6Bx/Xis
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jhfBG67Yxz3wsP;
-	Sat, 05 Dec 2026 20:51:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796500278;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Out5h3ZFrznOMpYONq6PPk7CaRaMHB8xdr7KmgJSnS8=;
-	b=x6Bx/XislgKVCo1XsNnpkpaTzbYrmAK8auO4KHBnpCgqCQx90pTRVN9Z6884YlVUQ22gmF
-	dsJxxzMVlF0dBXRys41kSdEhpw2r4Wgvcw6jdLcu13TiIAjgm4pGFKWzjs/8xjMOAMYCvf
-	pj0AmveyOVYYNRQIyKsDmVuhpLeEe2N04cVRL+S4wirrTlRoyzG45hdTXBPpfr84TJU200
-	EYcWcFJQDpWedsb9S26dkHuLQG+gXOw4O8+eP+OolE++R8dmOsF7C0OLEOlCs8Pr2R//iI
-	pisyAt38Z6BrxiBne2rHhcz/qLv9Dv1vFGdESfQUCvoTT2uLn4IoGHcNVmcRhA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: Eric Biggers <ebiggers@kernel.org>,
-	linux-crypto@vger.kernel.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LWx+tfWP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3D21F00936;
+	Sat,  5 Dec 2026 20:38:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796503128;
+	bh=ZGTT2LYoQOa2SIbsW2140DdhBQZOgTs29dnxnRuV16I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LWx+tfWPraPNUZyS4PcgWbNVpzICIpVqmPIF+9Yh/zqOQZaK0KtgauUUFD4Soyqbn
+	 8cCeeArFJrSB38NTDs4B1084cnYNArAdMzzWYk4YB+w1UO8eNd6yg+mv8Tdth4R8Ia
+	 EsA0g10BBRMVUXM+l61YxfglrH8xAsI0TaUO/bVnbIDbdj9XztAWAsb1ad/VKejfKE
+	 F65l1F7QevFl3EyzlgvI+NxMEzhZdUF9pdQm4MFrG4WZd4S59a5PK6KuS+0dopj0HD
+	 lKEnDDvEh991qsPVn5y42OVX/mPJHzQrbRhBxL5Nt0eZq+Su+kU/UQliRGCom54M/3
+	 erxBu2GwscZsQ==
+Date: Sat, 5 Dec 2026 12:38:45 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Paul Fertser <fercerpav@gmail.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org, linux-geode@lists.infradead.org,
+	Florian Bezdeka <florian@bezdeka.de>, Gert Robben <t2@gert.gr>,
 	x86@kernel.org
-Subject: [RFC PATCH] lib/crypto: x86/aes-gcm: Process short associated data in one asm call
-Date: Sat,  5 Dec 2026 20:51:06 +0100
-Message-ID: <20261205195107.181324-1-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261129200245.146503-1-ebiggers@kernel.org>
-References: <20261129200245.146503-1-ebiggers@kernel.org>
+Subject: Re: [PATCH] crypto: geode-aes - Remove driver
+Message-ID: <20261205203845.GA3189@quark>
+References: <20261204052433.2864924-1-ebiggers@kernel.org>
+ <0d0a9545-980f-4feb-925c-1c0ab9b675c6@app.fastmail.com>
+ <axRCbV/dQcIYPDbi@home.paul.comp>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -77,180 +60,72 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jhfBG67Yxz3wsP
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axRCbV/dQcIYPDbi@home.paul.comp>
 
-The one-shot AES-GCM path XORs associated data shorter than one block
-byte by byte into the zeroed GHASH accumulator in memory and then calls
-the GHASH multiplication, which reloads it.  Network protocols commonly
-use 8 to 13 bytes of associated data, so this runs once per packet.
+On Sat, Dec 05, 2026 at 07:57:17PM +0300, Paul Fertser wrote:
+> Hi everybody,
+> 
+> On Fri, Dec 04, 2026 at 09:46:26AM +0100, Arnd Bergmann wrote:
+> > On Fri, Dec 4, 2026, at 06:24, Eric Biggers wrote:
+> > 
+> > > In summary: given the lack of evidence of any current users, the
+> > > orphaned and discontinued status of the platform itself, the remaining
+> > > bugs, and the presence of well-tested generic implementations of the
+> > > same algorithms, this driver isn't worth keeping.  Remove it.
+> ...
+> > 
+> > - OpenWRT does support a geode image with the crypto module enabled.
+> >   I found two reference to using this for disk encryption, both for
+> >   the PC engines Alix board:
+> >   https://openwrt.org/toh/pcengines/alix?rev=1520110574
+> >   https://www.twam.info/hardware/alix/using-geodes-aes-engine-on-alix3d3
+> >   Apparently this is usable with the crypto driver but not using
+> >   the very slow CPU for software AES.
+> >   The Alix hardware platform was actively marketed from 2007 to 2017
+> >   when it became "Not recommended for new designs" and "EOL" in 2021.
+> > 
+> > Paul Fertser enabled the crypto module in OpenWRT in 2022, adding
+> > him to Cc in case he has more information on who might still be
+> > using this.
+> 
+> Alas I can't tell much more, I added it on request from an IRC user,
+> and the last time he joined the channel was on 21 Aug 2022, and that
+> was an an issue back from 2020[0]. I highly doubt he's still using
+> that Alix board.
+> 
+> My subjective impression is that dropping individual platform driver
+> can be critical for system performance for certain usecases and that
+> essentially violates the "we do not break userspace" rule. When
+> someone tries to remove the whole platform that will bring more
+> attention from the real users if any left and then you will see what's
+> actually still needed I guess.
+> 
+> [0] https://github.com/openwrt/openwrt/issues/7794
 
-Add aes_gcm_ad_short_vaes_avx512(), which loads 1 to 15 bytes of
-associated data with a masked load straight from the caller's buffer,
-multiplies the zero-padded block by H in registers and stores the
-accumulator once, without reading it.  Use it from aes_gcm_crypt_x86()
-on the VAES+AVX512 tier, and zero the accumulator only on the other
-paths.
+I see it a bit differently.  The untested/unmaintained drivers in
+drivers/crypto/ often have correctness regressions in kernel updates due
+to their lack of testing.  Furthermore, most of them (including this
+one) have always mishandled edge cases, resulting in incorrect output or
+kernel crashes if any user strays outside the "common" path (like
+enabling highmem, or enabling preemption for the 13 years where that was
+broken in this driver and caused data corruption).
 
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
----
-Hi Eric,
+Correctness is the first priority for cryptography, not performance.
+Clearing out untested crypto drivers like this one is the only way the
+kernel community can realistically ensure that users of orphaned
+platforms like this have correct and reliable cryptography.  The status
+quo isn't working.
 
-this patch applies on top of your series (v1).
+Remember that crypto drivers are not like "normal" drivers (sound,
+graphics, networking, etc.) where if you don't have the drivers then
+major user-facing functionality is missing.  The crypto algorithms have
+well-tested software implementations, so everything using crypto in the
+kernel still works regardless.
 
-I converted ovpn to aes_gcm_encrypt()/aes_gcm_decrypt() for linear
-packets (8 bytes of associated data per record) and compared it with
-what we had been testing before: the pre-migration VAES+AVX512 code called
-directly from ovpn in one FPU section, as mentioned in one of my earlier
-mails.
+For orphaned platforms like this one, I think effort is much better
+spent on things that are uniquely required for Linux to work at all on
+the platform.
 
-The library was about 2% slower on the receiver. Most of the difference
-was the sub-block associated data path, which this patch replaces on the
-VAES+AVX512 tier.
-
-Single ovpn UDP tunnel, AMD Ryzen 9 9950X, 100G mlx5, receiver-bound,
-3 rounds each; library vs the direct calls, on the same boot:
-
-                        your series     + this patch
-  UDP inside tunnel       -2.1%            +0.2%
-  TCP inside tunnel       -2.3%            -2.0%
-
-Receiver AES-GCM cost per packet (receiver cycles with AES-GCM minus
-AEGIS on the same variant), library minus direct calls:
-
-  UDP inside tunnel      +30 cycles      +5 cycles
-  TCP inside tunnel      +25 cycles     +15 cycles
-
-TCP is noisier; what is left there is mostly the decrypt residual below.
-For records of 32 to 128 bytes (e.g. the TCP ACKs) the library is
-within a few cycles of the direct calls.
-
-Per operation in a pinned VM (AES-256, 1420 bytes of data, 8 bytes of
-associated data; TSC ticks, library vs direct calls):
-
-                        your series     + this patch
-  encrypt                 410 vs 400      406 vs 403
-  decrypt                 417 vs 398      409 vs 400
-
-The remaining decrypt difference sits in the C glue around the asm
-calls (about 40 more instructions per operation); the asm itself is not
-slower.
-
-Only the VAES+AVX512 tier is covered, since masked loads make this a
-very small function. The VAES+AVX2 tier could do the same with a
-partial-block load; I can follow up with that if you think it is worth
-it.....
-If it makes sense to you, feel free to fold this into patch 10.
-
-Tested with the aes_gcm, ghash and polyval KUnit suites, both on
-VAES+AVX512 and booted with clearcpuid=avx512bw (VAES+AVX2 tier), and by
-cross-checking encryption, decryption and tag rejection against the
-pre-migration code for every associated data length from 0 to 40 bytes
-combined with data lengths 0, 1, 15, 16, 17, 255 and 1420.
-
-**Only tested on AMD Zen 5**
-
-Thanks!
-Antonio
-
- lib/crypto/x86/aes-gcm-vaes-avx512.S | 39 ++++++++++++++++++++++++++++
- lib/crypto/x86/aes.h                 | 19 +++++++++++---
- 2 files changed, 55 insertions(+), 3 deletions(-)
-
-diff --git a/lib/crypto/x86/aes-gcm-vaes-avx512.S b/lib/crypto/x86/aes-gcm-vaes-avx512.S
-index 70b9adc02b41..085cff5fdfef 100644
---- a/lib/crypto/x86/aes-gcm-vaes-avx512.S
-+++ b/lib/crypto/x86/aes-gcm-vaes-avx512.S
-@@ -896,6 +896,45 @@ SYM_FUNC_START(aes_gcm_dec_update_vaes_avx512)
- 	_aes_gcm_update	0
- SYM_FUNC_END(aes_gcm_dec_update_vaes_avx512)
- 
-+// void aes_gcm_ad_short_vaes_avx512(const struct aes_gcm_key *key,
-+//				     struct polyval_elem *ghash_acc,
-+//				     const u8 *ad, size_t ad_len);
-+//
-+// Process associated data that is shorter than one block and is the whole
-+// associated data of a message: 1 <= |ad_len| <= 15.  The GHASH accumulator
-+// would be zero, so it is not read: *|ghash_acc| is set to the zero-padded
-+// block multiplied by H.  The block is loaded with a masked load straight from
-+// |ad|, reading exactly |ad_len| bytes.  This is the common case for network
-+// protocols (8 to 13 bytes), and doing it in one short leaf function avoids
-+// the generic path's byte-wise update of the accumulator in memory followed by
-+// a vector load of it.
-+SYM_FUNC_START(aes_gcm_ad_short_vaes_avx512)
-+	// Function arguments
-+	.set	KEY,		%rdi
-+	.set	GHASH_ACC_PTR,	%rsi
-+	.set	AD,		%rdx
-+	.set	ADLEN,		%ecx
-+	// %eax, %xmm1-%xmm3, and %k1 are used as temporary registers.
-+	.set	GFPOLY,		%xmm4
-+	.set	GHASH_ACC,	%xmm6
-+	.set	H_POW1,		%xmm7
-+
-+	vmovdqa		.Lgfpoly(%rip), GFPOLY
-+	mov		$-1, %eax
-+	bzhi		ADLEN, %eax, %eax
-+	kmovd		%eax, %k1
-+	vmovdqu8	(AD), GHASH_ACC{%k1}{z}
-+	vpshufb		.Lbswap_mask(%rip), GHASH_ACC, GHASH_ACC
-+	vmovdqu8	OFFSETOFEND_H_POWERS-16(KEY), H_POW1
-+.irp i, 0,1,2,3,4,5,6,7,8,9
-+	_ghash_mul_step	\i, H_POW1, GHASH_ACC, GHASH_ACC, GFPOLY, \
-+			%xmm1, %xmm2, %xmm3
-+.endr
-+	vmovdqu		GHASH_ACC, (GHASH_ACC_PTR)
-+	// No need for vzeroupper, since only xmm registers were used.
-+	RET
-+SYM_FUNC_END(aes_gcm_ad_short_vaes_avx512)
-+
- SYM_FUNC_START(aes_gcm_enc_final_vaes_avx512)
- 	_aes_gcm_final	1
- SYM_FUNC_END(aes_gcm_enc_final_vaes_avx512)
-diff --git a/lib/crypto/x86/aes.h b/lib/crypto/x86/aes.h
-index e0c65904eef0..5076cfd16fa4 100644
---- a/lib/crypto/x86/aes.h
-+++ b/lib/crypto/x86/aes.h
-@@ -486,6 +486,9 @@ bool aes_gcm_dec_final_vaes_avx2(const struct aes_gcm_key *key,
- 				 const struct polyval_elem *ghash_acc,
- 				 u64 total_aadlen, u64 total_datalen,
- 				 const u8 *authtag);
-+void aes_gcm_ad_short_vaes_avx512(const struct aes_gcm_key *key,
-+				  struct polyval_elem *ghash_acc,
-+				  const u8 *ad, size_t ad_len);
- void aes_gcm_enc_final_vaes_avx512(const struct aes_gcm_key *key,
- 				   const u8 nonce[12],
- 				   const struct polyval_elem *ghash_acc,
-@@ -621,7 +624,7 @@ aes_gcm_crypt_x86(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
- 		  const u8 *ad, size_t ad_len, const u8 nonce[12],
- 		  const struct aes_gcm_key *key, bool enc, int *err)
- {
--	struct polyval_elem ghash_acc = {};
-+	struct polyval_elem ghash_acc;
- 	__be32 ctr32[4];
- 
- 	if (!static_branch_likely(&have_aesni_pclmul) ||
-@@ -633,8 +636,18 @@ aes_gcm_crypt_x86(u8 *dst, const u8 *src, size_t data_len, u8 *authtag,
- 
- 	kernel_fpu_begin_mask(0);
- 
--	if (ad_len)
--		aes_gcm_process_ad_x86(key, &ghash_acc, ad, ad_len);
-+	/*
-+	 * Associated data shorter than one block (common for network protocols)
-+	 * initializes the accumulator directly, without reading it.
-+	 */
-+	if (ad_len && ad_len < GHASH_BLOCK_SIZE &&
-+	    static_branch_likely(&have_vaes_avx512)) {
-+		aes_gcm_ad_short_vaes_avx512(key, &ghash_acc, ad, ad_len);
-+	} else {
-+		memset(&ghash_acc, 0, sizeof(ghash_acc));
-+		if (ad_len)
-+			aes_gcm_process_ad_x86(key, &ghash_acc, ad, ad_len);
-+	}
- 
- 	if (likely(data_len))
- 		aes_gcm_update_x86_fpu(dst, src, data_len, &ghash_acc, ctr32,
--- 
-2.56.1
-
+- Eric
