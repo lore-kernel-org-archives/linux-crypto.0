@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796459503;
-	b=egmwYLXc+ABuJRVLbP7hGowOcAfpJ9Iinfmr2kgLCS6aA+9HMKDv7+ZPt2TsQNcrEz9S
-	 pqjCH9b7YlxU3QGpR9kbBsPG4XnWO8xqiLQ7noKTjYwK1pE3WjnKDzsoCGHhHCT8uuxD9
-	 pGmyf1VIFQoLtv8n6wHKIkwp3LFtJkLLzaEP5wqG2I/wDQ/yTFNhNQghIoZA14NUa2jOz
-	 ACTp/XN7c2jU6WXSfUcXneD+3PMFa1awM+KR4wPCzwWHWpYn5oCSnkZh1xslc/sGflcVM
-	 t8rXtaK2csveb3tS4+c35Y76RTPJQcoTs+IIeG4h7YTZK1UTkrnR8GY/FvTlZBTCbWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796459503;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q/N9OrmiVMedrHAL2Kckfqb+/mmgQoE7JTEV90AwDJE=;
-	b=VmAOlbYm2JDXvB/tRIAm4DldXrLbq08ie6Sf1Ldf1EDv8Z0hw1j+/lhQ2/1ViBnErzJm
-	 IsW1PfqV1jXHU3ZpKFaJzcTUxT+6bbQh5vGoinzy78UZr/Qvun74AjZQU6F3/FNqk7IZf
-	 86IciVFjoB9Ui8Wm/iaNEmWxbOyXxamxTqbUqe++Suo++8uOsEwMQc8zh6118Ta1mvWTI
-	 +egq/rYYTBzYrDCLuVM8ZjpbY5VnRZbhuqEPkglkA1kPa7Yl/0+E0pOJgiL+pr6wUg7cZ
-	 dzNpDZV+2nJnj3GYyh8hBvci7JKc5WRwC7XD4b8CL02Mk4X3in1OBd5W0rkHD8re1GA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZAAE+x6b;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796482501;
+	b=S9BDkkONyeqZAy/jvojf18J4/WKNKOW4FP/0kDApVjniUxU9YAQ4hXUKZ7QVgrFWP5ym
+	 yJRS28M+ErghAPjpkJY4yeFJIIOr5HcEYDmiz36hFb7q2g1r65451fLj45FdWZQaQYKie
+	 lJRzTAOYtZKMJKB/jWFNb62NTluhHbzfBOfRe/A0w2XUTFQ0MtQV9vp0k5xCHmWcwFoVa
+	 megRvkykUmCs9biBjc7pkMmCNRCuCmIBCtvO84ahAaCDWFgHBUvyClOk+ypvA5wJcneBt
+	 z4KzcxJrq+FkS8jSnPEe8Rv9N65lDqSNjpG1L2LLkqGZri1XrXWUs6eFf1H2Rafn0Zg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796482501;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=y3k7vwFlBx7LwN+8yNIhvwo59UVrQ+GKR8yjddn7sz0=;
+	b=LXT3YkbLMHOkyEsBccF2Xshc/DqbbclhI4frFLLC9jpmBdXU0/4E0w1yTiNY56njFwKF
+	 kCInx1A/bvJ4g1ZVVkBsb7Nh8XqBu5xTxe7ncbOCs2/eqbEFHuAcPyEmAqkiPwCnXw1oJ
+	 FzY98ucCNjE4AvsaBRYQ2dMzoN3SV26j89b+ueVwnScjDxozAYci1YCLhrbNcy4+bxQh5
+	 GeG73HNFGfERVbX/QF0qxoQChr8v+M6HoRDzOz9BGkUipHL/DL808CWGn4najYTYUHe6z
+	 eAAIA9dqLwF/lfZ+U1cYHKg5h6r+egRjj+geZSomMxgqjZXSjJNJs1bBCEPzaf3YbYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uvql01m0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6E6606A322
+	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 14:55:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uvql01m0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796482500;
+	b=1glq5aZGufA3pDmZgY4qyri2NB+fcIAuxzL80y1eBTPtBg5uOzxIs3ne++MSpfAzDaSb
+	 3wohYbzjP5qRLUaWW5186Zf3BUHatapzWqI22nAd9BKMPqQ5pHoWuQymQ2mInwvYXXQQl
+	 be9MyotU1uxEpXVxYNX3QCyzAUOb7w9et8ycG9MNdbj5P6SyEfUre/6Geoimqop5VOE+4
+	 ru0PZsc7FaSCS3prKuE2VJn3uVy5+k6/nIzYIaCKYFjFyX+osyO9fcHyp2uUiBXLdu1AK
+	 SOA9GX9n35T9dBavAmWE47z31zCAMCs/mhhPmZ/hxdL8PMZM4yb32DMvbPQA4vlwjXg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796482500;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=y3k7vwFlBx7LwN+8yNIhvwo59UVrQ+GKR8yjddn7sz0=;
+	b=tcK/yI91p/+DESQAJO4sPh99sOXSspRD3EVRRH0X4IuldhuCYPW82FW71yp5zIs8csWn
+	 Tg2tFU0E+qYDF4rTnsPn/D5z1jStjSoU09XffDvCXLUj/hkjyPWObFsyvWk1ASFARAiNU
+	 y+DXEjNnTfQp3jhU5lHJg0lL2C2MdfME6zhPOewnsllko1OoeApc0+zB63grZobLDnwuj
+	 /MTqTjmgp0G8yvkiia4aj4wC/+FsARz23+M5yVBkoXFL2WYV29wqTfFaSQHpM3OClSH+1
+	 Hyyw64K4kvyCs43EiZe1Q+ZQkBg1xxbBpq3RsT3cggfSBzZYAQNYOj5oqvHu1+XxXJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B490606A32F
-	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 08:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B490606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZAAE+x6b
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1993759c88.1
-        for <linux-crypto@vger.kernel.org>; Sat, 05 Dec 2026 00:31:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796459502; x=1797064302; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q/N9OrmiVMedrHAL2Kckfqb+/mmgQoE7JTEV90AwDJE=;
-        b=ZAAE+x6bgaaMK/zNuZS/zio8vAvDmfxIb8U6kuKwaI9us8/4o+dFlHJYJhiCo41g4b
-         3YMiYwpRcblHZ4zFLW/BoMbbaPZG/rPRHx7DE7XyGBMQ8sFGivPRtm2Vfcq29xGaRxpJ
-         O/N/mRyzFE1YvvZSdjwosjfoUIJCB9R5q8AxZBoitVGSLA5HRNXIlkJdlUq+N0nssgix
-         8ITAPhRsxWlihILmMHXm0y8GCAEk9W+8TEE4v3ZeAlpCWJZnt3cflcOgI2hjzcM/mFSr
-         BPRn/fQgy0yi6iiQUt6ubKalZnd0pdwMZSGZhCV7pZpuXJchq4zJFfqp1uyaqIHRVKT4
-         rdmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796459502; x=1797064302;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q/N9OrmiVMedrHAL2Kckfqb+/mmgQoE7JTEV90AwDJE=;
-        b=Ohseoz34wrQeTx8GvNaetIQo3ELK9oecNkhdITewncEuqm3mMWObwAI9qcTwKWdAqk
-         arl4rPYx27C8r0PCBPvaJ9AuzM83Hjfu5HF03NrqBs4Wvf31RjGyVzcuvd0hmXXsmPyQ
-         O085eEJEGUUIIXMM/vYpk6Ljph3RSN+2Lkoc9z9ykqzwphmIMzekATSHNDTpqA5lx+Ln
-         XSR8PKHrs3KzesklZUrTPtUsXN+WRl+8n4sgwSqehEEheeSHoHpeADsX83wehZDjyKT8
-         GkD6Hng06yBH/yIejNimBvUTFZFqKnGxp+eFJnY0DTfopvpHYQOVO5MypALwHOb0v93A
-         HeBw==
-X-Forwarded-Encrypted: i=1; AL+hErGmK85fr4dM8FuNPkUW44wI8T85IjQzz21cBBqhmysrrM0iQk/PuEAV1XKO6/7xMeCOq6+wWFtkcB6GvmA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+IWU6ykszhO57dJBYnNwNRgNHgxBZctuniaQEaQT97lRXFpCo
-	VFoVbU9sMy8LPQwYc6BjT5KAHBORlssL1MhMu+QHVOdTPp/QxpX53d65DJda4t2Y
-X-Gm-Gg: AZFdTZejNpGSghuFwoMcBLh0KXZp5uiSq7Wc/YrXr4tCxfVDIs/KGwHBxQSPCtersHS
-	FdEJr6j9iPXAA5tM9BQCHrOo2LWlbXqx61FSvNnnI89VvN6kna9Rv9yxaHewAjBDLavPcxx/tiv
-	XcokH50L8ssEa0/k/+TbU7F21ojg9CugPSm7t1FvXCZPi13pO0NLWIz6iwTAFmCUxzjs3mYIcCJ
-	ae0qzTOw/p1oGIUoepYRkfPmLsqnE5CejhmZWBStIB3Otvw/Kdn5DKS1NEpMIRFJrqxRbnit8fL
-	QHq/nHSS5NYCLdf7Qroy59acmWpI63ti7Kk2SJX1d8WIXfVpf/VHkq0mS4byCB1MSWoc1uE4H7U
-	ntFxcHefiALJvc8sXL5HeJGVxrIrHdOpcY47O4RckHtHbO51b+5ciif7gblAdQe3oouXZ5JuVtM
-	56ObSZncdD7Qx5KXLpROyu4KhF2q8LM+cpvz9Bh2DZM4n4JAI54yWG1y37uQNVrDLHJjqoDBwGf
-	/95HSKr4qcgwtK9iKWgFMZrKZq86+J/s5tUQegdrKdMNyBOajBEsw1jlH227QFxVItqOKDivaSa
-	k9aFgkHF7kQcagxMQS65acEk7J4lntiop/re351f48uLYiS2V5Mi7qMXbm9c5JCrtDs=
-X-Received: by 2002:a05:701a:c9e2:20b0:1b5:bcb7:2176 with SMTP id a92af1059eb24-1b5d70de060mr4015327c88.16.1796459502433;
-        Sat, 05 Dec 2026 00:31:42 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm18912369eec.21.2026.12.05.00.31.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:31:42 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] crypto: bcm - Reject requests with too many fragments
-Date: Sat,  5 Dec 2026 00:31:38 -0800
-Message-Id: <20261205083138.2603704-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 1396B1F0092B;
+	Sat,  5 Dec 2026 14:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796482500;
+	bh=y3k7vwFlBx7LwN+8yNIhvwo59UVrQ+GKR8yjddn7sz0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Uvql01m0jCWERrhV2NY2fraodX8uAymtb955zindRbSJcTMWB+LKdXwTuHrmZ2toS
+	 9Q4A5OdtOMKWe+RODuyBgnEUSr9H0kfUgfiFrUnM/P3VLRNlsY1dMemLFlLiYSpoH0
+	 JS9+535aQ6we/IZvVlhONeodbKFyJYnxWexO+o4uORTEIU0MOtaYDYdQruNObf/nG2
+	 uQHXSfXMd+WMe0oUtXch3VgzzoGcrUvmKQZTVeP+nUqajoZWMPXvD9DaQb+Kk6gVKm
+	 vPoJfiXSZHcBTuzHWsIvIlbRBjVlhcCUW1+3uMpn+IBR46ComLqLXBAdJPeK6z1G4I
+	 bh+59Yrqc9NcA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 876CC50371;
+	Sat,  5 Dec 2026 14:54:59 +0000 (UTC)
+From: Rani Hod via B4 Relay <devnull+rani.hod.gmail.com@kernel.org>
+Date: Sat, 05 Dec 2026 16:54:44 +0200
+Subject: [PATCH] crypto: tcrypt - restore request length in multi-update
+ ahash speed tests
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -97,159 +83,132 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261205-tcrypt-ahash-nbytes-v1-1-6ab5355c2ba0@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALMlFGsC/x3MQQ5AMBBA0avIrE3CBMFVxKJ06GxKOo1oxN01l
+ m/x/wPKQVhhLB4IfInK4TPqsoDVGb8zis0GqqirqWoxriGdEY0z6tAvKbKi7ZeBmp6IbAe5PAN
+ vcv/XaX7fD7jMyyBlAAAA
+X-Change-ID: 20261205-tcrypt-ahash-nbytes-d8b9248222d6
+To: "David S. Miller" <davem@davemloft.net>, 
+ Herbert Xu <herbert@gondor.apana.org.au>
+Cc: linux-crypto@vger.kernel.org
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796482497; l=4407;
+ i=rani.hod@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=QIAcB4ayQGkXTrwkhA9FRxNDthlSaRJ1mEd1dzIOe6U=;
+ b=F3e99bFRPcXDc5TMnvrf6kFZ5MgvI99ILfhr6wEktiqJxVb1UyRIWgfqYjRItnelHTX/XbMhc
+ g5HTR5VXLo2CNhzO6r0S2NFCQ7J7fffVk03A264WFtWAvCQSj1yZ+xq
+X-Developer-Key: i=rani.hod@gmail.com; a=ed25519;
+ pk=msKXubzoM08p8l4HL893riqpqYVT0Ju8EW8Df0H3xJQ=
+X-Endpoint-Received: by B4 Relay for rani.hod@gmail.com/20261205 with
+ auth_id=1754
+X-Original-From: Rani Hod <rani.hod@gmail.com>
+Reply-To: rani.hod@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The skcipher, ahash and aead request handlers count the mailbox
-scatterlist entries in u8 variables. They add the number of entries in the
-request scatterlists to these counts. A request with 255 or more entries
-makes a count wrap. The sg create helpers then allocate a short mailbox
-scatterlist from the wrapped count. spu_msg_sg_add() still adds one entry
-per request entry and writes past the end of the allocation.
+From: Rani Hod <rani.hod@gmail.com>
 
-Such requests are easy to make. A large AEAD request with one entry per
-page, or an AF_ALG request built with splice from many small pieces, has
-enough entries.
+Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in
+API"), crypto_ahash_final() is an inline wrapper that sets req->nbytes
+to zero and calls crypto_ahash_finup().
 
-Count the fragments in u32 variables and fail requests with -EINVAL when a
-count does not fit the u8 parameter of the sg create helpers.
-spu_aead_rx_sg_create() adds one more entry itself when the GCM or CCM
-response needs a pad buffer, so it also fails when that entry would wrap
-its count. A request with a wrapped count never worked, so no working
-request is rejected.
+test_ahash_speed_common() sets the request length once with
+ahash_request_set_crypt(), and test_ahash_jiffies() and
+test_ahash_cycles() then run several init/update/final rounds on that
+request. The final() at the end of the first round clears req->nbytes,
+so every update() in later rounds hashes zero bytes. The results are
+still reported as if blen bytes had been hashed in each round, which
+inflates the multi-update figures (plen < blen) by up to two orders of
+magnitude. The single-update cases (plen == blen) go through
+crypto_ahash_digest() and are not affected.
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
+For example, sha256-lib under QEMU (x86_64, TCG), "tcrypt.mode=404
+tcrypt.sec=1", in bytes/sec:
 
-Fixes: 9d12ba86f818 ("crypto: brcm - Add Broadcom SPU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+  test  block  per update      before       after
+    15   4096        1024  1652248576    46739456
+    16   4096        4096    49266688    52375552
+    20   8192        4096  3241795584    52166656
+    21   8192        8192    45522944    54394880
+
+Tests 16 and 21 are single-update cases and serve as a baseline.
+
+The cycles mode (tcrypt.sec=0) shows the same: test 15 went from
+1 cycle/byte to 92 cycles/byte, against 106 cycles/byte for test 16.
+
+Restore the request length at the start of every round. In
+test_ahash_cycles() this is done before get_cycles(), so it is not
+counted in the measurement.
+
+The problem was found while testing an out-of-tree hash driver. A
+counter in the driver showed that a whole tcrypt run issued only as
+many update requests to the hardware as the first round needs. The
+analysis, the fix and this changelog were prepared with the help of an
+AI coding assistant (Claude Opus 5.5) and reviewed by the submitter.
+
+Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
+Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Rani Hod <rani.hod@gmail.com>
 ---
+Testing: x86_64 defconfig with CONFIG_CRYPTO_BENCHMARK=y, booted under
+QEMU (TCG), "tcrypt.mode=404" with sec=1 and sec=0, with and without
+this patch (the numbers above). crypto/tcrypt.o builds without warnings
+with W=1.
 
-Notes:
-    Changes in v2:
-    - Fixed an off-by-one that Sashiko found. spu_aead_rx_sg_create() adds
-      one entry for the GCM/CCM pad after the caller's check, so a count of
-      255 still wrapped to 0. The helper now checks before it adds the
-      entry.
-    
-    v1: https://lore.kernel.org/all/20261205064109.2526623-1-praneethb2002@gmail.com/
-    
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. The v2 changes were made with Claude Opus 5.5 after it checked the
-    Sashiko review against the source. I reviewed the patch and take
-    responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
-    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
-    reproducer. I do not have this hardware.
+A backport to v6.18.64 was also run on a Banana Pi BPI-RV2 (Siflower
+SF21H8898, riscv64) with an out-of-tree driver for the SoC's hash
+engine, "mode=400 alg=siflower-ce-sha1 sec=1". For each block size, the
+multi-update tests now report lower throughput than the single-update
+test, as expected, since they hash the same data in more calls; before
+this patch they reported higher throughput. The driver's count of update
+requests sent to the hardware (418263) matches exactly the number
+expected from the reported opers/sec of each test.
 
- drivers/crypto/bcm/cipher.c | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+Not tested with any in-tree hardware ahash driver.
 
-diff --git a/drivers/crypto/bcm/cipher.c b/drivers/crypto/bcm/cipher.c
-index 8c3e9525c134..35a95682a6a5 100644
---- a/drivers/crypto/bcm/cipher.c
-+++ b/drivers/crypto/bcm/cipher.c
-@@ -315,8 +315,8 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
- 	struct brcm_message *mssg;	/* mailbox message */
+The bug only affects benchmark output, so I have not added a Cc to
+stable; v6.16 and later are affected if you want it backported.
+---
+ crypto/tcrypt.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/crypto/tcrypt.c b/crypto/tcrypt.c
+index e6834bdde9b99232134c82e04e0270ccf8e1df10..2a137d63476f3bededd62eee048f63cd7bd746f1 100644
+--- a/crypto/tcrypt.c
++++ b/crypto/tcrypt.c
+@@ -763,6 +763,8 @@ static int test_ahash_jiffies(struct tcrypt_ahash_request *treq, int blen,
  
- 	/* number of entries in src and dst sg in mailbox message. */
--	u8 rx_frag_num = 2;	/* response header and STATUS */
--	u8 tx_frag_num = 1;	/* request header */
-+	u32 rx_frag_num = 2;	/* response header and STATUS */
-+	u32 tx_frag_num = 1;	/* request header */
+ 	for (start = jiffies, end = start + secs * HZ, bcount = 0;
+ 	     time_before(jiffies, end); bcount++) {
++		/* crypto_ahash_final() clears req->nbytes, so restore it */
++		ahash_request_set_crypt(req, req->src, out, plen);
+ 		ret = do_one_ahash_op(treq, crypto_ahash_init(req));
+ 		if (ret)
+ 			return ret;
+@@ -834,6 +836,7 @@ static int test_ahash_cycles(struct tcrypt_ahash_request *treq, int blen,
  
- 	flow_log("%s\n", __func__);
+ 	/* Warm-up run. */
+ 	for (i = 0; i < 4; i++) {
++		ahash_request_set_crypt(req, req->src, out, plen);
+ 		ret = do_one_ahash_op(treq, crypto_ahash_init(req));
+ 		if (ret)
+ 			goto out;
+@@ -851,6 +854,8 @@ static int test_ahash_cycles(struct tcrypt_ahash_request *treq, int blen,
+ 	for (i = 0; i < 8; i++) {
+ 		cycles_t start, end;
  
-@@ -435,6 +435,10 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
- 	    spu->spu_xts_tweak_in_payload())
- 		rx_frag_num++;	/* extra sg to insert tweak */
- 
-+	/* The sg create helpers take the fragment counts as a u8 */
-+	if (rx_frag_num > U8_MAX)
-+		return -EINVAL;
++		ahash_request_set_crypt(req, req->src, out, plen);
 +
- 	err = spu_skcipher_rx_sg_create(mssg, rctx, rx_frag_num, chunksize,
- 					  stat_pad_len);
- 	if (err)
-@@ -449,6 +453,9 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
- 	    spu->spu_xts_tweak_in_payload())
- 		tx_frag_num++;	/* extra sg to insert tweak */
+ 		start = get_cycles();
  
-+	if (tx_frag_num > U8_MAX)
-+		return -EINVAL;
-+
- 	err = spu_skcipher_tx_sg_create(mssg, rctx, tx_frag_num, chunksize,
- 					  pad_len);
- 	if (err)
-@@ -686,7 +693,7 @@ static int handle_ahash_req(struct iproc_reqctx_s *rctx)
- 	 * rx always includes a buffer to catch digest and STATUS.
- 	 */
- 	u8 rx_frag_num = 3;
--	u8 tx_frag_num = 1;
-+	u32 tx_frag_num = 1;
- 
- 	flow_log("total_todo %u, total_sent %u\n",
- 		 rctx->total_todo, rctx->total_sent);
-@@ -868,6 +875,9 @@ static int handle_ahash_req(struct iproc_reqctx_s *rctx)
- 	tx_frag_num += rctx->src_nents;
- 	if (spu->spu_tx_status_len())
- 		tx_frag_num++;
-+	/* The sg create helper takes the fragment count as a u8 */
-+	if (tx_frag_num > U8_MAX)
-+		return -EINVAL;
- 	err = spu_ahash_tx_sg_create(mssg, rctx, tx_frag_num, spu_hdr_len,
- 				     local_nbuf, new_data_len, pad_len);
- 	if (err)
-@@ -1069,9 +1079,12 @@ static int spu_aead_rx_sg_create(struct brcm_message *mssg,
- 							 resp_len +
- 							 data_padlen);
- 
--	if (data_padlen)
-+	if (data_padlen) {
- 		/* have to catch gcm pad in separate buffer */
-+		if (rx_frag_num == U8_MAX)
-+			return -EINVAL;
- 		rx_frag_num++;
-+	}
- 
- 	mssg->spu.dst = kmalloc_objs(struct scatterlist, rx_frag_num, rctx->gfp);
- 	if (!mssg->spu.dst)
-@@ -1275,8 +1288,8 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
- 
- 	/* number of entries in src and dst sg. Always includes SPU msg header.
- 	 */
--	u8 rx_frag_num = 2;	/* and STATUS */
--	u8 tx_frag_num = 1;
-+	u32 rx_frag_num = 2;	/* and STATUS */
-+	u32 tx_frag_num = 1;
- 
- 	/* doing the whole thing at once */
- 	chunksize = rctx->total_todo;
-@@ -1486,6 +1499,9 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
- 			rx_frag_num -= rctx->dst_nents;
- 	}
- 
-+	/* The sg create helpers take the fragment counts as a u8 */
-+	if (rx_frag_num > U8_MAX)
-+		return -EINVAL;
- 	err = spu_aead_rx_sg_create(mssg, req, rctx, rx_frag_num,
- 				    aead_parms.assoc_size,
- 				    aead_parms.ret_iv_len, resp_len, digestsize,
-@@ -1502,6 +1518,8 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
- 		tx_frag_num++;
- 	if (spu->spu_tx_status_len())
- 		tx_frag_num++;
-+	if (tx_frag_num > U8_MAX)
-+		return -EINVAL;
- 	err = spu_aead_tx_sg_create(mssg, rctx, tx_frag_num, spu_hdr_len,
- 				    rctx->assoc, aead_parms.assoc_size,
- 				    assoc_nents, aead_parms.iv_len, chunksize,
+ 		ret = do_one_ahash_op(treq, crypto_ahash_init(req));
 
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261205-tcrypt-ahash-nbytes-d8b9248222d6
+
+Best regards,
 -- 
-2.25.1
+Rani Hod <rani.hod@gmail.com>
+
 
