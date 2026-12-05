@@ -1,105 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796444593;
-	b=rdYRnA6Y141A+Hz1d3XHR7+Zg4TEinbT4ObRRzmfEOnZutSMHjtEjSdPScbsFMYRfScF
-	 qL6c1eLcMt0kAorcGIWtmzzsrYrJy4n8K/gFaIoTcGl7stgrbCQv9LRuRPyTKGL1jSyac
-	 xq+W7sdWn50PSv+b4i/A4+EFLW9YzV+4l8yVp6ycw2lOi/PK3dVzsDaOgsU3vnH5fcbcn
-	 cJTfNq3EAxC16AZNFbEn9JL85dYBBuCvU8V/uxnqtaI9y2wMeAqbSi06gFGHky5N4mYs4
-	 gmJ8vDKqGTaChYwcb3x/vo5Y4CJ4es/MCXvrM0EEWbTtaW334UXOdDTd06/tPQMnPhQ==
+	t=1796452881;
+	b=EBC+KlhhlweIr6T5OZI9W/5HjtRDItoQVmpXAgjkeZ/JVUfkvKa1IhmKZLmDB1XSOWYR
+	 R6TulhNyNgUiFYsFLLDOHZV2X9eheO3rY442EJanGh7y2o5sYFfhWzAs7oLNPA7qBj5Yw
+	 fAL+RuvpC4e82ukz1FkwnCbBGEeZjCaGxunlb7MJtLs5RM+avfR6Xp14uzV8e9wdftAa6
+	 Xc31pVVsbyvJAzH5q4g7s9grIEFmsQ+KPzYJTBWzN/TDH4z9lcu6ODZr1VAyOj9jSHFHX
+	 LDOoV/1Sl474/jYyzxPiXNzUdhYVW35u4tK3b+YViWq2BhuOWlLRDJzEArr003P54Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796444593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796452881;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=vn4ETXVKvwXCrfrRU72UZTohBCZ4L+l3i9k2DU8rTVA=;
-	b=q+mlyesitSfud5n0WEsLPMd0NyT1JBryRMW2EvTiofsY5gMV+32HLtEmhgVy7+xkuhmk
-	 W6YZOhF/kq3VmALqQniwvqnjwTS8PeamWL0uTBrRAkDX+OCCeKxdxOofrxlZ+BszI66BI
-	 sRyEd9nh+cbMtyiqbpwmn3V2/SjRUTvaZ+ZkyN9qSL9MAH6zPhuafCF8zRqkmbprJ3Glh
-	 0a1kMEaUNbjL+hiQiJBFlsg5P2so9vTLViyC8+Pfk4L3oDPsM/N9G0vUmtjyU6d/LjmnK
-	 oKfeE25XdyDNirgI1SEn0oOWJP8OODyFBUpTGowbkzada/0Ntlod8tsd5UtK49KnXwg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wedbvPIYYO+Jv+VWCwHE2QR3bOpV5KI3O2vuZKIJqeg=;
+	b=ItSa6j8gRNDWVsnQA9K5y4hl8kKzWPAccPUKVN3YjS6RVZYcvazEo7r69y0hD1ji9agS
+	 kGyXROWKPkGboyqpMOi8Um2YQLwP0eQ2/s3xO8o0AUwXb5FIoaTyTM8VCuGHeF9CXFu+P
+	 Uer9VVzXAh3ovesM09a6eqyXTGnNtn9jmdJSGww9Wopw99EKqVf+PxDYzz5VM3hw03hJr
+	 oMg6CrG8R/mMWJOOZMK9U4sbBl9o33o9a0KhxHUDqOF/a4z/JcJ1JzpMKd+0l0Pk36q+w
+	 /mdOthtzZnDTpD014AjWrZNSIaQLEe++GZCd4zSPlXLbfbLj+8EeFHh1fv9cgXgqZMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZ8A1JXB;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kozkOmKR;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385AA606A330
-	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 04:23:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 385AA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0488C606A322
+	for <linux-crypto@vger.kernel.org>; Sat,  5 Dec 2026 06:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0488C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZ8A1JXB
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso989999a91.3
-        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 20:23:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kozkOmKR
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387486ad5abso2653094eec.0
+        for <linux-crypto@vger.kernel.org>; Fri, 04 Dec 2026 22:41:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796444592; x=1797049392; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vn4ETXVKvwXCrfrRU72UZTohBCZ4L+l3i9k2DU8rTVA=;
-        b=tZ8A1JXBRqxCG9u0LySDqU/Wp+Y66bPhMnOyETyhW2zzcoagCBJ0WfgYsy4xM6p5zX
-         pKT4KlWSve21rgBzYodrV5uR1P43ZLdNseDoQlRv2FlWtKUvifuictSAe+mnHNuJEpb4
-         /S24xoqx6wmzrxEe6YFqhedNy7j9XtzcjP986Krr8PSdQxXwfBbZFcSJA3ob6FS16D4I
-         Tx1eRjHOU2Cvx4RrhBszEhyCowi91kxes33Z3TTGfp9ldSQ0nMoo9LfKQxONbuSD8Y3I
-         eTiQxToh7BpErcDBAIeMj4+gMxWn61YYPqgj2jk5laV/sU2s98ZMZbTnd7oxAQREcyqG
-         cjnw==
+        d=gmail.com; s=20260707; t=1796452880; x=1797057680; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wedbvPIYYO+Jv+VWCwHE2QR3bOpV5KI3O2vuZKIJqeg=;
+        b=kozkOmKRgcXMnm/2tYOjkpeZsvN8hS9ChcWQexCI5YZRZpeei4GGBbklDCMggcORWO
+         nQyH5T7wItm0tusRxtA1hwN4XKwq1Qcyd1X0NFVzqZbytvuk7j5uPeCxR7niBADIurZu
+         MUWV0dqKoUwlrEDFSGAxKdaly77w+azjJX9HpL+mcDK9k95WD+l60eBo6HdRaNHCbhxw
+         lDO6XsZOGjOvbpZzbt5lK80UFSDu4e47+bxMJhF5aDMv4aWfBD4pNN4fgAlF8Qep7V7E
+         1C1c8U0mNBbU36fJv0a7PeK2qqNdmilcKy96f2BMK417S+hPVK409hCVk6t4wLdzuI/q
+         zm6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796444592; x=1797049392;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vn4ETXVKvwXCrfrRU72UZTohBCZ4L+l3i9k2DU8rTVA=;
-        b=kTBKrORTVY03PvkyLj5dJ3p28l+haieSir8z+scYVd2wVX0jLXGhKsiVLrVfUdfXsE
-         31L9Vx5OTunAHY8/43oJuZVZJ7/vnf1OM9+zLhdpxdD5R9+A7xpwcy+wA1wScsiIcIy7
-         AJI70Jhbu+DGpW/mIl94pvK0hvowUKLxLupBfzIOiC+4DeytAWCPAdO5fZD9LUN4RHa5
-         vnn8QTP88+4MP4jDNTd3kOFGfWf9vwnwN1d7ceXS2pTDzGSHjIPIjsc1mwtNdQvm1LJH
-         VzUJykzc1PSDYQvrYIrB94d9cfNzpLJV3TB9D41VxvfuKldhsHsim9rwrLpFXGhYZauO
-         hKOw==
-X-Forwarded-Encrypted: i=1; AL+hErFl25OV9jrNDtqSZBBI0Jn0LatsdTqJhSHnn/J4FWbsB0bC0E3/es0nao0lIbi5wpU1imB4QcK4gRzxFhk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGrtJMkWjsJ0E8qCOmE0ire4rqdu7QOAEpsumJlUjoTQ/Vod94
-	1JtXZrgrAp0CN938P30ZJtnEAXFxlcfRRVJCxWUCHRSl4wqU+Yg9jiIL
-X-Gm-Gg: AZFdTZcimWNBUYyL3k2mo3ntQPxLA3GU66HcnUzmyDYAOBbTJSYdu7k60FIXCXmpqx7
-	1gwZRiqeTY0MP0+18VOV0uE0RUN8rbO2c1AMfw2FXCiEORHQPLMl7z6Kbc91CFpPSll2Dq+J9vR
-	/n2aTL/qUcdqUy66QBBcENwSIkxaKEsyOhwr7iEUZIN1y5r2Xz7mAYFxo3dhvFI0n5EIO+P8yZA
-	6b8mc2SyGKYM87VG71zX2pVSYrAqqWunIzk/vrUlYf8rZbJysctzJyYtEOu4814sKUo+Z6dvAMN
-	zFXPsgf1OH2NJ/IQS0JqEI3bOA/ZAa+oagi4Y6dNzCbyn/UGI5OvqEagvAQMeAB69/cDFnRaGG4
-	9Ar63kfoddXVzPM0yrRzCXoSc+UfV84pHMaxMxXWd6GxUKD4QxUVoWbzgOoEFKhxfxmHIoSms2c
-	MAsAM6tSF96ENpDBR8hK2mqc+079cm8NKjHpYEsWmWJZYQonk55aEaRzZhTYV5m/MXIZj/I7bU3
-	Tyi38BjyymAEjaEYFS8Ed/y7YB3ux6DkgGcGfFe4Xyjcp7pTq3kCODjJBdD2O+oZ6Xtl6HRrMD3
-	D25n14J2mOH02+i6PssCXms/qf51Wj5+Nr7fh1sFQYsVTJC8OXd/lFJdUZpO746Gsfh6awfTv/6
-	QaakpStHk6yn28+lWMUB7Bz/zo28uR1rPG+0=
-X-Received: by 2002:a17:90b:5848:b0:3b3:ab75:c94f with SMTP id 98e67ed59e1d1-3b5e060703bmr3479546a91.31.1796444592089;
-        Fri, 04 Dec 2026 20:23:12 -0800 (PST)
-Received: from localhost ([153.61.198.251])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9893asm12170591a91.16.2026.12.04.20.23.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 20:23:11 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 05 Dec 2026 04:23:10 +0000
-Message-Id: <DNCIGK1J9845.2FRTH78ZTZY8P@gmail.com>
-Cc: "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
- <andrii@kernel.org>, "Mykyta Yatsenko" <yatsenko@meta.com>, "Andrew Morton"
- <akpm@linux-foundation.org>, "Shuah Khan" <shuah@kernel.org>, "Thomas Graf"
- <tgraf@suug.ch>, "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya
- Dwivedi" <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>,
- "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
- "Jiri Olsa" <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, <bpf@vger.kernel.org>,
- <linux-crypto@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <tz2294@columbia.edu>
-Subject: Re: [PATCH bpf v2 1/4] rhashtable: Add trylock_irqsoff for callers
- that can't spin
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Herbert Xu" <herbert@gondor.apana.org.au>, <mt4022@columbia.edu>
-In-Reply-To: <axJF-QDb1VlRdOLl@gondor.apana.org.au>
-References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu> <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu> <axJF-QDb1VlRdOLl@gondor.apana.org.au>
-Content-Transfer-Encoding: 8bit
+        d=1e100.net; s=20260707; t=1796452880; x=1797057680;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wedbvPIYYO+Jv+VWCwHE2QR3bOpV5KI3O2vuZKIJqeg=;
+        b=YOLvkIBUiZWqxsPgic0ZZFz8Bz2f7t99obwhzI0x00063dO3EVxOJ7zQ5IpGzRe9f3
+         3K4ewgAP6jRTt0586QhduCCUusMfIioCV5wYmXvhHKUZVBKkVrSapuBr/mIuOtK645xq
+         Rfl789E4+toN+mP0o4Q85bXYyFKvCByRSLw46SOt56ADGZkgxyZkpaVgjb5Oz6H1Z1Kh
+         0Y4u/KmD9RGOfHdJKSAu/wUxhY3b4tg6y4agsEbVljftABLDERdo2FHW68e2MfKVhpl8
+         DLcEZpX/Rf255WLgrCFl0HoTVsu5RJbXmoGzxX/6+GcW1l4jXsX+cE9W2AYZVnFdfLXT
+         mx1A==
+X-Forwarded-Encrypted: i=1; AL+hErG+J6pcwwDE5P/PldkxgnO23+bi5CtckQQXxdmO4njVExY3voTqqk/UEduE9nLYF8ZrsajuwXNHCVT919g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmJ/8X6kFPhhVfv5iSY+FKCx4A3aXuqG/3v/kqtxI+iE3zfldj
+	MMZv3fgqIgo/VhhmGc/q08SDsmknJJs33oqn1jWZVn6jb323zIBir8Yv
+X-Gm-Gg: AZFdTZcw/d6LBM478Ugo1r2qG157YXw0Nm853TiLKz5YDM8JCKz0e3R/Gdd7NJPzWc6
+	QVBZuE4yoYi6grPCa0d7RY4VRWpWa0Bg4opffP5ubbMFWfeJi9F6f4mxuDIHF1LWymj8lLRMlbJ
+	lVRmSSFhnr0adK9lDfjJrjG7aJPwqePrXAzlJee0S7xDkl6T79dcUvbZgMRqzxbov21NLZDndwZ
+	V8r8HRHBEPCsx9SEYT4Fz1rAI4jK92ZJkn7c8C5NnXOmn5nzqfvTwDxOev1SNBpvc24L2w4kXmy
+	1/0tAEkX6eZF957avOQWanCvPKcYGGp7HLJGBPHIdWkFXQziWqqbjn32JvKDbTenjqwTd5yrfa9
+	2o5v9XPry2M2AxW5KaQXJyAd8vMuC2a0u2DmgNm3E2JsrsqVPIwEVRrJv7aThWQyxCFpPJSbUnl
+	vyZqpZMvbrZnX7Ro0vwy6yalMKHG8YGV+rQm9KZGgSpYuHS3701FsiUvKg9ZuQFj8LvDNAYMt4o
+	UriGjgH4r4Tf4e0W7tVLgUgyzloVywhd9hGaJQV6L9vgQxbcB6shAeABTGpgCTnAtnaEpAw51hQ
+	bnK6YbsByCRoi7EGk1ns281HEc2XZCb8IN/Vz3eSHD2JKdrehuE2RCcqErVrZJ+0E9BYcQz2XLl
+	XilNYdxX5Hf+X
+X-Received: by 2002:a05:7301:1402:b0:36e:b3e6:ebe7 with SMTP id 5a478bee46e88-387521c9ec2mr4275772eec.26.1796452880132;
+        Fri, 04 Dec 2026 22:41:20 -0800 (PST)
+Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875224895asm15246876eec.27.2026.12.04.22.41.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 22:41:19 -0800 (PST)
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] crypto: bcm - Reject requests with too many fragments
+Date: Fri,  4 Dec 2026 22:41:09 -0800
+Message-Id: <20261205064109.2526623-1-praneethb2002@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -109,23 +98,132 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 08:47 PM Herbert Xu <herbert@gondor.apana.org.au> wrote:
-> Please call it something more obvious like used_in_nmi.
+The skcipher, ahash and aead request handlers count the mailbox
+scatterlist entries in u8 variables. They add the number of entries in the
+request scatterlists to these counts. A request with 255 or more entries
+makes a count wrap. The sg create helpers then allocate a short mailbox
+scatterlist from the wrapped count. spu_msg_sg_add() still adds one entry
+per request entry and writes past the end of the allocation.
 
-It's not only NMI. rht_lock_nested() calls lock_acquire_exclusive()
-with the bit set. With lockdep a prog on the lock_acquire tracepoint
-runs there and in_nmi() is false.
-How about "reentrant" ?
+Such requests are easy to make. A large AEAD request with one entry per
+page, or an AF_ALG request built with splice from many small pieces, has
+enough entries.
 
-> But I have to say that I'd rather draw a line and say that rhashtable
-> should not be used in NMI handlers and if you guys need that please
-> design your own data structure.
+Count the fragments in u32 variables and fail requests with -EINVAL when a
+count does not fit the u8 parameter of the sg create helpers. A request
+with a wrapped count never worked, so no working request is rejected.
 
-BPF_MAP_TYPE_RHASH is uapi since 7.2.
-Are you suggesting to copy paste the whole rhashtable logic
-into kernel/bpf/ ?
-We can, but that's silly. no?
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-Can you live with the flag under a better name?
+Fixes: 9d12ba86f818 ("crypto: brcm - Add Broadcom SPU driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+---
+
+Notes:
+    This was found by an LLM-based audit, part of research at UCSB SecLab.
+    An LLM turned a kernel comment into a rule, and three LLM votes checked
+    the code against it. The fix and changelog were drafted with GLM-5.3,
+    then checked against the source and partly rewritten with Claude Opus
+    5.5. I reviewed the patch and take responsibility for it.
+    
+    Testing: builds without new warnings with W=1 (x86_64 allmodconfig),
+    clang 23. checkpatch.pl is clean. Not runtime-tested, and there is no
+    reproducer. I do not have this hardware.
+
+ drivers/crypto/bcm/cipher.c | 25 ++++++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/crypto/bcm/cipher.c b/drivers/crypto/bcm/cipher.c
+index 8c3e9525c134..6a811a93a31f 100644
+--- a/drivers/crypto/bcm/cipher.c
++++ b/drivers/crypto/bcm/cipher.c
+@@ -315,8 +315,8 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
+ 	struct brcm_message *mssg;	/* mailbox message */
+ 
+ 	/* number of entries in src and dst sg in mailbox message. */
+-	u8 rx_frag_num = 2;	/* response header and STATUS */
+-	u8 tx_frag_num = 1;	/* request header */
++	u32 rx_frag_num = 2;	/* response header and STATUS */
++	u32 tx_frag_num = 1;	/* request header */
+ 
+ 	flow_log("%s\n", __func__);
+ 
+@@ -435,6 +435,10 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
+ 	    spu->spu_xts_tweak_in_payload())
+ 		rx_frag_num++;	/* extra sg to insert tweak */
+ 
++	/* The sg create helpers take the fragment counts as a u8 */
++	if (rx_frag_num > U8_MAX)
++		return -EINVAL;
++
+ 	err = spu_skcipher_rx_sg_create(mssg, rctx, rx_frag_num, chunksize,
+ 					  stat_pad_len);
+ 	if (err)
+@@ -449,6 +453,9 @@ static int handle_skcipher_req(struct iproc_reqctx_s *rctx)
+ 	    spu->spu_xts_tweak_in_payload())
+ 		tx_frag_num++;	/* extra sg to insert tweak */
+ 
++	if (tx_frag_num > U8_MAX)
++		return -EINVAL;
++
+ 	err = spu_skcipher_tx_sg_create(mssg, rctx, tx_frag_num, chunksize,
+ 					  pad_len);
+ 	if (err)
+@@ -686,7 +693,7 @@ static int handle_ahash_req(struct iproc_reqctx_s *rctx)
+ 	 * rx always includes a buffer to catch digest and STATUS.
+ 	 */
+ 	u8 rx_frag_num = 3;
+-	u8 tx_frag_num = 1;
++	u32 tx_frag_num = 1;
+ 
+ 	flow_log("total_todo %u, total_sent %u\n",
+ 		 rctx->total_todo, rctx->total_sent);
+@@ -868,6 +875,9 @@ static int handle_ahash_req(struct iproc_reqctx_s *rctx)
+ 	tx_frag_num += rctx->src_nents;
+ 	if (spu->spu_tx_status_len())
+ 		tx_frag_num++;
++	/* The sg create helper takes the fragment count as a u8 */
++	if (tx_frag_num > U8_MAX)
++		return -EINVAL;
+ 	err = spu_ahash_tx_sg_create(mssg, rctx, tx_frag_num, spu_hdr_len,
+ 				     local_nbuf, new_data_len, pad_len);
+ 	if (err)
+@@ -1275,8 +1285,8 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
+ 
+ 	/* number of entries in src and dst sg. Always includes SPU msg header.
+ 	 */
+-	u8 rx_frag_num = 2;	/* and STATUS */
+-	u8 tx_frag_num = 1;
++	u32 rx_frag_num = 2;	/* and STATUS */
++	u32 tx_frag_num = 1;
+ 
+ 	/* doing the whole thing at once */
+ 	chunksize = rctx->total_todo;
+@@ -1486,6 +1496,9 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
+ 			rx_frag_num -= rctx->dst_nents;
+ 	}
+ 
++	/* The sg create helpers take the fragment counts as a u8 */
++	if (rx_frag_num > U8_MAX)
++		return -EINVAL;
+ 	err = spu_aead_rx_sg_create(mssg, req, rctx, rx_frag_num,
+ 				    aead_parms.assoc_size,
+ 				    aead_parms.ret_iv_len, resp_len, digestsize,
+@@ -1502,6 +1515,8 @@ static int handle_aead_req(struct iproc_reqctx_s *rctx)
+ 		tx_frag_num++;
+ 	if (spu->spu_tx_status_len())
+ 		tx_frag_num++;
++	if (tx_frag_num > U8_MAX)
++		return -EINVAL;
+ 	err = spu_aead_tx_sg_create(mssg, rctx, tx_frag_num, spu_hdr_len,
+ 				    rctx->assoc, aead_parms.assoc_size,
+ 				    assoc_nents, aead_parms.iv_len, chunksize,
+
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.25.1
 
