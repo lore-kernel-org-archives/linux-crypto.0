@@ -1,57 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796540884;
-	b=iEofGs1++Y2Qpu1E+MabBKt+k4vt36mVsH+B6NRHCRr4ReQgPm91dy/Yfa3rBe6dzhBA
-	 gPlhfdOgxc+r8jtZoDwmic3kl3zMizmZ7mdI4kwC7ZRATnpY0y58T4NQ+ah3PvIXQhekL
-	 VZjcs002/5GdGsi8atbpupMNuolxL6GSL4AkA9k2MIHcEFXjv5wzKBclid6786KobLvnZ
-	 VCnJNICNacS3zRQSLFROHAkqecmCXLvsTUoR5+JnM2jgqvxPdGLuKUES8b+Xxe+JCzfsk
-	 CDy1swmNBa3m/KBs5SbZ0gjSoW2GDwgm8su/qX+AuTi5UX4jK+JXypRxfMwm3yRjj8A==
+	t=1796555927;
+	b=16N04LZCO4IV3vbzkuGBtt8I5YObvnUni9MG/BiNYzX6ycINDSdetTGoPpLS9ZQjdtjq
+	 0dOegxsTzVQPnLNSxy1u7uZOl7rjUD3vuADn/5lMN2GoPv6N/svkapAvyyeJIgqo4ZVul
+	 51Cmx3dBhJ6BhvWVIYqaOQ51qOyMb92/bxytFxxU7XqxbIbV5nNToKjEsIGGeQa/zfKg/
+	 rC0mUWZK6myRTII8Od8j4ecG2wLFjgulvztcRXun/0a9nyhacUMglEXah/3JZR8u/dx9L
+	 sx4O2hPUcf/t0RA8UN2cqTLEDcGvaeoWXyB8EQ8EJSofr5/F5f9qT8iRwhudsyUOByg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796540884;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=SNj7pdWTe5lJWRz1kZKzNmQO/P6lx+Nj1ID9ZgVGO1U=;
-	b=xyqg68o63B5OpKXQ5J83Z9wJ5uRoePO0NE/ncysbk4NbHl5kF+1re6npJt2WvftTFZRP
-	 /mhMC98ZP0S4QHmWkkadbh0Ja3qZ6LzzWGclWjqoNlq/oimEsoXsuJ5LPiBi3Lgqp+3Gd
-	 TudT1AeW9uB1xTqsMRAqLeKWBtwXMe0SBEJIbdJ+w/Z2u8fhUZDs2+L45jZUuIjbwu6Yk
-	 4cfgsilipZEAktm/5qdXGec6mCi3stw8uX/x9ugS/4nVYHlWSAc0W1reIzC2YynvPATpB
-	 xPwDzY1/3xnwXv6sGtdpikgyfTEeY3zFKEqW9EJr6CT7QnHyjSixZ873GrHeJ61tC7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555927;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	b=N8AEzhW+LDfe4pWubIrL8lQaordRXnLI9+bLx/LjHlqLC23sQ/dxVsml19tnVMd3oeoS
+	 P9Lf4+8xGEud4F+/FxiwzbRc4NwuzXS3OkQcdWu8D+A1d5L1omi+ALX9Gljw/PlNFrYNJ
+	 CNbLqcoTKbJGwyaMQiwIE7VikLYVeSbILIsVzXJyvznS4VgipUzb55OcA2Zp3UgHvH1Nr
+	 T864k5PWhm8GyM/tse0KG07DR05VVQTEQVin+gzJopXPooEKzhCzT9d/HbkQ5/N9yD4FF
+	 3HcovLZsdnF6rKQMoviA52Lo8ebk5yXejcYIDr/PD6jEtxjLV3NSjzp/96W5f0VGAxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Btkp14df;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB313606A31F
-	for <linux-crypto@vger.kernel.org>; Sun,  6 Dec 2026 07:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C41606A31F;
+	Sun,  6 Dec 2026 11:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Btkp14df
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12021F0093B;
-	Sun,  6 Dec 2026 07:08:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD221F0092B;
+	Sun,  6 Dec 2026 11:18:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796540883;
-	bh=SNj7pdWTe5lJWRz1kZKzNmQO/P6lx+Nj1ID9ZgVGO1U=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Btkp14dfsSCnjQt96I45/hvsZWQCoImdmTnfHl3kBYdceF2eeyCPd90c+nZ/CZ8PZ
-	 jahPfsWytHQbrD7p6bvauIRAqcVWXk2ih9BlDzkkNLjvX9yBZ2U/HTIAfeZXwkPX4K
-	 2xIwV+sjXuiYSzkE4i+RRf3TbxKiLMYSZM5xWjoaHHJCwb8TOeyC4RDc5AikxYxWN1
-	 68gzDEj4k6r/7NvmtPK0qQnadRVxyJ421vKRycvMUWlzdzE+3SJ/5OGRsqDmc6rZ6E
-	 Tf3KTTf0RljYjLOFeT/Hrcr+y5r9Infh5+rl4+9JnGKa1nf607+NEYoFuT6ijX7cEb
-	 HdRBcCwvIBIOQ==
-Message-ID: <sashiko-outbox-252232@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] lib/crypto: tests: Test some longer lengths in AEAD
- tests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
-Cc: "Ard Biesheuvel" <ardb@kernel.org>, "Jason A . Donenfeld" <Jason@zx2c4.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>
-In-Reply-To: <20261206065847.452749-1-ebiggers@kernel.org>
-References: <20261206065847.452749-1-ebiggers@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 07:08:03 +0000
+	s=k20260515; t=1796555926;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mawJgStNdkPbLGzbI+1m/fMAx1GTMD6M/BxWk/55WNEZYVHbHgnfM4iqwFXyPBnaJ
+	 wG10eUlQhQ3Z6WRRmqv14vxTIvKT9ZDiT0oKwjhlYI8kbieM+wLweUMrReRZuaRhq1
+	 J98COJggdAhGI67KRdoaJ0c6CxoGZpCyDdwN9emAZQgSHWOzJYiTwpryI5GCS2zLHV
+	 cRGmcaf1jughYpeX/9u0dxy+ewkq0Wt3Lno+rJCFHmfzdtKoFnXxlPX1NBzxbAjIos
+	 pAF1aLYvB8M0ZBxbooXRQE8exn+qk4HPfuG7JcJ2VLnMxmuq6HjdFdJbCrzznJQe1G
+	 5NyVNna4xM1/w==
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,56 +48,71 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] crypto: tegra - Fix empty message check on cmac
+ final()
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Bruno Meneguele <bmeneg@redhat.com>
+Cc: linux-crypto@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, herbert@gondor.apana.org.au, 
+ akhilrajeev@nvidia.com, thierry.reding@kernel.org, jonathanh@nvidia.com, 
+ thuth@redhat.com, stable@vger.kernel.org
+In-Reply-To: <20261204022632.462133-1-bmeneg@redhat.com>
+References: <20261204022632.462133-1-bmeneg@redhat.com>
+Date: Sun, 06 Dec 2026 12:18:35 +0100
+Message-Id: <179655591562.255673.13069165356010184266.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1390; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=xxbaFiLKshT0O68S5CRHkRwIbRBTfEkBd0dpsfTOM1o=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFUSQFSNRnPbgvaP4Q+W8FP5wGhG1wvNqQTn5g
+ LopbbHe9EOJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxVEkAAKCRDdI6zXfz6z
+ odWyEAC3uGHK7jywpw44JB5tyYv5Q6/va4B/14Rer5hKhGF4HmU5QebiWYosvA8TNcx/jrOOS4D
+ JmpnHtWPE1eyBcufoW8LU4VgNEeEO+xQjkBPXkpnTkQ9r8jHE1gzr0fPPs5/xmX4gStRH0mlxWc
+ eh36u2FD4zDQaN8yWMBRNyXGZ7p6W/lvFMoXvh5aocuM8PexWmMc2AQX6qXYpzlYZzpmAZ7CEid
+ BSGPZCpXxVfHHsBxzPMSGPIcOMscBnnrP+hfww1V/e7TM0Fk2WzbEF/naLxGGJXJeyd9rEm+na/
+ g1h3Nk0K2z2AgZUCTVrfVywAT2/d3GD3K2DG/GCCSC9OPfoLCvS65Ko3ccLA34+PxQmeEsNXuLK
+ J6xtNJUW4VgocBu7ed9wsyG5ww4aU2toMKCHkG1+IG2YK74jQxk/VUOcUf+KXvkySdsBfIRcdmd
+ fCGskCMyabSwEaoFt77BK6xaS7uTBtpByHmB8fySZP6dLBYb+7iDcYIMbeZ5clR9ODTWcqjnQ5f
+ onesUtHlzr9r4IfiOeqxpws2TtIz8Xjm7wvnBjuA/zpc/bP1kcGRGGy1CK6HvlnFqbSc8+tCP3q
+ ZVWXdtckewe/rXuxr0qBNTnscz5hBFgxI4WukHPRZIt0pgEGLo0aQkaTw3Me1XavgG4hEUzki0W
+ AOS8QavzSVZW+oA==
+X-Developer-Key: i=treding@nvidia.com; a=openpgp;
+ fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] lib/crypto: order-4 kmalloc() in test_aead_monte_carlo() exceeds
-  costly order
---
+> The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+> that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+> always keeps the last block of the message, full or partial, in the residue
+> buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+> crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+> residue.size > 0.
+> 
+> Checked on a NVIDIA Orin IGX system during its self-test:
+> 
+>   alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+>        cfg="init+update+final aligned buffer"
+>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+> 
+> And no self-tests failures after the patch applied. From /proc/crypto:
+> 
+>   driver       : tegra-se-cmac
+>   module       : tegra_se
+>   ...
+>   selftest     : passed
+> 
+> This commit changes the check to use the residue size instead of req->nbytes and
+> also free the residue buffer on the fallback path, which was being skipped,
+> leaking it on every CMAC of an empty message.
+> 
+> Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Thomas Huth <thuth@redhat.com>
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
-commit 55dddd51268c30bf76d6b3b8102ea572f5972e8b
-Author: Eric Biggers <ebiggers@kernel.org>
+Seems fine:
 
-lib/crypto: tests: Test some longer lengths in AEAD tests
+Acked-by: Thierry Reding <treding@nvidia.com>
 
-This commit extends test_aead_monte_carlo() and gen-aead-testvecs.py to test
-additional data and associated data lengths up to 65536 bytes, and updates
-the expected AES-CCM and AES-GCM Monte-Carlo checksums.
-
-> diff --git a/lib/crypto/tests/aead-test-template.h b/lib/crypto/tests/aea=
-d-test-template.h
-> index 7689567c86f9b..a841a51bc3426 100644
-> --- a/lib/crypto/tests/aead-test-template.h
-> +++ b/lib/crypto/tests/aead-test-template.h
-> @@ -738,13 +738,21 @@ static void test_aead_inplace(struct kunit *test)
-
-[ ... ]
-
->  static void test_aead_monte_carlo(struct kunit *test)
->  {
-> -	const size_t max_data_len =3D 1024;
-> -	const size_t max_ad_len =3D 293;
-> +	static const size_t extra_lens[] =3D {
-> +		4096,  4111,  8192,  16384, 16400, 32752, 32767,
-> +		32768, 32769, 32784, 49152, 65520, 65535, 65536,
-> +	};
-> +	const size_t max_data_len =3D 65536;
-> +	const size_t max_ad_len =3D 65536;
-
-[Severity: Low]
-Can raising max_data_len and max_ad_len to 65536 cause spurious failures in
-test_aead_monte_carlo() under memory fragmentation?
-
-pt, ct, decrypted, and ad are allocated via alloc_buf(), which calls
-kunit_kmalloc(..., GFP_KERNEL) and asserts non-NULL.  On 4 KiB page kernels,
-each 65536-byte allocation is an order-4 physically contiguous request above
-PAGE_ALLOC_COSTLY_ORDER (3).
-
-Because plain GFP_KERNEL omits __GFP_RETRY_MAYFAIL, loading the AES-CCM or
-AES-GCM KUnit modules on a fragmented system can fail any of these four
-allocations.  Using alloc_guarded_buf() or a kvmalloc()-backed helper would
-avoid order-4 allocations.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206065847.4527=
-49-1-ebiggers@kernel.org?part=3D1
+-- 
+Thierry Reding <treding@nvidia.com>
