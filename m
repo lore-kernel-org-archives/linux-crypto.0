@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590263;
-	b=rLwQzZqhuhJnWK6OBrk2dzj4mOzPsR4zVj0ZR3RLNVPEdbAgeHn19dsULFFNVfSQov0f
-	 5b7Han6gPh8gOf+0I7LgTd/TVp6Nr3YpCtx1VTBSPuBojjtp9RTU/zwhOSRlvkilfBObj
-	 7LLbSvDr25CgfSzuxwjzkiWCSjieb2nc4OXgYjaiKlDQZyxAdo1e3p8GVP3JLOrz8f0mg
-	 rpRDszzv6OLfWAodOv+AjQaUDbumcx2MSp1BsGXzUiTcS84+WUQKaiQm3bPueoRmutu7D
-	 kbb5F2MM9Si/yxGkq7jjQhlUK4fvw7P1e0qdUz3JMdn5yyrTyxAXwWVgMP62twOe/FA==
+	t=1796590268;
+	b=Eb3vbE9BK6C8vgil6fH1O0vO/gqa3lqpAaAzG8aVzg5yK0RRJv/GRYTf0Pyn8LqYTKpt
+	 rXP97VuaC2Z8sO1qmf3+GQuAED0jXUUkitPmtGDJfjqZpOn5J1wX6FijARHbCHMi1mpEt
+	 57QOxtx4AC4Efwj2xr4ShWKUXOaLGaN5SLGwaXkxCGCR5MgFNxOJHLVM1rsxZDCSxkRtI
+	 znyhNbOOFd7jTR8m0yRIT3uMOjtlHeICi1rucUIUTHXFywNsCTBT62R5ZEFti+kxX6Xms
+	 LZbaSSVuoSCnNHzd3+Rq2SFb/ZZ6H4XYRJ7/H4PFFFgKN+nPlMTzCWXzji1OgbDkKog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590268;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FCcKVykfcwnnZabpqYD8sCSLQxbwXWjhqEi5SGjGznE=;
-	b=NxbyaUCld0ihFcd0fZj7bU3v1EEhpjQnce+n7nIOlimkl6Ao5qPdXsfI6i3qWBlS76Xt
-	 fffrBaU+es9pKccJjJMq3mePbxjobBBkD3OjQBuGW3LRtEwBmS7U0v0toaLxmM5UdoQ06
-	 p/kJVWHsRe5bm1HiWVoxAPc7cVHoYjQNCSUb0sNMkvt4ttq7Yj2fQbgERiO3d3Kmoq50B
-	 5lv6JyZIhAvp7NhIBhN38HP29+/YNwPNZcxGdev4oMwFSZzx67AFOyL4FSpljROgs+qwv
-	 UGqVcQLw4yHimzBfkSrRHeEf2gBUHu0c59YMCJP3P+8qlHBboFExo/wm1o0oyZqbCXA==
+	bh=xi6utOT3/1RphjkU+PJjIEg/iT1wr2DmZyrBuJIKHUc=;
+	b=K3WNtEXWVenCt5CLOIpUkCmct875QqiTAVsWOIB4EE1zDyUyAsfjIqLUij5S4i2rwXwW
+	 JQbsLmt117axVH+vCijp8pliqsIANriIdMBqlqRvPw1L+B8LGWBQTwM1lqyG1fNmYUTFt
+	 YfHlVSgLF17soxIoxpJb41gg9F9CcR4FlNxAdL6Xyuzt4DdKjIY3Lk2DY3Weu29cOME/U
+	 tUCA/wP0PoK3ERihsTvbVVnZUqUb9Xr9xoxreGLGOBJYekK7oCfyAd0oVHOvB/3DyfDQN
+	 kLYtsDm8IQeWymJUfJw03uUr6Dk0wLKMVQ7b+mkhIfA5U1DaQRH9s2gIpWev0na8UPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afzyTr0D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5XRg4Fy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E427606A31F
-	for <linux-crypto@vger.kernel.org>; Sun,  6 Dec 2026 20:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8602606A31F
+	for <linux-crypto@vger.kernel.org>; Sun,  6 Dec 2026 20:51:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afzyTr0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19FAC1F0093B;
-	Sun,  6 Dec 2026 20:51:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5XRg4Fy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDE71F0092B;
+	Sun,  6 Dec 2026 20:51:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796590263;
-	bh=FCcKVykfcwnnZabpqYD8sCSLQxbwXWjhqEi5SGjGznE=;
+	s=k20260515; t=1796590268;
+	bh=xi6utOT3/1RphjkU+PJjIEg/iT1wr2DmZyrBuJIKHUc=;
 	h=From:To:Cc:Subject:Date;
-	b=afzyTr0DIsBBDTaU/0Ya0ISwwCDRomFJLKtWfKWiCA5WKd68IkUf3KE6mrxTtsaio
-	 T+NtsM3WY6+OznNzx/qxlZVyrubGzn9vVn+HpbA2hxSI2B8v4F1KhWsGVFjNFVlIlp
-	 FhYeDYGJ4WpZj0XlFj9W9saiq0/iSnlOmZeICFgz2haR94RB4ruw5Ft8PkKQZZvqMQ
-	 nN7eKe5ql1p/g74hQbF3SRhjrALOqcCW8rjpoIjV2POMeDNLgWN5kaIiTfl4vldv6Q
-	 M1E97HOkQiBbB0CSDhe+PjtU9Qj6OEaaQe5OiKbU5nCPm9sF7KpW/etnyJIwBYrZwU
-	 9DzVpCYMUWY5w==
+	b=j5XRg4Fy+foyCIroaUu5hCqFn4JBvCDfFZK/D0qdRLqS4Ykx8bdugmz+Gf2UBqGMJ
+	 US80sx4mWxiTij4SZcdMFoYEq6+uQyXJaBhlpNNR7pi5FTWdslHoAKwK9srA2LSX0S
+	 RgmUTlsio+oewWPZEp4J8j2bcBuitIgnM1lI2sIx6cRn9zbM8PX8Wxa+VWhx3LG6CE
+	 FzFKJaqm4RlUNiZKCQqGHKIQjbHJPbCB8ee7r7Xxfy33gFJjvXjF0RRpua798nlIa+
+	 0UJwIKRk/2ff1NbXmF3KffMl2/pSf0YUauTmCFUJxmrxDLVoWawZrqogybIPqxx0TU
+	 du+WMu3bFgoZw==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
 	"Jason A . Donenfeld" <Jason@zx2c4.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH v2] lib/crypto: tests: Test some longer lengths in AEAD tests
-Date: Sun,  6 Dec 2026 12:50:25 -0800
-Message-ID: <20261206205025.171960-1-ebiggers@kernel.org>
+Subject: [PATCH v2] lib/crypto: tests: Test some longer lengths in skcipher tests
+Date: Sun,  6 Dec 2026 12:51:06 -0800
+Message-ID: <20261206205106.172225-1-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -60,13 +60,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Make test_aead_monte_carlo() test some en/decrypted and associated data
-lengths up to 65536 bytes.  Previously, it just tested en/decrypted data
-lengths up to 1024 bytes and associated data lengths up to 292 bytes.
+Make test_skcipher_monte_carlo() test some data lengths up to 65536
+bytes.  Previously, it just tested data lengths up to 1024 bytes.
 
 This is needed to properly test arch-optimized implementations that
-process data in a non-preemptible context which they yield occasionally,
-such as the x86 AES-GCM code.
+process data in a non-preemptible context which they yield occasionally.
 
 Switch to alloc_guarded_buf(), which uses vmalloc(), to avoid
 error-prone order-4 allocations.
@@ -76,109 +74,177 @@ Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 
 v2: avoided order-4 allocations.
 
- lib/crypto/tests/aead-test-template.h | 29 ++++++++++++++++++---------
- lib/crypto/tests/aes_ccm_kunit.c      |  6 +++---
- lib/crypto/tests/aes_gcm_kunit.c      |  6 +++---
- scripts/crypto/gen-aead-testvecs.py   | 20 ++++++++++++++++--
- 4 files changed, 43 insertions(+), 18 deletions(-)
+ lib/crypto/tests/aes_cbc_cts_kunit.c      |  6 +++---
+ lib/crypto/tests/aes_cbc_kunit.c          |  6 +++---
+ lib/crypto/tests/aes_ctr_kunit.c          |  6 +++---
+ lib/crypto/tests/aes_ecb_kunit.c          |  6 +++---
+ lib/crypto/tests/aes_xctr_kunit.c         |  6 +++---
+ lib/crypto/tests/aes_xts_kunit.c          |  6 +++---
+ lib/crypto/tests/skcipher-test-template.h | 26 ++++++++++++++---------
+ scripts/crypto/gen-skcipher-testvecs.py   | 18 +++++++++++++++-
+ 8 files changed, 51 insertions(+), 29 deletions(-)
 
-diff --git a/lib/crypto/tests/aead-test-template.h b/lib/crypto/tests/aead-test-template.h
-index 7689567c86f9b..3971ba0223c24 100644
---- a/lib/crypto/tests/aead-test-template.h
-+++ b/lib/crypto/tests/aead-test-template.h
-@@ -738,20 +738,28 @@ static void test_aead_inplace(struct kunit *test)
+diff --git a/lib/crypto/tests/aes_cbc_cts_kunit.c b/lib/crypto/tests/aes_cbc_cts_kunit.c
+index 2890515ded0f7..8e586c22f3b43 100644
+--- a/lib/crypto/tests/aes_cbc_cts_kunit.c
++++ b/lib/crypto/tests/aes_cbc_cts_kunit.c
+@@ -39,9 +39,9 @@ static const size_t aes_cbc_cts_valid_key_lens[] = { AES_KEYSIZE_128,
+ 
+ /* This value was generated by gen-skcipher-testvecs.py. */
+ static const u8 aes_cbc_cts_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
+-	0x9a, 0xc5, 0x99, 0xaf, 0x25, 0x2d, 0x56, 0x52, 0xd6, 0x50, 0x14,
+-	0x33, 0x61, 0x0b, 0xb6, 0x40, 0x5e, 0xc5, 0x9c, 0x8e, 0xfd, 0x6c,
+-	0xae, 0xa1, 0x1d, 0x47, 0x43, 0xd4, 0x19, 0x01, 0xc9, 0x6b,
++	0xca, 0x23, 0x11, 0xfa, 0x5a, 0x6a, 0xcd, 0x8d, 0x81, 0xbe, 0xe4,
++	0x6c, 0xb0, 0x7f, 0x32, 0x7a, 0x94, 0x7a, 0x30, 0x88, 0xbf, 0x43,
++	0x46, 0x91, 0x22, 0xac, 0x99, 0x52, 0xd8, 0x8b, 0x8c, 0xbe,
+ };
+ #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_cbc_cts_monte_carlo_checksum
+ 
+diff --git a/lib/crypto/tests/aes_cbc_kunit.c b/lib/crypto/tests/aes_cbc_kunit.c
+index 775a67b483593..4eed43e58a0fd 100644
+--- a/lib/crypto/tests/aes_cbc_kunit.c
++++ b/lib/crypto/tests/aes_cbc_kunit.c
+@@ -42,9 +42,9 @@ static const size_t aes_cbc_valid_key_lens[] = { AES_KEYSIZE_128,
+ 
+ /* This value was generated by gen-skcipher-testvecs.py. */
+ static const u8 aes_cbc_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
+-	0x87, 0xfd, 0xb4, 0x92, 0xde, 0x3e, 0x69, 0xac, 0xe2, 0x78, 0xdf,
+-	0x23, 0xbe, 0x6f, 0x2f, 0xcc, 0x32, 0x98, 0x10, 0x89, 0x63, 0x64,
+-	0x1c, 0xff, 0x76, 0xe5, 0x4f, 0x31, 0x90, 0xf3, 0x2c, 0x7a,
++	0xce, 0x8e, 0x34, 0x8f, 0x3e, 0x04, 0xd1, 0x40, 0x26, 0x43, 0xc7,
++	0xf4, 0x3b, 0xa2, 0x3b, 0x17, 0xfd, 0xd6, 0x45, 0x92, 0x4d, 0x8c,
++	0x2f, 0xc3, 0x25, 0xe8, 0x05, 0xcd, 0x38, 0xaa, 0xde, 0xb1,
+ };
+ #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_cbc_monte_carlo_checksum
+ 
+diff --git a/lib/crypto/tests/aes_ctr_kunit.c b/lib/crypto/tests/aes_ctr_kunit.c
+index 344fc9e9571db..8e62621698f73 100644
+--- a/lib/crypto/tests/aes_ctr_kunit.c
++++ b/lib/crypto/tests/aes_ctr_kunit.c
+@@ -37,9 +37,9 @@ static const size_t aes_ctr_valid_key_lens[] = { AES_KEYSIZE_128,
+ 
+ /* This value was generated by gen-skcipher-testvecs.py. */
+ static const u8 aes_ctr_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
+-	0x1e, 0x14, 0xcd, 0x03, 0x44, 0x7d, 0x85, 0xa3, 0x4b, 0xdc, 0x97,
+-	0xd4, 0xb8, 0x0d, 0x06, 0xd8, 0x53, 0x66, 0x75, 0xde, 0x62, 0xd5,
+-	0x4e, 0x01, 0xc8, 0xf0, 0x1b, 0xb6, 0xbd, 0xc6, 0xd8, 0x9e,
++	0x0e, 0xc1, 0xfb, 0xb4, 0x40, 0xf6, 0xfa, 0x54, 0x40, 0xd7, 0x50,
++	0x5f, 0xc5, 0xc3, 0x15, 0x0f, 0x69, 0x85, 0x8a, 0xc3, 0x61, 0x6d,
++	0xc7, 0xd3, 0xba, 0xd8, 0x11, 0x00, 0x8d, 0x67, 0xc0, 0xfc,
+ };
+ #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_ctr_monte_carlo_checksum
+ 
+diff --git a/lib/crypto/tests/aes_ecb_kunit.c b/lib/crypto/tests/aes_ecb_kunit.c
+index b73e2c7f725a4..a9e1194267a0c 100644
+--- a/lib/crypto/tests/aes_ecb_kunit.c
++++ b/lib/crypto/tests/aes_ecb_kunit.c
+@@ -42,9 +42,9 @@ static const size_t aes_ecb_valid_key_lens[] = { AES_KEYSIZE_128,
+ 
+ /* This value was generated by gen-skcipher-testvecs.py. */
+ static const u8 aes_ecb_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
+-	0xf7, 0x96, 0x84, 0x87, 0xc7, 0xcb, 0x57, 0xb5, 0xb3, 0x5a, 0xbe,
+-	0x57, 0xf6, 0x0e, 0x90, 0x3a, 0x8e, 0x64, 0xd8, 0x7f, 0xbc, 0x3e,
+-	0x8f, 0x6f, 0x57, 0x32, 0xc2, 0x56, 0x73, 0x44, 0xf1, 0x9a,
++	0xb7, 0x08, 0x5a, 0x02, 0x46, 0x4c, 0x97, 0x36, 0x06, 0x61, 0x0f,
++	0x88, 0x1e, 0x0b, 0x74, 0xe9, 0x49, 0x29, 0x0b, 0x97, 0x5b, 0x4e,
++	0xe6, 0x8e, 0xf2, 0x49, 0x57, 0x0e, 0xad, 0x47, 0xea, 0x13,
+ };
+ #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_ecb_monte_carlo_checksum
+ 
+diff --git a/lib/crypto/tests/aes_xctr_kunit.c b/lib/crypto/tests/aes_xctr_kunit.c
+index 86fe4356cb66e..20056d192d5ce 100644
+--- a/lib/crypto/tests/aes_xctr_kunit.c
++++ b/lib/crypto/tests/aes_xctr_kunit.c
+@@ -48,9 +48,9 @@ static const size_t aes_xctr_valid_key_lens[] = { AES_KEYSIZE_128,
+ 
+ /* This value was generated by gen-skcipher-testvecs.py. */
+ static const u8 aes_xctr_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
+-	0x40, 0xc0, 0x13, 0x02, 0xc6, 0x12, 0x5c, 0x86, 0xce, 0x85, 0x9d,
+-	0xcb, 0x8f, 0x9b, 0xda, 0x17, 0x6f, 0x15, 0x73, 0x71, 0x0f, 0x6c,
+-	0x68, 0x41, 0xb5, 0x7d, 0x29, 0xe9, 0xb1, 0xb5, 0xa4, 0xb5,
++	0xb8, 0xea, 0x04, 0xc7, 0xbc, 0xf2, 0x45, 0x35, 0x23, 0x69, 0x3a,
++	0x45, 0xec, 0xca, 0xe3, 0x3e, 0xcc, 0xd1, 0x3d, 0xb0, 0x6d, 0xc9,
++	0x2f, 0xe6, 0x80, 0xf1, 0xe5, 0x07, 0x96, 0xa9, 0x97, 0xa2,
+ };
+ #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_xctr_monte_carlo_checksum
+ 
+diff --git a/lib/crypto/tests/aes_xts_kunit.c b/lib/crypto/tests/aes_xts_kunit.c
+index b45741567d2f6..3c699950604ab 100644
+--- a/lib/crypto/tests/aes_xts_kunit.c
++++ b/lib/crypto/tests/aes_xts_kunit.c
+@@ -41,9 +41,9 @@ static const size_t aes_xts_valid_key_lens[] = { 2 * AES_KEYSIZE_128,
+ 
+ /* This value was generated by gen-skcipher-testvecs.py. */
+ static const u8 aes_xts_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
+-	0x24, 0x93, 0x8f, 0x89, 0x72, 0x6f, 0xfb, 0x59, 0x4a, 0xea, 0x32,
+-	0x74, 0x15, 0x6a, 0x8f, 0x9a, 0xba, 0xde, 0x9e, 0xc3, 0x5c, 0x58,
+-	0x98, 0xa9, 0xb6, 0x9f, 0xeb, 0xe5, 0xfb, 0x3a, 0xf0, 0x87,
++	0x42, 0x47, 0xac, 0xd1, 0x0c, 0x0d, 0x0b, 0x14, 0x8e, 0xcb, 0x04,
++	0x9b, 0x74, 0xc6, 0xee, 0xe1, 0xff, 0xe4, 0x86, 0xed, 0x38, 0x93,
++	0xba, 0xde, 0x61, 0x58, 0x83, 0x34, 0xb5, 0xe2, 0x4d, 0x84,
+ };
+ #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_xts_monte_carlo_checksum
+ 
+diff --git a/lib/crypto/tests/skcipher-test-template.h b/lib/crypto/tests/skcipher-test-template.h
+index e68be28b003b9..6053bc407c001 100644
+--- a/lib/crypto/tests/skcipher-test-template.h
++++ b/lib/crypto/tests/skcipher-test-template.h
+@@ -394,21 +394,26 @@ static void test_skcipher_all_key_lens(struct kunit *test)
  
  /*
-  * Monte-Carlo test for AEAD algorithms.  This deterministically generates
-- * random AEAD inputs, encrypts them, verifies decryption, and computes and
-- * verifies the checksum of all computed (ciphertext, tag) pairs.
-+ * random AEAD inputs for every en/decrypted data length up to 1024 bytes and
-+ * every associated data length up to 292 bytes as well as some longer lengths
-+ * up to 64 KiB for both, encrypts them, verifies decryption, and computes and
-+ * verifies the checksum of all computed (ciphertext, tag) pairs.  The expected
-+ * checksum was computed using an independent implementation of the algorithm
-+ * (see scripts/crypto/gen-aead-testvecs.py).
+  * Monte-Carlo test.  This deterministically generates random inputs for every
+- * valid data length up to 1024 bytes, encrypts them, verifies decryption, and
+- * computes and verifies the checksum of all the computed ciphertexts.  The
+- * expected checksum was computed using an independent implementation of the
+- * algorithm (see scripts/crypto/gen-skcipher-testvecs.py), so this test
+- * provides known-answer test coverage for many inputs at once.
++ * valid data length up to 1024 bytes as well as some longer lengths up to 64
++ * KiB, encrypts them, verifies decryption, and computes and verifies the
++ * checksum of all the computed ciphertexts.  The expected checksum was computed
++ * using an independent implementation of the algorithm (see
++ * scripts/crypto/gen-skcipher-testvecs.py), so this test provides known-answer
++ * test coverage for many inputs at once.
   */
- static void test_aead_monte_carlo(struct kunit *test)
+ static void test_skcipher_monte_carlo(struct kunit *test)
  {
 -	const size_t max_data_len = 1024;
--	const size_t max_ad_len = 293;
 +	static const size_t extra_lens[] = {
 +		4096,  4111,  8192,  16384, 16400, 32752, 32767,
 +		32768, 32769, 32784, 49152, 65520, 65535, 65536,
 +	};
 +	const size_t max_data_len = 65536;
-+	const size_t max_ad_len = 65536;
- 	u8 raw_key[AEAD_MAX_KEY_LEN];
- 	u8 nonce[AEAD_MAX_NONCE_LEN];
- 	u8 tag[AEAD_MAX_TAG_LEN];
+ 	u8 raw_key[SKCIPHER_MAX_KEY_LEN];
+ 	u8 orig_iv[SKCIPHER_IV_BUF_SIZE];
+ 	u8 iv[SKCIPHER_IV_BUF_SIZE];
 -	u8 *pt = alloc_buf(test, max_data_len);
 -	u8 *ct = alloc_buf(test, max_data_len);
 -	u8 *decrypted = alloc_buf(test, max_data_len);
--	u8 *ad = alloc_buf(test, max_ad_len);
 +	u8 *pt = alloc_guarded_buf(test, max_data_len);
 +	u8 *ct = alloc_guarded_buf(test, max_data_len);
 +	u8 *decrypted = alloc_guarded_buf(test, max_data_len);
-+	u8 *ad = alloc_guarded_buf(test, max_ad_len);
- 	struct AEAD_KEY *key = alloc_buf(test, sizeof(*key));
+ 	struct SKCIPHER_KEY *key = alloc_buf(test, sizeof(*key));
  	struct blake2s_ctx checksum_ctx;
  	u8 actual_checksum[BLAKE2S_HASH_SIZE];
-@@ -759,8 +767,9 @@ static void test_aead_monte_carlo(struct kunit *test)
+@@ -428,7 +433,8 @@ static void test_skcipher_monte_carlo(struct kunit *test)
  
  	blake2s_init(&checksum_ctx, BLAKE2S_HASH_SIZE);
  
 -	for (size_t data_len = 0; data_len <= max_data_len; data_len++) {
--		size_t ad_len = data_len % max_ad_len;
 +	for (size_t i = 0; i < 1025 + ARRAY_SIZE(extra_lens); i++) {
 +		size_t data_len = i <= 1024 ? i : extra_lens[i - 1025];
-+		size_t ad_len = data_len <= 1024 ? data_len % 293 : data_len;
- 		size_t key_len =
- 			AEAD_VALID_KEY_LENS[data_len %
- 					    ARRAY_SIZE(AEAD_VALID_KEY_LENS)];
-diff --git a/lib/crypto/tests/aes_ccm_kunit.c b/lib/crypto/tests/aes_ccm_kunit.c
-index e8f2b34460173..497c95d051d31 100644
---- a/lib/crypto/tests/aes_ccm_kunit.c
-+++ b/lib/crypto/tests/aes_ccm_kunit.c
-@@ -251,9 +251,9 @@ static const size_t aes_ccm_valid_tag_lens[] = { 4, 6, 8, 10, 12, 14, 16 };
+ 		size_t key_len;
  
- /* This value was generated by gen-aead-testvecs.py. */
- static const u8 aes_ccm_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x70, 0x1c, 0xde, 0xa4, 0xe2, 0x03, 0x50, 0xb2, 0xf5, 0x9e, 0x61,
--	0x66, 0xe4, 0xe5, 0x13, 0x1a, 0x00, 0x95, 0x34, 0x03, 0xb7, 0x61,
--	0x2c, 0xdb, 0xc3, 0x15, 0x36, 0x84, 0x93, 0x7f, 0xb4, 0x5b,
-+	0x71, 0xed, 0x72, 0xa2, 0x5a, 0xdf, 0xd3, 0xe6, 0x79, 0x17, 0x82,
-+	0xf7, 0x83, 0x97, 0x22, 0x4a, 0xe2, 0x11, 0xf9, 0xff, 0x9c, 0x0a,
-+	0x56, 0xc2, 0x8e, 0x12, 0xfb, 0x41, 0xbc, 0xff, 0xe1, 0x53,
- };
- #define AEAD_MONTE_CARLO_CHECKSUM aes_ccm_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/aes_gcm_kunit.c b/lib/crypto/tests/aes_gcm_kunit.c
-index 6959d86b316a7..6e73327833d9a 100644
---- a/lib/crypto/tests/aes_gcm_kunit.c
-+++ b/lib/crypto/tests/aes_gcm_kunit.c
-@@ -448,9 +448,9 @@ static const size_t aes_gcm_valid_tag_lens[] = { 4, 8, 12, 13, 14, 15, 16 };
- 
- /* This value was generated by gen-aead-testvecs.py. */
- static const u8 aes_gcm_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x6d, 0xd0, 0x6e, 0x6b, 0xde, 0x3e, 0x92, 0x9f, 0xae, 0x1f, 0xf1,
--	0x84, 0x99, 0x5a, 0x9e, 0x7b, 0xfe, 0x20, 0x9e, 0x22, 0x7c, 0x5f,
--	0x15, 0xb3, 0x59, 0x89, 0xd0, 0xb7, 0x74, 0x5d, 0xd2, 0xa5,
-+	0x03, 0xd7, 0xff, 0xd2, 0x7d, 0x77, 0x15, 0xdc, 0x4a, 0x72, 0x85,
-+	0xbf, 0x03, 0x42, 0xa9, 0x06, 0x63, 0x98, 0x76, 0x52, 0xf1, 0x03,
-+	0x92, 0x8f, 0x09, 0xf5, 0xd4, 0x01, 0xdd, 0x72, 0x66, 0x73,
- };
- #define AEAD_MONTE_CARLO_CHECKSUM aes_gcm_monte_carlo_checksum
- 
-diff --git a/scripts/crypto/gen-aead-testvecs.py b/scripts/crypto/gen-aead-testvecs.py
-index d77d646f75b54..73728fb21feaa 100755
---- a/scripts/crypto/gen-aead-testvecs.py
-+++ b/scripts/crypto/gen-aead-testvecs.py
-@@ -28,8 +28,24 @@ def rand_bytes(length):
- # pairs concatenated to each other; and print the checksum as a C struct.
+ 		if (!skcipher_is_data_len_valid(data_len))
+diff --git a/scripts/crypto/gen-skcipher-testvecs.py b/scripts/crypto/gen-skcipher-testvecs.py
+index 8e2d8c6be59b3..e97a51183de22 100755
+--- a/scripts/crypto/gen-skcipher-testvecs.py
++++ b/scripts/crypto/gen-skcipher-testvecs.py
+@@ -141,7 +141,23 @@ MODES = {
  def gen_monte_carlo_checksum(alg):
+     encrypt, key_lens, iv_size, min_data_len, data_len_align = MODES[alg]
      blake2s = hashlib.blake2s()
 -    for data_len in range(1025):
--        ad_len = data_len % 293
 +    extra_lens = [
 +        4096,
 +        4111,
@@ -196,10 +262,9 @@ index d77d646f75b54..73728fb21feaa 100755
 +        65536,
 +    ]
 +    for data_len in list(range(1025)) + extra_lens:
-+        ad_len = data_len % 293 if data_len <= 1024 else data_len
-         pt = rand_bytes(data_len)
-         ad = rand_bytes(ad_len)
-         if alg == "aes-ccm":
+         if data_len < min_data_len or data_len % data_len_align != 0:
+             continue
+         rng = Rng(data_len)
 
 base-commit: 84a878a7122a3d341e8ec2675cf9ad2d65217c6e
 -- 
