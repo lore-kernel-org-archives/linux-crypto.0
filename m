@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796590268;
-	b=Eb3vbE9BK6C8vgil6fH1O0vO/gqa3lqpAaAzG8aVzg5yK0RRJv/GRYTf0Pyn8LqYTKpt
-	 rXP97VuaC2Z8sO1qmf3+GQuAED0jXUUkitPmtGDJfjqZpOn5J1wX6FijARHbCHMi1mpEt
-	 57QOxtx4AC4Efwj2xr4ShWKUXOaLGaN5SLGwaXkxCGCR5MgFNxOJHLVM1rsxZDCSxkRtI
-	 znyhNbOOFd7jTR8m0yRIT3uMOjtlHeICi1rucUIUTHXFywNsCTBT62R5ZEFti+kxX6Xms
-	 LZbaSSVuoSCnNHzd3+Rq2SFb/ZZ6H4XYRJ7/H4PFFFgKN+nPlMTzCWXzji1OgbDkKog==
+	t=1796590275;
+	b=2PFCgWYK1MtgR0PSHzwEFHBV0sRYAQZcPmLYX3O6hZouoTNWravReFgohw1qJTdtChKS
+	 3fzXLRNP3TAMM6Ua/fkEucEJDOPqQ03wPPBggNzT+Jn4huBIrxLhqixjZCMzDuyb1TA3E
+	 pRGsZ6X0QQKjerRC3hjW3Xd7fIsqOM/XOHUIg8nMFGppRGkiUMyYRfhDviWl+RvgQ0h+h
+	 nVxmeXacOMM1ej+epCAJovgpdevEB+HFLCtdHRhlfiFN9gjpJWLpUbtRXSZIX7mFsfcwB
+	 iFyU+wnf+6Iv09XXMU+ms5p+/08CRE1gokt7p15uUmKDQ4AMCsT1SRVVkfe0S8efUOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796590268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796590275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xi6utOT3/1RphjkU+PJjIEg/iT1wr2DmZyrBuJIKHUc=;
-	b=K3WNtEXWVenCt5CLOIpUkCmct875QqiTAVsWOIB4EE1zDyUyAsfjIqLUij5S4i2rwXwW
-	 JQbsLmt117axVH+vCijp8pliqsIANriIdMBqlqRvPw1L+B8LGWBQTwM1lqyG1fNmYUTFt
-	 YfHlVSgLF17soxIoxpJb41gg9F9CcR4FlNxAdL6Xyuzt4DdKjIY3Lk2DY3Weu29cOME/U
-	 tUCA/wP0PoK3ERihsTvbVVnZUqUb9Xr9xoxreGLGOBJYekK7oCfyAd0oVHOvB/3DyfDQN
-	 kLYtsDm8IQeWymJUfJw03uUr6Dk0wLKMVQ7b+mkhIfA5U1DaQRH9s2gIpWev0na8UPw==
+	bh=DuEFBZp4c7Q7EPXu3qfYV8V/2aGX+9mnoAAkc2JgxIs=;
+	b=Apj9Aqvat4a9OZ/qhiBfucWJ1BzsuSxrOavwyS4X5FXnD/FcMOg0uy7ppAzw3hYeSFRs
+	 /JIODuXYdGbiVn0C7Tie0zdjoM8nBbzw8/gJkwh66NL7qb4DEj50TgX+OiZ1InuqhHGhb
+	 t3EqIXqgkwywyzKN7z7tUMGKzUodMRKdG1G4vLCkc2PK8dKjDHEaJl5hnEH72gmb0ivUs
+	 KPg2CWUWDolMlTMhRqR/KhfXTaGSQX60vqrqE5eeSWshb7EJ8jNFECKoy2s3L7v1yO3qJ
+	 W6c7rZglkd3F2MJs5++XD5YszXp8IikUIIl6OZt6Z7NqtNvnNXQpktQI5RH1ODUgyhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5XRg4Fy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9GCGm4g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8602606A31F
-	for <linux-crypto@vger.kernel.org>; Sun,  6 Dec 2026 20:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC7C606A31F
+	for <linux-crypto@vger.kernel.org>; Sun,  6 Dec 2026 20:51:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5XRg4Fy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDE71F0092B;
-	Sun,  6 Dec 2026 20:51:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9GCGm4g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8C61F0093B;
+	Sun,  6 Dec 2026 20:51:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796590268;
-	bh=xi6utOT3/1RphjkU+PJjIEg/iT1wr2DmZyrBuJIKHUc=;
+	s=k20260515; t=1796590275;
+	bh=DuEFBZp4c7Q7EPXu3qfYV8V/2aGX+9mnoAAkc2JgxIs=;
 	h=From:To:Cc:Subject:Date;
-	b=j5XRg4Fy+foyCIroaUu5hCqFn4JBvCDfFZK/D0qdRLqS4Ykx8bdugmz+Gf2UBqGMJ
-	 US80sx4mWxiTij4SZcdMFoYEq6+uQyXJaBhlpNNR7pi5FTWdslHoAKwK9srA2LSX0S
-	 RgmUTlsio+oewWPZEp4J8j2bcBuitIgnM1lI2sIx6cRn9zbM8PX8Wxa+VWhx3LG6CE
-	 FzFKJaqm4RlUNiZKCQqGHKIQjbHJPbCB8ee7r7Xxfy33gFJjvXjF0RRpua798nlIa+
-	 0UJwIKRk/2ff1NbXmF3KffMl2/pSf0YUauTmCFUJxmrxDLVoWawZrqogybIPqxx0TU
-	 du+WMu3bFgoZw==
+	b=T9GCGm4gUgNXvP8f+CrqmG52YUFI1cgDwxeP+RhwRHVj7hfhLhOp+CjKZi+QWmnX9
+	 vVoNY2qparkddMqToqyNvvVIMnOTRDTygBwyh4HrsKwHMF4nxyk5UcLz37fK18tVKT
+	 qUXLJGhHWv8Nc/9rOMHXq5nfIHir21X6BN1cO7dDQLWVs/JoXSyiObS8VjhICf0OsJ
+	 6Sh2mjIdW1mVGP+05VZFH8LMPzRwwIp6+H0Vr23V6h4Si8copFVOgjg/1q8STZ5uMy
+	 ZTqZ4kGxXBo+QBjQjvuFDDPjyrf8mEMzzrqV487HylKJo3M7rjUJYh9uHC7Ms4m9l3
+	 V8KYlT2uZOVRQ==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
 	"Jason A . Donenfeld" <Jason@zx2c4.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH v2] lib/crypto: tests: Test some longer lengths in skcipher tests
-Date: Sun,  6 Dec 2026 12:51:06 -0800
-Message-ID: <20261206205106.172225-1-ebiggers@kernel.org>
+Subject: [PATCH] lib/crypto: tests: Add KUnit test suite for ARC4
+Date: Sun,  6 Dec 2026 12:51:11 -0800
+Message-ID: <20261206205111.172248-1-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc0.2.g460126620f
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -60,211 +60,350 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Make test_skcipher_monte_carlo() test some data lengths up to 65536
-bytes.  Previously, it just tested data lengths up to 1024 bytes.
+Add a KUnit test suite for the ARC4 library code.
 
-This is needed to properly test arch-optimized implementations that
-process data in a non-preemptible context which they yield occasionally.
-
-Switch to alloc_guarded_buf(), which uses vmalloc(), to avoid
-error-prone order-4 allocations.
+Previously, the ARC4 library code was tested only indirectly via
+testmgr.c via "ecb(arc4)".  However, "ecb(arc4)" is being removed.
+Adding a KUnit test suite, which we should have had anyway, ensures that
+the ARC4 library code remains tested.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
+ lib/crypto/.kunitconfig       |   1 +
+ lib/crypto/tests/Kconfig      |   9 ++
+ lib/crypto/tests/Makefile     |   1 +
+ lib/crypto/tests/arc4_kunit.c | 271 ++++++++++++++++++++++++++++++++++
+ 4 files changed, 282 insertions(+)
+ create mode 100644 lib/crypto/tests/arc4_kunit.c
 
-v2: avoided order-4 allocations.
-
- lib/crypto/tests/aes_cbc_cts_kunit.c      |  6 +++---
- lib/crypto/tests/aes_cbc_kunit.c          |  6 +++---
- lib/crypto/tests/aes_ctr_kunit.c          |  6 +++---
- lib/crypto/tests/aes_ecb_kunit.c          |  6 +++---
- lib/crypto/tests/aes_xctr_kunit.c         |  6 +++---
- lib/crypto/tests/aes_xts_kunit.c          |  6 +++---
- lib/crypto/tests/skcipher-test-template.h | 26 ++++++++++++++---------
- scripts/crypto/gen-skcipher-testvecs.py   | 18 +++++++++++++++-
- 8 files changed, 51 insertions(+), 29 deletions(-)
-
-diff --git a/lib/crypto/tests/aes_cbc_cts_kunit.c b/lib/crypto/tests/aes_cbc_cts_kunit.c
-index 2890515ded0f7..8e586c22f3b43 100644
---- a/lib/crypto/tests/aes_cbc_cts_kunit.c
-+++ b/lib/crypto/tests/aes_cbc_cts_kunit.c
-@@ -39,9 +39,9 @@ static const size_t aes_cbc_cts_valid_key_lens[] = { AES_KEYSIZE_128,
+diff --git a/lib/crypto/.kunitconfig b/lib/crypto/.kunitconfig
+index 1be91698a6545..8ae7c02bf74fe 100644
+--- a/lib/crypto/.kunitconfig
++++ b/lib/crypto/.kunitconfig
+@@ -9,6 +9,7 @@ CONFIG_CRYPTO_LIB_AES_CTR_KUNIT_TEST=y
+ CONFIG_CRYPTO_LIB_AES_ECB_KUNIT_TEST=y
+ CONFIG_CRYPTO_LIB_AES_GCM_KUNIT_TEST=y
+ CONFIG_CRYPTO_LIB_AES_XTS_KUNIT_TEST=y
++CONFIG_CRYPTO_LIB_ARC4_KUNIT_TEST=y
+ CONFIG_CRYPTO_LIB_BLAKE2B_KUNIT_TEST=y
+ CONFIG_CRYPTO_LIB_BLAKE2S_KUNIT_TEST=y
+ CONFIG_CRYPTO_LIB_CHACHA_KUNIT_TEST=y
+diff --git a/lib/crypto/tests/Kconfig b/lib/crypto/tests/Kconfig
+index 98fcf053e937c..0966f758be239 100644
+--- a/lib/crypto/tests/Kconfig
++++ b/lib/crypto/tests/Kconfig
+@@ -63,6 +63,14 @@ config CRYPTO_LIB_AES_XTS_KUNIT_TEST
+ 	help
+ 	  KUnit tests for the AES-XTS encryption mode.
  
- /* This value was generated by gen-skcipher-testvecs.py. */
- static const u8 aes_cbc_cts_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x9a, 0xc5, 0x99, 0xaf, 0x25, 0x2d, 0x56, 0x52, 0xd6, 0x50, 0x14,
--	0x33, 0x61, 0x0b, 0xb6, 0x40, 0x5e, 0xc5, 0x9c, 0x8e, 0xfd, 0x6c,
--	0xae, 0xa1, 0x1d, 0x47, 0x43, 0xd4, 0x19, 0x01, 0xc9, 0x6b,
-+	0xca, 0x23, 0x11, 0xfa, 0x5a, 0x6a, 0xcd, 0x8d, 0x81, 0xbe, 0xe4,
-+	0x6c, 0xb0, 0x7f, 0x32, 0x7a, 0x94, 0x7a, 0x30, 0x88, 0xbf, 0x43,
-+	0x46, 0x91, 0x22, 0xac, 0x99, 0x52, 0xd8, 0x8b, 0x8c, 0xbe,
- };
- #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_cbc_cts_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/aes_cbc_kunit.c b/lib/crypto/tests/aes_cbc_kunit.c
-index 775a67b483593..4eed43e58a0fd 100644
---- a/lib/crypto/tests/aes_cbc_kunit.c
-+++ b/lib/crypto/tests/aes_cbc_kunit.c
-@@ -42,9 +42,9 @@ static const size_t aes_cbc_valid_key_lens[] = { AES_KEYSIZE_128,
- 
- /* This value was generated by gen-skcipher-testvecs.py. */
- static const u8 aes_cbc_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x87, 0xfd, 0xb4, 0x92, 0xde, 0x3e, 0x69, 0xac, 0xe2, 0x78, 0xdf,
--	0x23, 0xbe, 0x6f, 0x2f, 0xcc, 0x32, 0x98, 0x10, 0x89, 0x63, 0x64,
--	0x1c, 0xff, 0x76, 0xe5, 0x4f, 0x31, 0x90, 0xf3, 0x2c, 0x7a,
-+	0xce, 0x8e, 0x34, 0x8f, 0x3e, 0x04, 0xd1, 0x40, 0x26, 0x43, 0xc7,
-+	0xf4, 0x3b, 0xa2, 0x3b, 0x17, 0xfd, 0xd6, 0x45, 0x92, 0x4d, 0x8c,
-+	0x2f, 0xc3, 0x25, 0xe8, 0x05, 0xcd, 0x38, 0xaa, 0xde, 0xb1,
- };
- #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_cbc_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/aes_ctr_kunit.c b/lib/crypto/tests/aes_ctr_kunit.c
-index 344fc9e9571db..8e62621698f73 100644
---- a/lib/crypto/tests/aes_ctr_kunit.c
-+++ b/lib/crypto/tests/aes_ctr_kunit.c
-@@ -37,9 +37,9 @@ static const size_t aes_ctr_valid_key_lens[] = { AES_KEYSIZE_128,
- 
- /* This value was generated by gen-skcipher-testvecs.py. */
- static const u8 aes_ctr_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x1e, 0x14, 0xcd, 0x03, 0x44, 0x7d, 0x85, 0xa3, 0x4b, 0xdc, 0x97,
--	0xd4, 0xb8, 0x0d, 0x06, 0xd8, 0x53, 0x66, 0x75, 0xde, 0x62, 0xd5,
--	0x4e, 0x01, 0xc8, 0xf0, 0x1b, 0xb6, 0xbd, 0xc6, 0xd8, 0x9e,
-+	0x0e, 0xc1, 0xfb, 0xb4, 0x40, 0xf6, 0xfa, 0x54, 0x40, 0xd7, 0x50,
-+	0x5f, 0xc5, 0xc3, 0x15, 0x0f, 0x69, 0x85, 0x8a, 0xc3, 0x61, 0x6d,
-+	0xc7, 0xd3, 0xba, 0xd8, 0x11, 0x00, 0x8d, 0x67, 0xc0, 0xfc,
- };
- #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_ctr_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/aes_ecb_kunit.c b/lib/crypto/tests/aes_ecb_kunit.c
-index b73e2c7f725a4..a9e1194267a0c 100644
---- a/lib/crypto/tests/aes_ecb_kunit.c
-+++ b/lib/crypto/tests/aes_ecb_kunit.c
-@@ -42,9 +42,9 @@ static const size_t aes_ecb_valid_key_lens[] = { AES_KEYSIZE_128,
- 
- /* This value was generated by gen-skcipher-testvecs.py. */
- static const u8 aes_ecb_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0xf7, 0x96, 0x84, 0x87, 0xc7, 0xcb, 0x57, 0xb5, 0xb3, 0x5a, 0xbe,
--	0x57, 0xf6, 0x0e, 0x90, 0x3a, 0x8e, 0x64, 0xd8, 0x7f, 0xbc, 0x3e,
--	0x8f, 0x6f, 0x57, 0x32, 0xc2, 0x56, 0x73, 0x44, 0xf1, 0x9a,
-+	0xb7, 0x08, 0x5a, 0x02, 0x46, 0x4c, 0x97, 0x36, 0x06, 0x61, 0x0f,
-+	0x88, 0x1e, 0x0b, 0x74, 0xe9, 0x49, 0x29, 0x0b, 0x97, 0x5b, 0x4e,
-+	0xe6, 0x8e, 0xf2, 0x49, 0x57, 0x0e, 0xad, 0x47, 0xea, 0x13,
- };
- #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_ecb_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/aes_xctr_kunit.c b/lib/crypto/tests/aes_xctr_kunit.c
-index 86fe4356cb66e..20056d192d5ce 100644
---- a/lib/crypto/tests/aes_xctr_kunit.c
-+++ b/lib/crypto/tests/aes_xctr_kunit.c
-@@ -48,9 +48,9 @@ static const size_t aes_xctr_valid_key_lens[] = { AES_KEYSIZE_128,
- 
- /* This value was generated by gen-skcipher-testvecs.py. */
- static const u8 aes_xctr_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x40, 0xc0, 0x13, 0x02, 0xc6, 0x12, 0x5c, 0x86, 0xce, 0x85, 0x9d,
--	0xcb, 0x8f, 0x9b, 0xda, 0x17, 0x6f, 0x15, 0x73, 0x71, 0x0f, 0x6c,
--	0x68, 0x41, 0xb5, 0x7d, 0x29, 0xe9, 0xb1, 0xb5, 0xa4, 0xb5,
-+	0xb8, 0xea, 0x04, 0xc7, 0xbc, 0xf2, 0x45, 0x35, 0x23, 0x69, 0x3a,
-+	0x45, 0xec, 0xca, 0xe3, 0x3e, 0xcc, 0xd1, 0x3d, 0xb0, 0x6d, 0xc9,
-+	0x2f, 0xe6, 0x80, 0xf1, 0xe5, 0x07, 0x96, 0xa9, 0x97, 0xa2,
- };
- #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_xctr_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/aes_xts_kunit.c b/lib/crypto/tests/aes_xts_kunit.c
-index b45741567d2f6..3c699950604ab 100644
---- a/lib/crypto/tests/aes_xts_kunit.c
-+++ b/lib/crypto/tests/aes_xts_kunit.c
-@@ -41,9 +41,9 @@ static const size_t aes_xts_valid_key_lens[] = { 2 * AES_KEYSIZE_128,
- 
- /* This value was generated by gen-skcipher-testvecs.py. */
- static const u8 aes_xts_monte_carlo_checksum[BLAKE2S_HASH_SIZE] = {
--	0x24, 0x93, 0x8f, 0x89, 0x72, 0x6f, 0xfb, 0x59, 0x4a, 0xea, 0x32,
--	0x74, 0x15, 0x6a, 0x8f, 0x9a, 0xba, 0xde, 0x9e, 0xc3, 0x5c, 0x58,
--	0x98, 0xa9, 0xb6, 0x9f, 0xeb, 0xe5, 0xfb, 0x3a, 0xf0, 0x87,
-+	0x42, 0x47, 0xac, 0xd1, 0x0c, 0x0d, 0x0b, 0x14, 0x8e, 0xcb, 0x04,
-+	0x9b, 0x74, 0xc6, 0xee, 0xe1, 0xff, 0xe4, 0x86, 0xed, 0x38, 0x93,
-+	0xba, 0xde, 0x61, 0x58, 0x83, 0x34, 0xb5, 0xe2, 0x4d, 0x84,
- };
- #define SKCIPHER_MONTE_CARLO_CHECKSUM aes_xts_monte_carlo_checksum
- 
-diff --git a/lib/crypto/tests/skcipher-test-template.h b/lib/crypto/tests/skcipher-test-template.h
-index e68be28b003b9..6053bc407c001 100644
---- a/lib/crypto/tests/skcipher-test-template.h
-+++ b/lib/crypto/tests/skcipher-test-template.h
-@@ -394,21 +394,26 @@ static void test_skcipher_all_key_lens(struct kunit *test)
- 
- /*
-  * Monte-Carlo test.  This deterministically generates random inputs for every
-- * valid data length up to 1024 bytes, encrypts them, verifies decryption, and
-- * computes and verifies the checksum of all the computed ciphertexts.  The
-- * expected checksum was computed using an independent implementation of the
-- * algorithm (see scripts/crypto/gen-skcipher-testvecs.py), so this test
-- * provides known-answer test coverage for many inputs at once.
-+ * valid data length up to 1024 bytes as well as some longer lengths up to 64
-+ * KiB, encrypts them, verifies decryption, and computes and verifies the
-+ * checksum of all the computed ciphertexts.  The expected checksum was computed
-+ * using an independent implementation of the algorithm (see
-+ * scripts/crypto/gen-skcipher-testvecs.py), so this test provides known-answer
-+ * test coverage for many inputs at once.
-  */
- static void test_skcipher_monte_carlo(struct kunit *test)
- {
--	const size_t max_data_len = 1024;
-+	static const size_t extra_lens[] = {
-+		4096,  4111,  8192,  16384, 16400, 32752, 32767,
-+		32768, 32769, 32784, 49152, 65520, 65535, 65536,
++config CRYPTO_LIB_ARC4_KUNIT_TEST
++	tristate "KUnit tests for ARC4" if !KUNIT_ALL_TESTS
++	depends on KUNIT && CRYPTO_LIB_ARC4
++	default KUNIT_ALL_TESTS
++	select CRYPTO_LIB_BENCHMARK_VISIBLE
++	help
++	  KUnit tests for the ARC4 stream cipher.
++
+ config CRYPTO_LIB_BLAKE2B_KUNIT_TEST
+ 	tristate "KUnit tests for BLAKE2b" if !KUNIT_ALL_TESTS
+ 	depends on KUNIT && CRYPTO_LIB_BLAKE2B
+@@ -222,6 +230,7 @@ config CRYPTO_LIB_ENABLE_ALL_FOR_KUNIT
+ 	select CRYPTO_LIB_AES_ECB
+ 	select CRYPTO_LIB_AES_GCM
+ 	select CRYPTO_LIB_AES_XTS
++	select CRYPTO_LIB_ARC4
+ 	select CRYPTO_LIB_BLAKE2B
+ 	select CRYPTO_LIB_CHACHA20POLY1305
+ 	select CRYPTO_LIB_CURVE25519
+diff --git a/lib/crypto/tests/Makefile b/lib/crypto/tests/Makefile
+index 048ceb1d595db..d6151e958ccf5 100644
+--- a/lib/crypto/tests/Makefile
++++ b/lib/crypto/tests/Makefile
+@@ -7,6 +7,7 @@ obj-$(CONFIG_CRYPTO_LIB_AES_CTR_KUNIT_TEST) += aes_ctr_kunit.o aes_xctr_kunit.o
+ obj-$(CONFIG_CRYPTO_LIB_AES_ECB_KUNIT_TEST) += aes_ecb_kunit.o
+ obj-$(CONFIG_CRYPTO_LIB_AES_GCM_KUNIT_TEST) += aes_gcm_kunit.o
+ obj-$(CONFIG_CRYPTO_LIB_AES_XTS_KUNIT_TEST) += aes_xts_kunit.o
++obj-$(CONFIG_CRYPTO_LIB_ARC4_KUNIT_TEST) += arc4_kunit.o
+ obj-$(CONFIG_CRYPTO_LIB_BLAKE2B_KUNIT_TEST) += blake2b_kunit.o
+ obj-$(CONFIG_CRYPTO_LIB_BLAKE2S_KUNIT_TEST) += blake2s_kunit.o
+ obj-$(CONFIG_CRYPTO_LIB_CHACHA_KUNIT_TEST) += chacha_kunit.o
+diff --git a/lib/crypto/tests/arc4_kunit.c b/lib/crypto/tests/arc4_kunit.c
+new file mode 100644
+index 0000000000000..46a6ad4740505
+--- /dev/null
++++ b/lib/crypto/tests/arc4_kunit.c
+@@ -0,0 +1,271 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * KUnit tests and benchmark for the ARC4 stream cipher.
++ *
++ * Copyright 2026 Google LLC
++ */
++#include <crypto/arc4.h>
++#include <kunit/test.h>
++#include <linux/math64.h>
++#include <linux/module.h>
++#include <linux/preempt.h>
++#include <linux/string.h>
++#include <linux/timekeeping.h>
++#include "test-utils.h"
++
++struct arc4_testvec {
++	const u8 *key;
++	unsigned int klen;
++	const u8 *ptext;
++	const u8 *ctext;
++	unsigned int len;
++};
++
++static const struct arc4_testvec arc4_testvecs[] = {
++	{
++		/* From OpenSSL */
++		.key = "\x01\x23\x45\x67\x89\xab\xcd\xef",
++		.klen = 8,
++		.ptext = "\x01\x23\x45\x67\x89\xab\xcd\xef",
++		.ctext = "\x75\xb7\x87\x80\x99\xe0\xc5\x96",
++		.len = 8,
++	},
++	{
++		/* From OpenSSL */
++		.key = "\x00\x00\x00\x00\x00\x00\x00\x00",
++		.klen = 8,
++		.ptext = "\x00\x00\x00\x00\x00\x00\x00\x00",
++		.ctext = "\xde\x18\x89\x41\xa3\x37\x5d\x3a",
++		.len = 8,
++	},
++	{
++		/* From OpenSSL */
++		.key = "\xef\x01\x23\x45",
++		.klen = 4,
++		.ptext = "\x00\x00\x00\x00\x00\x00\x00\x00"
++			 "\x00\x00\x00\x00\x00\x00\x00\x00"
++			 "\x00\x00\x00\x00",
++		.ctext = "\xd6\xa1\x41\xa7\xec\x3c\x38\xdf"
++			 "\xbd\x61\x5a\x11\x62\xe1\xc7\xba"
++			 "\x36\xb6\x78\x58",
++		.len = 20,
++	},
++	{
++		/* From OpenSSL */
++		.key = "\x01\x23\x45\x67\x89\xab\xcd\xef",
++		.klen = 8,
++		.ptext = "\x12\x34\x56\x78\x9a\xbc\xde\xf0"
++			 "\x12\x34\x56\x78\x9a\xbc\xde\xf0"
++			 "\x12\x34\x56\x78\x9a\xbc\xde\xf0"
++			 "\x12\x34\x56\x78",
++		.ctext = "\x66\xa0\x94\x9f\x8a\xf7\xd6\x89"
++			 "\x1f\x7f\x83\x2b\xa8\x33\xc0\x0c"
++			 "\x89\x2e\xbe\x30\x14\x3c\xe2\x87"
++			 "\x40\x01\x1e\xcf",
++		.len = 28,
++	},
++	{
++		/* From OpenSSL */
++		.key = "\x01\x23\x45\x67\x89\xab\xcd\xef"
++		       "\x00\x00\x00\x00\x00\x00\x00\x00",
++		.klen = 16,
++		.ptext = "\x01\x23\x45\x67\x89\xab\xcd\xef",
++		.ctext = "\x69\x72\x36\x59\x1b\x52\x42\xb1",
++		.len = 8,
++	},
++	{
++		/* Minimum key length (ARC4_MIN_KEY_SIZE = 1) */
++		.key = "\x01",
++		.klen = 1,
++		.ptext = "\x00\x00\x00\x00\x00\x00\x00\x00"
++			 "\x00\x00\x00\x00\x00\x00\x00\x00",
++		.ctext = "\x06\x08\x0e\x0e\x18\x20\x29\x29"
++			 "\x39\x33\x49\x57\x66\x76\x87\x83",
++		.len = 16,
++	},
++	{
++		/* RFC 6229 40-bit (5-byte) key */
++		.key = "\x01\x02\x03\x04\x05",
++		.klen = 5,
++		.ptext = "\x00\x00\x00\x00\x00\x00\x00\x00"
++			 "\x00\x00\x00\x00\x00\x00\x00\x00",
++		.ctext = "\xb2\x39\x63\x05\xf0\x3d\xc0\x27"
++			 "\xcc\xc3\x52\x4a\x0a\x11\x18\xa8",
++		.len = 16,
++	},
++};
++
++static void test_arc4_test_vectors(struct kunit *test)
++{
++	/* RFC 6229 128-bit key vector at keystream offsets 0 and 4096 */
++	static const u8 rfc6229_key[16] = {
++		0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
++		0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10,
 +	};
-+	const size_t max_data_len = 65536;
- 	u8 raw_key[SKCIPHER_MAX_KEY_LEN];
- 	u8 orig_iv[SKCIPHER_IV_BUF_SIZE];
- 	u8 iv[SKCIPHER_IV_BUF_SIZE];
--	u8 *pt = alloc_buf(test, max_data_len);
--	u8 *ct = alloc_buf(test, max_data_len);
--	u8 *decrypted = alloc_buf(test, max_data_len);
-+	u8 *pt = alloc_guarded_buf(test, max_data_len);
-+	u8 *ct = alloc_guarded_buf(test, max_data_len);
-+	u8 *decrypted = alloc_guarded_buf(test, max_data_len);
- 	struct SKCIPHER_KEY *key = alloc_buf(test, sizeof(*key));
- 	struct blake2s_ctx checksum_ctx;
- 	u8 actual_checksum[BLAKE2S_HASH_SIZE];
-@@ -428,7 +433,8 @@ static void test_skcipher_monte_carlo(struct kunit *test)
- 
- 	blake2s_init(&checksum_ctx, BLAKE2S_HASH_SIZE);
- 
--	for (size_t data_len = 0; data_len <= max_data_len; data_len++) {
-+	for (size_t i = 0; i < 1025 + ARRAY_SIZE(extra_lens); i++) {
-+		size_t data_len = i <= 1024 ? i : extra_lens[i - 1025];
- 		size_t key_len;
- 
- 		if (!skcipher_is_data_len_valid(data_len))
-diff --git a/scripts/crypto/gen-skcipher-testvecs.py b/scripts/crypto/gen-skcipher-testvecs.py
-index 8e2d8c6be59b3..e97a51183de22 100755
---- a/scripts/crypto/gen-skcipher-testvecs.py
-+++ b/scripts/crypto/gen-skcipher-testvecs.py
-@@ -141,7 +141,23 @@ MODES = {
- def gen_monte_carlo_checksum(alg):
-     encrypt, key_lens, iv_size, min_data_len, data_len_align = MODES[alg]
-     blake2s = hashlib.blake2s()
--    for data_len in range(1025):
-+    extra_lens = [
-+        4096,
-+        4111,
-+        8192,
-+        16384,
-+        16400,
-+        32752,
-+        32767,
-+        32768,
-+        32769,
-+        32784,
-+        49152,
-+        65520,
-+        65535,
-+        65536,
-+    ]
-+    for data_len in list(range(1025)) + extra_lens:
-         if data_len < min_data_len or data_len % data_len_align != 0:
-             continue
-         rng = Rng(data_len)
++	static const u8 rfc6229_ks_0[16] = {
++		0x9a, 0xc7, 0xcc, 0x9a, 0x60, 0x9d, 0x1e, 0xf7,
++		0xb2, 0x93, 0x28, 0x99, 0xcd, 0xe4, 0x1b, 0x97,
++	};
++	static const u8 rfc6229_ks_4096[16] = {
++		0xa3, 0x6a, 0x4c, 0x30, 0x1a, 0xe8, 0xac, 0x13,
++		0x61, 0x0c, 0xcb, 0xc1, 0x22, 0x56, 0xca, 0xcc,
++	};
++	/* Keystream offset 0 for 256-byte key { 0x00, 0x01, ..., 0xff } */
++	static const u8 max_key_ks[16] = {
++		0x5e, 0x2e, 0xb7, 0xb2, 0x0d, 0x86, 0x86, 0x4f,
++		0x73, 0xd3, 0x9d, 0xd9, 0x5c, 0x5a, 0x15, 0x25,
++	};
++	const size_t long_len = 4096 + sizeof(rfc6229_ks_4096);
++	struct arc4_ctx *ctx = alloc_buf(test, sizeof(*ctx));
++	u8 *buf = alloc_buf(test, long_len);
++	u8 out[32];
++
++	for (size_t i = 0; i < ARRAY_SIZE(arc4_testvecs); i++) {
++		const struct arc4_testvec *tv = &arc4_testvecs[i];
++
++		KUNIT_ASSERT_LE(test, tv->len, sizeof(out));
++
++		/* Out-of-place encrypt */
++		KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx, tv->key, tv->klen));
++		arc4_crypt(ctx, out, tv->ptext, tv->len);
++		KUNIT_ASSERT_MEMEQ(test, out, tv->ctext, tv->len);
++
++		/* Out-of-place decrypt (also tests re-keying the same ctx) */
++		KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx, tv->key, tv->klen));
++		arc4_crypt(ctx, out, tv->ctext, tv->len);
++		KUNIT_ASSERT_MEMEQ(test, out, tv->ptext, tv->len);
++
++		/* In-place encrypt and decrypt */
++		memcpy(out, tv->ptext, tv->len);
++		KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx, tv->key, tv->klen));
++		arc4_crypt(ctx, out, out, tv->len);
++		KUNIT_ASSERT_MEMEQ(test, out, tv->ctext, tv->len);
++		KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx, tv->key, tv->klen));
++		arc4_crypt(ctx, out, out, tv->len);
++		KUNIT_ASSERT_MEMEQ(test, out, tv->ptext, tv->len);
++	}
++
++	/* Long keystream across multiple 256-byte state wraparounds */
++	memset(buf, 0, long_len);
++	KUNIT_ASSERT_EQ(test, 0,
++			arc4_setkey(ctx, rfc6229_key, sizeof(rfc6229_key)));
++	arc4_crypt(ctx, buf, buf, long_len);
++	KUNIT_ASSERT_MEMEQ(test, buf, rfc6229_ks_0, sizeof(rfc6229_ks_0));
++	KUNIT_ASSERT_MEMEQ(test, buf + 4096, rfc6229_ks_4096,
++			   sizeof(rfc6229_ks_4096));
++
++	/* Maximum key length (ARC4_MAX_KEY_SIZE = 256) */
++	for (size_t i = 0; i < ARC4_MAX_KEY_SIZE; i++)
++		buf[i] = i;
++	KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx, buf, ARC4_MAX_KEY_SIZE));
++	memset(out, 0, sizeof(max_key_ks));
++	arc4_crypt(ctx, out, out, sizeof(max_key_ks));
++	KUNIT_ASSERT_MEMEQ(test, out, max_key_ks, sizeof(max_key_ks));
++}
++
++/* Verify incremental and zero-length arc4_crypt() calls match single-shot. */
++static void test_arc4_streaming(struct kunit *test)
++{
++	const size_t max_len = 512;
++	u8 *src = alloc_rand_buf(test, max_len);
++	u8 *expected = alloc_buf(test, max_len);
++	u8 *out = alloc_buf(test, max_len);
++	u8 *key = alloc_buf(test, ARC4_MAX_KEY_SIZE);
++	struct arc4_ctx *ctx_full = alloc_buf(test, sizeof(*ctx_full));
++	struct arc4_ctx *ctx_stream = alloc_buf(test, sizeof(*ctx_stream));
++
++	rand_bytes(key, 16);
++
++	KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx_full, key, 16));
++	*ctx_stream = *ctx_full;
++	arc4_crypt(ctx_full, expected, src, max_len);
++
++	/* Zero-length call (including NULL pointers) must be a no-op */
++	arc4_crypt(ctx_stream, NULL, NULL, 0);
++	/* 1 byte at a time across 256-byte state wraparounds */
++	for (size_t i = 0; i < max_len; i++)
++		arc4_crypt(ctx_stream, out + i, src + i, 1);
++	arc4_crypt(ctx_stream, NULL, NULL, 0);
++	KUNIT_ASSERT_MEMEQ(test, out, expected, max_len);
++	KUNIT_ASSERT_MEMEQ(test, ctx_stream, ctx_full, sizeof(*ctx_full));
++
++	/* Random chunk splits, both in-place and out-of-place */
++	for (int iter = 0; iter < 50; iter++) {
++		unsigned int klen =
++			ARC4_MIN_KEY_SIZE +
++			rand32() % (ARC4_MAX_KEY_SIZE - ARC4_MIN_KEY_SIZE + 1);
++		size_t len = rand_length(max_len);
++		bool inplace = rand_bool();
++		size_t done = 0;
++
++		rand_bytes(key, klen);
++		rand_bytes(src, len);
++
++		KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx_full, key, klen));
++		arc4_crypt(ctx_full, expected, src, len);
++
++		if (inplace)
++			memcpy(out, src, len);
++
++		KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx_stream, key, klen));
++		while (done < len) {
++			size_t n = rand_bool() ? rand_length(len - done) :
++						 (len - done);
++
++			arc4_crypt(ctx_stream, out + done,
++				   (inplace ? out : src) + done, n);
++			done += n;
++		}
++		KUNIT_ASSERT_MEMEQ(test, out, expected, len);
++		KUNIT_ASSERT_MEMEQ(test, ctx_stream, ctx_full,
++				   sizeof(*ctx_full));
++	}
++}
++
++static void benchmark_arc4(struct kunit *test)
++{
++	const size_t len = 500;
++	const size_t num_iters = 20000;
++	struct arc4_ctx *ctx;
++	u8 key[16] = {};
++	u8 *data;
++	u64 t;
++
++	if (!IS_ENABLED(CONFIG_CRYPTO_LIB_BENCHMARK))
++		kunit_skip(test, "not enabled");
++
++	ctx = alloc_buf(test, sizeof(*ctx));
++	data = alloc_buf(test, len);
++	KUNIT_ASSERT_EQ(test, 0, arc4_setkey(ctx, key, sizeof(key)));
++	memset(data, 0, len);
++
++	/* Warm-up */
++	for (size_t i = 0; i < num_iters; i++)
++		arc4_crypt(ctx, data, data, len);
++
++	preempt_disable();
++	t = ktime_get_ns();
++	for (size_t i = 0; i < num_iters; i++)
++		arc4_crypt(ctx, data, data, len);
++	t = ktime_get_ns() - t;
++	preempt_enable();
++
++	kunit_info(test, "len=%zu: %llu MB/s", len,
++		   div64_u64((u64)len * num_iters * 1000, t ?: 1));
++}
++
++static struct kunit_case arc4_test_cases[] = {
++	KUNIT_CASE(test_arc4_test_vectors),
++	KUNIT_CASE(test_arc4_streaming),
++	KUNIT_CASE(benchmark_arc4),
++	{},
++};
++
++static struct kunit_suite arc4_test_suite = {
++	.name = "arc4",
++	.test_cases = arc4_test_cases,
++};
++kunit_test_suite(arc4_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests and benchmark for ARC4");
++MODULE_LICENSE("GPL");
 
 base-commit: 84a878a7122a3d341e8ec2675cf9ad2d65217c6e
 -- 
