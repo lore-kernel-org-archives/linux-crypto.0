@@ -1,66 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796671363;
-	b=TFPhv4q8DeEXdxM3cpSBdbKvGQYWy0kNo4tqVmSnonQCId/otZzJtIJXSDp0/qBCgwcH
-	 NFdI6SEM5ziCeVFMKenXIb9PdCfyzVEyoL2U36cE+uKXdR5Z4DwUHUnm3isOAKlAo0mnw
-	 5nQKXxJemEKLB0ZFIIg3xK8Tb5uLmj4LmsRyWOJ69iT7SD7y7g4YtDqQ0GgNbvkMuI0ic
-	 Uyxm6Fb7ZrwmAtr3zXFYzJ1oVQBHxxmIjXdn5sR5oFtFcKhDRHDudaYnGfIWnFyz3hq5d
-	 VIKzQnJImwbCrmoay2cmzXtcFBI4dkV5NgFWzP2DUsV8CkA2mUdkemIzshN5J9Jw7IA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671363;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=i0Fp1j2ibIKNVOGn/CJ22VZKgGqimo1VE8okoksCD18=;
-	b=vX5Hgcw06Ch+i6KAwUD/kTEvb8rr6HbrNwq3EB22kW5popbK9Yt+3d6lVJUGHyaB4/kW
-	 tObRF5H/936Hearg2gb2NKHsyWqX8wL12NCGvPGFl6xUZG4X3DBi1T06ukYJHv20XPFCt
-	 I+4iEouTnFUbnOerFuzUdrLW7axFo+iP41ryOm0OXmZGGn1RYA9BSti7azToUejllyxLc
-	 37FD5yfBA55x6cvV0v5mGL8EmWHj3Rl7ffbSPjisGWtdH4NU9p/1xK0heekw6e1J5O6eC
-	 xc3egm1iHtrk/bMMnbWbdWoNBHOoGS/73fqzeeeFjEJN1jkXvBYy38GMdL2/xpTZIUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=QQcpV3B5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796671558;
+	b=hC7fS42NsdYB7yjeVRcDN2vMCv9e/nbfK3aAHTQV+AZ0JemA7I7bB+0xtUJCoa/h+PYW
+	 mFUbCcDKDJEWVIgGg90aEbUrmm49fETxtYLAU26Zj52IXwEXjn8vV1rJiEfFqIDVR3IGO
+	 P6NvG/oOApnepAQYYOdFNxEV7IuwtNWNeVM0+gIpFuwC6RdaLGRV1dIKTC9SLW7YsQYw4
+	 WCTzVdq25wTPcOIpJg2TpFbJy024rYxHTBr35NW9hTso0uE/n1EPpF16QoU5rWI/bh6kl
+	 8fTTZVxc/O6/8jhVcX3P2N4EFiJALagC6hpSYLXaofBBS9Htkk+pTsKVPq72vgDmEHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671558;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aLbPyn6bMPhpx9eP/g08rO90DA3P4GOX0qMbFMJq9v4=;
+	b=OBu2Nwk/yAqelOoTP8lEPNsRyRpX2XXyLP7RFqL3Hk+s2gVzDVXkYDkrBJTv7/RSdZ3C
+	 g58YQAqCYc9c1L1yvbYxFWQYT0mLrfFSZkGrwejWOa+VWSYAhUi+sN+XOXIWrrZ45XLr4
+	 EznoFz0fLgwPH54F3Admwv3K0c6+gKPi9Kgbp226pv7Ky5fQLK/CH4cDbJuHOAQUiGdAn
+	 4XT/PBPu520JUvatJq8gNlKIE8EY35tQqxipATnJ+wl514qqxm/r0dVvKokNNSFprhzGZ
+	 BI4rivjZ4Vq3m3XQRxc8JCr8Cd9paDDxmxiccMLP0xnBtQclj36eVS5yKSxm2Z9IRXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52s5AtH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6541606A31D;
-	Mon,  7 Dec 2026 19:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6541606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E0E606A31D;
+	Mon,  7 Dec 2026 19:25:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=QQcpV3B5
-ARC-Seal: i=1; a=rsa-sha256; t=1796671354; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=HGiPzBNlNIPNAabzLgvUhAdB9//izsz3tvuPzS0D4eTmdpZ3YZ//9zsMMzX8kUEIzCHAwF+C/rRlaVqgO7qcnkWLIRXjdHbL/1yLycWk/jd1DB4knEB4dSnZNj8IJ4jsDKl2qLRYZLhfbWk1nWgnovIdGefHHJuIH9LW0TOQpW8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796671354; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=i0Fp1j2ibIKNVOGn/CJ22VZKgGqimo1VE8okoksCD18=; 
-	b=ZxQ6FmYSLJULJr5mJFrdAgba7xn9vKVkhMwHXkSDtJMK7tBPODk4YFEoz8MHp3I+7gkVOPBca00n02kgB4EENE3GdR3qODRvK1Mqt0Qah8GvtpOSLFYKruFojE9N7CpQqBy2LJiTklseb882EHws7Cy1q37XrjFIc0dZgAy+96M=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=QQcpV3B5Jv2tJZSEECzuAwRzbgR/VhAV+W4jsJbBrpQpQY5B4JbaBijfwHhbYUdw6afRjuLfz4EyrURlj1xAmFaYSXhkTbTKzJVRD4Eb5n69G4ipMHXINgGZCn46k8b68WKDEcEwPeRZgvZQK6lm8P1thb/4YQeCp8HN1mRanw4=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=i0Fp1j2ibIKNVOGn/CJ22VZKgGqimo1VE8okoksCD18=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796671351401701.1692703167306;
-	Mon, 7 Dec 2026 11:22:31 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] lib/crypto: Add an Adiantum library
-Date: Mon,  7 Dec 2026 11:22:25 -0800
-Message-ID: <20261207192225.65501-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261207182659.GA1010416@google.com>
-References: <20261207182659.GA1010416@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52s5AtH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC961F0093B;
+	Mon,  7 Dec 2026 19:25:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796671558;
+	bh=aLbPyn6bMPhpx9eP/g08rO90DA3P4GOX0qMbFMJq9v4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J52s5AtHuJShq6wIYC66N5PKAsk3pBt7fGUrF089bt1NBI/56IubYdqtgf+IeDYQU
+	 73Z53y8jZRs3xim1BeIJX3pCReQm17pfqsyCVMq8PuPVmGMUQW5x+K+VTVTANFwh9h
+	 PlqhgeNmWikMuSjesxduWfIIPT7q1PnKP4AAt5EJ9CfSytfwizmYyhbIHrHRFbtURt
+	 xQcYRFXJ8xdHtCcuw5iWfjc2LyEEck0OyYgEg+0HudE2z5O/5p1sMADPmc0KIPWfOb
+	 tgenVyem1odzveYPvGf79oOtYWkN3fpXhVXv9UkUqdUvO1pIjaVffPwlK86ODeswPv
+	 lWYMKtpWnAKSQ==
+Date: Mon, 7 Dec 2026 19:25:56 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 9/9] mm: zswap: Batched zswap_compress() for storing
+ large folios in batches.
+Message-ID: <axcHf9CgdfA2oxu1@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -70,28 +60,77 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
 
-Hi Eric
+On Mon, Nov 30, 2026 at 09:37:11PM -0800, Kanchana P. Sridhar wrote:
+> A new batching implementation of zswap_compress() is provided for
+> compressors that do and do not support batching. This eliminates code
+> duplication and facilitates code maintainability with the introduction
+> of compress batching.
+> 
+> The vectorized implementation of calling the earlier zswap_compress()
+> sequentially, one page at a time in zswap_store_pages(), is replaced
+> with this new version of zswap_compress() that accepts multiple pages to
+> compress as a batch.
+> 
+> When the crypto_acomp is used to set up the per-CPU acomp_ctx
+> during CPU onlining, the compressor's batch_size is obtained by calling:
+> 
+>   crypto_acomp_batch_size(acomp_ctx->acomp)
+> 
+> This is bounded by ZSWAP_MAX_BATCH_SIZE to limit the memory
+> overhead and to reflect the store batch constraint of max # of pages in
+> a batch. The clamped batch_size is stored in the per-CPU
+> acomp_ctx->comp.compr_batch_size.
+> 
+> As noted in previous commits in this series, ZSWAP_MAX_BATCH_SIZE
+> per-CPU compression buffers are available for sequential and batching
+> compression algorithms.
+> 
+> Regardless of compression batching, we always process large folios in
+> batches of ZSWAP_MAX_BATCH_SIZE.
+> 
+> If the compressor does not support batching, each page in the batch is
+> compressed sequentially. For batching compressors, up to
+> acomp_ctx->comp.compr_batch_size pages in the batch are compressed per
+> call to crypto_acomp_compress(). The first phase of zswap_compress()
+> thus only calls crypto_acomp_compress() until all pages in the batch
+> have been compressed. When this finishes, the compressed buffers and
+> compressed lengths for the batch are available in the
+> acomp_ctx->comp.sg_table->sgl scatterlists.
+> 
+> A new zswap_update_entries() then iterates through the (up to)
+> ZSWAP_MAX_BATCH_SIZE SG lists in acomp_ctx->comp.sg_table->sgl,
+> allocates zsmalloc memory and copies all compressed buffers to
+> the compressed pool. All existing functionality on zswap
+> writeback_enabled (or not) fallbacks under various error conditions
+> denoted by the crypto_acomp_compress() return value [compression error
+> is also stored in the individual acomp_ctx->comp.sg_table->sgl
+> sg->lengths in the crypto_acomp_compress() fast path], is essentially
+> preserved.
+> 
+> A significant zswap architectural change is that the batched
+> zswap_compress() incorporates Herbert's suggestion for SG lists to
+> represent the batch's inputs/outputs to interface with the crypto API
+> [1].
+> 
+> The introduction of zswap_update_entries() presents an opportunity to
+> optimize the task of storing a batch of compressed buffers. Subsequent
+> RFC patch series will be submitted to optimize this phase by replacing
+> zsmalloc with the SLUB allocator to improve zswap_store()/zswap_load()
+> latencies.
+> 
+> The batching framework introduced in this series improves zswap_store()
+> latency by a lot.
+> 
+> Validation was done with mm-unstable as of 11-17-2026 and with this
+> patch series.
 
-On Mon, Dec 07, 2026 at 06:26:59PM +0000, Eric Biggers wrote:
-> Thanks for working on this!  Just FYI, it might be a couple weeks before
-> I properly take a look at this.
+I said it before, and will say it again. Please drop this patch. I don't
+think the complexity for this is justifiable. The improvement it adds on
+top of the store batching is not worth it in my opinion.
 
-Thanks for letting me know, there is no rush.
-
-> Also, the earlier adiantum changes have already been applied to
-> cryptodev rather than libcrypto-next, so before building on top of them
-> in libcrypto-next they'll need to reach mainline first.
-
-Yup, ACK on the tree.
-One thing though -- this series depends on my earlier adiantum patches.
-If you were referring to those, I didn't see them in the cryptodev tree.
-Use the chacha library:
-https://lore.kernel.org/all/20261202172336.GA338490@google.com/
-Consolidation of xchacha init:
-https://lore.kernel.org/all/20261204063426.GA2137@sol/
-
-Thanks
-Laveesh
+You're holding the rest of the series hostage by insisting on combining
+them.
