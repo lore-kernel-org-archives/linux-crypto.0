@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611537;
-	b=OBN5fI1aAnUpFvN+D2CSJKJ6sSN69qZojDQEiH6O+oDUADYNiPXhYRxT0c3mMkDGJzos
-	 tYZtpF6DKbjUN7PwYJydPUhVgrsnu9GoKOHim2TSm+uQ3aPrJKqk7PCPJXt34G6GAz+Sw
-	 s9Xl7InZVzO3XJrzCA2EhLf2IO3j6KzKbCcl2SJGYicx20e6xLbQTmdC5sw8aBtjB5zDJ
-	 fLr5X8ihWTE/f7sh5+oFIcRgIM/x+RGdqU1AgN/xtqYOvDLp1NeyyrsYX4WXbhXUCH3lR
-	 GKTKbjkR6euK8NnwFmkrtj4RBU5KxG9VWR62sbH2GwwbFWFvkWF7gjIh2DhXpY0bsmQ==
+	t=1796611579;
+	b=YBsA4ZCWCaUuUH4Iei0ctdqmlwIwqdHUYOel1GPSgq68vrd9l69SdM59+vPCveF+Mg/J
+	 o3+avo9IFEfQrWOUsAyxOXX+Q58FkilXA3ttYxacYMSrgxwCmb3ojBNQ5FsTSRqXvT6ji
+	 h1rdHCFOgbBO0+8FOCcT8nWSsyVaM3JGuU4MP2pYgo2MyvwQMSY0C7XuqJify1WP/oZ3m
+	 LTvCL+NFol4AiBWFECr2n0ygi6mspe1z2S+ndCCbNXiMllPgXxFuH0TSMjsf+IsnZ/TN7
+	 6Gf9XBchbFV8z+FZC1WZIEpH37cUgtVnSu+gAgAvYmGlW89XdAl7M6rNzYCuirAv11w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611579;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=XrwL2dN7Jgb2mxpTBGtCUoW/2mD0MU+xymohzjpUKYQ=;
-	b=uxoYVnrGGptEvnr5+eR9vX6sBlhgAWm79gnnu4rxebmjrZjVRWSE6/VYAN0rdDDseKgk
-	 0qA+fV5VCAULC7bJJAjNKrhhHtQVVMvYxdRF8Q9xV18TWo1Wtep3YAC1ACaIytXVtm/0p
-	 GOHVYjl1U9Z/UDxT2X6vnTCjDcVOSuFdtw3CTdux92uKaLIsnYbV/hUCLk0f/1vpwz/W0
-	 DfP7v/Xa3IntCeeGl4L2qG7+6gjvTGnudzzqb0FSzygnldozeGDbq+B0WuRlFNL9pbucb
-	 5YALWEfnXDHyiov5y0b2VQKGzUCZevyLI5qy5/a1TDbpX1Tk/4/u/wSvN6fPYLXp0pg==
+	bh=22h8CVgm3wD/73+TYw5eqio3PponLuKMoeYdiS9TA4A=;
+	b=W8wcimLjEDVNaHwKK/Is5b7Z1YmlGaCKTdDPseg9cYGU5bQR37QRtfPpJTVJUNpIQLDz
+	 /fcdYJ9v7HoeQgpv0+u2Rni4G8UA4Gp8gs1HJMGlJtyBjTi/yz206NvSBPYO0OWOW7BZ3
+	 0Ti9KCte1imdwPyHiYcwH+XEeDFL6PEs0dGk4YVhB3nhw++7xMuYrDASRrxYZZiZWrDaA
+	 6VkapAIun8DWBKkpSq/8V3ZvlIf+7UDLRjH9zzpQX3s9Zl4lgCPZ5GxrkFJJQowEeu2Vh
+	 03RWRXVMYdrrPdYzqyXrJ2nzDYxfqAW+WukSSKp64XoGs9+k/3cDDCkR26dRNRplHKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=QuruYAZN;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=S9QLz6j5;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568A5606A322;
-	Mon,  7 Dec 2026 02:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568A5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77609606A31F
+	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 02:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77609606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=QuruYAZN
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=S9QLz6j5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=XrwL2dN7Jgb2mxpTBGtCUoW/2mD0MU+xymohzjpUKYQ=; 
-	b=QuruYAZNPFhegpKwNYpXQA0DpYJJAvQt0KODo3IU8CwZ29YQHDax9xS8r0y9eRj9XAD8qIlpR0a
-	Z1m7nHt7b8M6B1GnS+t7fzcCE/cviwcKBqdOV3p3ZqEb9qzWtNqtsMYq3llwxWIoPfi3C3jduRoa9
-	JwVOeLZEIWcSH+WOji98QocCu45OaoeB23bb6Jd79b1sYkoRSYSd/ud8s7KArQvcxeVddGj54p8qZ
-	cwvyWJRjALj7pGnVdYWMYgiQAZYn+1K1f3mkrmDvW27cJOgei7qI+FBn1odRhDmUYwdLXwJrkbroF
-	JVW7entTc43QVRA4K0NeXnUO3am5E0Mi/34w==;
+	from:content-type:reply-to; bh=22h8CVgm3wD/73+TYw5eqio3PponLuKMoeYdiS9TA4A=; 
+	b=S9QLz6j5d4omibqqhveNE3Pyrd9RvlA03X4qT6MyCdtkH+D3kVmJ+syFtICXhQVzzKMzRaO5XxQ
+	pKp/G8oWxEfB35P8i3I0lVNNxu+KFConmQZsf3Wd9EJly2LxDIT/D557AcHdXCiacdekdOByrL81w
+	qdk0AIoci4IGsHMoRA30nVXKXhEMK9lOLcNzHgYeYAdoHPVgHUU8wC4OTZIVLhX0x77YCu6SbHJDo
+	1tpNxpPXxRsutAq+mxKRVSdHM39zzWZQVKc66H59dwz2AX+KYXI9rwNlhAVFtJGLdYfHE2IKdeYRX
+	UhI1Gx5ww8SA2/Jof6L1PuWMc7HJDA1C+y8g==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xaOjK-0000000684s-199P;
-	Mon, 07 Dec 2026 10:45:31 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:45:30 +0800
-Date: Mon, 7 Dec 2026 10:45:30 +0800
+	id 1xaOk2-0000000685s-0J4s;
+	Mon, 07 Dec 2026 10:46:15 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:46:14 +0800
+Date: Mon, 7 Dec 2026 10:46:14 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Timur Kussainov <kusainov.timur@gmail.com>
-Cc: Corentin Labbe <clabbe@baylibre.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Heiko Stuebner <heiko@sntech.de>, linux-crypto@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] crypto: rockchip - fix hash timeouts and debugfs leak
-Message-ID: <axYdyhmNP7ZkNKso@gondor.apana.org.au>
-References: <20261128204745.1044083-1-kusainov.timur@gmail.com>
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Olivia Mackall <olivia@selenic.com>,
+	Sunil Goutham <sgoutham@marvell.com>, linux-crypto@vger.kernel.org
+Subject: Re: [PATCH] hwrng: cavium - Unregister the hwrng before unmapping
+ the PF registers
+Message-ID: <axYd9jE6-WvtZprh@gondor.apana.org.au>
+References: <20261129-s2p-d89-v1-1-256a5d97ba5c@mbzuai.ac.ae>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,31 +67,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128204745.1044083-1-kusainov.timur@gmail.com>
+In-Reply-To: <20261129-s2p-d89-v1-1-256a5d97ba5c@mbzuai.ac.ae>
 
-On Sat, Nov 28, 2026 at 03:47:43PM -0500, Timur Kussainov wrote:
-> On RK3288 (tested on an ASUS Tinker Board) all hardware hashes of the
-> rockchip crypto driver currently fail with "HASH idle timeout" and the
-> rk-md5/rk-sha1/rk-sha256 self-tests fail. Patch 1 fixes the inverted
-> completion poll that causes this.
+On Sun, Nov 29, 2026 at 11:30:49AM +0400, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 > 
-> Patch 2 fixes a debugfs directory leak with
-> CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG=n, which leads to an oops when the
-> stale stats file is read after the module is removed (found while
-> testing patch 1 by reloading the module).
+> cavium_rng_remove_vf() unmaps the PF register window, but the hwrng was
+> registered with devm_hwrng_register() and stays registered until devres
+> runs after remove() returns. A read from the hwrng kthread or from
+> /dev/hwrng in that window calls check_rng_health(), which does readq()
+> on the unmapped pf_regbase.
 > 
-> Timur Kussainov (2):
->   crypto: rockchip - fix inverted hash completion poll
->   crypto: rockchip - fix debugfs leak when stats are disabled
+> Unregister the hwrng in remove() before the PF registers are unmapped.
 > 
->  drivers/crypto/rockchip/rk3288_crypto.c       | 19 +++++++------------
->  drivers/crypto/rockchip/rk3288_crypto_ahash.c |  2 +-
->  2 files changed, 8 insertions(+), 13 deletions(-)
-> 
-> -- 
-> 2.47.3
+> Fixes: 680efb33546b ("hwrng: cavium - Check health status while reading random data")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+>  drivers/char/hw_random/cavium-rng-vf.c | 2 ++
+>  1 file changed, 2 insertions(+)
 
-All applied.  Thanks.
+Patch applied.  Thanks.
 -- 
 Email: Herbert Xu <herbert@gondor.apana.org.au>
 Home Page: http://gondor.apana.org.au/~herbert/
