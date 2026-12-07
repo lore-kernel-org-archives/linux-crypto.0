@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668345;
-	b=p+WMvGeoQpo8hCHkYgYq0uGFcGZWOJpxx4MFBCkD+4Vdrl9EWshxOyB+09P6ZYvJc+Wh
-	 9iqp+oGMnvUf0GPflgmijpdiME235JojkQ9XMXeN76lf+29n0i51GMcMielDjRKJRxI0M
-	 Sws8Ib/Bpm1T17XyQvG1KeWSJ9552671Afq80bT/NmBsnmu45ujqA8f3i4y2bgZWHONOM
-	 GJIhvBZfbiXkbEaV2v4xN6GVgMVqUB1vKQqJeAa9bu4VnCksJT0aLbP9S+55wxHuwiA51
-	 LrIWjBqfMuhBhfBgc0JA3/eOHNl3nzZgDZwDKmoGrvqB8t+aj/tmqqrUfMD8pcl+A8g==
+	t=1796668967;
+	b=ACtC2AkHplw8JRKEfQZ6erDBPC91kLYZrJOuzQKInZS7NxWqHcp8LpEEz4zVOJJkq4EE
+	 53ismDbKYbjeDWRWX6+0SLxQ7yRU+lAQcSdqcFp5uDILrwsxSGEOyG2w9FOZjYzKRfZCj
+	 kEek3wz2IU7NRoy45AojdOz8xI1usRtWZi0ppC5WrWJDIHkT4K9RhokLz4SKJ7A4zoSOX
+	 0XQ+wEmFjeJollwAQv3o1PqbYa9nTf1s2BNRtGZORzUWwJ///1MlDkQguTOydMY5PXnRX
+	 QrioxcFs4n60wR7MFLk6KV4rRayDN/GYCaxwqpdvuZYiEUVkGT9AnBy86I61WC19A/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796668967;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=azn27XOkKXZRE684bmtJdpJRa6NJICSOZ8hPMgt3RgA=;
-	b=cKONGKmkTuQQRgOUKQLIxJMfCc6B/TpQ6ytT0AxAyvacH+W4CARM+dtaSq/oDW6aZAxZ
-	 a9NIym8nfFEyaRtxATdcxYdv8qVhDyWKpWY6gjoDzBOqurMURdn755qdDSbRsT0UeGrdh
-	 Qy2EHwTx46D7tKdESqBcvp4KJs6ToSVqMkMVpNIeKYil66PNH8YS+kb7i4KAkIxmwaID+
-	 xwAT133xuQioLYyvz54iWg9ZR/46iFj4jMZQpaRLbp60ErntYj3TYpJgvx617rWpD51QA
-	 +4kZyvRffirs15E2i93GEmE+OofWbAkwoxClzmZ8jiPifXbkl9NV5B98df51vCbe4/Q==
+	bh=FRHjYijXQjRSSPR/k18hg2QS7pJPQBisJMuuI3z7WXc=;
+	b=qktRZ7GWZKwZVHjfWxijRtz/4y9xD5K/CjFK3as/bK+y2RgTQVUhjw5Hvg7TTcQjZ5j1
+	 /r/ZUqcrheEGpg2Z1HINub1aWgVF/XeQ9QK7NXMJVjU4GGCASBz+3CW0GabQ/eMKTg6s6
+	 9Pckp9Irku27rXWthDXaYMdzA9m/1QzvChHRJB5HeJPvFWsw0qnh/CT0O58YFJwkbbyBP
+	 31sMMvRkH2pMW9ChZGaRfwDOLka6MPGtt7guvKW7GoBgSWorJakPBUrUuh+4XIXliYn93
+	 j8guXsPp+R2k8BQYkO7Fdsn0oc9ENCRgHZVdJohKGpBKlrc3zG77GJUjYLNpyUFChtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSaXVsMj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P66nSaeH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068A3606A32D;
-	Mon,  7 Dec 2026 18:32:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09D4606A31D;
+	Mon,  7 Dec 2026 18:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSaXVsMj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24CA51F0093B;
-	Mon,  7 Dec 2026 18:32:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P66nSaeH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FB61F00936;
+	Mon,  7 Dec 2026 18:42:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668344;
-	bh=azn27XOkKXZRE684bmtJdpJRa6NJICSOZ8hPMgt3RgA=;
+	s=k20260515; t=1796668967;
+	bh=FRHjYijXQjRSSPR/k18hg2QS7pJPQBisJMuuI3z7WXc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eSaXVsMjHbNSY+mcJ85hmNXDOrQmGG4bWYYXdn1oqswFdiiKLm5bZaqqyjEJfHAa1
-	 4arPjVBSWTaL2yACsYdm/5aALjWWWgghs6d6gTLdUtLPrL0RhzpsEiSQtksss9NTvU
-	 SwZ3PQhArAhRnF2xCd1jaSZioA7VlbnDjVGaq0zwHttPF9Uo8EUkXwkdrdQmpRRZq9
-	 3j24qm/4Yk0vrMiw6eZHFRTNMXjPrL+1gMtaoRM/q5Eb/SlFfz4k+3iyVScBGMpmxV
-	 0DQVzcHGW8lrj0/3qP1zKxijW616VueX3XWKjD3TLZ8ofqOo37pWIHOPf2nBI/vgCR
-	 5Ir5jVGG4jghw==
-Date: Mon, 7 Dec 2026 18:32:22 +0000
+	b=P66nSaeHjjwBOCQ1QUG+e3Kr39YGlEuhqDK16ukvDDfB0DiGXQbj4Qo6BilM8ceSC
+	 hgxiy7SXrIJFF/aoBIPJKtlEo0GVTLjYwg+Y0G2S/buVnzSPf7aR1WL0cXM/pmcTA8
+	 rFlTQD6uj3BsS/jmsrnuxyAnyFSxeYyAYaWYloBwHqJhkc1TsQtEZDjNo1QLIctVaY
+	 Hah3fqCxbSWS/zAbDHlqR/jdRgyMDLniiLXYsTt6wU+ORuXXgl0fmZ7mgzM9raVLoB
+	 zDIgDAzJ+n2Z6hIJE8qXtkSMTVE8uF2SFgPxI8jiscZJ33VPAzzhaBwuIW38vg8cZT
+	 2MbpiZn2k0Vug==
+Date: Mon, 7 Dec 2026 18:42:45 +0000
 From: Yosry Ahmed <yosry@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, 
-	hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
 	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, rientjes@google.com, 
-	willy@infradead.org, senozhatsky@chromium.org
-Subject: Re: [PATCH v5 5/9] mm: zswap: Store the folio's node id in the
- zswap_entry.
-Message-ID: <axb7o1aDp4TF2JvF@google.com>
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 6/9] mm: zswap: Obtain folio's wb_enabled status once
+ in zswap_store().
+Message-ID: <axb9yK62wSqItol1@google.com>
 References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-6-kanchanapsridhar2026@gmail.com>
- <sashiko-outbox-244913@kernel.org>
+ <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,98 +62,135 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-244913@kernel.org>
+In-Reply-To: <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
 
-On Wed, Dec 02, 2026 at 05:38:35AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: zswap: shrink_memcg() skips non-N_NORMAL_MEMORY nodes in
->   zswap_list_lru
-> --
+On Mon, Nov 30, 2026 at 09:37:08PM -0800, Kanchana P. Sridhar wrote:
+> Instead of querying mem_cgroup_zswap_writeback_enabled() in each call to
+> zswap_compress() for large folios, obtain the folio memcg's writeback
+> enabled status once in zswap_store(), and pass it to zswap_store_page(),
+> which passes it to zswap_compress(), thus eliminating redundant
+> computes.
 > 
-> commit 3dca6b735f1c7e1dee1dc2d9901ad7cbacbdefc6
-> Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+> Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+> ---
+>  mm/zswap.c | 21 ++++++++++++---------
+>  1 file changed, 12 insertions(+), 9 deletions(-)
 > 
-> mm: zswap: Store the folio's node id in the zswap_entry.
-> 
-> This commit stores the folio's NUMA node ID in struct zswap_entry for
-> list_lru indexing and makes zswap_entry slab allocations node-agnostic.
-> 
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index 9ee20b576eff8..cdca497ef8dbb 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
-> [ ... ]
-> > @@ -680,14 +685,8 @@ static int zswap_enabled_param_set(const char *val,
-> >  * lru functions
-> >  **********************************/
-> >  
-> > -static inline int entry_to_nid(struct zswap_entry *entry)
-> > -{
-> > -	return page_to_nid(virt_to_page(entry));
-> > -}
-> > -
-> >  static void zswap_lru_add(struct zswap_entry *entry)
-> >  {
-> > -	int nid = entry_to_nid(entry);
-> >  	struct mem_cgroup *memcg;
-> >  
-> >  	/*
-> > @@ -704,19 +703,18 @@ static void zswap_lru_add(struct zswap_entry *entry)
-> >  	rcu_read_lock();
-> >  	memcg = obj_cgroup_memcg(entry->objcg);
-> >  	/* will always succeed */
-> > -	list_lru_add(&zswap_list_lru, &entry->lru, nid, memcg);
-> > +	list_lru_add(&zswap_list_lru, &entry->lru, entry->nid, memcg);
-> >  	rcu_read_unlock();
-> >  }
-> [ ... ]
-> > @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio, long index,
-> >  {
-> >  	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
-> >  	struct zswap_entry *entry, *old;
-> > +	int nid = folio_nid(folio);
-> >  
-> >  	/* allocate entry */
-> > -	entry = zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
-> > +	entry = zswap_entry_cache_alloc(GFP_KERNEL);
-> >  	if (!entry) {
-> >  		zswap_reject_kmemcache_fail++;
-> >  		return false;
-> > @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, long index,
-> >  	 * to an unrelated live pool.
-> >  	 */
-> >  	entry->pool_idx = pool->idx;
-> > +	entry->nid = nid;
-> 
-> [Severity: Medium]
-> Can shrink_memcg() miss zswap entries queued on nodes without normal
-> memory?
-> 
-> Previously, entry_to_nid() derived the list_lru node ID from the
-> GFP_KERNEL slab page backing struct zswap_entry, so entries were always
-> queued on a node in N_NORMAL_MEMORY.  Now entry->nid is set to
-> folio_nid(folio), which for movable user folios can be a node in N_MEMORY
-> that has only ZONE_MOVABLE (such as a CXL memory-tier node or hotplugged
-> movable node) and is not in N_NORMAL_MEMORY.
-> 
-> However, shrink_memcg() only walks N_NORMAL_MEMORY nodes:
-> 
-> mm/zswap.c:shrink_memcg() {
->     ...
-> 	for_each_node_state(nid, N_NORMAL_MEMORY) {
-> 		unsigned long nr_to_walk = SWAP_CLUSTER_MAX;
-> 
-> 		shrunk += list_lru_walk_one(&zswap_list_lru, nid, memcg,
-> 					    &shrink_memcg_cb, &ctl, &nr_to_walk);
-> 		scanned += SWAP_CLUSTER_MAX - nr_to_walk;
-> 	}
->     ...
-> }
-> 
-> As a result, both per-memcg and global zswap pool limit reclaim in
-> shrink_memcg() will skip entries originating from non-N_NORMAL_MEMORY
-> nodes.  Should shrink_memcg() iterate over N_MEMORY instead?
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index cdca497ef8db..c0c00696599b 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -890,7 +890,8 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, struct hlist_node *node)
+>  }
+>  
+>  static bool zswap_compress(struct folio *folio, long index,
+> -			   struct zswap_entry *entry, struct zswap_pool *pool)
+> +			   struct zswap_entry *entry, struct zswap_pool *pool,
+> +			   bool wb_enabled)
+>  {
+>  	struct zswap_comp_ctx *comp_ctx;
+>  	struct scatterlist input, output;
+> @@ -942,12 +943,8 @@ static bool zswap_compress(struct folio *folio, long index,
+>  	 * to the active LRU list in the case.
+>  	 */
+>  	if (comp_ret) {
+> -		rcu_read_lock();
+> -		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+> -			rcu_read_unlock();
+> +		if (!wb_enabled)
+>  			goto unlock;
+> -		}
+> -		rcu_read_unlock();
+>  		comp_ret = 0;
+>  		dlen = PAGE_SIZE;
+>  		dst = kmap_local_folio(folio, index * PAGE_SIZE);
+> @@ -1532,7 +1529,8 @@ static void shrink_worker(struct work_struct *w)
+>  
+>  static bool zswap_store_page(struct folio *folio, long index,
+>  			     struct obj_cgroup *objcg,
+> -			     struct zswap_pool *pool)
+> +			     struct zswap_pool *pool,
+> +			     bool wb_enabled)
+>  {
+>  	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
+>  	struct zswap_entry *entry, *old;
+> @@ -1545,7 +1543,7 @@ static bool zswap_store_page(struct folio *folio, long index,
+>  		return false;
+>  	}
+>  
+> -	if (!zswap_compress(folio, index, entry, pool))
+> +	if (!zswap_compress(folio, index, entry, pool, wb_enabled))
+>  		goto compress_failed;
+>  
+>  	/*
+> @@ -1624,6 +1622,7 @@ bool zswap_store(struct folio *folio)
+>  	struct mem_cgroup *memcg = NULL;
+>  	struct zswap_pool *pool;
+>  	bool ret = false;
+> +	bool wb_enabled;
+>  	long index;
+>  
+>  	VM_WARN_ON_ONCE(!folio_test_locked(folio));
+> @@ -1658,8 +1657,12 @@ bool zswap_store(struct folio *folio)
+>  		mem_cgroup_put(memcg);
+>  	}
+>  
+> +	rcu_read_lock();
+> +	wb_enabled = mem_cgroup_zswap_writeback_enabled(folio_memcg(folio));
+> +	rcu_read_unlock();
 
-Can you please look into this and insert a patch before this one to fix
-it if needed?
+All these RCU lock-unlocks are annoying. We should add a helper that
+takes in a folio. Can you slot this before this patch (untested):
+
+(Separate note, I don't like mem_cgroup_zswap_writeback_enabled() or
+folio_mem_cgroup_zswap_writeback_enabled(), these names are too long,
+but that's a fight for another day)
+
+diff --git a/mm/page_io.c b/mm/page_io.c
+index c6824fcd483e0..d3bb5489da627 100644
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -240,13 +240,10 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
+                goto out_unlock;
+        }
+
+
+-       rcu_read_lock();
+-       if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+-               rcu_read_unlock();
++       if (!folio_mem_cgroup_zswap_writeback_enabled(folio)) {
+                folio_mark_dirty(folio);
+                return AOP_WRITEPAGE_ACTIVATE;
+        }
+-       rcu_read_unlock();
+
+        __swap_writeout(ctx, folio);
+        return 0;
+diff --git a/mm/zswap.c b/mm/zswap.c
+index ae19e301fced7..3c3fbb533fa30 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -898,13 +898,10 @@ static bool zswap_compress(struct folio *folio, long index,
+         * to the active LRU list in the case.
+         */
+        if (comp_ret || !dlen || dlen >= PAGE_SIZE) {
+-               rcu_read_lock();
+-               if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
+-                       rcu_read_unlock();
++               if (!folio_mem_cgroup_zswap_writeback_enabled(folio)) {
+                        comp_ret = comp_ret ? comp_ret : -EINVAL;
+                        goto unlock;
+                }
+-               rcu_read_unlock();
+                comp_ret = 0;
+                dlen = PAGE_SIZE;
+                dst = kmap_local_folio(folio, index * PAGE_SIZE);
+@@ -1207,7 +1204,7 @@ static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
+        bool encountered_page_in_swapcache = false;
+
+        if (!zswap_shrinker_enabled ||
+-                       !mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
++           !mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
+                sc->nr_scanned = 0;
+                return SHRINK_STOP;
+        }
