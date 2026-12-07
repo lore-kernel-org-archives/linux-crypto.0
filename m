@@ -1,65 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611518;
-	b=o4Z4SOPDpqX+ug9p2KpsoHlI9ax6tVOa6yKz6ZzNsp1BQU3zia3avd6oMUSt/SPSEZqE
-	 rFCogVtFPAxNo1zKJEfoYCv3a3LKBnMeZ5xodTxRHPyM7Y0ahAASazD23sMBsVYb6NR2i
-	 NgLyWeObovDbbHEPdQd1xk6od/CGGITYKBlKZZyT3c3saPI/p8hIdnN5LIwDE1dqN+Uic
-	 lvGguax5TAXTaV57OacV4M+js0GUVf60I91bafb5KUGJlirmsZnGijnfGFBT1Cqvk70Oo
-	 gIYh6NrQHxilLk41ZVjjYHS3qf93A9Pg3rpsx6VxML7OODZA3MWicf6+JQLO54/46ow==
+	t=1796611537;
+	b=OBN5fI1aAnUpFvN+D2CSJKJ6sSN69qZojDQEiH6O+oDUADYNiPXhYRxT0c3mMkDGJzos
+	 tYZtpF6DKbjUN7PwYJydPUhVgrsnu9GoKOHim2TSm+uQ3aPrJKqk7PCPJXt34G6GAz+Sw
+	 s9Xl7InZVzO3XJrzCA2EhLf2IO3j6KzKbCcl2SJGYicx20e6xLbQTmdC5sw8aBtjB5zDJ
+	 fLr5X8ihWTE/f7sh5+oFIcRgIM/x+RGdqU1AgN/xtqYOvDLp1NeyyrsYX4WXbhXUCH3lR
+	 GKTKbjkR6euK8NnwFmkrtj4RBU5KxG9VWR62sbH2GwwbFWFvkWF7gjIh2DhXpY0bsmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796611537;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=4BaNe5rlu8yjSFoZ9pkZjo+zKN+j6cvRWV79aZoM0C4=;
-	b=hxO3nkp6QqOoMgYH1XjcdNe5wiEl1rGLdVC6u27Wm7NpWQn+FqxGaA1yqArGi2bTxKya
-	 wulCy1wPitAdxfpUpWwLuGiuLDfyLiwRSPQc0sriR9ctumYESJ99peJLbnY0WWqdhvpI4
-	 h5xfyH8qrFq1Qziush5U1LuoXJSmlLS67d0ldFfJ5hOegAD3g5mcCYsZAItdAcg6h4yaC
-	 hQMHvW0oDeMqMgdXS2+ip2iahvslF3a4HJJrkciDEPARmfGFzbAxe4H4htKmn3sxrA3mo
-	 oRCjQYfHBJ1TumlW9BwhjYvH5niUbGGuYhsQn7yoL1rlPnOrol0oVczGP1NahQ/h6Fg==
+	bh=XrwL2dN7Jgb2mxpTBGtCUoW/2mD0MU+xymohzjpUKYQ=;
+	b=uxoYVnrGGptEvnr5+eR9vX6sBlhgAWm79gnnu4rxebmjrZjVRWSE6/VYAN0rdDDseKgk
+	 0qA+fV5VCAULC7bJJAjNKrhhHtQVVMvYxdRF8Q9xV18TWo1Wtep3YAC1ACaIytXVtm/0p
+	 GOHVYjl1U9Z/UDxT2X6vnTCjDcVOSuFdtw3CTdux92uKaLIsnYbV/hUCLk0f/1vpwz/W0
+	 DfP7v/Xa3IntCeeGl4L2qG7+6gjvTGnudzzqb0FSzygnldozeGDbq+B0WuRlFNL9pbucb
+	 5YALWEfnXDHyiov5y0b2VQKGzUCZevyLI5qy5/a1TDbpX1Tk/4/u/wSvN6fPYLXp0pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=UJLlFSxD;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=QuruYAZN;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15C3C606A324;
-	Mon,  7 Dec 2026 02:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15C3C606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 568A5606A322;
+	Mon,  7 Dec 2026 02:45:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 568A5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=UJLlFSxD
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=QuruYAZN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=4BaNe5rlu8yjSFoZ9pkZjo+zKN+j6cvRWV79aZoM0C4=; 
-	b=UJLlFSxDsbNIroMVLEEcEZyHevzmT8sSrJFot7S9TZgtW24ZqOA9iWsk2UYXgAA0fJEn7+6trBD
-	Wt02fykg8eL26hAswNsapgT+isV0nd16gsZL3CQjpNeQVha9DyFT0srpOJIr+A9mghGocgP3Dp8Hi
-	9SbE400KEcGaR+EHumJ/5QrA+R6pd/O55iOXHNCh7UMFhbNvkuGwTzTfbMuV7mjcvLhA1wDOhsqSw
-	2kRjK7xwA12cTmYjk6xyf+cN31jD1rAoz3p4O3QO/sdA6horHXyGxkWU6iw5VonaBNnG4v2d09Vas
-	8p6h6SDLM9TK6T95SlDDDuux758CZeDmVvLw==;
+	from:content-type:reply-to; bh=XrwL2dN7Jgb2mxpTBGtCUoW/2mD0MU+xymohzjpUKYQ=; 
+	b=QuruYAZNPFhegpKwNYpXQA0DpYJJAvQt0KODo3IU8CwZ29YQHDax9xS8r0y9eRj9XAD8qIlpR0a
+	Z1m7nHt7b8M6B1GnS+t7fzcCE/cviwcKBqdOV3p3ZqEb9qzWtNqtsMYq3llwxWIoPfi3C3jduRoa9
+	JwVOeLZEIWcSH+WOji98QocCu45OaoeB23bb6Jd79b1sYkoRSYSd/ud8s7KArQvcxeVddGj54p8qZ
+	cwvyWJRjALj7pGnVdYWMYgiQAZYn+1K1f3mkrmDvW27cJOgei7qI+FBn1odRhDmUYwdLXwJrkbroF
+	JVW7entTc43QVRA4K0NeXnUO3am5E0Mi/34w==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xaOj2-0000000684J-2cMa;
-	Mon, 07 Dec 2026 10:45:13 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:45:12 +0800
-Date: Mon, 7 Dec 2026 10:45:12 +0800
+	id 1xaOjK-0000000684s-199P;
+	Mon, 07 Dec 2026 10:45:31 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 10:45:30 +0800
+Date: Mon, 7 Dec 2026 10:45:30 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: aiyengar1990@gmail.com
-Cc: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>,
-	Stefan Berger <stefanb@linux.ibm.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jarkko Sakkinen <jarkko@kernel.org>, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Erwin Pawliczek <pawliczekerwin@gmail.com>,
-	Laveesh Bansal <laveeshb@laveeshbansal.com>
-Subject: Re: [PATCH v2 0/3] crypto: ecc - Fix P-521 public key generation
-Message-ID: <axYduLieAeKkV7eR@gondor.apana.org.au>
-References: <20261128-ecc-p521-small-scalars-v2-0-0648f492bca4@gmail.com>
+To: Timur Kussainov <kusainov.timur@gmail.com>
+Cc: Corentin Labbe <clabbe@baylibre.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Heiko Stuebner <heiko@sntech.de>, linux-crypto@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] crypto: rockchip - fix hash timeouts and debugfs leak
+Message-ID: <axYdyhmNP7ZkNKso@gondor.apana.org.au>
+References: <20261128204745.1044083-1-kusainov.timur@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -71,45 +69,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128-ecc-p521-small-scalars-v2-0-0648f492bca4@gmail.com>
+In-Reply-To: <20261128204745.1044083-1-kusainov.timur@gmail.com>
 
-On Sat, Nov 28, 2026 at 05:38:27PM +0000, Arun Iyengar via B4 Relay wrote:
-> Two P-521 fixes for crypto/ecc.c and a KUnit test. Patch 1 keeps the
-> random initial Z from commit cd65eaf17841 below 2^521: with 576 bits,
-> every P-521 ecc_make_pub_key() call fails with -EAGAIN. Patch 2 fixes
-> the scalar multiplication for scalars below about 2^259.5. Patch 3,
-> suggested by Laveesh Bansal, tests P-521 key generation. No in-tree
-> caller is affected yet.
+On Sat, Nov 28, 2026 at 03:47:43PM -0500, Timur Kussainov wrote:
+> On RK3288 (tested on an ASUS Tinker Board) all hardware hashes of the
+> rockchip crypto driver currently fail with "HASH idle timeout" and the
+> rk-md5/rk-sha1/rk-sha256 self-tests fail. Patch 1 fixes the inverted
+> completion poll that causes this.
 > 
-> This series was developed with Claude (Anthropic) as a coding assistant:
-> it wrote the code and the commit messages. I reviewed it and tested it
-> as described in each patch.
+> Patch 2 fixes a debugfs directory leak with
+> CONFIG_CRYPTO_DEV_ROCKCHIP_DEBUG=n, which leads to an oops when the
+> stale stats file is read after the module is removed (found while
+> testing patch 1 by reloading the module).
 > 
-> ---
-> Changes in v2:
-> - Add Tested-by from Laveesh Bansal to patches 1 and 2.
-> - Patch 2: note that k = n now runs the ladder on 2n.
-> - New patch 3: KUnit test for P-521 key generation.
-> - Link to v1: https://patch.msgid.link/20261114-ecc-p521-small-scalars-v1-0-7b114f076b33@gmail.com
+> Timur Kussainov (2):
+>   crypto: rockchip - fix inverted hash completion poll
+>   crypto: rockchip - fix debugfs leak when stats are disabled
 > 
-> ---
-> Arun Iyengar (3):
->       crypto: ecc - Keep the random initial Z below 2^521 on P-521
->       crypto: ecc - Fix P-521 scalar multiplication for small scalars
->       crypto: ecc - Add KUnit test for P-521 public key generation
+>  drivers/crypto/rockchip/rk3288_crypto.c       | 19 +++++++------------
+>  drivers/crypto/rockchip/rk3288_crypto_ahash.c |  2 +-
+>  2 files changed, 8 insertions(+), 13 deletions(-)
 > 
->  crypto/Kconfig    | 11 +++++++
->  crypto/Makefile   |  1 +
->  crypto/ecc.c      | 31 +++++++++++-------
->  crypto/ecc_test.c | 94 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 125 insertions(+), 12 deletions(-)
-> ---
-> base-commit: 9fb9278d13dca54ce7ecd3254c7df8839e59f03d
-> change-id: 20261114-ecc-p521-small-scalars-601dd880c8bb
-> 
-> Best regards,
-> --  
-> Arun Iyengar <aiyengar1990@gmail.com>
+> -- 
+> 2.47.3
 
 All applied.  Thanks.
 -- 
