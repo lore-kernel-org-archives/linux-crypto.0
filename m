@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666707;
-	b=AVVcLI2IU+xnQXpxQVcd7Yr9aPFMvzpzqK9108k5aofY09PglufYLpwi8GDuDDevhN4/
-	 V6soTzBTgGoI1RGz0z4ec6pVAnxAbrmdySuc1H9OaoazqVJTakJELKdS4IbOaBn71rkLc
-	 tb/9XYvV5g0vObrnvbGJdylkCmqpckJag52VnY0ap4g3b5L9YmjGccf8RRsPh5lZJP2Xo
-	 jfTglURYchaSkSOvM6Yx93A5rTudRftxrrSZBHI0dneOWpvBduw2BU3vWp1DsRaVJP21D
-	 A5kaYyt/YG6le5e46e4pQuKZTb0Zdqof/FvOO3fqv/+4OD78MHfYCbk88J9kGfzcL+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666707;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=44shn0hoUCI/Pvk927xpXeWvceY7sotYtgyRo0T56AU=;
-	b=14TUC+3uzOsq2pnNJ/i61RPbjGNWIQJovZTiN3MhL9n4PdLXELKznyGktR7W5PgkK0lz
-	 47VtkFpgwqsPLvh1MDW1e+0vjFT7UEltbQXlvFF/zYL02MoM0gF+3yLiab4sokEh3b4w6
-	 QLUy3AOUX48rWyw8xHPg3WwWvYgf3ddBcVNyjqDv9Vm3NUuGrm/rT8+tMwmQbc0enGGte
-	 Qn/DliNlKOk/3Us2ihWktsxQ4CwjSowYD5w9g40CW+83kBk7GVhbESuJgOmAZMzzV62eI
-	 1OUuS+2CYcQ2cNjY+jSYbLMJrMio6T7L1GzJe/V3xkSCgzueHEAZFFIBeZ/NmIvlZtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgQayn7G;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796666781;
+	b=3eQLYaDxy5nfqmcfxOeDtiViFKz5Fc9j3Kgkawe0ln1XQnHb2Fp9ay4a7uyjwR4ag8bm
+	 +r4yxF53V1M0+CW9X4Q/C38ONIZp8uwbfJXAedSM8D4mgWolmNhhhb+2EE33S3CANptqp
+	 bAXhtXTi5dTe3KE0+NBfLCW1S4Edt3b/MBeqwYi0i+YwqNoJXi/ZLZB83u+Y5rEwocrsh
+	 posEQmUFIGkKozG95mrwDgBJCvFPcKc0bjWzUeKbognSW9CGj54o/uZ7bhdhK0YJ+Df3F
+	 Jam08087gnKuQGprKCNWBTG2dqBRR5AEgmLdWHxLUjLZkwKcQ2WlEO+pCPTpzBk09/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666781;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=lD7aISk5jr5bMETm0BGPByMCmuVEV9bOE8cw6a8E+hk=;
+	b=2qS/ub+KcAqwEQhR4+or4swv7BSBmDc9Si4R4xpBi/1xc93/8SR8rSTQPOzxc2492tKl
+	 ILCO8rdgpuCJPgnviNNJPROcfNrhhYwQrlO6lp32YvOJ83FeQh62hWXjbH8FhORhjDeNP
+	 VwkfCw2CSYK4aptqimwKJp10zIklLKhAJSkgVCbSH+M6zrp0F4tLJMpcs5Ri2AneRj0Fb
+	 awuaQscnH/7TqffgBBi+9oRy7lytFubjiqzCsVi6nMqSCsXQrFXfrwstqwzKrzXoOh+HW
+	 rVs7Gvly/RvICJiIy+8L+Zezb1AdaPTOMtO6hxnPUsZ1jkF7SiR6gWZxQ8rWhggn34w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=gIVkGlvy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22176606A68B;
-	Mon,  7 Dec 2026 18:05:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615D1606A32D;
+	Mon,  7 Dec 2026 18:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 615D1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgQayn7G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63861F00A22;
-	Mon,  7 Dec 2026 18:05:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666706;
-	bh=44shn0hoUCI/Pvk927xpXeWvceY7sotYtgyRo0T56AU=;
-	h=From:To:Cc:Subject:Date;
-	b=CgQayn7GfkUJ9XL9FQOcFegtYcGQaWRuDdnEU3JKuvmgxjrjt49Wl8LcW4wikuOuf
-	 Qa0nXskIBhzzuMi1yVPWBxWdPNdc563vz+ShTPX0B2HsSHab7nIIhQqSxqWdCnNm/h
-	 I9OmblVIw62u8eIwivzU/r2xOFAr/lLvGDYn/FWPEP6jvb0OC35Pj5DMgOdvX9SR+B
-	 G2tyVtCUfqH6b4FyPhxcLWeVDgfM3QatCR2ZEfGBuxXsDjWrlWhbVODr1whUD/y9kJ
-	 Z/8NtNNMrFNlraxbTNxCsiS2RcA/GHR7o34w01JVOkj7uMS6mc726RqQx0AvZ53gP5
-	 qC6931iM/f+dw==
-From: Tycho Andersen <tycho@kernel.org>
-To: Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Naveen N Rao <naveen.rao@amd.com>,
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=gIVkGlvy
+ARC-Seal: i=1; a=rsa-sha256; t=1796666771; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=dAGO080yLhHvv+GPS3Irm7E2TwPvlTxAamoNM4n5PucnY1HBqBHa7ncw5wtsssJZsdIyQSdnowSOA3i9hTf/x3eFQr5UxOAYDh46xJET2cQrIfyZDVmV/Ey5IvUZ4Y0squwNyrF9myNRUnR545JPiq4SQ4OCv1fLc7RkHVGNUAY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796666771; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lD7aISk5jr5bMETm0BGPByMCmuVEV9bOE8cw6a8E+hk=; 
+	b=HZlG+Trzoe2MH1efUAiBWct3vj6xQclKa7xVoCgm0PvHsz4byHsX3XwnSXCR/J2pST9exJoQZMLWLQDWAqfnCiCgFdfHn2spduA1ls7oV4HEmoOiVuWkPbE7Orgd33gf2r86MRijL8+ShzEj9AXukki+BOldqrH46ntsnZKq0Iw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=gIVkGlvygZatAYixUnWJaC/v92XexEtmI6j8I9stpsGldzbdUdffhWsAGLu0Hap69fLixF1MqcrJbd3v/A4DDUH5ABQgPw6F4xeIFoVDoLQOXcwHyGehlWUA5XjR1Qr2wec97/Yn62gC3u8zSoLUfZZ79D17O8Mi8Ly4Mv63uLQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=lD7aISk5jr5bMETm0BGPByMCmuVEV9bOE8cw6a8E+hk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796666769854957.5739702607244;
+	Mon, 7 Dec 2026 10:06:09 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	Eric Biggers <ebiggers@kernel.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
 	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Tycho Andersen (AMD)" <tycho@kernel.org>
-Subject: [PATCH v1] crypto: ccp - Add firmware hints for Turin
-Date: Mon,  7 Dec 2026 11:04:28 -0700
-Message-ID: <20261207180428.1790508-1-tycho@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] lib/crypto: Add an Adiantum library
+Date: Mon,  7 Dec 2026 10:05:59 -0800
+Message-ID: <20261207180601.58663-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,37 +69,45 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-From: "Tycho Andersen (AMD)" <tycho@kernel.org>
+Adiantum can only be used through the crypto API at the moment. In this
+series I add a library interface for it similar to the one for AES-XTS.
+I also converted crypto/adiantum.c to use it.
 
-Turin has two relevant model ranges 00-0Fh and 10-1Fh. Add
-MODULE_FIRMWARE() for both ranges so that it is included in the
-initramfs.
+I used an LLM to help me with the research, the initial code, tests and
+reviews. I did the final changes and reviews myself.
 
-The driver already requests firmware for these names in
-sev_get_firmware(), but that only works if the firmware is actually
-included in the initramfs (or if ccp is probed later).
+Laveesh Bansal (2):
+  lib/crypto: Add an Adiantum library
+  lib/crypto: tests: Add KUnit test suite for Adiantum
 
-Signed-off-by: Tycho Andersen (AMD) <tycho@kernel.org>
----
- drivers/crypto/ccp/sev-dev.c | 2 ++
- 1 file changed, 2 insertions(+)
+ .../crypto/libcrypto-unauth-encryption.rst    |   7 +
+ crypto/Kconfig                                |   6 +-
+ crypto/adiantum.c                             | 512 ++++--------------
+ include/crypto/adiantum.h                     | 107 ++++
+ include/crypto/internal/adiantum.h            |  69 +++
+ lib/crypto/.kunitconfig                       |   1 +
+ lib/crypto/Kconfig                            |  10 +
+ lib/crypto/Makefile                           |   3 +
+ lib/crypto/adiantum.c                         | 369 +++++++++++++
+ lib/crypto/tests/Kconfig                      |   9 +
+ lib/crypto/tests/Makefile                     |   1 +
+ lib/crypto/tests/adiantum-testvecs.h          | 225 ++++++++
+ lib/crypto/tests/adiantum_kunit.c             | 166 ++++++
+ scripts/crypto/gen-adiantum-testvecs.py       |  66 +++
+ 14 files changed, 1126 insertions(+), 425 deletions(-)
+ create mode 100644 include/crypto/adiantum.h
+ create mode 100644 include/crypto/internal/adiantum.h
+ create mode 100644 lib/crypto/adiantum.c
+ create mode 100644 lib/crypto/tests/adiantum-testvecs.h
+ create mode 100644 lib/crypto/tests/adiantum_kunit.c
+ create mode 100755 scripts/crypto/gen-adiantum-testvecs.py
 
-diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
-index 8c2af8e24855..862ecbd0b8ee 100644
---- a/drivers/crypto/ccp/sev-dev.c
-+++ b/drivers/crypto/ccp/sev-dev.c
-@@ -88,6 +88,8 @@ MODULE_FIRMWARE("amd/amd_sev_fam17h_model0xh.sbin"); /* 1st gen EPYC */
- MODULE_FIRMWARE("amd/amd_sev_fam17h_model3xh.sbin"); /* 2nd gen EPYC */
- MODULE_FIRMWARE("amd/amd_sev_fam19h_model0xh.sbin"); /* 3rd gen EPYC */
- MODULE_FIRMWARE("amd/amd_sev_fam19h_model1xh.sbin"); /* 4th gen EPYC */
-+MODULE_FIRMWARE("amd/amd_sev_fam1ah_model0xh.sbin"); /* 5th gen EPYC */
-+MODULE_FIRMWARE("amd/amd_sev_fam1ah_model1xh.sbin"); /* 5th gen EPYC dense */
- 
- static bool psp_dead;
- static int psp_timeout;
 
 base-commit: 4a0b86f8d3026460046cf6a2177527c85737809d
+prerequisite-patch-id: c8aef1697a5fb33adb332f5a8fb27e6ee538969d
+prerequisite-patch-id: c195abe5e80770ec069a5ec9316dab45d00d0da9
 -- 
-2.56.1
+2.43.0
 
