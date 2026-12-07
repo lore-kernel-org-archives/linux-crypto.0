@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650590;
-	b=ea+Guti4moGNrpW4JALhPkrfZYZ13f0hz8WVXVQ6WoTFS/jEtkf9yYP2h4XCT+9wZTgD
-	 xbdL/h91xLQZueLmBtz4c2p4Jo30MUgK+MsIr24qgOn0iYnLjabNS1vYyEGt+rlDfpPko
-	 aceUyecVq5YGYUg9N2ax1c72CAZffIdaqp/pcvZn6i6IdX0SK23PKec41qk27fv61KC3u
-	 XdzTAT29PLR0eBnKF7R7KQ1qR9tWHX5ivV2vcJOc9TUhsAOBNuMSwzqES3P20QApIWnMg
-	 uPDOMjrR90n9qgsj38DgvKdOJB32vW33UAIYpROAWsryEhJv4g8ZUItjv+0Sr/Iib+A==
+	t=1796651037;
+	b=iJOd9IAGBaNSUaBwktAZgEmvnZmwXDXGHNJCMK3RmnIrdbLAhkzArO9+JqWX+Yo4kXaf
+	 vNB0ND9qG/cJMWqxkEExO+Z0Esi4gK29Uz75XUCaysy+auiewlO3K/1TtgzG0dJUHRILM
+	 fhz17d++9ES+mRDxIKQMOcZpdplPW2Rw97t7FFeqMjMHGYdQVTojnPfF9TYXkIZ+oygFn
+	 kO8XFVHCsRdJGPzWLIN56Qbt+/0Hibrsx2xwVLeKgVsGenwZIGxO15F3F8bhBPFjJ8ERm
+	 xOnJpxq/GzatCbaTDUsmm9VI0XrMznKATJ84PXD1ek7J9FBSpNJoPIn6JwR84a7FGQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650590;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651037;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=UcAMzdcU8PwQdzjoVe0eiUNdkyoMD1mCwAgUf5Jiz5I=;
-	b=E7JItcx/RcIT6o8T3dqcfS3Ad5GQ5si7tbvoaf0dGKyYIn1nbCtFgj/3W0rDe6iK+Nrm
-	 QOyovEz17ZxrP+emgrMuNfKUlU1WS02OfUZ+EM58NbjXsUaIGmsV6+bpKv6yeVBVQ4qBP
-	 r/6cXl1dwbJd+GAGVSusvc6l1Ak/xP6ZGD38yKQ72tSdqXPLPBd9tGfG4KLxrDd5T1pKX
-	 wRv5ige1KG+acNpmA79g9YHUAj1EQEa9vlx/4NcmGutBAi890G0rK4LqiRqThN+FWo/5s
-	 tx3QXTQEV8vGRKx4oBosbT3bW73MCqAFIW/LzyssFh2xpF0e3dJlvPRyTKwZxXEdwbQ==
+	bh=i8i4SWzjax+j8G5LPEZuAI0HBF+ShywGNef+ZLCzBAg=;
+	b=WV2fSKmNCwW+HbYZqFsBuIeExx+4AyJ5pQCecApdjR4m7sYCJ3aS3aGkVV23NMSNoN2R
+	 3WB8q8umsymmsWKpl0Dij/HDiErxNIAbpE6Y7tiE5nmAoutXpqCi23WwmnnyAu+y3pUH0
+	 IurUsspEKhjr54VrewIL55T3q/JyM3xCCcVoiRb7dn3zi5sH/QKhNxws18pwOkdXpp0uy
+	 s9h4V7J8tvHC7lv7LHSfWr5p8q8cUUry/AMosC0ql1m77rMhnTqVwP9rDIhF2rB7F5N3q
+	 yICcTAa+ovbPb4eS415GPRZKq8lkQOw2UG/m4Nj8A6xtgdIq65lXD6ffT37rb+Pu+KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RJUkVNpu;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23FA0606A332;
-	Mon,  7 Dec 2026 13:36:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23FA0606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 2b285240f24311f19a56ed5b684f684d-20261207
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NAME, IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, CIE_UNKNOWN
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:3c2c8526-dd1c-49d9-9f01-cb8c1e6ed601,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:3c2c8526-dd1c-49d9-9f01-cb8c1e6ed601,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:9dd561e0783f22864c6ba64adf93489e,BulkI
-	D:261207213616RX4TPY24,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:ni
-	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
-	:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 2b285240f24311f19a56ed5b684f684d-20261207
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(106.47.122.176)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1551567458; Mon, 07 Dec 2026 21:36:12 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: [PATCH 0/2] crypto: af_alg - fix ctx->more state and sleep deadlocks
-Date: Mon,  7 Dec 2026 21:36:07 +0800
-Message-ID: <20261207133609.1453470-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E523C606A326
+	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 13:43:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E523C606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RJUkVNpu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796651033; x=1796910233;
+	bh=i8i4SWzjax+j8G5LPEZuAI0HBF+ShywGNef+ZLCzBAg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RJUkVNpuqNKgQC1yQyooBfLIb1L4Be6zKnLLxdfsjmH9CC/rTy2OQBDxxUa5dfKZX
+	 TdUzD03IsJR7oHU2t4Xte4eOih+d73ngpYoy0E9iPf6DvWS/UvkpX6gLT1ILEFbYMc
+	 KewQZzi1FZ1RWWGJY8Vzd/FJyhaGsw+w1hYQDLVOMPXmGRTmpa1ZvdnZHATj8lM/PF
+	 PlXVvPAv75uIy4vqTCIBhYDCo9l/8ji2sScr47ivrJSSWnyW2a7bVzFMtID1nQtLls
+	 P9YRFf/iziogXi08k21k3MUVxXTxBugP8jsoUWtsXUb3H6XLUI8IHs9nfG/1fC0dW8
+	 ih/Fp9z7zB3Ww==
+Date: Mon, 07 Dec 2026 13:43:45 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
+Message-ID: <20261207134331.952105-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 366d2cd60739b54bad6a7c5be1fcf029dccdbb17
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,33 +61,63 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Two fixes for crypto/af_alg.c.
+drbg_seed() asks the jitter RNG for entropylen bytes into the second
+half of entropy_buf. When that read fails and the failure is
+tolerated (non-FIPS mode, or a transient -EAGAIN during a reseed),
+the code still doubled entropylen and fed the full range into
+drbg_hmac_update(), even though crypto_rng_get_bytes() never wrote
+anything into that second half. jent_read_entropy() returns early on
+a health-test failure before copying any bytes, so the region holds
+whatever was previously on the stack.
 
-1. Keep ctx->more set while af_alg_sendmsg() is copying.  A short write
-   can then be continued without -EINVAL.  AEAD no longer processes a
-   truncated message, and a concurrent skcipher recvmsg() keeps
-   CRYPTO_SKCIPHER_REQ_NOTFINAL and ctx->init.
+get_random_bytes() already fills the first entropylen bytes
+unconditionally and meets the seeding requirement on its own, so
+this doesn't appear to weaken the DRBG output. It's still reading
+uninitialized stack memory as entropy.
 
-2. Wake the peer before sleeping in af_alg_wait_for_wmem() and
-   af_alg_wait_for_data().  A blocking sendmsg() and recvmsg() pair can
-   otherwise wait on each other.
+Fixed by only doubling entropylen when the jitter RNG read actually
+succeeded.
 
-Applies to cryptodev-2.6 master, after "crypto: af_alg - wake up
-waiters on zero-length final message".
+Fixes: 8f7977284331 ("crypto: drbg - ignore jitterentropy errors if not in =
+FIPS mode")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Verified with a standalone reproducer of this control flow under
+Clang MemorySanitizer. The unpatched version reports a
+use-of-uninitialized-value when the jitter RNG read fails in
+non-FIPS mode; the patched version does not.
 
-Tested on arm64 KVM with KASAN, PROVE_LOCKING, PROVE_RCU and UBSAN,
-using cbc(aes), ctr(aes) and gcm(aes): short writes, concurrent
-streaming and the zero-length final message.
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
 
-Guicai Ma (2):
-  crypto: af_alg - set ctx->more while sendmsg is in progress
-  crypto: af_alg - wake peer before sleeping in sendmsg and recvmsg
+ crypto/drbg.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
- crypto/af_alg.c | 62 ++++++++++++++++++++++++++++---------------------
- 1 file changed, 35 insertions(+), 27 deletions(-)
-
--- 
-2.47.3
+diff --git a/crypto/drbg.c b/crypto/drbg.c
+index d66c7211d6bb..f706a54561af 100644
+--- a/crypto/drbg.c
++++ b/crypto/drbg.c
+@@ -296,9 +296,11 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
+ *pers, size_t pers_len,
+ =09=09=09=09=09goto out;
+ =09=09=09}
+=20
+-=09=09=09entropylen *=3D 2;
+-=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
+-=09=09=09=09 entropylen);
++=09=09=09if (!ret) {
++=09=09=09=09entropylen *=3D 2;
++=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
++=09=09=09=09=09 entropylen);
++=09=09=09}
+ =09=09}
+ =09}
+=20
+--=20
+2.51.2
 
