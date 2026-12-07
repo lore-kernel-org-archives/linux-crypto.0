@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653892;
-	b=e7bzqEjrQRmIHMzcR3mtYx3mLTUszunctl0fa4rHRVXUkqBEx0RRXWknPN1FDoArxddT
-	 5ETpU3i0KVmPOghlgkL8fIwqgdAbQCKdTu0tLgi0Dns74oPA7X8tur6VyjOyq6ZUd1bYq
-	 4lrWyD3L66V2p3y/AyVYJbtgDzXVdbLF5TAfZHA+zZIooDvmNV3/o3k0iIMrOmbm/4HZ7
-	 +TpQLlWPTVVthdsYHB+ot2h1uTPhvlQmpcUeCssCdBD6HiA+hpycoWLTbRPOKgn0rSPRi
-	 pwb9EfgA5Upe4NS6ZMlA+Leh5bb9KpFwMRrGNymD5eWH8P7AZvh5/aM/fIG+q44VX5g==
+	t=1796655427;
+	b=ylCbdHMIPH+LsfTmKmeVKCoq35BDqjwF/ifcc6hhYxZUscTSR0ovbKW4ddrqtSn0cSRS
+	 xpK4zunkNPfOIn7YUGXvMe8m0zFuszAH9zR4IYsZ/w8DRmcnEIzcc4b9pro97IunGX1e4
+	 TaEtHgV76Ez9wTB8lfzwL7W3dHFLzD0ujcS3/+Gs8IL9XTC90A45hJhmksV8304wbtGTV
+	 /0yyvfmNnvzu2ww/vxplyv/A19PBxaqGeQVMWigK238aTnbjMTW0z9QubXfSoZodgrHCI
+	 Z/wHLgZ3xwg7M9X2PvA1ijVcyImYNw7gysHY6a6+2p0xyI5I2LkySrhRpJjloO7NORg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653892;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RAbQpWS5uCIdPII77I5WMFRyp8z0fRzmEsqk1/fQxF8=;
-	b=nBQ9hb/w1YnOz+X/11s4uRvA2gC/Km3rsjvXURpzkpK+a6jYjKseqBceaqWg68WZ6pSS
-	 jUWn+BwR29M+Nmm1LsxoGYtN4mZrje2X+Ns2YrA0fwL9ensZzYDuQzj+fWKSTm36ydzO3
-	 6/krzQbdekZzIhAvZI345nmww9D8bEgF7kn9TQQ7tOKl6kdtA3HfwnT+NTBJ5Bnvf8wpc
-	 Fq5Jq3/DPgzNcEDaOYZ/3IH7eSEAxX2r2kGOJk5DXwNkwQc1T56hHdMa148fQ2iPv1onR
-	 7o5up69ry/x7r03K1EIO6wivVRKJ4u45NSdxOpUB8CpuB26jINjOmBPqiZFNJRKK5mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655427;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=m0VlylRZVz/Fj033d0jTvBl8CMiNrOJlNMkNyIJacdo=;
+	b=TZFhez/vFDho++Bm0fvcgkikBhASQS1zVoGVWY6xEWlbgWw3tNMacjp5JixkwWCXa/8B
+	 RCjnao/uAsOJ5xuZKXP3C49wKz39HUNGAqTM8OB1nCmS4dJVyXqzHaXgwzShKF7ONYIjH
+	 au/5kizPs7kbgJJfgbw9oYgEJtaaP/1vtL4H8OtK6ArUd5udRKTqVyxVSPbcDmDtNcRFz
+	 Cu+ckPjaYtZwaynexIV7Y+G2IuTU51PxLNH4TXBe4s42M4rLJu2MD89bUQOgfD/yasGsP
+	 c72qgsM+2A8ifKORDOwgZ63QLFAFuZsTQdO+PKBc6plD7JuY6ONubZyC3skWDx8dk4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sS0dWHRI;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yisiwd4k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4803606A324
-	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 14:31:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4803606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C473606A6A2;
+	Mon,  7 Dec 2026 14:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=sS0dWHRI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796653879; x=1796913079;
-	bh=RAbQpWS5uCIdPII77I5WMFRyp8z0fRzmEsqk1/fQxF8=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=sS0dWHRIilJCJq0CpwJ5O1qM34E0O72YohPRs1uZQvVq2IPHFzI4xCrR/75xKu72C
-	 3xbAC8oKJQthnh5l4jWWgV9i+UMfGTD2qoZlLkQGsr9MCGBAa2Iyi6ccg99WdnHwKo
-	 5zhTdZaBvcpnSUi+SPjZdLX5xxgI+pKxTAAovU1S5Yr9iOE/w7hVKnYRTMhNEOx8q3
-	 1gdTibiNOPcDcEaiy45HdHTxZxjcza0dPCKl+JuwhiUYenNREXAkh2nmhCBBw/No7s
-	 W32vn1/qSo/E9jWM0RJl/o/EXxw793vmJ+RqIGWvRtMz21yZJq9RuojycwfhactcQD
-	 NXe0nZyjGOFUw==
-Date: Mon, 07 Dec 2026 14:31:10 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH v2] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
-Message-ID: <20261207143047.957998-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: ee130c0f73768752d08a2f5bcb69e015dd947390
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yisiwd4k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B117D1F00936;
+	Mon,  7 Dec 2026 14:57:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796655427;
+	bh=m0VlylRZVz/Fj033d0jTvBl8CMiNrOJlNMkNyIJacdo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yisiwd4kJmAThxVzazBLNBeg4gWNrAwH5C8v3c4N+sjvFWsQbwnrWx2mmmf2O/BB1
+	 /yXR5n8ryiPVUxMwGe7SJ0V4VLuA668XowM5C+kwRLItHeOqA9kiRbbyOrL4q1IAam
+	 YpMqPDsETijlgAbUFfF9iCrtvOhkbm+aVjYxKA8O7rJvUgUlJkOxFlh3rebfrI9X7f
+	 j9gxZ8MLpJ8q5o530R0ia8Td+vKYaQ6A8WVRZEGFtEjlmjXLgLUsdpex/CvlijjLBF
+	 WdamJe0uTfzMm2md9ZGGVuTh6RfpsmQBYq8+uoigrGwCZhOxhuiRIH/WpBI05jTfYi
+	 yY+b/+wxOOktQ==
+Date: Mon, 7 Dec 2026 08:57:05 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Olivia Mackall <olivia@selenic.com>, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v2 1/3] dt-bindings: rng: Add Cortina Systems CS7542 TRNG
+Message-ID: <179665542475.4058350.2054796541232527089.robh@kernel.org>
+References: <20261124-b4-cs7542-trng-v2-0-0192937b44be@gmail.com>
+ <20261124-b4-cs7542-trng-v2-1-0192937b44be@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,81 +62,20 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-b4-cs7542-trng-v2-1-0192937b44be@gmail.com>
 
-drbg_seed() asks the jitter RNG for entropylen bytes into the second
-half of entropy_buf. commit 97f2650e5040 ("crypto: drbg - always
-seeded with SP800-90B compliant noise source") replaced the previous
-unconditional bailout on a jent failure with a tolerated-failure
-path, but left the following entropylen *=3D 2 unconditional.
-crypto_rng_get_bytes() never wrote anything into that second half on
-the tolerated path, since jent_read_entropy() returns early on a
-health-test failure before copying any bytes. The code still fed the
-full, doubled range into drbg_hmac_update(), mixing in whatever was
-previously on the stack. commit 8f7977284331 ("crypto: drbg - ignore
-jitterentropy errors if not in FIPS mode") later widened which
-failures take this path to any non-FIPS failure, without touching
-this.
 
-get_random_bytes() already fills the first entropylen bytes
-unconditionally and meets the seeding requirement on its own, so this
-doesn't appear to weaken the DRBG output. It's still reading
-uninitialized stack memory as entropy.
+On Tue, 24 Nov 2026 11:20:19 +0300, Fil Dunsky wrote:
+> Describe the Elliptic TRNG register block and its reference to the
+> shared global control syscon.
+> 
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> ---
+>  .../bindings/rng/cortina,cs7542-trng.yaml          | 43 ++++++++++++++++++++++
+>  1 file changed, 43 insertions(+)
+> 
 
-Fixed by only doubling entropylen when the jitter RNG read actually
-succeeded, and logging the single-length reseed on the
-tolerated-failure path instead of staying silent.
-
-Fixes: 97f2650e504033376e8813691cb6eccf73151676 ("crypto: drbg - always see=
-ded with SP800-90B compliant noise source")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v2:
- - Corrected the Fixes tag: 97f2650e5040 is what removed the original
-   unconditional bailout and made the fall-through possible;
-   8f7977284331 only widened which failures take it.
- - Added a pr_devel() log on the tolerated-failure path instead of
-   leaving it silent.
-(Both found by Sashiko's automated review.)
-
-Verified with a standalone reproducer of this control flow under
-Clang MemorySanitizer. The unpatched version reports a
-use-of-uninitialized-value when the jitter RNG read fails in
-non-FIPS mode; the patched version does not.
-
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
-
- crypto/drbg.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/crypto/drbg.c b/crypto/drbg.c
-index d66c7211d6bb..959e87d605f0 100644
---- a/crypto/drbg.c
-+++ b/crypto/drbg.c
-@@ -296,9 +296,14 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
- *pers, size_t pers_len,
- =09=09=09=09=09goto out;
- =09=09=09}
-=20
--=09=09=09entropylen *=3D 2;
--=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
--=09=09=09=09 entropylen);
-+=09=09=09if (!ret) {
-+=09=09=09=09entropylen *=3D 2;
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09} else {
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy, jitter =
-RNG unavailable\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09}
- =09=09}
- =09}
-=20
---=20
-2.51.2
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
