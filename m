@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796668967;
-	b=ACtC2AkHplw8JRKEfQZ6erDBPC91kLYZrJOuzQKInZS7NxWqHcp8LpEEz4zVOJJkq4EE
-	 53ismDbKYbjeDWRWX6+0SLxQ7yRU+lAQcSdqcFp5uDILrwsxSGEOyG2w9FOZjYzKRfZCj
-	 kEek3wz2IU7NRoy45AojdOz8xI1usRtWZi0ppC5WrWJDIHkT4K9RhokLz4SKJ7A4zoSOX
-	 0XQ+wEmFjeJollwAQv3o1PqbYa9nTf1s2BNRtGZORzUWwJ///1MlDkQguTOydMY5PXnRX
-	 QrioxcFs4n60wR7MFLk6KV4rRayDN/GYCaxwqpdvuZYiEUVkGT9AnBy86I61WC19A/w==
+	t=1796669108;
+	b=JqntmRaW0GHJ1QDXYQlTEcFu0ZFw4MpYt7puE8A/6Rs+dLbCb05zPxbOnqahgrPdz7Iv
+	 LPb4oef8kwWJrAvgXJN59t8vX6FiAfUBqZID3CipYVUeHClDJMRvGcpXPR7FsISLxzvA3
+	 0hyKTmm1edqpYT8Ino1X05C068a0yFxJCzrNO8/F0yydFGKuie/RU5/41T5PjLnvrN0jp
+	 UyZ2p8gZy8FngS/2EZ+UxDW8K/QvHhKYwH3RpIKzduO5xpvxheAx1CBrmGh3H6Q88Ku5F
+	 VsTLSsjUgsfwGTBwvUkA5xPeLgO2KuhAADsDZD7M2w1vK3InoO2eQp998dfTJ2rp5wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796668967;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FRHjYijXQjRSSPR/k18hg2QS7pJPQBisJMuuI3z7WXc=;
-	b=qktRZ7GWZKwZVHjfWxijRtz/4y9xD5K/CjFK3as/bK+y2RgTQVUhjw5Hvg7TTcQjZ5j1
-	 /r/ZUqcrheEGpg2Z1HINub1aWgVF/XeQ9QK7NXMJVjU4GGCASBz+3CW0GabQ/eMKTg6s6
-	 9Pckp9Irku27rXWthDXaYMdzA9m/1QzvChHRJB5HeJPvFWsw0qnh/CT0O58YFJwkbbyBP
-	 31sMMvRkH2pMW9ChZGaRfwDOLka6MPGtt7guvKW7GoBgSWorJakPBUrUuh+4XIXliYn93
-	 j8guXsPp+R2k8BQYkO7Fdsn0oc9ENCRgHZVdJohKGpBKlrc3zG77GJUjYLNpyUFChtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669108;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
+	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
+	 References;
+	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
+	b=P0EQfdIBdhbWvtos41p06eioLw7zmuO21yKHwpwZ4KiYcLkFaoVdoEPbxlbn/221TUY0
+	 IGDd+dYgrvkuunkm9VQQeU2Z74aRdulGi478xYIl7571n2fBgzG1gGGrABzLopXc2OsTU
+	 s4fdYR8qeViTL1Gy/+yzgPUdWuSBTPhfX2XoZihFZzHjmXQt/F24Yn7s5Z7adzHAHPdQK
+	 7KRuRkjzvm9O3daqDpETaOfRvi2NPp3K6Jwv5WpN3LIW+b7U1uqp07xq6tF7TxsJQ4e4x
+	 pSC5VPL7HrmYxbCNCuBopzfTu8Lz/qfuVIJzffN2oTsk0P16SH/YR3OK+OVN5DRj3yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P66nSaeH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="hLU/9Gt+";
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C09D4606A31D;
-	Mon,  7 Dec 2026 18:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99223606A335;
+	Mon,  7 Dec 2026 18:45:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99223606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P66nSaeH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1FB61F00936;
-	Mon,  7 Dec 2026 18:42:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796668967;
-	bh=FRHjYijXQjRSSPR/k18hg2QS7pJPQBisJMuuI3z7WXc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=P66nSaeHjjwBOCQ1QUG+e3Kr39YGlEuhqDK16ukvDDfB0DiGXQbj4Qo6BilM8ceSC
-	 hgxiy7SXrIJFF/aoBIPJKtlEo0GVTLjYwg+Y0G2S/buVnzSPf7aR1WL0cXM/pmcTA8
-	 rFlTQD6uj3BsS/jmsrnuxyAnyFSxeYyAYaWYloBwHqJhkc1TsQtEZDjNo1QLIctVaY
-	 Hah3fqCxbSWS/zAbDHlqR/jdRgyMDLniiLXYsTt6wU+ORuXXgl0fmZ7mgzM9raVLoB
-	 zDIgDAzJ+n2Z6hIJE8qXtkSMTVE8uF2SFgPxI8jiscZJ33VPAzzhaBwuIW38vg8cZT
-	 2MbpiZn2k0Vug==
-Date: Mon, 7 Dec 2026 18:42:45 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-Subject: Re: [PATCH v5 6/9] mm: zswap: Obtain folio's wb_enabled status once
- in zswap_store().
-Message-ID: <axb9yK62wSqItol1@google.com>
-References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=hLU/9Gt+
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M;
+	Mon,  7 Dec 2026 18:44:58 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261207184458euoutp01d243e8537625e1f389fdb15156e4c368~vDQarivxZ1201612016euoutp01M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796669098;
+	bh=DdxgNbnu6MCTLQ7PMH6f4vs9iwGrqmAt2RlarjDbgDI=;
+	h=Date:Subject:To:From:In-Reply-To:References:From;
+	b=hLU/9Gt+X96NX8QeCa4Z1K/Pc3cyhdGqgD/UN4ugaAyXcRFz1JtCxcNQZ+dyHpK42
+	 qye7/AUaFGR1OmqewKwpDPDn5ot28nNx3V+w/B0s+RUQ5ZgawcbtbjvzthWQATTTQi
+	 8unVf02Kz5JbeSeqYix1K/gmAjGbFnySJ+bF1bII=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051~vDQZurmxb0347303473eucas1p1k;
+	Mon,  7 Dec 2026 18:44:57 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261207184455eusmtip294d12ec101bf5394be837ad1cbe736ed~vDQX5aHzA0619806198eusmtip2j;
+	Mon,  7 Dec 2026 18:44:55 +0000 (GMT)
+Message-ID: <93b6c492-cfa7-49dc-8ae8-8053945c5ef6@samsung.com>
+Date: Mon, 7 Dec 2026 19:44:55 +0100
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,137 +64,99 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201053711.8090-7-kanchanapsridhar2026@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [f2fs-dev] [PATCH v3 00/18] lib/lz4: stop forking upstream LZ4,
+ vendor it instead
+To: Juhyung Park <qkrwngud825@gmail.com>, Yann Collet
+	<yann.collet.73@gmail.com>, Nathan Chancellor <nathan@kernel.org>, Nick
+	Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, Richard Henderson
+	<richard.henderson@linaro.org>, Matt Turner <mattst88@gmail.com>, Magnus
+	Lindholm <linmag7@gmail.com>, Russell King <linux@armlinux.org.uk>, Thomas
+	Bogendoerfer <tsbogend@alpha.franken.de>, "James E.J. Bottomley"
+	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
+	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
+	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
+	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
+	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
+	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
+	Morton <akpm@linux-foundation.org>, linux-doc@vger.kernel.org,
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	Sungguk <sungguk.na@samsung.com>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, linux-s390@vger.kernel.org, Herbert Xu
+	<herbert@gondor.apana.org.au>, Jonathan Corbet <corbet@lwn.net>, David
+	Laight <david.laight.linux@gmail.com>, Eric Biggers <ebiggers@kernel.org>,
+	Gao Xiang <xiang@kernel.org>, "S. Biplab Raut" <Biplab.Raut@amd.com>,
+	linux-block@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, Nick Terrell <terrelln@meta.com>,
+	linux-parisc@vger.kernel.org, linux-mips@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
+	linux-alpha@vger.kernel.org, linux-erofs@lists.ozlabs.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261207184457eucas1p18eff92a6b7dc4d35f377cc41bb1c7051
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65
+References: <CGME20261202173344eucas1p2391f624bfb2029b6da47212f5be17c65@eucas1p2.samsung.com>
+	<20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
+	<9bb70578-26aa-4c94-a3a4-c4d4cbfa2d1c@gmail.com>
+	<axaGTVRNNjuguDOB@XiangdeMacBook-Pro.local>
 
-On Mon, Nov 30, 2026 at 09:37:08PM -0800, Kanchana P. Sridhar wrote:
-> Instead of querying mem_cgroup_zswap_writeback_enabled() in each call to
-> zswap_compress() for large folios, obtain the folio memcg's writeback
-> enabled status once in zswap_store(), and pass it to zswap_store_page(),
-> which passes it to zswap_compress(), thus eliminating redundant
-> computes.
+
+
+On 12/7/26 11:11, Gao Xiang wrote:
+> Hi Juhyung,
 > 
-> Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
-> ---
->  mm/zswap.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
+> On Mon, Dec 07, 2026 at 04:16:50PM +0900, Juhyung Park wrote:
+>> FYI,
+>>
+>> 1. The 'current' macro rename is merged upstream:
+>> https://protect2.fireeye.com/v1/url?k=ba6d4c94-dbe659a2-ba6cc7db-74fe485cbff1-25b24f9b970be76c&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2112
+>>
+>> 2. Latest LZ4 tag causes EROFS decompression corruption.
+>> I've been personally running latest LZ4 and encountered this recently while
+>> working on Android.
+>>
+>> This was fixed upstream via https://protect2.fireeye.com/v1/url?k=412bb13f-20a0a409-412a3a70-74fe485cbff1-d3e4a4bb5a70934d&q=1&e=1e6219f8-122b-43e0-a048-653d4057cb89&u=https%3A%2F%2Fgithub.com%2Flz4%2Flz4%2Fpull%2F2102
+>> but not released as a tag yet.
+>>
+>> Once other merge concerns are resolved, might wanna ask Yann to drop a
+>> stable release. I'm sure he'll cooperate if it's for kernel merge.
 > 
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index cdca497ef8db..c0c00696599b 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -890,7 +890,8 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, struct hlist_node *node)
->  }
->  
->  static bool zswap_compress(struct folio *folio, long index,
-> -			   struct zswap_entry *entry, struct zswap_pool *pool)
-> +			   struct zswap_entry *entry, struct zswap_pool *pool,
-> +			   bool wb_enabled)
->  {
->  	struct zswap_comp_ctx *comp_ctx;
->  	struct scatterlist input, output;
-> @@ -942,12 +943,8 @@ static bool zswap_compress(struct folio *folio, long index,
->  	 * to the active LRU list in the case.
->  	 */
->  	if (comp_ret) {
-> -		rcu_read_lock();
-> -		if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
-> -			rcu_read_unlock();
-> +		if (!wb_enabled)
->  			goto unlock;
-> -		}
-> -		rcu_read_unlock();
->  		comp_ret = 0;
->  		dlen = PAGE_SIZE;
->  		dst = kmap_local_folio(folio, index * PAGE_SIZE);
-> @@ -1532,7 +1529,8 @@ static void shrink_worker(struct work_struct *w)
->  
->  static bool zswap_store_page(struct folio *folio, long index,
->  			     struct obj_cgroup *objcg,
-> -			     struct zswap_pool *pool)
-> +			     struct zswap_pool *pool,
-> +			     bool wb_enabled)
->  {
->  	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
->  	struct zswap_entry *entry, *old;
-> @@ -1545,7 +1543,7 @@ static bool zswap_store_page(struct folio *folio, long index,
->  		return false;
->  	}
->  
-> -	if (!zswap_compress(folio, index, entry, pool))
-> +	if (!zswap_compress(folio, index, entry, pool, wb_enabled))
->  		goto compress_failed;
->  
->  	/*
-> @@ -1624,6 +1622,7 @@ bool zswap_store(struct folio *folio)
->  	struct mem_cgroup *memcg = NULL;
->  	struct zswap_pool *pool;
->  	bool ret = false;
-> +	bool wb_enabled;
->  	long index;
->  
->  	VM_WARN_ON_ONCE(!folio_test_locked(folio));
-> @@ -1658,8 +1657,12 @@ bool zswap_store(struct folio *folio)
->  		mem_cgroup_put(memcg);
->  	}
->  
-> +	rcu_read_lock();
-> +	wb_enabled = mem_cgroup_zswap_writeback_enabled(folio_memcg(folio));
-> +	rcu_read_unlock();
+> Yes, thanks for catching this.
+> 
+> LZ4 v1.11.1 codebase is now broken, it should be fixed before
+> this series lands into the kernel:
+>   either this patchset merges the inplace LZ4 fix or
+>   wait for another new LZ4 release tag.
+> 
+> Thanks,
+> Gao Xiang
+> 
+>>
+>> Thanks,
+> 
 
-All these RCU lock-unlocks are annoying. We should add a helper that
-takes in a folio. Can you slot this before this patch (untested):
+Hi Gao, Juhyung,                                                                                                                                                                                                               
+Thanks for looking. v3 already carries that fix as patch 11 sets
+LZ4_DECOMPRESS_INPLACE_MARGIN() to upstream's new + 65 lz4 PR #2104.
 
-(Separate note, I don't like mem_cgroup_zswap_writeback_enabled() or
-folio_mem_cgroup_zswap_writeback_enabled(), these names are too long,
-but that's a fight for another day)
+Agreed it is cleaner to take it from upstream though. #2104, #2112 and
+#2230 are all merged, so v4 will pick those upstream commits and drop
+the override. I've also asked Yann for a release with them in previously
+closed #2230 PR thread [1].
 
-diff --git a/mm/page_io.c b/mm/page_io.c
-index c6824fcd483e0..d3bb5489da627 100644
---- a/mm/page_io.c
-+++ b/mm/page_io.c
-@@ -240,13 +240,10 @@ int swap_writeout(struct swap_io_ctx *ctx, struct folio *folio)
-                goto out_unlock;
-        }
+Gao, could you have a look at patch 11?
 
+[1] - https://github.com/lz4/lz4/pull/2230#issuecomment-7492288313
 
--       rcu_read_lock();
--       if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
--               rcu_read_unlock();
-+       if (!folio_mem_cgroup_zswap_writeback_enabled(folio)) {
-                folio_mark_dirty(folio);
-                return AOP_WRITEPAGE_ACTIVATE;
-        }
--       rcu_read_unlock();
-
-        __swap_writeout(ctx, folio);
-        return 0;
-diff --git a/mm/zswap.c b/mm/zswap.c
-index ae19e301fced7..3c3fbb533fa30 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -898,13 +898,10 @@ static bool zswap_compress(struct folio *folio, long index,
-         * to the active LRU list in the case.
-         */
-        if (comp_ret || !dlen || dlen >= PAGE_SIZE) {
--               rcu_read_lock();
--               if (!mem_cgroup_zswap_writeback_enabled(folio_memcg(folio))) {
--                       rcu_read_unlock();
-+               if (!folio_mem_cgroup_zswap_writeback_enabled(folio)) {
-                        comp_ret = comp_ret ? comp_ret : -EINVAL;
-                        goto unlock;
-                }
--               rcu_read_unlock();
-                comp_ret = 0;
-                dlen = PAGE_SIZE;
-                dst = kmap_local_folio(folio, index * PAGE_SIZE);
-@@ -1207,7 +1204,7 @@ static unsigned long zswap_shrinker_scan(struct shrinker *shrinker,
-        bool encountered_page_in_swapcache = false;
-
-        if (!zswap_shrinker_enabled ||
--                       !mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
-+           !mem_cgroup_zswap_writeback_enabled(sc->memcg)) {
-                sc->nr_scanned = 0;
-                return SHRINK_STOP;
-        }
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
