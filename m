@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796655427;
-	b=ylCbdHMIPH+LsfTmKmeVKCoq35BDqjwF/ifcc6hhYxZUscTSR0ovbKW4ddrqtSn0cSRS
-	 xpK4zunkNPfOIn7YUGXvMe8m0zFuszAH9zR4IYsZ/w8DRmcnEIzcc4b9pro97IunGX1e4
-	 TaEtHgV76Ez9wTB8lfzwL7W3dHFLzD0ujcS3/+Gs8IL9XTC90A45hJhmksV8304wbtGTV
-	 /0yyvfmNnvzu2ww/vxplyv/A19PBxaqGeQVMWigK238aTnbjMTW0z9QubXfSoZodgrHCI
-	 Z/wHLgZ3xwg7M9X2PvA1ijVcyImYNw7gysHY6a6+2p0xyI5I2LkySrhRpJjloO7NORg==
+	t=1796655460;
+	b=irqD9Yy8j/y6kWbwdZMGigxJ5HmhsfmFczRH7v3dPRQfKAY7QO1RYIM/jkYNbaXNUMuf
+	 4FVWy0q+7qx2fQwstGcdgO8l2vvd+JJxHzD66yXaSm3j+PBikth8smWyira+zvVfGtpGU
+	 T2RNfm+KozXkTXW2mkPlTGHhTk4/e/8uTe1VgDJD86aa8EcaYgYPUe65Yfht/efcZk2XA
+	 UbL7a8UHsTrLXhRk9o8pJPXlx7srkFzAGLM5xKW84kAvxoASWBt7iDuc7InjQBKKB7TDm
+	 PLsw7Czq5T3yuMcJgShR/vobjdWIBwF3S8QDm6BOvJc8JHsKHCYGk6pJbbF5yLwRKkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796655427;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=m0VlylRZVz/Fj033d0jTvBl8CMiNrOJlNMkNyIJacdo=;
-	b=TZFhez/vFDho++Bm0fvcgkikBhASQS1zVoGVWY6xEWlbgWw3tNMacjp5JixkwWCXa/8B
-	 RCjnao/uAsOJ5xuZKXP3C49wKz39HUNGAqTM8OB1nCmS4dJVyXqzHaXgwzShKF7ONYIjH
-	 au/5kizPs7kbgJJfgbw9oYgEJtaaP/1vtL4H8OtK6ArUd5udRKTqVyxVSPbcDmDtNcRFz
-	 Cu+ckPjaYtZwaynexIV7Y+G2IuTU51PxLNH4TXBe4s42M4rLJu2MD89bUQOgfD/yasGsP
-	 c72qgsM+2A8ifKORDOwgZ63QLFAFuZsTQdO+PKBc6plD7JuY6ONubZyC3skWDx8dk4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655460;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Tmy4lBO5PhTEVv/TZbFwm71gAxasGq6uqjgwmvwGtBo=;
+	b=TJJ0tgkXcizLeFCf9/RgTLlZYuwpDqZGb8pbIaOROCxEjtS63KkMhqOWUF9sbZBf/ILs
+	 RtHXlsyvO/UQmGoYr3GQ3VPNLwaET/4MKDOnFCtE0QYchAsVqIDnkSkqxDdeSRELOr3nR
+	 qrIEeTxmht0Mv7PSx+67Ul/OFwUbsmKL0pTcu+3WIJ8mhX1EMhQ8smkZqZ/+X6PSMRgRy
+	 utmLoiRXV86dEGxGvIJ8EYGLcXiE7OtE4eODGknaMhTik6WJ+iybZMGRoX3ku3VENgMAy
+	 TvWduT+zGMYiGlBTZRTSNPgnlkzd47MZ9RhgCDIA6ekcPyvjjEEVhiwmv35BRDd9Y+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yisiwd4k;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="Zj/I9ciD";
+	arc=none smtp.remote-ip=185.70.43.102
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C473606A6A2;
-	Mon,  7 Dec 2026 14:57:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EDE606A691;
+	Mon,  7 Dec 2026 14:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90EDE606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yisiwd4k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B117D1F00936;
-	Mon,  7 Dec 2026 14:57:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796655427;
-	bh=m0VlylRZVz/Fj033d0jTvBl8CMiNrOJlNMkNyIJacdo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yisiwd4kJmAThxVzazBLNBeg4gWNrAwH5C8v3c4N+sjvFWsQbwnrWx2mmmf2O/BB1
-	 /yXR5n8ryiPVUxMwGe7SJ0V4VLuA668XowM5C+kwRLItHeOqA9kiRbbyOrL4q1IAam
-	 YpMqPDsETijlgAbUFfF9iCrtvOhkbm+aVjYxKA8O7rJvUgUlJkOxFlh3rebfrI9X7f
-	 j9gxZ8MLpJ8q5o530R0ia8Td+vKYaQ6A8WVRZEGFtEjlmjXLgLUsdpex/CvlijjLBF
-	 WdamJe0uTfzMm2md9ZGGVuTh6RfpsmQBYq8+uoigrGwCZhOxhuiRIH/WpBI05jTfYi
-	 yY+b/+wxOOktQ==
-Date: Mon, 7 Dec 2026 08:57:05 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	Olivia Mackall <olivia@selenic.com>, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: rng: Add Cortina Systems CS7542 TRNG
-Message-ID: <179665542475.4058350.2054796541232527089.robh@kernel.org>
-References: <20261124-b4-cs7542-trng-v2-0-0192937b44be@gmail.com>
- <20261124-b4-cs7542-trng-v2-1-0192937b44be@gmail.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Zj/I9ciD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796655450; x=1796914650;
+	bh=Tmy4lBO5PhTEVv/TZbFwm71gAxasGq6uqjgwmvwGtBo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=Zj/I9ciDGRVJSOeTwcAa72pH+7c9uwysWXSAjLo6FL0dwMyfiUgyMRwx1MN4u/5qc
+	 NA/Lm2thanBhPQGv1W1REYqT95TrUtg791rhsiyvu+ZGa/p1rUo5qGq3CULusptq+C
+	 dI1ttQJUB41aDKQbOzSKubK3k+i7aicPtpbrs3naLdWWR0WYBT7FUx9B+ZJV/GQaAH
+	 GKuSoh//+MIfgEEI/x6YEYlmwt1eZo0KVkH8VYT38X2ICHSIWlZpU57lQTjNo2np2h
+	 gCdXiIYKzFpkBcn0+Yc6hfFa30Qw+tPuAm6JMOXww2B7Dxn3PuLWsL4rQGI63/f8al
+	 WQhVsTioDhJXg==
+Date: Mon, 07 Dec 2026 14:57:22 +0000
+To: Herbert Xu <herbert@gondor.apana.org.au>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
+Subject: [PATCH] crypto: jitter - fix permanent health failure flag using &= instead of |=
+Message-ID: <20261207145701.961925-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: bb42a1705f064793038428adebb675f9e28c0d08
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,20 +61,67 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124-b4-cs7542-trng-v2-1-0192937b44be@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+jent_read_entropy() is supposed to permanently retire a jitter RNG
+instance once its startup retest confirms a health-test failure
+wasn't transient. The line meant to record that uses &=3D instead of
+|=3D. &=3D can only clear bits already present in health_failure; it
+can't set the permanent bit on its own, which is backward from what
+"mark the permanent error" needs.
 
-On Tue, 24 Nov 2026 11:20:19 +0300, Fil Dunsky wrote:
-> Describe the Elliptic TRNG register block and its reference to the
-> shared global control syscon.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  .../bindings/rng/cortina,cs7542-trng.yaml          | 43 ++++++++++++++++++++++
->  1 file changed, 43 insertions(+)
-> 
+In the common case this line runs with only an intermittent bit set,
+so the &=3D clears health_failure to 0 instead of setting the
+permanent bit.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+The function still returns -3 for that call, but the next read on
+the same instance sees health_failure =3D=3D 0 and proceeds normally,
+resuming entropy generation from a source that just failed its
+health test twice. That's the opposite of the guarantee this code
+exists to provide: SP800-90B requires a source that fails its health
+test to be permanently excluded, not forgiven on the next call.
+
+In this tree jitterentropy_rng is only ever used as drbg_seed()'s
+secondary entropy input, with get_random_bytes() already providing
+the primary entropy unconditionally, so this doesn't look like it
+weakens DRBG output in practice. It does break the health-test
+guarantee itself, independent of that.
+
+Fixed by using |=3D to set the permanent-failure bits instead of
+clearing everything else.
+
+Fixes: cf27d9475f37 ("crypto: jitter - use permanent health test storage")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+Verified with a standalone check mirroring the exact bit values
+(JENT_RCT_FAILURE =3D 1, JENT_RCT_FAILURE_PERMANENT =3D 1 << 16, etc.):
+the unpatched line reduces health_failure to 0 starting from an
+intermittent failure; the patched line correctly preserves and sets
+the permanent bits.
+
+AI Disclosure: An AI assistant was used to assist with the
+analysis and testing. I have verified the issue, the fix, and the
+test results myself and take responsibility for this contribution,
+per Documentation/process/coding-assistants.rst.
+
+ crypto/jitterentropy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/crypto/jitterentropy.c b/crypto/jitterentropy.c
+index b024bff7024a..3f2fe61c25f4 100644
+--- a/crypto/jitterentropy.c
++++ b/crypto/jitterentropy.c
+@@ -628,7 +628,7 @@ int jent_read_entropy(struct rand_data *ec, unsigned ch=
+ar *data,
+ =09=09=09 */
+ =09=09=09if (jent_entropy_init(0, 0, NULL, ec)) {
+ =09=09=09=09/* Mark the permanent error */
+-=09=09=09=09ec->health_failure &=3D
++=09=09=09=09ec->health_failure |=3D
+ =09=09=09=09=09JENT_RCT_FAILURE_PERMANENT |
+ =09=09=09=09=09JENT_APT_FAILURE_PERMANENT;
+ =09=09=09=09return -3;
+--=20
+2.51.2
 
