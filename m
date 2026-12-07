@@ -1,90 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626550;
-	b=AbNUbj5bdFKPbR23YAjXa02d1p0FHhvLGwT8mWWb5GERfO1lSAs+bONLvMWx2eerP/vJ
-	 QBREIEP4ytKUvC2L7rP76wokW2CdhV5BxG0iD4jP+w/51pb//ebm+bt9NYEjVLOvMk8KE
-	 TLu+s78//elBdKzpZSqQwsEtgN1KK3QSq5wpl1/Ykg58CGOWH4N8G2qSZ8nT8zZXi7blv
-	 hH0ucM1LGfrgpaMKUPyNRpNy0bhOC2uN/oRxSG1g1PYXBkQRsuReYGVpmVE8ePDw+iZrz
-	 Pzh55dT9R68blspJw4eF7K52dQ30FC7kNy6KNl5qoHqIh8xjig10tN3ir6SRFZ/AODQ==
+	t=1796626626;
+	b=MfZR6gAUDLs4ECLkmYm5byPf4vYGCBVSVSs1QSvKGsNbKHrGGD1gf4YlQB5yDsaXl7CL
+	 b9KKekB8uZV/Th93L4q8QhH804BHvdl6LV7tPtA8YQzZK/7yjsrpBL4ppEtrSvweWuv48
+	 Es2eCb/vIk4J+cckSlruyAVWZ+Q1AsCgTIuiSnhsOGU886HFr9uQbZzV+T+fvPrJ+iHra
+	 7M89PLVDwjciCiVvg8iQCbFteUpRFlJnsgTTzomEE1vOTn5eaivxXxuVM0CmlXI9TSzn2
+	 hEHen6q6B5mEQjEaR+7nmKQU/FTeUZT3g6cDmaq2rIz1IHTUKzvnl87iNrAx/GCaP+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=r6JtLAWpIV0hTQN32i9ZeGbQMcC2XLPaFF4WcoddZx0=;
-	b=b24dTc7lwk49toQ7Lj5kYM9XZJGu8Ctyt91NgS/8Ff8Tv4V0uXnjSoiaI+CGa2+9ObS5
-	 QH9kCYYeSMXLtuuGwNxEDZNFAGXlJDOiuDdYdmy/x125bXsVaiQLpaql9LaShII4mtxce
-	 U/xAxpcjiCiGfhkhF4GAZy1Vlk9R5aF4B+EjtCuGqNFC4h5W/CxuWaP49ypHxIOynFMCE
-	 baBq7GaDKioSl47pcMqT2guaSO2ScmpcEjWr8LtwuUQnsITovF2BzMw7TwbmKKzkZ2YXk
-	 9eaJi5M4dK+p3riRwpxoQObtbFw+Xgu3ODKL5HrsTPA5UXd/zNNXLs/RHK4ZmvGf97A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626626;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=9TD9IaWTMbY4yY3DFqxbbQDTAIfSgUXKivC6VR2nGz8=;
+	b=JXiDBztoNTKWwNKAcUWHtLSjCwOUOa7jKWWI/oNLXu4MiZo+AAp18RIshZXao+tiXY7S
+	 tUXkKgQMrVmGuZCcN95gPg84rcfpY/hnNgXK+jOdZKUkQ8MIwu7qFzenT6/6XhVcindAX
+	 5SyMJpXTIiLzjJwvAXnKMgyTIT/h0OAj93t4sUvxOOFKKhREfQk++MbXK9QJamuNjWr2/
+	 A8hNfXMu9xAUz+YcZagcNllezC/CF5stHDEQdVAtaABYF2bUbi6dvBNj2L8rgGcB2u48i
+	 jWUclJ2ym4UNnSb+zVaf/bMSMnha69nM/pb9aOKzpkW9DeG6sy7+PJLPDPJ0V2Enmzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owPlTIhp;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D939B606A31D
-	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 06:55:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D939B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owPlTIhp
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385d8a00598so4218614eec.1
-        for <linux-crypto@vger.kernel.org>; Sun, 06 Dec 2026 22:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796626549; x=1797231349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r6JtLAWpIV0hTQN32i9ZeGbQMcC2XLPaFF4WcoddZx0=;
-        b=owPlTIhp1GZ0SjI3hj4bLq+UhJ3Q9g62YZrg9up9pS7jAqok+Bh+WTm+lNwkuqXH2/
-         wBIRYBN15QZGn2+Gjs8tEDF926nnPQeaTKVjqloYwQUxWgYg2nWjlHtEZ0YHELxrBDSo
-         me/sgGoroxkSICfd2dPpMJ7ci27oUFO44Y0RVliCEhscwmFtE+G2l04JftpMHpVDnqyg
-         pEl4ZA49J0LIaQ+VueP2RqJ5BqewHp5Ez+MKburcu84IX06veN5Qv6erkWRVlAXgKo1r
-         NwQ270gh91kjTeWU67TNA55wsZi55PsDBnof4KQRXZJLOGsyX1EtBRmESq04AIAFTfDz
-         1bQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796626549; x=1797231349;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r6JtLAWpIV0hTQN32i9ZeGbQMcC2XLPaFF4WcoddZx0=;
-        b=1Y1a/pp+FI64T76uJg0ao2A2qOTYrNLZYzE48IvPn1J1TjReY+rwUmNILpkJmDOkf9
-         uIRR83z/DiQh5I0sdJzW96HdzG1z/kc1bayN9BaxF00LokaUTbdAYvR9posVT3oLDC5A
-         2eHxNtbUt6VLPDi25RmMjbfGjZPZLQNKWTb4rcNoPmzNebYjCywPDx0mx27mPULGUZwB
-         iGvZJFWdnshOIT5IS5qmeGM//MabsLRLEeJ0AOsOoopA/hhTfPSQWA+8nRqfMwM/iLI+
-         RjwzZRsWBko/sjLzthCX/P3//0aAMLihr9ofkmUch3v7MXswKz7xMC3r4WNnyuug2EmG
-         OozA==
-X-Gm-Message-State: AB4q+uH+pX3MFZ02M6z2M+7+RA1ZcD9i8fUAR+DdF2XuFxWmtvrcC6Hp
-	cdnsnRQ1AQvYL1FwvEHZQqosI7tWcfqQtUS4ufGZ0156cwUZDGzScY68
-X-Gm-Gg: AZFdTZfZ1MWxdzsDcKfjW9ycv4IAU9UZDy1wZpdSAP1KORI5c68wIWjLZK2zHCFLQWV
-	94RUMrQklz7Z8IFWFFyzBUrPuhzzgmYv/+KueZu8J2/ODlkPSXCpgM9NMn4l5uk3Z4uf8/M00qu
-	8MAsgtxYKidZNG5zBJDAIfOyPQEFWplsM+3IWMz4tLG/m1TT1igMyP+hILmtiaRdGhoh3eG+X06
-	i5dwo4UhPPtDcn7J1ahNh5xdZklCVzRyB3GGPwhPI0sC9thm1kBJikjQdvClGSKGYoenhewoLLa
-	lmen6y+YSj8OQBhkfRO3R/XRaIQwY9p1/ejqlb/gYsivbtvs9QFqwIkChfWxrcBtUCAI15ujg8A
-	iS9YZx8CcB/sSNvAzFqJPw5xq6FDm0wh3hpLyCu0vjx0W6RDoXpRJZxG2G1tM2Mc4w/SOw0P/kZ
-	IJA7LkG9o50ljbvkspuGXUINf9MgiM3JZbSNp2MK0aZNpi+85FdMPG1oMSLnkdX9H65uCZU/WyW
-	TSe9jIWNB6w3PNX0UdTGBvVMtvm1MlVcFN2GLsnff6CcbaFNg8bIRM3r6Ic20SQGpD/KpLy11EX
-	cnXdZgWknMNkCzcOfiWIkyZW93VvMg==
-X-Received: by 2002:a05:7300:2690:b0:36c:a44c:1763 with SMTP id 5a478bee46e88-389949ce29fmr3490517eec.32.1796626548879;
-        Sun, 06 Dec 2026 22:55:48 -0800 (PST)
-Received: from raiz ([45.251.35.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm43345060eec.2.2026.12.06.22.55.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 22:55:48 -0800 (PST)
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-To: herbert@gondor.apana.org.au,
-	davem@davemloft.net
-Cc: linux-crypto@vger.kernel.org,
-	Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] crypto: cryptd - fix cryptd_aead_queued() return value
-Date: Mon,  7 Dec 2026 12:25:40 +0530
-Message-ID: <20261207065540.16376-1-raizudeen.kerneldev@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D953606A332
+	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 06:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D953606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [10.20.42.102])
+	by gateway (Coremail) with SMTP id _____8CxQNG8WBZryFQmAA--.1676S3;
+	Mon, 07 Dec 2026 14:57:00 +0800 (CST)
+Received: from [127.0.0.1] (unknown [127.0.0.1])
+	by front1 (Coremail) with SMTP id qMiowJCxPs+5WBZrLCU6AA--.47828S2;
+	Mon, 07 Dec 2026 14:56:59 +0800 (CST)
+Message-ID: <54c2717f-9ce1-4e3e-9ab6-f1c8d6066148@loongson.cn>
+Date: Mon, 7 Dec 2026 14:54:06 +0800
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -94,36 +45,96 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] tpm: loongson: bound the response by the DMA window
+To: sashiko-reviews@lists.linux.dev, Fang Xieyan <fangxy@xiaopeng.com>,
+ Peter Huewe <peterhuewe@gmx.de>, Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Lee Jones <lee@kernel.org>,
+ Huacai Chen <chenhuacai@kernel.org>, Yinggang Gu <guyinggang@loongson.cn>,
+ linux-crypto@vger.kernel.org, Lin Qiaojie <linqj@xiaopeng.com>
+References: <20261204155246.60786-1-fangxy@xiaopeng.com>
+ <sashiko-outbox-250162@kernel.org>
+Content-Language: en-US
+From: Qunqin Zhao <zhaoqunqin@loongson.cn>
+In-Reply-To: <sashiko-outbox-250162@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJCxPs+5WBZrLCU6AA--.47828S2
+X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
+X-Coremail-Antispam: 1Uk129KBj93XoW7WFy5ury7tryDuryDCw45Arc_yoW8uw48pF
+	ZIka15CrWUGr1jyrnxAr45u3yavF93Xa4jgFZxJw18WF98AwnYqryrKFW7W3y7urs3Gr1q
+	vF95Ww18uF1kuwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkjb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv
+	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64
+	vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8G
+	jcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2I
+	x0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK
+	8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I
+	0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1WlkUUUUU=
 
-cryptd_aead_queued() subtracts 1 from the refcount to account for the
-caller's reference. If the refcount is zero, this causes an underflow
-and the function incorrectly returns true.
 
-Fix this by removing subtraction and checking whether the refcount is
-greater than 1. This make sure the function returns the correct result,
-even when the refcount is zero.
+在 2026/12/5 00:10, sashiko-bot@kernel.org 写道:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] tpm: loongson: untested firmware ABI change in
+>   tpm_loongson_probe()
+> --
+>
+> commit 4578f644ae7983bb4262bd7e41b5d35fe9618363
+> Author: Fang Xieyan <fangxy@xiaopeng.com>
+>
+> tpm: loongson: bound the response by the DMA window
+>
+> This commit bounds the response length read by tpm_loongson_recv() against
+> the engine's DMA buffer size using READ_ONCE(), and writes buffer_size into
+> the first reserved word of struct tpm_loongson_cmd during
+> tpm_loongson_probe().
+>
+>> diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+>> index 9e50250763d16..59f3947bec5d5 100644
+>> --- a/drivers/char/tpm/tpm_loongson.c
+>> +++ b/drivers/char/tpm/tpm_loongson.c
+>> @@ -12,20 +12,22 @@ struct tpm_loongson_cmd {
+>>  	u32 cmd_id;
+>>  	u32 data_off;
+>>  	u32 data_len;
+>> -	u32 pad[5];
+>> +	u32 buffer_size;
+>> +	u32 pad[4];
+>>  };
+> [ ... ]
+>
+>> @@ -61,6 +63,7 @@ static int tpm_loongson_probe(struct platform_device *pdev)
+>>  	cmd = tpm_engine->command;
+>>  	cmd->cmd_id = SE_CMD_TPM;
+>>  	cmd->data_off = tpm_engine->buffer_off;
+>> +	cmd->buffer_size = tpm_engine->buffer_size;
+> [Severity: Medium]
+> Can writing a non-zero value to cmd->buffer_size break deployed Security
+> Engine firmware that expects reserved words in struct tpm_loongson_cmd to
+> be zero?
 
-Fixes: 81760ea6a95a ("crypto: cryptd - Add helpers to check whether a tfm is queued")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
----
- crypto/cryptd.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Existing firmware ignores the reserved words.
 
-diff --git a/crypto/cryptd.c b/crypto/cryptd.c
-index d8dbf07ab426..fe03376916ac 100644
---- a/crypto/cryptd.c
-+++ b/crypto/cryptd.c
-@@ -974,7 +974,7 @@ bool cryptd_aead_queued(struct cryptd_aead *tfm)
- {
- 	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
- 
--	return refcount_read(&ctx->refcnt) - 1;
-+	return refcount_read(&ctx->refcnt) > 1;
- }
- EXPORT_SYMBOL_GPL(cryptd_aead_queued);
- 
--- 
-2.53.0
+Thanks,
+
+Qunqin.
+
+>
+> loongson_se_probe() allocates the shared DMA region with
+> dmam_alloc_coherent(), so this word was previously always zero and no
+> firmware version check guards it.  If existing firmware rejects non-zero
+> reserved fields, TPM command execution will break on existing platforms.
+>
+> Because tpm_loongson_recv() already prevents the out-of-bounds read on the
+> host side without cmd->buffer_size, and this patch targets stable without
+> hardware testing, splitting the cmd->buffer_size change into a separate
+> patch tested against deployed firmware would avoid that regression risk.
+>
 
