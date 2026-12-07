@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663496;
-	b=HXeWlaMxjWFV1SGsrM7q5XHYpiVdpgAUH2T3OKgUvIxBd6mWFF5GIR+FqKgXVOkZaJYn
-	 QnjUJWtSCDg7N+AkrdQC9DJC0zZgAdUB76g2waHmmte2HM3Gx1LTPW1m7bJONmgNoHPIT
-	 0Ddy7nqBQqp1nKfC7Enc4CiNMax+r80WIUxUDpv4W9aF0pFiMCZeQgOvyikOUNBjbi08Y
-	 QluvXnT5KSSiRFIx6CNWIgN4FTHwGdte8V8n6rbGfm353EPnZYnU5nYJ58r/LTitzJ1Qh
-	 o0AmMdD/rms7l8AKzeBWTjB83qSSVLrSx3LtMlbT1kJ8yvgjh7UnJDMAUNjkyhP7dOQ==
+	t=1796666707;
+	b=AVVcLI2IU+xnQXpxQVcd7Yr9aPFMvzpzqK9108k5aofY09PglufYLpwi8GDuDDevhN4/
+	 V6soTzBTgGoI1RGz0z4ec6pVAnxAbrmdySuc1H9OaoazqVJTakJELKdS4IbOaBn71rkLc
+	 tb/9XYvV5g0vObrnvbGJdylkCmqpckJag52VnY0ap4g3b5L9YmjGccf8RRsPh5lZJP2Xo
+	 jfTglURYchaSkSOvM6Yx93A5rTudRftxrrSZBHI0dneOWpvBduw2BU3vWp1DsRaVJP21D
+	 A5kaYyt/YG6le5e46e4pQuKZTb0Zdqof/FvOO3fqv/+4OD78MHfYCbk88J9kGfzcL+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663496;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
-	b=SQWl/lVm9O/BVxz7vHKE9HbU+Kqa8G9eYwxffbukv6SOUan5LI6CUhuqEji97yFXwSOV
-	 cBftdvvI1TZR+F1wUqcj8/3KX+yt3Geb3E2uqfS97QIGmFmkLI1pdOheINQzCVId59hkU
-	 9qxIza4280moU2XigUfW8y5zjpuSHasRaOwlek6EHYSM2V0Dhl2f+pK8ee7dzSRjJgZFn
-	 Zrf+MWG3k5f1Fvolbps863LUyVA1QV8btKe50ZqgJohi/kHHCiZTN5Aj04zTZUFG7I0Rf
-	 9NDOGECYc7xVz+9R5HmefPXYSyZ/N4PSm0oRU+zRr7EzJGWay/kCaQKpMSskhCowdTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666707;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=44shn0hoUCI/Pvk927xpXeWvceY7sotYtgyRo0T56AU=;
+	b=14TUC+3uzOsq2pnNJ/i61RPbjGNWIQJovZTiN3MhL9n4PdLXELKznyGktR7W5PgkK0lz
+	 47VtkFpgwqsPLvh1MDW1e+0vjFT7UEltbQXlvFF/zYL02MoM0gF+3yLiab4sokEh3b4w6
+	 QLUy3AOUX48rWyw8xHPg3WwWvYgf3ddBcVNyjqDv9Vm3NUuGrm/rT8+tMwmQbc0enGGte
+	 Qn/DliNlKOk/3Us2ihWktsxQ4CwjSowYD5w9g40CW+83kBk7GVhbESuJgOmAZMzzV62eI
+	 1OUuS+2CYcQ2cNjY+jSYbLMJrMio6T7L1GzJe/V3xkSCgzueHEAZFFIBeZ/NmIvlZtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgQayn7G;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6B2606A326;
-	Mon,  7 Dec 2026 17:11:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6B2606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22176606A68B;
+	Mon,  7 Dec 2026 18:05:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=PSDy7OvM
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D;
-	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261207171132euoutp029658dd8994a2d59799d5d54b30f2fb41~vB_1xoWM22966529665euoutp02D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796663492;
-	bh=Xp+qYVKFuTKAIvUEJZSeuvqmGOh8x1ibwdqRhkRAEmw=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=PSDy7OvMKOpWU8Hntr+sHh+tN3P4jMUgeHU0DTBzza06y4QKnZwXmbQaenu7l6YXe
-	 hLK/VB21LjOAU9E18iFwxiRlRY0OesA9TW8H+6QV8r0MjtsF33rMRCjHVpIqI7+64L
-	 ssEeQRETEdWKcsie8i1vXLRSzsU6cvw4SBXfz9p0=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8~vB_1ekfBu3020630206eucas1p2Q;
-	Mon,  7 Dec 2026 17:11:32 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261207171130eusmtip2d8ae82f6f6f97cbeaf2852f9edcc85ed~vB_zoa7jL1885318853eusmtip2j;
-	Mon,  7 Dec 2026 17:11:30 +0000 (GMT)
-Message-ID: <db05d3a3-1452-4dd7-9f49-1f5a144a2f80@samsung.com>
-Date: Mon, 7 Dec 2026 18:11:30 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgQayn7G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63861F00A22;
+	Mon,  7 Dec 2026 18:05:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796666706;
+	bh=44shn0hoUCI/Pvk927xpXeWvceY7sotYtgyRo0T56AU=;
+	h=From:To:Cc:Subject:Date;
+	b=CgQayn7GfkUJ9XL9FQOcFegtYcGQaWRuDdnEU3JKuvmgxjrjt49Wl8LcW4wikuOuf
+	 Qa0nXskIBhzzuMi1yVPWBxWdPNdc563vz+ShTPX0B2HsSHab7nIIhQqSxqWdCnNm/h
+	 I9OmblVIw62u8eIwivzU/r2xOFAr/lLvGDYn/FWPEP6jvb0OC35Pj5DMgOdvX9SR+B
+	 G2tyVtCUfqH6b4FyPhxcLWeVDgfM3QatCR2ZEfGBuxXsDjWrlWhbVODr1whUD/y9kJ
+	 Z/8NtNNMrFNlraxbTNxCsiS2RcA/GHR7o34w01JVOkj7uMS6mc726RqQx0AvZ53gP5
+	 qC6931iM/f+dw==
+From: Tycho Andersen <tycho@kernel.org>
+To: Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Naveen N Rao <naveen.rao@amd.com>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Tycho Andersen (AMD)" <tycho@kernel.org>
+Subject: [PATCH v1] crypto: ccp - Add firmware hints for Turin
+Date: Mon,  7 Dec 2026 11:04:28 -0700
+Message-ID: <20261207180428.1790508-1-tycho@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,68 +61,38 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level
- 9
-To: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@hansenpartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Jens
-	Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>, Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>, Herbert Xu
-	<herbert@gondor.apana.org.au>, David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <axYIOrW13VTnj8D3@google.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261207171132eucas1p2540548ffe3ef7f71beca56bfd2781ed8
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
-	<20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
-	<axDTLreo7yRoRPrp@google.com>
-	<2660216a-044f-4f9d-8b63-f8643ae3c25a@samsung.com>
-	<axYIOrW13VTnj8D3@google.com>
+Content-Transfer-Encoding: 8bit
 
+From: "Tycho Andersen (AMD)" <tycho@kernel.org>
 
+Turin has two relevant model ranges 00-0Fh and 10-1Fh. Add
+MODULE_FIRMWARE() for both ranges so that it is included in the
+initramfs.
 
-On 12/7/26 02:14, Sergey Senozhatsky wrote:
-> Hello Michal,
-> 
-> On (26/12/03 15:25), Michal Wilczynski wrote:
-> [..]
->> Or I can drop the patch and pass the levels through unchanged.
-> 
-> Let's do that?
-> 
+The driver already requests firmware for these names in
+sev_get_firmware(), but that only works if the firmware is actually
+included in the initramfs (or if ccp is probed later).
 
-Sure, v4 will drop it
+Signed-off-by: Tycho Andersen (AMD) <tycho@kernel.org>
+---
+ drivers/crypto/ccp/sev-dev.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Best regards,
+diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
+index 8c2af8e24855..862ecbd0b8ee 100644
+--- a/drivers/crypto/ccp/sev-dev.c
++++ b/drivers/crypto/ccp/sev-dev.c
+@@ -88,6 +88,8 @@ MODULE_FIRMWARE("amd/amd_sev_fam17h_model0xh.sbin"); /* 1st gen EPYC */
+ MODULE_FIRMWARE("amd/amd_sev_fam17h_model3xh.sbin"); /* 2nd gen EPYC */
+ MODULE_FIRMWARE("amd/amd_sev_fam19h_model0xh.sbin"); /* 3rd gen EPYC */
+ MODULE_FIRMWARE("amd/amd_sev_fam19h_model1xh.sbin"); /* 4th gen EPYC */
++MODULE_FIRMWARE("amd/amd_sev_fam1ah_model0xh.sbin"); /* 5th gen EPYC */
++MODULE_FIRMWARE("amd/amd_sev_fam1ah_model1xh.sbin"); /* 5th gen EPYC dense */
+ 
+ static bool psp_dead;
+ static int psp_timeout;
+
+base-commit: 4a0b86f8d3026460046cf6a2177527c85737809d
 -- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+2.56.1
+
