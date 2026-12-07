@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671558;
-	b=hC7fS42NsdYB7yjeVRcDN2vMCv9e/nbfK3aAHTQV+AZ0JemA7I7bB+0xtUJCoa/h+PYW
-	 mFUbCcDKDJEWVIgGg90aEbUrmm49fETxtYLAU26Zj52IXwEXjn8vV1rJiEfFqIDVR3IGO
-	 P6NvG/oOApnepAQYYOdFNxEV7IuwtNWNeVM0+gIpFuwC6RdaLGRV1dIKTC9SLW7YsQYw4
-	 WCTzVdq25wTPcOIpJg2TpFbJy024rYxHTBr35NW9hTso0uE/n1EPpF16QoU5rWI/bh6kl
-	 8fTTZVxc/O6/8jhVcX3P2N4EFiJALagC6hpSYLXaofBBS9Htkk+pTsKVPq72vgDmEHg==
+	t=1796671707;
+	b=Se+QlseckEKxCE3TQ+VScLDeATjQYL9w5g2jscFiQvqCIDoFZQDCRc0fmUGUOoiWh5xe
+	 ehXDJoNkt9ge65ZxkA/9U8XavMYMBW8tn+SWm3COFaWO1rhtP2vxViloiTCjJCS8obXZB
+	 KzkLa026uiu32PwonGIM8vi/K8M+tMWb+OMx41lcktBtqy6tipFmuhsR6N+v38B3dZDc1
+	 tF6LL/7l5uFrizvdzJJKZKteRtG+jv2S9jAj/hQMqOqfJQZYQJjcztot/nSgb3vrknkWi
+	 lvkuzGApw1h026VYWLbg76t4OkXSfL2J45L+ArTxfbMRaR32QmVqAbjN7DxzXP9vhMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671558;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aLbPyn6bMPhpx9eP/g08rO90DA3P4GOX0qMbFMJq9v4=;
-	b=OBu2Nwk/yAqelOoTP8lEPNsRyRpX2XXyLP7RFqL3Hk+s2gVzDVXkYDkrBJTv7/RSdZ3C
-	 g58YQAqCYc9c1L1yvbYxFWQYT0mLrfFSZkGrwejWOa+VWSYAhUi+sN+XOXIWrrZ45XLr4
-	 EznoFz0fLgwPH54F3Admwv3K0c6+gKPi9Kgbp226pv7Ky5fQLK/CH4cDbJuHOAQUiGdAn
-	 4XT/PBPu520JUvatJq8gNlKIE8EY35tQqxipATnJ+wl514qqxm/r0dVvKokNNSFprhzGZ
-	 BI4rivjZ4Vq3m3XQRxc8JCr8Cd9paDDxmxiccMLP0xnBtQclj36eVS5yKSxm2Z9IRXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671707;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+CSXGOtFCg3c449hrb17J6Ka5YqLDGquo+e4HfCEmmo=;
+	b=j9HfvClO07tMPLxrplqLE9DGmHjY3hhZqsEgxDcC4VoeFgxJ2DscRC5PS0IK7Lwqware
+	 +oPgPePKMn/ijL0nFdoFmWahUW/l3EjJIY5OZh3Z2eDEGmhP00bvuqSrUzfWdyAcRzNgn
+	 IgURLVuH4djYUmdJ+9uiYpgQGkyLIpmYsQS5PUgXpOtfq2SPBJuuqQ4t+w1hXLCx+rPV9
+	 2wFoaxZ3KR6CQUXUHv4V1lrj5/1+AOf+jVqqL1IsEJ8IcqY7m1YeNg+qLhXENjfr/9MSK
+	 d5Um3w5b0WDbFcFNdi1pYtBkLHScd+68iL94N3owyVdNJLxi+rgM59ACdCyTVGG8ukg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52s5AtH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiOMvug3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E0E606A31D;
-	Mon,  7 Dec 2026 19:25:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 569BB606A686
+	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 19:28:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J52s5AtH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC961F0093B;
-	Mon,  7 Dec 2026 19:25:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KiOMvug3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9022F1F00A18;
+	Mon,  7 Dec 2026 19:28:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671558;
-	bh=aLbPyn6bMPhpx9eP/g08rO90DA3P4GOX0qMbFMJq9v4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J52s5AtHuJShq6wIYC66N5PKAsk3pBt7fGUrF089bt1NBI/56IubYdqtgf+IeDYQU
-	 73Z53y8jZRs3xim1BeIJX3pCReQm17pfqsyCVMq8PuPVmGMUQW5x+K+VTVTANFwh9h
-	 PlqhgeNmWikMuSjesxduWfIIPT7q1PnKP4AAt5EJ9CfSytfwizmYyhbIHrHRFbtURt
-	 xQcYRFXJ8xdHtCcuw5iWfjc2LyEEck0OyYgEg+0HudE2z5O/5p1sMADPmc0KIPWfOb
-	 tgenVyem1odzveYPvGf79oOtYWkN3fpXhVXv9UkUqdUvO1pIjaVffPwlK86ODeswPv
-	 lWYMKtpWnAKSQ==
-Date: Mon, 7 Dec 2026 19:25:56 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-Subject: Re: [PATCH v5 9/9] mm: zswap: Batched zswap_compress() for storing
- large folios in batches.
-Message-ID: <axcHf9CgdfA2oxu1@google.com>
-References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
- <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
+	s=k20260515; t=1796671706;
+	bh=+CSXGOtFCg3c449hrb17J6Ka5YqLDGquo+e4HfCEmmo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KiOMvug3uXhyafmFXXlAdSwi2s/Eie9g81eAPwMyDOocxDgEVu++gymZLqHgHC0Me
+	 wd6zue1moF6fVOXIUGlg+Cruzpdj8CkzQoDbiq0XHzIXtjSsBPEeGrgl0ZT9AtqeE4
+	 ePXqEwHppn08ssfcEZ32XaJKtD7cQOfH8NBT/n3sGLWNtdL5jpTVgHNa6vDDc746j4
+	 JE5eAvgTBmXu0MXRQwMPblrPIXydjcQVzZsBG2I+b9xAhwowdV/pcCkPnhqrIpVayn
+	 iySRNlhGQ4aDhWAGog6ucagzERaVRqnkDI7uwmrbZ9Q2KoGInc1BAuzad4uQspn8IE
+	 vizKNvZ6NhmAQ==
+Message-ID: <sashiko-outbox-254885@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] lib/crypto: tests: Add KUnit test suite for
+ Adiantum
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Laveesh Bansal" <laveeshb@laveeshbansal.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Eric
+ Biggers" <ebiggers@kernel.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>, "Ard Biesheuvel" <ardb@kernel.org>, "David
+ S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261207180601.58663-3-laveeshb@laveeshbansal.com>
+References: <20261207180601.58663-1-laveeshb@laveeshbansal.com>
+ <20261207180601.58663-3-laveeshb@laveeshbansal.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 19:28:26 +0000
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,78 +62,72 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201053711.8090-10-kanchanapsridhar2026@gmail.com>
 
-On Mon, Nov 30, 2026 at 09:37:11PM -0800, Kanchana P. Sridhar wrote:
-> A new batching implementation of zswap_compress() is provided for
-> compressors that do and do not support batching. This eliminates code
-> duplication and facilitates code maintainability with the introduction
-> of compress batching.
-> 
-> The vectorized implementation of calling the earlier zswap_compress()
-> sequentially, one page at a time in zswap_store_pages(), is replaced
-> with this new version of zswap_compress() that accepts multiple pages to
-> compress as a batch.
-> 
-> When the crypto_acomp is used to set up the per-CPU acomp_ctx
-> during CPU onlining, the compressor's batch_size is obtained by calling:
-> 
->   crypto_acomp_batch_size(acomp_ctx->acomp)
-> 
-> This is bounded by ZSWAP_MAX_BATCH_SIZE to limit the memory
-> overhead and to reflect the store batch constraint of max # of pages in
-> a batch. The clamped batch_size is stored in the per-CPU
-> acomp_ctx->comp.compr_batch_size.
-> 
-> As noted in previous commits in this series, ZSWAP_MAX_BATCH_SIZE
-> per-CPU compression buffers are available for sequential and batching
-> compression algorithms.
-> 
-> Regardless of compression batching, we always process large folios in
-> batches of ZSWAP_MAX_BATCH_SIZE.
-> 
-> If the compressor does not support batching, each page in the batch is
-> compressed sequentially. For batching compressors, up to
-> acomp_ctx->comp.compr_batch_size pages in the batch are compressed per
-> call to crypto_acomp_compress(). The first phase of zswap_compress()
-> thus only calls crypto_acomp_compress() until all pages in the batch
-> have been compressed. When this finishes, the compressed buffers and
-> compressed lengths for the batch are available in the
-> acomp_ctx->comp.sg_table->sgl scatterlists.
-> 
-> A new zswap_update_entries() then iterates through the (up to)
-> ZSWAP_MAX_BATCH_SIZE SG lists in acomp_ctx->comp.sg_table->sgl,
-> allocates zsmalloc memory and copies all compressed buffers to
-> the compressed pool. All existing functionality on zswap
-> writeback_enabled (or not) fallbacks under various error conditions
-> denoted by the crypto_acomp_compress() return value [compression error
-> is also stored in the individual acomp_ctx->comp.sg_table->sgl
-> sg->lengths in the crypto_acomp_compress() fast path], is essentially
-> preserved.
-> 
-> A significant zswap architectural change is that the batched
-> zswap_compress() incorporates Herbert's suggestion for SG lists to
-> represent the batch's inputs/outputs to interface with the crypto API
-> [1].
-> 
-> The introduction of zswap_update_entries() presents an opportunity to
-> optimize the task of storing a batch of compressed buffers. Subsequent
-> RFC patch series will be submitted to optimize this phase by replacing
-> zsmalloc with the SLUB allocator to improve zswap_store()/zswap_load()
-> latencies.
-> 
-> The batching framework introduced in this series improves zswap_store()
-> latency by a lot.
-> 
-> Validation was done with mm-unstable as of 11-17-2026 and with this
-> patch series.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] lib/crypto: tests: alloc_guarded_buf() called in loops in
+  adiantum_kunit
+--
 
-I said it before, and will say it again. Please drop this patch. I don't
-think the complexity for this is justifiable. The improvement it adds on
-top of the store batching is not worth it in my opinion.
+commit 3d0c740bd1939143f062972048e9faecb7ee939e
+Author: Laveesh Bansal <laveeshb@laveeshbansal.com>
 
-You're holding the rest of the series hostage by insisting on combining
-them.
+lib/crypto: tests: Add KUnit test suite for Adiantum
+
+This commit adds a KUnit test suite for the Adiantum library along with its
+Kconfig, Makefile, and .kunitconfig entries, test vectors, and a Python
+script to generate them.
+
+> diff --git a/lib/crypto/tests/adiantum_kunit.c b/lib/crypto/tests/adiantu=
+m_kunit.c
+> new file mode 100644
+> index 0000000000000..4bfb2b2f864dd
+> --- /dev/null
+> +++ b/lib/crypto/tests/adiantum_kunit.c
+> @@ -0,0 +1,166 @@
+
+[ ... ]
+
+> +static void test_vectors(struct kunit *test)
+> +{
+> +	struct adiantum_key *key =3D alloc_buf(test, sizeof(*key));
+> +
+> +	for (size_t i =3D 0; i < ARRAY_SIZE(adiantum_test_vectors); i++) {
+> +		const int nrounds =3D adiantum_test_vectors[i].nrounds;
+> +		const size_t len =3D adiantum_test_vectors[i].len;
+> +		u8 raw_key[ADIANTUM_KEY_SIZE], tweak[ADIANTUM_TWEAK_SIZE];
+> +		u8 *plaintext =3D alloc_guarded_buf(test, len);
+> +		u8 *ciphertext =3D alloc_guarded_buf(test, len);
+> +		u8 *decrypted =3D alloc_guarded_buf(test, len);
+
+[ ... ]
+
+> +static void test_incremental(struct kunit *test)
+> +{
+> +	struct adiantum_key *key =3D alloc_buf(test, sizeof(*key));
+> +	u8 *plaintext =3D alloc_buf(test, MAX_LEN);
+> +	u8 *expected =3D alloc_buf(test, MAX_LEN);
+> +
+> +	for (size_t len =3D ADIANTUM_MIN_LEN; len <=3D MAX_LEN;
+> +	     len +=3D (len < 300 ? 1 : 67)) {
+> +		const int nrounds =3D (len % 2) ? 12 : 20;
+> +		u8 raw_key[ADIANTUM_KEY_SIZE], tweak[ADIANTUM_TWEAK_SIZE];
+> +		u8 *dst =3D alloc_guarded_buf(test, len);
+
+[Severity: Low]
+Should the alloc_guarded_buf() calls be hoisted out of the loops in
+test_vectors() and test_incremental()?
+
+alloc_guarded_buf() allocates vmalloc() pages and defers vfree() until the
+test case exits.  Calling it inside these loops keeps 108 mappings alive in
+test_vectors() and 355 in test_incremental(), which on 64 KiB page kernels
+pins about 22 MiB and reserves about 44 MiB of vmalloc space.
+
+Hoisting alloc_guarded_buf() before each loop and slicing backward from the
+end of the buffer per iteration, as other tests in lib/crypto/tests/ do,
+preserves the trailing guard page while cutting the vmalloc() allocations
+from 463 to 4.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207180601.5866=
+3-1-laveeshb@laveeshbansal.com?part=3D2
