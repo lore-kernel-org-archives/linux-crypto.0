@@ -1,61 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673600;
-	b=Of7yxX1fv4X+lQ4Mzv2xSNYaTN5mqtZGCOVmTW7WUFT61bIzVCSIp9bAwzUehj1WFZqw
-	 5vgxJdF9VfHRGGwErvZZrBgmZ3qvAlLIMXBhItIn8CTJHz5PDMXWJFGz/13n/TT1TRWfi
-	 RFxp0/rDVPD8Cc0NgaxvERtbq84+6r1U2hyZg+bn4iDQoDI9+4JYp+OVSblaFEuXPfO8h
-	 rKGbQWzEYuuIOG5Fv/hbGcmS3UG0YBiG3rfy8kks0IvBlaTp0vHd2tvt9Ru25+m7b17iC
-	 zAkf/eY8RWWwEI5dX+yu4qi0IRjvi+M4txUuianuW0LccGJBxgcGRjtYJDx9qE6R4Mw==
+	t=1796674104;
+	b=Tf9WfYwxkUXlqEyzzrrfBOJO+X8FN4gsV9IJvuqp0Yq/jjPyakJzuS2NwXKMtmvftHqO
+	 BxhFjPVM8F42lC4tN7OE9Y0nRk3oMsw+EBO/6YqX5llUfegyPeVIQP6VyA4Wa0HIJTKZd
+	 n0mQCAE+YaUNpacs0La1dilADh2MuL1VA1+dZejWVWIIhtymSqCDtiAF4Oha+SBCT0ECk
+	 Q2vIXfAwgqH3JM/JX2sngkMzBbxezgFfmjZalnljyE2i4vL2uFqzzlI2Rkkg3Hucka47v
+	 kdAWHdfokFKDl0o6HC2Kj/Z1EZrOUPoita1tmgU1w8UC5dS4EuL9mMuDVFfxtTapqag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796674104;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bB5G+wmZ2g6T6v4Jxv062+feP+hcbBE9CfGzx9ynjvA=;
-	b=CR/K1IU4Kyov/gLGs+0FQOA/J2NDZt5Vtju9cJJDLfzS9N3WiJr6jFfREhg65zLgIs6k
-	 ZopioZXvXu1B4+Rbx4kdjv+9QtV1XxyLDhRAFarmlRb+5EK8M3+bSTMe6Z5/RM22wttj3
-	 NjPb0fzAPBHRIouXTK5oQGJAGdn+JcC7TwA0K/pUjubZgqeBIqT+aBLIxj2U6FSpTS+nm
-	 3gulHiPqBFBisH0GOFwtVpEjBJDCaiWj5N7I8hOJij6qZH1LtHg0+nV6HGfrmDj9o5Qc2
-	 mn+sMrTnOGNTNaNnlUVwTr0SQwb2meHfyFGkKqPGT+Xx7VwAb9JH68nVlmm4Nav5OKQ==
+	bh=tzLJ2biyJ0x3b6IC1yaP03eRNrrvwOmyRqQrdls3dbg=;
+	b=pCDp7g+48SKHGamwavFhZrojt/6WhLGb3XwuwwRDanPUZzuCruIxMYcmZzVWP/Le4+9d
+	 +unNn6AHNM9H8fUun2R//7GSMltu4oHXEvleo695jHoqYbTeIyKTXRSWJhciJg/uZZV3m
+	 ywcbn1uoLpXn0lteN3dt/gNtHd7puyVM/FqaIIDgJa58qmyNbtD+Ifp8CZBuf5OC3XccC
+	 TFC7f4PEiDztduMiVooTDlutuO7svaYjXk4/MXjCGuZ8GJ8s9Qc/W/Gk3PilCvGVITswo
+	 IG9h7v91imICG1yFlMAR4aav416okO5QQ+ya7nsQaHpEJvzdyjEZC7oJ9mb5NlWb8BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCRGFI5s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG5WO+tH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E757E606A31C;
-	Mon,  7 Dec 2026 19:59:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15872606A31C;
+	Mon,  7 Dec 2026 20:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fCRGFI5s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C0D1F00A11;
-	Mon,  7 Dec 2026 19:59:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dG5WO+tH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58D61F0093B;
+	Mon,  7 Dec 2026 20:08:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796673599;
-	bh=bB5G+wmZ2g6T6v4Jxv062+feP+hcbBE9CfGzx9ynjvA=;
+	s=k20260515; t=1796674103;
+	bh=tzLJ2biyJ0x3b6IC1yaP03eRNrrvwOmyRqQrdls3dbg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fCRGFI5scUtgUFQ6OM4snFtS4lrYiJwFHui23nim5SVI/k15EZYPsZQos0T/onw5t
-	 w7+CytfTHsibs237OwwJVC9RAHelzzXUtY+fe+02qaHyhnShepUffV2YfrR2D3cP3T
-	 1TnowSIz8IbqJej/cDt8rVJHExAtBw6ErlpYiEeUCc514xc6IYLIy+0nsoH6+NZkS1
-	 LgGjgAg4UeT6Be6QU/s4Q1j7pyX7IZiTHDX22gAt/8jbJL444s9V8LXZBZHQHXcRQt
-	 GwdMJNSEv8PAPy7PYakK0aVnf53mKTJaGR8z+G/J4gMrd4W9Xowu7QY+1rakBkg8Ep
-	 jz5a4++B61H+g==
-Date: Mon, 7 Dec 2026 19:59:57 +0000
+	b=dG5WO+tHRzYSbt/Mw3PMdU5c5wAMYSuc3fNU6tjXbG3Px6nQ0G5XqqIZ/Cn38uNAr
+	 fuznXRcq1G6GxlvwZ2s5DpMuyrR1IW51RxJYyuHHroOtwteC+cB34VrK1CKMfjpUiT
+	 6qXNiXebhfqZL4LSDuapfP2pKWpvqZ05NJgCGgyuY7G9wLD8mlKg20/NyfYH0iXntO
+	 jaSl/2uqBJDoQ/YzR9WdxGSC/UReqfYS1XiLgc4aWpqsreRIDXlZ2DeIJMdUAFcClw
+	 DPhCy8djhnt6R2NgBUqiyHdh96/W7WFF6L6+ivQM8L8S5Gk8bOebbLO2dTHdoOqZ0I
+	 vH30pazep2eHQ==
+Date: Mon, 7 Dec 2026 20:08:22 +0000
 From: Eric Biggers <ebiggers@kernel.org>
-To: Gu Bowen <gubowen5@huawei.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>,
-	Ignat Korchagin <ignat@linux.win>, linux-crypto@vger.kernel.org,
-	keyrings@vger.kernel.org, Stefan Berger <stefanb@linux.ibm.com>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Tianjia Zhang <tianjia.zhang@linux.alibaba.com>,
-	linux-kernel@vger.kernel.org, Lu Jialin <lujialin4@huawei.com>
-Subject: Re: [PATCH RFC 0/3] Resurrect SM2 on the crypto_sig API
-Message-ID: <20261207195957.GB1010416@google.com>
-References: <20261207085825.2864756-1-gubowen5@huawei.com>
+To: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+Cc: herbert@gondor.apana.org.au, davem@davemloft.net,
+	linux-crypto@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: cryptd - fix cryptd_aead_queued() return value
+Message-ID: <20261207200822.GC1010416@google.com>
+References: <20261207065540.16376-1-raizudeen.kerneldev@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,23 +58,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207085825.2864756-1-gubowen5@huawei.com>
+In-Reply-To: <20261207065540.16376-1-raizudeen.kerneldev@gmail.com>
 
-On Mon, Dec 07, 2026 at 04:58:21PM +0800, Gu Bowen wrote:
-> this series resurrects SM2
+On Mon, Dec 07, 2026 at 12:25:40PM +0530, Mohamad Raizudeen wrote:
+> cryptd_aead_queued() subtracts 1 from the refcount to account for the
+> caller's reference. If the refcount is zero, this causes an underflow
+> and the function incorrectly returns true.
+> 
+> Fix this by removing subtraction and checking whether the refcount is
+> greater than 1. This make sure the function returns the correct result,
+> even when the refcount is zero.
+> 
+> Fixes: 81760ea6a95a ("crypto: cryptd - Add helpers to check whether a tfm is queued")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+> ---
+>  crypto/cryptd.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/crypto/cryptd.c b/crypto/cryptd.c
+> index d8dbf07ab426..fe03376916ac 100644
+> --- a/crypto/cryptd.c
+> +++ b/crypto/cryptd.c
+> @@ -974,7 +974,7 @@ bool cryptd_aead_queued(struct cryptd_aead *tfm)
+>  {
+>  	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
+>  
+> -	return refcount_read(&ctx->refcnt) - 1;
+> +	return refcount_read(&ctx->refcnt) > 1;
+>  }
+>  EXPORT_SYMBOL_GPL(cryptd_aead_queued);
 
-With everyone else currently rushing to migrate away from 256-bit
-elliptic curve cryptography due to the upcoming cryptanalytic results,
-this is an awkward time to be adding a new 256-bit elliptic curve
-algorithm!  It seems that SM2 is likely to be affected just like the
-others.
+This is no longer used and is being deleted:
+https://lore.kernel.org/linux-crypto/20261203080333.145409-3-ebiggers@kernel.org/
 
-That's in addition to the usual issues with adding redundant
-country-specific algorithms.  Implementing ECC algorithms correctly is
-notoriously very difficult (and indeed, this patchset seems to have a
-lot of bugs).  It's a huge burden on the kernel community to have to
-maintain this stuff.
-
-So my vote is a strong no.
+Also as pointed out by Sashiko, even if this were still used, this
+didn't really fix anything.
 
 - Eric
