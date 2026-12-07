@@ -1,61 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796621429;
-	b=K5dyRwnogSko54MEqHRTg5EmaWxyzJYzBv90uAqSNdXjQDblQYI47H6me1vq4zZFvlnC
-	 szSjajyjh5NO8K1qqZvgJr+d6WbjtzV9uf9m7lML767rocvWlIyCnoRbu17qyRO1Imisb
-	 Nvn0MCRebgCnl8qqws912md8wnPQC7v7yBb9Y2K05yVR5BNHhRrk6hjgcBJKndDWcOM44
-	 lyWP/Vo23cmzPENBTHniggkEiVQ9Cyv0NcUX4MD/3neCIqN9X+alWn8fSvFFpr09nk0Al
-	 paeBJO2NuWA9humJtvK9W0kcheRNcZpD1UENCFU2xYCALFzdSwo8Ht542Iok7TzK2WA==
+	t=1796626550;
+	b=AbNUbj5bdFKPbR23YAjXa02d1p0FHhvLGwT8mWWb5GERfO1lSAs+bONLvMWx2eerP/vJ
+	 QBREIEP4ytKUvC2L7rP76wokW2CdhV5BxG0iD4jP+w/51pb//ebm+bt9NYEjVLOvMk8KE
+	 TLu+s78//elBdKzpZSqQwsEtgN1KK3QSq5wpl1/Ykg58CGOWH4N8G2qSZ8nT8zZXi7blv
+	 hH0ucM1LGfrgpaMKUPyNRpNy0bhOC2uN/oRxSG1g1PYXBkQRsuReYGVpmVE8ePDw+iZrz
+	 Pzh55dT9R68blspJw4eF7K52dQ30FC7kNy6KNl5qoHqIh8xjig10tN3ir6SRFZ/AODQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796621429;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=P4vrOKdcX6pRE1IhOMqaql1bQ1nZLDBRu5FtsBBemRo=;
-	b=CafMaO3rjJtHHLUn7FlL1+ovKIVNRVkTit6B44cEZRMuH/+Kh08c0uXIF7URvN43xs9a
-	 GkX+Kjb0mTzSGvngJ64ZaiVfuySRX8uBhxYTQWofF69aNJWux9a+mkf0JxgtDMhpCGSvd
-	 tmSuyxmZPteNGozUXH/jVdZIkvj4UBt8YOaJC/5gTYZzUupc98oHjXq83CFYDQMRoi19y
-	 jBsM1NtW8L/AwVp1cx7eEC0t9b5e08ZIE3PDRqAfn2/qNB6FRxu5wVcF9OgQX6ARTtlo0
-	 OU74sF/F4wi5QUleCBYiK7klLP402hTJRb1AWJEuzgHhlFLE0PZ9OZTLa2i3jttl1Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796626550;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=r6JtLAWpIV0hTQN32i9ZeGbQMcC2XLPaFF4WcoddZx0=;
+	b=b24dTc7lwk49toQ7Lj5kYM9XZJGu8Ctyt91NgS/8Ff8Tv4V0uXnjSoiaI+CGa2+9ObS5
+	 QH9kCYYeSMXLtuuGwNxEDZNFAGXlJDOiuDdYdmy/x125bXsVaiQLpaql9LaShII4mtxce
+	 U/xAxpcjiCiGfhkhF4GAZy1Vlk9R5aF4B+EjtCuGqNFC4h5W/CxuWaP49ypHxIOynFMCE
+	 baBq7GaDKioSl47pcMqT2guaSO2ScmpcEjWr8LtwuUQnsITovF2BzMw7TwbmKKzkZ2YXk
+	 9eaJi5M4dK+p3riRwpxoQObtbFw+Xgu3ODKL5HrsTPA5UXd/zNNXLs/RHK4ZmvGf97A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=mzIu23Vq;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owPlTIhp;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15935606A681;
-	Mon,  7 Dec 2026 05:30:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15935606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D939B606A31D
+	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 06:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D939B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=mzIu23Vq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=P4vrOKdcX6pRE1IhOMqaql1bQ1nZLDBRu5FtsBBemRo=; 
-	b=mzIu23VqUz59SOqPDVA6MYHR6KFSmaskAX+mEHHlctNMxMif+b4PLczzolBEOvfEpBtktLJxlmU
-	Xlkb6wWBzL0zn20aqHaJIBSFf2FuTyQAVHdv7qvpNIEdHuzOmEI1D2W65ihqSQfo0zguSD6cMV8Tl
-	CGfpDLD1fDvuwGWO1kDHBhOX62xc+qpjzdK3FvVYGu9smWoo1qU6JVZ6cFHxEtMdL6FMw3Lwokzah
-	1YF9RZGCS8MP+GSNz9JRXnYdWLEhRRb0QSSevzt3pvowtbRKlyuWtSpdxiMJUESWd3uJwxEnpfTwr
-	MZs+74/C9FZC7U6+Vav+OluyhjMa0As+FZyQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xaRIs-00000006Ahr-3LG6;
-	Mon, 07 Dec 2026 13:30:23 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Mon, 07 Dec 2026 13:30:22 +0800
-Date: Mon, 7 Dec 2026 13:30:22 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Fang Xieyan <fangxy@xiaopeng.com>
-Cc: davem@davemloft.net, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: scomp - Bound the single-page source scratch
- buffer
-Message-ID: <axZEbgwaLbVkP_bQ@gondor.apana.org.au>
-References: <20261204081833.32720-1-fangxy@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owPlTIhp
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385d8a00598so4218614eec.1
+        for <linux-crypto@vger.kernel.org>; Sun, 06 Dec 2026 22:55:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796626549; x=1797231349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r6JtLAWpIV0hTQN32i9ZeGbQMcC2XLPaFF4WcoddZx0=;
+        b=owPlTIhp1GZ0SjI3hj4bLq+UhJ3Q9g62YZrg9up9pS7jAqok+Bh+WTm+lNwkuqXH2/
+         wBIRYBN15QZGn2+Gjs8tEDF926nnPQeaTKVjqloYwQUxWgYg2nWjlHtEZ0YHELxrBDSo
+         me/sgGoroxkSICfd2dPpMJ7ci27oUFO44Y0RVliCEhscwmFtE+G2l04JftpMHpVDnqyg
+         pEl4ZA49J0LIaQ+VueP2RqJ5BqewHp5Ez+MKburcu84IX06veN5Qv6erkWRVlAXgKo1r
+         NwQ270gh91kjTeWU67TNA55wsZi55PsDBnof4KQRXZJLOGsyX1EtBRmESq04AIAFTfDz
+         1bQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796626549; x=1797231349;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=r6JtLAWpIV0hTQN32i9ZeGbQMcC2XLPaFF4WcoddZx0=;
+        b=1Y1a/pp+FI64T76uJg0ao2A2qOTYrNLZYzE48IvPn1J1TjReY+rwUmNILpkJmDOkf9
+         uIRR83z/DiQh5I0sdJzW96HdzG1z/kc1bayN9BaxF00LokaUTbdAYvR9posVT3oLDC5A
+         2eHxNtbUt6VLPDi25RmMjbfGjZPZLQNKWTb4rcNoPmzNebYjCywPDx0mx27mPULGUZwB
+         iGvZJFWdnshOIT5IS5qmeGM//MabsLRLEeJ0AOsOoopA/hhTfPSQWA+8nRqfMwM/iLI+
+         RjwzZRsWBko/sjLzthCX/P3//0aAMLihr9ofkmUch3v7MXswKz7xMC3r4WNnyuug2EmG
+         OozA==
+X-Gm-Message-State: AB4q+uH+pX3MFZ02M6z2M+7+RA1ZcD9i8fUAR+DdF2XuFxWmtvrcC6Hp
+	cdnsnRQ1AQvYL1FwvEHZQqosI7tWcfqQtUS4ufGZ0156cwUZDGzScY68
+X-Gm-Gg: AZFdTZfZ1MWxdzsDcKfjW9ycv4IAU9UZDy1wZpdSAP1KORI5c68wIWjLZK2zHCFLQWV
+	94RUMrQklz7Z8IFWFFyzBUrPuhzzgmYv/+KueZu8J2/ODlkPSXCpgM9NMn4l5uk3Z4uf8/M00qu
+	8MAsgtxYKidZNG5zBJDAIfOyPQEFWplsM+3IWMz4tLG/m1TT1igMyP+hILmtiaRdGhoh3eG+X06
+	i5dwo4UhPPtDcn7J1ahNh5xdZklCVzRyB3GGPwhPI0sC9thm1kBJikjQdvClGSKGYoenhewoLLa
+	lmen6y+YSj8OQBhkfRO3R/XRaIQwY9p1/ejqlb/gYsivbtvs9QFqwIkChfWxrcBtUCAI15ujg8A
+	iS9YZx8CcB/sSNvAzFqJPw5xq6FDm0wh3hpLyCu0vjx0W6RDoXpRJZxG2G1tM2Mc4w/SOw0P/kZ
+	IJA7LkG9o50ljbvkspuGXUINf9MgiM3JZbSNp2MK0aZNpi+85FdMPG1oMSLnkdX9H65uCZU/WyW
+	TSe9jIWNB6w3PNX0UdTGBvVMtvm1MlVcFN2GLsnff6CcbaFNg8bIRM3r6Ic20SQGpD/KpLy11EX
+	cnXdZgWknMNkCzcOfiWIkyZW93VvMg==
+X-Received: by 2002:a05:7300:2690:b0:36c:a44c:1763 with SMTP id 5a478bee46e88-389949ce29fmr3490517eec.32.1796626548879;
+        Sun, 06 Dec 2026 22:55:48 -0800 (PST)
+Received: from raiz ([45.251.35.37])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm43345060eec.2.2026.12.06.22.55.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 22:55:48 -0800 (PST)
+From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+To: herbert@gondor.apana.org.au,
+	davem@davemloft.net
+Cc: linux-crypto@vger.kernel.org,
+	Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: cryptd - fix cryptd_aead_queued() return value
+Date: Mon,  7 Dec 2026 12:25:40 +0530
+Message-ID: <20261207065540.16376-1-raizudeen.kerneldev@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -65,33 +94,36 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204081833.32720-1-fangxy@xiaopeng.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 04:18:33PM +0800, Fang Xieyan wrote:
->
-> diff --git a/crypto/scompress.c b/crypto/scompress.c
-> index de54227203ce..1c36141fcd40 100644
-> --- a/crypto/scompress.c
-> +++ b/crypto/scompress.c
-> @@ -186,6 +186,9 @@ static int scomp_acomp_comp_decomp(struct acomp_req *req, int dir)
->  	if (!req->dst || !dlen)
->  		return -EINVAL;
->  
-> +	if (!src_isvirt && slen > PAGE_SIZE)
-> +		return -ENOSYS;
+cryptd_aead_queued() subtracts 1 from the refcount to account for the
+caller's reference. If the refcount is zero, this causes an underflow
+and the function incorrectly returns true.
 
-There is no need to allow slen > PAGE_SIZE for svirt, unless you've
-identified any existing kernel users?
+Fix this by removing subtraction and checking whether the refcount is
+greater than 1. This make sure the function returns the correct result,
+even when the refcount is zero.
 
-So this should read:
+Fixes: 81760ea6a95a ("crypto: cryptd - Add helpers to check whether a tfm is queued")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+---
+ crypto/cryptd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-	if (slen > PAGE_SIZE)
-		return -ENOSYS;
-
-Thanks,
+diff --git a/crypto/cryptd.c b/crypto/cryptd.c
+index d8dbf07ab426..fe03376916ac 100644
+--- a/crypto/cryptd.c
++++ b/crypto/cryptd.c
+@@ -974,7 +974,7 @@ bool cryptd_aead_queued(struct cryptd_aead *tfm)
+ {
+ 	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
+ 
+-	return refcount_read(&ctx->refcnt) - 1;
++	return refcount_read(&ctx->refcnt) > 1;
+ }
+ EXPORT_SYMBOL_GPL(cryptd_aead_queued);
+ 
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.53.0
+
