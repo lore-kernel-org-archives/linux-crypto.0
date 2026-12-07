@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632898;
-	b=Pi9tl897o+H6cTARUbwT+p9MW84TqyFhJy4OkT/0SBcQ0Uklk4W96ejWVU99+55yk1te
-	 r9bAPZYlZoVBODP1yfXreN6bDBBw5BSBLYfTaKovkWzRSr38+5x1yOsyPQ19DVYaBtCtT
-	 65iAzjPcb/n2Pz/sfPuep5jXuHu1Wh4DSrr1R8NCAwXjdGJCHDFBioOv6nId1VRcqvHuV
-	 eM+Z+3APy6H4tZjfOu+JhsPNaO4D4NKvWAmypuJWA4qhjbkgBrortHv4UV7ezPs0cHnAp
-	 +TRMp7QT+vW9y+rnir6JK7efKmqJ3pjmpfWK9p7OQ4OFCoTtStTGg8u8pLYpzUwNxLA==
+	t=1796632899;
+	b=mPmUNpRRqsvr/A/1C1Re+xWGFALXOlVNqAthtUmPwzaiCCazIGpp7p0fcuk34fDYqSfw
+	 947A/Bx5mYdW/zbfMyM21fZKIMY/aRu9DOXm18YOHbTei8ZHFMgG/tGIOE188XK5VEs8V
+	 4mTr7MJ2JbtGUMvyIJO1/mhPzbCxhTTcpAu9gQHnT1KgvDiCY+xlAHWEFsCMKKCNrMpuN
+	 RgaGKe1HuiiwlAJmb7QONoLIuAYINCNy8MqGymYwMBo0XZj+bAWAXJ4S9io9IyIyhfDwn
+	 /QkBOaaS7mvCh+52c6hZS+cXq/IoLFo6qhigpT0V1WRgKaf0jWLTPFCV9oTtPohTQxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632899;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=iDGILfIICXjEwULiDQClwpw17CtRKr+hL7GKxnMtLrk=;
-	b=gcJqD79uoE2L0e+lqB2HTMVjuA3uBMlBWhuQL/YjKH6BDHafFkK/SyWhf7pnIYLQ+Z//
-	 ON12+fxspSPOACVTb7vJI4k9P3zlOEy2PAFCBrNEbSIQp5w/6Y2NPcjDHgC625dYAkjmA
-	 e9/Tea7l6eLdgj9gqr+2m0AX8KYaCwpH1Bn48vFnj7LSzlminFYxS2ld54p/U64N/SDha
-	 KyTwvclpYoydTkW369E8e0VQTWntg2mSfGRKsI3KHkB2a100n/TtLEk0YdedOq+MR7/2U
-	 rM7EFlxvB3DOktY5+Jr+MVhn0lBNQW+pZFRe0lqwXyEnj/LNPjPJgPUvSEo+YxmuPBw==
+	bh=ebm79gbvqUJJlg2dQCL2d9P+TEv3k99hUKqFWdXZjTU=;
+	b=1ZKheGBsRibuCJ38CcS125rkKAeGXL/zuYU6FyGKfEOPY2aPOrigwXZ0ttMaGlSto6Si
+	 +NZ91H/vb5zqM0fyT7LezmKW2JQm+SytvwRUaRIPjUOHisvi85XBqOO1tZALWe9wq5amW
+	 yRpSbhsw2GIpybC/2YK7q9TBh/R6h1YlmcowKUAFpC18160XWAYVPSadNYsTcLmux0wyG
+	 1C4KC+VvynU9jVQ6wmLOAL+PTaYIjrNRNbYROvzAunY5dZDUavaZDTmB7/1nsvZzrbAEZ
+	 ay1Bf9MBqhia+puHumiPowA8tEmpf9ZYpc2Kp8sT/im/sy0x9CuyRXpzbkpbwtyLirw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=xYvH6Ygx;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=WpetUrNy;
 	arc=none smtp.remote-ip=113.46.200.227
 Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 675C3606A338;
-	Mon,  7 Dec 2026 08:41:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675C3606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8558E606A32D;
+	Mon,  7 Dec 2026 08:41:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8558E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=xYvH6Ygx
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=WpetUrNy
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=iDGILfIICXjEwULiDQClwpw17CtRKr+hL7GKxnMtLrk=;
-	b=xYvH6YgxjC609SiUlXeJv2K9H1Nficqz7ayhN65PTleWbpP3mNseHwv+pOeZFfvuUuGzno8N8
-	YGdtR6/vyaXiQ3EuB8r8zAQTK7rLZgAA44I8IN3W+FE8UdSVx5jjICCVOedDUiZIQ8dgO4vRdX+
-	HUveUngVV+BKdUlTZvqbZEo=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjbCm0S0dznTWt;
-	Mon,  7 Dec 2026 16:40:52 +0800 (CST)
+	bh=ebm79gbvqUJJlg2dQCL2d9P+TEv3k99hUKqFWdXZjTU=;
+	b=WpetUrNyCjEjw/x5lfqS1mOh7+nGoZwZe6ewtwK+trtyO7Mx/6JsYGjC0d5NklyT8it4gzIHy
+	w0oyrMn+csVxzY2xjZUGhG03iI8Uvi/H5j4Si+l7T+kSV2marnGyESOaG5Pl/htyzwYX3WaLINL
+	k4rEN8uLc6/k71JYOAezTTw=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jjbCp3gtdznTZM;
+	Mon,  7 Dec 2026 16:40:54 +0800 (CST)
 Received: from whupemk300004.china.huawei.com (unknown [7.152.185.168])
-	by mail.maildlp.com (Postfix) with ESMTPS id 1BFB240586;
-	Mon,  7 Dec 2026 16:41:34 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 8CB6040561;
+	Mon,  7 Dec 2026 16:41:36 +0800 (CST)
 Received: from huawei.com (10.67.174.33) by whupemk300004.china.huawei.com
  (7.152.185.168) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 16:41:32 +0800
+ 2026 16:41:35 +0800
 From: Gu Bowen <gubowen5@huawei.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
 	<davem@davemloft.net>, David Howells <dhowells@redhat.com>, Lukas Wunner
@@ -61,9 +61,9 @@ CC: Stefan Berger <stefanb@linux.ibm.com>, Mimi Zohar <zohar@linux.ibm.com>,
 	<dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>,
 	Tianjia Zhang <tianjia.zhang@linux.alibaba.com>,
 	<linux-kernel@vger.kernel.org>, Lu Jialin <lujialin4@huawei.com>
-Subject: [PATCH RFC 1/3] crypto: ecc - add the SM2 P-256 curve and export vli_mod_add()
-Date: Mon, 7 Dec 2026 16:58:22 +0800
-Message-ID: <20261207085825.2864756-2-gubowen5@huawei.com>
+Subject: [PATCH RFC 3/3] KEYS: asymmetric: integrate SM2 into the certificate verification path
+Date: Mon, 7 Dec 2026 16:58:24 +0800
+Message-ID: <20261207085825.2864756-4-gubowen5@huawei.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207085825.2864756-1-gubowen5@huawei.com>
 References: <20261207085825.2864756-1-gubowen5@huawei.com>
@@ -81,157 +81,190 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  whupemk300004.china.huawei.com (7.152.185.168)
 
-Register the SM2 P-256 curve (GM/T 0003.1-2012, "sm2p256v1") with the
-kernel ECC library, with the precomputed Barrett constant
-mu = floor(2^512 / p) appended to the prime for use by
-vli_mmod_barrett().
+Wire the SM2 sig_alg into asymmetric_keys the way the removal commit
+46b3ff73afc8 ("crypto: sm2 - Remove sm2 algorithm") asked for: the
+the signature is declared a data-signature algorithm
+(sig->algo_takes_data),
+so x509_get_sig_params() passes the raw TBS down and the
+driver computes
+ZA and e = SM3(ZA || m) itself. No asymmetric_keys caller carries SM2
+special cases any more.
 
-The curve is gated off in FIPS mode, like NIST P-192, as SM2 is not
-a FIPS-approved algorithm.
+The X.509 and PKCS#7 parsers accept SM2 again: OID_SM2_with_SM3 as the
+signature algorithm, and OID_sm2 both directly and as an
+id_ecPublicKey parameter. public_key.c maps "sm2" to the raw encoding;
+the hash label arrives as "sm3" from the X.509 parser (and from the
+PKCS#7 digest algorithm) and as "none" from PKCS#7 for data-signature
+algorithms without authenticated attributes, and keyctl relays the
+label the user supplies -- both spellings are accepted.
 
-Export vli_mod_add() for consumers that need modular addition; the
-SM2 implementation added on top is the first user.
+Two robustness details on the shared paths:
+
+- crypto_alloc_sig() failures are mapped from -ENOENT (algorithm not
+  available, e.g. its module cannot be loaded) to -ENOPKG, the same
+  mapping pkcs7_digest() applies to its shash allocation, so an
+  unavailable algorithm surfaces as an unsupported signature instead
+  of a hard error;
+
+- pkcs7_get_digest() explicitly refuses data-signature algorithms:
+  there is no intermediate digest to report, and the intermediate
+  buffer would hold the authenticated-attribute blob, with an
+  attacker-controlled length.  As with ML-DSA (see the TODO there),
+  IMA's d-modsig template field therefore does not work for SM2
+  module signatures; measurement templates without it are unaffected,
+  and the signatures themselves verify.
+
+IMA/EVM xattr signatures (digsig_asymmetric) are deliberately not
+wired up: those signatures are made over the file digest, but a
+data-signature algorithm digests whatever it is handed, so the
+semantics need an IMA-side decision first. ML-DSA is not wired up
+there either. Module-style appended signatures (modsig) verify: the
+signature is taken over the file content.
 
 Signed-off-by: Gu Bowen <gubowen5@huawei.com>
 ---
- crypto/ecc.c                  | 11 ++++++++---
- crypto/ecc_curve_defs.h       | 35 +++++++++++++++++++++++++++++++++++
- include/crypto/ecdh.h         |  1 +
- include/crypto/internal/ecc.h | 15 +++++++++++++++
- 4 files changed, 59 insertions(+), 3 deletions(-)
+ crypto/asymmetric_keys/pkcs7_parser.c     |  5 +++++
+ crypto/asymmetric_keys/pkcs7_verify.c     | 10 +++++++++
+ crypto/asymmetric_keys/public_key.c       | 27 +++++++++++++++++++++--
+ crypto/asymmetric_keys/x509_cert_parser.c | 17 ++++++++++++++
+ 4 files changed, 57 insertions(+), 2 deletions(-)
 
-diff --git a/crypto/ecc.c b/crypto/ecc.c
-index 6696bf0d90a6..0f27e1a4779c 100644
---- a/crypto/ecc.c
-+++ b/crypto/ecc.c
-@@ -53,7 +53,9 @@ EXPORT_SYMBOL(ecc_get_curve25519);
- const struct ecc_curve *ecc_get_curve(unsigned int curve_id)
- {
- 	switch (curve_id) {
--	/* In FIPS mode only allow P256 and higher */
-+	/* In FIPS mode only allow FIPS-approved curves (P-256 and
-+	 * higher); SM2 is gated off as a non-FIPS-approved algorithm.
-+	 */
- 	case ECC_CURVE_NIST_P192:
- 		return fips_enabled ? NULL : &nist_p192;
- 	case ECC_CURVE_NIST_P256:
-@@ -62,6 +64,8 @@ const struct ecc_curve *ecc_get_curve(unsigned int curve_id)
- 		return &nist_p384;
- 	case ECC_CURVE_NIST_P521:
- 		return &nist_p521;
-+	case ECC_CURVE_SM2_P256:
-+		return fips_enabled ? NULL : &sm2_p256;
- 	default:
- 		return NULL;
- 	}
-@@ -534,8 +538,8 @@ static void vli_square(u64 *result, const u64 *left, unsigned int ndigits)
- /* Computes result = (left + right) % mod.
-  * Assumes that left < mod and right < mod, result != mod.
-  */
--static void vli_mod_add(u64 *result, const u64 *left, const u64 *right,
--			const u64 *mod, unsigned int ndigits)
-+void vli_mod_add(u64 *result, const u64 *left, const u64 *right,
-+		 const u64 *mod, unsigned int ndigits)
- {
- 	u64 carry;
+diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
+index 7f00e45a33cf..4ef1e1721954 100644
+--- a/crypto/asymmetric_keys/pkcs7_parser.c
++++ b/crypto/asymmetric_keys/pkcs7_parser.c
+@@ -317,6 +317,11 @@ int pkcs7_sig_note_pkey_algo(void *context, size_t hdrlen,
+ 		ctx->sinfo->sig->pkey_algo = "ecrdsa";
+ 		ctx->sinfo->sig->encoding = "raw";
+ 		break;
++	case OID_SM2_with_SM3:
++		ctx->sinfo->sig->pkey_algo = "sm2";
++		ctx->sinfo->sig->encoding = "raw";
++		ctx->sinfo->sig->algo_takes_data = true;
++		break;
+ 	case OID_id_ml_dsa_44:
+ 		ctx->sinfo->sig->pkey_algo = "mldsa44";
+ 		ctx->sinfo->sig->encoding = "raw";
+diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
+index 474e2c1ae21b..0126f33a9cbf 100644
+--- a/crypto/asymmetric_keys/pkcs7_verify.c
++++ b/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -150,6 +150,16 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
+ 	ret = pkcs7_digest(pkcs7, sinfo);
+ 	if (ret)
+ 		return ret;
++	if (sinfo->sig->algo_takes_data) {
++		/* Data-signature algorithms sign the raw message (or the
++		 * authenticated attributes) and digest it internally;
++		 * there is no intermediate digest to report.  The
++		 * intermediate buffer would hold the attribute blob,
++		 * with an attacker-controlled length, so refuse rather
++		 * than hand it out.
++		 */
++		return -EINVAL;
++	}
+ 	if (!sinfo->sig->m_free) {
+ 		pr_notice_once("%s: No digest available\n", __func__);
+ 		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+diff --git a/crypto/asymmetric_keys/public_key.c b/crypto/asymmetric_keys/public_key.c
+index d71747d93b2c..ce18df8ea0dd 100644
+--- a/crypto/asymmetric_keys/public_key.c
++++ b/crypto/asymmetric_keys/public_key.c
+@@ -134,6 +134,22 @@ software_key_determine_akcipher(const struct public_key *pkey,
+ 		n = snprintf(alg_name, CRYPTO_MAX_ALG_NAME, "%s(%s)",
+ 			     encoding, pkey->pkey_algo);
+ 		return n >= CRYPTO_MAX_ALG_NAME ? -EINVAL : 0;
++	} else if (strcmp(pkey->pkey_algo, "sm2") == 0) {
++		if (strcmp(encoding, "raw") != 0)
++			return -EINVAL;
++		/*
++		 * SM2 takes the raw message and digests it itself
++		 * (SM3 over ZA || m), so the hash is fixed.  The label
++		 * arrives as "sm3" from the X.509 parser (and from the
++		 * PKCS#7 digest algorithm) and as "none" from PKCS#7 for
++		 * data-signature algorithms without authenticated
++		 * attributes; keyctl relays the label the user supplies.
++		 */
++		if (!hash_algo)
++			return -EINVAL;
++		if (strcmp(hash_algo, "sm3") != 0 &&
++		    strcmp(hash_algo, "none") != 0)
++			return -EINVAL;
+ 	} else if (strcmp(pkey->pkey_algo, "ecrdsa") == 0) {
+ 		if (strcmp(encoding, "raw") != 0)
+ 			return -EINVAL;
+@@ -412,8 +428,15 @@ int public_key_verify_signature(const struct public_key *pkey,
+ 		return ret;
  
-@@ -547,6 +551,7 @@ static void vli_mod_add(u64 *result, const u64 *left, const u64 *right,
- 	if (carry || vli_cmp(result, mod, ndigits) >= 0)
- 		vli_sub(result, result, mod, ndigits);
- }
-+EXPORT_SYMBOL(vli_mod_add);
+ 	tfm = crypto_alloc_sig(alg_name, 0, 0);
+-	if (IS_ERR(tfm))
+-		return PTR_ERR(tfm);
++	if (IS_ERR(tfm)) {
++		/* Map "algorithm not available" (e.g. module not loadable)
++		 * to "not supported", so callers treat it as an unsupported
++		 * signature rather than a hard error -- the same mapping
++		 * pkcs7_digest() applies to its shash allocation.
++		 */
++		ret = PTR_ERR(tfm);
++		return ret == -ENOENT ? -ENOPKG : ret;
++	}
  
- /* Computes result = (left - right) % mod.
-  * Assumes that left < mod and right < mod, result != mod.
-diff --git a/crypto/ecc_curve_defs.h b/crypto/ecc_curve_defs.h
-index 0ecade7d02f5..8a26daabdc5a 100644
---- a/crypto/ecc_curve_defs.h
-+++ b/crypto/ecc_curve_defs.h
-@@ -152,4 +152,39 @@ static const struct ecc_curve ecc_25519 = {
- 	.a = curve25519_a,
- };
- 
-+/* SM2 p256v1 */
-+static u64 sm2_p256_g_x[] = { 0x715A4589334C74C7ull, 0x8FE30BBFF2660BE1ull,
-+				0x5F9904466A39C994ull, 0x32C4AE2C1F198119ull };
-+static u64 sm2_p256_g_y[] = { 0x02DF32E52139F0A0ull, 0xD0A9877CC62A4740ull,
-+				0x59BDCEE36B692153ull, 0xBC3736A2F4F6779Cull };
-+/*
-+ * p = 2^256 - 2^224 - 2^96 + 2^64 - 1
-+ * Barrett mu (floor(2^512 / p)) is appended after the prime for
-+ * use by vli_mmod_barrett().
-+ */
-+static u64 sm2_p256_p[] = { 0xFFFFFFFFFFFFFFFFull, 0xFFFFFFFF00000000ull,
-+				0xFFFFFFFFFFFFFFFFull, 0xFFFFFFFEFFFFFFFFull,
-+				0x0000000200000003ull, 0x0000000200000002ull,
-+				0x0000000100000001ull, 0x0000000100000001ull,
-+				0x0000000000000001ull };
-+static u64 sm2_p256_n[] = { 0x53BBF40939D54123ull, 0x7203DF6B21C6052Bull,
-+				0xFFFFFFFFFFFFFFFFull, 0xFFFFFFFEFFFFFFFFull };
-+static u64 sm2_p256_a[] = { 0xFFFFFFFFFFFFFFFCull, 0xFFFFFFFF00000000ull,
-+				0xFFFFFFFFFFFFFFFFull, 0xFFFFFFFEFFFFFFFFull };
-+static u64 sm2_p256_b[] = { 0xDDBCBD414D940E93ull, 0xF39789F515AB8F92ull,
-+				0x4D5A9E4BCF6509A7ull, 0x28E9FA9E9D9F5E34ull };
-+static struct ecc_curve sm2_p256 = {
-+	.name = "sm2_256",
-+	.nbits = 256,
-+	.g = {
-+		.x = sm2_p256_g_x,
-+		.y = sm2_p256_g_y,
-+		.ndigits = 4,
-+	},
-+	.p = sm2_p256_p,
-+	.n = sm2_p256_n,
-+	.a = sm2_p256_a,
-+	.b = sm2_p256_b
-+};
+ 	key = kmalloc(pkey->keylen + sizeof(u32) * 2 + pkey->paramlen,
+ 		      GFP_KERNEL);
+diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
+index bfd10f0195e0..023de70aa1ea 100644
+--- a/crypto/asymmetric_keys/x509_cert_parser.c
++++ b/crypto/asymmetric_keys/x509_cert_parser.c
+@@ -257,6 +257,10 @@ int x509_note_sig_algo(void *context, size_t hdrlen, unsigned char tag,
+ 	case OID_gost2012Signature512:
+ 		ctx->cert->sig->hash_algo = "streebog512";
+ 		goto ecrdsa;
 +
- #endif
-diff --git a/include/crypto/ecdh.h b/include/crypto/ecdh.h
-index 9784ecdd2fb4..02ccd73316eb 100644
---- a/include/crypto/ecdh.h
-+++ b/include/crypto/ecdh.h
-@@ -27,6 +27,7 @@
- #define ECC_CURVE_NIST_P256	0x0002
- #define ECC_CURVE_NIST_P384	0x0003
- #define ECC_CURVE_NIST_P521	0x0004
-+#define ECC_CURVE_SM2_P256	0x0005
++	case OID_SM2_with_SM3:
++		ctx->cert->sig->hash_algo = "sm3";
++		goto sm2;
+ 	case OID_id_ml_dsa_44:
+ 		ctx->cert->sig->pkey_algo = "mldsa44";
+ 		goto ml_dsa;
+@@ -278,6 +282,12 @@ int x509_note_sig_algo(void *context, size_t hdrlen, unsigned char tag,
+ 	ctx->cert->sig->encoding = "raw";
+ 	ctx->sig_algo = ctx->last_oid;
+ 	return 0;
++sm2:
++	ctx->cert->sig->pkey_algo = "sm2";
++	ctx->cert->sig->algo_takes_data = true;
++	ctx->cert->sig->encoding = "raw";
++	ctx->sig_algo = ctx->last_oid;
++	return 0;
+ ecdsa:
+ 	ctx->cert->sig->pkey_algo = "ecdsa";
+ 	ctx->cert->sig->encoding = "x962";
+@@ -315,6 +325,7 @@ int x509_note_signature(void *context, size_t hdrlen,
  
- /**
-  * struct ecdh - define an ECDH private key
-diff --git a/include/crypto/internal/ecc.h b/include/crypto/internal/ecc.h
-index d67fe13a543a..fa1ecd46971c 100644
---- a/include/crypto/internal/ecc.h
-+++ b/include/crypto/internal/ecc.h
-@@ -34,6 +34,7 @@
- #define ECC_CURVE_NIST_P256_DIGITS  4
- #define ECC_CURVE_NIST_P384_DIGITS  6
- #define ECC_CURVE_NIST_P521_DIGITS  9
-+#define ECC_CURVE_SM2_P256_DIGITS   4
- #define ECC_MAX_DIGITS              DIV_ROUND_UP(521, 64) /* NIST P521 */
+ 	if (strcmp(ctx->cert->sig->pkey_algo, "rsa") == 0 ||
+ 	    strcmp(ctx->cert->sig->pkey_algo, "ecrdsa") == 0 ||
++	    strcmp(ctx->cert->sig->pkey_algo, "sm2") == 0 ||
+ 	    strcmp(ctx->cert->sig->pkey_algo, "ecdsa") == 0 ||
+ 	    strncmp(ctx->cert->sig->pkey_algo, "mldsa", 5) == 0) {
+ 		/* Discard the BIT STRING metadata */
+@@ -519,11 +530,17 @@ int x509_extract_key_data(void *context, size_t hdrlen,
+ 	case OID_gost2012PKey512:
+ 		ctx->cert->pub->pkey_algo = "ecrdsa";
+ 		break;
++	case OID_sm2:
++		ctx->cert->pub->pkey_algo = "sm2";
++		break;
+ 	case OID_id_ecPublicKey:
+ 		if (parse_OID(ctx->params, ctx->params_size, &oid) != 0)
+ 			return -EBADMSG;
  
- #define ECC_DIGITS_TO_BYTES_SHIFT 3
-@@ -211,6 +212,20 @@ int vli_cmp(const u64 *left, const u64 *right, unsigned int ndigits);
- u64 vli_sub(u64 *result, const u64 *left, const u64 *right,
- 	    unsigned int ndigits);
- 
-+/**
-+ * vli_mod_add() - Adds right to left modulo mod
-+ *
-+ * @result:		where to write result
-+ * @left:		vli
-+ * @right:		vli
-+ * @mod:		modulus
-+ * @ndigits:		length of all vlis
-+ *
-+ * Note: assumes that left < mod and right < mod, result != mod.
-+ */
-+void vli_mod_add(u64 *result, const u64 *left, const u64 *right,
-+		 const u64 *mod, unsigned int ndigits);
-+
- /**
-  * vli_from_be64() - Load vli from big-endian u64 array
-  *
+ 		switch (oid) {
++		case OID_sm2:
++			ctx->cert->pub->pkey_algo = "sm2";
++			break;
+ 		case OID_id_prime192v1:
+ 			ctx->cert->pub->pkey_algo = "ecdsa-nist-p192";
+ 			break;
 -- 
 2.43.0
 
