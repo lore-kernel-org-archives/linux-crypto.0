@@ -1,57 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672323;
-	b=27CPtj9QrjKfvHnei8jR0uTQ2qAImorjS6Bd+PRK+KankYgvgDCmh+PpAaDQwHplYSNr
-	 czAV2iATj6SrFbgiieARW/NF/QYEJR7a8isuBjfnFzOH9XKXpjIQyrADGAsvP/6k2XXkM
-	 NoMVDd8rjFO71ZddUf0AVk5LB3B98iIJ/av6riMlynAAWbCaO3f7ebp6jILBnn+midhNK
-	 hpio0CeKNXtddv+PwNvDw9/af1HU03FoHSKEcN75pAhdMCxLevsJfFf+MEygc8XafEW4N
-	 qYzxxR+ru01G2/5xySsZKcXANKRBVByKSGh3lA75vGuacnUFoYTp5zjqxLSatgVHsBg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672323;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UxNDAesM5txinpYCSKbJdPZpg2mSuPKRnsfx02su5PI=;
-	b=IV1+rToe+mBEU7Tn0+5GKoNV6scH2w3N3keO+qm+QW7SS9ua3D92ukgYP2+zvsXTF9Wf
-	 xUqqaK64KpC5foxA49aaljxuzglgtILeQlaD7BkDWo2OEDSpQHb91mPhtljTb0xA5aQoT
-	 MMWG+Qdx/r7rbznskV76xdokUBWw1dK7dRNGuA+TkNbkzh79lTtYscbi/YEyBy8QoxdgC
-	 fjv7ffLz5GSIFOTKWXRhuBfgZrAKaa/moPf2PUENure8Et48hYcKIuHpA7eFuT1idfeQK
-	 8q8Xqb8NJu0hfsEty1VxRGNlN0s4uy4TyGTDcgVVcSm6vfOnzkH7JIt6t/KJSDVnm3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dvJ11ety;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796673188;
+	b=1HgAOQySjz0BoNLOdoufIeoevXcfSNPrtWXzNqpfmiO+yOKVr6ggZoKO96UrIMIGWonl
+	 vrToOtZrWRlNkxGdS0e/QPrDvmIMKhMrJNnc8stLrE7WoQf1XVhyjQ0ZkjXznmkU9M5Qz
+	 tlsQn7Hkyj1t/rQpzSnA7UEh7rmFBNKRIYtYBph8OhFZAnz3Jkl8fHOVCLIBFy+G4Q7Um
+	 RK05fhY7ZJ3KRQUbmNBVnuT3h8ni9hnbpgkOJ9Mx68sUh2+DBxAmV7pFCn8e73cBmaM6h
+	 9QCShFeLeSPyzxuhd50WrbMFEk9tur0F1teHHRoi2NHMei6IprEPdeuGnLHCZYwlc3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673188;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DlEOjXzVr1NNYHL/fqqX8P4l4NSUndM06IW/zBtWYyY=;
+	b=2R0x9ms4Bw61Q/txveZN0xSG14swCU/TTsAW4lTxhbnRY0U6Hx2Iync9eO6gz0oSazdE
+	 TSEOFGxDmFgecee89RKnlXUzl8TjeASo4dMMgZJrrEzHrl2cP8BYs5YkklA7Pu/SF5ECY
+	 NpbW0RfVVd7m/i65+gdpjNzhX/tm0TcfmJSdnL2rELCMxa/tGdZQpDWQ6vkqEEgMtbcHc
+	 FRL1rcn4Cw7mpxN4mW89hUmIHieLfVnjf5A/fZQbvAV7jefQe8tpGI/Va1kbHL/J3rLkF
+	 pR70bSspvDtvuVfLnvhZ7QUXxsDFZL/lsOGwkGs0vEfiSaH2h3RJxrtE5y2yE/jodoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A33ohv65;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.44
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013044.outbound.protection.outlook.com [40.93.196.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751E2606A31D;
-	Mon,  7 Dec 2026 19:38:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751E2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BBF606A31D;
+	Mon,  7 Dec 2026 19:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43BBF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dvJ11ety
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796672319; x=1796931519;
-	bh=UxNDAesM5txinpYCSKbJdPZpg2mSuPKRnsfx02su5PI=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=dvJ11etymSBTW69UcvvqO6vEpyxjL/AqBJyU4SrFcC0xdjNIZZftcvztjtGNLpni9
-	 ZxoOq9OdgPLKwoZbWQrxhG4bpadh4RCU1X/GyAmaOPSrDMLjSkQApx8Sg5JS6AAL1R
-	 m1JkjwytTkm10mVV63PmxMrYaUOCPmyHeXXzsjsr9oP7TUuP3TdkzcUsdtxjtjpnNf
-	 1k0Locr6C26+2vqpz1PyM2DuWS9PoKq4YNVUj/TVavztxUGjUVc0hjdu2BNp+6ukEo
-	 iRDvSuz+XFiUlgNr3z6w3mWPGoLTP1ajoL5g+EsqMHKHdavFWgur+kSOeTehqbsdLQ
-	 dm8MZbqbhTZfA==
-Date: Mon, 07 Dec 2026 19:38:32 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH v4] crypto: drbg - don't use the jitter RNG's output buffer after a failed read
-Message-ID: <20261207193820.990842-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 495cada9c767f0bdf225ff94dcd4de0a10bf5871
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=A33ohv65
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GH7MOio6Z/lXLs+qbKo+gKHHfZTMrHPWN5zph7fwcZuqdO06/ixG4ioxIjpu8AtkuKMRjo5G4ALPD0nA0mofdUoGWQR0mvyOjDHfn5Owi9h/2MsG/rArt8EqkI8kYXDz5PcYH3092vcCjborHINC/7X3dn0Ajn1y6u8FItWFrl9+VSECWJqJWmxrg4xWVQGJg2416HIw9mBaZu0eZsXrceavaBeKK60mjrEq7RcltC+a8hiXZMF2UxdT51LfgWh/xxy3Os/GcW5aQLaFkMnX+0c6I3U0XI1QaBzN72XW/9iaOL1qs/f2NiG1Bb/8Q84DTbhBP8peI1O3VMqxmvDEmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DlEOjXzVr1NNYHL/fqqX8P4l4NSUndM06IW/zBtWYyY=;
+ b=aJ/8EGf0DgMBSMn/N3XC31aRjfd2hPTZjRNHE95mBE6j+4NTf5SK0PTGXKslXmJXPX4Xf+cRuzYRw6qNQrvHmwMtYTYVDHzj8u05G+ZfI721LbSUKUxELVLVUZZI778FWuptvYk3w1dgn9Hv+DUW/6/HUC41yixXgd5yH9tjUd1W4KYeVTeVHhce7S1JvjIW9F0LpB/A9kHujzck/yQSixcDfKIzJscwVa/4QOyNbJATPcFwcYjWPEqDyEhYQV6sJgvnPe6Yj90ntzHM+ziRdGPgIP9aUpA0FLceHCQI2k31fEvRtl5JpBspoW1JRaO3AfJqNa9XnGeNyHGPySSAQw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=8bytes.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DlEOjXzVr1NNYHL/fqqX8P4l4NSUndM06IW/zBtWYyY=;
+ b=A33ohv65mf6wPfq9HrTAKw4Fy+2qp7WwFDdq6OC7ytvxdpcHnUx0SXmgNh5BoaSJ3D8pq9fFTLOAgCh7kXlCN6rRhNr5WXHKZt8BStLc/EKUimiBEbHjSixGgNBCK2AOJ9TEvakLiPsNpdxgQt2Gm2LQVaHpjBIZ+RYGHToMcB4=
+Received: from CH2PR10CA0018.namprd10.prod.outlook.com (2603:10b6:610:4c::28)
+ by FT1PR12MB628874.namprd12.prod.outlook.com (2603:10b6:170:a::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 19:53:04 +0000
+Received: from DS4PEPF000001C3.namprd21.prod.outlook.com
+ (2603:10b6:610:4c:cafe::68) by CH2PR10CA0018.outlook.office365.com
+ (2603:10b6:610:4c::28) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
+ Dec 2026 19:53:03 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ DS4PEPF000001C3.mail.protection.outlook.com (10.167.23.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.0 via Frontend Transport; Mon, 7 Dec 2026 19:53:03 +0000
+Received: from nigeria-2635-os.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 7 Dec
+ 2026 13:53:02 -0600
+From: Ashish Kalra <Ashish.Kalra@amd.com>
+To: Joerg Roedel <joro@8bytes.org>, Herbert Xu <herbert@gondor.apana.org.au>
+CC: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Vasant Hegde
+	<vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Robin Murphy
+	<robin.murphy@arm.com>, "David S . Miller" <davem@davemloft.net>, "Tom
+ Lendacky" <thomas.lendacky@amd.com>, Michael Roth <michael.roth@amd.com>,
+	Borislav Petkov <bp@alien8.de>, <linux-coco@lists.linux.dev>,
+	<iommu@lists.linux.dev>, <linux-crypto@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 1/3] iommu/amd: Reclaim only the IOMMU logs owned by the SNP firmware
+Date: Mon, 7 Dec 2026 19:52:46 +0000
+Message-ID: <5b78b7367cb0bc1f27ddf477cc71a0e844aeeafe.1796672218.git.ashish.kalra@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796672218.git.ashish.kalra@amd.com>
+References: <cover.1796672218.git.ashish.kalra@amd.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,89 +111,122 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PEPF000001C3:EE_|FT1PR12MB628874:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4616dc82-d2af-4f23-bdfe-08df549bb4a5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|23010399003|376014|7416014|82310400026|18002099003|22082099003|10067099003|56012099006|261102123227099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	bkHHOjRXGHBwtfPNll9HT8WkqoVIqwnID4PSFiLot8/Mqr4GVhKGv4N1c0o8ydDLSXwxaFACwMy+IvyfwIHbKTXM9VSgSPbkbEbpQJoH77OkpnnYninxJdDSl7Qg438j9Pk2kjCqxSR9BgIMjQd2zCxSZQyo/lhb9mpLqylhCgIfbwcUMZ8rqtnjnrjqxyaXyWb94ricLTyc+L198HHT2WvTxoaEOBSObs3HvvIfuIIWIVKdCUQzc0NjzrqnGc72dZf5j6+izP7LqhiD2pZgbbvN4bys4hAeHOk9yLhQ1ErznvOB3aVJzIZ6Qclb1hvMekt4KDzp92hHiLpOBOsr7Awl0ZR++3HVZAaRcnuz6BYlIK0NxSMB+iFCf+w8pslnxhdTuX+/Cp62HFhV3kWWJn+YstAwrC1FxkHZOYTg0dTnOU9s8ti90c90oQmBx2hPQX5S/2WoILyZwXJrbkrVwSZ6XuEMYmi9H4PHAUkYv0ZQ8Z6NmlfhfKttyPNQSEkuF9MFMcQEpTV0WJtsKE/+zyr+te/fSI8gPd1GWnqGVt3FQIuEIXLRX1xR+l5TXFGWIBy+2n9aPZqGnqPIOG6F6Id7312T4EjWnsezSc/rQEzl3W/9DwefDP6sc9HCJRGvdIu6zWsKiWGyX9Qk7kAWfzbSQCveUueXkMdeeDhvIrJkmdgq9VWWliWfVNVLgHxUjUCAsNVPQ2+M7wxnKBl9og==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(23010399003)(376014)(7416014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	a6iLTK3UBTjvY6m5rUMn1trUEAgiCdOdFEsQ4xSSBDApUCAm55IKwaykcq8wRnmsb3cF+5kEKkjc/95DPP6CoZX8stt/H0LTxEMIHog6V78PJIhJqaZszo0WaGEgDsWXO8GBrhBMEWXjiK3+wqULutcRcC2c+jWUhGvJLlYQNBQNltaFEnQrA0i6aHjEjwIKAwRxRCAvNlAsSL5rku/8UlR2OvO3xy4TllwWKe54QYMJCycZOLibfjyJMpNPH9wUSd3PAafy46VtmGDteflEPLehXwMe9dn1AMk51196Q+R3t4/P9lvD9MB3gJD+dtER19+UtNLZSTj8mnHQwJBe8nzjQNmpi/vaFnqFb4A6QaYRvO8m5684h9OgU52CGFVnYav06PMqx5FcoAwtQGh63RA+urluIsB4sQIXlcdQ71fraWfOIeI5xT47yrJMUdmp
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 19:53:03.6274
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4616dc82-d2af-4f23-bdfe-08df549bb4a5
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS4PEPF000001C3.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB628874
 
-drbg_seed() fills the first entropylen bytes of entropy_buf from
-get_random_bytes(), then asks the jitter RNG for another entropylen
-bytes right after them. When that second read fails and drbg_seed()
-tolerates the failure instead of bailing out, crypto_rng_get_bytes()
-hasn't written anything into that second region, since
-jent_read_entropy() returns early on a health-test failure before
-copying any bytes. The code still fed the full, doubled range into
-drbg_hmac_update(), mixing in whatever was previously on the stack.
+From: Ashish Kalra <ashish.kalra@amd.com>
 
-get_random_bytes() already fills the first entropylen bytes
-unconditionally and meets the seeding requirement on its own, so
-this doesn't appear to weaken the DRBG output. It's still reading
-uninitialized stack memory as entropy.
+At SNP_INIT, the SNP firmware takes ownership of the IOMMU event log, PPR
+log and completion wait buffer pages that are programmed into the IOMMU,
+and amd_iommu_snp_disable() transitions them back to shared after
+SNP_SHUTDOWN_EX.
 
-Fixed by only doubling entropylen when the jitter RNG read actually
-succeeded, and logging the single-length reseed on the
-tolerated-failure path instead of staying silent.
+However, the PPR log is allocated for every IOMMU that supports PPR but
+is only programmed into the IOMMU when amd_iommu_gt_ppr_supported() is
+true. On systems whose IOMMUs support PPR but not guest translation, the
+PPR log is never owned by the firmware, and reclaiming it fails when it
+starts on a 2MB boundary:
 
-Fixes: 97f2650e504033376e8813691cb6eccf73151676 ("crypto: drbg - always see=
-ded with SP800-90B compliant noise source")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+  AMD-Vi: IOMMU PFN 11b800 not assigned in RMP table
+  ccp 0000:01:00.5: SNP IOMMU shutdown failed
+
+Only reclaim the event log and PPR log if the IOMMU's base address
+register for the log points to the buffer. These registers are locked
+while SNP is enabled in the IOMMU, so they match what the firmware took
+ownership of.
+
+Fixes: f366a8dac1b8 ("iommu/amd: Clean up RMP entries for IOMMU pages during SNP shutdown")
+Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
+Cc: stable@vger.kernel.org
 ---
-v4:
- - Fixed the drbg_seed() description. (Sashiko's automated review.)
+ drivers/iommu/amd/init.c | 37 +++++++++++++++++++++++++++++++------
+ 1 file changed, 31 insertions(+), 6 deletions(-)
 
-v3:
- - Corrected the description of when the tolerated path is reachable.
-   jent_health_failure() only reports a failure in FIPS mode, so this
-   is FIPS mode plus a transient -EAGAIN during a reseed, not
-   non-FIPS mode as v2 said. Also dropped the claim that
-   8f7977284331 widened this to non-FIPS failures, since there's
-   none to widen to. (Sashiko's automated review, and confirmed while
-   auditing jitterentropy.c further.)
-
-v2:
- - Corrected the Fixes tag: 97f2650e5040 is what removed the original
-   unconditional bailout and made the fall-through possible;
-   8f7977284331 only widened which failures take it.
- - Added a pr_devel() log on the tolerated-failure path instead of
-   leaving it silent.
-(Both found by Sashiko's automated review.)
-
-Verified with a standalone reproducer of drbg_seed()'s actual branch
-structure under Clang MemorySanitizer: the tolerated-failure case
-reports a use-of-uninitialized-value in the unpatched version and
-completes cleanly in the patched one. The bail-out case correctly
-avoids touching the buffer in both versions.
-
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
-
- crypto/drbg.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/crypto/drbg.c b/crypto/drbg.c
-index d66c7211d6bb..959e87d605f0 100644
---- a/crypto/drbg.c
-+++ b/crypto/drbg.c
-@@ -296,9 +296,14 @@ static int drbg_seed(struct drbg_state *drbg, const u8=
- *pers, size_t pers_len,
- =09=09=09=09=09goto out;
- =09=09=09}
-=20
--=09=09=09entropylen *=3D 2;
--=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
--=09=09=09=09 entropylen);
-+=09=09=09if (!ret) {
-+=09=09=09=09entropylen *=3D 2;
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09} else {
-+=09=09=09=09pr_devel("DRBG: (re)seeding with %zu bytes of entropy, jitter =
-RNG unavailable\n",
-+=09=09=09=09=09 entropylen);
-+=09=09=09}
- =09=09}
- =09}
-=20
---=20
-2.51.2
+diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+index 58f63298493b..3d07b7129a41 100644
+--- a/drivers/iommu/amd/init.c
++++ b/drivers/iommu/amd/init.c
+@@ -4240,6 +4240,19 @@ static int iommu_make_shared(void *va, size_t size)
+ 	return 0;
+ }
+ 
++/* Check whether the log base address register at @offset points to @buf */
++static bool iommu_log_buffer_in_use(struct amd_iommu *iommu, void *buf, u32 offset)
++{
++	u64 base;
++
++	if (!buf)
++		return false;
++
++	base = readq(iommu->mmio_base + offset) & PM_ADDR_MASK;
++
++	return base == (iommu_virt_to_phys(buf) & PM_ADDR_MASK);
++}
++
+ int amd_iommu_snp_disable(void)
+ {
+ 	struct amd_iommu *iommu;
+@@ -4248,14 +4261,26 @@ int amd_iommu_snp_disable(void)
+ 	if (!amd_iommu_snp_en)
+ 		return 0;
+ 
++	/*
++	 * The SNP firmware takes ownership of the IOMMU logs whose locations are
++	 * programmed into the IOMMU when SNP is initialized, and those base
++	 * address registers are locked while SNP is enabled in the IOMMU. A log
++	 * is allocated but not necessarily programmed (e.g. the PPR log when it
++	 * is not used), so only reclaim a log if its base address register
++	 * points to it.
++	 */
+ 	for_each_iommu(iommu) {
+-		ret = iommu_make_shared(iommu->evt_buf, amd_iommu_evtlog_size);
+-		if (ret)
+-			return ret;
++		if (iommu_log_buffer_in_use(iommu, iommu->evt_buf, MMIO_EVT_BUF_OFFSET)) {
++			ret = iommu_make_shared(iommu->evt_buf, amd_iommu_evtlog_size);
++			if (ret)
++				return ret;
++		}
+ 
+-		ret = iommu_make_shared(iommu->ppr_log, amd_iommu_pprlog_size);
+-		if (ret)
+-			return ret;
++		if (iommu_log_buffer_in_use(iommu, iommu->ppr_log, MMIO_PPR_LOG_OFFSET)) {
++			ret = iommu_make_shared(iommu->ppr_log, amd_iommu_pprlog_size);
++			if (ret)
++				return ret;
++		}
+ 
+ 		ret = iommu_make_shared((void *)iommu->cmd_sem, PAGE_SIZE);
+ 		if (ret)
+-- 
+2.43.0
 
