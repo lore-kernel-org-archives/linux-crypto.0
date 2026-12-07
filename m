@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671074;
-	b=ZdcCSebEyg4jki1tIxW+4VvGdHc2UK1D0fIEsAUSotjYMX/v97QqdnPj3ZuT4o+Krqbx
-	 2vGzX8N3UZimaYuOgXwbbpgqyMcaWF9wMcqAVMSsCVyF1moaUT+qxujiKkEGZiHgcR+2/
-	 mRQruQKh9Xpq7CJ6Jk0knfGjsKi15z9A2wcOeiBAFDMbPpg03idEvYcTr/0gBFrps74eU
-	 hQesp1eXzKlisn3a617oJ5+0Cgxtit3o3x1wM78db9FfKcvb4DsFAVLVSzkIqgi8o8ZSo
-	 0kE4R9t9E0dU4ACsKWGN/0/h1+PtmMRmK/FqWZphNgE366HtTO/Z7UR8mtT2VSzSzIw==
+	t=1796671346;
+	b=zY8HLzNIuFVzf9BMMpxuEV0Z/NU9cIlHPsZRRIl55TaJjknSCxFaHl2MtN4K6Au21zwc
+	 sHRaAZvsGgLzbZQxcR6XC2kiGKs49x6CjdsQQ6L63asSqeKpyIRksEPbouyZ4S8BG5+oR
+	 xV8XOMCpwj0As/qwKHqlCTvKhQifTS+wNIWZlBoxilZQ4IJ4w+Sd1yeDYmmRjEbupFTk2
+	 4eKYbHefimCoTTpG6stgmtgo1IG0WVefzqrOWS9/245hyu475Ykc9ftekrRvqi35ixUCB
+	 F+fW5TDaV5CCcQyRUrZE7L4mryHKJtK9pmDSX4SYMvGLCrlJca0QiYR2Inc2PGaHqfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671074;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=s6JTcjbEMSfuBOsDy/CVXehjX0dPaO3S8ND9UBchbKY=;
-	b=XzC0l9ewi7sQ5O2fNnO/gq8KYOXAwbbWBN3DILUoR9mIK7Ele7fKcOnYY8mAcuM7R9EM
-	 Kze0o/JioX/1dGfV3O6WZp+9eSeipfmFjXe6yk9y2GVoCPtvGicE4vEUz035lDG+nmty/
-	 6ujaEnItYhOYL+Y49HP13VY1XiXrNXPF+hotKEhgWPg91W0dWoJH+0gyslz0/nZqisIHW
-	 djSovdTHFyRMCYrecL8TSKluZEoME1A+PCliyuhefkm8l+GG6pdlRh80hn+R8hZWAOIbK
-	 QriNrfhi0Jq31q1f9fQMnhzOuYWhVLnt4NrAxrvqxDmetOldhPpVX+bQvxiZy3u+J+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671346;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TGr33C/AV+LnrM1SkgX1d+JfS69ue/wNSLIGEPR8mak=;
+	b=V9xgUVv14v9B1V5QiXu7ixEqAvqBYfH7oqVefDK8nvYgC7rHEz7Bk2csE6jgChov2hPF
+	 zq3ImMsEC9E0xKIYM7scFAlKqpmqQ3adyG4ZeWdBTmJgnj5bnvFPRaqyrvPljDat5aNom
+	 o4d6hoCk59BvUK+BvnphTOSLoivLG99INIJUrZfoLOmHlb5A/36xSo9/pyTiXKweEAulv
+	 7LL4oa6tXubl5xpB8DIHoEZoYWeDMrhrrZYCPI9n0jLnC2hXS6SVwXdfmnfk3Ys1YzYSA
+	 rSwf8Yywjq/MNFIediPdWGa9ohEe/IZW21TezbC+5ApcsFEAmPjsn9s4i6jMAH4ggYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKb2EIpn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAb3hjwp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66240606A333
-	for <linux-crypto@vger.kernel.org>; Mon,  7 Dec 2026 19:17:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7DE606A31D;
+	Mon,  7 Dec 2026 19:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKb2EIpn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96AE1F00A07;
-	Mon,  7 Dec 2026 19:17:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZAb3hjwp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 120301F00936;
+	Mon,  7 Dec 2026 19:22:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671074;
-	bh=s6JTcjbEMSfuBOsDy/CVXehjX0dPaO3S8ND9UBchbKY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YKb2EIpnHzEZiFUqOj1+BgtvkiwPXdRUBcv3sdMIPUoIOqfrN40n14rTzL34kD23O
-	 DGx9dFGibt32ZLkelUdP/fT/ZGgymOZS4AQw33/rUHJb98cRVwj/TwkKqBRUygZCLV
-	 6zHyPgkWNpY5ej/UgvfuUZb1vNsrMgosIzX4KUEaUDX23LJs+BRw2dx8JBYdb+C57+
-	 b7quIuTVcNSw9NKAkH8BED/0YMRh3T3I6A2LouKZIIfSlYFncwQCCt1Om+HqoAOCS3
-	 cfpJkHAqRDn8972TR5CBhJNqIX6MCdaFj7NaZRlnJI102YRnXaJlfHzvGJHqB3rJ7w
-	 MgkU94F0i+70A==
-Message-ID: <sashiko-outbox-254857@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] crypto: jitter - fix permanent health failure flag
- using &= instead of |=
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ryan Prinz" <rc4d5a@protonmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261207182130.979842-1-rc4d5a@protonmail.com>
-References: <20261207182130.979842-1-rc4d5a@protonmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 19:17:53 +0000
+	s=k20260515; t=1796671345;
+	bh=TGr33C/AV+LnrM1SkgX1d+JfS69ue/wNSLIGEPR8mak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZAb3hjwpAyOPURrsvx5T8ccAe1M6T7bpBVDyzviIeO2qyaRANxrTfanyiEQr5oPyP
+	 bf95BAqSXoDquaGKIPKxth25AOB6l+d8QBmtvCDrWASmk6TViZ7HUHbqpWu+lzPzTS
+	 yI1vruV0IjFfgRg64P2wkXA4EFlCxW7FnMIxb8kv0tuD5zONg/JkwlgVbfNJRMzR2k
+	 IUuEQ58IKRwOOmHJp2sR9s12H+kUW48BKHV7TXLol4RMyjAAPWJ5fTHsKcTUzzhoVJ
+	 Hnl9mRCVRrk+ieaDxJjXmCf4QRZG+UdHVd1GEcQh8XzU1JuOUPrMzcSt727xFzVMM5
+	 ipzErbI63CQ9Q==
+Date: Mon, 7 Dec 2026 19:22:23 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Subject: Re: [PATCH v5 8/9] mm: zswap: Refactor and optimize
+ zswap_store_pages() batch operations.
+Message-ID: <axcHGVsHU-iawF6f@google.com>
+References: <20261201053711.8090-1-kanchanapsridhar2026@gmail.com>
+ <20261201053711.8090-9-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,33 +59,37 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201053711.8090-9-kanchanapsridhar2026@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: jitter - commit message cites removed
-  jent_kcapi_random()
---
+On Mon, Nov 30, 2026 at 09:37:10PM -0800, Kanchana P. Sridhar wrote:
+> The various stages of zswap_store_pages() are broken down into routines
+> that work on a batch of data when a large folio is being processed:
+> 
+>  zswap_init_entries()
+>  zswap_tree_stores()
+> 
+> The struct zswap_store_context is used to pass constraints and data
+> among these batching components. The resulting code is highly simplified
+> and maintainable, where each of the batching sub-routines of
+> zswap_store() can be optimized modularly.
+> 
+> For instance, the zswap_tree_stores() now does the zswap atomics
+> counter increments, getting pool references, getting objcg references
+> and objcg zswap charging at the batch level. A new
+> obj_cgroup_charge_zswap_many() is added to enable batch charging of
+> compressed bytes for multiple pages/incompressible pages in the batch,
+> in order to accurately update the MEMCG_ZSWAP* counters.
 
-commit 3844899a4d316ce842d0dff2ce8f008af70f74dc
-Author: Ryan Prinz <rc4d5a@protonmail.com>
+Too much is going on here. I think it makes sense to batch objcg
+charging/referencing, and pool references. Please do those in separate
+patches, ideally with incremental numbers.
 
-crypto: jitter - fix permanent health failure flag using &=3D instead of |=
-=3D
+For the other refactoring stuff, I don't see the point of having them,
+at least not in this series. I thought zswap_tree_stores() would hold
+the xarray lock once and inserts all entries but it doesn't seem to do
+so.
 
-This commit changes jent_read_entropy() to use |=3D instead of &=3D when
-setting the permanent health failure bits in ec->health_failure.
-
-> jent_health_failure() only reports a failure when fips_enabled.
-> There, jent_kcapi_random() panics on this same call's -3 return
-> before any later call could observe the incorrectly-cleared state,
-> so the bug has no observable effect today.
-
-[Severity: Low]
-Should this reference crypto_jent_get_bytes() instead of
-jent_kcapi_random()?  jent_kcapi_random() is no longer in the tree;
-crypto_jent_get_bytes() in crypto/jitterentropy-kcapi.c is the caller of
-jent_read_entropy() that panics on -3 when fips_enabled is set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207182130.9798=
-42-1-rc4d5a@protonmail.com?part=3D1
+Can we drop the rest?
