@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739474;
-	b=ojrZZvhRSkBweZCUz3H9RhRwijI/LO9NQhzgUvGffuSU8xA6KiaCXH5syDVFH0g8x11o
-	 MwwcsBES33BGvcFzz9gcHeIn/hocEBe0QApwDedpkGogdu+QXytfUySN0xuE89N+UjHdN
-	 MGZkwAxsFJwi/0oiit9lhATy+sJJnGp3XYI61W2xM7yxL/jfwRcBHbcPI1yJ56+u7trT0
-	 3mt7QEL8Q4NW/hIO0YeHrBBYk2ZToTQrmLdiRECHiBlOrHOVtbA3Iiae9gJTVo004G1Zh
-	 h1F70BNh0m2z5WQW9yHo9xHoxdBp9a53BjB9Rc89QeZa0pNnLfY0mZZB3dbQL1Xj9CA==
+	t=1796739476;
+	b=GWJ4Vtc4luaVkBesfBIzt2VWjFZxFN16sNsQKnz46ggnDffMXqmwrPYL0kAgydyRexLU
+	 Nm52fITZ4o8jFE6swItlcgBoVfVIjXoHxBXO2exmXrsafZG2YsYk1pIwasVv4kNAjWika
+	 HrsuCjAitOWsSpJhhDWQXMvuzizGsmcKRfQB9SZY+AHei5jOBxNGSbmQKYnb0knbHqQMO
+	 rMm3rDGFelrx1mEdBIDLz3HZzb5f2x+dI428+qjPJ9mgf/43mUgtmcJUNq8o79zQ/DjQj
+	 xrNEJw240qBuxq5x21QLu/4/fL9xqFNOi6iJh5qsyLCm6XOS8vbcvzulPezKiTAug2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796739476;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=RHynOj5wriOEt+ZieBR1GzvNa2l/1pDWy8UCUA2IVqs=;
-	b=fr7Q9AJeddNWqMcLTmqTWMvi+gxtHb88i6swMxabw0k7P4ZVTvpcIIO3ir4p6/GrWOqT
-	 4sI9vy6HE65Axxb4ZXGtjxL0RAyO4ZjdQNNPO8VOnMbKFxmP3GuJ0XD6ShrShks1uytuG
-	 jL1hQ8S8nM2fCGiPgXx1SyTCCVdZuWE0N4Cp8XxZ/rPLaJuF7DWLjBQnkQPFKuUC2nPn2
-	 4kgXT6HhBNDz/z6cpNkSLBG+fIFCuYf4y5HBE8jIzS4ZKKORKFYSty+30rW+buWktT4YO
-	 rN6JcV5BnQaSA09NUPk8h+XXGElWkVSihrIV5gSVsbVZzY3GEV6dXvUT9jC3VZrhFeQ==
+	bh=N50D0TJweYTF1vDEvcL9lfAi00FNEd6F0vBxGQcGtKk=;
+	b=qC0CRfjmREk1ebTDp1nltlok7P32sU6h09/G02bvYBVL8qoDEEcrTIE+etAfW+nHKZWU
+	 tiELAN3qo8orgpQ+vj++T6lwpC2oOZTNybNs++xu/J8nFauOQ2o6ekCiwe8HzhxamAkkt
+	 EyM37DYicl8YYrM86A9+JpKHjBO2qiDyen4dhFxk+Oq+yTYrhvkl0p/ydyfZkYgdbHbTg
+	 1OjWELMirstyqVwhZ5vjrBFWK2A6/Kk5yNUI7mArhMwABEwibC31FDCYJIRvEA7Iids4y
+	 WPxrtZ9JJhCSicvih7tD1JFxrLLuLydl3BjGoMneZJGyJZ07nyY5LYsgjmhIR4fMW+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vlHtDvpw;
-	arc=none smtp.remote-ip=113.46.200.222
-Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T1R1wvks;
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AACC606A339;
-	Tue,  8 Dec 2026 14:17:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AACC606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678ED606A68B;
+	Tue,  8 Dec 2026 14:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 678ED606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vlHtDvpw
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=T1R1wvks
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=RHynOj5wriOEt+ZieBR1GzvNa2l/1pDWy8UCUA2IVqs=;
-	b=vlHtDvpwmPsLlX0rkaOwfXSF35Ps1ZA8+FTdBjyHZmhArGCRk/bbaoz5S1agNwVwpHa7InUcx
-	bAfwRsmaBkDvzxq3vxziKAKRt1mxrExnk55J83XXb1lkad57jFf7OhszpXLJv6NdEiPW2ADyogp
-	CDjpKDIgqUj4GUoL5fv7uFA=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jkLcK2wTzzLlXc;
-	Tue,  8 Dec 2026 22:16:17 +0800 (CST)
+	bh=N50D0TJweYTF1vDEvcL9lfAi00FNEd6F0vBxGQcGtKk=;
+	b=T1R1wvksQd5ZAU0JSYzxvaJQJvo5fm99AabCBx/XrqPMvqmmf27oFeb1CglRuSVz8jyaxIR0b
+	VfP47vI762EVLhoI8/7OsYpU9NJKDphQMPfz7qPsnSRKkEBC7ybJjRfIniEOgMh7Q5HcRbRqzAb
+	8qPfSgl9wHm8IKoT9vZ9HEM=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jkLcq4c5Qz1T4GK;
+	Tue,  8 Dec 2026 22:16:43 +0800 (CST)
 Received: from whupemk200001.china.huawei.com (unknown [7.152.184.93])
-	by mail.maildlp.com (Postfix) with ESMTPS id 64A554057C;
-	Tue,  8 Dec 2026 22:17:51 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 3EC0940575;
+	Tue,  8 Dec 2026 22:17:52 +0800 (CST)
 Received: from localhost.localdomain (10.50.163.32) by
  whupemk200001.china.huawei.com (7.152.184.93) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Tue, 8 Dec 2026 22:17:50 +0800
+ 15.2.2562.45; Tue, 8 Dec 2026 22:17:51 +0800
 From: Chenghai Huang <huangchenghai2@huawei.com>
 To: <herbert@gondor.apana.org.au>, <davem@davemloft.net>
 CC: <linux-kernel@vger.kernel.org>, <linux-crypto@vger.kernel.org>,
 	<liulongfang@huawei.com>, <qianweili@huawei.com>, <wangzhou1@hisilicon.com>,
 	<linwenkai6@hisilicon.com>, <jmhautbois@baylibre.com>,
 	<huangchenghai2@huawei.com>
-Subject: [PATCH v2 5/6] crypto: hisilicon/hpre - use crypto engine framework
-Date: Tue, 8 Dec 2026 22:16:43 +0800
-Message-ID: <20261208141644.433987-6-huangchenghai2@huawei.com>
+Subject: [PATCH v2 6/6] crypto: hisilicon/zip - adapt to use crypto engine
+Date: Tue, 8 Dec 2026 22:16:44 +0800
+Message-ID: <20261208141644.433987-7-huangchenghai2@huawei.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261208141644.433987-1-huangchenghai2@huawei.com>
 References: <20261208141644.433987-1-huangchenghai2@huawei.com>
@@ -77,581 +77,616 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  whupemk200001.china.huawei.com (7.152.184.93)
 
-From: Weili Qian <qianweili@huawei.com>
+The ZIP driver has no backlog queue: when the hardware queue is full,
+requests fail immediately. A small req_id pool (sq_depth/64) is
+reserved for the engine queue head.
 
-The HPRE driver has no software backlog queue for MAY_BACKLOG requests.
-When the hardware queue is full, such requests fail instead of being
-queued for later retry.
-
-Migrate DH/RSA/ECDH to the crypto engine framework, which provides a
-backlog queue and built-in retry on -ENOSPC. Convert akcipher_alg/kpp_alg
-to akcipher_engine_alg/kpp_engine_alg and use the corresponding engine
-register/unregister APIs.
-
-Only MAY_BACKLOG requests are routed through the engine; the QM
-hardware queue is deep enough to accept other requests directly, so
-they skip the engine overhead and fail with -ENOSPC when full, per
-the API contract. Non-backlog requests use a direct-send path with
-bounded retries; the error code for a full queue changes from -EBUSY
-to -ENOSPC in this path.
+Migrate the ZIP driver to the crypto engine framework. Each QP context
+borrows an engine from a per-device pool by its QP id, so compression
+and decompression queue independently. Requests are sent to the
+hardware when it has room; on -ENOSPC they are parked in the engine
+queue and retried with their DMA mappings kept, so transient queue
+pressure never fails a request. The per-request state moves into the
+request context so the engine can retry queued requests, and the soft
+fallback for QP allocation failures is kept.
 
 The debugfs send_cnt now counts only successful sends; send_busy_cnt
 still counts -EBUSY.
 
-Signed-off-by: Weili Qian <qianweili@huawei.com>
+Also make CRYPTO_DEV_HISI_ZIP select CRYPTO_ENGINE.
+
 Signed-off-by: Chenghai Huang <huangchenghai2@huawei.com>
 ---
- drivers/crypto/hisilicon/Kconfig            |   1 +
- drivers/crypto/hisilicon/hpre/hpre.h        |   5 +
- drivers/crypto/hisilicon/hpre/hpre_crypto.c | 367 ++++++++++++++------
- drivers/crypto/hisilicon/hpre/hpre_main.c   |  24 +-
- 4 files changed, 289 insertions(+), 108 deletions(-)
+ drivers/crypto/hisilicon/Kconfig          |   1 +
+ drivers/crypto/hisilicon/zip/zip.h        |   8 +
+ drivers/crypto/hisilicon/zip/zip_crypto.c | 356 ++++++++++++++--------
+ drivers/crypto/hisilicon/zip/zip_main.c   |  34 ++-
+ 4 files changed, 267 insertions(+), 132 deletions(-)
 
 diff --git a/drivers/crypto/hisilicon/Kconfig b/drivers/crypto/hisilicon/Kconfig
-index e38a71d962016..bd8390337d090 100644
+index bd8390337d090..e280b264e4271 100644
 --- a/drivers/crypto/hisilicon/Kconfig
 +++ b/drivers/crypto/hisilicon/Kconfig
-@@ -58,6 +58,7 @@ config CRYPTO_DEV_HISI_HPRE
- 	select CRYPTO_DH
- 	select CRYPTO_RSA
- 	select CRYPTO_ECDH
+@@ -45,6 +45,7 @@ config CRYPTO_DEV_HISI_ZIP
+ 	select CRYPTO_DEV_HISI_QM
+ 	select CRYPTO_DEFLATE
+ 	select CRYPTO_LZ4
 +	select CRYPTO_ENGINE
  	help
- 	  Support for HiSilicon HPRE(High Performance RSA Engine)
- 	  accelerator, which can accelerate RSA and DH algorithms.
-diff --git a/drivers/crypto/hisilicon/hpre/hpre.h b/drivers/crypto/hisilicon/hpre/hpre.h
-index f73d01f6da878..14e1af100f4ed 100644
---- a/drivers/crypto/hisilicon/hpre/hpre.h
-+++ b/drivers/crypto/hisilicon/hpre/hpre.h
-@@ -5,10 +5,12 @@
+ 	  Support for HiSilicon ZIP Driver
+ 
+diff --git a/drivers/crypto/hisilicon/zip/zip.h b/drivers/crypto/hisilicon/zip/zip.h
+index b83f228281ab1..6062c86818330 100644
+--- a/drivers/crypto/hisilicon/zip/zip.h
++++ b/drivers/crypto/hisilicon/zip/zip.h
+@@ -8,6 +8,10 @@
  
  #include <linux/list.h>
  #include <linux/hisi_acc_qm.h>
 +#include <crypto/engine.h>
++
++#define HZIP_MAX_CRYPTO_ENGINE	64
++#define HZIP_CTX_Q_NUM_DEF	2
  
- #define HPRE_SQE_SIZE			sizeof(struct hpre_sqe)
- #define HPRE_PF_DEF_Q_NUM		64
- #define HPRE_PF_DEF_Q_BASE		0
-+#define HPRE_ENGINE_NUM		2
- 
- /*
-  * type used in qm sqc DW6.
-@@ -70,6 +72,7 @@ struct hpre_debug {
- struct hpre {
+ enum hisi_zip_error_type {
+ 	/* negative compression */
+@@ -27,6 +31,8 @@ struct hisi_zip {
  	struct hisi_qm qm;
- 	struct hpre_debug debug;
-+	struct crypto_engine *engine[HPRE_ENGINE_NUM];
+ 	struct hisi_zip_ctrl *ctrl;
+ 	struct hisi_zip_dfx dfx;
++	struct crypto_engine *engine[HZIP_MAX_CRYPTO_ENGINE];
++	u32 engine_num;
  };
  
- enum hpre_alg_type {
-@@ -125,4 +128,6 @@ struct hisi_qp *hpre_create_qp(u8 type);
- int hpre_algs_register(struct hisi_qm *qm);
- void hpre_algs_unregister(struct hisi_qm *qm);
- bool hpre_check_alg_support(struct hisi_qm *qm, u32 alg);
-+int hpre_alloc_crypto_engine(struct hisi_qm *qm);
-+void hpre_free_crypto_engine(struct hisi_qm *qm);
- #endif
-diff --git a/drivers/crypto/hisilicon/hpre/hpre_crypto.c b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-index a4e48da463d6a..0e994df44bbdd 100644
---- a/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-+++ b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-@@ -4,12 +4,14 @@
- #include <crypto/dh.h>
- #include <crypto/ecc_curve.h>
- #include <crypto/ecdh.h>
+ struct hisi_zip_sqe {
+@@ -100,6 +106,8 @@ enum zip_cap_table_type {
+ };
+ 
+ int zip_create_qps(struct hisi_qp **qps, int qp_num, int node, u8 *alg_type);
++int hisi_zip_alloc_crypto_engine(struct hisi_qm *qm);
++void hisi_zip_free_crypto_engine(struct hisi_qm *qm);
+ int hisi_zip_register_to_crypto(struct hisi_qm *qm);
+ void hisi_zip_unregister_from_crypto(struct hisi_qm *qm);
+ bool hisi_zip_alg_support(struct hisi_qm *qm, u32 alg);
+diff --git a/drivers/crypto/hisilicon/zip/zip_crypto.c b/drivers/crypto/hisilicon/zip/zip_crypto.c
+index 70adde049b535..3f4b61cbc4a5d 100644
+--- a/drivers/crypto/hisilicon/zip/zip_crypto.c
++++ b/drivers/crypto/hisilicon/zip/zip_crypto.c
+@@ -1,8 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Copyright (c) 2019 HiSilicon Limited. */
 +#include <crypto/engine.h>
- #include <crypto/rng.h>
- #include <crypto/internal/akcipher.h>
- #include <crypto/internal/kpp.h>
- #include <crypto/internal/rsa.h>
- #include <crypto/kpp.h>
- #include <crypto/scatterwalk.h>
+ #include <crypto/internal/acompress.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitmap.h>
 +#include <linux/bottom_half.h>
  #include <linux/dma-mapping.h>
- #include <linux/fips.h>
- #include <linux/module.h>
-@@ -118,6 +120,7 @@ struct hpre_ctx {
- 	/* for high performance core */
- 	u8 enable_hpcore;
- 	bool fallback;
+ #include <linux/scatterlist.h>
+ #include "zip.h"
+@@ -25,6 +27,7 @@
+ 
+ #define HZIP_ALG_PRIORITY			300
+ #define HZIP_SGL_SGE_NR				10
++#define HZIP_RESERVED_REQ_ID_RATIO		64
+ 
+ #define HZIP_ALG_DEFLATE			GENMASK(5, 4)
+ #define HZIP_ALG_LZ4				BIT(8)
+@@ -56,10 +59,11 @@ struct hisi_zip_req {
+ 	dma_addr_t dma_dst;
+ 	struct hisi_zip_qp_ctx *qp_ctx;
+ 	u16 req_id;
++	enum hisi_zip_alg_type alg_type;
++	bool buf_ready;
+ };
+ 
+ struct hisi_zip_req_q {
+-	struct hisi_zip_req *q;
+ 	unsigned long *req_bitmap;
+ 	spinlock_t req_lock;
+ 	u16 size;
+@@ -71,7 +75,7 @@ struct hisi_zip_qp_ctx {
+ 	struct hisi_acc_sgl_pool *sgl_pool;
+ 	struct hisi_zip *zip_dev;
+ 	struct hisi_zip_ctx *ctx;
+-	u8 req_type;
 +	struct crypto_engine *engine;
  };
  
- struct hpre_asym_request {
-@@ -336,7 +339,12 @@ static void hpre_dh_cb(struct hpre_ctx *ctx, void *resp)
- 		atomic64_inc(&dfx[HPRE_OVER_THRHLD_CNT].value);
+ struct hisi_zip_sqe_ops {
+@@ -91,6 +95,7 @@ struct hisi_zip_ctx {
+ 	struct hisi_zip_qp_ctx qp_ctx[HZIP_CTX_Q_NUM];
+ 	const struct hisi_zip_sqe_ops *ops;
+ 	bool fallback;
++	u8 req_type;
+ };
  
- 	hpre_hw_data_clr_all(ctx, req, areq->dst, areq->src);
--	kpp_request_complete(areq, ret);
-+	local_bh_disable();
-+	if (areq->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG)
-+		crypto_finalize_kpp_request(ctx->engine, areq, ret);
-+	else
-+		kpp_request_complete(areq, ret);
-+	local_bh_enable();
- 	atomic64_inc(&dfx[HPRE_RECV_CNT].value);
+ static int sgl_sge_nr_set(const char *val, const struct kernel_param *kp)
+@@ -135,38 +140,42 @@ static int hisi_zip_fallback_do_work(struct acomp_req *acomp_req, bool is_decomp
+ 	return ret;
  }
  
-@@ -357,7 +365,12 @@ static void hpre_rsa_cb(struct hpre_ctx *ctx, void *resp)
- 	areq = req->areq.rsa;
- 	areq->dst_len = ctx->key_sz;
- 	hpre_hw_data_clr_all(ctx, req, areq->dst, areq->src);
--	akcipher_request_complete(areq, ret);
-+	local_bh_disable();
-+	if (areq->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG)
-+		crypto_finalize_akcipher_request(ctx->engine, areq, ret);
-+	else
-+		akcipher_request_complete(areq, ret);
-+	local_bh_enable();
- 	atomic64_inc(&dfx[HPRE_RECV_CNT].value);
- }
- 
-@@ -391,6 +404,7 @@ static int hpre_ctx_init(struct hpre_ctx *ctx, u8 type)
- 	ctx->dev = &qp->qm->pdev->dev;
- 	hpre = container_of(ctx->qp->qm, struct hpre, qm);
- 	ctx->hpre = hpre;
-+	ctx->engine = hpre->engine[qp->qp_id % HPRE_ENGINE_NUM];
- 	ctx->key_sz = 0;
- 	ctx->crt_g2_mode = false;
- 
-@@ -448,25 +462,29 @@ static int hpre_msg_request_set(struct hpre_ctx *ctx, void *req, bool is_rsa)
- 	return 0;
- }
- 
--static int hpre_send(struct hpre_ctx *ctx, struct hpre_sqe *msg)
-+static int hpre_alg_send_message(struct hpre_asym_request *hpre_req, bool retry)
+-static struct hisi_zip_req *hisi_zip_create_req(struct hisi_zip_qp_ctx *qp_ctx,
+-						struct acomp_req *req)
++static int hisi_zip_create_req(struct hisi_zip_req *req, bool head)
  {
--	struct hpre_dfx *dfx = ctx->hpre->debug.dfx;
--	int ctr = 0;
-+	struct hpre_dfx *dfx = hpre_req->ctx->hpre->debug.dfx;
-+	struct hisi_qp *qp = hpre_req->ctx->qp;
-+	int cnt = 0;
++	u16 reserved = max_t(u16, 1, req->qp_ctx->req_q.size / HZIP_RESERVED_REQ_ID_RATIO);
++	struct hisi_zip_qp_ctx *qp_ctx = req->qp_ctx;
+ 	struct hisi_zip_req_q *req_q = &qp_ctx->req_q;
+-	struct hisi_zip_req *q = req_q->q;
+-	struct hisi_zip_req *req_cache;
+ 	int req_id;
+ 
+ 	spin_lock(&req_q->req_lock);
+ 
+-	req_id = find_first_zero_bit(req_q->req_bitmap, req_q->size);
+-	if (req_id >= req_q->size) {
+-		spin_unlock(&req_q->req_lock);
+-		dev_dbg(&qp_ctx->qp->qm->pdev->dev, "req cache is full!\n");
+-		return ERR_PTR(-EAGAIN);
++	/* Reserve a few req_ids for the engine queue head. */
++	req_id = find_first_zero_bit(req_q->req_bitmap, req_q->size - reserved);
++	if (req_id >= req_q->size - reserved) {
++		if (!head)
++			goto full;
++
++		req_id = find_next_zero_bit(req_q->req_bitmap, req_q->size,
++					    req_q->size - reserved);
++		if (req_id >= req_q->size)
++			goto full;
+ 	}
+ 	set_bit(req_id, req_q->req_bitmap);
+ 
+ 	spin_unlock(&req_q->req_lock);
+ 
+-	req_cache = q + req_id;
+-	req_cache->req_id = req_id;
+-	req_cache->req = req;
+-	req_cache->qp_ctx = qp_ctx;
++	req->req_id = req_id;
+ 
+-	return req_cache;
++	return 0;
++full:
++	spin_unlock(&req_q->req_lock);
++	dev_dbg(&qp_ctx->qp->qm->pdev->dev, "req cache is full!\n");
++	return -EBUSY;
+ }
+ 
+-static void hisi_zip_remove_req(struct hisi_zip_qp_ctx *qp_ctx,
+-				struct hisi_zip_req *req)
++static void hisi_zip_remove_req(struct hisi_zip_req *req)
+ {
+-	struct hisi_zip_req_q *req_q = &qp_ctx->req_q;
++	struct hisi_zip_req_q *req_q = &req->qp_ctx->req_q;
+ 
+ 	spin_lock(&req_q->req_lock);
+ 	clear_bit(req->req_id, req_q->req_bitmap);
+@@ -232,7 +241,7 @@ static void hisi_zip_fill_sqe_type(struct hisi_zip_sqe *sqe, u8 sqe_type)
+ }
+ 
+ static void hisi_zip_fill_sqe(struct hisi_zip_ctx *ctx, struct hisi_zip_sqe *sqe,
+-			      u8 req_type, struct hisi_zip_req *req)
++			      struct hisi_zip_req *req)
+ {
+ 	const struct hisi_zip_sqe_ops *ops = ctx->ops;
+ 
+@@ -241,25 +250,18 @@ static void hisi_zip_fill_sqe(struct hisi_zip_ctx *ctx, struct hisi_zip_sqe *sqe
+ 	ops->fill_addr(sqe, req);
+ 	ops->fill_buf_size(sqe, req);
+ 	ops->fill_buf_type(sqe, HZIP_SGL);
+-	ops->fill_req_type(sqe, req_type);
++	ops->fill_req_type(sqe, ctx->req_type);
+ 	ops->fill_win_size(sqe, HZIP_16K_WINSZ);
+ 	ops->fill_tag(sqe, req);
+ 	ops->fill_sqe_type(sqe, ops->sqe_type);
+ }
+ 
+-static int hisi_zip_do_work(struct hisi_zip_qp_ctx *qp_ctx,
+-			    struct hisi_zip_req *req)
++static int hisi_zip_map_req_buffers(struct hisi_zip_req *req)
+ {
++	struct hisi_zip_qp_ctx *qp_ctx = req->qp_ctx;
+ 	struct hisi_acc_sgl_pool *pool = qp_ctx->sgl_pool;
+-	struct hisi_zip_dfx *dfx = &qp_ctx->zip_dev->dfx;
++	struct device *dev = &qp_ctx->qp->qm->pdev->dev;
+ 	struct acomp_req *a_req = req->req;
+-	struct hisi_qp *qp = qp_ctx->qp;
+-	struct device *dev = &qp->qm->pdev->dev;
+-	struct hisi_zip_sqe zip_sqe;
+-	int ret;
+-
+-	if (unlikely(!a_req->src || !a_req->slen || !a_req->dst || !a_req->dlen))
+-		return -EINVAL;
+ 
+ 	req->hw_src = hisi_acc_sg_buf_map_to_hw_sgl(dev, a_req->src, pool,
+ 						    req->req_id << 1, &req->dma_src,
+@@ -274,30 +276,49 @@ static int hisi_zip_do_work(struct hisi_zip_qp_ctx *qp_ctx,
+ 						    (req->req_id << 1) + 1,
+ 						    &req->dma_dst, DMA_FROM_DEVICE);
+ 	if (IS_ERR(req->hw_dst)) {
+-		ret = PTR_ERR(req->hw_dst);
+-		dev_err(dev, "failed to map the dst buffer to hw sgl (%d)!\n",
+-			ret);
+-		goto err_unmap_input;
++		dev_err(dev, "failed to map the dst buffer to hw sgl (%ld)!\n",
++			PTR_ERR(req->hw_dst));
++		hisi_acc_sg_buf_unmap(dev, a_req->src, req->hw_src, DMA_TO_DEVICE);
++		return PTR_ERR(req->hw_dst);
+ 	}
+ 
+-	hisi_zip_fill_sqe(qp_ctx->ctx, &zip_sqe, qp_ctx->req_type, req);
++	req->buf_ready = true;
++
++	return 0;
++}
++
++static void hisi_zip_unmap_req_buffers(struct hisi_zip_req *req)
++{
++	struct hisi_zip_qp_ctx *qp_ctx = req->qp_ctx;
++	struct device *dev = &qp_ctx->qp->qm->pdev->dev;
++	struct acomp_req *a_req = req->req;
++
++	hisi_acc_sg_buf_unmap(dev, a_req->dst, req->hw_dst, DMA_FROM_DEVICE);
++	hisi_acc_sg_buf_unmap(dev, a_req->src, req->hw_src, DMA_TO_DEVICE);
++
++	req->buf_ready = false;
++}
++
++static int hisi_zip_do_work(struct hisi_zip_req *req)
++{
++	struct hisi_zip_qp_ctx *qp_ctx = req->qp_ctx;
++	struct hisi_zip_dfx *dfx = &qp_ctx->zip_dev->dfx;
++	struct hisi_qp *qp = qp_ctx->qp;
++	struct hisi_zip_sqe zip_sqe;
++	int ret;
++
++	hisi_zip_fill_sqe(qp_ctx->ctx, &zip_sqe, req);
+ 
+ 	/* send command to start a task */
+-	atomic64_inc(&dfx->send_cnt);
+ 	ret = hisi_qp_send(qp, &zip_sqe);
+-	if (unlikely(ret < 0)) {
+-		atomic64_inc(&dfx->send_busy_cnt);
+-		ret = -EAGAIN;
+-		dev_dbg_ratelimited(dev, "failed to send request!\n");
+-		goto err_unmap_output;
++	if (likely(!ret)) {
++		atomic64_inc(&dfx->send_cnt);
++		return -EINPROGRESS;
+ 	}
+ 
+-	return -EINPROGRESS;
++	if (ret == -EBUSY)
++		atomic64_inc(&dfx->send_busy_cnt);
+ 
+-err_unmap_output:
+-	hisi_acc_sg_buf_unmap(dev, a_req->dst, req->hw_dst, DMA_FROM_DEVICE);
+-err_unmap_input:
+-	hisi_acc_sg_buf_unmap(dev, a_req->src, req->hw_src, DMA_TO_DEVICE);
+ 	return ret;
+ }
+ 
+@@ -333,70 +354,112 @@ static void hisi_zip_acomp_cb(struct hisi_qp *qp, void *data)
+ 		err = -EIO;
+ 	}
+ 
+-	hisi_acc_sg_buf_unmap(dev, acomp_req->dst, req->hw_dst, DMA_FROM_DEVICE);
+-	hisi_acc_sg_buf_unmap(dev, acomp_req->src, req->hw_src, DMA_TO_DEVICE);
++	hisi_zip_unmap_req_buffers(req);
+ 
+ 	acomp_req->dlen = ops->get_dstlen(sqe);
++	hisi_zip_remove_req(req);
+ 
+-	if (acomp_req->base.complete)
+-		acomp_request_complete(acomp_req, err);
+-
+-	hisi_zip_remove_req(qp_ctx, req);
++	local_bh_disable();
++	crypto_finalize_acomp_request(qp_ctx->engine, acomp_req, err);
++	local_bh_enable();
+ }
+ 
+-static int hisi_zip_acompress(struct acomp_req *acomp_req)
++static int hisi_zip_do_comp(struct hisi_zip_req *req, bool head)
+ {
+-	struct hisi_zip_ctx *ctx = crypto_tfm_ctx(acomp_req->base.tfm);
+-	struct hisi_zip_qp_ctx *qp_ctx = &ctx->qp_ctx[HZIP_QPC_COMP];
+-	struct hisi_zip_req *req;
+-	struct device *dev;
++	struct hisi_qp *qp = req->qp_ctx->qp;
++	struct device *dev = &qp->qm->pdev->dev;
  	int ret;
  
- 	do {
--		atomic64_inc(&dfx[HPRE_SEND_CNT].value);
--		ret = hisi_qp_send(ctx->qp, msg);
-+		ret = hisi_qp_send(qp, &hpre_req->req);
- 		if (ret != -EBUSY)
- 			break;
- 		atomic64_inc(&dfx[HPRE_SEND_BUSY_CNT].value);
--	} while (ctr++ < HPRE_TRY_SEND_TIMES);
-+	} while (retry && cnt++ < HPRE_TRY_SEND_TIMES);
+-	if (ctx->fallback)
+-		return hisi_zip_fallback_do_work(acomp_req, 0);
++	if (!req->buf_ready) {
++		ret = hisi_zip_create_req(req, head);
++		if (unlikely(ret))
++			return -ENOSPC;
  
--	if (likely(!ret))
--		return ret;
+-	dev = &qp_ctx->qp->qm->pdev->dev;
++		ret = hisi_zip_map_req_buffers(req);
++		if (unlikely(ret))
++			goto remove_req;
++	}
+ 
+-	req = hisi_zip_create_req(qp_ctx, acomp_req);
+-	if (IS_ERR(req))
+-		return PTR_ERR(req);
++	ret = hisi_zip_do_work(req);
++	if (ret == -EINPROGRESS)
++		return -EINPROGRESS;
+ 
+-	ret = hisi_zip_do_work(qp_ctx, req);
+-	if (unlikely(ret != -EINPROGRESS)) {
+-		dev_info_ratelimited(dev, "failed to do compress (%d)!\n", ret);
+-		hisi_zip_remove_req(qp_ctx, req);
+-	}
 +	if (ret == -EBUSY)
 +		return -ENOSPC;
  
--	if (ret != -EBUSY)
--		atomic64_inc(&dfx[HPRE_SEND_FAIL_CNT].value);
-+	if (likely(!ret)) {
-+		atomic64_inc(&dfx[HPRE_SEND_CNT].value);
-+		return retry ? -EINPROGRESS : 0;
-+	}
++	dev_info_ratelimited(dev, "failed to do %scompress (%d)!\n",
++			     qp->alg_type ? "de" : "", ret);
++	hisi_zip_unmap_req_buffers(req);
++remove_req:
++	hisi_zip_remove_req(req);
+ 	return ret;
+ }
+ 
+-static int hisi_zip_adecompress(struct acomp_req *acomp_req)
++static int hisi_zip_do_one_request(struct crypto_engine *engine, void *areq)
++{
++	struct acomp_req *acomp_req = container_of(areq, struct acomp_req, base);
++	struct hisi_zip_req *req = acomp_request_ctx(acomp_req);
++	int ret;
 +
-+	atomic64_inc(&dfx[HPRE_SEND_FAIL_CNT].value);
++	ret = hisi_zip_do_comp(req, true);
++	if (ret == -EINPROGRESS)
++		return 0;
++
++	return ret;
++}
++
++static void hisi_zip_release_req_resource(struct hisi_zip_req *req)
++{
++	if (!req->buf_ready)
++		return;
++
++	hisi_zip_unmap_req_buffers(req);
++	hisi_zip_remove_req(req);
++}
++
++static int hisi_zip_do_acomp(struct acomp_req *acomp_req, u8 alg_type)
+ {
+ 	struct hisi_zip_ctx *ctx = crypto_tfm_ctx(acomp_req->base.tfm);
+-	struct hisi_zip_qp_ctx *qp_ctx = &ctx->qp_ctx[HZIP_QPC_DECOMP];
+-	struct hisi_zip_req *req;
+-	struct device *dev;
++	struct hisi_zip_qp_ctx *qp_ctx = &ctx->qp_ctx[alg_type];
++	struct hisi_zip_req *req = acomp_request_ctx(acomp_req);
+ 	int ret;
+ 
+-	if (ctx->fallback)
+-		return hisi_zip_fallback_do_work(acomp_req, 1);
++	if (unlikely(!acomp_req->src || !acomp_req->slen ||
++		     !acomp_req->dst || !acomp_req->dlen))
++		return -EINVAL;
+ 
+-	dev = &qp_ctx->qp->qm->pdev->dev;
++	req->req = acomp_req;
++	req->alg_type = alg_type;
++	req->qp_ctx = qp_ctx;
++	req->buf_ready = false;
+ 
+-	req = hisi_zip_create_req(qp_ctx, acomp_req);
+-	if (IS_ERR(req))
+-		return PTR_ERR(req);
++	if (ctx->fallback)
++		return hisi_zip_fallback_do_work(acomp_req,
++						 req->alg_type == HZIP_ALG_TYPE_DECOMP);
+ 
+-	ret = hisi_zip_do_work(qp_ctx, req);
+-	if (unlikely(ret != -EINPROGRESS)) {
+-		dev_info_ratelimited(dev, "failed to do decompress (%d)!\n",
+-				     ret);
+-		hisi_zip_remove_req(qp_ctx, req);
++	ret = hisi_zip_do_comp(req, false);
++	if (ret != -ENOSPC)
++		return ret;
++
++	ret = crypto_transfer_acomp_request_to_engine(qp_ctx->engine, acomp_req);
++	if (ret != -EINPROGRESS && ret != -EBUSY) {
++		hisi_zip_release_req_resource(req);
++		return ret;
+ 	}
  
  	return ret;
  }
-@@ -501,11 +519,16 @@ static int hpre_dh_compute_value(struct kpp_request *req)
- 	else
- 		msg->dw0 = cpu_to_le32(le32_to_cpu(msg->dw0) | HPRE_ALG_DH);
  
--	/* success */
--	ret = hpre_send(ctx, msg);
--	if (likely(!ret))
--		return -EINPROGRESS;
-+	if (req->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG) {
-+		ret = crypto_transfer_kpp_request_to_engine(ctx->engine, req);
-+		if (ret == -EINPROGRESS || ret == -EBUSY)
-+			return ret;
-+		goto clear_all;
-+	}
- 
-+	ret = hpre_alg_send_message(hpre_req, true);
-+	if (ret == -EINPROGRESS)
-+		return ret;
- clear_all:
- 	hpre_hw_data_clr_all(ctx, hpre_req, req->dst, req->src);
- 
-@@ -779,10 +802,16 @@ static int hpre_rsa_enc(struct akcipher_request *req)
- 	if (unlikely(ret))
- 		goto clear_all;
- 
--	/* success */
--	ret = hpre_send(ctx, msg);
--	if (likely(!ret))
--		return -EINPROGRESS;
-+	if (req->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG) {
-+		ret = crypto_transfer_akcipher_request_to_engine(ctx->engine, req);
-+		if (ret == -EINPROGRESS || ret == -EBUSY)
-+			return ret;
-+		goto clear_all;
-+	}
-+
-+	ret = hpre_alg_send_message(hpre_req, true);
-+	if (ret == -EINPROGRESS)
-+		return ret;
- 
- clear_all:
- 	hpre_hw_data_clr_all(ctx, hpre_req, req->dst, req->src);
-@@ -832,11 +861,16 @@ static int hpre_rsa_dec(struct akcipher_request *req)
- 	if (unlikely(ret))
- 		goto clear_all;
- 
--	/* success */
--	ret = hpre_send(ctx, msg);
--	if (likely(!ret))
--		return -EINPROGRESS;
-+	if (req->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG) {
-+		ret = crypto_transfer_akcipher_request_to_engine(ctx->engine, req);
-+		if (ret == -EINPROGRESS || ret == -EBUSY)
-+			return ret;
-+		goto clear_all;
-+	}
- 
-+	ret = hpre_alg_send_message(hpre_req, true);
-+	if (ret == -EINPROGRESS)
-+		return ret;
- clear_all:
- 	hpre_hw_data_clr_all(ctx, hpre_req, req->dst, req->src);
- 
-@@ -1453,7 +1487,12 @@ static void hpre_ecdh_cb(struct hpre_ctx *ctx, void *resp)
- 	/* Do unmap before data processing */
- 	hpre_ecdh_hw_data_clr_all(ctx, req, areq->dst, areq->src, true);
- 
--	kpp_request_complete(areq, ret);
-+	local_bh_disable();
-+	if (areq->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG)
-+		crypto_finalize_kpp_request(ctx->engine, areq, ret);
-+	else
-+		kpp_request_complete(areq, ret);
-+	local_bh_enable();
- 
- 	atomic64_inc(&dfx[HPRE_RECV_CNT].value);
- }
-@@ -1610,9 +1649,16 @@ static int hpre_ecdh_compute_value(struct kpp_request *req)
- 	msg->dw0 = cpu_to_le32(le32_to_cpu(msg->dw0) | HPRE_ALG_ECC_MUL);
- 	msg->resv1 = ctx->enable_hpcore << HPRE_ENABLE_HPCORE_SHIFT;
- 
--	ret = hpre_send(ctx, msg);
--	if (likely(!ret))
--		return -EINPROGRESS;
-+	if (req->base.flags & CRYPTO_TFM_REQ_MAY_BACKLOG) {
-+		ret = crypto_transfer_kpp_request_to_engine(ctx->engine, req);
-+		if (ret == -EINPROGRESS || ret == -EBUSY)
-+			return ret;
-+		goto clear_all;
-+	}
-+
-+	ret = hpre_alg_send_message(hpre_req, true);
-+	if (ret == -EINPROGRESS)
-+		return ret;
- 
- clear_all:
- 	hpre_ecdh_hw_data_clr_all(ctx, hpre_req, req->dst, req->src, false);
-@@ -1728,86 +1774,153 @@ static void hpre_ecdh_exit_tfm(struct crypto_kpp *tfm)
- 	hpre_ecc_clear_ctx(ctx, true);
- }
- 
--static struct akcipher_alg rsa = {
--	.encrypt = hpre_rsa_enc,
--	.decrypt = hpre_rsa_dec,
--	.set_pub_key = hpre_rsa_setpubkey,
--	.set_priv_key = hpre_rsa_setprivkey,
--	.max_size = hpre_rsa_max_size,
--	.init = hpre_rsa_init_tfm,
--	.exit = hpre_rsa_exit_tfm,
--	.base = {
--		.cra_ctxsize = sizeof(struct hpre_ctx),
--		.cra_priority = HPRE_CRYPTO_ALG_PRI,
--		.cra_name = "rsa",
--		.cra_driver_name = "hpre-rsa",
--		.cra_module = THIS_MODULE,
--		.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
--	},
--};
-+static int hpre_dh_do_one_request(struct crypto_engine *engine, void *areq)
++static int hisi_zip_acompress(struct acomp_req *acomp_req)
 +{
-+	struct kpp_request *kreq = container_of(areq, struct kpp_request, base);
-+	void *tmp = kpp_request_ctx(kreq);
-+	struct hpre_asym_request *hpre_req = PTR_ALIGN(tmp, hpre_align_sz());
-+	int ret;
-+
-+	ret = hpre_alg_send_message(hpre_req, false);
-+	if (ret && ret != -ENOSPC)
-+		hpre_hw_data_clr_all(hpre_req->ctx, hpre_req, kreq->dst, kreq->src);
-+
-+	return ret;
++	return hisi_zip_do_acomp(acomp_req, HZIP_ALG_TYPE_COMP);
 +}
 +
-+static int hpre_ecdh_do_one_request(struct crypto_engine *engine, void *areq)
++static int hisi_zip_adecompress(struct acomp_req *acomp_req)
 +{
-+	struct kpp_request *kreq = container_of(areq, struct kpp_request, base);
-+	void *tmp = kpp_request_ctx(kreq);
-+	struct hpre_asym_request *hpre_req = PTR_ALIGN(tmp, hpre_align_sz());
-+	int ret;
-+
-+	ret = hpre_alg_send_message(hpre_req, false);
-+	if (ret && ret != -ENOSPC)
-+		hpre_ecdh_hw_data_clr_all(hpre_req->ctx, hpre_req, kreq->dst, kreq->src, false);
-+
-+	return ret;
++	return hisi_zip_do_acomp(acomp_req, HZIP_ALG_TYPE_DECOMP);
 +}
 +
-+static int hpre_rsa_do_one_request(struct crypto_engine *engine, void *areq)
-+{
-+	struct akcipher_request *akreq =
-+	    container_of(areq, struct akcipher_request, base);
-+	void *tmp = akcipher_request_ctx(akreq);
-+	struct hpre_asym_request *hpre_req = PTR_ALIGN(tmp, hpre_align_sz());
-+	int ret;
-+
-+	ret = hpre_alg_send_message(hpre_req, false);
-+	if (ret && ret != -ENOSPC)
-+		hpre_hw_data_clr_all(hpre_req->ctx, hpre_req, akreq->dst, akreq->src);
-+
-+	return ret;
-+}
+ static int hisi_zip_decompress(struct acomp_req *acomp_req)
+ {
+ 	return hisi_zip_fallback_do_work(acomp_req, 1);
+@@ -423,6 +486,8 @@ static int hisi_zip_ctx_init(struct hisi_zip_ctx *hisi_zip_ctx, u8 req_type, int
+ 	struct hisi_zip *hisi_zip;
+ 	int ret, i;
  
--static struct kpp_alg dh = {
--	.set_secret = hpre_dh_set_secret,
--	.generate_public_key = hpre_dh_generate_public_key,
--	.compute_shared_secret = hpre_dh_compute_shared_secret,
--	.max_size = hpre_dh_max_size,
--	.init = hpre_dh_init_tfm,
--	.exit = hpre_dh_exit_tfm,
-+static struct akcipher_engine_alg rsa = {
- 	.base = {
--		.cra_ctxsize = sizeof(struct hpre_ctx),
--		.cra_priority = HPRE_CRYPTO_ALG_PRI,
--		.cra_name = "dh",
--		.cra_driver_name = "hpre-dh",
--		.cra_module = THIS_MODULE,
--		.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
-+		.encrypt = hpre_rsa_enc,
-+		.decrypt = hpre_rsa_dec,
-+		.set_pub_key = hpre_rsa_setpubkey,
-+		.set_priv_key = hpre_rsa_setprivkey,
-+		.max_size = hpre_rsa_max_size,
-+		.init = hpre_rsa_init_tfm,
-+		.exit = hpre_rsa_exit_tfm,
-+		.base = {
-+			.cra_ctxsize = sizeof(struct hpre_ctx),
-+			.cra_priority = HPRE_CRYPTO_ALG_PRI,
-+			.cra_name = "rsa",
-+			.cra_driver_name = "hpre-rsa",
-+			.cra_module = THIS_MODULE,
-+		},
-+	},
-+	.op = {
-+		.do_one_request = hpre_rsa_do_one_request,
- 	},
- };
- 
--static struct kpp_alg ecdh_curves[] = {
--	{
--		.set_secret = hpre_ecdh_set_secret,
--		.generate_public_key = hpre_ecdh_generate_public_key,
--		.compute_shared_secret = hpre_ecdh_compute_shared_secret,
--		.max_size = hpre_ecdh_max_size,
--		.init = hpre_ecdh_nist_p192_init_tfm,
--		.exit = hpre_ecdh_exit_tfm,
-+static struct kpp_engine_alg dh = {
-+	.base = {
-+		.set_secret = hpre_dh_set_secret,
-+		.generate_public_key = hpre_dh_generate_public_key,
-+		.compute_shared_secret = hpre_dh_compute_shared_secret,
-+		.max_size = hpre_dh_max_size,
-+		.init = hpre_dh_init_tfm,
-+		.exit = hpre_dh_exit_tfm,
- 		.base = {
- 			.cra_ctxsize = sizeof(struct hpre_ctx),
- 			.cra_priority = HPRE_CRYPTO_ALG_PRI,
--			.cra_name = "ecdh-nist-p192",
--			.cra_driver_name = "hpre-ecdh-nist-p192",
-+			.cra_name = "dh",
-+			.cra_driver_name = "hpre-dh",
- 			.cra_module = THIS_MODULE,
- 			.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
- 		},
-+	},
-+	.op = {
-+		.do_one_request = hpre_dh_do_one_request,
-+	},
-+};
++	hisi_zip_ctx->req_type = req_type;
 +
-+static struct kpp_engine_alg ecdh_curves[] = {
-+	{
-+		.base = {
-+			.set_secret = hpre_ecdh_set_secret,
-+			.generate_public_key = hpre_ecdh_generate_public_key,
-+			.compute_shared_secret = hpre_ecdh_compute_shared_secret,
-+			.max_size = hpre_ecdh_max_size,
-+			.init = hpre_ecdh_nist_p192_init_tfm,
-+			.exit = hpre_ecdh_exit_tfm,
-+			.base = {
-+				.cra_ctxsize = sizeof(struct hpre_ctx),
-+				.cra_priority = HPRE_CRYPTO_ALG_PRI,
-+				.cra_name = "ecdh-nist-p192",
-+				.cra_driver_name = "hpre-ecdh-nist-p192",
-+				.cra_module = THIS_MODULE,
-+				.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
-+			},
-+		},
-+		.op = {
-+			.do_one_request = hpre_ecdh_do_one_request,
-+		},
- 	}, {
--		.set_secret = hpre_ecdh_set_secret,
--		.generate_public_key = hpre_ecdh_generate_public_key,
--		.compute_shared_secret = hpre_ecdh_compute_shared_secret,
--		.max_size = hpre_ecdh_max_size,
--		.init = hpre_ecdh_nist_p256_init_tfm,
--		.exit = hpre_ecdh_exit_tfm,
- 		.base = {
--			.cra_ctxsize = sizeof(struct hpre_ctx),
--			.cra_priority = HPRE_CRYPTO_ALG_PRI,
--			.cra_name = "ecdh-nist-p256",
--			.cra_driver_name = "hpre-ecdh-nist-p256",
--			.cra_module = THIS_MODULE,
--			.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
-+			.set_secret = hpre_ecdh_set_secret,
-+			.generate_public_key = hpre_ecdh_generate_public_key,
-+			.compute_shared_secret = hpre_ecdh_compute_shared_secret,
-+			.max_size = hpre_ecdh_max_size,
-+			.init = hpre_ecdh_nist_p256_init_tfm,
-+			.exit = hpre_ecdh_exit_tfm,
-+			.base = {
-+				.cra_ctxsize = sizeof(struct hpre_ctx),
-+				.cra_priority = HPRE_CRYPTO_ALG_PRI,
-+				.cra_name = "ecdh-nist-p256",
-+				.cra_driver_name = "hpre-ecdh-nist-p256",
-+				.cra_module = THIS_MODULE,
-+				.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
-+			},
-+		},
-+		.op = {
-+			.do_one_request = hpre_ecdh_do_one_request,
- 		},
- 	}, {
--		.set_secret = hpre_ecdh_set_secret,
--		.generate_public_key = hpre_ecdh_generate_public_key,
--		.compute_shared_secret = hpre_ecdh_compute_shared_secret,
--		.max_size = hpre_ecdh_max_size,
--		.init = hpre_ecdh_nist_p384_init_tfm,
--		.exit = hpre_ecdh_exit_tfm,
- 		.base = {
--			.cra_ctxsize = sizeof(struct hpre_ctx),
--			.cra_priority = HPRE_CRYPTO_ALG_PRI,
--			.cra_name = "ecdh-nist-p384",
--			.cra_driver_name = "hpre-ecdh-nist-p384",
--			.cra_module = THIS_MODULE,
--			.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
-+			.set_secret = hpre_ecdh_set_secret,
-+			.generate_public_key = hpre_ecdh_generate_public_key,
-+			.compute_shared_secret = hpre_ecdh_compute_shared_secret,
-+			.max_size = hpre_ecdh_max_size,
-+			.init = hpre_ecdh_nist_p384_init_tfm,
-+			.exit = hpre_ecdh_exit_tfm,
-+			.base = {
-+				.cra_ctxsize = sizeof(struct hpre_ctx),
-+				.cra_priority = HPRE_CRYPTO_ALG_PRI,
-+				.cra_name = "ecdh-nist-p384",
-+				.cra_driver_name = "hpre-ecdh-nist-p384",
-+				.cra_module = THIS_MODULE,
-+				.cra_flags = CRYPTO_ALG_NEED_FALLBACK,
-+			},
-+		},
-+		.op = {
-+			.do_one_request = hpre_ecdh_do_one_request,
- 		},
+ 	/* alg_type = 0 for compress, 1 for decompress in hw sqe */
+ 	for (i = 0; i < HZIP_CTX_Q_NUM; i++)
+ 		alg_type[i] = i;
+@@ -439,8 +504,9 @@ static int hisi_zip_ctx_init(struct hisi_zip_ctx *hisi_zip_ctx, u8 req_type, int
+ 		qp_ctx = &hisi_zip_ctx->qp_ctx[i];
+ 		qp_ctx->ctx = hisi_zip_ctx;
+ 		qp_ctx->zip_dev = hisi_zip;
+-		qp_ctx->req_type = req_type;
+ 		qp_ctx->qp = qps[i];
++		qp_ctx->engine =
++			hisi_zip->engine[qps[i]->qp_id % hisi_zip->engine_num];
  	}
- };
-@@ -1819,8 +1932,7 @@ static int hpre_register_rsa(struct hisi_qm *qm)
- 	if (!hpre_check_alg_support(qm, HPRE_DRV_RSA_MASK_CAP))
- 		return 0;
  
--	rsa.base.cra_flags = 0;
--	ret = crypto_register_akcipher(&rsa);
-+	ret = crypto_engine_register_akcipher(&rsa);
- 	if (ret)
- 		dev_err(&qm->pdev->dev, "failed to register rsa (%d)!\n", ret);
+ 	hisi_zip_ctx->ops = &hisi_zip_ops;
+@@ -475,26 +541,13 @@ static int hisi_zip_create_req_q(struct hisi_zip_ctx *ctx)
+ 			if (i == 0)
+ 				return ret;
  
-@@ -1832,7 +1944,7 @@ static void hpre_unregister_rsa(struct hisi_qm *qm)
- 	if (!hpre_check_alg_support(qm, HPRE_DRV_RSA_MASK_CAP))
- 		return;
- 
--	crypto_unregister_akcipher(&rsa);
-+	crypto_engine_unregister_akcipher(&rsa);
- }
- 
- static int hpre_register_dh(struct hisi_qm *qm)
-@@ -1842,7 +1954,7 @@ static int hpre_register_dh(struct hisi_qm *qm)
- 	if (!hpre_check_alg_support(qm, HPRE_DRV_DH_MASK_CAP))
- 		return 0;
- 
--	ret = crypto_register_kpp(&dh);
-+	ret = crypto_engine_register_kpp(&dh);
- 	if (ret)
- 		dev_err(&qm->pdev->dev, "failed to register dh (%d)!\n", ret);
- 
-@@ -1854,7 +1966,7 @@ static void hpre_unregister_dh(struct hisi_qm *qm)
- 	if (!hpre_check_alg_support(qm, HPRE_DRV_DH_MASK_CAP))
- 		return;
- 
--	crypto_unregister_kpp(&dh);
-+	crypto_engine_unregister_kpp(&dh);
- }
- 
- static int hpre_register_ecdh(struct hisi_qm *qm)
-@@ -1865,10 +1977,10 @@ static int hpre_register_ecdh(struct hisi_qm *qm)
- 		return 0;
- 
- 	for (i = 0; i < ARRAY_SIZE(ecdh_curves); i++) {
--		ret = crypto_register_kpp(&ecdh_curves[i]);
-+		ret = crypto_engine_register_kpp(&ecdh_curves[i]);
- 		if (ret) {
- 			dev_err(&qm->pdev->dev, "failed to register %s (%d)!\n",
--				ecdh_curves[i].base.cra_name, ret);
-+				ecdh_curves[i].base.base.cra_name, ret);
- 			goto unreg_kpp;
+-			goto err_free_comp_q;
++			goto err_free_comp_bitmap;
  		}
+ 		spin_lock_init(&req_q->req_lock);
+-
+-		req_q->q = kzalloc_objs(struct hisi_zip_req, req_q->size);
+-		if (!req_q->q) {
+-			ret = -ENOMEM;
+-			if (i == 0)
+-				goto err_free_comp_bitmap;
+-			else
+-				goto err_free_decomp_bitmap;
+-		}
  	}
-@@ -1877,7 +1989,7 @@ static int hpre_register_ecdh(struct hisi_qm *qm)
  
- unreg_kpp:
- 	for (--i; i >= 0; --i)
--		crypto_unregister_kpp(&ecdh_curves[i]);
-+		crypto_engine_unregister_kpp(&ecdh_curves[i]);
+ 	return 0;
  
+-err_free_decomp_bitmap:
+-	bitmap_free(ctx->qp_ctx[HZIP_QPC_DECOMP].req_q.req_bitmap);
+-err_free_comp_q:
+-	kfree(ctx->qp_ctx[HZIP_QPC_COMP].req_q.q);
+ err_free_comp_bitmap:
+ 	bitmap_free(ctx->qp_ctx[HZIP_QPC_COMP].req_q.req_bitmap);
  	return ret;
+@@ -504,10 +557,8 @@ static void hisi_zip_release_req_q(struct hisi_zip_ctx *ctx)
+ {
+ 	int i;
+ 
+-	for (i = 0; i < HZIP_CTX_Q_NUM; i++) {
+-		kfree(ctx->qp_ctx[i].req_q.q);
++	for (i = 0; i < HZIP_CTX_Q_NUM; i++)
+ 		bitmap_free(ctx->qp_ctx[i].req_q.req_bitmap);
+-	}
  }
-@@ -1890,7 +2002,60 @@ static void hpre_unregister_ecdh(struct hisi_qm *qm)
+ 
+ static int hisi_zip_create_sgl_pool(struct hisi_zip_ctx *ctx)
+@@ -607,12 +658,12 @@ static void hisi_zip_acomp_exit(struct crypto_acomp *tfm)
+ 	hisi_zip_ctx_exit(ctx);
+ }
+ 
+-static struct acomp_alg hisi_zip_acomp_deflate = {
+-	.init			= hisi_zip_acomp_init,
+-	.exit			= hisi_zip_acomp_exit,
+-	.compress		= hisi_zip_acompress,
+-	.decompress		= hisi_zip_adecompress,
+-	.base			= {
++static struct acomp_engine_alg hisi_zip_acomp_deflate = {
++	.base.init		= hisi_zip_acomp_init,
++	.base.exit		= hisi_zip_acomp_exit,
++	.base.compress		= hisi_zip_acompress,
++	.base.decompress	= hisi_zip_adecompress,
++	.base.base		= {
+ 		.cra_name		= "deflate",
+ 		.cra_driver_name	= "hisi-deflate-acomp",
+ 		.cra_flags		= CRYPTO_ALG_ASYNC |
+@@ -620,7 +671,11 @@ static struct acomp_alg hisi_zip_acomp_deflate = {
+ 		.cra_module		= THIS_MODULE,
+ 		.cra_priority		= HZIP_ALG_PRIORITY,
+ 		.cra_ctxsize		= sizeof(struct hisi_zip_ctx),
+-	}
++		.cra_reqsize		= sizeof(struct hisi_zip_req),
++	},
++	.op			= {
++		.do_one_request = hisi_zip_do_one_request,
++	},
+ };
+ 
+ static int hisi_zip_register_deflate(struct hisi_qm *qm)
+@@ -630,7 +685,7 @@ static int hisi_zip_register_deflate(struct hisi_qm *qm)
+ 	if (!hisi_zip_alg_support(qm, HZIP_ALG_DEFLATE))
+ 		return 0;
+ 
+-	ret = crypto_register_acomp(&hisi_zip_acomp_deflate);
++	ret = crypto_engine_register_acomp(&hisi_zip_acomp_deflate);
+ 	if (ret)
+ 		dev_err(&qm->pdev->dev, "failed to register to deflate (%d)!\n", ret);
+ 
+@@ -642,15 +697,15 @@ static void hisi_zip_unregister_deflate(struct hisi_qm *qm)
+ 	if (!hisi_zip_alg_support(qm, HZIP_ALG_DEFLATE))
  		return;
  
- 	for (i = ARRAY_SIZE(ecdh_curves) - 1; i >= 0; --i)
--		crypto_unregister_kpp(&ecdh_curves[i]);
-+		crypto_engine_unregister_kpp(&ecdh_curves[i]);
+-	crypto_unregister_acomp(&hisi_zip_acomp_deflate);
++	crypto_engine_unregister_acomp(&hisi_zip_acomp_deflate);
+ }
+ 
+-static struct acomp_alg hisi_zip_acomp_lz4 = {
+-	.init			= hisi_zip_acomp_init,
+-	.exit			= hisi_zip_acomp_exit,
+-	.compress		= hisi_zip_acompress,
+-	.decompress		= hisi_zip_decompress,
+-	.base			= {
++static struct acomp_engine_alg hisi_zip_acomp_lz4 = {
++	.base.init		= hisi_zip_acomp_init,
++	.base.exit		= hisi_zip_acomp_exit,
++	.base.compress		= hisi_zip_acompress,
++	.base.decompress	= hisi_zip_decompress,
++	.base.base		= {
+ 		.cra_name		= "lz4",
+ 		.cra_driver_name	= "hisi-lz4-acomp",
+ 		.cra_flags		= CRYPTO_ALG_ASYNC |
+@@ -658,7 +713,11 @@ static struct acomp_alg hisi_zip_acomp_lz4 = {
+ 		.cra_module		= THIS_MODULE,
+ 		.cra_priority		= HZIP_ALG_PRIORITY,
+ 		.cra_ctxsize		= sizeof(struct hisi_zip_ctx),
+-	}
++		.cra_reqsize		= sizeof(struct hisi_zip_req),
++	},
++	.op			= {
++		.do_one_request = hisi_zip_do_one_request,
++	},
+ };
+ 
+ static int hisi_zip_register_lz4(struct hisi_qm *qm)
+@@ -668,7 +727,7 @@ static int hisi_zip_register_lz4(struct hisi_qm *qm)
+ 	if (!hisi_zip_alg_support(qm, HZIP_ALG_LZ4))
+ 		return 0;
+ 
+-	ret = crypto_register_acomp(&hisi_zip_acomp_lz4);
++	ret = crypto_engine_register_acomp(&hisi_zip_acomp_lz4);
+ 	if (ret)
+ 		dev_err(&qm->pdev->dev, "failed to register to LZ4 (%d)!\n", ret);
+ 
+@@ -680,7 +739,64 @@ static void hisi_zip_unregister_lz4(struct hisi_qm *qm)
+ 	if (!hisi_zip_alg_support(qm, HZIP_ALG_LZ4))
+ 		return;
+ 
+-	crypto_unregister_acomp(&hisi_zip_acomp_lz4);
++	crypto_engine_unregister_acomp(&hisi_zip_acomp_lz4);
 +}
 +
-+void hpre_free_crypto_engine(struct hisi_qm *qm)
++void hisi_zip_free_crypto_engine(struct hisi_qm *qm)
 +{
-+	struct hpre *hpre = container_of(qm, struct hpre, qm);
++	struct hisi_zip *hisi_zip = container_of(qm, struct hisi_zip, qm);
 +	u32 i;
 +
-+	for (i = 0; i < HPRE_ENGINE_NUM; i++) {
-+		if (hpre->engine[i]) {
-+			crypto_engine_exit(hpre->engine[i]);
-+			hpre->engine[i] = NULL;
++	for (i = 0; i < hisi_zip->engine_num; i++) {
++		if (hisi_zip->engine[i]) {
++			crypto_engine_exit(hisi_zip->engine[i]);
++			hisi_zip->engine[i] = NULL;
 +		}
 +	}
 +}
 +
-+int hpre_alloc_crypto_engine(struct hisi_qm *qm)
++int hisi_zip_alloc_crypto_engine(struct hisi_qm *qm)
 +{
-+	struct hpre *hpre = container_of(qm, struct hpre, qm);
++	struct hisi_zip *hisi_zip = container_of(qm, struct hisi_zip, qm);
++	u32 engine_num = min_t(u32, qm->qp_num, HZIP_MAX_CRYPTO_ENGINE);
 +	struct device *dev = &qm->pdev->dev;
 +	int ret;
 +	u32 i;
@@ -660,106 +695,144 @@ index a4e48da463d6a..0e994df44bbdd 100644
 +	 * The engines are needed only when the hardware algs will be
 +	 * registered; keep this in sync with hisi_qm_alg_register().
 +	 */
-+	if (!hisi_qm_supports_hw_algs(qm))
++	if (!hisi_qm_supports_hw_algs(qm) || qm->qp_num < HZIP_CTX_Q_NUM_DEF)
 +		return 0;
 +
-+	for (i = 0; i < HPRE_ENGINE_NUM; i++) {
-+		hpre->engine[i] = crypto_engine_alloc_init_and_set(
++	for (i = 0; i < engine_num; i++) {
++		hisi_zip->engine[i] = crypto_engine_alloc_init_and_set(
 +			    dev, true, false, qm->qp_array[0].sq_depth);
-+		if (!hpre->engine[i]) {
++		if (!hisi_zip->engine[i]) {
 +			dev_err(dev, "failed to alloc crypto engine.\n");
 +			ret = -ENOMEM;
-+			goto err_free_engine;
++			goto free_engine;
 +		}
 +
-+		ret = crypto_engine_start(hpre->engine[i]);
++		ret = crypto_engine_start(hisi_zip->engine[i]);
 +		if (ret) {
 +			dev_err(dev, "failed to start crypto engine (%d).\n", ret);
-+			crypto_engine_exit(hpre->engine[i]);
-+			hpre->engine[i] = NULL;
-+			goto err_free_engine;
++			crypto_engine_exit(hisi_zip->engine[i]);
++			hisi_zip->engine[i] = NULL;
++			goto free_engine;
 +		}
 +	}
 +
++	hisi_zip->engine_num = engine_num;
++
 +	return 0;
 +
-+err_free_engine:
-+	hpre_free_crypto_engine(qm);
++free_engine:
++	hisi_zip->engine_num = i;
++	hisi_zip_free_crypto_engine(qm);
 +
 +	return ret;
  }
  
- int hpre_algs_register(struct hisi_qm *qm)
-diff --git a/drivers/crypto/hisilicon/hpre/hpre_main.c b/drivers/crypto/hisilicon/hpre/hpre_main.c
-index fd3c34daceb7a..be4e1bd1286b4 100644
---- a/drivers/crypto/hisilicon/hpre/hpre_main.c
-+++ b/drivers/crypto/hisilicon/hpre/hpre_main.c
-@@ -1606,11 +1606,16 @@ static int hpre_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (ret)
- 		dev_warn(&pdev->dev, "init debugfs fail!\n");
+ int hisi_zip_register_to_crypto(struct hisi_qm *qm)
+diff --git a/drivers/crypto/hisilicon/zip/zip_main.c b/drivers/crypto/hisilicon/zip/zip_main.c
+index 10091ad4a6a8d..af0e3712a4ab7 100644
+--- a/drivers/crypto/hisilicon/zip/zip_main.c
++++ b/drivers/crypto/hisilicon/zip/zip_main.c
+@@ -70,7 +70,6 @@
+ #define HZIP_SQE_SIZE			128
+ #define HZIP_PF_DEF_Q_NUM		64
+ #define HZIP_PF_DEF_Q_BASE		0
+-#define HZIP_CTX_Q_NUM_DEF		2
  
-+	ret = hpre_alloc_crypto_engine(qm);
+ #define HZIP_SOFT_CTRL_CNT_CLR_CE	0x301000
+ #define HZIP_SOFT_CTRL_CNT_CLR_CE_BIT	BIT(0)
+@@ -1539,53 +1538,63 @@ static int hisi_zip_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	ret = hisi_zip_probe_init(hisi_zip);
+ 	if (ret) {
+ 		pci_err(pdev, "Failed to probe (%d)!\n", ret);
+-		goto err_qm_uninit;
++		goto err_with_qm_init;
+ 	}
+ 
+ 	ret = hisi_qm_start(qm);
+ 	if (ret)
+-		goto err_probe_uninit;
++		goto err_with_probe_init;
+ 
+ 	ret = hisi_zip_debugfs_init(qm);
+ 	if (ret)
+ 		pci_err(pdev, "failed to init debugfs (%d)!\n", ret);
+ 
++	ret = hisi_zip_alloc_crypto_engine(qm);
 +	if (ret)
 +		goto err_with_qm_start;
 +
- 	hisi_qm_add_list(qm, &hpre_devices);
-+
- 	ret = hisi_qm_alg_register(qm, &hpre_devices, HPRE_CTX_Q_NUM_DEF);
+ 	hisi_qm_add_list(qm, &zip_devices);
+ 	ret = hisi_qm_alg_register(qm, &zip_devices, HZIP_CTX_Q_NUM_DEF);
  	if (ret < 0) {
- 		pci_err(pdev, "fail to register algs to crypto!\n");
+ 		pci_err(pdev, "failed to register driver to crypto!\n");
 -		goto err_qm_del_list;
 +		goto err_with_add_list;
  	}
  
  	ret = hisi_qm_register_uacce(qm);
-@@ -1629,19 +1634,23 @@ static int hpre_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (ret) {
+ 		pci_err(pdev, "failed to register uacce (%d)!\n", ret);
+-		goto err_qm_alg_unregister;
++		goto err_with_alg_register;
+ 	}
+ 
+ 	if (qm->fun_type == QM_HW_PF && vfs_num > 0) {
+ 		ret = hisi_qm_sriov_enable(pdev, vfs_num);
+ 		if (ret < 0)
+-			goto err_qm_alg_unregister;
++			goto err_with_alg_register;
+ 	}
+ 
+ 	hisi_qm_pm_init(qm);
  
  	return 0;
  
--err_with_alg_register:
--	hisi_qm_alg_unregister(qm, &hpre_devices, HPRE_CTX_Q_NUM_DEF);
+-err_qm_alg_unregister:
+-	hisi_qm_alg_unregister(qm, &zip_devices, HZIP_CTX_Q_NUM_DEF);
 +err_with_add_list:
-+	hisi_qm_del_list(qm, &hpre_devices);
-+	hisi_qm_wait_task_finish(qm, &hpre_devices);
++	hisi_qm_del_list(qm, &zip_devices);
++	hisi_qm_wait_task_finish(qm, &zip_devices);
 +	goto err_with_qm_start;
  
 -err_qm_del_list:
 +err_with_alg_register:
- 	hisi_qm_del_list(qm, &hpre_devices);
-+	hisi_qm_wait_task_finish(qm, &hpre_devices);
-+	hisi_qm_alg_unregister(qm, &hpre_devices, HPRE_CTX_Q_NUM_DEF);
+ 	hisi_qm_del_list(qm, &zip_devices);
++	hisi_qm_wait_task_finish(qm, &zip_devices);
++	hisi_qm_alg_unregister(qm, &zip_devices, HZIP_CTX_Q_NUM_DEF);
 +err_with_qm_start:
- 	hpre_debugfs_exit(qm);
+ 	hisi_zip_debugfs_exit(qm);
  	hisi_qm_stop(qm, QM_NORMAL);
--
- err_with_probe_init:
- 	hpre_probe_uninit(qm);
--
- err_with_qm_init:
- 	hisi_qm_uninit(qm);
-+	hpre_free_crypto_engine(qm);
+ 
+-err_probe_uninit:
++err_with_probe_init:
+ 	hisi_zip_probe_uninit(qm);
+ 
+-err_qm_uninit:
++err_with_qm_init:
+ 	hisi_zip_qm_uninit(qm);
++	hisi_zip_free_crypto_engine(qm);
  
  	return ret;
  }
-@@ -1651,9 +1660,9 @@ static void hpre_remove(struct pci_dev *pdev)
+@@ -1595,9 +1604,9 @@ static void hisi_zip_remove(struct pci_dev *pdev)
  	struct hisi_qm *qm = pci_get_drvdata(pdev);
  
  	hisi_qm_pm_uninit(qm);
-+	hisi_qm_del_list(qm, &hpre_devices);
- 	hisi_qm_wait_task_finish(qm, &hpre_devices);
- 	hisi_qm_alg_unregister(qm, &hpre_devices, HPRE_CTX_Q_NUM_DEF);
--	hisi_qm_del_list(qm, &hpre_devices);
++	hisi_qm_del_list(qm, &zip_devices);
+ 	hisi_qm_wait_task_finish(qm, &zip_devices);
+ 	hisi_qm_alg_unregister(qm, &zip_devices, HZIP_CTX_Q_NUM_DEF);
+-	hisi_qm_del_list(qm, &zip_devices);
+ 
  	if (qm->fun_type == QM_HW_PF && qm->vfs_num)
  		hisi_qm_sriov_disable(pdev, true);
- 
-@@ -1662,6 +1671,7 @@ static void hpre_remove(struct pci_dev *pdev)
- 
- 	hpre_probe_uninit(qm);
- 	hisi_qm_uninit(qm);
-+	hpre_free_crypto_engine(qm);
+@@ -1606,6 +1615,7 @@ static void hisi_zip_remove(struct pci_dev *pdev)
+ 	hisi_qm_stop(qm, QM_NORMAL);
+ 	hisi_zip_probe_uninit(qm);
+ 	hisi_zip_qm_uninit(qm);
++	hisi_zip_free_crypto_engine(qm);
  }
  
- static const struct dev_pm_ops hpre_pm_ops = {
+ static const struct dev_pm_ops hisi_zip_pm_ops = {
 -- 
 2.43.0
 
