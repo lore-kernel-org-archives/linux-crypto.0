@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796763714;
-	b=HVjwjOIXr8+/LWZYE08OntZMhkhVl8m/H/6ubGLVWQXbONt8PtjwE1hjXG1d/vEJ9rzi
-	 aFKE5OPImAxYMwv6+w1/wvGQyrruZuFYj8xBVFZ4hYjQ3zBiSEVL+Z6+pNRFvEoZrp+tu
-	 8Q8uFYHZx04WhP+M7jia/TaH1emapHNm/695WSV6P9tYbWHNjVVVpwIr79yptRpcd23yg
-	 bHTisrFZg6VaGOipnqjd1DkgMDpaD9nDYE4Ei6a7+uDAf6cWty7o3/JT11CHf7qweHxIQ
-	 /BEcc3BtbiWSDlFv5hqv76XT1V7oR0XIGROvLRcbHShEB42Xm3M2CzrsoEKaAzuUnCQ==
+	t=1796771634;
+	b=C04sA8dzmOEQvkg3kCV/Id6YcFK4u+mKr3Red9L4sUUdWVivdYlNuTYbf2CeMiTNd+7Q
+	 K1/9Xenj16GtVSyjVa2TDThrNaMvvqKAxs2DnV6pzRDPePVFWXjGv/GMqH27Z8slmG79h
+	 9XbAA8yT0f5W3YU8XSKw1pjjmiq8PotIzUegwSu4MBQna9PSP0jJq+VaTCVf/66pIJoCr
+	 HwWuZCIrUTt5arZjosPA0E2jNgDWV7rLHZY47kk2WEQ+/tDIo0YV1PmhFAEB8mUzIEwOm
+	 FZvCLHFeJ8ZQ8Zp6Uzw1MqRzH+8l+S+cwSShThfA8+NufRWa8LkGh88TwTuTlC07PVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796763714;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=58cK/INw8bjy3G2pYfJvzcrGbTiOzjIz4Y4S/m6P2Hw=;
-	b=hh6ZzfLhT/bu2BUMWtlThn2Kda03oqC4eRqBKPEAasuDJ4jtRTzgiMUPWmrA/hkwklWm
-	 PgUamU18u6lJ5FQ1p7POfVizt9rihgVzmf3M8IgsPWVCo+KOgtQFZoWPTSTeHkr7yF4+u
-	 OwS9UWs2GJUYGBMPKm0lMsxQ17YdhhQvFJUjdNL5qA8z3tIHn7NXDLo+bcfv4A3PjweTg
-	 zz5S4LDXW8tRYHQ2vvoY2EDWCCSt06SPqjwgRhhsTQC/kLswEsUHRwETqb9bP89zKTOaw
-	 N0U+//e5KjdN/OZQzfvia4uvB/hZPq5myyX2YLZ8olImSkD0jVgv3S8zJm7fRL+knBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771634;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eOWTu+bVTiecp/mU/53ezy6gz0ZGB2H/9pg16qppoU8=;
+	b=R80pn/8m8PS7+outLfoJnmSvZhoNHDx7oBYMwMZ2a4IwDHWhFFDEnj5sw1IIKIMAwCr8
+	 WgdiE9IkE1hJ5JRus5RBD6ahgFvhOswp5Vbtf3Kbd5vMALZdqdOKy2XJOiFwXYJgtaf9j
+	 8WwvT2xgd5RmqLzlLCoKLBZxvxb21X7Pc2evgQK4jUlMnesVusH4RzeQoAG0dTZuiT0Fj
+	 lVmCe7hCUOGowKOljyw8mLNTWd9hekfqySSB0NrMBN1YqhRBfkqhg7yscW+yufwW2c0dv
+	 e+FMMRhHANJgCb6L/qkM4gBPIJ4IKaqVphKj+48FytSSHbWoG6PBQON5Y6uvd8TcevQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALUIeSme;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKdFSMEl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA0A606A31D;
-	Tue,  8 Dec 2026 21:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55332606A682;
+	Tue,  8 Dec 2026 23:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ALUIeSme
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2FB41F0092B;
-	Tue,  8 Dec 2026 21:01:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKdFSMEl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3C841F00A06;
+	Tue,  8 Dec 2026 23:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796763713;
-	bh=58cK/INw8bjy3G2pYfJvzcrGbTiOzjIz4Y4S/m6P2Hw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ALUIeSmeS3YvZfUfrbL3xgMzv3GBprkAD1BNsnfdbglap/KF8OeazF5u5hv2AeBzg
-	 Yyxu5PMNJlZHaoJ88G/X3cfhGSkLvn7uLMmhMbQPkogGptl5W2wEPXaQcbZZJ/C50x
-	 BrYrpsMcRZXcA9H0QF280drbKB7w//JTRW2rWapv/xgwcN3mT6ZjnVvnwUWCOM2DaU
-	 4vnP6zpAzMmYx2e9/Igbta2LJQRNCG72ytalsJ9cpIydYCMyKaXa0Gm/SNGXU7evaM
-	 QKQpFPDzFRmBEnuKyr+Upi6AhvSkc+0YLivKoy+twnvaiHJGt6chyjrMfVwtcka7gj
-	 d59uumszmgo4w==
-Message-ID: <sashiko-outbox-257465@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 3/4] md/raid5: replace async_tx with synchronous
- xor/pq operations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: Frank.Li@oss.nxp.com, "Alasdair Kergon" <agk@redhat.com>, "Mike Snitzer" <snitzer@kernel.org>, "Mikulas
- Patocka" <mpatocka@redhat.com>, "Benjamin Marzinski" <bmarzins@redhat.com>, "Song
- Liu" <song@kernel.org>, "Yu Kuai" <yukuai@fygo.io>, "Li Nan" <magiclinan@didiglobal.com>, "Xiao
- Ni" <xiao@kernel.org>, "Dan Williams" <djbw@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
-Cc: dm-devel@lists.linux.dev, linux-raid@vger.kernel.org, linux-crypto@vger.kernel.org, "Anatolij
- Gustschin" <agust@denx.de>, "Saeed Bishara" <saeed@marvell.com>, "Rameshwar
- Prasad Sahu" <rsahu@apm.com>, "Thomas Petazzoni" <thomas.petazzoni@free-electrons.com>, "Anup
- Patel" <anup.patel@broadcom.com>, imx@lists.linux.dev, "Frank Li" <Frank.Li@nxp.com>, Frank.Li@kernel.org
-In-Reply-To: <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
-References: <20261208-asycn_tx_remove-v2-0-5378f7c78431@nxp.com>
- <20261208-asycn_tx_remove-v2-3-5378f7c78431@nxp.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796771634;
+	bh=eOWTu+bVTiecp/mU/53ezy6gz0ZGB2H/9pg16qppoU8=;
+	h=From:To:Cc:Subject:Date;
+	b=kKdFSMElth1P3W6pbPXnDqV1Dj0mkYASOfyUnGxG2L/rjYvZ5N5keWr9259RfZMum
+	 FvjYdbAiHMyNJQEmjqCzVWqsyx8CYhp+L9mzbPbkvLV7eCg+DihEKKYb7Pe2ougNO4
+	 k6wmA1UBxY8GINa7tOxlW0pAT/ixOsBafcRockD98m/DwRSOdbOFUuvpQt0g/+ZEt1
+	 MDNRMiq0xfy62AETwgGX+wNvqwWq95SjRUhcbDfxPXFmKuMSeoL9Whb3eU6IEdagBo
+	 fvb/zLeMLgSFll5ogvAb0dQjnGTPcA4OHi4xdP0tcWOhnvieeO1bdiIIKYmDLrBads
+	 wEtrG1Svsfi9Q==
+From: Eric Biggers <ebiggers@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: linux-integrity@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dan Carpenter <dan@pereq.eu>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] lib, integrity: Move digsig.c into security/integrity/
+Date: Tue,  8 Dec 2026 23:13:05 +0000
+Message-ID: <20261208231336.1002897-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,164 +62,546 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 21:01:52 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Critical] md/raid5: NULL P pointer passed to raid6_gen_syndrome()
-- [Critical] md/raid5: NULL source pointers passed to raid6 helpers
-  instead of ZERO_PAGE
-- [High] md/raid5: NULL deref via page_address() on HIGHMEM skip_copy
-  bio pages
-- [Low] md/raid5: commit message contradicts DROP_DST handling and raid6
-  recov names
---
+The unowned file lib/digsig.c presents itself as a generic digital
+signature verification library.  However, it's actually an
+implementation of the IMA/EVM-specific obsolete v1 IMA/EVM signature
+format.  It is a high-level keyring consumer (not something that belongs
+in lib/crypto/), and it uses hardcoded SHA-1 hashing and a bespoke
+implementation of RSA PKCS#1 v1.5 on top of the MPI library.  (Note that
+both of these algorithms are obsolete.)
 
-commit 97b0eda95ed9bb9b3cbbf9efd8381095faca241a
-Author: Frank Li <Frank.Li@nxp.com>
+All other kernel code that verifies digital signatures uses other code
+instead, namely the crypto_sig API
+(https://docs.kernel.org/crypto/api-sig.html) and the lib/crypto/ API
+(https://docs.kernel.org/crypto/libcrypto-signature.html).
 
-md/raid5: replace async_tx with synchronous xor/pq operations
+Move this file alongside its only user in security/integrity/, where it
+belongs.  Specifically:
 
-This commit removes async_tx usage from drivers/md/raid5.c and replaces the
-parity, syndrome, recovery, and copy operations with synchronous CPU-based
-equivalents.
+- Rename the file from digsig.c to digsig_v1.c, to differentiate it from
+  the integrity subsystem's existing digsig.c.
 
-> - async_xor_offs() DROP_DST -> xor_gen() (dest included in src ptrs)
-> - async_gen_syndrome()  -> raid6_gen_syndrome()
-> - async_gen_syndrome() PQ_XOR_DST -> raid6_xor_syndrome()
-> - async_raid6_datap_recov() -> raid6_datap_recov()
-> - async_raid6_2data_recov() -> raid6_2data_recov()
+- Rename the function from digsig_verify() to
+  integrity_digsig_v1_verify() to clarify its purpose.
 
-[Severity: Low]
-Are these descriptions in the commit message accurate?
+- Fold <linux/digsig.h> into digsig_v1.c and integrity.h.
 
-ops_run_prexor5() and ops_run_reconstruct5() exclude dest (entry 0) from
-ptrs rather than including it, since xor_gen() computes dst ^=3D srcs[].
-Also, ops_run_compute6_2() calls raid6_recov_datap() and
-raid6_recov_2data(), not raid6_datap_recov() and raid6_2data_recov().
+- Delete Documentation/security/digsig.rst, which has no purpose now
+  that it is no longer claimed to be a library interface.
 
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index 3243f2168aa2f..01511bf935994 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
 
-[ ... ]
+This patch is intended to be taken through mm-nonmm, since that branch
+already has several digsig.c fixes queued up in it.
 
-> @@ -1698,14 +1682,19 @@ ops_run_compute6_1(struct stripe_head *sh, struct=
- raid5_percpu *percpu)
->  	if (target =3D=3D qd_idx) {
->  		count =3D set_syndrome_sources(blocks, offs, sh, SYNDROME_SRC_ALL);
->  		blocks[count] =3D NULL; /* regenerating p is not necessary */
-> -		BUG_ON(blocks[count+1] !=3D dest); /* q should already be set */
-> -		init_async_submit(&submit, ASYNC_TX_FENCE, NULL,
-> -				  ops_complete_compute, sh,
-> -				  to_addr_conv(sh, percpu, 0));
-> -		tx =3D async_gen_syndrome(blocks, offs, count+2,
-> -				RAID5_STRIPE_SIZE(sh->raid_conf), &submit);
-> +		/* q should already be set */
-> +		WARN_ON_ONCE(blocks[count + 1] !=3D dest);
-> +		for (i =3D 0; i < count + 2; i++) {
-> +			if (blocks[i])
-> +				ptrs[i] =3D page_address(blocks[i]) + offs[i];
-> +			else
-> +				ptrs[i] =3D NULL;
-> +		}
-> +		raid6_gen_syndrome(count + 2, len, ptrs);
+ Documentation/security/digsig.rst             | 101 -----------------
+ Documentation/security/index.rst              |   1 -
+ .../translations/zh_CN/security/digsig.rst    | 103 ------------------
+ .../translations/zh_CN/security/index.rst     |   1 -
+ include/linux/digsig.h                        |  60 ----------
+ lib/Kconfig                                   |   9 --
+ lib/Makefile                                  |   1 -
+ security/integrity/Kconfig                    |   3 +-
+ security/integrity/Makefile                   |   2 +-
+ security/integrity/digsig.c                   |   5 +-
+ .../integrity/digsig_v1.c                     |  42 ++++---
+ security/integrity/integrity.h                |   2 +
+ 12 files changed, 36 insertions(+), 294 deletions(-)
+ delete mode 100644 Documentation/security/digsig.rst
+ delete mode 100644 Documentation/translations/zh_CN/security/digsig.rst
+ delete mode 100644 include/linux/digsig.h
+ rename lib/digsig.c => security/integrity/digsig_v1.c (86%)
 
-[Severity: Critical]
-Will passing ptrs[count] =3D NULL to raid6_gen_syndrome() cause an immediate
-NULL pointer dereference?
+diff --git a/Documentation/security/digsig.rst b/Documentation/security/digsig.rst
+deleted file mode 100644
+index 25a0d7969668f..0000000000000
+--- a/Documentation/security/digsig.rst
++++ /dev/null
+@@ -1,101 +0,0 @@
+-==================================
+-Digital Signature Verification API
+-==================================
+-
+-:Author: Dmitry Kasatkin
+-:Date: 06.10.2011
+-
+-
+-.. CONTENTS
+-
+-   1. Introduction
+-   2. API
+-   3. User-space utilities
+-
+-
+-Introduction
+-============
+-
+-Digital signature verification API provides a method to verify digital signature.
+-Currently digital signatures are used by the IMA/EVM integrity protection subsystem.
+-
+-Digital signature verification is implemented using cut-down kernel port of
+-GnuPG multi-precision integers (MPI) library. The kernel port provides
+-memory allocation errors handling, has been refactored according to kernel
+-coding style, and checkpatch.pl reported errors and warnings have been fixed.
+-
+-Public key and signature consist of header and MPIs::
+-
+-	struct pubkey_hdr {
+-		uint8_t		version;	/* key format version */
+-		time_t		timestamp;	/* key made, always 0 for now */
+-		uint8_t		algo;
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-	struct signature_hdr {
+-		uint8_t		version;	/* signature format version */
+-		time_t		timestamp;	/* signature made */
+-		uint8_t		algo;
+-		uint8_t		hash;
+-		uint8_t		keyid[8];
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-keyid equals to SHA1[12-19] over the total key content.
+-Signature header is used as an input to generate a signature.
+-Such approach insures that key or signature header could not be changed.
+-It protects timestamp from been changed and can be used for rollback
+-protection.
+-
+-API
+-===
+-
+-API currently includes only 1 function::
+-
+-	digsig_verify() - digital signature verification with public key
+-
+-
+-	/**
+-	* digsig_verify() - digital signature verification with public key
+-	* @keyring:	keyring to search key in
+-	* @sig:	digital signature
+-	* @siglen:	length of the signature
+-	* @data:	data
+-	* @datalen:	length of the data
+-	* @return:	0 on success, -EINVAL otherwise
+-	*
+-	* Verifies data integrity against digital signature.
+-	* Currently only RSA is supported.
+-	* Normally hash of the content is used as a data for this function.
+-	*
+-	*/
+-	int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-			  const char *data, int datalen);
+-
+-User-space utilities
+-====================
+-
+-The signing and key management utilities evm-utils provide functionality
+-to generate signatures, to load keys into the kernel keyring.
+-Keys can be in PEM or converted to the kernel format.
+-When the key is added to the kernel keyring, the keyid defines the name
+-of the key: 5D2B05FC633EE3E8 in the example below.
+-
+-Here is example output of the keyctl utility::
+-
+-	$ keyctl show
+-	Session Keyring
+-	-3 --alswrv      0     0  keyring: _ses
+-	603976250 --alswrv      0    -1   \_ keyring: _uid.0
+-	817777377 --alswrv      0     0       \_ user: kmk
+-	891974900 --alswrv      0     0       \_ encrypted: evm-key
+-	170323636 --alswrv      0     0       \_ keyring: _module
+-	548221616 --alswrv      0     0       \_ keyring: _ima
+-	128198054 --alswrv      0     0       \_ keyring: _evm
+-
+-	$ keyctl list 128198054
+-	1 key in keyring:
+-	620789745: --alswrv     0     0 user: 5D2B05FC633EE3E8
+diff --git a/Documentation/security/index.rst b/Documentation/security/index.rst
+index 00650dcf38cb8..42486ee828f0c 100644
+--- a/Documentation/security/index.rst
++++ b/Documentation/security/index.rst
+@@ -17,7 +17,6 @@ Security Documentation
+    self-protection
+    siphash
+    tpm/index
+-   digsig
+    landlock
+    secrets/index
+    ipe
+diff --git a/Documentation/translations/zh_CN/security/digsig.rst b/Documentation/translations/zh_CN/security/digsig.rst
+deleted file mode 100644
+index 3e690b504ec58..0000000000000
+--- a/Documentation/translations/zh_CN/security/digsig.rst
++++ /dev/null
+@@ -1,103 +0,0 @@
+-.. SPDX-License-Identifier: GPL-2.0
+-.. include:: ../disclaimer-zh_CN.rst
+-
+-:Original: Documentation/security/digsig.rst
+-
+-:翻译:
+- 赵硕 Shuo Zhao <zhaoshuo@cqsoftware.com.cn>
+-
+-===============
+-数字签名验证API
+-===============
+-
+-:作者: Dmitry Kasatkin
+-:日期: 2011.06.10
+-
+-
+-.. 内容
+-
+-   1.介绍
+-   2.API
+-   3.用户空间工具
+-
+-
+-介绍
+-====
+-
+-数字签名验证API提供了一种验证数字签名的方法。
+-目前，数字签名被IMA/EVM完整性保护子系统使用。
+-
+-数字签名验证是通过精简的GnuPG多精度整数(MPI)库的内核移植来实现的。
+-该内核版本提供了内存分配错误处理，已根据内核编码风格进行重构，并修复
+-了checkpatch.pl报告的错误和警告。
+-
+-公钥和签名由头部和MPIs组成::
+-
+-	struct pubkey_hdr {
+-		uint8_t		version;	/* 密钥格式版本 */
+-		time_t		timestamp;	/* 密钥时间戳，目前为0 */
+-		uint8_t		algo;
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-	struct signature_hdr {
+-		uint8_t		version;	/* 签名格式版本 */
+-		time_t		timestamp;	/* 签名时间戳 */
+-		uint8_t		algo;
+-		uint8_t		hash;
+-		uint8_t		keyid[8];
+-		uint8_t		nmpi;
+-		char		mpi[0];
+-	} __packed;
+-
+-keyid等同对整个密钥的内容进行SHA1哈希运算后的第12到19字节。
+-签名头部用于生成签名的输入。这种方法确保了密钥或签名头部无法更改。
+-它保护时间戳不被更改，并可以用于回滚保护。
+-
+-API
+-===
+-
+-目前API仅包含一个函数::
+-
+-	digsig_verify() - 使用公钥进行数字签名验证
+-
+-	/**
+-	* digsig_verify() - 使用公钥进行数字签名验证
+-	* @keyring:   查找密钥的密钥环
+-	* @sig:       数字签名
+-	* @sigen:     签名的长度
+-	* @data:      数据
+-	* @datalen:   数据的长度
+-	* @return:    成功时返回0，失败时返回 -EINVAL
+-	*
+-	* 验证数据相对于数字签名的完整性。
+-	* 目前仅支持RSA算法。
+-	* 通常将内容的哈希值作为此函数的数据。
+-	*
+-	*/
+-	int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-				  const char *data, int datalen);
+-
+-用户空间工具
+-============
+-
+-签名和密钥管理实用工具evm-utils提供了生成签名、加载密钥到内核密钥环中的功能。
+-密钥可以是PEM格式，或转换为内核格式。
+-当把密钥添加到内核密钥环时，keyid定义该密钥的名称：下面的示例中为5D2B05FC633EE3E8。
+-
+-以下是keyctl实用工具的示例输出::
+-
+-	$ keyctl show
+-	Session Keyring
+-	-3 --alswrv      0     0  keyring: _ses
+-	603976250 --alswrv      0    -1   \_ keyring: _uid.0
+-	817777377 --alswrv      0     0       \_ user: kmk
+-	891974900 --alswrv      0     0       \_ encrypted: evm-key
+-	170323636 --alswrv      0     0       \_ keyring: _module
+-	548221616 --alswrv      0     0       \_ keyring: _ima
+-	128198054 --alswrv      0     0       \_ keyring: _evm
+-
+-	$ keyctl list 128198054
+-	1 key in keyring:
+-	620789745: --alswrv     0     0 user: 5D2B05FC633EE3E8
+diff --git a/Documentation/translations/zh_CN/security/index.rst b/Documentation/translations/zh_CN/security/index.rst
+index d33b107405c7d..ce7085a6e32c3 100644
+--- a/Documentation/translations/zh_CN/security/index.rst
++++ b/Documentation/translations/zh_CN/security/index.rst
+@@ -24,7 +24,6 @@
+    self-protection
+    siphash
+    tpm/index
+-   digsig
+    landlock
+ 
+ TODOLIST:
+diff --git a/include/linux/digsig.h b/include/linux/digsig.h
+deleted file mode 100644
+index 2ace69e410885..0000000000000
+--- a/include/linux/digsig.h
++++ /dev/null
+@@ -1,60 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0-only */
+-/*
+- * Copyright (C) 2011 Nokia Corporation
+- * Copyright (C) 2011 Intel Corporation
+- *
+- * Author:
+- * Dmitry Kasatkin <dmitry.kasatkin@nokia.com>
+- *                 <dmitry.kasatkin@intel.com>
+- */
+-
+-#ifndef _DIGSIG_H
+-#define _DIGSIG_H
+-
+-#include <linux/key.h>
+-
+-enum pubkey_algo {
+-	PUBKEY_ALGO_RSA,
+-	PUBKEY_ALGO_MAX,
+-};
+-
+-enum digest_algo {
+-	DIGEST_ALGO_SHA1,
+-	DIGEST_ALGO_SHA256,
+-	DIGEST_ALGO_MAX
+-};
+-
+-struct pubkey_hdr {
+-	uint8_t		version;	/* key format version */
+-	uint32_t	timestamp;	/* key made, always 0 for now */
+-	uint8_t		algo;
+-	uint8_t		nmpi;
+-	char		mpi[];
+-} __packed;
+-
+-struct signature_hdr {
+-	uint8_t		version;	/* signature format version */
+-	uint32_t	timestamp;	/* signature made */
+-	uint8_t		algo;
+-	uint8_t		hash;
+-	uint8_t		keyid[8];
+-	uint8_t		nmpi;
+-	char		mpi[];
+-} __packed;
+-
+-#if defined(CONFIG_SIGNATURE) || defined(CONFIG_SIGNATURE_MODULE)
+-
+-int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-					const char *digest, int digestlen);
+-
+-#else
+-
+-static inline int digsig_verify(struct key *keyring, const char *sig,
+-				int siglen, const char *digest, int digestlen)
+-{
+-	return -EOPNOTSUPP;
+-}
+-
+-#endif /* CONFIG_SIGNATURE */
+-
+-#endif /* _DIGSIG_H */
+diff --git a/lib/Kconfig b/lib/Kconfig
+index b4c22fda18893..e3a1d286a25a0 100644
+--- a/lib/Kconfig
++++ b/lib/Kconfig
+@@ -455,15 +455,6 @@ config MPILIB
+ 	  It is used to implement RSA digital signature verification,
+ 	  which is used by IMA/EVM digital signature extension.
+ 
+-config SIGNATURE
+-	tristate
+-	depends on KEYS
+-	select CRYPTO_LIB_SHA1
+-	select MPILIB
+-	help
+-	  Digital signature verification. Currently only RSA is supported.
+-	  Implementation is done using GnuPG MPI library
+-
+ config DIMLIB
+ 	tristate
+ 	depends on NET
+diff --git a/lib/Makefile b/lib/Makefile
+index bc62df3831668..0a64ea782bd90 100644
+--- a/lib/Makefile
++++ b/lib/Makefile
+@@ -227,7 +227,6 @@ obj-$(CONFIG_DQL) += dynamic_queue_limits.o
+ obj-$(CONFIG_GLOB) += glob.o
+ 
+ obj-$(CONFIG_DIMLIB) += dim/
+-obj-$(CONFIG_SIGNATURE) += digsig.o
+ 
+ lib-$(CONFIG_CLZ_TAB) += clz_tab.o
+ 
+diff --git a/security/integrity/Kconfig b/security/integrity/Kconfig
+index 916d4f2bfc441..7085ca50edf37 100644
+--- a/security/integrity/Kconfig
++++ b/security/integrity/Kconfig
+@@ -19,8 +19,9 @@ if INTEGRITY
+ config INTEGRITY_SIGNATURE
+ 	bool "Digital signature verification using multiple keyrings"
+ 	default n
++	select CRYPTO_LIB_SHA1 # for digsig_v1
+ 	select KEYS
+-	select SIGNATURE
++	select MPILIB # for digsig_v1
+ 	help
+ 	  This option enables digital signature verification support
+ 	  using multiple keyrings. It defines separate keyrings for each
+diff --git a/security/integrity/Makefile b/security/integrity/Makefile
+index 45dfdedbdad48..b256173f46cdf 100644
+--- a/security/integrity/Makefile
++++ b/security/integrity/Makefile
+@@ -7,7 +7,7 @@ obj-$(CONFIG_INTEGRITY) += integrity.o
+ 
+ integrity-y := iint.o
+ integrity-$(CONFIG_INTEGRITY_AUDIT) += integrity_audit.o
+-integrity-$(CONFIG_INTEGRITY_SIGNATURE) += digsig.o
++integrity-$(CONFIG_INTEGRITY_SIGNATURE) += digsig.o digsig_v1.o
+ integrity-$(CONFIG_INTEGRITY_ASYMMETRIC_KEYS) += digsig_asymmetric.o
+ integrity-$(CONFIG_INTEGRITY_PLATFORM_KEYRING) += platform_certs/platform_keyring.o
+ integrity-$(CONFIG_INTEGRITY_MACHINE_KEYRING) += platform_certs/machine_keyring.o
+diff --git a/security/integrity/digsig.c b/security/integrity/digsig.c
+index 1ed686154d7a8..11dbdec0e0888 100644
+--- a/security/integrity/digsig.c
++++ b/security/integrity/digsig.c
+@@ -12,7 +12,6 @@
+ #include <linux/cred.h>
+ #include <linux/kernel_read_file.h>
+ #include <linux/key-type.h>
+-#include <linux/digsig.h>
+ #include <linux/vmalloc.h>
+ #include <crypto/public_key.h>
+ #include <keys/system_keyring.h>
+@@ -73,8 +72,8 @@ int integrity_digsig_verify(const unsigned int id, const char *sig, int siglen,
+ 	switch (sig[1]) {
+ 	case 1:
+ 		/* v1 API expect signature without xattr type */
+-		return digsig_verify(keyring, sig + 1, siglen - 1, digest,
+-				     digestlen);
++		return integrity_digsig_v1_verify(keyring, sig + 1, siglen - 1,
++						  digest, digestlen);
+ 	case 2: /* regular file data hash based signature */
+ 		return asymmetric_verify(keyring, sig, siglen, digest,
+ 					    digestlen);
+diff --git a/lib/digsig.c b/security/integrity/digsig_v1.c
+similarity index 86%
+rename from lib/digsig.c
+rename to security/integrity/digsig_v1.c
+index 18683e774bbd4..f52e712bb484f 100644
+--- a/lib/digsig.c
++++ b/security/integrity/digsig_v1.c
+@@ -7,21 +7,40 @@
+  * Dmitry Kasatkin <dmitry.kasatkin@nokia.com>
+  *                 <dmitry.kasatkin@intel.com>
+  *
+- * File: sign.c
+- *	implements signature (RSA) verification
+- *	pkcs decoding is based on LibTomCrypt code
++ * IMA/EVM v1 signature format (obsolete): RSA PKCS#1 v1.5 with SHA-1
+  */
+ 
+-#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+-
+ #include <linux/err.h>
+-#include <linux/module.h>
+ #include <linux/slab.h>
+ #include <linux/key.h>
+ #include <crypto/sha1.h>
+ #include <keys/user-type.h>
+ #include <linux/mpi.h>
+-#include <linux/digsig.h>
++
++#include "integrity.h"
++
++enum pubkey_algo {
++	PUBKEY_ALGO_RSA,
++	PUBKEY_ALGO_MAX,
++};
++
++struct pubkey_hdr {
++	uint8_t		version;	/* key format version */
++	uint32_t	timestamp;	/* key made, always 0 for now */
++	uint8_t		algo;
++	uint8_t		nmpi;
++	char		mpi[];
++} __packed;
++
++struct signature_hdr {
++	uint8_t		version;	/* signature format version */
++	uint32_t	timestamp;	/* signature made */
++	uint8_t		algo;
++	uint8_t		hash;
++	uint8_t		keyid[8];
++	uint8_t		nmpi;
++	char		mpi[];
++} __packed;
+ 
+ static const char *pkcs_1_v1_5_decode_emsa(const unsigned char *msg,
+ 						unsigned long  msglen,
+@@ -188,7 +207,7 @@ static int digsig_verify_rsa(struct key *key,
+ }
+ 
+ /**
+- * digsig_verify() - digital signature verification with public key
++ * integrity_digsig_v1_verify() - digital signature verification with public key
+  * @keyring:	keyring to search key in
+  * @sig:	digital signature
+  * @siglen:	length of the signature
+@@ -202,8 +221,8 @@ static int digsig_verify_rsa(struct key *key,
+  * Normally hash of the content is used as a data for this function.
+  *
+  */
+-int digsig_verify(struct key *keyring, const char *sig, int siglen,
+-						const char *data, int datalen)
++int integrity_digsig_v1_verify(struct key *keyring, const char *sig, int siglen,
++			       const char *data, int datalen)
+ {
+ 	struct signature_hdr *sh = (struct signature_hdr *)sig;
+ 	struct sha1_ctx ctx;
+@@ -250,6 +269,3 @@ int digsig_verify(struct key *keyring, const char *sig, int siglen,
+ 
+ 	return err ? -EINVAL : 0;
+ }
+-EXPORT_SYMBOL_GPL(digsig_verify);
+-
+-MODULE_LICENSE("GPL");
+diff --git a/security/integrity/integrity.h b/security/integrity/integrity.h
+index 52c5ec881cca4..d6a2eb164a427 100644
+--- a/security/integrity/integrity.h
++++ b/security/integrity/integrity.h
+@@ -132,6 +132,8 @@ struct modsig;
+ 
+ int integrity_digsig_verify(const unsigned int id, const char *sig, int siglen,
+ 			    const char *digest, int digestlen, u8 algo);
++int integrity_digsig_v1_verify(struct key *keyring, const char *sig, int siglen,
++			       const char *digest, int digestlen);
+ int integrity_modsig_verify(unsigned int id, const struct modsig *modsig);
+ 
+ int __init integrity_init_keyring(const unsigned int id);
 
-raid6_gen_syndrome() unconditionally writes P parity to ptrs[disks - 2]
-without checking for NULL (async_gen_syndrome() previously substituted
-pq_scribble_page when P was omitted).  Every RAID-6 single-Q reconstruction
-will crash here.
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-ops_run_check_pq() has the same regression when validating Q
-(srcs[count] =3D NULL).  While ops_run_compute6_1() can redirect P to
-percpu->spare_page, ops_run_check_pq() already uses percpu->spare_page for
-Q and must keep sh->dev[pd_idx].page intact, so it needs a second scratch
-page.
-
-[ ... ]
-
-> +static void ops_run_prexor6(struct stripe_head *sh, struct raid5_percpu =
-*percpu)
->  {
-
-[ ... ]
-
-> +	/* PQ_XOR_DST: use xor_syndrome to fold in only the changed disks */
-> +	for (i =3D 0; i < count; i++) {
-> +		if (blocks[i]) {
-> +			if (start < 0)
-> +				start =3D i;
-> +			stop =3D i;
-> +		}
-> +		if (blocks[i])
-> +			ptrs[i] =3D page_address(blocks[i]) + offs[i];
-> +		else
-> +			ptrs[i] =3D NULL;
-> +	}
-> +	/* P slot */
-> +	ptrs[count] =3D blocks[count] ? page_address(blocks[count]) + offs[coun=
-t] : NULL;
-> +	/* Q slot */
-> +	ptrs[count + 1] =3D blocks[count + 1] ?
-> +			  page_address(blocks[count + 1]) + offs[count + 1] : NULL;
-> +
-> +	if (start >=3D 0 && raid6_can_xor_syndrome())
-> +		raid6_xor_syndrome(count + 2, start, stop, len, ptrs);
-> +	else
-> +		raid6_gen_syndrome(count + 2, len, ptrs);
-
-[Severity: Critical]
-Can raid6_xor_syndrome() dereference a NULL slot in ptrs[] here?
-
-raid6_xor_syndrome() reads every pointer from start through stop and
-requires unchanged data slots to point to page_address(ZERO_PAGE(0)), which
-do_sync_gen_syndrome() previously substituted.  A RAID-6 RMW write updating
-two non-adjacent data disks leaves a NULL hole between start and stop and
-crashes the kernel.
-
-The same missing ZERO_PAGE(0) substitution in ops_run_reconstruct6(),
-ops_run_compute6_1(), ops_run_compute6_2(), and ops_run_check_pq() also
-crashes on DDF-layout RAID-6 arrays, where raid6_idx_to_slot() leaves NULL
-holes in the data slots for P and Q.
-
-[ ... ]
-
-> @@ -2113,45 +2116,58 @@ ops_run_reconstruct5(struct stripe_head *sh, stru=
-ct raid5_percpu *percpu,
-
-[ ... ]
-
-> +	{
-> +		void **ptrs =3D (void **)xor_srcs;
-> +		void *dst =3D page_address(xor_dest) + off_dest;
-> +
-> +		if (unlikely(count =3D=3D 1)) {
-> +			/*
-> +			 * With prexor the only source is the destination
-> +			 * itself, so there is nothing to do.
-> +			 */
-> +			if (!prexor)
-> +				memcpy(dst, page_address(xor_srcs[0]) + off_srcs[0], len);
-
-[Severity: High]
-Can page_address(xor_srcs[0]) return NULL here when skip_copy is enabled on
-a CONFIG_HIGHMEM kernel?
-
-sync_copy_data() aliases a full-stripe bio_page directly into dev->page
-without checking !PageHighMem(bio_page).  On a 2-disk RAID-4/5 array
-(count =3D=3D 1), async_memcpy() previously used kmap_atomic() and handled
-highmem pages safely, whereas page_address() returns NULL and triggers a
-NULL pointer dereference.
-
-Guarding the skip_copy alias in sync_copy_data() with
-!PageHighMem(bio_page) or mapping xor_srcs[0] with kmap_local_page() avoids
-the crash.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-asycn_tx_r=
-emove-v2-0-5378f7c78431@nxp.com?part=3D3
