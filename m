@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796726248;
-	b=4MVPO7nz7DwF2gD1KLy6dosC8IOAWipMaPsu7dJU0V4hECPejnzzqymFGBKchpM0Occv
-	 W9vkjoZ9zyoMefTDHev8dutJgQP/NlD2aeyj/AEf4EEzlMpDeK3WKX9015L0uj3goqUtu
-	 9uJ9HK0Pxx1+SGMBU6eCRs16RmCv72KO4AJ4sk3zJiS6Dabbx5tIAIsFNzlhQoeROW2j7
-	 4UXlF+ZOI7ytw2Evi0FXw4L6uM6SWnutHvNxmkKKb2WttX9x3W+Al8uL/XRGsBv293Wvi
-	 FBByiCexi0RFey+pU/0Ht4ZLInfY8VUwpGJWE5TNpXgxykCgCHZrYjHBSLXjCOe7CZQ==
+	t=1796732582;
+	b=n6C7KeZFg9b7DQy3FqlgIusnCUOLOj6XWiNaMDxPlkwyOV1sfPhPu7RADMxVlMFmS+3c
+	 Zii686WkfD5kd2apYUQE3z2FyZ3oQnCxvE7KKr/43RsDuUrSIlDVD4zvFVTlSjCRW4KjR
+	 v1tqtve5Ob404o6guNFpl0J037lnMw3EhsTZXrh2VZNUDUTj7Ye+hF4ek1Y4JrkczhkFc
+	 YI3ak7D94nzLTWVCKS+n8WZOsOFM3h+E3juK8QxkyE4wWFSuc+tky/naY4pp0yXOsDaWz
+	 dkcT+2R7lR9+eLosNFkmOoLjofUkHSmlHvIZnYTplU+9pyMy6CewkeIW+CWQWc6rPNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796726248;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=zMHX8Dygt0DwXdS/QWbajqc6F8a+dDElWg0YqzcRNVE=;
-	b=jcQrhliKZZpqi3+hm0XXj9JF9ICSCGgIcL3EvZ18m3feutgpTloXUoCTEgBFHhYF/Ez1
-	 +yXKz18Izg726NUE6806jb/x1aI8VbmztVsRPogNyTdQP0NQKCnz7+iNmbgavW3TBx4ND
-	 Bn0q4k7Re/raYU9jtvtOB2FR1RSztv4CtlJN5W3xsjWkcaK257qbAnFdz31PCMy+Gdnem
-	 /6YnlV/e2KDgPeX0eJFakq0KV3KbPXmJBI/aUYcX/GAYPUUPNMjBPuCdqvGncVhE1KaQF
-	 PYpQkFHNFrLucJsPcl07aX2R0NLgKfqZwzmqhSAHdm+LofEEoKTkrB8/qXTStP6XszQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732582;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mX1TYE+sfhlpbbqslf8vp6K4PuZaaROY5DuFVyxPBh8=;
+	b=ywbXno6nIpxcVOUgoTyXCvn0Lqj58Bbxc4gyc2R2MOArrtPys0RRVO8yW8zHZxHOFMFo
+	 CpLo7/yHsGsSJRJGrRhmjdFGi1eEtjx66Lbac5aVoyAC0f4HOiEHsrFKnz9iINY87o3H3
+	 fWe7XQ3Eug6VYno0puKdTx/s4KIa05bWJiTg4Zry9XOukXWQP8Z9+hqW+ek9vhy6JO/8c
+	 BXNV6y/FzhWKMyBf9mQGCxrpmhTYEPb+LuFujRwd46cXVc1ooIc37DQXvEYtQUmSxXO9R
+	 QUFZmFY2kqDXb8ygTcqWLpoev2YERIUXTUnatGv2v+HsYNiHkAPKUdHsLFgnBBS0bLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/mrocGq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GRWtkLkS;
+	arc=none smtp.remote-ip=115.124.28.98
+Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913FC606A31D
-	for <linux-crypto@vger.kernel.org>; Tue,  8 Dec 2026 10:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE2A606A32D;
+	Tue,  8 Dec 2026 12:22:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE2A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/mrocGq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 987731F00936;
-	Tue,  8 Dec 2026 10:37:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796726248;
-	bh=zMHX8Dygt0DwXdS/QWbajqc6F8a+dDElWg0YqzcRNVE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F/mrocGqfxpS3enwPGU+VZyu+gig3agwmQqDDHWYwAHKZ70xmBn0WTYpO4rL0QzHy
-	 0gtNo/bHZRUjVSoE+2wbvm2e3VAQ7Hv4piphuyWT3yxx3/cxnIKtYln0Ttp7kKpdjo
-	 yGjRbY4h9xCAOuVlO/FSTJXoqslHAmEPptx2t82AussB5VhKyFQFZWX1l22FF+viJk
-	 t7S9BUNzFG7OaRTt94PamIOaiVVseZXBktocgIkhxOoXAcKfHi7qu9LR5IAhSW6vfg
-	 gD2loRZfT8PqEfDVZr+uUtSULSCGLIoIoIQHxWa0QXb926evuM0hvSGKrBg9Xe23Ao
-	 3zgVkNQKqT/hQ==
-Message-ID: <sashiko-outbox-256207@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 2/2] crypto: qce - split the crypto driver into core
- and crypto parts
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Thara
- Gopinath" <thara.gopinath@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Stanimir Varbanov" <svarbanov@mm-sol.com>, "Eneas
- U de Queiroz" <cotequeiroz@gmail.com>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "Demi Marie Obenour" <demiobenour@gmail.com>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Russell
- King" <linux@armlinux.org.uk>, "Abel Vesa" <abelvesa@kernel.org>, "Udit
- Tiwari" <udit.tiwari@oss.qualcomm.com>
-Cc: linux-crypto@vger.kernel.org, brgl@kernel.org, "Jesse Casco" <jesse.casco@gmail.com>, "Pankaj
- Patil" <pankaj.patil@oss.qualcomm.com>
-In-Reply-To: <20261208-qce-fix-self-tests-v16-2-e3e69a35148c@oss.qualcomm.com>
-References: <20261208-qce-fix-self-tests-v16-0-e3e69a35148c@oss.qualcomm.com>
- <20261208-qce-fix-self-tests-v16-2-e3e69a35148c@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GRWtkLkS
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796732577; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=mX1TYE+sfhlpbbqslf8vp6K4PuZaaROY5DuFVyxPBh8=;
+	b=GRWtkLkSQtxlajsksc68zpznM+5aGmUnGGR/uQFYDMO3uhEbx1JPsiuhGH0feb2DNW/b2GywX6Mdm2g/o6u80gf6jiyQnJAdstqolmOU8WR6AG4xnpDEFalIHjAG5JrmU72lBDn59Prua66ZWo/1wlBGkS22MFfkOY4pk4x5sw0=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2908075|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_social|0.206117-0.00209684-0.791787;FP=11770745566161665404|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kJElncB_1796732576;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kJElncB_1796732576 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 08 Dec 2026 20:22:57 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: herbert@gondor.apana.org.au
+Cc: davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: scomp - Bound the single-page source scratch buffer
+Date: Tue,  8 Dec 2026 20:22:55 +0800
+Message-ID: <20261208122255.80228-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <axZEbgwaLbVkP_bQ@gondor.apana.org.au>
+References: <20261128145056.78807-1-fangxy@xiaopeng.com> <20261204081833.32720-1-fangxy@xiaopeng.com> <axZEbgwaLbVkP_bQ@gondor.apana.org.au>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,68 +63,25 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:37:24 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] soc: qcom: qce-core: IOMMU domain released before auxiliary
-  child destroy
---
+Hi Herbert,
 
-commit 5673381f8fc168da59244f632dae11661d74d1a7
-Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+There are existing users: hibernation supports both LZO and LZ4, and
+both algorithms are registered as scomp algorithms.
 
-crypto: qce - split the crypto driver into core and crypto parts
+In kernel/power/swap.c, hibernation uses crypto_alloc_acomp() and
+provides its source through acomp_request_set_src_nondma(). The
+uncompressed source can be up to UNC_SIZE (32 pages), while the
+compressed source can be up to bytes_worst_compress(UNC_SIZE).
 
-This commit splits the Qualcomm Crypto Engine driver into a platform core
-driver that manages the interconnect and runtime PM, and a crypto auxiliary
-driver for the crypto algorithms.
+Both LZO and LZ4 use the scomp-to-acomp adapter, so an unconditional
+PAGE_SIZE limit would reject valid hibernation requests regardless of
+which supported compressor is selected.
 
-> diff --git a/drivers/soc/qcom/qce-core.c b/drivers/soc/qcom/qce-core.c
-> new file mode 100644
-> index 0000000000000..e69365466e6c9
-> --- /dev/null
-> +++ b/drivers/soc/qcom/qce-core.c
-> @@ -0,0 +1,91 @@
-[ ... ]
-> +	for (subdev =3D qce_core_aux_devs; *subdev; subdev++) {
-> +		auxdev =3D __devm_auxiliary_device_create(dev, "qce", *subdev, NULL, 0=
-);
-> +		if (!auxdev)
-> +			return -ENOMEM;
-> +	}
+These virtual sources are passed directly to the scomp algorithm and do
+not use the scratch buffer. Therefore, I think the limit should remain
+restricted to non-virtual sources:
 
-[Severity: Medium]
-Can __devm_auxiliary_device_create() leave the qce.crypto child performing
-DMA after the parent's IOMMU default domain is released?
-
-qce_crypto_probe() uses dev->parent as qce->dma_dev for dma_map_sg() and
-dma_unmap_sg().  Because qce_core_driver has no .remove() callback, unbind
-runs platform_dma_cleanup() before devres_release_all() destroys the child:
-
-CPU0 (sysfs unbind)               CPU1 (sysfs / crypto)
-__device_release_driver(parent)
-  device_remove(parent) [no-op]
-  platform_dma_cleanup(parent)
-    iommu_device_unuse_default_domain()
-                                  iommu_group_store_type()
-                                    reconfigures IOMMU domain
-                                  qce_*_async_req_handle()
-                                    dma_map_sg(qce->dma_dev, ...)
-                                      <-- IOMMU fault / DMA corruption
-  device_unbind_cleanup(parent)
-    devres_release_all()
-      auxiliary_device_destroy()
-
-iommu_group_store_type() only locks group->mutex and checks group->owner_cn=
-t,
-not device_lock(parent).  Once platform_dma_cleanup() drops owner_cnt to
-zero, a concurrent IOMMU domain change can reconfigure or tear down the
-parent's domain while qce.crypto is still bound and issuing DMA.
-
-Destroying the auxiliary devices in a qce_core_driver .remove() callback
-ensures qce.crypto is unbound before platform_dma_cleanup() runs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-qce-fix-se=
-lf-tests-v16-0-e3e69a35148c@oss.qualcomm.com?part=3D2
+	if (!src_isvirt && slen > PAGE_SIZE)
+		return -ENOSYS;
