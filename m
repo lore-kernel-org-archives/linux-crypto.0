@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796739481;
-	b=fqVL/WFVEhgQos7RD+nzpdvHs+EQ6nH6l9Axq/LlQQoK4K234sOJGXz49h8AXqfX6el5
-	 D143NMT4O3gs01TnBjyMEHardz079lGuJhorclZJdRe4WHIuA8FaTdf2AWLtGEBUUyx/p
-	 d1tHVA9ofN+wredTbmP/eeF+2Rj6uOIDQG5dOVV0E5mw6ZAI1A3v8i3qS3P2hCft7aw4q
-	 /AS3klVwvrjUY8i3ZXHyaliza4e1vXWNGxkks270x0pLFqOQj4+GuEaLP6n6J7XeFYwFk
-	 Y7E4WTGzXtvy7YKJiYIQU7VxE0arqBHAf0XLYnh0nvsFGRLR1pjEsFirgSr98c7fIKg==
+	t=1796740599;
+	b=nG/2MNNHwg38zakjfzeQEyuyK/Yy0PqTeHhELU8LDgvJAzTqIoSBJ0ujJ6q4L1uLxcDh
+	 bLvQpcBzGUzQ+h/xwGGpjEygJFuw2J+cfmqfnRw8g/0RKhFnhNBPy/P6kPhClh+tIALzm
+	 k8HSIDqHrySSqUy2i4vKBlZ4H5kqWVrspevE254bwQDppFBZUM8mfPYzqJvXYaSAHw2v3
+	 6+8KWfCnjtN9FKBPzbePWjkwVu6ldmIyycdNeqQ/M/sx9ABboL/B+ptbVJm8Sf5MtbtY0
+	 lqC4FG1GYr9nhaM0ee7IR/+22nkK5GJcVbfGK1UUXfveSe22aNZLqCBL8zUkow1cxxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796739481;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=mY6pg9u6UjAxleBMuXrsKrxE68ZWtydcuwcD/LA40Xg=;
-	b=mTTo4oB/juVxDmZ/Sc6WCxoM5ucbnau+L/TkKTC45I4tGspYxaZSHoltYZlzb85sv4id
-	 GtcClNOZ0qV8um7J3+1E4j8FtNYmkCOqwvM88UBumtzgBI7DarFCWlf13BMzrrxaAZmlf
-	 d77DCpjcCcaOei1jNpNJgj8dDdm4+4LRYdA8UcKzcl/q0qyDz5Wpqbdk7CkZ1u14mOuQs
-	 yTowOe9/ZU8OI+VFPwo6N0wTpnHf6Gh/CX6PO9hr/gfEtsV6YR5AHGPAxSLRfppEYYADN
-	 Wbx2L7+ugty9lha1ajwTRC/PlealEnaCW6I7RBt/6fpYoWVf/hOSAinNd+9OmldD7sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740599;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=h+Wg+6baREeExGoClVz2UTUcb5kRNq7td2EA6yChJWM=;
+	b=COvY+gQab9Pf6aUJmyTAprk3I7WXvUfqZqjLp8e5caWwQHqSZoSOINv1HuBXxUX1oftk
+	 /mEgSy544B0HyexBYKl5nkUvsmj4/KqMjGH3TbEABlL8qwAElayY8WTCTXx9Pr6oG5IDn
+	 g1iaWaBkOavdP7EwJR/M1y9xFCkUdZYAxXMtOCtWyLhZl6eR2SusZGTi/cpOEqZdYEtX0
+	 xUaFom5XS1+E6OsDm5YLTR4Ahn8UAhz20Wk6EuBjN+ogk5v7QsrmpAtp966eyvbDR6E82
+	 Mk0iyCMROYKWvAii31bHFgGe2E7HEtWTseOxtVRIhDEKeeVcIaardpTuFJqtNfyCyxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gDWZRWTd;
-	arc=none smtp.remote-ip=113.46.200.227
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6qNaUG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B6460A2630;
-	Tue,  8 Dec 2026 14:18:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54B6460A2630
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323E0606A31D
+	for <linux-crypto@vger.kernel.org>; Tue,  8 Dec 2026 14:36:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gDWZRWTd
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=mY6pg9u6UjAxleBMuXrsKrxE68ZWtydcuwcD/LA40Xg=;
-	b=gDWZRWTd3v96A0zTMw9dDJzlnF5JJdVFQ1kqaNVX1ANbrc/Xa1zO9a/cuyCBrC2jw1zb3BhhJ
-	BbEXIKqdmEoFVvL2hyOTwg3qBxzBPZThWdLwrMz9UvP8bjx4jY2mTvBo1+yRNFhVylVjDlusJ+V
-	x01cRVAx2c0siXsT44RGsDI=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jkLdK123dznTvf;
-	Tue,  8 Dec 2026 22:17:09 +0800 (CST)
-Received: from whupemk200001.china.huawei.com (unknown [7.152.184.93])
-	by mail.maildlp.com (Postfix) with ESMTPS id 789D940586;
-	Tue,  8 Dec 2026 22:17:50 +0800 (CST)
-Received: from localhost.localdomain (10.50.163.32) by
- whupemk200001.china.huawei.com (7.152.184.93) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Tue, 8 Dec 2026 22:17:49 +0800
-From: Chenghai Huang <huangchenghai2@huawei.com>
-To: <herbert@gondor.apana.org.au>, <davem@davemloft.net>
-CC: <linux-kernel@vger.kernel.org>, <linux-crypto@vger.kernel.org>,
-	<liulongfang@huawei.com>, <qianweili@huawei.com>, <wangzhou1@hisilicon.com>,
-	<linwenkai6@hisilicon.com>, <jmhautbois@baylibre.com>,
-	<huangchenghai2@huawei.com>
-Subject: [PATCH v2 4/6] crypto: hisilicon - skip devices without hardware algs in QP allocation
-Date: Tue, 8 Dec 2026 22:16:42 +0800
-Message-ID: <20261208141644.433987-5-huangchenghai2@huawei.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208141644.433987-1-huangchenghai2@huawei.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QO6qNaUG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68F921F0092B;
+	Tue,  8 Dec 2026 14:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796740598;
+	bh=h+Wg+6baREeExGoClVz2UTUcb5kRNq7td2EA6yChJWM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QO6qNaUGwtzTR4/lYFLmj+Sj8Gxo3RW1hsMfSaMGccmsXZDkSMOWiY9Z4vWY6MPmS
+	 YhTodagTdncee48JhnsT+ViGoHSEVo4dZzFBkYuZ8N27HAHCUctqRLKk0yKtu32KBE
+	 HJ9SvOo12aaPjIobyfg4uC87zwxX9ZemOWUItP0bAIca9dgKEwQuxiBqXrCPi4kkUf
+	 Zp5DAkDAMNQtjTbVyjkcf1n+Ui0OeXc99mrwQY5EOvZBCtRTlDzeZNWqV5rCm8w/XQ
+	 iB0sJjVZL6PQH4JE2gukYZAAqYIYm6XcwQKm62JYJv2TsjDwDafCMAy1FufW0bxVrV
+	 kZxOM2ado1syA==
+Message-ID: <sashiko-outbox-256763@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/6] crypto: engine - clear busy and recheck running
+ in the retry pump loop
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chenghai Huang" <huangchenghai2@huawei.com>, herbert@gondor.apana.org.au, davem@davemloft.net
+Cc: linux-crypto@vger.kernel.org, liulongfang@huawei.com, qianweili@huawei.com, wangzhou1@hisilicon.com, linwenkai6@hisilicon.com, jmhautbois@baylibre.com
+In-Reply-To: <20261208141644.433987-2-huangchenghai2@huawei.com>
 References: <20261208141644.433987-1-huangchenghai2@huawei.com>
+ <20261208141644.433987-2-huangchenghai2@huawei.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -72,81 +61,52 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemk200001.china.huawei.com (7.152.184.93)
+Date: Tue, 08 Dec 2026 14:36:38 +0000
 
-hisi_qm_alg_register() and hisi_qm_alg_unregister() open-code the same
-condition deciding whether the hardware crypto algs of a device should
-be registered. Factor it out into hisi_qm_supports_hw_algs().
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] crypto: engine: inaccurate running-recheck claim in commit
+  message
+--
 
-hisi_qm_alloc_qps_node() then walks the global device list without a
-capability check. A QM_HW_V2 device in uacce SVA mode registers no
-kernel hardware algs, yet stays in the list; on a host where it
-coexists with a usable device, a tfm can be handed a QP of the
-SVA-only device, which cannot serve the request.
+commit 6dc268f37981abec3519e05e1fed1f7133ef853c
+Author: Chenghai Huang <huangchenghai2@huawei.com>
 
-Use hisi_qm_supports_hw_algs() in hisi_qm_sort_devices() to skip such
-devices, so a kernel tfm only gets a QP from a device that can serve
-it.
+> crypto: engine - clear busy and recheck running in the retry pump loop
+>
+> The retry pump loop jumps back to the dequeue path directly, skipping
+> the idle check that clears engine->busy and rechecks engine->running.
+>
+> When the loop drains the queue it exits with busy still set, and
+> crypto_transfer_request() queues a pump only when the engine is not
+> busy: if the loop ends with the inline error completion in req_err_1,
+> which queues no pump, the next request is enqueued with nothing to run
+> it and the engine queue stalls. crypto_engine_stop() also spins
+> waiting for the stale busy flag, up to failing with -EBUSY, and the
+> loop keeps submitting to hardware after stop was requested because it
+> never rechecks running.
+>
+> Jump to the idle check instead: the loop now clears busy and exits
+> when the queue is empty, and stops submitting once the engine is no
+> longer running. Engines without retry support are unaffected.
+>
+> Fixes: 6a89f492f8e5 ("crypto: engine - support for parallel requests base=
+d on retry mechanism")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chenghai Huang <huangchenghai2@huawei.com>
+> Tested-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
 
-Fixes: 0dbcf1a24e68 ("crypto: hisilicon/qm - fix the process of VF's list adding")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chenghai Huang <huangchenghai2@huawei.com>
----
- drivers/crypto/hisilicon/qm.c | 7 +++++--
- include/linux/hisi_acc_qm.h   | 5 +++++
- 2 files changed, 10 insertions(+), 2 deletions(-)
+[Severity: Low]
+Is the commit message accurate about rechecking engine->running?
 
-diff --git a/drivers/crypto/hisilicon/qm.c b/drivers/crypto/hisilicon/qm.c
-index 7d13476451e36..570ad9c6f99b5 100644
---- a/drivers/crypto/hisilicon/qm.c
-+++ b/drivers/crypto/hisilicon/qm.c
-@@ -3839,6 +3839,9 @@ static int hisi_qm_sort_devices(int node, struct list_head *head,
- 	LIST_HEAD(full_list);
- 
- 	list_for_each_entry(qm, &qm_list->list, list) {
-+		if (!hisi_qm_supports_hw_algs(qm))
-+			continue;
-+
- 		dev = &qm->pdev->dev;
- 
- 		dev_node = dev_to_node(dev);
-@@ -5473,7 +5476,7 @@ int hisi_qm_alg_register(struct hisi_qm *qm, struct hisi_qm_list *qm_list, int g
- {
- 	struct device *dev = &qm->pdev->dev;
- 
--	if (qm->ver <= QM_HW_V2 && qm->use_sva) {
-+	if (!hisi_qm_supports_hw_algs(qm)) {
- 		dev_info(dev, "HW V2 not both use uacce sva mode and hardware crypto algs.\n");
- 		return 0;
- 	}
-@@ -5497,7 +5500,7 @@ EXPORT_SYMBOL_GPL(hisi_qm_alg_register);
-  */
- void hisi_qm_alg_unregister(struct hisi_qm *qm, struct hisi_qm_list *qm_list, int guard)
- {
--	if (qm->ver <= QM_HW_V2 && qm->use_sva)
-+	if (!hisi_qm_supports_hw_algs(qm))
- 		return;
- 
- 	if (qm->qp_num < guard)
-diff --git a/include/linux/hisi_acc_qm.h b/include/linux/hisi_acc_qm.h
-index f2885d60b468b..0d31ed970d2bb 100644
---- a/include/linux/hisi_acc_qm.h
-+++ b/include/linux/hisi_acc_qm.h
-@@ -564,6 +564,11 @@ static inline void hisi_qm_del_list(struct hisi_qm *qm, struct hisi_qm_list *qm_
- 	mutex_unlock(&qm_list->lock);
- }
- 
-+static inline bool hisi_qm_supports_hw_algs(struct hisi_qm *qm)
-+{
-+	return !(qm->ver <= QM_HW_V2 && qm->use_sva);
-+}
-+
- int hisi_qm_register_uacce(struct hisi_qm *qm);
- int hisi_qm_q_num_set(const char *val, const struct kernel_param *kp,
- 		      unsigned int device);
--- 
-2.43.0
+crypto_engine_stop() is the only place that clears engine->running, and
+only after both the queue is empty and engine->busy is false.  Since
+engine->busy stays true on every jump back to check_idle until the queue
+drains, !engine->running cannot become true mid-loop to stop submitting.
 
+Should the subject and body drop the engine->running claim and describe
+only the stale engine->busy fix?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208141644.4339=
+87-1-huangchenghai2@huawei.com?part=3D1
