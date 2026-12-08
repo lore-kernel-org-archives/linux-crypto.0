@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708467;
-	b=lfxy9W+rfX54onsHZl1u7UE0rjRvZR8QerU7TXB5ZpcUqho7ooh8EhetGLCbKXkCisyP
-	 jbvwiQjv/FfytrE/l++v8yqOeuUzOG/3cg2fD0pbIEKBixkjcijlZbDT5aorLmbHG1VI+
-	 JAU/+OlzoPue9e+mwNBcx+8ls+1oB/2oju/pnaG8T9GAyz4mndLPnz3hEwKJSJ6XfamHO
-	 h7GNbdeiAFMqAeQGXcgjXS/K34Hv6DgSbuYbY5CEaRxZrhq5H7dchvwrWQE4GoJ8f2i2r
-	 0DTOfVG7dCi7ioS67D56t9mfpqjHtXZOXBNnhxtDCcdzv8+tS7UlMLdh7IfP+mS/SAg==
+	t=1796708485;
+	b=ev9I4uwFtwoxZjZkhFgAz/j7ODzhCobu9yzFt1DIyCujxTj4nP1ubplWmGGEJEaxI5eK
+	 ldeVdBYQwfaYr7WZedTyUMwd84bZjLnKKzCa+fjZLYlvIBkNQV+TMmOROsI0RLimWaz9H
+	 k2ctReQDr++lelaTgolt8pzwgeNPM7ZNe2Fxnn+cmtBrjtMhsDNMG3+8LEGB1HeANdkNJ
+	 uUoBiMgkYv1Pn2qmH+oRLLHynpJQWTpQlIRQAfvFKieS5Wl3AYm4kFMTa6ZnmdDxEeCnC
+	 9zrBMhPdJKACLaM//Bkw75mbiRwEslVzAXaydeuVQ2K23n4ALCb1tOEYBRp3gKOoHfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708485;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9Bj+1fc9Nq34t1ijwGcaIMG04hoPv8ibOH7Ntl9q/dY=;
-	b=HH7W7zitAsrpdiikj4qyXzI+h5+0YqwCLTkGIjO+6iJfY//meMGBFBtewDTtUXFPtXLy
-	 +mPifc3ndKaPKG2HqEyz+t6rSVQ6a9aerzfGdFjxOFaUWD2npNdqDolxCNnQket9A1KBH
-	 FhoHohBGWt6Vcu2vEQ6cOXrOHBNMiLlUjIEg6ueaIMw9jpGnRJAl4EZIhAL3XquoqesS8
-	 UU8aAP3Tex1Ed60yb7dq/9g7YuPPwk9J6/yOinB9KlY3y4iILF10eC4Rg5AA7tmpRpCjt
-	 a0zh7BnPxzrLCxG1QDs6/fFe9WFCuPSOmppsv5g3lxwqShqnRohrlilfUdC73Dekpfg==
+	bh=Puyv+ez+sjTk9egUpOZiOliltFzj8ARLAyf7kDaqGhQ=;
+	b=V6+2y0i9KARpOYdtZ5sPvtkH8MMr9Symng3R/MDiNorsjspExGcba9YuQv81mEnvVeg0
+	 8i6/cML1gUfXasihvZ/SkRs/qeQeVgNpLKVMQ54u/Mauo9BskfTG8PKuzyMV+GJ7fMG6g
+	 uSAO6ec4X7oH5M2Ue60arXU2tvsucv+zJpXg6zxRvMiEQ3lDNG7/GTwP5kksqx2g4bkdd
+	 OwBohASIWOMBwX5fEYxIaZ0DIGhShIGZpKzWpxasA+lIzL4fFmzHMdj563YTzY8teWtAY
+	 ah4dHmH7Y8U/l6BYawr4evJfxYX/W/+yp4MYZIv06MLCtWnaQdpZB5TtJjZj5h9RuOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9bRr3rr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQvzz+UK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F56606A31D
-	for <linux-crypto@vger.kernel.org>; Tue,  8 Dec 2026 05:41:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BF5606A32D
+	for <linux-crypto@vger.kernel.org>; Tue,  8 Dec 2026 05:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j9bRr3rr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9BB1F0092B;
-	Tue,  8 Dec 2026 05:41:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQvzz+UK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CDE31F0092B;
+	Tue,  8 Dec 2026 05:41:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796708467;
-	bh=9Bj+1fc9Nq34t1ijwGcaIMG04hoPv8ibOH7Ntl9q/dY=;
+	s=k20260515; t=1796708485;
+	bh=Puyv+ez+sjTk9egUpOZiOliltFzj8ARLAyf7kDaqGhQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=j9bRr3rrxu/3Ek8WpWEcOH2cyf3jLtZt4E0epzCWq3rRnEK1GW3N+3fqBH6Tl3Y84
-	 31MwPUo9Kcgr653JLBJeeryL+HgKxuE5xM+z8E3I/6av78EUtql//yxyZk3DRRwjMB
-	 F66RYczghxmNW9w+UDtMoC5mms94aW0ux2hHPa6RhUYXmZeE0SJIAfoNIW8TCsS15M
-	 hwX3kcvm9bXZ9RTQlLEPUCipsZwgePuUYBOxx6u2zH9jzlXPEMV0OS/vCKrV7sqUgj
-	 mZgIdCzLvFrYdTVZvxfaFzY2Ul5JWFet+zv35Xdeqt591ye/fkNEuYB1FDxgoGSPC8
-	 tDEW4eMVRylaw==
-Date: Mon, 7 Dec 2026 21:41:06 -0800
+	b=iQvzz+UKcIr4w5jLRSomeQskPDLqlbVkcdIg0TM8LVxsBY9qbcnfetMCwelMVjWxA
+	 y+9bfSZol1HqGdHdPJjNWOGOnwCKyopm1o6K8YyTjxIVqNyGPovmJQtGEikbgT+4F5
+	 jYh/xBpykzN9rfLL4AO47R9HRAVqE0R/NjElVcIcmbmg8rgSh4c6NyawNygyu9tAUH
+	 pvVCqkBrkMmxU9/gpmSI210jspl7zwfp0C3Gdy0EEa8yyv70HZE/QJ+CpmZQvm8D+8
+	 1e++tLtU76azJtG7LsDF0NGTFGVYGcG4T6R+93A8SVX1/xbcsNEnuWkbMNosg5eZix
+	 wOcL5I6Hkyxcg==
+Date: Mon, 7 Dec 2026 21:41:23 -0800
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
 	"Jason A . Donenfeld" <Jason@zx2c4.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>
-Subject: Re: [PATCH v2] lib/crypto: tests: Test some longer lengths in AEAD
- tests
-Message-ID: <20261208054106.GG33613@sol>
-References: <20261206205025.171960-1-ebiggers@kernel.org>
+Subject: Re: [PATCH] lib/crypto: arc4: Use a u8 array instead of u32 array
+Message-ID: <20261208054123.GH33613@sol>
+References: <20261206205118.172271-1-ebiggers@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,30 +59,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206205025.171960-1-ebiggers@kernel.org>
+In-Reply-To: <20261206205118.172271-1-ebiggers@kernel.org>
 
-On Sun, Dec 06, 2026 at 12:50:25PM -0800, Eric Biggers wrote:
-> Make test_aead_monte_carlo() test some en/decrypted and associated data
-> lengths up to 65536 bytes.  Previously, it just tested en/decrypted data
-> lengths up to 1024 bytes and associated data lengths up to 292 bytes.
+On Sun, Dec 06, 2026 at 12:51:18PM -0800, Eric Biggers wrote:
+> ARC4's state is logically a permutation of 256 bytes.  arc4_ctx instead
+> represented it as a u32 array, wasting three-quarters of the space and
+> making the struct too large to allocate on the stack.
 > 
-> This is needed to properly test arch-optimized implementations that
-> process data in a non-preemptible context which they yield occasionally,
-> such as the x86 AES-GCM code.
+> It was actually implemented using a u8 array originally, then got
+> changed to a u32 array for performance reasons in 2012.  See
+> commit d366db605c8c ("crypto: arc4 - improve performance by using u32
+> for ctx and variables"), which claimed ~33% speedup for AMD Phenom II,
+> ~5% for Intel Core 2, and ~7% for Intel Atom N260.
 > 
-> Switch to alloc_guarded_buf(), which uses vmalloc(), to avoid
-> error-prone order-4 allocations.
+> It's time to revisit that choice.  First, with ARC4 now being provided
+> via a simple library interface, a u8 array makes stack allocation
+> possible.  Second, when it's embedded in other structs, the smaller
+> state saves memory.  Memory is often a bottleneck on modern systems.
+> 
+> Third, ARC4 is a legacy cipher for which performance isn't very
+> important anymore.  And, as often happens, the 14-year-old benchmarks
+> are outdated anyway, and even in a hot cache benchmark the u8 version
+> appears to be faster on most CPUs:
+> 
+> - 6% faster on AMD Zen 5
+> - 1% faster on ARM Neoverse N1
+> - 5% faster on Intel Core i7-3770 as previously reported
+>   (https://lore.kernel.org/r/c52bd8972c9763c3fac685d7c6af3c46a23a1477.1619983555.git.christophe.jaillet@wanadoo.fr/)
+> - 24% slower on Intel Sapphire Rapids
+> 
+> The one negative result, 24% slower on Sapphire Rapids, could be fixed
+> up by optimizing arc4_crypt() to avoid store-to-load forwarding stalls.
+> But since this is a legacy cipher anyway, just keep it as-is.
 > 
 > Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 > ---
-> 
-> v2: avoided order-4 allocations.
-> 
->  lib/crypto/tests/aead-test-template.h | 29 ++++++++++++++++++---------
->  lib/crypto/tests/aes_ccm_kunit.c      |  6 +++---
->  lib/crypto/tests/aes_gcm_kunit.c      |  6 +++---
->  scripts/crypto/gen-aead-testvecs.py   | 20 ++++++++++++++++--
->  4 files changed, 43 insertions(+), 18 deletions(-)
+>  include/crypto/arc4.h | 2 +-
+>  lib/crypto/arc4.c     | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
 
 Applied to https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git/log/?h=libcrypto-next
 
