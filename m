@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837441;
-	b=vGAQCilFCVuW1pbrGuTYSoZk4vOF2O3+0iEwVySxgSwtZFv4MNz6ZeV5uPvAMj/EF7xw
-	 PQllgIm+46lnLb73fGueNfa2hK14H7oBlOqmkm4CBBhZVrjJWKOv7Z0vZJEivlKTBcb/4
-	 9jt3R0bt67fPo+dlR9Nqi3GW5KiQ0+l4bz5fM09zpvGtmheDOZqNpKL/uKi9tJu8KaqVO
-	 fGDsVA+CNiJ6iQDZpcwbmLFlUe1TJcozdw7qv3TxLbS/xHv0/tNqCnwP+TAjhBFMS2ola
-	 Pl2gYr6HwQHGSO4bBJTCuIatUDElErLa2zij3/rBELgA7JTg1Hf/FqiCIJAAlWZz5tQ==
+	t=1796837527;
+	b=v7UF85DrSb6gewbFUwHrd7GcQa6TeLquc2xEp5TWyTVIlDrP4TKJZaYSrGHkduDrWE8v
+	 Cb/+qI7xMBJ09MoXO3KECSIHgGSXe1fAkWMq+ibUmL0R2ge7BQlJWFBlEPpsAeC9j8Frn
+	 HCKJgiLGxyMYhdn6UyfoGJt0V+tB2GGCj1lB/ox44Q3/CBLUhLBlT5kkrkytJyZ5oVqqq
+	 WYL1jAWwsR4Xq9Zzm9l4I6Xu2IxBnVEmDJ0a4OIgXr2GOBzBsb84ZTFOnDcNDSSikbQNI
+	 BFctQTuKldYHbCEhmwrlLaVVG2ZJu0ftsL8oBOQ7xMUb2o09Exm7lgfK+RbhsbpdilA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837441;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XCAi5zSo0h3ek/PM5QAbNGtfuUZmIX1Ua+lt/+2aiNs=;
-	b=e8lWg7zT1NrwGGUN8mcDqnTjPNJfzJ19OBpLOnzmTKlgfQXpEKWc2nrR4VipGDCpbSrY
-	 DK9Am+V/CgkDbngC6hpM2McUVODVDaoP3xYPSLD4Apgp1WInhUOkLKRXZC8W8bJJYjDx8
-	 jj++gQqeL66aQuTz0oA6pSGIQc3FhGW6FHWY6v3jODXGu1YQTlN9x49YKuYDwYiIjQPzX
-	 eRP0drX1hjeCY5bQ8ZBtdBx6Pi5Ir6TumYN3kMZ4KuZ/nBCWnvccE/RxkVbU4LM6Kku+d
-	 +PmeOhRtDHp7or/xYULbrYRNZvbIvh2IJ4LJHrl1N/Oyg6HJ7MBO4/9uVcgw7bnJrQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837527;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Zpnv5CnJJkq1QRbOGmQUK/w2X5ja33bEUmJihsGnIyk=;
+	b=5ajoXZfRlI5ZqXfiURe9FbQSzMGILFRkQMq/W7HPtYfduO+muOt/liScEH2Dl/i49xO+
+	 GwLz+kVutHoh6vN54SmxW8HUQCbN6QV9655Czgx+5hyC3Dtiu/z6qHdJYeXoyT7lAlipX
+	 KuA+WHvJwDBGPgvTG1E+EhzvtkTJtBACvZPutlNXMeMOvpUi7zipV55UuYgZ1PdNDunk5
+	 O1SXnbZZ9YZfvcRGxtLcctbdJVfMu0CwaqoKaG04p9bZjH3F4HxUf5OBraYNtBs/P4sEp
+	 YlisTYRUA0a0RHj1ej8pqvBS+uZy/UXecm2pNmPVPodtaOiXTqbVEr2zHETZdt1C8QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2ZLSRjz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5PoBnb2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE7B606A31D
-	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 17:30:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E659606A688
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 17:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2ZLSRjz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8281F00936;
-	Wed,  9 Dec 2026 17:30:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5PoBnb2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69F41F00A11;
+	Wed,  9 Dec 2026 17:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837440;
-	bh=XCAi5zSo0h3ek/PM5QAbNGtfuUZmIX1Ua+lt/+2aiNs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=W2ZLSRjzSCS+4wbGNsIaAWkbZmY0UgNxop+PMVGp+lbXmnlxnmcjzFkcE+XvMUAHS
-	 t80uEisQFm9ojKHkyLe409kIPPYHTrLvzA47lwlXMQRjkpoljTn7kRd30tRnGmO0wz
-	 5qvDB5jze3d1XfUHX4rmZ/OgG31FpTmxi5FI76nlAE9hbWTZ2urhoXxxfM5nDeZb+Z
-	 kY+/c/f6hyD7/Neayy6nhdnio/32VzIvJU7yzBK1tSSg2Esy1ZEACtrOuXtPWgvEbB
-	 GeDlELRuXi+h9H1DoVIO3IRpl1dy9XFfIgYpdbaajMDz7kdYe1sVml7HIBFfLiP3xd
-	 CgKmbQLuUWy4w==
-Date: Wed, 9 Dec 2026 09:30:39 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Forest Huang <foresthhys@163.com>
-Cc: herbert@gondor.apana.org.au, "David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
+	s=k20260515; t=1796837527;
+	bh=Zpnv5CnJJkq1QRbOGmQUK/w2X5ja33bEUmJihsGnIyk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=T5PoBnb2VNCcExd9htBkGxTd3bmzcPfEsDCGkI/d3GfHM//G5IH39VSYHYGkHDEiT
+	 rvrsOZvpbq7rXpVUEijbQ04wy/trugiDHMntPmgSEzYjpW1Lz3kwB2U77SEEMWY/vC
+	 +KemAvgdNHNJZzbkMXcl+pWw1pNyCS6HCnxghDROmvkoEwuZ6gN07ZrG436ZqFVAUb
+	 xFsuStvXd+s0aW6lY4WE2wh7fD5PkWmzPjTRxFVSTR1bwOaFI9B8IyAr/TSv+qSxTF
+	 +tNXc0SYctIf1zWkJtjuNsBwz2Ae54uo/J5Eaxo6k+4+3B+C5xQzDw2RXVQnqXzTHA
+	 iAwB7EIq4anmA==
+Message-ID: <sashiko-outbox-259284@kernel.org>
+From: sashiko-bot@kernel.org
 Subject: Re: [PATCH] crypto: aes: honor continuation flag for XTS
-Message-ID: <20261209173039.GA1986@sol>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Forest Huang" <foresthhys@163.com>, herbert@gondor.apana.org.au
+Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261209170407.632979-1-foresthhys@163.com>
 References: <20261209170407.632979-1-foresthhys@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -56,36 +59,104 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209170407.632979-1-foresthhys@163.com>
+Date: Wed, 09 Dec 2026 17:32:06 +0000
 
-On Thu, Dec 10, 2026 at 01:04:07AM +0800, Forest Huang wrote:
-> AF_ALG marks continuation skcipher requests with
-> CRYPTO_SKCIPHER_REQ_CONT. The AES-XTS frontend never reads that flag:
-> both the fast path and nonlinear helper pass a hard-coded false
-> continuation argument to the XTS library. The second AES block is
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] crypto: stale AF_ALG ctx->state causes raw XTS tweak injection
+  on reuse
+- [Low] crypto: commit message misdescribes unpatched XTS tweak failure
+--
+
+commit 0cfc88031e78ff1670c05f33b6b21a19b8a9484f
+Author: Forest Huang <foresthhys@163.com>
+
+crypto: aes: honor continuation flag for XTS
+
+This commit passes the CRYPTO_SKCIPHER_REQ_CONT request flag as the
+continuation argument to the AES-XTS library helpers in both the linear
+fast path and the nonlinear path.
+
+> The second AES block is
 > therefore encrypted with the initial tweak instead of the tweak advanced
 > from the previous continuation block.
-[...]
-> Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
-> Signed-off-by: Forest Huang <foresthhys@163.com>
 
-The Fixes commit is not correct, nor is this fix complete.  No
-"xts(aes)" implementation in the kernel has *ever* honored
-CRYPTO_SKCIPHER_REQ_CONT.  That commit simply continued the pre-existing
-behavior.
+[Severity: Low]
+Is this description of the unpatched behavior accurate?
 
-The problem here is really crypto_skcipher and AF_ALG trying to pretend
-like continuations are supported in a generic way in those APIs, when
-it's never really been supported for anything other than ECB, CBC, and
-CTR (though even those have frequently been broken).  Those APIs should
-reject continuation requests for algorithms that do not support them.
+At the end of the first chunk, aes_xts_crypt_nocts_blockbyblock() and the
+arch XTS backends overwrite req->iv in place with the advanced encrypted
+tweak.  Passing cont =3D false on the next chunk does not reuse the initial
+tweak; it encrypts that advanced tweak a second time under key->tweak_key.
 
-And yes, the new AES-XTS library does support continuation.  But that
-capability does not need to be carried through to crypto_skcipher unless
-there is actually a use case.
+[ ... ]
 
-(Side note: The commit message is also much too long.)
+> diff --git a/crypto/aes.c b/crypto/aes.c
+> index 9508a975d8eaf..d6c639a9d5aef 100644
+> --- a/crypto/aes.c
+> +++ b/crypto/aes.c
+> @@ -549,7 +549,7 @@ static noinline int crypto_aes_xts_crypt_nonlinear(st=
+ruct skcipher_request *req,
+>  	u8 tmp[2 * AES_BLOCK_SIZE] __aligned(__alignof__(long));
+>  	unsigned int main_len =3D req->cryptlen;
+>  	unsigned int tail_len =3D main_len % AES_BLOCK_SIZE;
+> -	bool cont =3D false;
+> +	bool cont =3D !!(req->base.flags & CRYPTO_SKCIPHER_REQ_CONT);
+> =20
+>  	if (unlikely(tail_len)) {
+>  		/*
+> @@ -583,7 +583,9 @@ static __maybe_unused int crypto_aes_xts_encrypt(stru=
+ct skcipher_request *req)
+>  	if (likely(skcipher_request_is_linear_lowmem(req))) {
+>  		/* Fast path */
+>  		aes_xts_encrypt(sg_virt(req->dst), sg_virt(req->src),
+> -				req->cryptlen, req->iv, key, /* cont=3D */ false);
+> +				req->cryptlen, req->iv, key,
+> +				/* cont=3D */ !!(req->base.flags &
+> +					       CRYPTO_SKCIPHER_REQ_CONT));
+>  		return 0;
+>  	}
+>  	return crypto_aes_xts_crypt_nonlinear(req, /* enc=3D */ true);
+> @@ -599,7 +601,9 @@ static __maybe_unused int crypto_aes_xts_decrypt(stru=
+ct skcipher_request *req)
+>  	if (likely(skcipher_request_is_linear_lowmem(req))) {
+>  		/* Fast path */
+>  		aes_xts_decrypt(sg_virt(req->dst), sg_virt(req->src),
+> -				req->cryptlen, req->iv, key, /* cont=3D */ false);
+> +				req->cryptlen, req->iv, key,
+> +				/* cont=3D */ !!(req->base.flags &
+> +					       CRYPTO_SKCIPHER_REQ_CONT));
+>  		return 0;
+>  	}
+>  	return crypto_aes_xts_crypt_nonlinear(req, /* enc=3D */ false);
 
-- Eric
+[Severity: High]
+Can honoring CRYPTO_SKCIPHER_REQ_CONT here let an AF_ALG caller skip tweak
+encryption and inject a raw XTS tweak via req->iv?
+
+xts-aes-lib leaves statesize at 0.  After a MSG_MORE sendmsg() and partial
+recvmsg(), algif_skcipher_export() calls sock_kmalloc(sk, 0, GFP_ATOMIC),
+which returns the non-NULL ZERO_SIZE_PTR and leaves ctx->state set.
+
+If the caller then ends that stream with a zero-length sendmsg() and starts
+a new message with ALG_SET_IV, skcipher_sendmsg() -> af_alg_sendmsg()
+overwrites ctx->iv while leaving ctx->state set.
+
+On the next recvmsg(), _skcipher_recvmsg() sees the stale non-NULL
+ctx->state and sets CRYPTO_SKCIPHER_REQ_CONT on the new request carrying
+the fresh raw IV.  Passing cont =3D true skips encrypting req->iv under
+key->tweak_key and uses the user-supplied IV directly as the XTS tweak.
+
+This corrupts output on socket reuse and lets an unprivileged user turn
+xts(aes) into an AES-ECB oracle with an all-zero IV, bypassing the tweak
+key even for non-readable keyring keys loaded via
+ALG_SET_KEY_BY_KEY_SERIAL.
+
+Safely honoring CRYPTO_SKCIPHER_REQ_CONT requires clearing ctx->state in
+AF_ALG when a new IV or operation is set, or storing the encrypted tweak
+in private export/import state (statesize =3D AES_BLOCK_SIZE) rather than
+user-writable req->iv.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209170407.6329=
+79-1-foresthhys@163.com?part=3D1
