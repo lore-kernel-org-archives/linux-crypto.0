@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830270;
-	b=OFt+Uen6vvCS9mhDKqnnOAClk9r/ds4UlDsx3XRY6i/2c2Ebd4nevoH3CU3jl50TDIbk
-	 gi74vBGsIn4u2hDt4iioOAGP0WVk9BZU4gptYkFiGtPk2jD95koRSWhx2+pka/OVmABJ0
-	 nCslIhScgr0w7o/l8KlL2zqBLPSMYtRJ9OaWz0o1yaEA9Ibw0SXmmxUD4hib7UzXnh7Vl
-	 CGi7OHQzJk1LecBLrLIZJ2vc8tYC8BV0d3win0rLJmmwsz3LIWjQi2Uthov0UB4tOasLZ
-	 kAuZYOk6auU3GXoTZbrwPrxt3oaSsmpcEDJ7Kpe9JjsI43zclJe15DGr/hh1uiUYgGA==
+	t=1796830424;
+	b=OBr2dWXWBSHNhCf4Rg0yL8CPT4+VtMM7saoesoSfpBMIZr8oUgtYYe0wVQ08LatoFIR8
+	 OD9nT05FARhUGei9f7HXYtdoHbYa0vaMJ2ixOrz3fKB9FzNERqXpvJfgk5XP8AaMkahrT
+	 xzxwi1Gn9rwEhgQFi3P6gJxi2KmmzJDyKED9zE2403d430BzjdujNrdN0qq2J+Iiq0rC7
+	 XMmap1dFMNt1k9/0jP/MmDA85A0Ii9r63/v9cpX3wgIyM0VV2cvzT7WNgU16NyQT8v7Dz
+	 IekbJc259PLJGAyDN29LWnk9yWourmbgYvvLI6320tOLWBffVXaxVIhvkPBy7J+cLXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830424;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=BvENUJA4XKBuOcr5ccDG8U80ItI0LLkFylFBB/ixtSU=;
-	b=Q6XIXBkIY4tBo/MEW2k+2Ojll7q29bZ3aNrEDUPKOwYBU/Akm1PhDmT8ivdtyzB5IG6e
-	 DZqnzSinfSXms3G3tWwSvtDdjSTRVZngsLzmPujs9YFJkRDtb0iE3psaKMbSZeoToD2O7
-	 7sAJf8tOjI9Ub4WLOoZh5Sf/y7keht+KMPfkUDodR1WYnT9TPYqv0sDE6qzjZJ4y2wiJM
-	 r1/+9EaTe5GwTNcYOGGALoRRAN7Z2pSEkhhip5MzGMnPKEDBGhHQgJ5ejzVAUdMMGFyWc
-	 SIjSExW4Uj5C4guumJj+5zHrZjZuvj7t+s+XI8gG7WDKmDBI3XDLSYctUm0nMTniKwg==
+	bh=orlwmuxWfl06L8GY8k+A/84WduRDjJjY2ckWQj43zAg=;
+	b=E3rIaGTkFQc7bnAArdX2ERKJ4UY3OrVlJ49P+fwhH79YxgOYvXlRIzo/geHvNJeco0/B
+	 4rPqLqxtgYG7S8YBiJPNMvKLx2d0YyE+qA9lq+BgYxMxzKijhcOqHnmUxFoheOypVifwn
+	 o0zOsh//E7VN+oQxLfdPzvupOSpGflHJtJ0iy9dcRJiKR03+8StbsdAgzQRCKApDVG6sZ
+	 DEs4diRL09+ePQo3NV5kTPscOKoEKzu2WpMhkNp5DiJ8dg1FgtqQb5N3IIp4NDyvNp6ek
+	 Sl2ONcp7koUqwzbyU+30uNyKbaYwK1yUaEoYfsw6/03YZYAIDJr7/JwvCIw4z2uMJyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UpSjn/P4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXHESHqr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874B7606A336;
-	Wed,  9 Dec 2026 15:31:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BDC606A31D;
+	Wed,  9 Dec 2026 15:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpSjn/P4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 373131F00A07;
-	Wed,  9 Dec 2026 15:31:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXHESHqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21841F00936;
+	Wed,  9 Dec 2026 15:33:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830270;
-	bh=BvENUJA4XKBuOcr5ccDG8U80ItI0LLkFylFBB/ixtSU=;
+	s=k20260515; t=1796830424;
+	bh=orlwmuxWfl06L8GY8k+A/84WduRDjJjY2ckWQj43zAg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UpSjn/P4xuQwUN1gvPqjwWGAmM6LCThcfu6gE56CCkywceY6whf5anqQmM0Y7l0sm
-	 V/KZjarCJr89Bk58E9jNvWmFZqTwD8WIkhEcNsTspysIHZigsxVy6JCW3pQ9Loil0h
-	 Po1FhBxGWtwn7SsPNATNkQQscT9ZVD/XZdyT9sDUCvuXeqSAFdHjxsxy45x5JFlHY+
-	 PDna9Rzb9yDggtPDRXuDEXnC0ztBp26fap7Mfy2Tf6gfjELVTpJPuK2+BL+S/Q7VHP
-	 FyAqFqOXTWOcSFIZWMffm2ImFyOejW0WC13VBnYeSnQJjymwRvX5jkxzFPVpw88iaB
-	 lVwA3ffZUfqlg==
-Message-ID: <sashiko-outbox-259052@kernel.org>
+	b=HXHESHqrZta4H5PByZKBLMHtI7370jRw/0UyPKj5n+7NgUmhlNuy7KOObKG3FnQUf
+	 uo8PJ7kkjzjz9Qe+rVbGgBfJqJniLIqy9R2kIwFVRPKZ3Z9aL86n3SmGT6u7YYg7M7
+	 4KssgHS8jkGNh8WWom2xR5usNna4erz8UaFAu76JiWWDXi05z9SouAqMMhjxP8zEZ7
+	 gTlm8dZFZFjiE5cWxUuudlRMff37/Vp5vBlV7ltp5l8mlTRE8tQyYdIGKs7xJEwAW4
+	 l/VJ/8yP/LhJRLrhNl2bqM+BcJ9hpsEUcRdDi/WGeRRGnWc/oxGZCLS4tnTADqWUeH
+	 94b68LkvHBn1A==
+Message-ID: <sashiko-outbox-259058@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 04/11] crypto: qce - Cancel work on device detach
+Subject: Re: [PATCH v25 11/11] crypto: qce - Communicate the base physical
+ address to the dmaengine
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Vinod
  Koul" <vkoul@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Thara
@@ -57,9 +58,9 @@ To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Vinod
  Armstrong" <neil.armstrong@linaro.org>, "Vignesh Raghavendra" <vigneshr@ti.com>
 Cc: dmaengine@vger.kernel.org, linux-crypto@vger.kernel.org, brgl@kernel.org, "Bartosz
  Golaszewski" <bartosz.golaszewski@linaro.org>
-In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-4-06fa78ed43f7@oss.qualcomm.com>
+In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-11-06fa78ed43f7@oss.qualcomm.com>
 References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
- <20261209-qcom-qce-cmd-descr-v25-4-06fa78ed43f7@oss.qualcomm.com>
+ <20261209-qcom-qce-cmd-descr-v25-11-06fa78ed43f7@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -71,81 +72,107 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:31:08 +0000
+Date: Wed, 09 Dec 2026 15:33:40 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] crypto: qce: qce_quiesce() abandons active and queued requests
-  on detach
-- [Medium] crypto: qce: qce_quiesce() resets active BAM pipes without
-  quiescing engine
+- [High] crypto: qce: rxchan BAM UNLOCK races with
+  qce_dma_terminate_all()
+- [Low] crypto: qce: duplicate qce->base_phys assignment in
+  qce_crypto_probe()
 --
 
-commit 0f950a1e925abf443e8afb6e567d0c389fb7e374
+commit 4fcee1cf59cd73b8f5d581c9d179be211cb6122c
 Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-crypto: qce - Cancel work on device detach
+crypto: qce - Communicate the base physical address to the dmaengine
 
-This commit adds a devres action, qce_quiesce(), to disable done_work and
-terminate the TX and RX DMA channels when the device is detached or probe
-fails.
+This commit initializes qce->base_phys before requesting DMA channels and
+passes the REG_VERSION physical address as the BAM pipe-locking scratchpad
+via dmaengine_slave_config() on dma->rxchan.
 
 > diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
-> index e35027093baa6..be697ff466b7d 100644
+> index 198b826a79744..cdd1abd9e0a1b 100644
 > --- a/drivers/crypto/qce/core.c
 > +++ b/drivers/crypto/qce/core.c
-> @@ -203,6 +203,19 @@ static int qce_check_version(struct qce_device *qce)
->  	return 0;
->  }
+> @@ -290,6 +290,8 @@ static int qce_crypto_probe(struct auxiliary_device *=
+auxdev,
+>  	if (ret)
+>  		return ret;
 > =20
-> +static void qce_quiesce(void *data)
-> +{
-> +	struct qce_device *qce =3D data;
+> +	qce->base_phys =3D res.start;
 > +
-> +	/*
-> +	 * Disable the work first so that DMA callbacks running until the
-> +	 * channels are terminated can't queue it again.
-> +	 */
-> +	disable_work_sync(&qce->done_work);
-> +	dmaengine_terminate_sync(qce->dma.txchan);
-> +	dmaengine_terminate_sync(qce->dma.rxchan);
-> +}
+>  	ret =3D devm_qce_dma_request(qce);
+>  	if (ret)
+>  		return ret;
+
+[Severity: Low]
+Should the existing qce->base_phys =3D res.start assignment later in
+qce_crypto_probe() (right before devm_qce_register_algs()) be removed?
+Neither res.start nor qce->base_phys changes in between, leaving a
+redundant store.
+
+> diff --git a/drivers/crypto/qce/dma.c b/drivers/crypto/qce/dma.c
+> index f6a8584eaeffc..df45219603410 100644
+> --- a/drivers/crypto/qce/dma.c
+> +++ b/drivers/crypto/qce/dma.c
+
+[ ... ]
+
+> @@ -108,8 +109,17 @@ void qce_write_dma(struct qce_device *qce, unsigned =
+int offset, u32 val)
+> =20
+>  int devm_qce_dma_request(struct qce_device *qce)
+>  {
+> +	struct bam_config peripheral_cfg =3D {
+> +		.lock_scratchpad_addr =3D (u32)qce->base_phys + REG_VERSION,
+> +	};
+> +	struct dma_slave_config cfg =3D {
+> +		.direction =3D DMA_MEM_TO_DEV,
+> +		.peripheral_config =3D &peripheral_cfg,
+> +		.peripheral_size =3D sizeof(peripheral_cfg),
+> +	};
+
+[ ... ]
+
+> +	ret =3D dmaengine_slave_config(dma->rxchan, &cfg);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to configure the RX DMA channel=
+\n");
 
 [Severity: High]
-Can qce_quiesce() abandon qce->req and qce->queue, hanging waiters and
-leaking per-request DMA and runtime PM state?
+Can qce_dma_terminate_all() reset dma->rxchan and drop its trailing
+DESC_FLAG_UNLOCK descriptor before the BAM pipe lock group is released?
 
-If the device is unbound while a request is in flight or queued, disabling
-done_work prevents qce_req_done_work() from calling
-crypto_request_complete() for qce->req and any entries in qce->queue,
-hanging callers waiting in crypto_wait_req() forever.
+Configuring dma->rxchan with peripheral_cfg enables BAM pipe locking, so
+bam_start_dma() brackets rxchan transfers with DESC_FLAG_LOCK and a
+trailing DESC_FLAG_UNLOCK descriptor.  However, qce_dma_prep_sgs() passes
+a NULL callback for rxchan and relies solely on txchan for completion.
 
-Terminating an active DMA transfer also skips the DMA completion callbacks
-and qce_async_request_done(), leaking the runtime PM reference acquired in
-qce_handle_queue(), the dma_map_sg() mappings on qce->dma_dev, and the
-allocated scatterlist tables.
+CPU0 (txchan)                     CPU1 (rxchan)
+-------------                     -------------
+                                  bam_start_dma()
+                                    queue DESC_FLAG_LOCK, data,
+                                    and DESC_FLAG_UNLOCK
+txchan IRQ -> vchan_complete
+  qce_skcipher_done()
+    qce_dma_terminate_all()
+      dmaengine_terminate_all(rxchan)
+        bam_dma_terminate_all()
+          !list_empty(&bchan->desc_list)
+          bam_chan_init_hw()
+            bam_reset_channel()   <-- BAM_P_RST drops unlock descriptor
 
-While disable_work_sync() waits for a running qce_req_done_work(), it can
-also dequeue and start another request via qce_handle_queue(qce, NULL)
-just before the channels are terminated.
+Because txchan and rxchan are independent BAM pipes, txchan's completion
+callback can run before rxchan's IRQ retires bchan->desc_list.
+bam_dma_terminate_all() then resets the channel and flushes rxchan's FIFO
+while the lock group is still held, risking a wedge of the QCE/BAM engine.
 
-[Severity: Medium]
-Does terminating the BAM DMA channels here reset active pipes while the
-QCE engine is still running?
-
-When a request is in flight on detach, bam_dma_terminate_all() resets
-non-empty channels via bam_chan_init_hw() -> bam_reset_channel(), and
-emptying desc_list then allows the subsequent devres bam_free_chan() to
-reset and leave both pipes disabled.
-
-bam_dma_terminate_all() documents that an attached hardware engine
-accessing a disabled pipe causes a fatal BAM error.  qce_quiesce() also
-terminates txchan (DMA_DEV_TO_MEM) before rxchan (DMA_MEM_TO_DEV),
-opposite to qce_dma_terminate_all().
-
-Since QCE has no software abort register, draining the active qce->req
-before terminating the channels would avoid resetting active pipes.
+Even if bchan->desc_list is already empty, qce_async_request_done() calls
+pm_runtime_put_autosuspend(qce->dev) without waiting for rxchan's unlock
+write to REG_VERSION, allowing clocks to gate while the unlock is in
+flight.  Waiting for rxchan completion before teardown avoids both races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-qce-c=
-md-descr-v25-0-06fa78ed43f7@oss.qualcomm.com?part=3D4
+md-descr-v25-0-06fa78ed43f7@oss.qualcomm.com?part=3D11
