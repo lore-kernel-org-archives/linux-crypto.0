@@ -1,77 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806739;
-	b=Wz1pfW4g7U1BAzCynAtd3uCBnHFZh/WUv6FwDDseWfnRj49lgGyOOB+0jFoFCiC9WA8d
-	 w/Lymdi4fyUvg6zmJ3S2GnqJe+MBh8SZ4Mjw0awS6rc2LTefkSzIjEGOEGlez+3ZCfdGm
-	 hXVib+21BhmRwKgXEa0vvUTJ+fiLa/nrLNwsypqePQt/l8tdhoKNlg6vQlpTqtA6vCNus
-	 HfrtY23ugtVRm//ItHNWSB6vjKkh5IpzJgEe7S7+WcGrjY7s0Q12Ld3Zu5+/kFMrnzEXc
-	 KS/nZslXDMkXHgW+0ZC1wA27Cy9q3jV45DX5D/xvZoTnUWqnI21Jh/DGEz3GZydOF7g==
+	t=1796806973;
+	b=s2I2uooZzm2rblXramIIPVAB889PC/pxPaxLTr+kSC1A2S8VOjxnU1xFERNOQvIjocks
+	 m++v81qVZRxz17yMeyi+c5zLz4qZ3QWLgZ3Sf5fGyuVO99+tsOV1hKpnaGwLPCYyRBpiH
+	 TEYl62n8mhsA1O5csXdMNQC+4An+nelABwI8Geus50r+P81C8nppT9d/zRWKENQrb1Zp4
+	 d7dHXH0vfPHq/PgA3tdwXrw3gq5nkUwe53Sro8DChPO13Pt2ertZW7OE8/5PLBlNio4rw
+	 +nbJKJtpi93Ju8oqBqiA+ll9YNwyQ4rgFaHEMYwZxa5VT1Orx3bLiFHO8C366gPabyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806739;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZrXryZPiuMg8gh7/CHehXn2XgfYmCfxSbXDWySvpm0o=;
-	b=uzYzBHzQaPG8L/uVwXKOX09juKMHRPtaAxBwzDAQfl7uNRX6acHXf/Vd5aIFLUPwwlFb
-	 8QPzdYAqeDDGV2l9tb4FAcQTkr7cehTv7GxeewoVXy+qd5QocUsWxiVJfyJYaoDPG4l9Y
-	 eIrOTowjfStu+pldOPur+vp8PsxZCoovfyXU8U0bDs5iyfjWyOyFzt+41e0zaaYbSsUIp
-	 bQBNczlKHNdvkDt/lBcecGD37OQGwap6wN4oVLBV7A1OvhMDg3fbbC9uJs00fY3WtzLj8
-	 6ibGdBt3cdf3rS2YQSgGa7/cATonhxsP9CxWrT+PaIomT6e/CGp624CWZT1J8QIWmjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806973;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mYIdPa15kSLvJRuOT62Y3Fto8lkQM5MBc1ZuP/DnRq8=;
+	b=g1LHJYZFVkpXggKbar4P7o9sQV2OTpniW+g0ZQhZG+xanzhj84vOpjGvW7Y3VJkPH27g
+	 ys9f3xLQrvLs1Vps4G24rhWRWXQP/hYkI/eYZvSAahOH5Do6oWI35DCeDFcYuVttGXxCa
+	 4W4u9kBP31Md/859OeQcxdMCG342Yi9oUfsDSWqUFJMD6PSvYSLgUmyNilCgDeBByP4Pq
+	 RMKts+g9ZUCwk53SmOOdKoZgh/Fnufx3lAoeJ50nKwE2AjgBqHl1B5e72y9jpNLVbzVmp
+	 pLZaMEgmpZ10hDJONok+gfMgCwTJNUg0S2UuFMloCSzrRha/U9SaYA7KcMRgo+ElStg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=h3xJCMlY;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OHGL0sF4;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704B4606A33B;
-	Wed,  9 Dec 2026 08:58:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 704B4606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3035C606A31D;
+	Wed,  9 Dec 2026 09:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3035C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=h3xJCMlY
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=ZrXryZPiuMg8gh7/CHehXn2XgfYmCfxSbXDWySvpm0o=; 
-	b=h3xJCMlYsUEGiHBTEARg191bsQDCSYm7nOMsXDLoXbrCy9CoWIxQRMA9ADGWlJyDrrAeciMPlcc
-	UzSFLGItylKJIuOEOJ8fmHuFJGQfOLIGTGDxdqcrDAySrH7HEs7thnUneD6huDFDJWCHryPDiZggL
-	pJWoJLqCzZGDL8XCCfFk2lrKhuyKTyCwzlLa/VkeDm3rRZDR12FKdbjnI2GM8b7MEzc1ZGZYpSQGJ
-	hoPBnY6Pq6sQ9MrZRaBlzps4yxqd5girH0+ip9BEZkkL4961O2lcwDLZ1F0tWai/IQRK4wlzGKmej
-	zbOmxnmQHMflwDPut7lYrYZMkQYu37stbEyQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.3 #2 (Debian))
-	id 1xbDVh-0000000772t-2dJL;
-	Wed, 09 Dec 2026 16:58:50 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 09 Dec 2026 16:58:49 +0800
-Date: Wed, 9 Dec 2026 16:58:49 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: mt4022@columbia.edu
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, tz2294@columbia.edu,
-	NeilBrown <neilb@ownmail.net>
-Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
- lookups with IRQs disabled
-Message-ID: <axkYSTrGDgppjQvU@gondor.apana.org.au>
-References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
- <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
- <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OHGL0sF4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796806973; x=1828342973;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=mYIdPa15kSLvJRuOT62Y3Fto8lkQM5MBc1ZuP/DnRq8=;
+  b=OHGL0sF4AsSBncUgyQdqMaP4CjrHNpS9+Gnz9al3fuV2zn6R56LVMym3
+   ViKJ+ulcWUxpTlr+kZomHVVx8Aj+0jI8HPqoQUCJdYx/7KIi7R6uBD0I7
+   YO6wNKT9flaFct3pJ/xlfnnnT3m1Bt5JOKPMyA9eWH4raNFALWZAOMkea
+   Me3EbZHhPwIioKST7Qr5F/SLMEuxHDgv22e7111EWF4tOASrgNHAHS2nR
+   zAFKIIrKY+ojigVbBjyFJ1BbEzFhhwicBWxMii1AMEeSfuOy1+MDXcAdF
+   J5uhr0FgSlrebmZIf9Wj3oekVXjhy5D94Z3L3uEu46KYd8ZhQVaM/gbe8
+   A==;
+X-CSE-ConnectionGUID: p0jwDQHKTBa1bY0ma/luXA==
+X-CSE-MsgGUID: vP0MrsUHTMK4nixjSZZYxQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5780785"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5780785"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 01:02:51 -0800
+X-CSE-ConnectionGUID: BhfAPM2tRUmxyBtptwCDbg==
+X-CSE-MsgGUID: SbizeycYRSqq3d00MqYJpg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15240277"
+Received: from yufei-super-server.sh.intel.com ([10.239.92.104])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 01:02:47 -0800
+From: Fei Yu <fei.yu@intel.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: linux-crypto@vger.kernel.org,
+	Kristen Accardi <kristen.c.accardi@intel.com>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: iaa - Only set cache control when the device supports it
+Date: Wed,  9 Dec 2026 17:08:33 +0800
+Message-ID: <20261209090833.883776-1-fei.yu@intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130071327.3120126-1-fei.yu@intel.com>
+References: <20261130071327.3120126-1-fei.yu@intel.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -81,59 +85,29 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 01:56:47PM +0800, Herbert Xu wrote:
->
-> > diff --git a/include/linux/rhashtable.h b/include/linux/rhashtable.h
-> > index e5f5b9385cc3..746d62978215 100644
-> > --- a/include/linux/rhashtable.h
-> > +++ b/include/linux/rhashtable.h
-> > @@ -638,6 +638,15 @@ static __always_inline int rhashtable_compare(struct rhashtable_compare_arg *arg
-> >  		      params.key_len ? : ht->p.key_len);
-> >  }
-> >  
-> > +/*
-> > + * A caller with irqs disabled may have interrupted the rehash on this cpu, so
-> > + * its retry would never end. It finds the moved entries in the future table.
-> > + */
-> > +static __always_inline bool rht_lookup_retry(const struct rhashtable_params params)
-> > +{
-> > +	return !params.trylock_irqsoff || !irqs_disabled();
-> > +}
-> > +
-> >  /* Internal function, do not use. */
-> >  static __always_inline struct rhash_head *__rhashtable_lookup(
-> >  	struct rhashtable *ht, const void *key,
-> > @@ -670,7 +679,7 @@ static __always_inline struct rhash_head *__rhashtable_lookup(
-> >  		/* An object might have been moved to a different hash chain,
-> >  		 * while we walk along it - better check and retry.
-> >  		 */
-> > -	} while (he != RHT_NULLS_MARKER(bkt));
-> > +	} while (he != RHT_NULLS_MARKER(bkt) && rht_lookup_retry(params));
-> >  
-> >  	/* Ensure we see any new tables. */
-> >  	smp_rmb();
-> 
-> This appears to be unsafe.  The reason for the retry is when an
-> entry is removed from one rhashtable and re-inserted into a
-> completely different rhashtable.  It is not due to rehashing,
-> which is already handled by the future_tbl lookup.
+On Mon, Nov 30, 2026 at 03:13:27PM +0800, Fei Yu wrote:
+> iaa_crypto sets IDXD_OP_FLAG_CC in every compress, decompress and
+> verify descriptor. Cache control is optional: GENCAP bit 2 (Cache
+> Control Support (Memory), cache_control_mem) tells whether the device
+> accepts CC=1. The IAA on Nova Lake does not advertise it (GENCAP
+> 0x671f00801f1411), and fails each descriptor with status 0x11 (invalid
+> flags) and invalid_flags 0x100, so no request is ever offloaded:
+[...]
+> Fixes: 2ec6761df889 ("crypto: iaa - Add support for deflate-iaa compression algorithm")
+> Cc: stable@vger.kernel.org
 
-Question for Neil:
+Hi Herbert,
 
-Did this stuff actually end up getting used in the kernel? IOW do
-we have a concrete rhashtable user that moves entries from one table
-to another without going through an RCU grace period?
+Gentle ping on this one. Without it iaa_crypto does not work at all on
+Nova Lake: the device rejects every descriptor, so nothing is
+offloaded. Devices that support cache control, such as Sapphire
+Rapids, see no change.
 
-Because this extra logic is now causing trouble with these NMI users
-and potentially creating more complexity.  If it turns out that it
-isn't used then we can get rid of all this complexity.
+It is tagged for stable. Could it go in for 7.5, or through
+crypto-2.6 as a fix?
 
 Thanks,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Fei
