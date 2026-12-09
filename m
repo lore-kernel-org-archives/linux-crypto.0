@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824923;
-	b=IrGJ+zUMb/7sZTAjVmZeu+KP4Y3lhMUlsNTWyq4uWLX52iUbGh2cB+mfS4FrDipcSwCv
-	 q0hyBJGILxkN+Hnl8VV759ABRGRdWRf8S0dXv9sRiwlOGwIyRbNwhnuW+P9hRGYb+QUWo
-	 LJ8bDvf3lsRASAsHnhJycu6t3hawJMpNbB3f5oDWEkgwdzppsBqBg/usgBnHyJPojIwLx
-	 4Qaw5CXhloWm9BQPc36ljdzB/DlXzi+R1FwaWDSpT6QcKtCG+Ie66B8FGZeReV/GdbAew
-	 3nkPCiE+7iK5Kvox9yeZIR1eFfEWwUiuzuiPtuTfsFyxgT9KB2/xHaEEtBsi9L2oVBQ==
+	t=1796825867;
+	b=KY4SVb0FglKmpYXJji/P61NImUv5KVuN4uk+9TIIZl41fQ0HP8NdwLykgxDCR62H3kew
+	 fd2II+nbRUQDtkItXbfWebvLW895mDh92dEn/cCX39fGM35wHHPnOmD7ZoDOhj/iW+FjT
+	 9galh2FssPfBITsMO0AHqhELq7qRlxAW20+psUsVBg6x5H7YW2A+e8t+oD3+9z+icqVaF
+	 jsj0JkXAPTMO5Qj3uByl9H83V9cXsAd9U4PDBHdC0UvfpMF/Hsn0MoMfAdt/lo41j/ekR
+	 rFK3+bxad5jTI9Rtqe6cxSQmeeFewBTPWYSphJx1uf0RsOp66BT6tYbRbg2yimK2e3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824923;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pLOyeXqEEvs4F9YucJ+NTNJqkLweyRuE2YeUhQeISUU=;
-	b=ovDZZoS/rAD4xSUhscvga1znztNRjxOHjhqGmKDyh81BXHoMNFr1MGYTxdbBCAw9lnGE
-	 oj3J1aAhYjlKU1bF0oqDHHaJTrGfRGRsh/7xuKotZ1PY5WZGsB/v9m/l+okzI8Q1Wzz5Q
-	 KsRng+j9La2k4XwFijG1mnlGbhuzeMSbHMUt24kDBSv6btrwzRNbQvk+hLVYW/cN6snUw
-	 YxK2k3bj0pgnLhuY+w6hAtyCQtJcN1q43FIUnWwW9Pf12BlhTAB/g2fcE5yWq72WHbCyp
-	 zFN/BYMsWHh/L99z8EipfkNwc+4ylH/hptQPN6wRMycbKGMNXl/F1dcXWI2/X9/UIUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825867;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
+	b=M60qBjJ1YUkRUCEtsBd451hUCmKDfvmu0taM7WgmYgfURSRTYSxiNh1qroXXyQLmq/X/
+	 Kq7Krf5NnGLWsY4z4Nz2+IKfOggo1CeBgObvBzPRDh53BdDhMUZ37HSmQmxcba96ymdGL
+	 d/AKGDAGmeZWaywT3hi3QKT8gCuzTGig5BEaLqv+vff8gg6ruizffoKOja5BhgIlYjjeA
+	 tsk+Fp2l34ISokb7J5NTZyCjwcOl5GmUL/+hUY0XJwN1gYTUTsHJ8g632WxYyYJ8QQ+T1
+	 Wfk8kS6AJhpCZISx1Oi3FqT+GpX45Pu62mJihKNT0YJjdnMjH/U3k16yjKFh7dm29cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eCKnP/7t";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XreYaFUo;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkB45cax;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602C1606A32F
-	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 14:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BA3606A335
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 14:17:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BA3606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCKnP/7t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C921F00936;
-	Wed,  9 Dec 2026 14:02:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824923;
-	bh=pLOyeXqEEvs4F9YucJ+NTNJqkLweyRuE2YeUhQeISUU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eCKnP/7t1yUli/9deasIDN2W0luKi7tYIo2boI/hh5JowkCbZNY7Qc9gmJjICGmK6
-	 5V/FxMSNjLXTseaRhfjeAB7d4EggMcvq2+HBIptTOkrvuOi8wv0XoePG5V5uS4l4YZ
-	 +xXTfND18WRfASxp8r9gO3e2yIuAuKM68+dDvPKV6mrm2plrFyn6PI/RdcDIfi58tE
-	 wr2aT4MFiqO88W/YQC3AZF//TrRt4SPi0qQq+kHBs8gYsrKjF/ArWDYoT5d27uTtT6
-	 YYckVTIYKTac5nYUJXtt02HxfIckEXugnNMaLMRpAOuE3U3mPQNQveka+SCXi1mknO
-	 N+ml1ajgSU90w==
-Message-ID: <sashiko-outbox-258868@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: talitos/hash - Use CRYPTO_AHASH_BLOCK_ONLY API
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Paul Louvel" <paul.louvel@bootlin.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>
-Cc: "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>, "Herve Codina" <herve.codina@bootlin.com>, "Christophe
- Leroy" <chleroy@kernel.org>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261209-talitos-hash-block-only-v1-1-3c9958bc5f17@bootlin.com>
-References: <20261209-talitos-hash-block-only-v1-1-3c9958bc5f17@bootlin.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XreYaFUo;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkB45cax
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASpp33088653
+	for <linux-crypto@vger.kernel.org>; Wed, 9 Dec 2026 14:17:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=; b=XreYaFUoZo2nTUE2
+	X6CQhW3Na7l42QQBltiyUlmLJP1lsnfoJyHeGTmkgo4Aw6KPAyNZ5hjJY/cxyL4S
+	zSWPo/tvl2DddmRInwBb2ELOTO3N+525GRjTthxlAYKDwm7FE0zu84IPa/VDrh2a
+	KDoewPdrwY69BtX+d/vyCvew0WD7L5665nLBHfn32WDV9IvoApIPgSWjJPMV6pFu
+	NJVwf9lgi/WakASlyW+lhq0vxyqAl9mw4+mQKyA76mN7nWR5hNqDN0cu6nRsHvi4
+	4ke6vv3GWco2v3qR7k5AQy5BLLd+C+y2mbFJE6eeYA80KJJVTDJd00D6VKJMzeUc
+	IVkH9w==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173sy5c-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 14:17:44 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94a39a014daso12311085a.1
+        for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 06:17:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796825864; x=1797430664; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
+        b=PkB45caxPY+bALIZ3uEALEqWyexUPjg5dkF1zVJZ7DZJE29PJ+EOhBg+QXYEV+CLoM
+         XAC9JmjrT7+opjXE27jHZIjUQkxQSymfcA1DyecUz/exyJAwaVgSn8+1+eOABqI4AG8Y
+         7pdR3DPVQ98bxqeSmmQOLkaq1B3TLI5hAx/xywYnBI9SwtC/mcxlV3tMbWwmeP0sNfsW
+         wHJIiBbiLKVDbXN6A8S2Lr6e+1ZkK/AffEZr6cGSq5wgDNLHnYLcVwaLixg11GblvMe1
+         CQWnnABeGj2qd0Pb9dKmS/XVahfK7coVNs4xsZ7x2CAxNoWp48FoWQVS31kHJGn1xf7c
+         PzYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825864; x=1797430664;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
+        b=RditUmta/evqGjtjBzLfjQYf0yCPbmtGN1q2TQXZcUxs6IeeMCuZZdQEW5so8Cc/eS
+         q7Upmgncx/iwmQebWdAEXsxwrJ/RZpAy3sRct8KXi3pZAYBbhsJ+kKdfuQwnSdgozwfS
+         XnS2JJ8EjzCcvMdZX/v1+oV8ETzFaqEKiaFS6ED7v3iwj2voRofstg7tbLL2fjlcsB6e
+         nFanx5z+0K+MvlYKwLGWMRr0/GURm9O+rVAhYC6LFK6k36oqoWj5vuqMMpOr7iXv7ipr
+         cmeNU1dQd7ry16QyoQAx0671FeGzqDRk6MwfPei+9e5Y8Gc06hNHIdNPNVgg+eajig2v
+         P+tw==
+X-Forwarded-Encrypted: i=1; AL+hErGr1eYkEHGbz4YulVDkL7z7uXEp0ieCc+/gbYWpkGa12Unkh5DjHr4g+HDBGZirfU+ndMh+kdvOrDQvjUQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/plrCg/LVusMj9xYRIxZkc139XFCwhnVyR8LvcJzhZT8lvQF9K
+	zz9rIC8Ht7QbTx46t77M0Z1QrRyoUBoJL6qc/r2XZ62UzqC2dinv2fWA974jM9pptAlASgPqQPC
+	qCgLLcZFMz7l/vHM+gypv2BYXgOXNmoh84YiSl6zePp71fa0A07NeENLzlbAcXddMNS4=
+X-Gm-Gg: AZFdTZf3EPDf4KDzt6r4SgUW+JwoAGAxQo5GdDYu7a6fsTt472Yg18scG/74ZyvKEOb
+	0hIOMbrm/j2rcBtz5cRIsA9ReCyXVTUpwg3sK74AtYAbBIPYQLkE7zX2CMK5H7PwrOzUdSq9qN1
+	H6Z2OrlvvjUtIcUCFTUNgqw6u+ErZsdBLPua+4pffrRfbfmUTF0PZFIeOJ64tggmqYirLlUFU/O
+	7pbhN1SfPWxQ7Qd3aCToIIBeYuOnnSrrzl5Vga5QGv8cqPhyMos7pl9EqJw1otEQKs0NDDBsDqh
+	loEjXyYvNRgGoHbz07+O1gOq8Jdp85p78b0GrX2utXN3I+vTOquOZ13IJWSz3zuN4t5ezUiLDwt
+	HQUgvEb54iMAL6k9PVTcx9AbXkfMsGbTvKnqxYWcxuIYuWCLigGvuaPoUoc8NHp6FSJQynA==
+X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr213751385a.2.1796825863746;
+        Wed, 09 Dec 2026 06:17:43 -0800 (PST)
+X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr213741085a.2.1796825863013;
+        Wed, 09 Dec 2026 06:17:43 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66643cb3sm753076a12.19.2026.12.09.06.17.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:17:42 -0800 (PST)
+Message-ID: <c582ba72-ba2d-42ff-b490-14307bf7ef9b@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 15:17:37 +0100
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,172 +115,115 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 14:02:02 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
+        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
+References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+ <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: QkLn5-KNhvh-0lQ3reVkBFGLdz2s1vqg
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b196308 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=G_JuVXCT-qYIM7piWUEA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX2H9+i1/8EwrB
+ YbYNxejWuN/nutpYm83fwhnQ3vGHevWmRAWqA2u2XKaeZcayEvjt98hYS1tGjQWc0HlHZ427Iq/
+ jcqF1NNOvv+why2MdYuiVXS6lxSWSnQ=
+X-Proofpoint-ORIG-GUID: QkLn5-KNhvh-0lQ3reVkBFGLdz2s1vqg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfXxCNWSBDkfER4
+ 6l+6xdNo+Hacksxxz3AJZtESIUcw7S+vtuQwYLEZC9Yltu2JyRw1ZszQxyUc29SUPG7bZS3sips
+ f8ckVDGCh55wpMY/aFNMMjazmUIueXumpNYFM0bQPwlQYB9ZUOIV+WLCGyi5maUj1Ru7pQKQaiY
+ zmf32kdEumLcll4Wk20v4gX5GCm1PEC2DqBNvcBEIkvDNrjrdwKZIe5Wugjo8O/JzdI19blgBEJ
+ l2aIZ5hHcRn3V90Sc7kJcxGTZbK6xCHLTISwZRtUo89K4O1zXu+lMuHF1hyh68LDVKQoyIaeVVK
+ G+6CUB8PD4wKbvJUwllRTFx+rWuMDQ1/HmObbfPkYOvk4ei0emXY6kklWZE7HgDhwXwir4+wKq3
+ MCmYElZnFoXor0X0z3rgAZ3KPEJoSkvlI/GFznEFJfu4yav/2KK29I7Eu22s7D7Ow0OfZ0OaFTg
+ 0j/Si+fdumG560RNkWQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
+ malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090053
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] crypto: talitos: BLOCK_ONLY exposes private export state to
-  core fallback
-- [High] crypto: talitos: small cra_reqsize breaks hmac() wrapping of
-  talitos hashes
-- [Medium] crypto: talitos: missing FINAL_NONZERO breaks block retention
-  on SEC1/SEC2
---
+On 11/30/26 2:46 PM, Stanislav Aleksandrov wrote:
+> Add the device tree for the Samsung Galaxy XR headset, which is based on
+> the Qualcomm Halliday SoC (SXR2250P).
+> 
+> Supported so far: the PMICs and their regulators, the power and volume
+> down keys, USB in high-speed peripheral mode and UFS storage.
+> 
+> The vendor firmware has separate device trees for rev22 and rev25.
+> They differ in hardware that is not described here yet: the display
+> panels, their supplies and the DMIC drive strength. So the two .dts
+> files only set the compatible for now, and the rest is in
+> halliday-samsung-xrvst2.dtsi.
+> 
+> Tested on a headset with board id 24, which gets rev22. The rev25 one
+> is not tested on hardware.
+> 
+> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+> ---
+> +++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
+> @@ -0,0 +1,12 @@
+> +// SPDX-License-Identifier: BSD-3-Clause
+> +/*
+> + * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "halliday-samsung-xrvst2.dtsi"
+> +
+> +/ {
+> +	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
 
-commit 4dc91444ff8d071ea69fe6e5987412f8bc3700fd
-Author: Paul Louvel <paul.louvel@bootlin.com>
+In case you need to resend for other reasons, 'model' is usually
+kept together with compatible in the ultimate .dts file, as a
+convention. Perhaps sticking a "(rev 22)" at the end could be
+useful, up to you
 
-crypto: talitos/hash - Use CRYPTO_AHASH_BLOCK_ONLY API
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-This commit converts the talitos ahash algorithms to
-CRYPTO_AHASH_ALG_BLOCK_ONLY, removing the driver's software partial-block
-buffering and returning tail bytes via ahash_request_complete().  It also
-tracks message_size in the request and export state for SEC1 software
-padding on zero-length descriptors.
-
-> diff --git a/drivers/crypto/talitos.c b/drivers/crypto/talitos.c
-> index e9af242c7134f..bf97ede108e27 100644
-> --- a/drivers/crypto/talitos.c
-> +++ b/drivers/crypto/talitos.c
-
-[ ... ]
-
-> @@ -2038,62 +2037,17 @@ static int ahash_process_req(struct ahash_request=
- *areq, unsigned int nbytes)
->  	bool is_sec1 =3D has_ftr_sec1(dev_get_drvdata(ctx->dev));
->  	unsigned int nbytes_to_hash;
->  	unsigned int to_hash_later;
-> -	unsigned int nsg;
-> -	int nents;
->  	struct device *dev =3D ctx->dev;
-> -	u8 *ctx_buf =3D req_ctx->buf[req_ctx->buf_idx];
->  	int ret;
-> =20
-> -	if (!req_ctx->last_request && (nbytes + req_ctx->nbuf <=3D blocksize)) {
-> -		/* Buffer up to one whole block */
-> -		nents =3D sg_nents_for_len(areq->src, nbytes);
-> -		if (nents < 0) {
-> -			dev_err(dev, "Invalid number of src SG.\n");
-> -			return nents;
-> -		}
-> -		sg_copy_to_buffer(areq->src, nents,
-> -				  ctx_buf + req_ctx->nbuf, nbytes);
-> -		req_ctx->nbuf +=3D nbytes;
-> -		return 0;
-> -	}
-> +	nbytes_to_hash =3D ALIGN_DOWN(nbytes, blocksize);
-> +	to_hash_later =3D nbytes - nbytes_to_hash;
-> =20
-> -	/* At least (blocksize + 1) bytes are available to hash */
-> -	nbytes_to_hash =3D nbytes + req_ctx->nbuf;
-> -	to_hash_later =3D nbytes_to_hash & (blocksize - 1);
-> -
-> -	if (req_ctx->last_request)
-> +	if (req_ctx->last_request) {
-> +		nbytes_to_hash =3D nbytes;
->  		to_hash_later =3D 0;
-> -	else if (to_hash_later)
-> -		/* There is a partial block. Hash the full block(s) now */
-> -		nbytes_to_hash -=3D to_hash_later;
-> -	else {
-> -		/* Keep one block buffered */
-> -		nbytes_to_hash -=3D blocksize;
-> -		to_hash_later =3D blocksize;
->  	}
-
-[Severity: Medium]
-Should the ahash templates also set CRYPTO_AHASH_ALG_FINAL_NONZERO alongside
-CRYPTO_AHASH_ALG_BLOCK_ONLY?
-
-Previously ahash_process_req() retained up to one full block across update()
-calls because commit 5e833bc4166e ("crypto: talitos - fix ahash for multiple
-of blocksize") noted that the SEC hardware needs data to hash in the final
-descriptor.  Without CRYPTO_AHASH_ALG_FINAL_NONZERO, crypto_ahash_update()
-flushes block-aligned updates immediately and leaves a 0-byte final().
-
-On older SEC2 revisions (SEC 2.0/2.1), submitting a 0-byte final descriptor
-risks hardware failures.  On both SEC1 and SEC2, block-aligned streaming
-hashes (init + update(blocksize) + final) now take two hardware submissions
-instead of one, and SEC1 hits talitos_handle_buggy_hash() on every
-block-aligned message instead of only empty ones.
-
-Setting CRYPTO_AHASH_ALG_FINAL_NONZERO keeps the last block buffered in the
-core and avoids needing message_size and padding_buf for non-empty SEC1
-messages.
-
-[ ... ]
-
-> @@ -2216,12 +2173,11 @@ static int ahash_export(struct ahash_request *are=
-q, void *out)
-> =20
->  	memcpy(export->hw_context, req_ctx->hw_context,
->  	       req_ctx->hw_context_size);
-> -	memcpy(export->buf, req_ctx->buf[req_ctx->buf_idx], req_ctx->nbuf);
->  	export->swinit =3D req_ctx->swinit;
->  	export->first_request =3D req_ctx->first_request;
->  	export->last_request =3D req_ctx->last_request;
->  	export->to_hash_later =3D req_ctx->to_hash_later;
-> -	export->nbuf =3D req_ctx->nbuf;
-> +	export->message_size =3D req_ctx->message_size;
-> =20
->  	return 0;
->  }
-
-[Severity: High]
-Does keeping the driver-private struct talitos_export_state break
-CRYPTO_AHASH_ALG_BLOCK_ONLY when the core exchanges state with the software
-fallback?
-
-When CRYPTO_AHASH_ALG_BLOCK_ONLY is set, ahash_prepare_alg() wires
-export_core/import_core to ahash_export()/ahash_import() and clears
-CRYPTO_AHASH_ALG_NO_EXPORT_CORE.  Virtual-buffer requests in
-ahash_do_req_chain() then pass raw state to crypto_ahash_fb(tfm).
-
-struct talitos_export_state is incompatible with standard core hash states,
-and ahash_export() leaves hw_context unwritten past hw_context_size for
-MD5/SHA1/SHA224/SHA256.  This corrupts digests, hashes uninitialized stack
-bytes, and can return -EOVERFLOW or corrupt req_ctx on re-import.
-
-Clearing CRYPTO_AHASH_ALG_NO_EXPORT_CORE also lets the generic hmac
-template wrap unkeyed *-talitos hashes and import generic ipad/opad states
-into talitos_export_state.  ahash_export()/ahash_import() and
-halg.statesize need to use the standard core hash state format.
-
-[ ... ]
-
-> @@ -2925,8 +2880,10 @@ static struct talitos_alg_template driver_algs[] =
-=3D {
->  				.cra_name =3D "md5",
->  				.cra_driver_name =3D "md5-talitos",
->  				.cra_blocksize =3D MD5_HMAC_BLOCK_SIZE,
-> +				.cra_reqsize =3D sizeof(struct talitos_ahash_req_ctx),
->  				.cra_flags =3D CRYPTO_ALG_ASYNC |
-> -					     CRYPTO_ALG_ALLOCATES_MEMORY,
-> +					     CRYPTO_ALG_ALLOCATES_MEMORY |
-> +					     CRYPTO_AHASH_ALG_BLOCK_ONLY,
->  			}
->  		},
-
-[Severity: High]
-Can setting .cra_reqsize to sizeof(struct talitos_ahash_req_ctx) with
-CRYPTO_AHASH_ALG_BLOCK_ONLY break generic hmac() wrapping of talitos hashes?
-
-Because CRYPTO_AHASH_ALG_NO_EXPORT_CORE is no longer set, hmac_create_ahash=
-()
-wraps unkeyed *-talitos hashes at priority 3100, shadowing both native
-hmac-*-talitos (3000) and hmac-*-lib (300).  It computes parent cra_reqsize
-from alg->cra_reqsize (233 or 297 bytes after blocksize + 1).
-
-When hmac(<alg>-talitos) is allocated, crypto_ahash_init_tfm() clamps the
-spawned child hash reqsize up to HASH_MAX_DESCSIZE (365/369 bytes).
-hmac_init_ahash_tfm() then unconditionally fails its reqsize check with
--EINVAL and leaks the spawned child transform and its module reference.
-
-With CONFIG_CRYPTO_SELFTESTS=3Dn, the broken priority-3100 instance
-permanently breaks all hmac(<alg>) allocations and leaks kernel memory on
-repeated attempts (for example via AF_ALG).  This persists even if
-talitos_export_state is converted to the standard core hash state format.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-talitos-ha=
-sh-block-only-v1-1-3c9958bc5f17@bootlin.com?part=3D1
+Konrad
