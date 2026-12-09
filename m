@@ -1,93 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782507;
-	b=oeFS9FLgjuExA2rCHsrGuR6MoaXHYeqoSigZOT71NsfUnYNJDic8/m0YNodB4anMKeMF
-	 ZkdQqjg9pruwCK26MgDCbnW7ulhNHJjWYjOPjDzrr+B0FLYyeG7xu2Hrd7edvzmqcffuu
-	 fEYQLRbVTxwx088laI3cqCqkOzlnSVZHYKbbyeQgIexq2pZaCU76jkTG8+unHQykzYUUA
-	 n6ao8NvTXj+JjlwpfsC71Jpgz4Dxa3abTE6c2fFPr2Y+mUOFoGe3yXg71OiXOQMn9YMKy
-	 JnKeuofWmJWBpe14Gs2iTzr0alhuHslCkd4hzAopG/+YenqxrVUGmLw/7VGvKvkOFxw==
+	t=1796787704;
+	b=nP3itr1WokhPzktN490YUWpJnIwRPmdA81jNryg4TF95u1+kiPvSsgwKyWPz7oCurVrE
+	 gHd6xRAq3V3lQmDhhiyl+Y8jQCxnD35JecazOQsobLCIR01g2rPewwgV7K4UX6vjdnPZd
+	 0JVGV5YugR0j9M10h0fvIfrWV3FpgYQIlFFi+8+ssQFkv9p4/5LRmWMmX1vRpOKv0j7Am
+	 TqkE4EHpVj5AIetZuYTB9jRVrejH72IHkY06ZCrMh93qNmpI6JuZ0KxyINU8IQhDdzazo
+	 NYINt+7yxnaE6+U0fDAs6y0kVR25Qg7E8rZY4hzgU+SGO1eO71lltyZD64PFAkUdrYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782507;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dEioqc/Yo7BC2cySFpW8qdKnWHOttnM8Vzq0BHNPZC4=;
-	b=pHxCKrw5+KIhRMvlS7gCKMcY6feF+jFyb8Kq3zdkClOjA9V1zIp2wcA56YUdQvcIhIiL
-	 eGYnQTd1x9U1pU1BOTkhwHM+5eH7UIY5qrJwbp6NVLoRQ8FtlSgZz1QJC/KT17+xx3w7/
-	 I4mKkSLqkZwfxrr96WFbxsZ0SigQqTTqGbPv3gJnrMb1p+KwJ79Qu7w5gX1YXwz3rY8Cf
-	 19I486fPRXxxzUGncaRsKQXorqNpDYIA6m4S+UzpJfdWtAKt8W9wlK6woZXQOg3Tu/20o
-	 yRPPVPDCJuBipUaBwR5sSVYGiIUeaXqFjmEOGpTmIwKa/qU80tkf+jYbpP+2aBhwHnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787704;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=32MAp7OK32ez7XARYZ8fSG4fUhSNVlEj+Epa0ZDJXqg=;
+	b=UonHvLTXk4nO1sy6g+C9rCCGSEsKXQyP4mAGG3RH/hKE1aYv9WgQNEBCvtPrd2aB/tKh
+	 WYuNY92e9UhPXRzP4S8+GPmOa7nPIgsm5HninIKuFYE1DJGUXR0jCjV01M//S5439ptLJ
+	 nlOX6VDiXmcQloyWrSVCGzpr88+UvPia8Sj3VGWMRRkj8lqMB/eMFHMN92pH/bZ7vzyI/
+	 YHqlefnkp4BeZcTy02/C4LWlq2nygi2mtrypguHB2phwR6IggrTlxA1KbruRPSASnzkMv
+	 coQxTazU7BlvHfSHNJbrODmeAkW+X+XvZxfiNjzyEffqFYv7NlDYnBBmY0sqB/GODsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2c3qqhv;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnOCILBG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51797606A320
-	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 02:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51797606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263AD606A31D;
+	Wed,  9 Dec 2026 03:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A2c3qqhv
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-15ea896ddc8so642315c88.0
-        for <linux-crypto@vger.kernel.org>; Tue, 08 Dec 2026 18:15:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796782506; x=1797387306; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dEioqc/Yo7BC2cySFpW8qdKnWHOttnM8Vzq0BHNPZC4=;
-        b=A2c3qqhv7YcKi2UvcaWe0drjVfu+RIt40/DcsRknmVyOWuFskYIpPr1argNA4TLPmW
-         FkEmpkw8/zuHBqkZ/hRSp2CyXvCkuU8RJU7ZZfizwO9k22hxHMPG3U3fpOAI71051585
-         zDulPGbkCXB5GWHil/T0m9F6TWt1vfOQUcd060/x0qBAEMy28/n7Nl9yKdYHAB6tbi45
-         FiYrjDOsHBJmh1H6xe+bzctxz0JfRGDsWSXgAgftAuNvcpttF1lpYf/PUzVHQY2knsvz
-         XmKo9AupNaFlzI9NowKRl8seFFQF+poemmxmIb7ip1SfgoNQAh4MWVXhZiMXd+PiUyT5
-         t07Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782506; x=1797387306;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dEioqc/Yo7BC2cySFpW8qdKnWHOttnM8Vzq0BHNPZC4=;
-        b=N+KM9ucRij4c0b8A+fDyqsuADhGQt8sY4Zdhlwh9d0ObOlLgE742vSMHf+IUefLfF9
-         iyt76+YeuJbTQTsqKN723m7NOoXIn6P+v3+QZpQHB0C+d4W9pX3H/sWyWh2yALh9mKSi
-         4olmFqgSfmHJtXig8XTzkE8bP3QjUcUxty/gdrHLXUFOBhQ6E6QiO/BjztbPcAHrtPKa
-         8GRyFv6acgOcDlJ6+ny0Kxl1ogc1pvrjJ6hGm+JNTgf8d0vp7VJSkZfxsjd5IgCpNGkH
-         zmAwWVP6/zsaEYJ+YZggGONse6PBpAGjOrE5Wpe5KXzxndLw8ovyMCwoLw1n2DwC3xLv
-         QC6w==
-X-Forwarded-Encrypted: i=1; AL+hErFLqwA11UucRriZ57GOp/zwFHR/2bPq2ALkYkt/5orrN72oQsB5rCGv8Fnpkvb5cYp+QDuX4rmFuwoOaN8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tqoKst+mRCPNTMnyICyRpUflRocS994CzTSd3LN10uCwE8lIJ
-	MNQIabwlTci4q+zq33rIMz/ooFAPzCWjYlXzWfBFoOesMECsnajZ0wfw
-X-Gm-Gg: AZFdTZf+IKtJQIRZ/ACXNB6DrKv1ylEAikWRfkD5Bgjjod+ZgG01w5jFN5Cig4fKj6J
-	aeU0ic60n7gpn2Jif+BUSZNv4xcFxdcMm13FzTEtHRo/2NX8+6/1kw8MxibXcvoJhh2atNl2U6q
-	8nBwvc0uh+Kmow9gbT5dW3K2ktq+vDONcDoprz02ghUByIJvEO16jAchcvnUC6bFQoNCPA/h5d8
-	dpX7KOW93UvbU/6SUBgcmKyUW93RU8zkNHktfiksmtUk9PRauPWW1xd3aAgPbf3hhXeq9JpWorj
-	KgbTFanoc9vh4s5BHC7IhFe42KEohkxu/PwEFFeiRN8AEjpwHZOtrWlwsL0CM8ZJEU2hYst7Z1u
-	s+F1BGKuysHqOIMUd1Rtohe4BFrrbQLt+WealVRvCInhOHgF0fO4EwpfEW0PRnRmTIYt8YVdflZ
-	ReeeB2i2AxuyClN4cSKCcwVU+zlDTdEtx6xE078cxbVpkWuNzhsa2kVuK/gDY5WPfOFX1JdL3Yk
-	TQ0VvS+B9rciCYMluUBWsegtrGD/XXu8dT8qWISmvBqtudp6a1J/al3avxox47IZ79mu4f+6+f0
-	6uNiW8+du91VaaWgq6uXpT9vxoEaC3w=
-X-Received: by 2002:a05:701b:4292:10b0:1b5:1ee6:b6a1 with SMTP id a92af1059eb24-1b5fe89e74fmr941854c88.38.1796782506244;
-        Tue, 08 Dec 2026 18:15:06 -0800 (PST)
-Received: from kernel ([45.251.35.19])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm2822976c88.11.2026.12.08.18.15.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:15:05 -0800 (PST)
-Date: Wed, 9 Dec 2026 07:45:00 +0530
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: herbert@gondor.apana.org.au, davem@davemloft.net,
-	linux-crypto@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: cryptd - fix cryptd_aead_queued() return value
-Message-ID: <axi5pAW4A8eJufja@kernel>
-References: <20261207065540.16376-1-raizudeen.kerneldev@gmail.com>
- <20261207200822.GC1010416@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnOCILBG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6391A1F0092B;
+	Wed,  9 Dec 2026 03:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796787703;
+	bh=32MAp7OK32ez7XARYZ8fSG4fUhSNVlEj+Epa0ZDJXqg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=dnOCILBGymMqc4UeXi6f2ZMeT16U9kBuWGdmk5q0Pwf/Gz1EKhiHMwL3WEgKRX04i
+	 fcdjt6eu5ETjspvZZv9ltfZgobd3jvmWFBtJmkXZNlqxDY0xPnNuNmkkx9QYbwXwts
+	 3gIckD6YYz88AplHFoDyYua1wW5/uhOdkT0pYLAjpzr+M4mtqyxXSuL9J6plkqD+ho
+	 XYuWfQdb4t+liUuAsSbP6jmV5XzDJ/4KLhxj5wkgPtY/JMveuTHD+VlPgJpUl5X/5/
+	 w/TJZml3GN4RJZCARv56tqjTle+P37J7Yi1J/P5eFOi0gnDFyO9lVSjIBSqYKTGpAu
+	 nenU0kTpuWPEA==
+Date: Tue, 8 Dec 2026 19:41:42 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Leonid Ravich <lravich@amazon.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	Christoph Hellwig <hch@infradead.org>, linux-crypto@vger.kernel.org,
+	dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	davem@davemloft.net, agk@redhat.com, snitzer@kernel.org,
+	mpatocka@redhat.com, bmarzins@redhat.com
+Subject: Re: [PATCH v6 0/6] crypto: skcipher - multi-data-unit request
+ splitting
+Message-ID: <20261209034142.GD2380@sol>
+References: <20260924075846.28203-1-lravich@amazon.com>
+ <ar9hjvFGLUKv3lEM@gondor.apana.org.au>
+ <20261004095140.24161-1-lravich@amazon.com>
+ <20261208205452.15733-1-lravich@amazon.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -99,50 +65,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207200822.GC1010416@google.com>
+In-Reply-To: <20261208205452.15733-1-lravich@amazon.com>
 
-On Mon, Dec 07, 2026 at 08:08:22PM +0000, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 12:25:40PM +0530, Mohamad Raizudeen wrote:
-> > cryptd_aead_queued() subtracts 1 from the refcount to account for the
-> > caller's reference. If the refcount is zero, this causes an underflow
-> > and the function incorrectly returns true.
-> > 
-> > Fix this by removing subtraction and checking whether the refcount is
-> > greater than 1. This make sure the function returns the correct result,
-> > even when the refcount is zero.
-> > 
-> > Fixes: 81760ea6a95a ("crypto: cryptd - Add helpers to check whether a tfm is queued")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-> > ---
-> >  crypto/cryptd.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/crypto/cryptd.c b/crypto/cryptd.c
-> > index d8dbf07ab426..fe03376916ac 100644
-> > --- a/crypto/cryptd.c
-> > +++ b/crypto/cryptd.c
-> > @@ -974,7 +974,7 @@ bool cryptd_aead_queued(struct cryptd_aead *tfm)
-> >  {
-> >  	struct cryptd_aead_ctx *ctx = crypto_aead_ctx(&tfm->base);
-> >  
-> > -	return refcount_read(&ctx->refcnt) - 1;
-> > +	return refcount_read(&ctx->refcnt) > 1;
-> >  }
-> >  EXPORT_SYMBOL_GPL(cryptd_aead_queued);
+On Tue, Dec 08, 2026 at 08:54:49PM +0000, Leonid Ravich wrote:
+> Hi Herbert,
 > 
-> This is no longer used and is being deleted:
-> https://lore.kernel.org/linux-crypto/20261203080333.145409-3-ebiggers@kernel.org/
+> Gentle ping on the question below, since v7 depends on it.
 > 
-> Also as pointed out by Sashiko, even if this were still used, this
-> didn't really fix anything.
->
-> - Eric
+> On Sun, Oct 04, 2026 at 09:51:39AM +0000, Leonid Ravich wrote:
+> > So the question for you is about scope rather than correctness: do
+> > you want the interface to be "one IV per unit, ivsize * nunits bytes
+> > at req->iv" so that it covers those modes too?  If so, v7 will do it
+> > that way, with the single-unit fallback when the allocation fails.
+> > If plain64 and essiv are enough for now, I would keep the counter
+> > form from v6.
+> 
+> If you would rather I just go ahead with the IV array, say so and I
+> will post v7 on that basis.
+> 
+> Thanks,
+> Leonid
 
-Yes, now I understood. Thanks for the pointer. Since these functions are
-being removed by your series, I am withdrawing this patch and I
-apologise for sending this patch without checking the changes in this
-file.
+It's already been made very clear to you that without an upstream user
+showing significant benefit, this patchset can go nowhere.  It doesn't
+make sense to keep sending minor revisions.
 
-Thanks,
-Mohamad Raizudeen
+And that benefit is going to be hard to come by, anyway.  Sure, this
+design could make some of the AES-XTS hardware offload drivers faster
+with dm-crypt (if it was actually implemented and tested with one, which
+it hasn't been); however, most of them will still be much slower than
+the CPU.  They are really that slow, sometimes as much as 2 orders of
+magnitude slower: see the QCE numbers previously reported on the list.
+This style of crypto acceleration is outdated and just does not work.
+
+More productive avenues for optimization would be tuning the dm-crypt
+work scheduling, e.g. via the already-supported workqueue configuration
+options.  Or implementing inline encryption hardware, which works much
+more efficiently as it goes directly on the I/O path.
+
+You should also make sure you actually turned on the CPU-accelerated
+crypto algorithms, as a lot of people still forget too...  (I've been
+gradually fixing that by turning them on by default.  But if you e.g.
+need the ARMv8 CE AES-XTS, that one hasn't been fixed quite yet; it's
+still default-off via CONFIG_CRYPTO_AES_ARM64_CE_BLK.)
+
+- Eric
