@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798314;
-	b=cfCL8KTU0XK4Rw8FGYXY04OOvvqv4qtLMNo2d/vX4jdQVKWjP6q+IamKJMfhPWYb/OIc
-	 Wey2GMBJLnsGY7lZDi4qW3BUnxq9QBdKXHYKQskj6DEaIh7QjGBNg2qN3pIJuyskUpok7
-	 SN0DzHcZBysxtJrSjv20sKucLMCVhqEmyFUXTJKtl71ogWsZSjUXVS/vj8tgTJs67Pt1y
-	 0696r5l7bR8ZfsG5A3VqzgI9M/zKPthayWmOuEZdSKlQoz7KjZUzQIWXMv7NittK102ZN
-	 zsFwtMp5iQMUZvx3VNLPHatH2cVrbZCPAGfnLRz7nli6N24FpgV8ribOci0BmwdoEsA==
+	t=1796798315;
+	b=POA3RaT5Xj5hfim97JCqcz/45lpgoVdEmcZK50mtNOdT0PdEBfjDc0ktCjzu8S0oUOe5
+	 yzn5xCtc9SZ/AqZMWXR6tqCOfotKu7kViPx1pN6tEPAKlAneN3L+YUSD8aE6FPaLagyrC
+	 Y2tTRRyUb3wrBrEejvPNoZ6SPjhwH8LFte3exhcrMowGJ1tyww5n6x36OoVfPtq6f+jBV
+	 RLvX49SuPxw774scfSHL+QlHusIMU1MGjy+Vgu5n4h8LLFc9ULzFOXuxTXdOF63+0fNmM
+	 NtuIExcsBtbu2IUjpNkLkeM3gVGd3JJpHTuiJn1jl2gaB8tAC4SOG9NawUXXOOzB4dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798315;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7dQcfHaqxdDhfRDlv5Xw5AQcBZuCHbjOAaIk2HUvKY8=;
-	b=EeQlFy9Ost/YxPj6xfG+XakGTTm5XQiR4abmJipi6WLBEKcsvU+Z8veD4+9qRtO1OFmH
-	 n90iv5cLkYXaDrew6r2oIe68ZjQWXJARcrjWbKSTxjGmxlocGvr/SY//BqXbY185J+p4o
-	 xgayE0K2piSn+KY0gzY562iOsNdkqgpl4WTyC29rmOPHCj5wdel2H/Z1vAjwZDmaCAsfD
-	 aR0wLAp1q6/Kse0IXKBeCKENf+1WBGtFITNKRw4SEdfqXvFLKJYeQNoIZTbBIUf7xMP4d
-	 +Uz77iJxmI50OITNqjAUjJqjXWU9T4RGSG4iIZ5gY0SurYS/uv87kyL9AQY5ceBUXhQ==
+	bh=pfG/Bdk5AlJF1RP0J/wfSYrC1u1ZDyiz8jUaWp2DtCM=;
+	b=yEO7ifm/RSLcb0tKq163k9AvQHJhxikzz0w/+wthVKbUMUOSNIAB6F+ULZ9p3xLSY51t
+	 RfpTAJiv0mON79dN8xlm7NdLEMelAvqRA+Zfrxm9xQQ3Sy/b2Zq+O6eHU8QzPLq2JNLfV
+	 7ESj5z4Z4CsLlgm2nKiyobPvRNcSPjaPAx4sKSrr+eyq0Al8s4QuiOs2ghIN/SaPvOwm9
+	 2gRf4Mbwz+wPukMj/Z8J0NfnwiQfKR6G6+BdW+ghlhY+EaR10MU6x9A9Qaim49OqQB453
+	 CdBp5OwTnprBvNzj9dPKLW0yhqlonv3zgsyfcFHPfZIvK5EY6e7tMiH2ywUL2GCt+pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkYCpSUq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYzzOyBy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C64606A336
-	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 06:38:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46FD606A32D
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 06:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkYCpSUq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 456801F00936;
-	Wed,  9 Dec 2026 06:38:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYzzOyBy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A481F0092B;
+	Wed,  9 Dec 2026 06:38:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798313;
-	bh=7dQcfHaqxdDhfRDlv5Xw5AQcBZuCHbjOAaIk2HUvKY8=;
+	s=k20260515; t=1796798314;
+	bh=pfG/Bdk5AlJF1RP0J/wfSYrC1u1ZDyiz8jUaWp2DtCM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YkYCpSUqt6cDzQ4qDdMW9g/mRNpFSrggKiCCMJzTIQDYWqO7c637Tb2Dof8N+fph6
-	 9TmUTvKVeITvm3CEGntVahZP9I8DfRCZh2m1XVw+go5FOkwe5iM4jwoYeR1ns7EXb4
-	 2M8rNPefk0zOE8PmHxVYX+Kb2gt20zIKVshYDW5rdCdgEfEb5mD+IXX9uSB125d/eW
-	 Xo88A/SGs73TVqXSOk12mOHBIMSpap/0TpP5rA3GuKO0gJTy5FgO/cinubS18HKBkH
-	 nfwBkSVx4y0KlC266RP9+C+r42WVr0dal6AppHoYO8rGDBg4/fgb7uE+SXSER4SyVu
-	 +PTlZgBxkXlUQ==
-Message-ID: <sashiko-outbox-258140@kernel.org>
+	b=fYzzOyByM/hahQwlr9P27ezVHxMRCcQ25x2kTjL+4reZboiYUrmIY15JVpoLTppqW
+	 70AgiNjGB+8xKuRr/HH+kEvV4iYI/8+8kiKjR301Hug84Ao6MwuqWLIQm1CYXtnxAN
+	 zk7vEchiADd+CDBMbdSH3kGaKNThIJ5qVyqX/X/firnj0/WrkFXGcUmxvkguPRENI8
+	 YgLWtqI9sC0hATx2Jj/NSWI+JtPGEqHf0uNQsBW2MbRvRX9vleQHYVtc+TT+9bC1Bd
+	 tSxZwd5/C+mWMh82KinOefrAgdSztNxaG6510OubTaTQNW9gheA49q3xLHeXkkIEHM
+	 MyNcB33OP1ENg==
+Message-ID: <sashiko-outbox-258142@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 3/8] crypto: acomp - Add trivial segmentation wrapper
+Subject: Re: [PATCH v6 5/8] mm: zswap: Store the folio's node id in the
+ zswap_entry
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261208063714.20814-4-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261208063714.20814-6-kanchanapsridhar2026@gmail.com>
 References: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
- <20261208063714.20814-4-kanchanapsridhar2026@gmail.com>
+ <20261208063714.20814-6-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -60,121 +61,138 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:38:32 +0000
+Date: Wed, 09 Dec 2026 06:38:33 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] crypto: acomp: crypto_acomp_compress() skips dst->length
-  update for virt src
-- [Medium] crypto: acomp: crypto_acomp_decompress() bypasses unit_size
-  -ENOSYS check
+- [Medium] mm: zswap: bitfield data race on entry->length and
+  entry->referenced
+- [Medium] mm: zswap: shrink_memcg() skips non-N_NORMAL_MEMORY and
+  offlined nodes
+- [Low] mm: zswap: commit message says 23 bytes instead of 23 bits
 --
 
-commit 0d2cdba6462ec07ae9bdb6955f2dac522f1ea20c
+commit 7b0325c8080789366a2ceff58d23df384df56759
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-crypto: acomp - Add trivial segmentation wrapper
+mm: zswap: Store the folio's node id in the zswap_entry
 
-This commit adds a single-segment compression wrapper in
-crypto_acomp_compress() that reports the compressed length or error via
-req->dst->length, along with __always_inline annotations on its fast-path
-helpers.
+This commit stores the folio's NUMA node id directly in struct zswap_entry,
+switches zswap_entry_cache_alloc() to node-agnostic kmem_cache_alloc(), and
+packs length and referenced into bitfields so the struct size stays unchang=
+ed.
 
-> diff --git a/crypto/acompress.c b/crypto/acompress.c
-> index c8b4b8589769e..3a2bc42b42841 100644
-> --- a/crypto/acompress.c
-> +++ b/crypto/acompress.c
+> A build time assertion checks for the zswap_entry's 'length' bitfield
+> being <=3D 23 bytes to ensure the correctness of struct zswap_entry's
+> bitfield packing.
+
+[Severity: Low]
+The static_assert() checks ZSWAP_COMPRESSED_LENGTH_BITS <=3D 23, which is 23
+bits rather than 23 bytes.
+
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index 1def7fdcd8006..d8f65a1da60b6 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
 
 [ ... ]
 
-> @@ -279,10 +287,37 @@ int crypto_acomp_compress(struct acomp_req *req)
+> @@ -207,20 +208,24 @@ static struct shrinker *zswap_shrinker;
+>   *              logic if referenced is unset. See comments in the shrink=
+er
+>   *              section for context.
+>   * pool_idx - id of the zswap_pool that the entry's data is in.
+> + * nid - NUMA node id of the original page of this zswap entry.
+>   * handle - zsmalloc allocation handle that stores the compressed page d=
+ata
+>   * objcg - the obj_cgroup that the compressed memory is charged to
+>   * lru - handle to the pool's lru used to evict pages.
+>   */
+>  struct zswap_entry {
+>  	swp_entry_t swpentry;
+> -	unsigned int length;
+> -	bool referenced;
+> +	unsigned int length:ZSWAP_COMPRESSED_LENGTH_BITS;
+> +	bool referenced:1;
+>  	u8 pool_idx;
+> +	int nid;
+>  	struct zs_handle handle;
+>  	struct obj_cgroup *objcg;
+>  	struct list_head lru;
+>  };
+
+[Severity: Medium]
+Does packing length and referenced into the same bitfield introduce a data
+race between zswap_load() and shrink_memcg_cb()?
+
+CPU0                              CPU1
+zswap_load()                      shrink_memcg_cb()
+  /* holds folio_lock */            /* holds l->lock */
+  zswap_decompress()                if (entry->referenced)
+    __zswap_decompress()              entry->referenced =3D false;
+      read entry->length  <-- data race
+
+zswap_load() reads entry->length in __zswap_decompress() while the entry is
+still on zswap_list_lru, without holding l->lock.  Concurrently,
+shrink_memcg_cb() clears entry->referenced under l->lock via a plain
+read-modify-write on the shared storage unit.
+
+This violates the bitfield synchronization rule in
+Documentation/memory-barriers.txt and triggers KCSAN data-race reports.
+Keeping referenced in a separate byte (for example, storing nid in a 16-bit
+type) avoids the race without growing struct zswap_entry.
+
+[ ... ]
+
+> @@ -1537,9 +1536,10 @@ static bool zswap_store_page(struct folio *folio, =
+long index,
 >  {
->  	struct crypto_acomp *tfm =3D crypto_acomp_reqtfm(req);
+>  	swp_entry_t page_swpentry =3D folio_swap_entry(folio, index);
+>  	struct zswap_entry *entry, *old;
+> +	int nid =3D folio_nid(folio);
 > =20
-> +	if (likely(req->unit_size && (req->unit_size =3D=3D req->slen) &&
-> +		   acomp_request_issg(req) &&
-> +		   !crypto_acomp_req_seg(tfm) && !acomp_is_async(tfm))) {
-> +		int err =3D tfm->compress(req);
-> +
-> +		req->dst->length =3D unlikely(err) ? err : req->dlen;
-> +		return err;
-> +	}
-> +
-> +	if (unlikely(req->unit_size && acomp_request_dst_isvirt(req)))
-> +		return -EINVAL;
-> +
->  	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
->  		return -EAGAIN;
-> +
-> +	if (req->unit_size && acomp_request_issg(req)) {
-> +		if (crypto_acomp_req_seg(tfm))
-> +			return tfm->compress(req);
-> +
-> +		if (unlikely(req->slen > req->unit_size))
-> +			return -ENOSYS;
-> +
-> +		return acomp_do_req_chain(req, true);
-> +	}
-> +
-> +	if (unlikely(req->unit_size && (req->slen > req->unit_size)))
-> +		return -ENOSYS;
-> +
->  	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
-> -		return crypto_acomp_reqtfm(req)->compress(req);
-> +		return tfm->compress(req);
-> +
->  	return acomp_do_req_chain(req, true);
->  }
+>  	/* allocate entry */
+> -	entry =3D zswap_entry_cache_alloc(GFP_KERNEL, folio_nid(folio));
+> +	entry =3D zswap_entry_cache_alloc(GFP_KERNEL);
+>  	if (!entry) {
+>  		zswap_reject_kmemcache_fail++;
+>  		return false;
+> @@ -1554,6 +1554,7 @@ static bool zswap_store_page(struct folio *folio, l=
+ong index,
+>  	 * to an unrelated live pool.
+>  	 */
+>  	entry->pool_idx =3D pool->idx;
+> +	entry->nid =3D nid;
 
 [Severity: Medium]
-Does this skip updating req->dst->length for a segmented request with a
-virtual source and scatterlist destination?
+Does storing folio_nid(folio) in entry->nid cause shrink_memcg() to skip
+entries from ZONE_MOVABLE-only or offlined nodes?
 
-Because only acomp_request_dst_isvirt(req) is rejected, a request with
-CRYPTO_ACOMP_REQ_SRC_VIRT and req->unit_size !=3D 0 falls through to the
-crypto_acomp_req_virt(tfm) return.  Software compressors only update
-req->dlen, leaving req->dst->length stale and hiding compression errors.
+Previously, entry_to_nid() used the GFP_KERNEL slab page's node, which was
+guaranteed to belong to N_NORMAL_MEMORY and stay online.  With this change,
+entry->nid can be a ZONE_MOVABLE-only node outside N_NORMAL_MEMORY, or a
+node that is later offlined because the slab entry no longer pins it.
 
-The req->slen > req->unit_size check above also returns -ENOSYS without
-checking crypto_acomp_req_seg(tfm).  Synchronous CRYPTO_ALG_REQ_VIRT
-transforms leave tfm->fb NULL in crypto_acomp_init_tfm(), so non-DMA
-virtual sources cannot simply be routed into acomp_do_req_chain().
+mm/zswap.c:shrink_memcg() {
+    ...
+	for_each_node_state(nid, N_NORMAL_MEMORY) {
+		unsigned long nr_to_walk =3D SWAP_CLUSTER_MAX;
 
-Rejecting acomp_request_isvirt(req) when req->unit_size is set, or
-updating req->dst->length on the crypto_acomp_req_virt(tfm) path, would
-avoid this.
+		shrunk +=3D list_lru_walk_one(&zswap_list_lru, nid, memcg,
+					    &shrink_memcg_cb, &ctl, &nr_to_walk);
+		scanned +=3D SWAP_CLUSTER_MAX - nr_to_walk;
+	}
+    ...
+}
 
-[ ... ]
+Because shrink_memcg() only walks N_NORMAL_MEMORY nodes, it scans zero
+entries on those nodes and returns -ENOENT.  When shrink_worker() hits
+MAX_RECLAIM_RETRIES, zswap_pool_reached_full stays true and denies zswap
+caching until those pages are faulted back in or freed.
 
-> @@ -293,8 +328,13 @@ int crypto_acomp_decompress(struct acomp_req *req)
-> =20
->  	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
->  		return -EAGAIN;
-> +
->  	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
-> -		return crypto_acomp_reqtfm(req)->decompress(req);
-> +		return tfm->decompress(req);
-> +
-> +	if (unlikely(req->unit_size))
-> +		return -ENOSYS;
-> +
->  	return acomp_do_req_chain(req, false);
->  }
-
-[Severity: Medium]
-Is the req->unit_size check here bypassed for all scatterlist requests
-and all CRYPTO_ALG_REQ_VIRT algorithms?
-
-Because crypto_acomp_req_virt(tfm) || acomp_request_issg(req) returns
-first, a multi-segment SG decompression request (req->dlen >
-req->unit_size) on a non-CRYPTO_ALG_REQ_SEG transform runs as a single
-stream instead of returning -ENOSYS, corrupting the output.
-
-Note that zswap_cpu_comp_prepare() sets unit_size =3D PAGE_SIZE on async
-decomp requests via zswap_acomp_req_init(), so moving this check above
-the early return would break async zswap decompression unless it also
-checks !crypto_acomp_req_seg(tfm) and req->dlen > req->unit_size.
+Iterating for_each_node(nid) in shrink_memcg(), matching list_lru's per-node
+allocation, avoids skipping those entries.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208063714.2081=
-4-1-kanchanapsridhar2026@gmail.com?part=3D3
+4-1-kanchanapsridhar2026@gmail.com?part=3D5
