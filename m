@@ -1,68 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830592;
-	b=AIBkH6my82OgrEYy3AS5xas/Xq347htvVxu26RE+VgKA06PM9iWpRgzqw3Qj2YTRJSYM
-	 q5F+n50udp0xUAcQq2P1615qmEcrIYI3f/0jZ2BK5xVJ4JwM5fFpvMhfFsl1Bs+QkJDa3
-	 0MNzGQipiczwbpDXLYdhdBNNiSeQ8lyV8ZQGl2X7rEQ6S0MhA+aOaqWuffwKsQwTmC/IF
-	 ziFwHeBHGrXH51ivY7533VU73H68jaHHnDjxjay3ihabf0AnbAcKXRtLatxFaVE+hoFS5
-	 BOjBkXp65eAXAFygjiJpUGd3wOp26IRhg+NEeLAzM/ZbscBQLDmcB+kiCLQC9y2NO1Q==
+	t=1796831145;
+	b=IFb9F783X3+lfXkvaPZrBAYZ3SUWSzkPvEddXUXz/6pEUAtnCNg/PGSNpNGvFH1yn3p5
+	 hO2pwJDE6W3CMOWGCsjkrHYSQyKgiZLUfRzRvyq8K66/E66E0jmFpidKHO5m3gc9CtMez
+	 nOxWabuCLq8DhO2COPmhf//WmyHFg1SVPKzr/2r8TKo/qm3nyTMAw7Gm7/MgKDnNpt66o
+	 tMkatPW4qZVdaOHlqkhuPYYeABfVOgclJwIoKPe41C927DRBg2BknrGV0GlnGu5Z0yIJp
+	 p24JA2owZ3CkXatvKdWrSr6QWni18k00eIggNYuTqujGWlIBFqLWZbtrO3Bdlb1PsTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830592;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6BfVICX3WcsdqmN7KQLb2UlWPQpxFF9aLrHkjU/iDRQ=;
-	b=RkMpe7Z+Q9qhiV1j8qQxdoKvP9TDNSIVTdNOHjfYFn+gJvo5zH8bYfKQ2Wy/F5uhfKoS
-	 +Ad1Lvl2tKDq749Yzry0vwgd5y5HiAV+q5oYcWVEhIScPPjoHP8+4nrg+4b5v/UfkIAA+
-	 cZhEVAeRifTAZG6LZQ4uJGldfyKxj6RcJoM8O7BQw6T368QHLJ46XcM/vhYCWbFdA69Ie
-	 BFgxv5SPkUAKhc0tNSL4HK/VxZTTvBS3Gm1rZwcTahhBKASQ/qQs96dT7YIySR0tQy0Jt
-	 aPoDU9SgTiemQ1a7dgnZnlzzHEQwIDypwN9sSnr5/s3XGpFPrFs+8no2OTsklNp4Dtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831145;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+	b=l3UH5N6vGNuxc30ZknXwNHXhmwH68JYlQc0CYDXKkf7tzDoFJULZo4UzciXqTLNV24KQ
+	 q7jeolDeZzTotM9oIUgunB0pLwDZdBhFFqka0Oi+KcZssnVUsWrQwpVh+WGZpTA1D3exj
+	 MRAJ6EYz0Otnxp7/rzWQmcpVow0jrYLAt9bKGUQBedz1P0EfLB+J3c9iMVcmjla8yfkl1
+	 PFBpkMhfvJkkrz/Si4U5T4oQrai5XKhcBX0ZBJdswj1b/wjqirDd0UN+P6+kpXpqXANyF
+	 q11u/wNRl+0w5w67SR/vs/r/ZB3Q+10DRRZKGym2olE3y8iuxbfAbCy51KGgMhfcgqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1N0cIrx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5649606A31D;
-	Wed,  9 Dec 2026 15:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AAF2606A32F
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 15:45:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AAF2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1N0cIrx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4708E1F00936;
-	Wed,  9 Dec 2026 15:36:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830592;
-	bh=6BfVICX3WcsdqmN7KQLb2UlWPQpxFF9aLrHkjU/iDRQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1N0cIrx9W4uYChi5w3bvqWzqIEM5ljDPLjqq+M123OdXcB1tj5lbWLZGi0eKfqFp
-	 gBDiTdrnrQOnYYoXDC0i3nIsSXEjl6Uj5ZMHkXQYHY2FSO8vBjhggHC0EXNZ+9qiv/
-	 GGi0l7OjaJayIr8oOKeC/ogoaNLauA4C3sJmX3nzlPuGIoq35A/vWuYExSzmP/ZHXQ
-	 4DaBSoe/j5EfM99uPSb51yGi+1H8z1dpkDgHsHN1XxtN9ekkcfRhT5rppW9haEspdP
-	 St1JnXmrbGzdgyGvukgVLdHMYa1+n4oLQxAFZX6Xqc3OW+XYbXw/y5jlpEUUMlzBH4
-	 twYzYHJjEanEQ==
-Message-ID: <sashiko-outbox-259063@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 10/11] crypto: qce - Add BAM DMA support for crypto
- register I/O
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Vinod
- Koul" <vkoul@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Thara
- Gopinath" <thara.gopinath@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Udit Tiwari" <quic_utiwari@quicinc.com>, "Md
- Sadre Alam" <mdalam@qti.qualcomm.com>, "Dmitry Baryshkov" <lumag@kernel.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Stephan Gerhold" <stephan.gerhold@linaro.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Mukesh Kumar Savaliya" <mukesh.savaliya@oss.qualcomm.com>, "Kuldeep
- Singh" <kuldeep.singh@oss.qualcomm.com>, "Konrad Dybcio" <konradybcio@kernel.org>, "Peter
- Ujfalusi" <peter.ujfalusi@gmail.com>, "Michal Simek" <michal.simek@amd.com>, "Frank
- Li" <Frank.Li@kernel.org>, "Andy Gross" <agross@codeaurora.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Vignesh Raghavendra" <vigneshr@ti.com>
-Cc: dmaengine@vger.kernel.org, linux-crypto@vger.kernel.org, brgl@kernel.org, "Bartosz
- Golaszewski" <bartosz.golaszewski@linaro.org>
-In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-10-06fa78ed43f7@oss.qualcomm.com>
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
- <20261209-qcom-qce-cmd-descr-v25-10-06fa78ed43f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASjbp3088203
+	for <linux-crypto@vger.kernel.org>; Wed, 9 Dec 2026 15:45:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=sxTGXALZJ7JENmVnMdzvft1K
+	sGl7ybtEKAf6b74A10o=; b=XymdgO54A2+aPhbf6f90dxTk4IREm5Rs+uEjKdBV
+	uUDgyzx+FBjcQ/ReTCIu1JutkB6onyiYTvJgUf0rfQyMZ82t3q9MUfSz8C/2fcOF
+	8b52XlamnutyPWFuPDFLUDjlIoj+jduKz9hE44RqflW2pFOUdJTEsoYupoPdfcpY
+	hlQqft0S68MsXO/NB/lt3fj4dJ1Km97Umb0H20oOfOHPbOujbWL8pPMhipO756s+
+	LaoO326TgrDGuk1KSGYw4WEpmR4KvA7698tzLW4AQvYWlfBtpHYITUujYAkdUnPN
+	Ymv80L6Qh5KPRg+z6hUowHVoyQmsEDfQlbefPlhDbua8Eg==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173te0e-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 15:45:43 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-53661e036a2so19321341cf.1
+        for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 07:45:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796831143; x=1797435943; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+        b=MT38cNjdvT6hSISAwCcRv6knB3zfd3zh6OzQ8e2dbZSGPMhFwMuxPE6Q9s7xiiBDyT
+         2yclPeoPArM/6V4HdgbdocHfSuKwvfDhcw2tVU5HO8gXr3N2w+Gl0JfRTstYoVJZqvg0
+         qr4P5LnPGst570oSm/lcrMKI7YKoLhC0jXVLYy7AWHH8jnDU9jbVV8pxweybIyOXZ1jS
+         lSQud1xCM1yHayw7HSr5wT4DY85atMfx2Tpsqqskp/tMGwquuuQVhzxgxThDJQcaDBr2
+         qaZ+A65LbG1gBOjoYbqOvTqkJSBhsw+LPIePWREix6KX52eukdzMMG/jdSFEZeDnGLc3
+         mfpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796831143; x=1797435943;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+        b=FOooXszPGcclci0DBnF+9lQIaV+5PPOQxWXhOuT0FRry/I3cYLLstFLJFoq+GNZUzw
+         q3Ub4IHseFj+Y1K6fHxvXumMn7B+Xlctzeix7mj3MgkHLqoeVVlmaqPO7baxYVbbj1OE
+         9UL5VQw89ZFMaODM0IU4p43TI65/565/qbKI1TwIYJbbvIqhU05qjShRGqPThnDBtV2H
+         UdKbEijy+z0s3wK21dyXX1uKXnndmXOk+8Tui0RRnUpwc4tymTt4Y6OPp+ywSusZm1oj
+         3/koo1cRAoYcueBZJPYr4UlUTjlL33g+6YuD4UowQ06MLQh28EmEhnH0UQRduNaPBw5X
+         DZrQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYtUfZXsjPKKKy+OQOQb5KEwY0yE40aNbYbdZlSiK9nc+1gkY9vMl52vlqxHhlPZ5PW03yR5JwZUgNNdU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5pPYRjMCh67mifhduJmqiDsdWmMOXKz5oxn2+TAtVWmPigwDw
+	F6QtHbT/2mcS6D3+Kn5Ie04HktbXCJoIw1GU3hgBgmOCYNtHq+VjtxpSe9zWc8smJs/xuiiHx9Q
+	4cnZy6TMKOojsrEBxC2LeuLncU86PGNoA0oIWmi2T5ydiDq6j9/H4QHGD/DoG+SkWwNU=
+X-Gm-Gg: AZFdTZfHrjlgoUvGRB4/CAVigetqtu9FrU70D4BjpyCA5GoVtsHYjW7ZGye+zCA30u+
+	F0x3yzQY8azN2c3DbRUj/yb0QeqtBAKb3h6Qg4wds2B1nTQMbUNC/tXMkcXZIVeVn9z/WW2boyW
+	F52b55j5yXSrbNckJ9YpQeD5R4QouGk+3Av3TnmTM5+rbc7i8gx0qBqOCo8W9tmY7x5qWRvu03g
+	cI8NS803Tad9VSJdozm+LwnWFENbc525rJjxuX8xujalGCAR3u2Z6uzJM/mVL9RNeK81Qx4krlg
+	jI9ydERirxj2ClvLXB1o7BLUIgnNmYu3wQNSfZO1Uyq1F1L7lgWWW8cktb5+tZZexRBpkPkAXN5
+	bN6m7wHjPB25l/vA+Cuvw5/kh3OUYqhTvIbZ+N1xgvc9j3kVbyTIconSqRvsuL9ZH5o2Z
+X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41900171cf.46.1796831142480;
+        Wed, 09 Dec 2026 07:45:42 -0800 (PST)
+X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41899291cf.46.1796831141874;
+        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
+Received: from mai.linaro.org ([2a05:6e02:1041:c10:2e9d:5648:516b:2d75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed0bfd8sm51769655e9.0.2026.12.09.07.45.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
+Date: Wed, 9 Dec 2026 16:45:38 +0100
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-scsi@vger.kernel.org, linux-crypto@vger.kernel.org,
+        linux-pm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 07/12] dt-bindings: thermal: qcom-tsens: Document the
+ Halliday Temperature Sensor
+Message-ID: <axl3oiFRf6zPAylk@mai.linaro.org>
+References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+ <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -72,124 +152,43 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:36:30 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
+X-Proofpoint-GUID: t7Pnz3Vh9a91IACf8jUe6dQSz1GoO4If
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b1977a7 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=pGLkceISAAAA:8 a=FpJZ3zaJYtZe58H0xY4A:9 a=CjuIK1q_8ugA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX6bwMZsbLx7eN
+ VuWzAfiiwys3+TcV5mXGJsItquqkmlETIJjdpTNlOG82soNDGHQ2Rkjn/FFMd7xwtkaDQapjGh3
+ NeBROKwhParzE3fBo9tYa7/H0BGhJWo=
+X-Proofpoint-ORIG-GUID: t7Pnz3Vh9a91IACf8jUe6dQSz1GoO4If
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX0NqKK5OT25lo
+ cJ+C/oIIIqF1NG1IB5UDUFHg6YEVr5v1mK7D2GncH2Qiiyjasx5IfZUVXs7RJhY3O9A1Z0Dl8Kx
+ JY8RqEjSh2XokBlhBL8o5QotldpRID+DQR5twAPQKpbcJnrexSomSgxCOeiLgaN2jNWi9oVR8fr
+ PQDtVIuy5RHvapqqfSjzgFVEJSrgghSLdNX7SLDwAHgt6MMu6zk1jELq65nYkpOuYV1K4rSKx8n
+ 2copFW3AoGNxcIAzxzZ0IQ6lsJTjV2+sMhxjtZE77TNFWAMXxDL6FTXltYDaB1cQE6oSuZhHY6u
+ g3/jYrVyAFd2aqA+y24Rncq5gnn2WbVj+940Ro74hH90xWsPnrel3ZN0WwJd2CNLBkQmWsXQ/Rt
+ yuQ2RzppG5VWQi3ilsFFY4CcSwIPS5v+Dsi4oRjjHT3nObwQ5oQ9PSimjGMFIgfPU/wNyGdQ8K9
+ Xdnt70lW4sfBwhnCt6w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
+ malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090058
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] crypto: qce: per-register SG fragmentation in
-  qce_prep_dma_cmd_desc()
-- [Medium] crypto: qce: DMA unmap leak and unsafe teardown of bam_txn in
-  qce_quiesce()
---
+On Mon, Nov 30, 2026 at 01:46:21PM +0000, Stanislav Aleksandrov wrote:
+> Document the Temperature Sensor (TSENS) on the Qualcomm Halliday SoC.
+> 
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+> ---
 
-commit 47d9c49efa24894340e0e9ab0d481144717b0403
-Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-
-crypto: qce - Add BAM DMA support for crypto register I/O
-
-This commit switches QCE register writes from direct MMIO writes to BAM
-DMA command descriptors, adjusting the request submission order in the
-algorithm handlers accordingly.
-
-> diff --git a/drivers/crypto/qce/dma.c b/drivers/crypto/qce/dma.c
-> index e424986f6040f..f6a8584eaeffc 100644
-> --- a/drivers/crypto/qce/dma.c
-> +++ b/drivers/crypto/qce/dma.c
-
-[ ... ]
-
-> +static void qce_prep_dma_cmd_desc(struct qce_device *qce, struct qce_dma=
-_data *dma,
-> +				  unsigned int addr, u32 val)
-> +{
-> +	struct qce_bam_transaction *bam_txn =3D dma->bam_txn;
-> +	struct bam_cmd_element *bam_ce_buf;
-> +	int bam_ce_size, cnt, idx;
-> +
-> +	idx =3D bam_txn->bam_ce_idx;
-> +	bam_ce_buf =3D &bam_txn->bam_ce[idx];
-> +	bam_prep_ce(bam_ce_buf, addr, BAM_WRITE_COMMAND, val);
-> +
-> +	bam_ce_buf =3D &bam_txn->bam_ce[bam_txn->pre_bam_ce_idx];
-> +	bam_txn->bam_ce_idx++;
-> +	bam_ce_size =3D (bam_txn->bam_ce_idx - bam_txn->pre_bam_ce_idx) * sizeo=
-f(*bam_ce_buf);
-> +
-> +	cnt =3D bam_txn->wr_sgl_cnt;
-> +
-> +	sg_set_buf(&bam_txn->wr_sgl[cnt], bam_ce_buf, bam_ce_size);
-> +
-> +	++bam_txn->wr_sgl_cnt;
-> +	bam_txn->pre_bam_ce_idx =3D bam_txn->bam_ce_idx;
-> +}
-
-[Severity: High]
-As reported by Eric Biggers on v24 [1], why does qce_prep_dma_cmd_desc()
-emit a separate 16-byte scatterlist entry in bam_txn->wr_sgl[] for every
-register write when the bam_cmd_element entries are already contiguous in
-bam_txn->bam_ce[]?
-
-On every crypto request (up to 83 writes for AEAD), iommu_dma_map_sg()
-aligns each 16-byte entry to a full PAGE_SIZE IOVA granule without
-coalescing, and bam_prep_slave_sg() queues a separate bam_desc_hw per
-entry.  Each completion then unmaps and TLB-invalidates all those pages.
-
-Since bam_txn->bam_ce is allocated once at probe in devm_qce_dma_request(),
-a single contiguous command descriptor over a persistently mapped or
-coherent buffer would avoid the per-request mapping overhead altogether.
-
-This also leaves unused scaffolding: struct qce_desc_info (allocated
-separately with devm_kzalloc(), with dir unused and dma_desc write-only),
-pre_bam_ce_idx, and the unused qce parameter of qce_prep_dma_cmd_desc().
-
-[ ... ]
-
->  int qce_dma_terminate_all(struct qce_dma_data *dma)
->  {
-> -	int ret;
-> +	struct qce_device *qce =3D container_of(dma, struct qce_device, dma);
-> +	struct qce_bam_transaction *bam_txn =3D dma->bam_txn;
-> +	int ret, ret_tx;
-> =20
->  	ret =3D dmaengine_terminate_all(dma->rxchan);
-> -	return ret ?: dmaengine_terminate_all(dma->txchan);
-> +	ret_tx =3D dmaengine_terminate_all(dma->txchan);
-> +
-> +	dma_unmap_sg(qce->dma_dev, bam_txn->wr_sgl, bam_txn->wr_sgl_cnt, DMA_TO=
-_DEVICE);
-> +
-> +	return ret ?: ret_tx;
->  }
-
-[Severity: Medium]
-Can detaching the auxiliary device while a request is in flight leak the
-bam_txn->wr_sgl DMA mapping and free DMA-mapped memory?
-
-qce_submit_cmd_desc() maps bam_txn->wr_sgl onto the persistent parent
-device qce->dma_dev, and only qce_dma_terminate_all() unmaps it.  On
-detach, qce_quiesce() terminates both channels directly, so the completion
-callback never runs and devres frees dma->bam_txn while still mapped.
-
-In addition, drivers/dma/qcom/bam_dma.c does not implement
-device_synchronize, so dmaengine_terminate_sync() in qce_quiesce() does not
-wait for an already-running completion callback:
-
-CPU0 (detach)                     CPU1 (vchan_complete)
-qce_quiesce()
-  dmaengine_terminate_sync(...)
-  /* no bam_dma synchronize */
-                                  qce_skcipher_done()
-                                    qce_dma_terminate_all()
-devres_release_all()
-  kfree(dma->bam_txn)
-                                      bam_txn->wr_sgl  <-- use-after-free
-
-qce_dma_terminate_all() also calls dma_unmap_sg() unconditionally without
-tracking whether wr_sgl is mapped or clearing wr_sgl_cnt, which risks a
-double or invalid unmap if called while idle.
-
-[1] https://lore.kernel.org/r/20260723172728.GA93534@quark
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-qce-c=
-md-descr-v25-0-06fa78ed43f7@oss.qualcomm.com?part=3D10
+Applied, thanks
