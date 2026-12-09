@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850086;
-	b=pTvLPI49KTkCEYePA1+AJtbHrkXvdtdVJJxFhajEW+G2Hrdd1I1gLa5OlnCpKJkt7F1D
-	 7rxTEHYrBPKyukJzTw2v9eTtE+2MUIe9H5XY+VSqxgZc+n5WhX81XLeoCXKq+YhH3cRIL
-	 PZICIYtUzKm1RMc5rlWmDJbfC7hxLLUOEyhU86aI0Xkg6MmAZn9IxU8Bsz0uZ1rNnjv6P
-	 eOT7I2Cv4B/gAEyIeZct7DgoNBUaVAjBpm84obboqTlZzanwVp/rKwkJZqcPYcnh9sW0E
-	 mKKVf82j3UXxjRjDX7yN6uzd/wXuulQMvimeSFRmtDfzJFL3brjN3MsxM+r2aI9JxdA==
+	t=1796854033;
+	b=xLPiZlCAEv2icuS6tDnxSA1ICVsn4P1YJLpPR9h8xKWntMtRaenUfJ5fTGdF9wb8SrxX
+	 3lUgb/SHCfSGEYZqDpwtwktWx9SWFkTUvluS38POKz+76JR0IcoCOY817UZYVeIhIkg1U
+	 tJsgmaPo+2js8kWHQAx71MDFwJ6Us1TWKcbrWS6soMXTIoviivzcsp+zI3CWPYa0o0nDU
+	 8jqWvHeT626E+mkxsY2NzwRgmsm2cTyMEaECcTnwdXZn8sqMbg3la22oKcbqHeuwevF9d
+	 IX/dqFe7lRI5Zaor2gkqHG6r6Aun+ye8nRVxl1fykVykfh6x/qZBYMP6ca5oxJCTgPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850086;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bj2F3mttr44h58fze4iJTQnlfelrYhNsWB5TIniZxJ0=;
-	b=nzvb3jDRU/hJiWtUvBwm0tMoSYm4luPqBHnp3hxDtkslF+aDPaaKwFw7y5fJ43J33msi
-	 AP93sRiRpoU+fheEjnUqpqurlK8Z5nUX4ABq0feKhrpI3EbMVq5SNbxdiRCzWK5j1siMg
-	 unBSuP53x+r9MtUUdNbQiFlLOeptmgtqohsuAJxntFgO2Y2qnaIyrz1McbFW13BqCITHP
-	 QgqGvN6ojxf+9Qfu/ShbBlpHSHy9YIca8v5NKQfGlEb71BTL6td1uaIlpUx/Fh7H8Fpye
-	 Q/fg1I0UwuVyumuPAOyn3yy/ko+crCXPiY92aAINb/3VJe5If0kEei1Ivmp+aCo/v4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Content-Type:Content-Transfer-Encoding:MIME-Version:From:To:
+	 Cc:Subject:In-reply-to:References:Date:Message-id:Reply-To;
+	bh=wtRvugnLTkuZ4IOzc0bZFbsFkLIjgZhAHmwnZC6N8Zw=;
+	b=LvHCxxdw9eRf95xgKa2Qg4CWfLxXP/D9MZL0ztcm8ihXh9xBe6UsXqwoyWQutXCP1/iL
+	 3PhgRi7qWagPtP4yqLMkjikrD9oqF2OiMDkyXXFrB2o7m2A0wTm/JkcM24IISTQWzP7Nt
+	 CJfkL1dEVPzfJDlalkLKa2kGr/9hH6CCsip3VVoJserjx48b3bFrUUOqawQJIa65G6LPy
+	 IqgiZ32QMF3s1ef9Y2OUb5WKm6dLK371BNsZCjm7HpgHmNV42rne9LkqSuV4cr7BJKnpb
+	 egmnpmtwQN7vUyOd9+Jus8NQYPuMyA+FTZgv7sQm7fayy4wJBWKlIHasyd5nqCxByCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fiVS/Pnq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ownmail.net;
+	spf=pass smtp.mailfrom=ownmail.net;
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=OiGruaax;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fkX4WghY;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDC3606A323;
-	Wed,  9 Dec 2026 21:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A23E2606A325
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 22:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A23E2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiVS/Pnq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14391F0092B;
-	Wed,  9 Dec 2026 21:01:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850086;
-	bh=bj2F3mttr44h58fze4iJTQnlfelrYhNsWB5TIniZxJ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fiVS/PnqxaGxxibp8is1kPlMEv5Rr1CSzpardnp/pYjtyhufwmYPxs6l2B1eQLR7G
-	 d816bVlPKuMHJyRl/ixGz+Jrbds4q6fwHJxlJV7KXQo0m1XHio+P38MxdY00Xybf/y
-	 K85lUhJQYmh6j5she5axvsfr28bpEETSVqPNybBHNEGiYfwMdzmXIxugNTS3U0q1h7
-	 B51Z6muZcBxitRAmV5cHZK9NzEVIjbFsW7t21xOnkuP1YnUzBDlXxI2uPGr11PbHRo
-	 vRw/HRIoNS+/qjVZ3U8dzoeShZRpnv0g7L87g3znni4r/Phl4+03jiwd68Y2r4qVH9
-	 NYMKpSW6bOAZA==
-Message-ID: <sashiko-outbox-259680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 8/8] crypto: qce: Bound skcipher input DMA to
- cryptlen
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wenjia Zhang" <wenjia.zhang@oss.qualcomm.com>, "Bartosz Golaszewski" <brgl@kernel.org>, "Herbert
- Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, "Vinod Koul" <vkoul@kernel.org>, "Frank
- Li" <Frank.Li@kernel.org>, "Stanimir Varbanov" <svarbanov@mm-sol.com>, "Thara
- Gopinath" <thara.gopinath@linaro.org>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org
-In-Reply-To: <20261210-codex-qce-dma-bounds-upstream-20261201-v2-8-0031e63a95bc@oss.qualcomm.com>
-References: <20261210-codex-qce-dma-bounds-upstream-20261201-v2-0-0031e63a95bc@oss.qualcomm.com>
- <20261210-codex-qce-dma-bounds-upstream-20261201-v2-8-0031e63a95bc@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=OiGruaax;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fkX4WghY
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id AEEDE1381B99
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 17:07:10 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Wed, 09 Dec 2026 17:07:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to; s=fm1; t=
+	1796854030; x=1796861230; bh=wtRvugnLTkuZ4IOzc0bZFbsFkLIjgZhAHmw
+	nZC6N8Zw=; b=OiGruaaxugDI4oRZ1+XDe+30Ktp6qjU3iEPHH6B+bKsq+BcgUEQ
+	GIhXTrqEqzyS+fa93DwYluArYbeyPccAv7zH7afTNZJ/AkJyR1gsAVJ0rYNda7Qe
+	SwKCalk7KWj7Ibfr9jVUu9QuDO6LqF5AwJ/Od0yuwb1APDxg78IXShhjWmR2TZZJ
+	AK93nCI51Qq7vZdjO1uFcUBm7BLVnPfFuik3eBdFx+reMTSvOPrSbyTf8jL2O9JE
+	Su5/2sCsnAXobXXwl5NxBXFuJeyd6S3M3Bcmopq/kxrx6Sor70meuPu02546/gKU
+	wZYVBZCEu+T68OqhfDQ7CvFdiSd6Egl4jbw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796854030; x=
+	1796861230; bh=wtRvugnLTkuZ4IOzc0bZFbsFkLIjgZhAHmwnZC6N8Zw=; b=f
+	kX4WghY9OOAl3tLCYgrxq/Ln5G1tk4SYXNVMaZIOEqe0lG6YDhni2hkEwVchLhnD
+	JEfvmAbJJsM8WtLyr1BuJCOJGYz3MmNnyWjUNr4YQv1smIyl6UA0FTliLgqDiVkB
+	EmX10suUFgyMUPj9USCCaxOiBHkVpZGkscmupV5sUNLMdJvxdmYkw54ogxhv1ZFG
+	Sao8lL+izVHNb5uILIe3i5zVSVkEQIuVN0eUuZNl9103gSvCyK7aTUtbE6Zvy4hx
+	DS6KYDkAVOiBWVxM45IoEDF3ipW5DEEI8sd1UxjnYFDYyA1KVE6D9GhQOM5OcgLN
+	ai15PtQNxh0g1X2PlFAwQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ownmail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796854030; d=ownmail.net;
+	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
+	rt=PGxpbnV4LWNyeXB0b0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:RMmbsT8GATB824Gabdii3qwx4Doi8ltXUmSNTOr3LbgVuUT
+	H8JNicyTix10GYN938fGp1NNq7lLGcRyOO5kePYVxI2oCP44d2N8yn6TIsLDwgXW
+	zpp70nUA3C1tctGiZpXSUIgQIZta/UC3xTWx8jnYV8KNlVPnKXjyFGW38NnhTuI6
+	EB3g4G4ls2RNcxKzIbGYpfBkkFFU+iNAZoD7Nqt72gYXBMq4tKmLan3QT9/mVzuW
+	qWWXW0R3piZ1Xkikedd1O6dVr6jv5+WnG5+cnXRIqCvjfmTsqTcQC4Q8pQVSEI4S
+	otno6YhE/FMlFdvTHqUof9yvja5r0cP6lVQ43bw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,reply-to,
+	subject,to;
+Message-Instance: m=1; h=sha256:nEXp1Eie8+0EyIj9iKbFIbyNdLdoGt680cZOhRU4+0Q=:sfsv7Nrg/qlN+20RXvMkQ1xEf26PvBNgS+UFTUWQOQg=;
+X-ME-Sender: <xms:DNEZaxnsBSwHT3ZZvRCXsvKOxDOLNwG9nHoOj-mtJT8cuShkJaOdJg>
+    <xme:DNEZawXiccw08xe9oSx4ruu5lkCkwV1KxH-QMNGPXtIWyzBqAQBF7e_jWGdRJIfnr
+    YLjBF75ES0XM_6oBuLO7M9OjXKJzhze_CBvOO5tV7blcVt9hs8>
+X-ME-Received: <xmr:DNEZawJhO9Zvr6JiNV7q9wyA8Yx6vaTfViEzgS_uV5C2BokLhtkwFL0W0qVppg1bfc7PLoBUIQsJUnfmiGtmx570oDTrYJE>
+X-ME-Proxy-Cause: dmFkZTFMMN55Cx6RQJnCIqEUyDGqSHZb5C8rtQcBMhopXg3f8hoeXV/W+O8KMhmuIuu2jE
+    krS1FCpGn/k2qX+hTmj++mKatQPBEnVfIXSDEeqYvL4PENUvG3z13dutgsqFu+NVW7De4i
+    ZzyFuwCWlDbG5efCAci1Nxk6PyhEyqiQ5MwoyyJIEWxzpwKAUa1atYrF6p4s7ReBkCsduL
+    5tw1FHCKHo89dSubnGBj+v8k7CeaghGhKaI2BjoAaxQoDPKrHhQRnVTVxneaHD/fCqlKWh
+    Ie8G21txsk2lMb7RaChiMJ3SXcpevP4ox0L7icOFuuFCKAf/ECgmXSQdt0uU3Dlq89fgJZ
+    /ionjcllz+LnN+QFJ7CWkUADhVjStG2hz1nupGp7nT3EZDZuUmpWz8EsL88LOVx7gqqt+Q
+    pHMlsCnT3YMko8Z0xNbnKqToy5rlz7J1axxMjqW6zqVAJdJ2MwwCuYwNmjfd1Cq2F9akiD
+    FaN4vzFqUG3t3D1fMkFVnsXr91Izi61o9g7miy1H2IHd+zfxscGBLXoE9++ufrvvcWgIhA
+    HjWwytA8yOPZDISEkQORuIa3nJaMCzPg8bAVaybZx6cmz5bghYN+Quqmc7t3jI4zXMRXM+
+    ggjwvr1fT3wt1Mjs1JMvAz4Soeb0bQ/scWcfWJHYNaI6JDPbgq7HCIbVcm3w
+X-ME-Proxy: <xmx:DNEZa0a2QoiOJb_p_WE_TiyU92P9y35WAkhDusHc_7MqD4Zz66Ib1A>
+    <xmx:DNEZa0RzA7PqpfXJZq9NDGpoqRJZaw3Wz87VN5sRRZzjMy112QKESQ>
+    <xmx:DNEZa8g84-Syo5_GqWMu6qpRWC9WqntWFC0K5V9JM9ZGKB9g-oKIWA>
+    <xmx:DNEZawthXyKIGH2gvV_7jl8kvl3xu1XTLxmstev95SR9heKqgkMLsQ>
+    <xmx:DtEZa3HvOBvOl96-Hx485igAMMInmtLxaXu5HMhh475Ce_tNsYfwA0d6>
+Feedback-ID: i9d664b8f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 17:07:02 -0500 (EST)
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -64,70 +118,153 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:01:25 +0000
+From: NeilBrown <neilb@ownmail.net>
+To: "Herbert Xu" <herbert@gondor.apana.org.au>
+Cc: mt4022@columbia.edu, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Mykyta Yatsenko" <yatsenko@meta.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Shuah Khan" <shuah@kernel.org>,
+ "Thomas Graf" <tgraf@suug.ch>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+ linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, tz2294@columbia.edu
+Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
+ lookups with IRQs disabled
+In-reply-to: <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+  <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
+  <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+Date: Thu, 10 Dec 2026 09:06:58 +1100
+Message-id: <179685401843.34864.9496388987957559388@noble.neil.brown.name>
+Reply-To: NeilBrown <neil@brown.name>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: qce: uninitialized src_tbl.orig_nents passed to
-  sg_free_table()
---
+On Wed, 09 Dec 2026, Herbert Xu wrote:
+> On Sun, Nov 22, 2026 at 07:25:13PM -0500, Mani Tofigh via B4 Relay wrote:
+> > From: Mani Tofigh <mt4022@columbia.edu>
+> >=20
+> > The rehash links the last entry of a chain into the future table and
+> > then unlinks it from the old chain.  A lookup that walks the old chain in
+> > between ends in the new chain and retries.  A caller with IRQs disabled
+> > can run inside that window on its own CPU, e.g., in NMI or in a kprobe,
+> > and then the rehash never moves on and the retry never ends.
+> >=20
+> > Don't retry for trylock_irqsoff callers with IRQs disabled.  The lookup
+> > moves on to the future table, which has the moved entry and all entries
+> > moved before it.  The rehash now stores entry->next with
+> > rcu_assign_pointer(), so a lookup that walks into the new chain also
+> > sees those earlier moves.
+> >=20
+> > Suggested-by: Mykyta Yatsenko <yatsenko@meta.com>
+> > Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+> > ---
+> >  include/linux/rhashtable.h | 11 ++++++++++-
+> >  lib/rhashtable.c           |  6 +++++-
+> >  2 files changed, 15 insertions(+), 2 deletions(-)
+> >=20
+> > diff --git a/include/linux/rhashtable.h b/include/linux/rhashtable.h
+> > index e5f5b9385cc3..746d62978215 100644
+> > --- a/include/linux/rhashtable.h
+> > +++ b/include/linux/rhashtable.h
+> > @@ -638,6 +638,15 @@ static __always_inline int rhashtable_compare(struct=
+ rhashtable_compare_arg *arg
+> >  		      params.key_len ? : ht->p.key_len);
+> >  }
+> > =20
+> > +/*
+> > + * A caller with irqs disabled may have interrupted the rehash on this c=
+pu, so
+> > + * its retry would never end. It finds the moved entries in the future t=
+able.
+> > + */
+> > +static __always_inline bool rht_lookup_retry(const struct rhashtable_par=
+ams params)
+> > +{
+> > +	return !params.trylock_irqsoff || !irqs_disabled();
+> > +}
+> > +
+> >  /* Internal function, do not use. */
+> >  static __always_inline struct rhash_head *__rhashtable_lookup(
+> >  	struct rhashtable *ht, const void *key,
+> > @@ -670,7 +679,7 @@ static __always_inline struct rhash_head *__rhashtabl=
+e_lookup(
+> >  		/* An object might have been moved to a different hash chain,
+> >  		 * while we walk along it - better check and retry.
+> >  		 */
+> > -	} while (he !=3D RHT_NULLS_MARKER(bkt));
+> > +	} while (he !=3D RHT_NULLS_MARKER(bkt) && rht_lookup_retry(params));
+> > =20
+> >  	/* Ensure we see any new tables. */
+> >  	smp_rmb();
+>=20
+> This appears to be unsafe.  The reason for the retry is when an
+> entry is removed from one rhashtable and re-inserted into a
+> completely different rhashtable.  It is not due to rehashing,
+> which is already handled by the future_tbl lookup.
 
-commit aa196e57a40a460c5b5e98cddb1fae3062e4fe4c
-Author: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+When an entry is removed from one table to another, it is fully removed
+then fully added, so a retry will not see the same entry.
+Bit when an entry is rehashed to a new bucket in the same rhashtable,
+it is added then removed, so a retry can see it twice, which is not
+good.
 
-crypto: qce: Bound skcipher input DMA to cryptlen
+It would be good if we could detect which had happened.
+Currently the NULLS marker references the bucket.  I don't think it
+needs that fine granularity as moving between buckets is not supported -
+only between rhashtables.  So we could change the NULLS marker to refer
+to the rhashtable itself.
+Then if walking a chain followed a rehash to a different bucket, no
+retry would be attempted, and none needed.
+But if walking a chain followed a movement between rhashtables, a retry
+would be attempted, and is always safe.
 
-This commit bounds skcipher input DMA to cryptlen by building a separate
-source SG table for out-of-place requests and a mapped prefix view for
-in-place requests.  It also validates the mapped input length and terminates
-DMA before unmapping on submission failure.
+Unless... what is an entry was moved from one rhashtable to another, and
+then back?  That could avoid a retry that would be needed.  But I think
+that can already cause problems, so it isn't a new issue.  Maybe we
+could document that that moving out of an rhashtable and back in is not
+supported, it at least not in the one grace period.
 
-Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
+>=20
+> The change to RCU_INIT_POINTER on the other hand looks like a bug
+> fix to the commit 46c749eac979c0bf280f760971367e9babe4d05f.  Perhaps
+> it should be split out into a separate patch.
 
-> diff --git a/drivers/crypto/qce/skcipher.c b/drivers/crypto/qce/skcipher.c
-> index aecfa2021b384..d60fb941cc69d 100644
-> --- a/drivers/crypto/qce/skcipher.c
-> +++ b/drivers/crypto/qce/skcipher.c
+I can't see the need for a barrier here.  But I might be blind.
 
-[ ... ]
+rcu_assign_pointer() is about making sure that changes to the object
+being assigned are visible to a subsequent rcu_dereference().  But no
+changes have been made to that object since the ->next pointer was
+updated from a NULLS pointer to the head of a new chain.
+So if a chain walker doesn't see those updates, it just sees the NULLS
+pointer and stops.  This is not incorrect behaviour.
 
-> @@ -52,6 +85,8 @@ static void qce_skcipher_done(void *data)
->  	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
-> =20
->  	sg_free_table(&rctx->dst_tbl);
-> +	sg_free_table(&rctx->src_tbl);
-> +	kfree(rctx->src_view);
-> =20
->  	error =3D qce_check_status(qce, &status);
->  	if (error < 0)
-> @@ -75,6 +110,8 @@ qce_skcipher_async_req_handle(struct crypto_async_requ=
-est *async_req)
->  	gfp_t gfp;
->  	int dst_nents, src_nents, ret;
-> =20
-> +	rctx->src_tbl.sgl =3D NULL;
-> +	rctx->src_view =3D NULL;
->  	rctx->iv =3D req->iv;
->  	rctx->ivsize =3D crypto_skcipher_ivsize(skcipher);
->  	rctx->cryptlen =3D req->cryptlen;
+The justification:
 
-[Severity: Low]
-Does clearing only rctx->src_tbl.sgl leave rctx->src_tbl.orig_nents
-uninitialized when sg_free_table(&rctx->src_tbl) runs?
+>       so a lookup that walks into the new chain also
+> > sees those earlier moves.
 
-skcipher_request_alloc() allocates the request context with kmalloc(), and
-for in-place requests (req->src =3D=3D req->dst) sg_alloc_table() is never
-called on rctx->src_tbl.  Both qce_skcipher_done() and the error_free_src
-path still call sg_free_table(&rctx->src_tbl) unconditionally.
+seems invalid as the lookup doesn't *need* to see those earlier moves.
+They will be seen when the final bucket table is examined.
 
-sg_free_table() reads table->orig_nents and passes it by value to
-__sg_free_table() before __sg_free_table() returns early on !table->sgl.
-While the NULL check prevents bogus frees, passing an uninitialized value
-triggers KMSAN uninit-value reports.
+But feel free to correct me.
 
-Zeroing the entire rctx->src_tbl struct (or guarding sg_free_table() with
-if (rctx->src_tbl.sgl)) would avoid the uninitialized read.
+It might be worth documenting why RCU_INIT_POINTER() is sufficient, if
+we all end up agreeing that it is.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-codex-qce-=
-dma-bounds-upstream-20261201-v2-0-0031e63a95bc@oss.qualcomm.com?part=3D8
+Thanks,
+NeilBrown
+
+
+
+
+>=20
+> Thanks,
+> --=20
+> Email: Herbert Xu <herbert@gondor.apana.org.au>
+> Home Page: http://gondor.apana.org.au/~herbert/
+> PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+>=20
+
