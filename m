@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796787704;
-	b=nP3itr1WokhPzktN490YUWpJnIwRPmdA81jNryg4TF95u1+kiPvSsgwKyWPz7oCurVrE
-	 gHd6xRAq3V3lQmDhhiyl+Y8jQCxnD35JecazOQsobLCIR01g2rPewwgV7K4UX6vjdnPZd
-	 0JVGV5YugR0j9M10h0fvIfrWV3FpgYQIlFFi+8+ssQFkv9p4/5LRmWMmX1vRpOKv0j7Am
-	 TqkE4EHpVj5AIetZuYTB9jRVrejH72IHkY06ZCrMh93qNmpI6JuZ0KxyINU8IQhDdzazo
-	 NYINt+7yxnaE6+U0fDAs6y0kVR25Qg7E8rZY4hzgU+SGO1eO71lltyZD64PFAkUdrYQ==
+	t=1796793006;
+	b=pywb+nW4MZuQq7/NXmKXv/bDmzFY6cXCdNyoVGRXECg9/MDDITdLOKdWnJsy3yC2LCxu
+	 OT2IRfTnWmkC66nF71b1htfmXw/SdXncg2vWA0qZtQps8l/XeUdodf7Byq5xaaRnpW8yJ
+	 ZyESYDuIqXR7P2FqA+AFaNC2ceKf8btzGqqpvTzVSnGtiCTsYN6qsLAWHBLEGQEgZkyna
+	 gMP4k8z48QRy4arHbbS7Udwwcl6i6Zd/DwUjEkD+ycib8rMXzz3eJEKF2pHamRuooxHAu
+	 fxtqMKstX23PROSc9moUBi2f4n9JKp5XJPwb9wOks4gYns9as4vgucy7kEfuf8ll/aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796787704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793006;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=32MAp7OK32ez7XARYZ8fSG4fUhSNVlEj+Epa0ZDJXqg=;
-	b=UonHvLTXk4nO1sy6g+C9rCCGSEsKXQyP4mAGG3RH/hKE1aYv9WgQNEBCvtPrd2aB/tKh
-	 WYuNY92e9UhPXRzP4S8+GPmOa7nPIgsm5HninIKuFYE1DJGUXR0jCjV01M//S5439ptLJ
-	 nlOX6VDiXmcQloyWrSVCGzpr88+UvPia8Sj3VGWMRRkj8lqMB/eMFHMN92pH/bZ7vzyI/
-	 YHqlefnkp4BeZcTy02/C4LWlq2nygi2mtrypguHB2phwR6IggrTlxA1KbruRPSASnzkMv
-	 coQxTazU7BlvHfSHNJbrODmeAkW+X+XvZxfiNjzyEffqFYv7NlDYnBBmY0sqB/GODsg==
+	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
+	b=UERzEx1vUNW+DRVi/CAjOQoeJGDxRwqaDt28rIO0aGAnir6TC4RyJKe9N8InyEXObHm/
+	 7mR+/t2fnKXDEhtzZozJ+S0A3dLVHDOq7dlLBHRUKLZ1UVVowsQkDF63lAuO2X2GsQEMF
+	 jYoXAqIQ1omFSAngbUpbc+HuY77G3eVLnTM76cvcDeN3oI3qW3tNlkDD2qNY5jdcnvgk/
+	 XBYBJ8Xu609qbRP/py6WTcldA9yvBk9U1MaY8e9czH9Fw9p9bH903uDj7XkeOGd+kZ8Ik
+	 +g39k3BtshS/qMnBwV1Kqog7cYcWy+MXkspJi+Pspdp3VwRsBbGAlAgYJ+2CaWh9Kww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnOCILBG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263AD606A31D;
-	Wed,  9 Dec 2026 03:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EA606A320;
+	Wed,  9 Dec 2026 05:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dnOCILBG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6391A1F0092B;
-	Wed,  9 Dec 2026 03:41:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E9F1F00936;
+	Wed,  9 Dec 2026 05:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796787703;
-	bh=32MAp7OK32ez7XARYZ8fSG4fUhSNVlEj+Epa0ZDJXqg=;
+	s=k20260515; t=1796793006;
+	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dnOCILBGymMqc4UeXi6f2ZMeT16U9kBuWGdmk5q0Pwf/Gz1EKhiHMwL3WEgKRX04i
-	 fcdjt6eu5ETjspvZZv9ltfZgobd3jvmWFBtJmkXZNlqxDY0xPnNuNmkkx9QYbwXwts
-	 3gIckD6YYz88AplHFoDyYua1wW5/uhOdkT0pYLAjpzr+M4mtqyxXSuL9J6plkqD+ho
-	 XYuWfQdb4t+liUuAsSbP6jmV5XzDJ/4KLhxj5wkgPtY/JMveuTHD+VlPgJpUl5X/5/
-	 w/TJZml3GN4RJZCARv56tqjTle+P37J7Yi1J/P5eFOi0gnDFyO9lVSjIBSqYKTGpAu
-	 nenU0kTpuWPEA==
-Date: Tue, 8 Dec 2026 19:41:42 -0800
+	b=Rw7iRbifKRpvCDppw4LFDs/FOQoYv/eyEiwdWGNYhwMygQoNsz5LgZ5xHjJOlKloa
+	 obP8fN6mq7MdEZGDXs++aGa84X4yOv36lgnFzYJZdM2SHbQ2s2Yk7grgejaRt8lOVS
+	 SNRqhr4weprkGj1gBijlBytyVMykQ77dGdI/cJBGxoccQSb/R7fWcsxPm/uzZD30Vz
+	 Q1/sjt/8nOxFbhpA2blIJgQiUAC9/XKFuabyxBAE4SD7eV2Ea22qJAutXNfRKZSxYE
+	 grIlUJlP9vNeUGuwINsc2byyCTIVdign3AGqTQGkAAsj4zjPnOZNoAYpcUQgd7MHEg
+	 U7DedUOAsOaIw==
+Date: Tue, 8 Dec 2026 21:10:04 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Leonid Ravich <lravich@amazon.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	Christoph Hellwig <hch@infradead.org>, linux-crypto@vger.kernel.org,
-	dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	davem@davemloft.net, agk@redhat.com, snitzer@kernel.org,
-	mpatocka@redhat.com, bmarzins@redhat.com
-Subject: Re: [PATCH v6 0/6] crypto: skcipher - multi-data-unit request
- splitting
-Message-ID: <20261209034142.GD2380@sol>
-References: <20260924075846.28203-1-lravich@amazon.com>
- <ar9hjvFGLUKv3lEM@gondor.apana.org.au>
- <20261004095140.24161-1-lravich@amazon.com>
- <20261208205452.15733-1-lravich@amazon.com>
+To: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
+	roberto.sassu@huawei.com, dhowells@redhat.com,
+	bauerman@linux.ibm.com, stable@vger.kernel.org,
+	linux-crypto@vger.kernel.org
+Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
+ pkcs7_get_digest()
+Message-ID: <20261209051004.GF2380@sol>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-3-bmeneg@redhat.com>
+ <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -65,48 +64,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208205452.15733-1-lravich@amazon.com>
+In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
 
-On Tue, Dec 08, 2026 at 08:54:49PM +0000, Leonid Ravich wrote:
-> Hi Herbert,
+On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
+> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
 > 
-> Gentle ping on the question below, since v7 depends on it.
+> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+> > When generating an appended module signature with authenticated attributes,
+> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the file
+> > content digest in sig->m and then check it against the messageDigest
+> > attribute, later on it overwrites sig->m with a copy of the whole
+> > attributes set, setting sig->m_size to its length and returning it to the
+> > caller.
+> > 
+> > As consequence, a caller like IMA always fails on its binary blacklist
+> > check because it's, possibly, comparing a file digest (blacklisted digest)
+> > against the authenticated attributes data (computed and stored at sig->m).
+> > On such case, return the messageDigest attribute instead.
+> > 
+> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestion it wants itself")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 > 
-> On Sun, Oct 04, 2026 at 09:51:39AM +0000, Leonid Ravich wrote:
-> > So the question for you is about scope rather than correctness: do
-> > you want the interface to be "one IV per unit, ivsize * nunits bytes
-> > at req->iv" so that it covers those modes too?  If so, v7 will do it
-> > that way, with the single-unit fallback when the allocation fails.
-> > If plain64 and essiv are enough for now, I would keep the counter
-> > form from v6.
+> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
+> signature covers a structure containing the hash algorithm and the file data
+> hash, and IMA includes that hash in the measurement list.  Here the signature
+> covers the authenticated attributes, and messageDigest, with sig->hash_algo, is
+> the file data hash.  It belongs in the d-modsig template field, not only in the
+> blacklist check.  More on that in 5/8.
 > 
-> If you would rather I just go ahead with the IV array, say so and I
-> will post v7 on that basis.
+> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also, sign-
+> file only generates authenticated attributes for ML-DSA with OpenSSL < 4, but
+> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wording
+> change would avoid confusion.
 > 
-> Thanks,
-> Leonid
+> This leaves pure ML-DSA, without authenticated attributes.  The signature is
+> over the file data itself, so the PKCS#7 message contains no file data hash, and
+> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has no
+> digest to return, which IMA needs for both the blacklist check and the d-modsig
+> template field.
+> 
+> > ---
+> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
+> >  1 file changed, 11 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
+> > index 356570b6d6aa..db3f6d080ccf 100644
+> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
+> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
+> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
+> >  	ret = pkcs7_digest(pkcs7, sinfo);
+> >  	if (ret)
+> >  		return ret;
+> > -	if (!sinfo->sig->m_free) {
+> > +
+> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
+> > +	 * the data directly.
+> > +	 */
+> 
+> This comment is confusing.  When there are authenticated attributes, sig->m no
+> longer holds the file data hash, but the signed attributes. The file data hash
+> is the messageDigest attribute, which is why it's returned directly.
+> 
+> Please update the comment.
+> 
+> > +	if (sinfo->authattrs) {
+> > +		*buf = sinfo->msgdigest;
+> > +		*len = sinfo->msgdigest_len;
+> > +	} else if (sinfo->sig->m_free) {
+> > +		*buf = sinfo->sig->m;
+> > +		*len = sinfo->sig->m_size;
+> > +	} else {
+> >  		pr_notice_once("%s: No digest available\n", __func__);
+> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+> >  				 * intermediate digest. */
+> 
+> Eric, David: could you explain what this TODO is intended to address?
+> 
+> >  	}
+> >  
+> > -	*buf = sinfo->sig->m;
+> > -	*len = sinfo->sig->m_size;
+> > -
+> >  	i = match_string(hash_algo_name, HASH_ALGO__LAST,
+> >  			 sinfo->sig->hash_algo);
+> >  	if (i >= 0)
+> 
 
-It's already been made very clear to you that without an upstream user
-showing significant benefit, this patchset can go nowhere.  It doesn't
-make sense to keep sending minor revisions.
+I've been telling people not to implement or use PKCS#7, which is an
+unnecessary layer of complexity on top of the actual signature
+verification.  Then it gets done anyway, it causes problems, and the
+questions/issues go to me.  So it's a little frustrating.  Most of the
+problems this patchset is fighting are self-inflicted by PKCS#7.
 
-And that benefit is going to be hard to come by, anyway.  Sure, this
-design could make some of the AES-XTS hardware offload drivers faster
-with dm-crypt (if it was actually implemented and tested with one, which
-it hasn't been); however, most of them will still be much slower than
-the CPU.  They are really that slow, sometimes as much as 2 orders of
-magnitude slower: see the QCE numbers previously reported on the list.
-This style of crypto acceleration is outdated and just does not work.
+Anyway, it looks like the (previously undocumented) function
+pkcs7_get_digest() is intended to return a digest of the signed content
+using the digest algorithm the signer used.  Only IMA uses it.
 
-More productive avenues for optimization would be tuning the dm-crypt
-work scheduling, e.g. via the already-supported workqueue configuration
-options.  Or implementing inline encryption hardware, which works much
-more efficiently as it goes directly on the I/O path.
+But that concept is ill-formed for modern algorithms like pure ML-DSA
+whose interface simply takes an arbitrary-length message directly.
 
-You should also make sure you actually turned on the CPU-accelerated
-crypto algorithms, as a lot of people still forget too...  (I've been
-gradually fixing that by turning them on by default.  But if you e.g.
-need the ARMv8 CE AES-XTS, that one hasn't been fixed quite yet; it's
-still default-off via CONFIG_CRYPTO_AES_ARM64_CE_BLK.)
+So, that is presumably what that TODO was trying to say and what the
+-EINVAL was for.  I don't know why it was phrased as a TODO.
+
+Can we take a step back and consider why IMA even wants to get these
+digests in the first place?
+
+The first use case seems to be the blacklist check.  That's broken: the
+algorithm used needs to match the one that the blacklist uses (e.g.
+SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
+
+So for the blacklist, IMA should just hash the stripped data itself
+using the algorithm the blacklist uses, rather than relying on whatever
+algorithm the signer chose (or none at all for pure ML-DSA).
+
+The only other use case seems to be putting a d-modsig entry in the
+measurement list so a remote verifier can validate modsig without having
+the file.
+
+With pure ML-DSA (without authattrs), that fundamentally isn't possible
+from a content hash, since ML-DSA signs the raw message directly via mu
+= SHAKE256(tr || M'), where tr depends on the signer's public key (which
+the kernel might not have at measurement time).
+
+If remote verification of ML-DSA appended signatures from the
+measurement list is needed, the signature has to cover a small structure
+containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
+
+Otherwise, you should just decide which hash algorithm you want in the
+measurement list and compute it directly in IMA (or leave the d-modsig
+entry empty for pure ML-DSA rather than inventing "mldsa65:").
+
+Also, even for legacy hash-based signers where d-modsig needs to match
+the signer's hash algorithm, IMA should just retrieve the hash algorithm
+(if any) from PKCS#7 and compute the hash itself, instead of assuming a
+hash can be extracted as a side effect of signature verification.
+
+Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
 
 - Eric
+
