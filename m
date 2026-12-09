@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845116;
-	b=fK5ycaDdt+4boT3hiQ66K6zUiL63bO8T6/ZDicqFjf4Kx0P7hHQopxLUGmSNySs6XsWo
-	 BjaCs9zB6wcE/55nih6MhPhYmIXVsHuAypZecGZ8qFCpmpCGXiWkktMyMQdQu0Yqr34P0
-	 Zze/p5s4FT21w3BijylkmICro3tIkLQ+1CFKMSvpkvakMSIk3HyF8thcKnPsq71fMlIzL
-	 oF4o07SD/nvYHOn5M9nE1qw8HP3cWR71QOzmTHFqpSZjEmvNy1tLtWPbuQHywVOA1gmWU
-	 stPPPCfE8LkoY6C4ouTldC8AtnuMEoqFLOv4y+e8oMSU8HKdO1lhI0//UZztZAAhOcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845116;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=eBo5OrUOzEahRsGdpuYlxABxOdY60yueagt/fmXG+MM=;
-	b=yWP3ciMMDcd8HXEUsiAoyb8j7V1Jf0fMy9dBD1WXS1ULup6L/kCJzb3JGEPxcWZedCWS
-	 JQFMmOr1t+xf53rghlBdT9G+lkv9bWJWrnyr416waQs8a+w4vCyFVxlFTIkaopfg3d6Gn
-	 BxVuTFvOawyNh6tOpKhTzlP3P/dRItuhq5Ay8h8YIs0JRjAvG+/W1QAvAKQiTv0euyqpQ
-	 PPE41jxpe3vU6WbX9+9Jy2dLZkKcotlxByOxWdGkwigH+8mFT8X8L1jyGgI9vrOb9ZMJx
-	 rtVt1JNeg/LecjHfrQk+FF5AaF6DuwY2DMQcyLS87edVx/7z1t4uZfoCWBcgc5/89Vg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnV7o6pQ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796845685;
+	b=lqmBByrnSbv/XR3Y3h8t+13ZhqvGWjcOhkMUGojwmVBZf2rBVuCFGpgiD0PMmfVDQjFJ
+	 JkKOzqp76wTfmAhcE9yE86fnoHL7DpXK/AhL7APJFjQ3t/eJlQYouOM4AY03CxEroYcr2
+	 FXm71q3eVrvNZHW8pEeFqcXpbeSwo+o6GV83kvZQF/1+ku07X4ESCmXdRy4VKPgOIZ3BO
+	 gImXec7o5WXt+uoAnpMIqxvax2UQSv6z1SOt0F3TnNubFIj0R5VL19GgC9eNUa44vbe0Q
+	 3ew4hx7FTgfy7veeCfrh/kQZrIKWAgR7FGKtwJAzblVTRJr1IMdMbMB5nRRI31FRH6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845685;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Mh+R8TcJJjInNVZhJvqqvoyLWW8tjo/Z+lvA1V+suMs=;
+	b=u8IE11ekC/VaBnn5J3VuZWyiNGIJ+eLZ7Mb3Wr6B3JiVe5UEk9MkeNwwCHLT9lm3t5ul
+	 V5n8EPtucSLLJoxGij8wlyXf1+5k9i7YSwZ2FMRtw1dFAsMxRg1baAogijI/4ydDc2/3v
+	 clxwf5q3VZfYtnQ7MIs9sumV2NIGOlcpND2+JFhbdU5lc8h/Hx7+uoeyxeuS+hvPCfYQ9
+	 nHJfZOnLcevxe44wngmnmWMPbTOOs5V1auAdRoNn83k4QA1Fb3jZ2eRz9L9ylCY5XRLL2
+	 ZKK4kdgaZSkVFwBLohn02YNeJtdMMcaQ81M6d2Z0KxG2PMFStxNaiFiqzO8ZJ+PJHDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTjpkn9q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6329606A31A;
-	Wed,  9 Dec 2026 19:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC433606A31D;
+	Wed,  9 Dec 2026 19:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnV7o6pQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0879F1F00936;
-	Wed,  9 Dec 2026 19:38:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTjpkn9q
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796845685;
+	b=pUGcYSCfYcKUyGFH6aI+XsUKVeefHq341Pl4/ST4AoB/fcQlZ7MaVE7tLdI1YvqP/3kt
+	 vlm9XvUPGGuKFNf19WjybsGUxxM5GnZzJqq9hvova8s8W5ssu4sEeB7lcHjpODqqRC+X8
+	 JiI3795te81WB6ip0MHlpxg1H6YBtBrnFCmETO9kXorbfNElE25RtIxYT3r54FjE5ToOb
+	 HBGs66YitK0zUwCFiT3TzVrUK9QbJYfvIQaGJ9eUPVMVGUcn7opTU9zC9oxDKQjIZk2ql
+	 yeQst5b5AAk5QmwrM4F4/P5ov7eS2GhyMnHTRAPyHc9Vys2UHavs2DmW1Tf+nPoRrlw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796845685;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Mh+R8TcJJjInNVZhJvqqvoyLWW8tjo/Z+lvA1V+suMs=;
+	b=CR+D0tCFUJmPmxRVeHLsTKIsmfpIyxM8fWR5u7V7csRZfzmof2OTtfQpXM1yQJpfkyS1
+	 0hYK4FQWcH3HNQKX/1t2qm8Kb2oNupZAYn/H8J2Io4u0UH1r1k3xj5+/mS9i+/WT1K/f8
+	 Gp7pqnw6QLoPJlorbwrRr3x6fxWhwnRmK4AV4NFNImXmApTdKhrWUeNelp4LEn23/EpWc
+	 oIERJUx+lDtJjo4zUmq+bDLHjyRWINE5y4DHpY8lA9grrS9mjG3PnrQQdCcAXTRwk4KLl
+	 Nx680wrtM6jzqiJE1JEV1eH3RtGPN8Gwg7Mc8xLEQnXQGsjmvKbXFRzeB6MTArI/hEw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DDA981F00A06;
+	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845116;
-	bh=eBo5OrUOzEahRsGdpuYlxABxOdY60yueagt/fmXG+MM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nnV7o6pQ4bcX3ulrUZTW6808pE7jGXBQg4vWhEVPoQxiVeZx/v1poia5QL2n/7oCI
-	 ydj1iGNqF5DKN5Mnn8t9QBjic4GPBBRvmz9CbsLo+iX/2SzZplQAeEJD2AbwavIDRk
-	 ccY5JvrBEUXdW7TOoWUuAC5fkP3C2h57b4gnd7V3ZjupUizRpTwKdnYOvMi3rxhZic
-	 09hnudUiRPipGugx99KeIiuwFru2mubRWHJj85S83DkGncLdPECK9Jpb22t2HfSFiQ
-	 u6UiqZwl9XmUt+yySogQLoHfQUnjVepj/+Awln03YsBxXH0Es/yY9gi2rW66yQtwGB
-	 1Mmm9ad7n/ZLA==
-Message-ID: <sashiko-outbox-259515@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] hwrng: Add Cortina Systems CS7542 TRNG driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Fil Dunsky" <filipp.dunsky@gmail.com>, "Olivia Mackall" <olivia@selenic.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>
-Cc: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <u.kleine-koenig@baylibre.com>, linux-crypto@vger.kernel.org, devicetree@vger.kernel.org
-In-Reply-To: <20261209-cs75xx-trng-v3-2-e53888ee6ed0@gmail.com>
-References: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
- <20261209-cs75xx-trng-v3-2-e53888ee6ed0@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796845685;
+	bh=Mh+R8TcJJjInNVZhJvqqvoyLWW8tjo/Z+lvA1V+suMs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=TTjpkn9qOLGbe65VcvLG5kHayHMW685uHniXxGJOPketT8L3qjBnUmb70AlKpVaDU
+	 xSiznCyAV/nms8Y/UO8vuKmz+39KwRlUMN1RVvfwEE57e0bwN/nvaCnyr/SMc7zd82
+	 cMlkCyK4hZa9PhuPG5jR3vrSzZTWEM85OE9Max7fPCadh2W2wA/xDdsAK/SmaS3DKh
+	 Ali3UkFeAJhu4jiRmXeZ1XW5wRfTFqump6cZrBjvgkw6pPNYTOKSe3B/nuG8CM26Il
+	 e0FJMdPi8vA0fe69cK8RmdcBGrNsQd4tPsrGXyplfmQOKC6Zsy2vL5QCs02VB92dob
+	 gHCak8ZoQcjUQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6C58151B5E;
+	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
+From: John Vrachnis via B4 Relay <devnull+john.al.vra.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 21:48:04 +0200
+Subject: [PATCH RFC 2/2] crypto: asymmetric_keys/x509 - Test the obsolete
+ authorityKeyIdentifier
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,93 +83,251 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 19:38:35 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-x509-obsolete-akid-v1-2-508e015502b6@gmail.com>
+References: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+In-Reply-To: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
+ Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, John Vrachnis <john.al.vra@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796845683; l=8180;
+ i=john.al.vra@gmail.com; s=20261124; h=from:subject:message-id;
+ bh=pQ8JjW8grE20UgbrCTPs8BTA4HYo3K/tdAuRJQ/xdKk=;
+ b=ZH4+CQ9Se3tRvBVtanCisZ/z8zV5rGxDPAdfDN5Q5nWd2D6qh4ZZw8lnQPmVQjSminmie0Qrl
+ 15iw3xsD05qDn9T3jh74iDVWMHHm4NoMhZZu7LjBlGt0/IWdihe2GVt
+X-Developer-Key: i=john.al.vra@gmail.com; a=ed25519;
+ pk=dsOoK9BfFDyY0QBd5ot7lbyvsclTm7pCUIO6KCzcalc=
+X-Endpoint-Received: by B4 Relay for john.al.vra@gmail.com/20261124 with
+ auth_id=1629
+X-Original-From: John Vrachnis <john.al.vra@gmail.com>
+Reply-To: john.al.vra@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] hwrng: cs75xx_trng_init() starts reseed without draining
-  pending GEN_NEW
-- [Medium] hwrng: cs75xx_trng_wait() uses 1 us poll delay causing
-  zero-slack hrtimers
---
+From: John Vrachnis <john.al.vra@gmail.com>
 
-commit a10866091fd807979b1af9cf3becc759890e148f
-Author: Fil Dunsky <filipp.dunsky@gmail.com>
+Add KUnit cases for certificates that name their signer in the obsolete
+authorityKeyIdentifier extension (OID 2.5.29.1).  They use the same name
+for Subject and Issuer, so without a usable AKID the parser checks the
+dummy signature as a self-signature and fails.
 
-hwrng: Add Cortina Systems CS7542 TRNG driver
+Check that the keyIdentifier of a 2.5.29.1 extension, with or without
+the certIssuer field, becomes auth_ids[1] and the certificate is not
+taken to be self-signed; that a malformed one is ignored; and that a
+2.5.29.35 extension takes precedence over it in either order.
 
-This commit adds a hardware RNG driver for the Elliptic TRNG block in the
-Cortina Systems CS7542 SoC, restricting hardware reseeding to the A1
-revision read through the global syscon regmap.
+This patch was written with the help of an AI coding assistant (Claude
+Code with Claude Opus 5.5) and reviewed by me.
 
-> diff --git a/drivers/char/hw_random/cs75xx-trng.c b/drivers/char/hw_rando=
-m/cs75xx-trng.c
-> new file mode 100644
-> index 0000000000000..0e0bf53b6650d
-> --- /dev/null
-> +++ b/drivers/char/hw_random/cs75xx-trng.c
-> @@ -0,0 +1,188 @@
+Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
+---
+ crypto/asymmetric_keys/x509_parser_test.c | 149 +++++++++++++++++++++++++++++-
+ 1 file changed, 144 insertions(+), 5 deletions(-)
 
-[ ... ]
+diff --git a/crypto/asymmetric_keys/x509_parser_test.c b/crypto/asymmetric_keys/x509_parser_test.c
+index c005b6fe6..72c5ec8fb 100644
+--- a/crypto/asymmetric_keys/x509_parser_test.c
++++ b/crypto/asymmetric_keys/x509_parser_test.c
+@@ -5,7 +5,8 @@
+  * The cases build a minimal certificate in memory, vary the Subject or Issuer
+  * name, and call x509_cert_parse().  The key and signature are dummies, so
+  * Issuer and Subject must differ or the parser tries to verify the signature
+- * as a self-signed certificate.
++ * as a self-signed certificate.  The authorityKeyIdentifier cases use the same
++ * name for both, so a failed self-signature check shows up as a parse error.
+  */
+ #include <kunit/test.h>
+ #include <linux/cleanup.h>
+@@ -70,17 +71,19 @@ static u8 *put_raw(u8 *out, const u8 *val, size_t len)
+ 	return out + len;
+ }
+ 
+-static struct x509_certificate *parse_cert(struct kunit *test,
+-					   const u8 *issuer, size_t issuer_len,
+-					   const u8 *subject, size_t subject_len)
++static struct x509_certificate *parse_cert_ext(struct kunit *test,
++					       const u8 *issuer, size_t issuer_len,
++					       const u8 *subject, size_t subject_len,
++					       const u8 *exts, size_t exts_len)
+ {
+ 	/* The parsed certificate keeps pointers into this buffer. */
+ 	u8 *cert = kunit_kzalloc(test, 256, GFP_KERNEL);
+-	u8 tbs[160], body[256], *p = tbs, *q = body;
++	u8 tbs[200], body[256], ext_seq[96], *p = tbs, *q = body;
+ 
+ 	KUNIT_ASSERT_NOT_NULL(test, cert);
+ 	/* Keep tbs[] and body[] large enough for the fixed parts plus the names. */
+ 	KUNIT_ASSERT_LE(test, issuer_len + subject_len, 64);
++	KUNIT_ASSERT_LE(test, exts_len, 80);
+ 
+ 	p = put_raw(p, cert_version, sizeof(cert_version));
+ 	p = put_raw(p, cert_serial, sizeof(cert_serial));
+@@ -89,6 +92,12 @@ static struct x509_certificate *parse_cert(struct kunit *test,
+ 	p = put_raw(p, cert_validity, sizeof(cert_validity));
+ 	p = put_raw(p, subject, subject_len);
+ 	p = put_raw(p, cert_spki, sizeof(cert_spki));
++	if (exts_len) {
++		/* extensions [3] EXPLICIT SEQUENCE OF Extension */
++		u8 *e = put_tlv(ext_seq, 0x30, exts, exts_len);
++
++		p = put_tlv(p, 0xa3, ext_seq, e - ext_seq);
++	}
+ 
+ 	q = put_tlv(q, 0x30, tbs, p - tbs);
+ 	q = put_raw(q, cert_sig_algo, sizeof(cert_sig_algo));
+@@ -98,6 +107,14 @@ static struct x509_certificate *parse_cert(struct kunit *test,
+ 	return x509_cert_parse(cert, p - cert);
+ }
+ 
++static struct x509_certificate *parse_cert(struct kunit *test,
++					   const u8 *issuer, size_t issuer_len,
++					   const u8 *subject, size_t subject_len)
++{
++	return parse_cert_ext(test, issuer, issuer_len, subject, subject_len,
++			      NULL, 0);
++}
++
+ /* RFC 5280 allows an empty Subject, so the certificate must parse. */
+ static void x509_empty_subject(struct kunit *test)
+ {
+@@ -141,11 +158,133 @@ static void x509_empty_issuer(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, PTR_ERR_OR_ZERO(cert), -EBADMSG);
+ }
+ 
++/*
++ * Extensions for the authorityKeyIdentifier cases.  The obsolete form
++ * (2.5.29.1) is SEQUENCE { [0] keyIdentifier, [1] Name, [2] serial }.
++ */
++static const u8 kid_old[] = { 0xde, 0xad, 0xbe, 0xef };
++static const u8 kid_new[] = { 0xca, 0xfe, 0xba, 0xbe };
++
++static const u8 ext_old_akid[] = {
++	0x30, 0x1f, 0x06, 0x03, 0x55, 0x1d, 0x01, 0x04, 0x18,
++	0x30, 0x16,
++	0x80, 0x04, 0xde, 0xad, 0xbe, 0xef,
++	0xa1, 0x0e,
++	0x30, 0x0c, 0x31, 0x0a, 0x30, 0x08, 0x06, 0x03, 0x55, 0x04, 0x03,
++	0x0c, 0x01, 0x78
++};
++
++static const u8 ext_old_akid_kid_only[] = {
++	0x30, 0x0f, 0x06, 0x03, 0x55, 0x1d, 0x01, 0x04, 0x08,
++	0x30, 0x06, 0x80, 0x04, 0xde, 0xad, 0xbe, 0xef
++};
++
++/* The SEQUENCE length is one more than its contents. */
++static const u8 ext_old_akid_bad_len[] = {
++	0x30, 0x0f, 0x06, 0x03, 0x55, 0x1d, 0x01, 0x04, 0x08,
++	0x30, 0x07, 0x80, 0x04, 0xde, 0xad, 0xbe, 0xef
++};
++
++static const u8 ext_new_akid[] = {
++	0x30, 0x0f, 0x06, 0x03, 0x55, 0x1d, 0x23, 0x04, 0x08,
++	0x30, 0x06, 0x80, 0x04, 0xca, 0xfe, 0xba, 0xbe
++};
++
++static void expect_auth_id1(struct kunit *test, struct x509_certificate *cert,
++			    const u8 *kid, size_t kid_len)
++{
++	const struct asymmetric_key_id *id;
++
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, cert);
++	id = cert->sig->auth_ids[1];
++	KUNIT_ASSERT_NOT_NULL(test, id);
++	KUNIT_EXPECT_EQ(test, id->len, kid_len);
++	KUNIT_EXPECT_MEMEQ(test, id->data, kid, kid_len);
++	KUNIT_EXPECT_FALSE(test, cert->self_signed);
++}
++
++/*
++ * Control: Subject == Issuer and no AKID, so the dummy signature is checked
++ * against the certificate's own dummy key and the parse fails.
++ */
++static void x509_self_issued_no_akid(struct kunit *test)
++{
++	struct x509_certificate *cert __free(x509_free_certificate) =
++		parse_cert(test, name_cn, sizeof(name_cn),
++			   name_cn, sizeof(name_cn));
++
++	KUNIT_EXPECT_TRUE(test, IS_ERR(cert));
++}
++
++/* An obsolete AKID naming another key: not self-signed, no signature check. */
++static void x509_old_akid(struct kunit *test)
++{
++	struct x509_certificate *cert __free(x509_free_certificate) =
++		parse_cert_ext(test, name_cn, sizeof(name_cn),
++			       name_cn, sizeof(name_cn),
++			       ext_old_akid, sizeof(ext_old_akid));
++
++	expect_auth_id1(test, cert, kid_old, sizeof(kid_old));
++}
++
++static void x509_old_akid_kid_only(struct kunit *test)
++{
++	struct x509_certificate *cert __free(x509_free_certificate) =
++		parse_cert_ext(test, name_cn, sizeof(name_cn),
++			       name_cn, sizeof(name_cn),
++			       ext_old_akid_kid_only,
++			       sizeof(ext_old_akid_kid_only));
++
++	expect_auth_id1(test, cert, kid_old, sizeof(kid_old));
++}
++
++/* A malformed obsolete AKID is ignored, so this fails like the control. */
++static void x509_old_akid_bad_len(struct kunit *test)
++{
++	struct x509_certificate *cert __free(x509_free_certificate) =
++		parse_cert_ext(test, name_cn, sizeof(name_cn),
++			       name_cn, sizeof(name_cn),
++			       ext_old_akid_bad_len,
++			       sizeof(ext_old_akid_bad_len));
++
++	KUNIT_EXPECT_TRUE(test, IS_ERR(cert));
++}
++
++/* With both forms present, 2.5.29.35 wins whichever comes first. */
++static void x509_old_and_new_akid(struct kunit *test)
++{
++	u8 exts[sizeof(ext_old_akid) + sizeof(ext_new_akid)];
++	int i;
++
++	for (i = 0; i < 2; i++) {
++		struct x509_certificate *cert __free(x509_free_certificate) = NULL;
++
++		if (i == 0) {
++			memcpy(exts, ext_old_akid, sizeof(ext_old_akid));
++			memcpy(exts + sizeof(ext_old_akid), ext_new_akid,
++			       sizeof(ext_new_akid));
++		} else {
++			memcpy(exts, ext_new_akid, sizeof(ext_new_akid));
++			memcpy(exts + sizeof(ext_new_akid), ext_old_akid,
++			       sizeof(ext_old_akid));
++		}
++		cert = parse_cert_ext(test, name_cn, sizeof(name_cn),
++				      name_cn, sizeof(name_cn),
++				      exts, sizeof(exts));
++		expect_auth_id1(test, cert, kid_new, sizeof(kid_new));
++	}
++}
++
+ static struct kunit_case x509_parser_cases[] = {
+ 	KUNIT_CASE(x509_empty_subject),
+ 	KUNIT_CASE(x509_named_subject),
+ 	KUNIT_CASE(x509_subject_not_a_set),
+ 	KUNIT_CASE(x509_empty_issuer),
++	KUNIT_CASE(x509_self_issued_no_akid),
++	KUNIT_CASE(x509_old_akid),
++	KUNIT_CASE(x509_old_akid_kid_only),
++	KUNIT_CASE(x509_old_akid_bad_len),
++	KUNIT_CASE(x509_old_and_new_akid),
+ 	{}
+ };
+ 
 
-> +static int cs75xx_trng_wait(struct cs75xx_trng *t)
-> +{
-> +	u32 val;
-> +	int ret;
-> +
-> +	ret =3D readl_poll_timeout(t->base + TRNG_IRQ_STAT, val,
-> +				 val & TRNG_IRQ_DONE, 1, TRNG_TIMEOUT_US);
-> +	if (!ret)
-> +		writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
-> +	return ret;
-> +}
+-- 
+2.56.1
 
-[Severity: Medium]
-Does passing a 1 us delay to readl_poll_timeout() cause zero-slack hrtimer
-storms during blocking reads?
 
-In poll_timeout_us(), a 1 us delay expands to usleep_range(1, 1) with zero
-timer slack, disabling hrtimer coalescing and forcing a dedicated 1 us
-timer interrupt and schedule() per iteration on every 16-byte chunk in
-cs75xx_trng_read() (including hwrng_fillfn()) while holding reading_mutex.
-
-Using a larger polling interval (such as 10 to 50 us) would restore timer
-coalescing, or atomic polling could be used if the hardware completes in a
-few microseconds.
-
-> +
-> +static int cs75xx_trng_init(struct hwrng *rng)
-> +{
-> +	struct cs75xx_trng *t =3D container_of(rng, struct cs75xx_trng, rng);
-> +	int ret;
-> +
-> +	ret =3D regmap_update_bits(t->global, GLOBAL_SCRATCH,
-> +				 GLOBAL_SCRATCH_TRNG, GLOBAL_SCRATCH_TRNG);
-> +	if (ret)
-> +		return ret;
-> +	writel(0, t->base + TRNG_IRQ_EN);
-> +	writel(TRNG_IRQ_DONE, t->base + TRNG_IRQ_STAT);
-> +	t->pending =3D false;
-> +	writel(TRNG_CTRL_RESEED, t->base + TRNG_CTRL);
-> +	return cs75xx_trng_wait(t);
-> +}
-
-[Severity: Medium]
-Can cs75xx_trng_init() issue TRNG_CTRL_RESEED while an earlier
-TRNG_CTRL_GEN_NEW is still running in hardware?
-
-A nonblocking read in cs75xx_trng_read() returns with t->pending set when
-TRNG_IRQ_DONE is not yet asserted, leaving GEN_NEW in flight.  Because no
-hwrng cleanup callback drains it, deselecting and reselecting the RNG via
-rng_current can enter cs75xx_trng_init() before GEN_NEW finishes.
-
-Clearing TRNG_IRQ_DONE and writing TRNG_CTRL_RESEED then either collides
-with the busy block or lets the stale GEN_NEW completion assert
-TRNG_IRQ_DONE and wake cs75xx_trng_wait() before reseeding completes.
-
-Draining t->pending with cs75xx_trng_wait() before issuing
-TRNG_CTRL_RESEED, or in a cleanup callback, would avoid the overlap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-cs75xx-trn=
-g-v3-0-e53888ee6ed0@gmail.com?part=3D2
