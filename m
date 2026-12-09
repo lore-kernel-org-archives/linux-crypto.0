@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837051;
-	b=Nd+ZfyFtuGeLw4iJjmvK+XcqbMZp1MP+syYbANXC7dWgJudmS+lVryBTkqOsvWUlJgLd
-	 grkl4yHg4r4xnQoXb93pRGRT0CJYiilrZCS1WzioBXQ79CUh0EdvCIoJ9HHjR36U9+G60
-	 AfLF1oUysRBJhweJpkSq+tUgfLWpkKUGgcE95dEzsoeVxKvlYoo9lqsvNeHLFQINLtubg
-	 0Tp/XOQMaE/tUaVOC1wUgSmn7sueoZpD9hIy7FkOiyjyrfm4z/GhhXqSVR06+Y84Mzu+J
-	 gnplm0VMh/JOIx6fduoe/MLZXtr2Lm8KofjpfwCyCLN2sIYYPM83xjCkZJfj8lpMIQw==
+	t=1796837441;
+	b=vGAQCilFCVuW1pbrGuTYSoZk4vOF2O3+0iEwVySxgSwtZFv4MNz6ZeV5uPvAMj/EF7xw
+	 PQllgIm+46lnLb73fGueNfa2hK14H7oBlOqmkm4CBBhZVrjJWKOv7Z0vZJEivlKTBcb/4
+	 9jt3R0bt67fPo+dlR9Nqi3GW5KiQ0+l4bz5fM09zpvGtmheDOZqNpKL/uKi9tJu8KaqVO
+	 fGDsVA+CNiJ6iQDZpcwbmLFlUe1TJcozdw7qv3TxLbS/xHv0/tNqCnwP+TAjhBFMS2ola
+	 Pl2gYr6HwQHGSO4bBJTCuIatUDElErLa2zij3/rBELgA7JTg1Hf/FqiCIJAAlWZz5tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837051;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=NoMlQmMB+OYWksSmFH+2iuE/zl9NRDTBVSIIL7Qx13c=;
-	b=cZxKshUZrH/Tmnuesqmj4Sa7RQpgwMTYNo11+8vxthRf3bAXeyiNTN2kNKTtvpfZiomb
-	 Gfews4vs62dpxCWGNIHdpKC82dAwPNK1l7CxykgpOpqc5SMDWCuM9ZA6VO/OeD1HbZAVB
-	 q7LUDonStfcKbWEiUSufejvD2GcvmJORGK8hbrGjWWdgnPkxocVDOdIQYPmqrah77UO7p
-	 cK74MtZ3HCyT967YcMFhj9jpYKiGMz3+tJzQHXFe1g1H2uO+KH6weNx71IWVZIOXBBFCJ
-	 yCpW7+NrnfoWfVblH0gzz552/FgJVoxtUfp4v0lj00tBCUOznM71kaQDCmO96QMSVkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837441;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XCAi5zSo0h3ek/PM5QAbNGtfuUZmIX1Ua+lt/+2aiNs=;
+	b=e8lWg7zT1NrwGGUN8mcDqnTjPNJfzJ19OBpLOnzmTKlgfQXpEKWc2nrR4VipGDCpbSrY
+	 DK9Am+V/CgkDbngC6hpM2McUVODVDaoP3xYPSLD4Apgp1WInhUOkLKRXZC8W8bJJYjDx8
+	 jj++gQqeL66aQuTz0oA6pSGIQc3FhGW6FHWY6v3jODXGu1YQTlN9x49YKuYDwYiIjQPzX
+	 eRP0drX1hjeCY5bQ8ZBtdBx6Pi5Ir6TumYN3kMZ4KuZ/nBCWnvccE/RxkVbU4LM6Kku+d
+	 +PmeOhRtDHp7or/xYULbrYRNZvbIvh2IJ4LJHrl1N/Oyg6HJ7MBO4/9uVcgw7bnJrQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9LEFgkW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2ZLSRjz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01CFB606A335
-	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 17:24:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE7B606A31D
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 17:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9LEFgkW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 661F91F0092B;
-	Wed,  9 Dec 2026 17:24:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2ZLSRjz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8281F00936;
+	Wed,  9 Dec 2026 17:30:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837050;
-	bh=NoMlQmMB+OYWksSmFH+2iuE/zl9NRDTBVSIIL7Qx13c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=b9LEFgkWvsTseTFRfzslPAhjMNF0pTdb3pXPp964SgaCsgQ3UOzLtyVCDCUcbWzD6
-	 yUO3t6mgljjcKAK5cp0ym/sx+U9Wuz2iXLsFL2ye36J9E3HNZiWprpz8/tyP/9dr1U
-	 d5p/jo8YfuEVHrsESId2ODKLWD7sP9SKlq5WZSmIIDnYpzdI1SlmV2C6Bj19sDZt93
-	 XWnRldKsfweZ7uANUIUqk9vg/9aeON5IphjbLeinlTmUWc+sOulMKxgUJl7cjOzPTs
-	 VUmgUoNHD7k3nk/M/4z2hX0obwnk83Q5851SFBg2pwk+73RPmUvHR4Yy6opNOlLDOb
-	 HjdbRGDuM4xrQ==
-Message-ID: <sashiko-outbox-259268@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] crypto: engine - do not wake the pump only to go
- idle
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jean-Michel Hautbois" <jmhautbois@baylibre.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, "Iuliana Prodan" <iuliana.prodan@nxp.com>, "Chenghai
- Huang" <huangchenghai2@huawei.com>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261209165444.627291-6-jmhautbois@baylibre.com>
-References: <20261209165444.627291-4-jmhautbois@baylibre.com>
- <20261209165444.627291-6-jmhautbois@baylibre.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796837440;
+	bh=XCAi5zSo0h3ek/PM5QAbNGtfuUZmIX1Ua+lt/+2aiNs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=W2ZLSRjzSCS+4wbGNsIaAWkbZmY0UgNxop+PMVGp+lbXmnlxnmcjzFkcE+XvMUAHS
+	 t80uEisQFm9ojKHkyLe409kIPPYHTrLvzA47lwlXMQRjkpoljTn7kRd30tRnGmO0wz
+	 5qvDB5jze3d1XfUHX4rmZ/OgG31FpTmxi5FI76nlAE9hbWTZ2urhoXxxfM5nDeZb+Z
+	 kY+/c/f6hyD7/Neayy6nhdnio/32VzIvJU7yzBK1tSSg2Esy1ZEACtrOuXtPWgvEbB
+	 GeDlELRuXi+h9H1DoVIO3IRpl1dy9XFfIgYpdbaajMDz7kdYe1sVml7HIBFfLiP3xd
+	 CgKmbQLuUWy4w==
+Date: Wed, 9 Dec 2026 09:30:39 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Forest Huang <foresthhys@163.com>
+Cc: herbert@gondor.apana.org.au, "David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH] crypto: aes: honor continuation flag for XTS
+Message-ID: <20261209173039.GA1986@sol>
+References: <20261209170407.632979-1-foresthhys@163.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,69 +56,36 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:24:09 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209170407.632979-1-foresthhys@163.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: redundant queue_lock acquisition in
-  crypto_finalize_request()
---
+On Thu, Dec 10, 2026 at 01:04:07AM +0800, Forest Huang wrote:
+> AF_ALG marks continuation skcipher requests with
+> CRYPTO_SKCIPHER_REQ_CONT. The AES-XTS frontend never reads that flag:
+> both the fast path and nonlinear helper pass a hard-coded false
+> continuation argument to the XTS library. The second AES block is
+> therefore encrypted with the initial tweak instead of the tweak advanced
+> from the previous continuation block.
+[...]
+> Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
+> Signed-off-by: Forest Huang <foresthhys@163.com>
 
-commit 7ea4fafcbc5b81e1b5e092fb623f6a8c0f5140f5
-Author: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+The Fixes commit is not correct, nor is this fix complete.  No
+"xts(aes)" implementation in the kernel has *ever* honored
+CRYPTO_SKCIPHER_REQ_CONT.  That commit simply continued the pre-existing
+behavior.
 
-crypto: engine - do not wake the pump only to go idle
+The problem here is really crypto_skcipher and AF_ALG trying to pretend
+like continuations are supported in a generic way in those APIs, when
+it's never really been supported for anything other than ECB, CBC, and
+CTR (though even those have frequently been broken).  Those APIs should
+reject continuation requests for algorithms that do not support them.
 
-For engines without retry support, this commit clears engine->busy directly
-in crypto_finalize_request() when no request is queued or in flight,
-avoiding a kthread_queue_work() wakeup of pump_requests just to go idle.
+And yes, the new AES-XTS library does support continuation.  But that
+capability does not need to be carried through to crypto_skcipher unless
+there is actually a use case.
 
-> diff --git a/crypto/crypto_engine.c b/crypto/crypto_engine.c
-> index c644e20ef04cc..6b439c3e7c919 100644
-> --- a/crypto/crypto_engine.c
-> +++ b/crypto/crypto_engine.c
+(Side note: The commit message is also much too long.)
 
-[ ... ]
-
-> @@ -55,7 +56,17 @@ static void crypto_finalize_request(struct crypto_engi=
-ne *engine,
->  	lockdep_assert_in_softirq();
->  	crypto_request_complete(req, err);
-> =20
-> -	kthread_queue_work(engine->kworker, &engine->pump_requests);
-> +	if (!engine->retry_support) {
-> +		spin_lock_irqsave(&engine->queue_lock, flags);
-> +		/* Nothing to start: go idle here instead of waking the pump for it */
-> +		idle =3D !engine->cur_req && !crypto_queue_len(&engine->queue);
-> +		if (idle)
-> +			engine->busy =3D false;
-> +		spin_unlock_irqrestore(&engine->queue_lock, flags);
-> +	}
-> +
-> +	if (!idle)
-> +		kthread_queue_work(engine->kworker, &engine->pump_requests);
->  }
-
-[Severity: Medium]
-Can clearing engine->cur_req be folded into this post-completion
-engine->queue_lock section to avoid a second spin_lock_irqsave() on every
-non-retry completion?
-
-Under queued workloads where crypto_queue_len(&engine->queue) is non-zero,
-idle is false and kthread_queue_work() still runs, so this regression adds
-extra lock contention against crypto_transfer_request() with no wakeup
-savings.
-
-Both crypto_transfer_request() and crypto_engine_stop() check engine->busy
-rather than engine->cur_req, and crypto_pump_requests() returns immediately
-while engine->cur_req is set, so engine->cur_req does not need to be cleared
-before crypto_request_complete().
-
-Also, waking the pump whenever !idle still queues pump_requests if a
-concurrent pump run set engine->cur_req during crypto_request_complete()
-while the queue is empty.  Clearing engine->cur_req here and only waking the
-pump when !engine->cur_req && crypto_queue_len(&engine->queue) avoids both.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165444.6272=
-91-4-jmhautbois@baylibre.com?part=3D2
+- Eric
