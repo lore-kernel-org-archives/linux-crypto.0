@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793006;
-	b=pywb+nW4MZuQq7/NXmKXv/bDmzFY6cXCdNyoVGRXECg9/MDDITdLOKdWnJsy3yC2LCxu
-	 OT2IRfTnWmkC66nF71b1htfmXw/SdXncg2vWA0qZtQps8l/XeUdodf7Byq5xaaRnpW8yJ
-	 ZyESYDuIqXR7P2FqA+AFaNC2ceKf8btzGqqpvTzVSnGtiCTsYN6qsLAWHBLEGQEgZkyna
-	 gMP4k8z48QRy4arHbbS7Udwwcl6i6Zd/DwUjEkD+ycib8rMXzz3eJEKF2pHamRuooxHAu
-	 fxtqMKstX23PROSc9moUBi2f4n9JKp5XJPwb9wOks4gYns9as4vgucy7kEfuf8ll/aQ==
+	t=1796795826;
+	b=CnQBwCcBbesECll9AWe6ilBhapInG0YTQQejkyQI0j1T3+gLhQfU0ens0XP1/nUOuVwa
+	 89SoOKAQMCViLRZqN6Z7y6Zz1bx3/XcfX6bIRxG/rZ+yF4tk5mqfjybtoFO8HnsaW3eIf
+	 TuzdPbADpa+jZQWWc61wxBRmKSc2WcrE5RSO4mWStLySMBlt+ss0rmX+lV0w/TSN1woc0
+	 3tVY2DD0mwjybWNSpneAw9kdpSonQ6gBaSIdwbuV5iErTytyylV5JSsIuUyi0c46jq8s3
+	 gngA/ezKCJ5zQqJ3h70eo0go6AbSOhrsVJJaZh9bUIWJkLJ1NFEmOVWqYJ84JDKZMUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793006;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	b=UERzEx1vUNW+DRVi/CAjOQoeJGDxRwqaDt28rIO0aGAnir6TC4RyJKe9N8InyEXObHm/
-	 7mR+/t2fnKXDEhtzZozJ+S0A3dLVHDOq7dlLBHRUKLZ1UVVowsQkDF63lAuO2X2GsQEMF
-	 jYoXAqIQ1omFSAngbUpbc+HuY77G3eVLnTM76cvcDeN3oI3qW3tNlkDD2qNY5jdcnvgk/
-	 XBYBJ8Xu609qbRP/py6WTcldA9yvBk9U1MaY8e9czH9Fw9p9bH903uDj7XkeOGd+kZ8Ik
-	 +g39k3BtshS/qMnBwV1Kqog7cYcWy+MXkspJi+Pspdp3VwRsBbGAlAgYJ+2CaWh9Kww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795826;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ZkFAqCPrLKU/dz0w7cYlFD4lLChbtRnU0sG9oEvBzvU=;
+	b=2UyIM7wYcD/x/+FCUSPwP+s86dQ7FhiXeEmHpmklLgFEbGOd1NGSwYdTRqnepipCObhf
+	 0qzwY1sxQVbhXwGEoweS3j6fsL7qQ/vDhuq1hk7tq7CBF0Za5DXc0HlkN6uASRN6izD4X
+	 xfrz3FJadjjWk3ypDp9FCe2vRTg8I60ZoY+YdPZtVPmKnioZkBFO9zrnmJdFb+hlVGETz
+	 a7EJpn8wMjNXl5USf7xzI/xRq4zFVEAyDoDhssGhQ3zuEgl/mXJ5AbeAVMasd3/ZzyWzN
+	 GGXHbmEsuJYvbFdg/1QhhP7jGkoRSC1htnomdVHBqRV6n3uzaKw+vmMOcU1x+YTPugw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=A0EGylel;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EA606A320;
-	Wed,  9 Dec 2026 05:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4106606A31D;
+	Wed,  9 Dec 2026 05:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4106606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E9F1F00936;
-	Wed,  9 Dec 2026 05:10:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793006;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rw7iRbifKRpvCDppw4LFDs/FOQoYv/eyEiwdWGNYhwMygQoNsz5LgZ5xHjJOlKloa
-	 obP8fN6mq7MdEZGDXs++aGa84X4yOv36lgnFzYJZdM2SHbQ2s2Yk7grgejaRt8lOVS
-	 SNRqhr4weprkGj1gBijlBytyVMykQ77dGdI/cJBGxoccQSb/R7fWcsxPm/uzZD30Vz
-	 Q1/sjt/8nOxFbhpA2blIJgQiUAC9/XKFuabyxBAE4SD7eV2Ea22qJAutXNfRKZSxYE
-	 grIlUJlP9vNeUGuwINsc2byyCTIVdign3AGqTQGkAAsj4zjPnOZNoAYpcUQgd7MHEg
-	 U7DedUOAsOaIw==
-Date: Tue, 8 Dec 2026 21:10:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-	roberto.sassu@huawei.com, dhowells@redhat.com,
-	bauerman@linux.ibm.com, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
- pkcs7_get_digest()
-Message-ID: <20261209051004.GF2380@sol>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-3-bmeneg@redhat.com>
- <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=A0EGylel
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=ZkFAqCPrLKU/dz0w7cYlFD4lLChbtRnU0sG9oEvBzvU=; 
+	b=A0EGylelLXBRS7BfZMfkzeX9k0jkDJyTfO0Nbwemzrxh3GJJrbvotTyFKeAI/b+ri9imI0CeZJd
+	H1XfJ2PapRZen/zz1NIUawfntYqogiVRXCa94SJR/gvskIID1b+86n77NO5QIviOcICbbFa+cWhGO
+	PJvwMisTjnEaMSb6fCaiVW5lmbjn5HwE4ZIsGjqTsnyJNx/ZlZnII6VJxiG5zbPS/HBULlo7Kb4dC
+	MEtwsNVH0qR6CUIbkYUrjAr+dXBROyLogpA/er6GLj3/bs1srXfQmNk+JA7YbmPFDscP6iluUKUsp
+	qUKf3Cty4jbg1sle6ilMm7GE/gWfMtwslNUQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.3 #2 (Debian))
+	id 1xbAfX-000000073vB-2xPG;
+	Wed, 09 Dec 2026 13:56:48 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 09 Dec 2026 13:56:47 +0800
+Date: Wed, 9 Dec 2026 13:56:47 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: mt4022@columbia.edu
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, tz2294@columbia.edu,
+	NeilBrown <neilb@ownmail.net>
+Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
+ lookups with IRQs disabled
+Message-ID: <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+ <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,143 +82,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+In-Reply-To: <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
 
-On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
-> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+On Sun, Nov 22, 2026 at 07:25:13PM -0500, Mani Tofigh via B4 Relay wrote:
+> From: Mani Tofigh <mt4022@columbia.edu>
 > 
-> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
-> > When generating an appended module signature with authenticated attributes,
-> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the file
-> > content digest in sig->m and then check it against the messageDigest
-> > attribute, later on it overwrites sig->m with a copy of the whole
-> > attributes set, setting sig->m_size to its length and returning it to the
-> > caller.
-> > 
-> > As consequence, a caller like IMA always fails on its binary blacklist
-> > check because it's, possibly, comparing a file digest (blacklisted digest)
-> > against the authenticated attributes data (computed and stored at sig->m).
-> > On such case, return the messageDigest attribute instead.
-> > 
-> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestion it wants itself")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+> The rehash links the last entry of a chain into the future table and
+> then unlinks it from the old chain.  A lookup that walks the old chain in
+> between ends in the new chain and retries.  A caller with IRQs disabled
+> can run inside that window on its own CPU, e.g., in NMI or in a kprobe,
+> and then the rehash never moves on and the retry never ends.
 > 
-> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
-> signature covers a structure containing the hash algorithm and the file data
-> hash, and IMA includes that hash in the measurement list.  Here the signature
-> covers the authenticated attributes, and messageDigest, with sig->hash_algo, is
-> the file data hash.  It belongs in the d-modsig template field, not only in the
-> blacklist check.  More on that in 5/8.
+> Don't retry for trylock_irqsoff callers with IRQs disabled.  The lookup
+> moves on to the future table, which has the moved entry and all entries
+> moved before it.  The rehash now stores entry->next with
+> rcu_assign_pointer(), so a lookup that walks into the new chain also
+> sees those earlier moves.
 > 
-> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also, sign-
-> file only generates authenticated attributes for ML-DSA with OpenSSL < 4, but
-> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wording
-> change would avoid confusion.
+> Suggested-by: Mykyta Yatsenko <yatsenko@meta.com>
+> Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+> ---
+>  include/linux/rhashtable.h | 11 ++++++++++-
+>  lib/rhashtable.c           |  6 +++++-
+>  2 files changed, 15 insertions(+), 2 deletions(-)
 > 
-> This leaves pure ML-DSA, without authenticated attributes.  The signature is
-> over the file data itself, so the PKCS#7 message contains no file data hash, and
-> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has no
-> digest to return, which IMA needs for both the blacklist check and the d-modsig
-> template field.
-> 
-> > ---
-> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
-> >  1 file changed, 11 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
-> > index 356570b6d6aa..db3f6d080ccf 100644
-> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
-> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
-> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
-> >  	ret = pkcs7_digest(pkcs7, sinfo);
-> >  	if (ret)
-> >  		return ret;
-> > -	if (!sinfo->sig->m_free) {
-> > +
-> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
-> > +	 * the data directly.
-> > +	 */
-> 
-> This comment is confusing.  When there are authenticated attributes, sig->m no
-> longer holds the file data hash, but the signed attributes. The file data hash
-> is the messageDigest attribute, which is why it's returned directly.
-> 
-> Please update the comment.
-> 
-> > +	if (sinfo->authattrs) {
-> > +		*buf = sinfo->msgdigest;
-> > +		*len = sinfo->msgdigest_len;
-> > +	} else if (sinfo->sig->m_free) {
-> > +		*buf = sinfo->sig->m;
-> > +		*len = sinfo->sig->m_size;
-> > +	} else {
-> >  		pr_notice_once("%s: No digest available\n", __func__);
-> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
-> >  				 * intermediate digest. */
-> 
-> Eric, David: could you explain what this TODO is intended to address?
-> 
-> >  	}
-> >  
-> > -	*buf = sinfo->sig->m;
-> > -	*len = sinfo->sig->m_size;
-> > -
-> >  	i = match_string(hash_algo_name, HASH_ALGO__LAST,
-> >  			 sinfo->sig->hash_algo);
-> >  	if (i >= 0)
-> 
+> diff --git a/include/linux/rhashtable.h b/include/linux/rhashtable.h
+> index e5f5b9385cc3..746d62978215 100644
+> --- a/include/linux/rhashtable.h
+> +++ b/include/linux/rhashtable.h
+> @@ -638,6 +638,15 @@ static __always_inline int rhashtable_compare(struct rhashtable_compare_arg *arg
+>  		      params.key_len ? : ht->p.key_len);
+>  }
+>  
+> +/*
+> + * A caller with irqs disabled may have interrupted the rehash on this cpu, so
+> + * its retry would never end. It finds the moved entries in the future table.
+> + */
+> +static __always_inline bool rht_lookup_retry(const struct rhashtable_params params)
+> +{
+> +	return !params.trylock_irqsoff || !irqs_disabled();
+> +}
+> +
+>  /* Internal function, do not use. */
+>  static __always_inline struct rhash_head *__rhashtable_lookup(
+>  	struct rhashtable *ht, const void *key,
+> @@ -670,7 +679,7 @@ static __always_inline struct rhash_head *__rhashtable_lookup(
+>  		/* An object might have been moved to a different hash chain,
+>  		 * while we walk along it - better check and retry.
+>  		 */
+> -	} while (he != RHT_NULLS_MARKER(bkt));
+> +	} while (he != RHT_NULLS_MARKER(bkt) && rht_lookup_retry(params));
+>  
+>  	/* Ensure we see any new tables. */
+>  	smp_rmb();
 
-I've been telling people not to implement or use PKCS#7, which is an
-unnecessary layer of complexity on top of the actual signature
-verification.  Then it gets done anyway, it causes problems, and the
-questions/issues go to me.  So it's a little frustrating.  Most of the
-problems this patchset is fighting are self-inflicted by PKCS#7.
+This appears to be unsafe.  The reason for the retry is when an
+entry is removed from one rhashtable and re-inserted into a
+completely different rhashtable.  It is not due to rehashing,
+which is already handled by the future_tbl lookup.
 
-Anyway, it looks like the (previously undocumented) function
-pkcs7_get_digest() is intended to return a digest of the signed content
-using the digest algorithm the signer used.  Only IMA uses it.
+The change to RCU_INIT_POINTER on the other hand looks like a bug
+fix to the commit 46c749eac979c0bf280f760971367e9babe4d05f.  Perhaps
+it should be split out into a separate patch.
 
-But that concept is ill-formed for modern algorithms like pure ML-DSA
-whose interface simply takes an arbitrary-length message directly.
-
-So, that is presumably what that TODO was trying to say and what the
--EINVAL was for.  I don't know why it was phrased as a TODO.
-
-Can we take a step back and consider why IMA even wants to get these
-digests in the first place?
-
-The first use case seems to be the blacklist check.  That's broken: the
-algorithm used needs to match the one that the blacklist uses (e.g.
-SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
-
-So for the blacklist, IMA should just hash the stripped data itself
-using the algorithm the blacklist uses, rather than relying on whatever
-algorithm the signer chose (or none at all for pure ML-DSA).
-
-The only other use case seems to be putting a d-modsig entry in the
-measurement list so a remote verifier can validate modsig without having
-the file.
-
-With pure ML-DSA (without authattrs), that fundamentally isn't possible
-from a content hash, since ML-DSA signs the raw message directly via mu
-= SHAKE256(tr || M'), where tr depends on the signer's public key (which
-the kernel might not have at measurement time).
-
-If remote verification of ML-DSA appended signatures from the
-measurement list is needed, the signature has to cover a small structure
-containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
-
-Otherwise, you should just decide which hash algorithm you want in the
-measurement list and compute it directly in IMA (or leave the d-modsig
-entry empty for pure ML-DSA rather than inventing "mldsa65:").
-
-Also, even for legacy hash-based signers where d-modsig needs to match
-the signer's hash algorithm, IMA should just retrieve the hash algorithm
-(if any) from PKCS#7 and compute the hash itself, instead of assuming a
-hash can be extracted as a side effect of signature verification.
-
-Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
-
-- Eric
-
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
