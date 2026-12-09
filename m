@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799214;
-	b=K4O9YpSIOiTZTWYMzkIcoXnFFftKLf9DpTGG47Z3BDN8HaPbP6pLYlRIiuhGOp11UW4u
-	 UjHD8F+BlJlWJWTKm/PtrXfLet4NYhHFRy4beZF7QteAFW1NEPNz/4HkjRVWkMLYF8q+H
-	 gp9snR+k/ZIYOjqqc+7ICRLayng0BgZTuIL0D2boz2G5n/SX6mTWOgqCtCNord620ABA3
-	 uHQ2oVBSld9YJn53GR/swxptOL6MincPIH2SnnxhfFCA8zsnhSc+4J07MCTXBksrqCsoU
-	 Zu9ljtPLajbWNHzpoxzKAf00NVyis3QtB2ZjGzWxKg2PTOLKXLFOhHHPKQYmeJjxRqg==
+	t=1796799291;
+	b=qQqp+6KNRVA67k7UamtygEkSU+sevJGTVT95AxXNGid3r/bKAkxDRA9rxFO9mukpBD3k
+	 eB8p0u62g6xCPj0gRKei0J8xf4l5z4pc6DbT0ZqT1eSV8bKEmWQjLo0pDwA6RYrLM5RJg
+	 YokOhWeipyPwzEckU8TFgtIJolv5zByxRMQlNZot9rUFIdbLXCSeLx9pEXCTZ6xkKrJ/U
+	 +q8ucyzgiS1PLWClO1ZpeVq5eOGmGNUJEpxPkXAJMAUfHbR8pGmgeVNX25Sm2Tdnfn/+R
+	 indFfiZAzhhHaSkcbUVC4wBkqVGoPm6PJkOaBagmMemUcoaoUmZJPBqa0TZicuWGW+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lrDnlS8nMBmfE0Q1kZ71EcRH0+ibUkZEc1hzfMWiLnI=;
-	b=ABPiRjt5Cs+tErcEFTE6sD6vtsbauIDHAxY+DV07FsZrdw3sHpuzaS+SC3M8NGWrEWiH
-	 //w0hJUJ1H1vPTsK3CkhgA/B3ckv/dH0IenGt51Id2Dx3v0H6kBZQZqdZXHiMCjW8/yiu
-	 mFe9qtQdX95W0PyeudtjZsR5+x4xRmJ8yWZyvGqWdbXLyjjJNNPuWN16z8IdQ3EkgX0J1
-	 BOpp3cvkcT2OH4XfOWo/sdq+CXq4kWIYZvZ34hvPmea2C6Qrw1O1I4ylT+gSuiFV4hXDD
-	 AT0VnxXD+7gJa/k/FpN8k7t/XzAv8nn/ZIFNl4Rz7EiOFr87u3MKU5epsHRIC8XFlWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799291;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
+	b=IqsHzZBX3A27hypf9iMnREr75+in5KBxi9DNPAbMK07J2jaCgtdrVH+A1FEHH6vZLhJ3
+	 p2/dK+KwnSTU/rinkPvaTUO3hFBN8AZ4AeP1y8drVYVzCz70kr9t223DJeUmpvUCnKzSJ
+	 rs9+uCT6+O+2xWEcUFe8AOqEdJ+1QcQcSbR5gBUy3yQ5p1r0KW7UjIdA5pr/SjA818VBA
+	 UakTPzHdCa+BXt+mOo96kaOeo+a18afjJYOr69NegzJ8ZYntVjkLja2fMtS/sxIt+y79o
+	 EPBVanPK4FaFABWZFJ7mhq2h1KHoKzzHD+6U27owEsxs58SDmuQEfAVUQnZzEdRGYjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1DLcU2H;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P4cnK0vp;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gXLDNAMo;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9CD606A32D
-	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 06:53:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E9CD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F28606A31D
+	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 06:54:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M1DLcU2H
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-170135e43c7so919485c88.0
-        for <linux-crypto@vger.kernel.org>; Tue, 08 Dec 2026 22:53:33 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P4cnK0vp;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gXLDNAMo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796799290;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
+	b=P4cnK0vpSV60RQYFRFoUBtt6BtSBkYxBtuzOQvGw3uNkira5qgYUTDMcGKCFPlzYc89Tf3
+	SXeD+YugxqYE4FCfIkap3aBKvgaoi0Fv+jHdAFy3azKZdA+YUetvQwIZiWsptfE2Y8qkmC
+	PqyUkp0zXnSHpFW8STsvxmm9n6YZidQ=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-629-hvPOoqsyNJSJxTDB2TIa0w-1; Wed, 9 Dec 2026 06:54:48 +0000
+X-MC-Unique: hvPOoqsyNJSJxTDB2TIa0w-1
+X-Mimecast-MFC-AGG-ID: hvPOoqsyNJSJxTDB2TIa0w_1796799287
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-48e0ef019a4so275060f8f.3
+        for <linux-crypto@vger.kernel.org>; Tue, 08 Dec 2026 22:54:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796799212; x=1797404012; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lrDnlS8nMBmfE0Q1kZ71EcRH0+ibUkZEc1hzfMWiLnI=;
-        b=M1DLcU2HsFOtbS9SzfacpqulfUVaJutRcN4ZTTcoyppsojd9WOj1J9shzOYarq0FBm
-         26awp4u58WxNqcF+PTdZJfkIVEFuxpjc8jvk3jl/IZNvjevoWLRIkUsiAl+ZuA+Wdsw2
-         2BXX+1lQEksyDSmVpA4yWsuHDPjLtiUOLN9zRb8aHQDElDJI+JwUiTbBW72687CTARpK
-         nQLhBJ8mVbu/5cznaXQ9joXpezITH0aXswpmyvy8AqsLNHl6Zs6NYlOTm5Q50q0PDpAt
-         B4XUvazvjr8VQln91Xdb1uS2xALAtLhI/SeRIUhj6+5lj09/3GJEQ7IbrUHC+ZtHMigV
-         U3JQ==
+        d=redhat.com; s=google; t=1796799287; x=1797404087; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
+        b=gXLDNAMo0/7iTvJbsN9FfSkpH41iPV+T4R3FvWFSdqLqnNMIgG/qUPvC5Dj8e329VO
+         UUQ5uEZdOlzw3VuIaVPTfBlRVz+zuI1OJVd9wdfuHbjbh1hlQk3JAo8gG8k528ET7cXW
+         ktUH7KQXc6t4ZT4wU9qS6jtJ0HhjAeVX7ipRqGcl3q/lvEYQxiK1El3/XUmjJ1Oa486E
+         Zb5A6BkD/47gPcYYmpoCW105ugJfNeSjxiCpRDgZliqZZI0MKRqHlhtjfwIOorBnHTL3
+         +0R7TOLm7WOXQDPZHz9QEJcWtWTXD3HgLRemZ9ty67Vymg41ZRqLxY41ksgXV5Ww/JzO
+         AqmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796799212; x=1797404012;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796799287; x=1797404087;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lrDnlS8nMBmfE0Q1kZ71EcRH0+ibUkZEc1hzfMWiLnI=;
-        b=jTQfqJ8PzsyHN375wwXgvHq2koZzUazkQbnn4HaGafswrBrPzaPyQZZcQyLRotKLk4
-         aIE5OYD73ibyG8SShZxz5eTL5Oa8i/lm4q55U/019Yapb8+ddPmTFkGBfdd+D+wlCGIv
-         +hh5Tn0AeBVY0Wv/xb2m1jauuuYj5N+ObZ6Rga9JCrMuTdwueSnmaCk9eNNc9A3QPMD3
-         RMBy73IJZiq+WYhtZ0w0iS1ckCX+pYdKYugXfh6NygMFHSJ209yNEHBvPYiiGsupAIbR
-         mrRIouf6O8FbPRWzrgHac3kT8h5t6opq8NfKXQSpTU0qHe+poacl4A9BFtsi3A2DPI19
-         XTrw==
-X-Forwarded-Encrypted: i=1; AL+hErHd9ax7iWQ97rAWGnC0Lmi01P4DrO5S3ATiy1tMfst1zAM23yDk45XeT6LFe6hyNMdpTiNI7+n3iO1iVnM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rPVtWVGX5UsFo3BkilEqPvGTUB5p7JMvceHLkUME15VMd+B+7
-	j89D+iRsn5EerYhF1flmDKz7C8xJfzEsvDPkvggpUzXp2M23v9mLZmRU
-X-Gm-Gg: AZFdTZdfRZtTthpmRIMniv0MkZWnqe3KohlIk6ZEazRruMddHp2uHsde98LDVzYkvxB
-	JOfT5Rv33ScjIURTks55hUTyQJoXGMrVzutPLN4ONLvmkY8HVrZ2dedcaHa08jbCKOPciS3lm8F
-	5UgQPWJIqpCgHAj7peoIoaGO0gM8q0sc+ZBVaa785poLLPdOBtzCPoE1QwxFl/E9dVqXLXiGvgP
-	dK3A3NnO5QLPSKAWI9hQAFFdZwZiuR39H3ThVDKYG6cToo0Gm0rSlT7MLWrKLr105Zl+UWejCLc
-	WleRsyWn6pmBRdxHpel3ecR7l9uNYflwzWlVZbbckz8J3SMucv7rsr/Ba8hLSt7O6LIekPqtnmz
-	ug3G5S/RGaruyodo6XLElAGU0PxbOaceRzWFRzabIDjjfGgJYnfXOx8Qu8QOb2LYfA8k/480lrO
-	Pk8ms3UEQYBXdX41UcloR4FNsey6NuQvsPh/OcDJLMnEIt09zZRwGRYoon+ciKKrlaXZn8KkhNW
-	nS3w40SRhG7gsZX/1W9isblQZNEZNT+6pLMpdyjPZmnSWySfRgXQoOTsPsofRZ2HHY4tlkkjiub
-	Sg5RRei0uUHp/590gDkp8PO076dCGcMg/nLeF/z9CQ==
-X-Received: by 2002:a05:701b:4508:10b0:1a7:216d:157c with SMTP id a92af1059eb24-1b5fe887033mr1346732c88.34.1796799212243;
-        Tue, 08 Dec 2026 22:53:32 -0800 (PST)
-Received: from 10-86-26-218.ban-spse ([165.204.217.251])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm4681211c88.14.2026.12.08.22.53.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 22:53:31 -0800 (PST)
-From: Gokul K <gokul02k@gmail.com>
-To: Ashish Kalra <ashish.kalra@amd.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	John Allen <john.allen@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	David Rientjes <rientjes@google.com>,
-	Peter Gonda <pgonda@google.com>,
-	Jacky Li <jackyli@google.com>,
-	Atish Patra <atishp@meta.com>,
-	linux-kernel@vger.kernel.org,
-	Tom Lendacky <tom.lendacky@amd.com>
-Subject: [PATCH v3] crypto: ccp - Do not hand a short INIT_EX file to the firmware
-Date: Wed,  9 Dec 2026 12:23:17 +0530
-Message-ID: <20261209065317.151360-1-gokul02k@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=/36DKAdS/2QFuzxDVTAQkQf8pms6EWCFmIHwZGffnTw=;
+        b=VDN7XuUpl1nnZCGOLj+dFPNPdQQfDKNj6T3p8qLyEhb5nYEcfEcG+Akd9Fa7yOCZgU
+         5/937jdAsjo80bFC7yQO7ccobtR2ZmFOghOojhO03qWc/bYxOvURZJdiifvYOQX0Llix
+         pStV6hUa7jglM2kUNuNqFR8dAmDVSS4oCJRaSvd9HvSkL7pMt4aA4zVsW2XSvPHToXov
+         q0Cw1+TW6p4N6DAeclptPQtrbaokfkwGGShWW/RDPaWX6lXXqoyKTCgI1C41mAJ2VYVl
+         a7ZiVdVaEPYPR+V9TH0cZsxrEvsapFvHTbRQGEHX5kA/I37V/XIYXBnLaLa3DpliZQpB
+         5hOg==
+X-Forwarded-Encrypted: i=1; AL+hErEqBA8jVXCWY3vsUMwSZvtj8ogqq11Ob4YSPKKPfKJcwJnWizgks0LYlOvDBFOrbVS+Ceyp7+48cpVyiWE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHiPbq2QW5/csBtQ7gOxNUI2BEFVwdzQtXdL+rqZ6foCZ4xPw/E
+	ewpG/Ji7tES70E1TMdv76h7JJRrlRQchAom+nbfjv/IFkWnRuXMaLreHgUvVGjaqBhEY30LjyJA
+	t+uqciRqtcAl5WRNiF6XXX8fvyJdm0+57I/0D16S+ajHVKnHRjSNqcsaG2syVSeh05jUYu4p0Ib
+	SB
+X-Gm-Gg: AZFdTZf2dh6cNovBIzVjVQX/ojJVOMRN/a0YrTtE/aiafdkRHaKtZoIozudxCAqLpZG
+	jegzt0h3xBVdfpgkpxZxWXSgWXh4QEi3xrAV1kAISTY0pIecn7RCZI6tou4QttLlLjtAcWUnQ9t
+	v76pt7BJI1ZdewCHExR4vVijfTsIjG2cOI++P2tJYLSc4i0LcIbgX3lUGLDcLZ2Wx+GLlQUMidY
+	pRo/4fPUam34znMX/CtHwIt5DRYHBvM/TdnwB07N6qTeSliyj3HBOsLjcqxoeztS/bUNKM6vr1O
+	z9rk3JUs99SI9IsBJhCCK6NdfdGadXs9GTXdT2DiXVcbWuiOGjGlZMX6ChyUW0NUWyZqg5Gx7kA
+	PPx/zCCvBfuOMYwBEwNjnuH1RWZLbW9QLj250Ff55iKw7
+X-Received: by 2002:a05:6000:2b8e:b0:4ce:53bf:f78b with SMTP id ffacd0b85a97d-4e03fba2dc5mr1967020f8f.4.1796799286905;
+        Tue, 08 Dec 2026 22:54:46 -0800 (PST)
+X-Received: by 2002:a05:6000:2b8e:b0:4ce:53bf:f78b with SMTP id ffacd0b85a97d-4e03fba2dc5mr1967001f8f.4.1796799286553;
+        Tue, 08 Dec 2026 22:54:46 -0800 (PST)
+Received: from [192.168.0.9] ([47.64.115.217])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73ffsm4304803f8f.7.2026.12.08.22.54.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 22:54:46 -0800 (PST)
+Message-ID: <c3ca5d41-d25f-4a61-903c-7060ceaf6a79@redhat.com>
+Date: Wed, 9 Dec 2026 07:54:45 +0100
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -104,92 +112,139 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] crypto: fips - Add back the lost key length check
+ to the hmac(sha1) algorithm
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: sashiko-reviews@lists.linux.dev, Herbert Xu
+ <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+ "David S. Miller" <davem@davemloft.net>
+References: <20261203093316.97847-1-thuth@redhat.com>
+ <20261203093316.97847-3-thuth@redhat.com> <sashiko-outbox-247502@kernel.org>
+ <bee89fd0-c158-4c5f-ae2d-6c32fa2b51f8@redhat.com>
+ <20261208182708.GA2884396@google.com>
+Content-Language: en-US
+From: Thomas Huth <thuth@redhat.com>
+Autocrypt: addr=thuth@redhat.com; keydata=
+ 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
+In-Reply-To: <20261208182708.GA2884396@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-sev_read_init_ex_file() reads the INIT_EX non-volatile data from
-init_ex_path into sev_init_ex_buffer. When the read returns anything
-other than NV_LENGTH it logs the fact and returns 0, and whatever was
-read is passed to the firmware by INIT_EX.
+Am 08.12.26 um 19:27 schrieb Eric Biggers:
+> On Tue, Dec 08, 2026 at 10:51:13AM +0100, Thomas Huth wrote:
+>> Am 03.12.26 um 10:50 schrieb sashiko-bot@kernel.org:
+>>> Thank you for your contribution! Sashiko AI review found 1 potential
+>>> issue to consider:
+>>> - [Medium] crypto: per-driver FIPS check in crypto_hmac_sha1_setkey()
+>>>     skips HW drivers
+>>> --
+>>>
+>>> commit d6b7b3a077cba610436db798132876d0dbc2035d
+>>> Author: Thomas Huth <thuth@redhat.com>
+>>>
+>>> crypto: fips - Add back the lost key length check to the hmac(sha1) algorithm
+>>>
+>>> This commit adds a FIPS minimum key length check to
+>>> crypto_hmac_sha1_setkey() so hmac-sha1-lib rejects keys shorter than
+>>> 112 bits in FIPS mode.
+>>>
+>>>> diff --git a/crypto/sha1.c b/crypto/sha1.c
+>>>> index 4fbf61cf03709..83eb405f011f0 100644
+>>>> --- a/crypto/sha1.c
+>>>> +++ b/crypto/sha1.c
+>>>
+>>> [ ... ]
+>>>
+>>>> @@ -122,6 +123,9 @@ static int crypto_sha1_import_core(struct shash_desc *desc, const void *in)
+>>>>    static int crypto_hmac_sha1_setkey(struct crypto_shash *tfm,
+>>>>    				   const u8 *raw_key, unsigned int keylen)
+>>>>    {
+>>>> +	if (fips_hmac_keylen_disallowed(keylen))
+>>>> +		return -EINVAL;
+>>>> +
+>>>>    	hmac_sha1_preparekey(HMAC_SHA1_KEY(tfm), raw_key, keylen);
+>>>>    	return 0;
+>>>>    }
+>>>
+>>> [Severity: Medium]
+>>> Does enforcing fips_hmac_keylen_disallowed() only in
+>>> crypto_hmac_sha1_setkey() break hardware hmac(sha1) drivers under
+>>> CONFIG_CRYPTO_SELFTESTS_FULL with fips=1?
+>>>
+>>> In FIPS mode, generate_random_hash_testvec() fuzzes keys of 1..80 bytes
+>>> against hmac-sha1-lib, which now returns -EINVAL for keys under 14 bytes.
+>>> Hardware drivers without CRYPTO_ALG_NEED_FALLBACK (e.g., caamhash.c) accept
+>>> those keys, causing test_ahash_vec_cfg() to fail and alg_test() to panic.
+>>
+>> As far as I can see, my patches restore the behavior that we had in kernels
+>> before 6.17, so this problem should have been there in the past already,
+>> shouldn't it? If so, I wonder why nobody has reported this problem in the
+>> past?
+> 
+> It apparently required booting the kernel with fips=1, loading a
+> hardware offload driver implementing a HMAC algorithm, *and* having
+> CONFIG_CRYPTO_SELFTESTS_FULL=y in the kconfig.  fips=1 and hardware
+> offload drivers are each their own niches, and each of those niches
+> tends not to bother enabling the full self-tests.  Some of the offload
+> drivers are not even tested or used at all.  So the intersection of all
+> those is quite tiny.
+> 
+>>> Higher-priority hardware hmac(sha1) drivers also continue to accept short
+>>> keys at runtime in FIPS mode.  Enforcing fips_hmac_keylen_disallowed()
+>>> centrally in crypto_shash_setkey() and crypto_ahash_setkey() for hmac(...)
+>>> algorithms would cover software, library, and hardware drivers uniformly.
+>> Herbert, Eric, what do you think of this suggestion? Shall I also prepare a
+>> patch that checks the key length in the generic crypto_shash_setkey() and
+>> crypto_ahash_setkey() functions? Or should we check the key length in the
+>> hardware drivers instead?
+> 
+> If your FIPS lab is fine with this patchset, let's just go with this
+> patchset for now.  It at least avoids adding even more overhead to
+> crypto_shash for algorithms that don't need it.
+Ok, then let's keep this patch set as it currently is. If someone runs into 
+the described scenario, we can still add more patches on top later.
 
-That is deliberate since commit d8da2da21fdb ("crypto: ccp - Initialize
-PSP when reading psp data file failed"): the firmware is expected to
-reject invalid contents with SEV_RET_SECURE_DATA_INVALID, and
-__sev_platform_init_locked() then retries the init, which resets the
-non-volatile state.
-
-A short read is already known to be invalid, so do not depend on the
-firmware noticing. Zero the buffer instead, which is what INIT_EX is
-given when the file does not exist. That takes the same reset-and-retry
-path, so nothing changes for a file the firmware would have rejected.
-
-This is hardening rather than a fix for an observed failure. It came out
-of looking at the INIT_EX failure reported by Sean Christopherson [1],
-which it does not address: an interrupted write leaves a full-length
-file, and a length check cannot tell that from a valid one.
-
-Link: https://lore.kernel.org/all/abSWm4wyY91I4zf8@google.com/ [1]
-Tested-by: Tom Lendacky <tom.lendacky@amd.com>
-Signed-off-by: Gokul K <gokul02k@gmail.com>
----
-Changes in v3, all from Jacky Li's review of v2:
-- No Fixes: tag. Passing the contents through is what d8da2da21fdb
-  intended, with the firmware's integrity check and the retry in
-  __sev_platform_init_locked() resetting invalid state. The changelog
-  now describes that instead of calling the behavior wrong.
-- Link: instead of Closes:, and no Reported-by:, since this does not fix
-  Sean's report.
-- The code is unchanged from v2, so Tom's Tested-by is kept.
-
-Changes in v2:
-- Fixes: named d8da2da21fdb instead of 3d725965f836 (sashiko-bot).
-- Shortened the comment as Tom suggested.
-
-v2: https://lore.kernel.org/all/20261201052947.2306233-1-gokul02k@gmail.com/
-v1: https://lore.kernel.org/all/20261126092001.2099312-1-gokul02k@gmail.com/
-
-Since this changes no outcome for a file the firmware rejects, I am fine
-with it being dropped if it is not wanted as hardening.
-
-Tom Lendacky tested v1.  I built this at W=1 with
-CONFIG_CRYPTO_DEV_SP_PSP=y, and confirmed sev-dev.o is not built with
-it =n.
-
-Not covered: the write side.  sev_write_init_ex_file() opens the file
-without O_TRUNC, so an interrupted write leaves a full-length file with
-a new head and a stale tail, which passes this length check.
-
- drivers/crypto/ccp/sev-dev.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
-index f833cb7e4da3..e3554449c477 100644
---- a/drivers/crypto/ccp/sev-dev.c
-+++ b/drivers/crypto/ccp/sev-dev.c
-@@ -302,14 +302,22 @@ static int sev_read_init_ex_file(void)
- 	}
- 
- 	nread = kernel_read(fp, sev_init_ex_buffer, NV_LENGTH, NULL);
-+	filp_close(fp, NULL);
-+
- 	if (nread != NV_LENGTH) {
- 		dev_info(sev->dev,
- 			"SEV: could not read %u bytes to non volatile memory area, ret %ld\n",
- 			NV_LENGTH, nread);
-+		/*
-+		 * A full file wasn't read, resulting in a buffer containing
-+		 * invalid state, so let INIT_EX start with a zeroed buffer,
-+		 * similar to when the file doesn't exist.
-+		 */
-+		memset(sev_init_ex_buffer, 0, NV_LENGTH);
-+		return 0;
- 	}
- 
- 	dev_dbg(sev->dev, "SEV: read %ld bytes from NV file\n", nread);
--	filp_close(fp, NULL);
- 
- 	return 0;
- }
--- 
-2.54.0
-
+  Thanks,
+   Thomas
 
