@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798317;
-	b=D6s9h+49hTGsyKakGugKq1f6mBh8bmxhomI0YfKr3l3uUikcZokqK5kTzlrHvTRcppDo
-	 3ApZfqmn7BuU5hEtIi4mpp/9PAZk8MWjLOO7c4Znu55fnjvH/CG4fHiGEe+K/GY7sc9q7
-	 6ZxXKe9uz+obiX/jH0BC308ZUygF8ifs0CVHUyjaI0oIg5s5REnqzk7+eO3JvECogXXAz
-	 +j1XOr9BOmaqk6TmL8/mhmFwli6AjSA0cFhs8VFx8F1/NFJgRoVpoGPWS2D/1lLbf3PKB
-	 Lx9xF0vElChc3plgtoN5w9cVmBbwr2Wf8++oiJfVn71rYdssIe15CxPR4+ZqNDqHuqA==
+	t=1796798318;
+	b=PZ3KLfHxUTbSf/SgGgNLRIM987BSAopDg7imnmBPAo4kw9jgxf9jY823IPfRc0RfEv83
+	 RFzMKhN4HvtD0oSgJAXcB4HTuRhVd5AWdJlclbct0ZQmG2taAGeveQ/tdesxd9dlgWaGc
+	 nqjL2+0a+if8eT6YfWHCuz5A4L/NFtrW6DjnftfG4GBeOQNQGqegl4zIfI30zukC5WT1I
+	 KoCdAi3gnEZ3C7vp8i1WqXGLJDuBKzHeI8zZ4a/qJnLIl1NFsRjJc+x26jwBb9huBDBqL
+	 KtNisMuu38pGfkcz40Ug+6YFIw+dJ2jAfjqlivZ8rt899rgD2VcBGnAfh+4Emux3vNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798317;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798318;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=2D2WZcPEoSMWW+gb82nIVw/F4jPjWEn138vyrTJoM5M=;
-	b=04ksiEBBIOALTgQNlDNqHF3kr2IaEQ8OY6yge8T3g5po/YPJBt18atwoW7rotAu2vzH+
-	 RTxJWzM0qptgZQ6YtyXPjmQfJHYEOLRuVGN2sOQ+F0lBuAW0cGh01umklZRyjXEEdkiqB
-	 GokLseVR0GMzo+ERNjrKUZGQYPcbt+nEOp5zz887ttqWArTXjM88hRfoWPd6ZaSli0oHx
-	 0OAVU14GipJbHTdR0KFYEMkuwHGwmm9R4X5998ln0Mr7COXYMHyMZVimXDUkIvlJlMtby
-	 VXzUoygkg7CNY8din5O4QbOy5dRtPO0SwT+K+gh7DFNG8T5T/oZMVpfpUKE+nkhP7Uw==
+	bh=Fgx6/H83uJMES0Tt7FhnYcqvTfprP8DxSdzAeEArfMA=;
+	b=2Di7iN3A4Qx+0yFG+O3tWGXEB/+UM7udtxyADpSwqF28aa7rUoWITRKGEcx+u9Hffr1g
+	 0S1yB0pptp+xfYeHsIbp9GaRtrGKW0LnXytyveJtbTSeA2RRGW7B8E735WmaCdZWJuLAG
+	 dFVLHUuUgcVlv29tEJbDO/q2dlZh6tuTRIR6XXOk390B1pDXUv1Y+IeC3Z5TZYo8Imb5B
+	 inBpC3AzWvHDOC7SmX+wyZPt5AfqQcB0fk83SR0aQiwiVJ6jCtloK5Iwu31zAiYy9mNh6
+	 YFd4qQ87X1mz5SXLPnl1hpjonYrWoNPIrJej+LHEGEEGMgTXGI764qIIFM8wCIDFr3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+NYeTPM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7smudx0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094F0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426F2606A31D
 	for <linux-crypto@vger.kernel.org>; Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+NYeTPM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F81A1F00936;
-	Wed,  9 Dec 2026 06:38:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O7smudx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5554D1F0092B;
+	Wed,  9 Dec 2026 06:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798316;
-	bh=2D2WZcPEoSMWW+gb82nIVw/F4jPjWEn138vyrTJoM5M=;
+	s=k20260515; t=1796798317;
+	bh=Fgx6/H83uJMES0Tt7FhnYcqvTfprP8DxSdzAeEArfMA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L+NYeTPMCfPlO9cHh7p66+lFZsHjJmKyp8FpSE0uWSMzXjabYx0ZkZy0/AegvLLpy
-	 bYjjO6ROTM2/nonfSZtVPCOasJ0MOVCBsfBGKvqS1a6rgslaWyAE0q6mTRSOFQdNdM
-	 ZItA518ffeGaGDVodS6F92NIkIl5Pmj5mmk+XHrm70gwrBLcSmETJYu9gPccgnJc4e
-	 RG6FbD+hmJUnPxsnixl+BQsXpfAy7KgoD1hVsN0LTGNPUIMOicXZakOet7NJdy0axC
-	 9rg/3d0DkWYcZgnoakxoMia+ALhYVY2vOaxABp//Zsu7GMxYw3p0LVUhUdcWWgVyKT
-	 AsSmzReHZiQpg==
-Message-ID: <sashiko-outbox-258144@kernel.org>
+	b=O7smudx07mGpAkXT1JIPNonlp+Vq60cLvdSpS9uwi1aiauwqZfV22pC5Svsz9dpkF
+	 HzjjojdFHOJsN+DsyAMmzHJlUv4+8rwO+gRJ61j1C5QvHzzhF+qctBZRV/cTuBL2QI
+	 kcO2P0HAAUL/lNZNHyAkr970i56ZWJGv0zoKSXq91iFG6bWBgKtwhUYWYZuNbMzYWq
+	 FgLZ7HNoZ/CcorV0xGTsZA3BRCa658XdyWLabpDGOEmpUllSNqOYC7mTkbhyZSzJ3H
+	 dS8K1V7yiH6gFjPKi9d1cPbmC83zq5BsAdEnYCHZdQHD482NyNA08cyDna5LYE9Iid
+	 H/T93EsyrGrEA==
+Message-ID: <sashiko-outbox-258145@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 7/8] mm: zswap: Refactor and optimize
- zswap_store_pages() batch operations
+Subject: Re: [PATCH v6 8/8] mm: zswap: Batched zswap_compress() for storing
+ large folios in batches
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261208063714.20814-8-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261208063714.20814-9-kanchanapsridhar2026@gmail.com>
 References: <20261208063714.20814-1-kanchanapsridhar2026@gmail.com>
- <20261208063714.20814-8-kanchanapsridhar2026@gmail.com>
+ <20261208063714.20814-9-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -61,98 +61,104 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:38:35 +0000
+Date: Wed, 09 Dec 2026 06:38:37 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: zswap: split ref/charge batching and drop
-  zswap_store_pages() refactor
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] mm: zswap: missing linux/prefetch.h include for prefetchw()
+- [Medium] mm: zswap: remote-NUMA sg_table allocation in
+  zswap_cpu_comp_prepare()
+- [Low] mm: zswap: zswap_compress() omits requested folio
+  writeback-enabled helper
 --
 
-commit 21438796d31b31c51835dbd1f93c323fc490a31f
+commit 8af78480129b53be4ef74bc60da1544e43166b94
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-mm: zswap: Refactor and optimize zswap_store_pages() batch operations
+mm: zswap: Batched zswap_compress() for storing large folios in batches
 
-This commit splits zswap_store_pages() into zswap_init_entries() and
-zswap_tree_stores(), and batches pool and objcg reference acquisition,
-objcg zswap charging via obj_cgroup_charge_zswap_many(), and zswap atomic
-counter updates across a page batch.
+This commit converts zswap_compress() to compress pages in batches using
+per-CPU scatterlists statically mapped to the destination buffers, and
+adds zswap_update_entries() to store the compressed batch into zsmalloc.
 
 > diff --git a/mm/zswap.c b/mm/zswap.c
-> index 175fa5b016b16..e6af4c483f3ec 100644
+> index e6af4c483f3ec..d5824e10b0b58 100644
 > --- a/mm/zswap.c
 > +++ b/mm/zswap.c
 
 [ ... ]
 
-> @@ -1603,55 +1603,58 @@ static void shrink_worker(struct work_struct *w)
->  * main API
->  **********************************/
+> @@ -946,6 +975,26 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, =
+struct hlist_node *node)
+>  		}
+>  	}
 > =20
-> +/* Functions called by zswap_store(), that operate on batches of pages. =
-*/
-> +
->  /*
-> - * Store multiple pages in @zc->folio, starting from the page at index @=
-start up
-> - * to the page at index @end-1.
-> + * zswap_init_entries() co-locates most of the zswap entry fields' setup=
- under
-> + * the assumption that all phases of store processing will succeed.
->   */
-> -static bool zswap_store_pages(struct zswap_store_context *zc,
-> -			      unsigned long start,
-> -			      unsigned long end,
-> -			      struct zswap_pool *pool,
-> -			      struct obj_cgroup *objcg)
-> +static inline void zswap_init_entries(struct zswap_store_context *zc,
-> +				      struct zswap_pool *pool,
-> +				      struct obj_cgroup *objcg)
-
-[ ... ]
-
-> +static bool zswap_tree_stores(struct zswap_store_context *zc,
-> +			      struct zswap_pool *pool,
-> +			      struct obj_cgroup *objcg)
-> +{
-> +	u8 i, store_fail_idx =3D 0, nr_incomp =3D 0;
-> +	size_t total_batch_comp_length =3D 0;
-> +	struct zswap_entry *old, *entry;
-> =20
->  	for (i =3D 0; i < zc->nr_pages; ++i) {
-> -		struct zswap_entry *old, *entry =3D zc->entries[i];
-> +		entry =3D zc->entries[i];
-> =20
->  		old =3D xa_store(swap_zswap_tree(entry->swpentry),
->  			       swp_offset(entry->swpentry),
-
-[ ... ]
-
-> +	zswap_pool_get_many(pool, zc->nr_pages);
-> +	if (objcg) {
-> +		obj_cgroup_get_many(objcg, zc->nr_pages);
-> +		obj_cgroup_charge_zswap_many(objcg, total_batch_comp_length,
-> +					     zc->nr_pages, nr_incomp);
+> +	acomp_ctx->comp.sg_table =3D kmalloc(sizeof(*acomp_ctx->comp.sg_table),
+> +					   GFP_KERNEL);
+> +	if (!acomp_ctx->comp.sg_table) {
+> +		ret =3D -ENOMEM;
+> +		goto req_fail;
 > +	}
-> +	atomic_long_add(zc->nr_pages, &zswap_stored_pages);
-> +	if (unlikely(nr_incomp))
-> +		atomic_long_add(nr_incomp, &zswap_stored_incompressible_pages);
+> +
+> +	if (sg_alloc_table(acomp_ctx->comp.sg_table, ZSWAP_MAX_BATCH_SIZE,
+> +			   GFP_KERNEL)) {
+> +		ret =3D -ENOMEM;
+> +		goto req_fail;
+> +	}
+
+[Severity: Medium]
+Should sg_table and its scatterlist array be allocated on nid rather than
+on the pool-creator's NUMA node?
+
+CPUHP_MM_ZSWP_POOL_PREPARE runs on the pool-creator CPU for every present
+CPU, and unlike kmalloc_node() right above, kmalloc() and sg_alloc_table()
+do not take nid.  CPUs on other NUMA nodes will therefore read and dirty
+remote memory in zswap_compress() and zswap_update_entries() on each batch.
+
+Back-to-back sg_alloc_table() calls can also place adjacent CPUs' 4-entry
+sgl arrays in the same cacheline (in kmalloc-96 on 64-bit architectures
+without CONFIG_NEED_SG_DMA_LENGTH, or kmalloc-128 on s390x), causing false
+sharing under concurrent compression.
+
+Embedding struct scatterlist sgl[ZSWAP_MAX_BATCH_SIZE] directly in per-CPU
+struct zswap_comp_ctx and initializing it with sg_init_table() would avoid
+the remote-NUMA allocations, false sharing, and extra pointer indirection.
+
+[ ... ]
+
+> +	/* Caller should ensure that each dst sg->length is > 0. */
+> +	for_each_sg(zc->comp_ctx->sg_table->sgl, sg, zc->nr_pages, batch_iter) {
+> +		entry =3D zc->entries[batch_iter];
+> +		dlen =3D sg->length;
+> +
+> +		prefetchw(entry);
+
+[Severity: High]
+Does mm/zswap.c need to include linux/prefetch.h for prefetchw() in
+zswap_update_entries()?
+
+Architectures that do not define prefetchw() in asm/processor.h, such as
+s390 (where defconfig enables CONFIG_ZSWAP=3Dy) and m68k, rely on the
+fallback in linux/prefetch.h, which is not pulled in by mm/zswap.c.
+Without it, the build fails with an implicit declaration of prefetchw().
+
+[ ... ]
+
+> +			if (dlen < 0) {
+> +				if (!zc->wb_enabled) {
+> +					rcu_read_lock();
+> +					zc->wb_enabled =3D mem_cgroup_zswap_writeback_enabled(folio_memcg(z=
+c->folio));
+> +					rcu_read_unlock();
 
 [Severity: Low]
-As reported by Yosry Ahmed on v5 [1], should the objcg charging/referencing
-and pool reference batching be split into separate patches with incremental
-benchmark numbers, and the rest of the zswap_store_pages() refactoring
-dropped?
+As reported by Yosry Ahmed on v5 [1], should this open-coded RCU read lock
+around mem_cgroup_zswap_writeback_enabled(folio_memcg(zc->folio)) use a
+folio-taking helper covering both zswap_compress() and swap_writeout() in
+mm/page_io.c?
 
-zswap_tree_stores() still calls xa_store() per entry rather than holding the
-xarray lock once for the batch.  Bundling zswap_init_entries() and
-zswap_tree_stores() with pool/objcg reference and charge batching also leav=
-es
-those optimizations without incremental benchmark numbers.
-
-[1] https://lore.kernel.org/r/axcHGVsHU-iawF6f@google.com
+[1] https://lore.kernel.org/r/axb9yK62wSqItol1@google.com
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208063714.2081=
-4-1-kanchanapsridhar2026@gmail.com?part=3D7
+4-1-kanchanapsridhar2026@gmail.com?part=3D8
