@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912495;
-	b=CRXHmJ2b2mnoP8XQO4wA7GNUlJckfOPmLjQla2QJ3mgbe/6Uy0hApqSk4LQUW2ekcYQT
-	 sb5vBUv4Yb5wy2Wx50W9G0WiwG+3f4W7Eci0t6A/y36Djdsm751GFjO8e8TizkzNwCmjh
-	 GBDoXyPXf3L1D5fJ6kTC2ydfL7z3EMwzR6ky6UnUbvTWL+xWhZb4DFrgAxoD5oxjyZQfc
-	 QZNGXYBMiA9gFAfKVF4YgJRpnUsBbV/aqtq06L4XlZ3k/qLw1Izmz3j6AQPas5TVquG1d
-	 AHfsRWjTte72GAYSsfTU3wYE0krh5XWzfjXSrGSDGh9TL1WDhrV8HAfZdvcJl/jvyMQ==
+	t=1796912499;
+	b=CJpT8m9LvvpZmA6EprulGTRYIdLhCsGHRCW/rdRKkIa3Cvhl1lCm78wGuzADE53gNLUQ
+	 5hYDlLJZIz9JXSGQghr8YENlnekDjvhUZpcrbeMCZTJb/AoFNY5artJYXrsq9tGbqB4zN
+	 AvULIchkjY8C9HCfdvrT/8KfaRNOxcfgoHTQ5FhQwH8eHBLDYpu4X3m604mPibw4TxWG5
+	 657Lcqc5pQ8YYS7KErcKNt9K5jnN2yDE0lxC2FBn3Lv5ClhFgN9rRGxfSSVix5KTxOQ3H
+	 /V4TD4UiQNdOWo3AdEUSRYAPRhFG3w6u2MmXc72mwAG34lMWCDw35Hsd2I8S+j8+S7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912499;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=8b3ohC3jpdkYiuwRaefCqaOLaz/crAiVxPqDCG4GDeg=;
-	b=P1Dgj92pceNpmWYxmD8WW2CZGZRRmQbRNkDBxi9VVc0mE20eFY82Cpb1Hjay8+jroZG5
-	 J8cw4uW2JRlHVUt3iCpA2f+IOlLhq+evPnNCgBYCaPhtmXQi/L9K+0Lw1Ryx6Yv/+d8FV
-	 PkkIaYRLgWZTR7Hbl8W3hm9PpZRrpx9DaPX33z9OyCjzIJHY15NioJ5T2y8rOadDH4x7A
-	 pFm9x1hWnxmW47QVf5T+yk4o48ZcaDkG7oilMPetgn0HbKQD4mm+kbpGCkupgkFRjqAlV
-	 HYw84IRYYvxj35RejvRgeezofJnt1APPwTYfSz5Q7VnhZ5Ao9DovQvuWLVmUKG3VlWA==
+	bh=C+FB9qQkQiUEgrB6mLd+Jt7nEklo5eLW/2uiK/Xel+Q=;
+	b=sSMHrrHvb0gi5jYmn8Wrxu1bRdRZSIxnDxbwM8P3xbEJXpFbY1voVJZfvku0b6mrZhm+
+	 R400pVaK1D80u8rUb/+bPRr85mpjNrKW6F7QU4JduzppKG444d3XvEAMfuOKeE+Xsb9Ct
+	 huUISZjetSTrzAiLVhe7U8iEUP1ve8XB7CgsOwOzSSCgcdbcNG4yT69fgQkzdgLI1+xpQ
+	 RHNOKX583E8LZKBM2ogl4Zp6EzW0eLai3JOg2i8kb4aysJmd/jmjuqYZLse1W0knvCjvd
+	 4J/akOeAxRr65OH0HdpejYg0WHnydiJDh9H78ep+reC3egGTMrtEYXEy0S8/LGsLnaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X4pIxQPX;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+QjHNyo;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A439606A687
-	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 14:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A439606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558E5606A685
+	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 14:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 558E5606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X4pIxQPX
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so6778555e9.2
-        for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 06:21:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+QjHNyo
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc22955e6cso4148745e9.0
+        for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 06:21:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796912493; x=1797517293; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796912497; x=1797517297; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8b3ohC3jpdkYiuwRaefCqaOLaz/crAiVxPqDCG4GDeg=;
-        b=X4pIxQPXky2bY7qYF+hjOD78NdL1ELGF8FtxOxS9KyGGUBkY9w7QGQi/99oQTUMz4C
-         6CaHUk/1BhGV60cahmyRkthys5fMIy/uJW8ScDhv/SXLWtmb2I/eNDOprwSDg8o4mvUH
-         DxaPyH2YFVTecOJqbzoafS9Zkyt5Ggm+Y9ruOvXyexikjA41PRgP8XyPbdPFr/VSDduE
-         XbZBk1uNLbMxXmUbZSbnoQV/z8eHaaCQF2mgHJVoRmVWynQx7hSWQzQSvvj9aaEx+WGY
-         mLXivvr4LTxQnYhDTn/JmxgT9l1B7gXMT72bY4YOWsHfW76DvlxQLraCioHAI3qH+VUC
-         ttNQ==
+        bh=C+FB9qQkQiUEgrB6mLd+Jt7nEklo5eLW/2uiK/Xel+Q=;
+        b=C+QjHNyoXam4LYs0FO2Zz+LZircCytaTaE2eqRtWcWWDe6UGePyWLmrjiZIutbP4/Q
+         95gaxWcDIAFJa+o62GGMlHPlhUYtKZfpvPUghUvBsR0RC81s2lP2M0DBIDdK6hzsYf94
+         QEt9ffc5qhkV6A2rsuZO4mu8KXf3+lqMEhGHeaj0u1nnFzlNfLqJP2VrE0OZZ2L9Xs+z
+         3hRDnEVgrazomrMzF9EN8SzrVtRxlZDWb7Y5oAJeaEOiUj3FOwJmF4z6S6kXxlGuys5R
+         hj1z6afLZFJG7wulFd46CjhuCQEdxWcAN2TZ3TP4y6jf1SOsVC9Yf6fInokeSfQL3aa3
+         zEHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912493; x=1797517293;
+        d=1e100.net; s=20260707; t=1796912497; x=1797517297;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8b3ohC3jpdkYiuwRaefCqaOLaz/crAiVxPqDCG4GDeg=;
-        b=kZinZinnmJ5CAXWd66DHCCrAniCLQ4kvycWlG6dPsMAgepFMhu8Gbgi/4GgathW9OB
-         qFCCSMYZLNlIC6nlMzA7DibwqIotFZSW0UjQylQDfP+0lWdxE0B4WL105qv7Ach+N8RX
-         inuO/gurl6n+ktmqBYWWSfI/dqwG0aah0FMCn5NKYAMlZxlcM8WpKvhvi+9SCUSqtUVT
-         Z1sC3R05tnHoivvc8XxxGsLArhlqO3wwftL+FQmmzne+uEON2hoCv3XEA+0ghwX5+qYv
-         ettiqauKwZ39IeNfWfNIn5HPPVphOkH9PLlcvG335gw/unwQlMnRbV/ZUYQwAcCekjqz
-         XbKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHGPUOHkIzUzM+tN14IhjsA0RFi+SULEsXWrwsJrVbz9Jt8vrjKvS8FMoo+YMC9UTf0dsz41nopWgqv0Lo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hLObbIFa6ZexLSehgmGCBYU2wUT54CZe5U2lfm1I1fDsbZ+Ko
-	pEfr3SJsCmJ7KOiMTmxQzGAwoohzR7GNSIYRxM5oMyciQz7M6mw9dJlO
-X-Gm-Gg: AZFdTZfOm3zr8JsnNWn4m1QousY1NOuHm5rRwkb43YxRjRLQjcJ9UaPzj9/U8I5UqAP
-	bR+MgrmNu8xKjUNkE4U9ewiofbwM92MJC6DQ6kc4fWQX3lxUxjUriPAZSSq4R8a01F3If5q68Xo
-	Iqdx01z4kfWGlNkROu4yhxmZV1x3+25pG6pHhT9EI19wkToCEBdGL7N/Z4+mOWlcIGt42rULeKt
-	ZSqfhZZ4IwD5FxzFIHupLjmur1dIiTfMUnRvjbRDzOyjFhcp2UIHaNsY1wz3yczm2AJ0d5O8+CU
-	8Ibhyofu0q52iEnku+66iCKwziU4m8GMPeqKOYwLTp6v8bIncpSkaAmizoJGYHMxoMwGSui99zo
-	THl9zdSBgQtzd3oZeudjv2mugd8fKT+v4BABloU5QcvpPAl5BYJmdtFWto9ViEcVJBZ2JP7dsJa
-	ASlEbyE2zbeVmm3B+BoHS82RoC4jAciZo+zXLWrevz6oVfpwa7gn6UFNp1wCLLafJFGuLYqrsxe
-	rwEY18eo233i6g9goZWgdUQpaEZOedpE6rb+4yxIfdchtLmm5ezDKipnsBiwp8E7R/xbFN7NxtP
-	tNqStNN0HLv6/di3CVLzck/r3hIZHc30hN3GrH0aiBlmMJeMmjxQLRlmgX6WVwM8eVgD+eKpTMC
-	J
-X-Received: by 2002:a05:600c:3b83:b0:4bc:1f4e:ba0c with SMTP id 5b1f17b1804b1-4bc1f4ebccdmr30694645e9.12.1796912493325;
-        Thu, 10 Dec 2026 06:21:33 -0800 (PST)
+        bh=C+FB9qQkQiUEgrB6mLd+Jt7nEklo5eLW/2uiK/Xel+Q=;
+        b=w1AemUDCTVU7MY2oLqI/hLMHbVn0q1jO2HcB7YXZ2BFYUPKQ7had5LlqtIgVDF8QCu
+         LDkszg8cpUWA5d7buiQeAY7th7ODHhydGj0uSPJ6FBwZ5lkp2SJzEdCl1+nUzLs/jDxI
+         4+3eTfpHUzI/0ShXj8ji3elJOUqqdallF1ksu5yqm5PUTKo8HjloQScLTux50FwGLeF3
+         hCC2tQ1L1XbAXgaupzs6J/njh9gw+JIwBpuGSdTAmaMKfdPofUw3bQ9P2cDE73rX0Epn
+         4ux4BqhvabTKMiKJmMuGA+MHtZXXLNVqtGVChJHmrntDzVpnu3ibYA0iu1wYUKGcO5ts
+         xo8w==
+X-Forwarded-Encrypted: i=1; AL+hErFrScr2es7kZauNKcWv21tZQvX1ptAdGmugG1Cb9f4e5rjfhWwBDtCh7AvYkS77q6bAWLWZdfQD2qGeoOY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BDcNkFJG16AW9jylmhRQDeviFrnbAhVSxNeKF/y/czKk4gutE
+	KgP8wKrYIDq285Nl2Nibs/P9GdOz512LhwiJsEDrx8IY8bsCmghriaw4
+X-Gm-Gg: AZFdTZeMeQfjTUaUMZWBZcF0+KuqAywc8hju4d7oO3HoYwZrFEvj82D06DkP5vnqmKD
+	dGL8Qc7SH28dH4u7/R/0vcasbbhVxe87Hg6RLY/tVG64kvTGk35u1i1VdXkGa7OexSriJp4jpAK
+	7ywDkjHaDD8jlaC5o8G4EymE233GGfzDQbCpHALOc7cskS+r/ajTZsHPZ6HTjh9XpD9/6f7/gto
+	PgJJ3BxDNjE6DJTr1jxnjVjyDD8VuAasdH0kFRAKGvym/HZ9MTtusu7i3t3u0Dvm3XbYH6GSsxH
+	zZBFwETUrUZ4xoHiI9AHA2U1vkmawZzjGX6nRFi6YQ0dLLjozqi4MI+RRr0g9k0fDUGOobZoyNU
+	/ELDXX9Q6CeE0rfZCJs2hChp4cM2nbz16LfBZC5SvWNVkH2p4IsULmbNeltyEMAANJO1JUbSqk7
+	ALnA6XqbaCNpuDGwJOJV48nkDp5EJVBakBsjppIgxSIz+RomPnu8D2eciWP3MqU+P5s519DprgA
+	nvCguM5q4mWTxptAGTKpJY7lC8Pv83mYBfVFnYsLxlooglxqiBxfAqznM6Zbz2mhcIfr46y0CfU
+	qDWickaEx/XqS5HWsjfmPQWGlU8clPhBptVXDaFeJ4ELWD0atEWkcu3XXRvvIchI6Pl+jfQ49B9
+	Bn/JKSmTHqQx4CKi9z614yg==
+X-Received: by 2002:a05:600c:8107:b0:4bb:aa4f:c022 with SMTP id 5b1f17b1804b1-4bc0eccb770mr115312895e9.2.1796912496658;
+        Thu, 10 Dec 2026 06:21:36 -0800 (PST)
 Received: from [192.168.10.105] ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.29
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:21:32 -0800 (PST)
+        Thu, 10 Dec 2026 06:21:36 -0800 (PST)
 From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Date: Thu, 10 Dec 2026 14:20:45 +0000
-Subject: [PATCH v5 05/10] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: Add
- Halliday
+Date: Thu, 10 Dec 2026 14:20:46 +0000
+Subject: [PATCH v5 06/10] dt-bindings: crypto: qcom,inline-crypto-engine:
+ Add Halliday
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-halliday-dts-v5-5-43cdd5b695dd@gmail.com>
+Message-Id: <20261210-halliday-dts-v5-6-43cdd5b695dd@gmail.com>
 References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -118,38 +118,34 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1066;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=1025;
  i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
- bh=m1sk2hA+3Nxq6t+0dlLFRrQWhQuwxbCLoMu+SE1/ne0=;
- b=TZtxs0l5jlX/tdV3NkOSVg5cQIp+kbW+dRZwweqy730O0zsLzCsOm4II9vimNB+bVfDYD7VQZ
- IMhKSOjAvzICYluZ190nux/I9bIGUYCpPjlzbR8VFLRxVQD+1RaebNb
+ bh=Gx6+oorRYQxdJ88+wpQwCGVo7rFRDE93IJC+jVTJI3c=;
+ b=vHyrGsk8Xs5lXX4jMu9nh5UixIweBLHnMc7a5tiyvLVlsp/HQWXzPE+Xg5c0XnR2vmx9cttVU
+ EQnauaOZ+8kB8pyGeG1XUdUJooBllDvU0xQYYE6QdPLUS2OdrrkToME
 X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
  pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-Document the QMP UFS PHY on the Qualcomm Halliday SoC, which is
-compatible with the SM8450 one.
+Document the Inline Crypto Engine on the Qualcomm Halliday SoC.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+ Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-index 10435a0b5230..a42bba9b550d 100644
---- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-@@ -28,6 +28,10 @@ properties:
-           - enum:
-               - qcom,qcs615-qmp-ufs-phy
-           - const: qcom,sm6115-qmp-ufs-phy
-+      - items:
-+          - enum:
-+              - qcom,halliday-qmp-ufs-phy
-+          - const: qcom,sm8450-qmp-ufs-phy
-       - items:
-           - enum:
-               - qcom,x1e80100-qmp-ufs-phy
+diff --git a/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml b/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+index 51068bfc7af6..233edc9afcd5 100644
+--- a/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
++++ b/Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+@@ -15,6 +15,7 @@ properties:
+       - enum:
+           - qcom,eliza-inline-crypto-engine
+           - qcom,glymur-inline-crypto-engine
++          - qcom,halliday-inline-crypto-engine
+           - qcom,hawi-inline-crypto-engine
+           - qcom,ipq5210-inline-crypto-engine
+           - qcom,ipq5424-inline-crypto-engine
 
 -- 
 2.56.1
