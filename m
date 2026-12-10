@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928181;
-	b=RaFgF/05PcVmqWl/jjpulDPnkMB66uSGWk6RQ98nWM+hSMSMc0320MIi4kyE+uiXZIb1
-	 CrKz/jp/rEiGrdxgL8VDpOTUwui73M5DVY4C/1HEB7Ueu7vogf3bpWMbBzEun+ZXJtC8y
-	 mAVHYY5cA3iR44SE+8n0CtyWhkxUI/9VVqamtcyPnTkvozZto51fI2PvbhbB4cRbbaBRh
-	 YdGOM+A7MjT6/IvvT4Vc2yWzuuDFSg7zCOtFfD6lIqaGLzpX32jXUVU10XI1TaDmMytAS
-	 Rw3uesYVZmsRSzzvFrDJc2rukGZWbj1Sgxk+MARPFo9Vq4MeHX3CQu63nEyrxUfxjTA==
+	t=1796928318;
+	b=o8jbobt/QMj0KFTKLr89Ozn1M5mWQLMiqAjWLxHVM8TlUR1CIcPK1GvMeArEaRkWeffK
+	 mZQVvkvienVoWskmF3R7DrypKOk2zOyVj2ZZL7scUgP6XSHiOZJ09xQF38KlfYQngkTHI
+	 TtQwdQ7VkPfzLfUFfzIQw+SnqdPNZ2W1FMlYvJUPS3C46XjeDeg8ofc+rbQ5mOCc8MPCx
+	 OdxYU4wYQASU3YTCRQ/V1OONJwoKcjP9G8TsiOR3+j+0bYu9t6RT+5S/DB8lZKw285SOL
+	 2dpspfpJTV9T/Ep7F9o+MC6HVhH55XClzZpgdOLDg5CDR8NcS/v5DbDnusEsQoA9zyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928181;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7zJlc9rLl7/NjVvpfnsN/SCmHRo1eWmxe2geRuR1qho=;
-	b=F8hw+jmxJTTmpO7TXzp+JTDULSwKk5bY6SnK01537zhL1pJv+xKzTuiG+KyA0tQXEvoL
-	 YsIkuHqlSKdq/eHYRQYUJVGqVymPGQVpkfBWHU6QCNpj4IeqwMnDpHdmAZh430hWmT6TF
-	 y7s7D/US9l5Jdq94JjbzcVkV6OxFUdfvaaEXDC3mx9y0tu99e75bn30VqKQzgdxixe87y
-	 2R6/KMN+UG5SNotJUNXNrkXQJvYB3Unu1eLdvYXfJFBgmzgoiRJyudDoNcuE2q3E/k/Uw
-	 ilA6zExawE+zhkTuGclSFGeqtRCmcunwYFFYj5uSClJkohta4bCtozn2Qd/7bxOHVfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928318;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xALBSlPXN8mRvU5Q0aKYnHpVIy0JkXk0D/97eu0iuVc=;
+	b=Q2Y3iNwM+DT4qSTZGI1rSHr1ezdXmgXh9fWDvNvln6ySM3PM3rygJqHg17L+hBaurdSG
+	 95oH0vzjOSVxnUjlQp3PloKC0T3GmnnNi4pp7s1BL3upcCVNOhbQJHyEYd2qTOEGrU1+Q
+	 s+MumCkGUgHCRAmUelJfIh9C3/6R/a0e9N7W1mdPPnmp9muAveIFfWRC84gQvbn7uA5Bn
+	 VtH7goxJf7evsAJXvA4f2g9eppBchw7q4zDZcYfbuIdwm/YXgn9yonmpdlhnP0HEHEmCw
+	 ScWiyF7DWuGhk954OMFo+QtliyTLwYnJgZka922k64gxkrRt0aq2N1XHiyU6dg9WO3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrNusXW7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BE14606A31D;
-	Thu, 10 Dec 2026 18:43:01 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=f1ur5wIe;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DE92606A325;
+	Thu, 10 Dec 2026 18:45:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DE92606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrNusXW7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B40821F00A10;
-	Thu, 10 Dec 2026 18:43:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928181;
-	bh=7zJlc9rLl7/NjVvpfnsN/SCmHRo1eWmxe2geRuR1qho=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XrNusXW7zDTcGCwRhLwGKn80aeP4OtSfNUzHsKmH50qpWxTFSZr8KZTHx7J5l/VEI
-	 nRtNnwCq/wDdwZlIzrPS8QZ6nmLOIB7F3Mmm7XM5xIPaMIi81UdkixdHRm2WNP7C+x
-	 1l9EV+Dt+eo1oPwcyxm7wiRUm5a81CSuaH8Srjt9eaUwhhMMcBE0nZw7cG12VaQX7Y
-	 5Jh2Mk3ybJ7QoZj2N4lGBNIl19hlaMEt4Tx0NqsRjWh54DzZ1Hs3u4plNmvqzaUUJC
-	 SnzcqtucmVgN+w9/7B/DVXY80McJaI1agI+1C9pHl2PtlPV2Q+QpZtWf16G+tSoa56
-	 24zsgmBBiCvAA==
-Date: Thu, 10 Dec 2026 18:42:59 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: James Burton <jamesburton@meta.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, davem@davemloft.net,
-	dhowells@redhat.com, jarkko@kernel.org,
-	linux-crypto@vger.kernel.org, keyrings@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/1] crypto: af_alg: Require Read permission for keys
- used by hashes
-Message-ID: <20261210184259.GB1623288@google.com>
-References: <20261210160103.2981813-1-jamesburton@meta.com>
- <20261210160103.2981813-2-jamesburton@meta.com>
- <sashiko-outbox-261588@kernel.org>
- <20261210164433.EB2A9315117A0@devvm45918.cco0.facebook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=f1ur5wIe
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 66F5220B7167; Thu, 10 Dec 2026 10:45:14 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 66F5220B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796928314;
+	bh=xALBSlPXN8mRvU5Q0aKYnHpVIy0JkXk0D/97eu0iuVc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=f1ur5wIee1ndFfCBqAlV5r8c5oAoBIhsNiVNc1RF9Pr3nk/PfhvnOldkTQaGdWiOJ
+	 v8M1e0sRKn491FEviYuwLBQlBLZsJ/EDhWgyzv8oixJaQpNzoum/klhrMJw5rVo2Ua
+	 LRG4SPY9WhJtbeqALxD229ByK1+wlY72MGlttJW8=
+Date: Thu, 10 Dec 2026 10:45:14 -0800
+From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+	ssengar@microsoft.com, srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com
+Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
+ SMP bringup on x86
+Message-ID: <axrzOgmhllba6ahx@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+ <20261210183100.GA1623288@google.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,55 +72,119 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="6BTIykc4tEDCjwNO"
+Content-Disposition: inline
+In-Reply-To: <20261210183100.GA1623288@google.com>
+
+
+--6BTIykc4tEDCjwNO
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210164433.EB2A9315117A0@devvm45918.cco0.facebook.com>
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 08:44:33AM -0800, James Burton wrote:
-> Agreed. Requiring Read and user keys on every hash socket breaks the
-> documented use of ALG_SET_KEY_BY_KEY_SERIAL for MACs with logon,
-> encrypted and trusted keys. A logon key is meant to be usable without
-> being readable, so hmac() with an unreadable key is intended
-> behaviour, not a leak. I withdraw the v2 hash-socket rule.
-> 
-> What remains is narrower: keying an invertible keyed hash from a key
-> the caller cannot read returns the key. On 6.12 stable that is ghash
-> (and polyval); I first saw it on a Debian 13 kernel. On current
-> mainline those are gone, and the seed-keyed checksums (crc32, crc32c,
-> xxhash64, all CRYPTO_ALG_OPTIONAL_KEY) are already outside the default
-> hash allowlist, leaving only af_alg_restrict=0 and AEAD templates that
-> wrap such a hash through crypto_grab_ahash(), as the review notes.
-> 
-> Proposed v3, for comment:
-> 
-> - keep KEY_NEED_SEARCH and all four key types for every socket type;
-> - in alg_setkey_by_key_serial(), for a hash socket whose caller does
->   not also hold Read on the key, refuse algorithms whose output can
->   reveal the key: anything with CRYPTO_ALG_OPTIONAL_KEY set, plus
->   ghash/polyval by name (they carry no distinguishing flag);
-> - leave callers who hold Read untouched; they can read the key anyway;
-> - handle the AEAD wrapper case the same way on the aead socket, or
->   leave it for a follow-up if you want this patch kept to the hash
->   path.
-> 
-> If you prefer the check at the algorithm level (a flag for universal
-> hashes, or a hash_allowlist entry in stable), I will do that instead.
-> The stable backport is the case that matters.
+On Thu, Dec 10, 2026 at 06:31:00PM +0000, Eric Biggers wrote:
+> On Thu, Dec 10, 2026 at 08:38:07AM -0800, Saurabh Sengar wrote:
+> > The CRC and crypto library initcalls enable static keys and update
+> > static calls according to the CPU features. As subsys_initcall()s they
+> > run after the secondary CPUs are up, and on x86 each of these updates
+> > does up to three broadcast IPIs to synchronize all CPUs.
+> >=20
+> > On a 640 vCPU Hyper-V guest (AMD EPYC 9965) that is about 170
+> > broadcasts, and the library initcalls take about 250ms in total:
+> >=20
+> >   sha256_mod_init()        41ms
+> >   sha1_mod_init()          37ms
+> >   sha512_mod_init()        35ms
+> >   crc32_mod_init()         24ms
+> >   crc64_mod_init()         24ms
+> >   aes_mod_init()           21ms
+> >   chacha_mod_init()        18ms
+> >   gf128hash_mod_init()     17ms
+> >   crc_t10dif_mod_init()    12ms
+> >   poly1305_mod_init()      12ms
+> >   blake2s_mod_init()        9ms
+> >=20
+> > On x86 the boot CPU's features are known once arch_cpu_finalize_init()
+> > has run, and the alternatives are already applied based on them before
+> > the secondary CPUs are started. So these initcalls can also run before
+> > SMP bringup, when code patching only has to synchronize the boot CPU.
+> > The x86 perf code already updates static calls from an early_initcall().
+> >=20
+> > Add cpu_feature_initcall(), which is an early_initcall() if the
+> > architecture selects ARCH_HAS_EARLY_CPU_FEATURES, and a
+> > subsys_initcall() otherwise. So nothing changes for modules or for
+> > other architectures. Select it on x86 and use it for the lib/crypto
+> > and lib/crc initcalls that select optimized code. The ML-DSA initcall
+> > only runs the FIPS self-test, so it stays a subsys_initcall(). The
+> > libgf128hash initcall still runs before the libaes one, as libaes
+> > expects.
+> >=20
+> > With this change the library initcalls take less than 2ms, and all
+> > initcalls are done 263ms earlier.
+> >=20
+> > Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+> > ---
+> > On x86 this selects the code from the boot CPU's features, rather than
+> > from the features common to all CPUs up at boot. I don't think that
+> > matters: the alternatives are already applied from the boot CPU's
+> > features, the secondary CPUs set XCR0 from them, and a CPU brought
+> > online after these initcalls was never checked either. But please let
+> > me know if CPUs with fewer features than the boot CPU are meant to be
+> > supported.
+> >=20
+> > My patch to batch the static call text pokes on x86 [1] gets all
+> > initcalls done about 108ms earlier here on its own. With this patch
+> > applied it makes no measurable difference on this guest (3435ms vs
+> > 3440ms, mean of five boots each), though it may still help elsewhere.
+> >=20
+> > [1] https://lore.kernel.org/r/20261209183846.1067377-2-ssengar@linux.mi=
+crosoft.com
+>=20
+> I agree with the premise of making these run earlier.  However, this
+> patch overlooks that most the crypto and CRC code uses kernel-mode FPU
+> sections, which need to be considered as well.
+>=20
+> In most kernels the requirement is just that the code functions
+> correctly: either irq_fpu_usable() needs to return false, or it needs to
+> return true and kernel-mode FPU needs to work as expected.
+>=20
+> However, the FIPS self-tests are in these initcalls too (for certain
+> algorithms like aes, sha256, sha512).  For kernels booted with fips=3D1,
+> kernel-mode FPU does need to be usable in the initcall, as the optimized
+> code is supposed to be what is tested.
+>=20
+> Anyway, I'll look at the details of this patch and whether there's any
+> interaction with the FPU initialization code.  Just it seems this was
+> not considered at all yet.
+>=20
+> - Eric
 
-FWIW, I pointed this issue out in the original code review in 2019
-(https://lore.kernel.org/linux-crypto/20190525031028.GA18491@sol.localdomain/)
-but it just got brushed aside.  So here we are again.
 
-It's probably time to backport af_alg_restrict to LTS, which will help
-with quite a few of these issues as it would block ghash, polyval,
-essiv, seqiv, authencesn, etc.
-(https://lore.kernel.org/linux-crypto/20261210011930.3397-1-z2ad0nam@gmail.com/
-is another ongoing one.)
+Thanks, I should have covered this in the changelog.
 
-The logon keys are just broken by design though, since they have no
-usage restrictions on them and by definition can be used with any
-algorithm.  So while restricting the algorithms helps, I don't think
-that hole can ever be properly closed.  In general the right fix is to
-just not use the keyrings, as they do not have useful properties.
+I boot tested an earlier version of this patch with fips=3D1 on the same
+guest, and it came up without any warnings or panics.=20
 
-- Eric
+Here's my undersatnding:
+On x86, arch_cpu_finalize_init() calls fpu__init_system() and
+fpu__init_cpu() from start_kernel(), and fpu__init_cpu() sets
+kernel_fpu_allowed on the boot CPU. So kernel-mode FPU is already set
+up before do_pre_smp_initcalls() runs.
+
+Please let me know if you want me to run more tests.
+
+- Saurabh
+
+--6BTIykc4tEDCjwNO
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCaxrzNQAKCRBbHLbp+maJ
+pvpmAQDYbmk70GRXreW9jI+k2w5jyI5GNno7VU+YWkqJEgNwfgD/SzxTl/GF68u+
+gAyIz6gsBhuGr1fAPq8J8cibJj2lQAo=
+=p0x7
+-----END PGP SIGNATURE-----
+
+--6BTIykc4tEDCjwNO--
