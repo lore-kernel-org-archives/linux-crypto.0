@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867702;
-	b=sg6Hm6SpjIUuv1TDd130YoQ94U0H9SDCs3WZ89lsh1ueIG8HH8CeF8QTGkV51l9UrDI0
-	 nTBpCmNqYo8shj/iw5/vOoOmruHGisPTO3imYZUQF2px2Z29xKu1cn8EiIAe62Qz14knw
-	 mjGWJ5gpDv7EaQ1MhDgn/1DdZRY9KOnnCmYFq4t/OvzNycw/VGUfYStwoZ62sXI5gC8Lz
-	 dqjyQmTn5UaItXi/eviHkhTLLAX/Cxs6gLwELcwyrhPH2e4wjMi4yslFsmt/o9BAE8ETI
-	 60tEXg3k8C91kwfL+c6iSJ5QBFGwAgW0c/fnEpwCKSxnOQW7qgNJnUphlsE2tz4p47w==
+	t=1796872278;
+	b=tk+L0FEVkRAnlcTarKSD/nkVBNbMXucQfdD0k/witfwV7QyYtBTBKs0rCYyeDWIhpQOR
+	 J52bA02sbe6GbFbILw5cW438SBvdSPqMWZbWLcK3cl0yR5syXF4CKhxihhbIJ6kq5E6R9
+	 QP3KVT8ZdCJaTYXBBRJeMX6lMcHWegFVsd7U0BaVbVXiKZt1ijaRY2tqcbIoqVbPBpXB4
+	 1nPH7iCghLvIa8UyXCshovaYTGNYhmCZ5l7xnadbw3kedx0MKZz45p5Axp2mnkeU7HJg5
+	 CwMdO2YertBO7A/JqyAtXWhh9/0YKvNA/kKlZ+xsfEftbzooh2g3zPudbY3DNyNH+rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867702;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ZvQHBqXuoA6CqdDgehUuJdpyGM7BgtHRJhSKmE6mI9c=;
-	b=eJ+1UAZGLPmJAcv4Fzq4N33Plo72vdO/Kwm8LG3HqXcTPD0uyyenmMN8PSsV3CxTa91v
-	 CsHv7IgLpZKj0jFYV7gysVxCDf8K6X+RP+8SNjDi232BhAVr/Q+tfJL89cCJ+MRnPViRt
-	 637GQyCTyA2sDOtF5YXpbyxEm/IPcha5xKaM/9BwZ0RHK1yAkgZ1RWiI+BniQiwMUmxLl
-	 hIy1wKrs+mYsKH3K+T2U2cZBO7IwPhmWKdk1s8twpzqgY7X5NiEH2AsYcWv0ScGe3s7Xo
-	 r6Lkyq0A3n0rIDnLccb8opZkkYOMFjeH1H5tmd4+gwIXEkDpBAc5t/8+Xa6OyDPnIeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872278;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lEz5eR2e4Sl1FLvvl8e/MeXiyWCWlbRZVkPMB6WZs/U=;
+	b=4eZmZVEZprNFKcNkPbeYA111faBtNxmqTQV2yiitQ3zR8491ISzSjpFrIKrr3kmhw3Ic
+	 g2cy4XUcx1LyklFvWP8Zw8e4UbMBJgc4BhYxsJNkQEOaD2/1tA2yFWX8rjhYr4VxWAgDX
+	 c8lfQRBIwa7xlekb/84tRon73jqnqphPV7ekomQ5RZ/w22Wrqz6NbzmdlZDdPjXpkSwaq
+	 OVfu3pPBj2VI65zifbJZ+IKXhikxgQRarbUAjkcpyuVyQVDg1/ikiMjt3urgbJljjqhYL
+	 iqqu2nHtxbkQ6zWy+K4p1ADdW1BpKVf4AV1KcTnJaLNEsFyluLQsLifhX9Lyv4V0ILQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiDNB+jg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMQO3BhS;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B874606A31A;
-	Thu, 10 Dec 2026 01:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C02606A338
+	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 03:11:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C02606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiDNB+jg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10AB61F00936;
-	Thu, 10 Dec 2026 01:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796867702;
-	bh=ZvQHBqXuoA6CqdDgehUuJdpyGM7BgtHRJhSKmE6mI9c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jiDNB+jgYVcKRbEC1mrN8Eyq3l+MW+TK4UafqKjpzf5300s93P2ptzXU4ODZ/y9dW
-	 0IT3kycRbWAReyibBCJR90q0hDrJcq88tawBXJvFdU38akESgHoO7N/rXobHHpcYUH
-	 sHQu+KdDQcAMVpGgJsYxQxoogBhED7n47Al2MEyC9E354EVnp6ZMIlCcILgm4iDliU
-	 wtaTXckJ1yh5a2lSbXW9nEXO+aefUz5/xdrh8be8Z0bqhoNlDbRUC95JBsVwuJtMYZ
-	 s/sxmmbxbYCiX8EHly2CSdqGGc0CRH8QAjlbjD3dDjgsJzuIB1r1BnrIyP33gRPdl1
-	 NGXL49YL7xO2Q==
-Message-ID: <sashiko-outbox-259975@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/1] crypto: af_alg: Require Read permission for keys
- used by hashes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Burton" <jamesburton@meta.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, davem@davemloft.net
-Cc: dhowells@redhat.com, jarkko@kernel.org, linux-crypto@vger.kernel.org, keyrings@vger.kernel.org
-In-Reply-To: <20261210013316.3475918-2-jamesburton@meta.com>
-References: <20261210013316.3475918-1-jamesburton@meta.com>
- <20261210013316.3475918-2-jamesburton@meta.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMQO3BhS
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b403511a3eso165739a91.1
+        for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 19:11:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796872277; x=1797477077; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lEz5eR2e4Sl1FLvvl8e/MeXiyWCWlbRZVkPMB6WZs/U=;
+        b=mMQO3BhSXCDUDXP8X25hqSBjYJGqACxkFohA/ZTsmnwt6MPBVTWPcALXN/0yrq++g2
+         UeDcgbP3nYEmfx5XE8ttiMx2f1HKsms8cDi9PM4vhSHcpro3kMgszZqJY0NFv4i2BnOU
+         tmQwoG4pJQ5Ynnpl7IaKd3omtwfAGIl7Kr0I2tPh+v0geVgSiMCMhYEL+BSUlE2wRIq8
+         cDgJzo9zKi/YFEMVBDzmE7pJ/itC5TrcuDMkoSoyWe+Bz182p0t/w2rFzm2M2EwQTcUQ
+         C1o+Yqgpt9MkmIoSzeKnnEjxiS4J2nTHOhyaTwzz6dIUAbbEuCnAxwMmCV6ZiqM9cCDH
+         lRKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796872277; x=1797477077;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lEz5eR2e4Sl1FLvvl8e/MeXiyWCWlbRZVkPMB6WZs/U=;
+        b=d+TCYoy55jFTBcOLhOUnUcvEViX2lIwd97l+he5Y5PRMRLdxN3GNcGezNcpzMmLoYc
+         cxcG4R7aiVQ0sQhcI5gMEJnIlcdAol0mtqYjUbNtnJ1u848mebcu0l5ib/ho2iSvCWtG
+         834x3xFRc6geOwUhyukwiignhuMPiBQ87S7uT+nG46R0fk5NpBiIVr7uRkAOJK0ljUlT
+         GJ5yMD8vKgCoT2Db9tfLuXcngNQK7YM02SLiLzlBIbgtEt06+PsNdonY6JjYsQ+YjANp
+         hG+7nG2re4tbv3/TpgRb0hQ5in9WARVntTX/kD+fEcNCQLAlv1Xnp7RMO2SeK7QFgXQU
+         0VGQ==
+X-Gm-Message-State: AB4q+uF+0HDgVqm15/dm4xWQLqLBMUCzsD1Hc16X/R7Vbm7ZnsC0c9Ay
+	ITvrE4lHDG6gG3mIDPAxxuEKmPQmCucdWAhBY48OfCSWP0JbGhCyl9dArWb9cb0Efs8=
+X-Gm-Gg: AZFdTZdP5elm/6YnneC6keN0rCxMNFud+FNnBdXlWfqwk0l869xSNrk4cMI4le4L/Ji
+	TskRqvJdO50Mboak0npVPAaEszdSSaox2q/Oui1fObzsEzYJ6xf+jFt75x6/oCgj2F05M6XU4l2
+	AFstWfcw8cgpe0AQCYx2aDFY93XbhUvOCzbneuBXy8BzPzaF4uhC6bSnP99DGL3CVkuG1aegpqP
+	WLXJvCtgAtuc5Q9d10XYrpr45SWOWPku/85FakMqMo+S5SVu6X6iThogmCzY4M6cNorjcjTslaG
+	yksY/tZ4itIXQlHIO1X1mnpJXD2tb1ubIgNgTCeUozAeypesZJlm1YuvhqfDEIX6TFF6ZoBwvK/
+	9JhLTgWDiz//1S0VSSM2xsdFAZZeFjbfrPcxhDYGVwdVUJSCOr0A6dMdkCNGbS8G2eGXDm66+po
+	irKxZeQ9Law3019dyWE5Cec84xJ6qo4Hwz75GKxtphYrgtBT2KiwCnOI2kUMOAG+LlV8/BZJs1Q
+	STo4+eXQqdW/nHSGOGdM2pdE/2syTUIV/g+PC6dCVO0ARYAsoSFl15Km5zqw0J/HqWvCtlix1HT
+	zgQnZweh0w8o0fIMjTTJGxABASPO/MUURwUM1uOMz+Miqx9TVUc1zAf0Jhzg3PoUEwpRv6tYcnZ
+	Q66zaeEvYbhDm3elJ9N7O+waXFIwTx7TerhcPms7wM+8pOqbCLB7s/OdZ
+X-Received: by 2002:a17:90b:524f:b0:3b4:22d:e072 with SMTP id 98e67ed59e1d1-3b880c175d5mr5759425a91.5.1796872277391;
+        Wed, 09 Dec 2026 19:11:17 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a052873bsm1066734a91.5.2026.12.09.19.11.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 19:11:16 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org
+Subject: [PATCH v2] crypto: geniv - copy the IV to dst for out-of-place decryption
+Date: Thu, 10 Dec 2026 12:11:03 +0900
+Message-ID: <20261210031103.5032-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261210011930.3397-1-z2ad0nam@gmail.com>
+References: <20261210011930.3397-1-z2ad0nam@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,75 +97,102 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 01:55:01 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] crypto: af_alg: outdated ALG_SET_KEY_BY_KEY_SERIAL docs in
-  userspace-if.rst
-- [Low] crypto: af_alg: hash sockets change unsupported key errno to
-  EOPNOTSUPP
---
+seqiv_aead_decrypt() and echainiv_decrypt() pass the IV to the child
+AEAD as part of the associated data, so the child never writes
+dst[assoclen, assoclen + ivsize). For an out-of-place request nothing
+else writes these bytes either, although they are part of the output.
 
-commit 9de68b0ef142ee2cf699d5e7bff9cff82194935f
-Author: James Burton <jamesburton@meta.com>
+Since commit a664bf3d603d ("crypto: algif_aead - Revert to operating
+out-of-place") algif_aead decrypts out of place and copies only the
+associated data to dst, and recvmsg() returns the unwritten IV slot to
+user space. When the result is received with splice(), dst is a page
+allocated by copy_splice_read() without __GFP_ZERO, so each request
+returns ivsize bytes of the page's previous contents. With
+init_on_alloc=1 these bytes are zero.
 
-crypto: af_alg: Require Read permission for keys used by hashes
+Copy the IV to dst for out-of-place requests. dst only has to hold
+assoclen + cryptlen - authsize bytes, so make echainiv_decrypt() reject
+requests shorter than the IV plus the tag before the copy, as
+seqiv_aead_decrypt() already does. The child failed such requests with
+-EINVAL before.
 
-This commit updates alg_setkey_by_key_serial() to require KEY_NEED_READ
-permission and allow only user keys when setting a key by serial on
-AF_ALG hash sockets.
+Before v7.3 any user can bind these templates through AF_ALG. Since
+then they can only be bound with crypto.af_alg_restrict=0.
 
-> diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-> index 097e20abc9871..b8c258abec926 100644
-> --- a/crypto/af_alg.c
-> +++ b/crypto/af_alg.c
+The problem was found, and this change and its tests were prepared,
+with the help of an AI coding assistant (Claude).
 
-[ ... ]
+Fixes: a664bf3d603d ("crypto: algif_aead - Revert to operating out-of-place")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+---
+Changes in v2:
+- echainiv_decrypt(): reject requests shorter than the IV plus the tag
+  before copying the IV to dst, as seqiv_aead_decrypt() does. v1 wrote
+  past the end of dst for such requests.
+- Kept the Fixes tag: the IV slot is returned to callers only since
+  a664bf3d603d.
+- v1: https://lore.kernel.org/linux-crypto/20261210011930.3397-1-z2ad0nam@gmail.com/
 
-> @@ -356,14 +357,20 @@ static int alg_setkey_by_key_serial(struct alg_sock=
- *ask, sockptr_t optval,
->  	if (copy_from_sockptr(&serial, optval, optlen))
->  		return -EFAULT;
-> =20
-> -	key =3D lookup_key(serial);
-> +	if (!strcmp(type->name, "hash"))
-> +		need_perm =3D KEY_NEED_READ;
+Tested in QEMU on x86_64 with KASAN, on v6.18.67 as an unprivileged
+user and on mainline b83b037f934e as root with
+crypto.af_alg_restrict=0. With this patch the IV slot held the IV in
+every round when the result was received with splice(), and echainiv
+and seqiv requests with cryptlen below ivsize + authsize failed with
+-EINVAL as they do without it, with no KASAN reports. Other stable
+series were not tested.
 
-[Severity: Low]
-Should Documentation/crypto/userspace-if.rst be updated to reflect the
-hash socket restrictions?
+ crypto/echainiv.c | 9 ++++++++-
+ crypto/seqiv.c    | 7 +++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-The message digest section directs callers to ALG_SET_KEY_BY_KEY_SERIAL,
-and the setsockopt description still states unconditionally that it
-requires KEY_(POS|USR|GRP|OTH)_SEARCH permission and supports user,
-logon, encrypted, and trusted keys.
+diff --git a/crypto/echainiv.c b/crypto/echainiv.c
+index e0a2d3209938..ab66fd7bcc71 100644
+--- a/crypto/echainiv.c
++++ b/crypto/echainiv.c
+@@ -79,7 +79,7 @@ static int echainiv_decrypt(struct aead_request *req)
+ 	void *data;
+ 	unsigned int ivsize = crypto_aead_ivsize(geniv);
+ 
+-	if (req->cryptlen < ivsize)
++	if (req->cryptlen < ivsize + crypto_aead_authsize(geniv))
+ 		return -EINVAL;
+ 
+ 	aead_request_set_tfm(subreq, ctx->child);
+@@ -93,6 +93,13 @@ static int echainiv_decrypt(struct aead_request *req)
+ 	aead_request_set_ad(subreq, req->assoclen + ivsize);
+ 
+ 	scatterwalk_map_and_copy(req->iv, req->src, req->assoclen, ivsize, 0);
++	/*
++	 * The child treats the IV as associated data and does not write it
++	 * to dst, but it is part of our output.
++	 */
++	if (req->src != req->dst)
++		scatterwalk_map_and_copy(req->iv, req->dst, req->assoclen,
++					 ivsize, 1);
+ 
+ 	return crypto_aead_decrypt(subreq);
+ }
+diff --git a/crypto/seqiv.c b/crypto/seqiv.c
+index 678bb4145d78..9ace1c0b1d93 100644
+--- a/crypto/seqiv.c
++++ b/crypto/seqiv.c
+@@ -119,6 +119,13 @@ static int seqiv_aead_decrypt(struct aead_request *req)
+ 	aead_request_set_ad(subreq, req->assoclen + ivsize);
+ 
+ 	scatterwalk_map_and_copy(req->iv, req->src, req->assoclen, ivsize, 0);
++	/*
++	 * The child treats the IV as associated data and does not write it
++	 * to dst, but it is part of our output.
++	 */
++	if (req->src != req->dst)
++		scatterwalk_map_and_copy(req->iv, req->dst, req->assoclen,
++					 ivsize, 1);
+ 
+ 	return crypto_aead_decrypt(subreq);
+ }
+-- 
+2.47.3
 
-> +
-> +	key =3D lookup_key(serial, need_perm);
->  	if (IS_ERR(key))
->  		return PTR_ERR(key);
-> =20
->  	down_read(&key->sem);
-> =20
->  	ret =3D ERR_PTR(-ENOPROTOOPT);
-> -	if (!strcmp(key->type->name, "user") ||
-> +	if (!strcmp(type->name, "hash") &&
-> +	    strcmp(key->type->name, "user")) {
-> +		ret =3D ERR_PTR(-EOPNOTSUPP);
-> +	} else if (!strcmp(key->type->name, "user") ||
->  	    !strcmp(key->type->name, "logon")) {
-
-[Severity: Low]
-Is this change from -ENOPROTOOPT to -EOPNOTSUPP intentional for key types
-that were already unsupported?
-
-Previously, passing an unsupported key type such as a keyring key
-returned -ENOPROTOOPT on all AF_ALG socket types.  Because keyring keys
-grant KEY_POS_READ by default, lookup_key() succeeds and hash sockets now
-return -EOPNOTSUPP while skcipher, aead, and rng sockets still return
--ENOPROTOOPT.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210013316.3475=
-918-1-jamesburton@meta.com?part=3D1
