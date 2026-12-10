@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928969;
-	b=20ZY1h4d00xqXPrZ1i7x74kxvO3NrTD9HwlUChCxNXZEei5L/XtMBtGXRGtCZRvvCNpL
-	 maM0YGPbofBkhHwQbD8ZafKMdUhTcmJwi1MRbgW1WVJqNFvIPGIdnK7vSA8P+Xcq39z0e
-	 JBfLeEXoBfwK7BRhK7r7R/b5LC9TSaHf7EGZTJaEyxB8bxPji43fJY+PDX+FrL8Q/p0JB
-	 d/NsTdiqQG2Fnx8it6okpsDwWn5+dICu/6C6C1pkDOpBnuQE1JUygVLbMZfficyvgvYMA
-	 xT1qskRwlvfNCQjNamtVRoqRbhpAJum6LtwJCb+jxnbZS/9YZgXbcv7CLIYWmr/vKuQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928969;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=h5C6cepAoioTQgBGcxLAqpEkKzZJ6dAw9Sm5aLIaVZA=;
-	b=ivPh7R7RinRWVgD+Ek71z0lyouN/ay4DaEi+gImc3v2TdpYvAHb0btbadxgH/nY0+teC
-	 r/mZswG19pgspYvG+UTjQlHNr8O7chjQXn51F6Bwe3sSHaqkI6mvXw8fCGmYZbSYOBU8M
-	 c5B02f6fbY6Irb1KG0/sPuBlUBgjl89MmYoOBwRzzY5UaFM26qkYTr0XmyXzKfQkbOd31
-	 WgCheQD/RSX01WOcFFAWCcUULnSt3Tw30/8lZ10i6ug7yGgn/V/nfZzaVUcvpUkQyhrgy
-	 aMHcEdlIP2CWURZp/kWutQjpK20rWYkXfrm7x0sWPyKc76kBcadoIVt9Rqr+PSW5P2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGx95iG2;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796929892;
+	b=SLindUZFa4sonnA0JD+RkcyOqNUwwiRI/TL5FMsvO2oe3o5Du5YEu/qOOVmLAhBSj6a+
+	 CdZ66voTJ3/KECXLlP9Jpy21k2BzcIpwCmAoVbjK1fjvK/QoQgWogFVWdEv0aq75/pCJq
+	 KHmsrhGCE3OaJUafdH04yXEmenFkQfFaOyy/7UQKeTTTUuMvc0NQUoQz548VJzTKqQre/
+	 6Qd72UVldZk/BS0wLFqH3PvlGbV44Sdj0a9mSzGN57QcFIjQ1hOi5iYRwpF0PdeNliDRS
+	 8gEjda87k5SQ3yNxt2drwVIi/+QeiBPypL9rGITVGGv3Xk67W9caXXBXdhk1j1/xBqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929892;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=S421W4rhEEMg9fl5N602FOAhYWJ1qEfwTK7scOYX0q0=;
+	b=a142L1Nta+uZU63KMKGGZdNT2jtthe4hK/OutA04LpqR/QKZ0m07sithF64x6PD+bg3U
+	 xQDWe/Dl7ANroEEhtXOdTMNdrzBF+RsxXWWgzWyDOPqrITWf9TgNla++b9rCjIjvhTrb4
+	 s4JaMc+Qm/p3sRzb4YgE+AlhhGlxBeWOs3aFagqQ2r1oL8YzXoCtM9Id8nrr8FKF7w3D7
+	 FTCMhir+8UWmhH30mwOcC39VXfSY6srN6fVaKz50aRIaecsfm1WoRhHf8khk4V5Zh7KW/
+	 HSUDxa1gp5ZJWh5u9AP6FyciQn5UGuYjDJtNf4I/wfX3ckvatysSn0ADAJJcPy6qevw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOQ53sVe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79831606A31A
-	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 18:56:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCE5606A330;
+	Thu, 10 Dec 2026 19:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WGx95iG2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC9E1F0092B;
-	Thu, 10 Dec 2026 18:56:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EOQ53sVe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796929891;
+	b=rDTqIySdxAZ6eh9mVEXl8yTNNOivwjDfWpWxDzJAwtaKiQ7f8vIxZba/bLyOeVgzmpzo
+	 3aMLMJG2tAfA+l3AcE53Ovy3uGG3Silj3zT7Zb6qMaGGowtTOZQLuaFdj5tTbj4gU1Y9k
+	 C0pDS4Rgq09kNlQp7/5Ys0tKvXy5FzfenQkLMTKEdX5WlNMLRZ8wGry+bZLa3EU/7lbuU
+	 TWMDoaM1SsdFf0YvYBGrL2cAWIVqBrQW3S0f+T2dvhxKODbLIuI9FWVaPnQpbKUGaOSHI
+	 GuLxyUDcj2V2O5ySIOuVhqiK+LPqbD8AuBpUvKTNbIcIegkeVfXnkWI9jQntqy2nCog==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796929891;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=S421W4rhEEMg9fl5N602FOAhYWJ1qEfwTK7scOYX0q0=;
+	b=GSKbgPHICcd0kJRZgQ+FB8Zdx5kvrgvXslmyf+g0rT2nWIFh35aZ3G5050Op8tCLvo7s
+	 ZVX76RFnQx+0DhU+XT9/2+HXEwjK0Gwx8skPDjof/I3cmOvrCyFzJbZYfENi81olnk1vI
+	 q6A6+YppGtLyfqZs1k8R4UnJjRAIyLSspSoTsqz9MTAZZh1QyMOXafaU7+LRVQ4cNZPXn
+	 tB1Cxr/D/7MVmq5vo8Q0Vym26yVuRrHukp6iuUmpeRUls0VicmQIBEruA4fXDG5CLjnzz
+	 wuvVbf1hXqhWZbLnMHPwJ5Qp54YkeBcCM/qaptYRuJFDJXHWKBOI/L3wud6UmfnLpcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E1D41F00936;
+	Thu, 10 Dec 2026 19:11:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928969;
-	bh=h5C6cepAoioTQgBGcxLAqpEkKzZJ6dAw9Sm5aLIaVZA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=WGx95iG2xW47mwmzxGFRaJWT0jc81ohJRy5uLZFKAd9mApcBgmLgNFHlpKnDBWIv6
-	 BosE+9xnlPmiF7qe0DJKtG7Grylnizp3reLvbIX2uU5lytN5TI8VZhrB4cEF+D4iVd
-	 VJW/pNcR50CPJKXkJH/QTBRSvehimL+9K+/7ORb0xrW0KhzrGE5lym/HpLV5eItSRI
-	 oE3BB6uxY3ST7Dr8e8aopwvRrHeFvJi/C/ezJQ9sOIo6gTPHWVBNimYzrV+lQdM+7O
-	 lADezn71QSINZZsDWW2uzuE1nlcJmyUQsE5FXjx9mM+h8v3RDoXqzRyvgJ1Inlo8Nl
-	 3Lv8xUYut9klQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 804B1198003A;
-	Thu, 10 Dec 2026 13:56:06 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 13:56:06 -0500
-X-ME-Sender: <xms:wvUaa13p2klp4aUFHRhP7ZrSBun3ZgOkTGsvLzWZB3lNo3MyCzzD5Q>
-    <xme:wvUaa26-KcNi4orvYdeaKamW7W5v1qYPRxsvySRvA1PaN9u90C7zMflZCo5EZFDAE
-    QgUQwOAbpVe0loVntjtzvbgK67rFrsKt63YtAShbIOl72a8IozJgIQC>
-X-ME-Proxy-Cause: dmFkZTGj2DHkYO4VyAaH4rQ9V1PoSIFz2/1mMZcnjca6MTPGoreTRXp0yeoWGWoDYxRumD
-    RumRmvsHVd7MEOyUw9X0s7JnkLTOseMQbzeXVDX86yv/rxtHArRqkFER6adMiUPSpMwH1q
-    Rv4gp/yl4H0JaeJXLE4X1p9PRIa76WBm0ukug7B5XSGQaWVbLismG5Y67tUd3KsdSaV284
-    NG68K47Qlz6FTytpJ60OqGi5E1jJ6/zdcVajEHbOq4wpQzNBvxP6yo3ib80Qdi5s8bfWBm
-    zIQM8dh1rko3R2F4JGBEVNzNLf5x2HXcaCYICHTtx9/K+RMK1NhDlJmgtk+k8seKjY5FLT
-    QPQ62ErxunqpxSZCeqkoebLx0ulSfoHA9Z72mhioJjF0pLtBQVTcXkftSnBlBDNod1MmK0
-    dB3m+KXMzWG+O+vnz+V74CEVj8O/irAeMVzeSviY/5PCCdptX94VSVH/2PyzaW681LzEW8
-    hT/isvfFfECozM+1EICaD9r+1wxUx2e3090pFdgEmszMkq0XpwCc3bv4euEukUf6m+nDGw
-    QwxVMeqAyEebdjoQeV3ycn5Vcltamp8+filOmFMFxrFSgwUwRW7g/x2jNOJ4Zsk6hW09Z2
-    ySUXqDAObKqFSCUswBboouE9Pg2LsPYQrWbsHceL3VD8tyOCGQYkgI8Y7NNQ
-X-ME-Proxy: <xmx:xvUaa00z5m4SE8eB0KbsbQHJF94bqhLODJwGd-iwb4DTZ8yd0uJiZw>
-    <xmx:xvUaaz_5Zx3OUemPmko0nSHBxHfy1NS9nNTBl_mvfmJ5UZR8RrXPNQ>
-    <xmx:xvUaa6fKc6_KxmFDta7Jwd39XBlFfytQu11q9TUNmwHSr98GI2WBGg>
-    <xmx:xvUaa_4i9mx7BRe-SMkCyctkzEMzPlEGQgPczDMouqYks4A8ASRyMA>
-    <xmx:xvUaa2NzraqoICJRkjtTsYPMdpClrwdU2bui2W5bhso0UcpIhNQxkQXK>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 83730F8009A; Thu, 10 Dec 2026 13:56:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796929891;
+	bh=S421W4rhEEMg9fl5N602FOAhYWJ1qEfwTK7scOYX0q0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=EOQ53sVeWxqz43E8gYa+wsE0S+p0mW1LicE1xt02vOpVxJeLxWVc3kl52jRI6pJ94
+	 wZZiw+bb7RU3WjqxZTOCTTt3aYUR2lxP6h/VukUqGDZlx4JIhCTG1ZYde83tush4lF
+	 AIbTOv16wajUWk9vV4ONMvoAwSRiqpgfsn0W54GJAWwo/cijLQh46elYuMfCsIEILI
+	 ZtmoilRTYt6RlPuDdOBvPEAySPWArPwaAiAz5bR+iCEuZAcMaFp4R3uow1kJGAm525
+	 QOCps7WKnVuc2/A+LwdrLR3E2FX34PVYQMMy/a7LsWqv30ejqqycAa8+jrofNtijxp
+	 N2OlVGCdMu/5g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9248A5227E;
+	Thu, 10 Dec 2026 19:11:30 +0000 (UTC)
+From: Martin Belanger via B4 Relay <devnull+martin.nvme.dev.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 14:11:28 -0500
+Subject: [PATCH RFC net-next 1/4] tls: move the key install out of
+ do_tls_setsockopt_conf()
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -77,133 +83,215 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 19:55:42 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Saurabh Singh Sengar" <ssengar@linux.microsoft.com>,
- "Eric Biggers" <ebiggers@kernel.org>
-Cc: "Jason A . Donenfeld" <Jason@zx2c4.com>, linux-crypto@vger.kernel.org,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H . Peter Anvin" <hpa@zytor.com>, "Luis Chamberlain" <mcgrof@kernel.org>,
- "Petr Pavlu" <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>,
- "Sami Tolvanen" <samitolvanen@google.com>,
- "Aaron Tomlin" <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
- ssengar@microsoft.com, srivatsa@csail.mit.edu, jloeser@linux.microsoft.com
-Message-Id: <9e2aa4dc-0bfd-4491-94e9-45b8823352a6@app.fastmail.com>
-In-Reply-To: 
- <axrzOgmhllba6ahx@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210183100.GA1623288@google.com>
- <axrzOgmhllba6ahx@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before SMP bringup
- on x86
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-keyupdate-handshake-rfc-v1-1-42c927f5b26c@gmail.com>
+References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
+In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
+To: Sabrina Dubroca <sd@queasysnail.net>, 
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>, 
+ Donald Hunter <donald.hunter@gmail.com>, 
+ =?utf-8?q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>, 
+ Hannes Reinecke <hare@kernel.org>, 
+ =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>, 
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ Alistair Francis <alistair.francis@wdc.com>, 
+ Martin Belanger <martin.nvme.dev@gmail.com>, netdev@vger.kernel.org, 
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org, 
+ drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796929889; l=5172;
+ i=martin.nvme.dev@gmail.com; s=20261014; h=from:subject:message-id;
+ bh=NjivbYbno15UMpGT8F/I93H3dmTY/7c5Lh246mHzp+0=;
+ b=8EExoyOHhJ6jMunkulLLHLAqASuDXPugmhs/Wf+rlIOJ+9TGmkD79mgvwY1ULBINcfh33TcU0
+ tfsYPQLXsgvDBH2bU37jyiKpY5Rki+olbl2HcFOnv9s8SkTAXr+5ADJ
+X-Developer-Key: i=martin.nvme.dev@gmail.com; a=ed25519;
+ pk=4K+XXetGK35w2LzRRddd/bbHawZU222BN+YZRuSpN+k=
+X-Endpoint-Received: by B4 Relay for martin.nvme.dev@gmail.com/20261014
+ with auth_id=1176
+X-Original-From: Martin Belanger <martin.nvme.dev@gmail.com>
+Reply-To: martin.nvme.dev@gmail.com
 
+From: Martin Belanger <martin.belanger@dell.com>
 
+The next patch lets the kernel install TLS 1.3 keys for KeyUpdate.
+Use one function for both, so that such a key takes the same path as
+a key set with the TLS_TX or TLS_RX socket option, including device
+offload.
 
-On Thu, 10 Dec 2026, at 19:45, Saurabh Singh Sengar wrote:
-> On Thu, Dec 10, 2026 at 06:31:00PM +0000, Eric Biggers wrote:
->> On Thu, Dec 10, 2026 at 08:38:07AM -0800, Saurabh Sengar wrote:
->> > The CRC and crypto library initcalls enable static keys and update
->> > static calls according to the CPU features. As subsys_initcall()s they
->> > run after the secondary CPUs are up, and on x86 each of these updates
->> > does up to three broadcast IPIs to synchronize all CPUs.
->> > 
->> > On a 640 vCPU Hyper-V guest (AMD EPYC 9965) that is about 170
->> > broadcasts, and the library initcalls take about 250ms in total:
->> > 
->> >   sha256_mod_init()        41ms
->> >   sha1_mod_init()          37ms
->> >   sha512_mod_init()        35ms
->> >   crc32_mod_init()         24ms
->> >   crc64_mod_init()         24ms
->> >   aes_mod_init()           21ms
->> >   chacha_mod_init()        18ms
->> >   gf128hash_mod_init()     17ms
->> >   crc_t10dif_mod_init()    12ms
->> >   poly1305_mod_init()      12ms
->> >   blake2s_mod_init()        9ms
->> > 
->> > On x86 the boot CPU's features are known once arch_cpu_finalize_init()
->> > has run, and the alternatives are already applied based on them before
->> > the secondary CPUs are started. So these initcalls can also run before
->> > SMP bringup, when code patching only has to synchronize the boot CPU.
->> > The x86 perf code already updates static calls from an early_initcall().
->> > 
->> > Add cpu_feature_initcall(), which is an early_initcall() if the
->> > architecture selects ARCH_HAS_EARLY_CPU_FEATURES, and a
->> > subsys_initcall() otherwise. So nothing changes for modules or for
->> > other architectures. Select it on x86 and use it for the lib/crypto
->> > and lib/crc initcalls that select optimized code. The ML-DSA initcall
->> > only runs the FIPS self-test, so it stays a subsys_initcall(). The
->> > libgf128hash initcall still runs before the libaes one, as libaes
->> > expects.
->> > 
->> > With this change the library initcalls take less than 2ms, and all
->> > initcalls are done 263ms earlier.
->> > 
->> > Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
->> > ---
->> > On x86 this selects the code from the boot CPU's features, rather than
->> > from the features common to all CPUs up at boot. I don't think that
->> > matters: the alternatives are already applied from the boot CPU's
->> > features, the secondary CPUs set XCR0 from them, and a CPU brought
->> > online after these initcalls was never checked either. But please let
->> > me know if CPUs with fewer features than the boot CPU are meant to be
->> > supported.
->> > 
->> > My patch to batch the static call text pokes on x86 [1] gets all
->> > initcalls done about 108ms earlier here on its own. With this patch
->> > applied it makes no measurable difference on this guest (3435ms vs
->> > 3440ms, mean of five boots each), though it may still help elsewhere.
->> > 
->> > [1] https://lore.kernel.org/r/20261209183846.1067377-2-ssengar@linux.microsoft.com
->> 
->> I agree with the premise of making these run earlier.  However, this
->> patch overlooks that most the crypto and CRC code uses kernel-mode FPU
->> sections, which need to be considered as well.
->> 
->> In most kernels the requirement is just that the code functions
->> correctly: either irq_fpu_usable() needs to return false, or it needs to
->> return true and kernel-mode FPU needs to work as expected.
->> 
->> However, the FIPS self-tests are in these initcalls too (for certain
->> algorithms like aes, sha256, sha512).  For kernels booted with fips=1,
->> kernel-mode FPU does need to be usable in the initcall, as the optimized
->> code is supposed to be what is tested.
->> 
->> Anyway, I'll look at the details of this patch and whether there's any
->> interaction with the FPU initialization code.  Just it seems this was
->> not considered at all yet.
->> 
->> - Eric
->
->
-> Thanks, I should have covered this in the changelog.
->
-> I boot tested an earlier version of this patch with fips=1 on the same
-> guest, and it came up without any warnings or panics. 
->
-> Here's my undersatnding:
-> On x86, arch_cpu_finalize_init() calls fpu__init_system() and
-> fpu__init_cpu() from start_kernel(), and fpu__init_cpu() sets
-> kernel_fpu_allowed on the boot CPU. So kernel-mode FPU is already set
-> up before do_pre_smp_initcalls() runs.
->
+No functional change.
 
-We should be using alternatives patching based on [synthetic] CPU features
-rather than static keys if we want the patching to occur earlier. When the
-algorithm gets registered is not the problem here, it's the static call
-updates, which are redundant in many cases.
+Signed-off-by: Martin Belanger <martin.belanger@dell.com>
+---
+ net/tls/tls.h      |   3 ++
+ net/tls/tls_main.c | 117 +++++++++++++++++++++++++++++++----------------------
+ 2 files changed, 71 insertions(+), 49 deletions(-)
 
-E.g., cpu_feature_enabled(X86_FEATURE_FOO) will be patched before SMP init
-into the right instruction, and so it can be called directly from the glue
-code. No need to wrap it in a static key.
+diff --git a/net/tls/tls.h b/net/tls/tls.h
+index 60a37bdaaa25..1e7b2d1568ad 100644
+--- a/net/tls/tls.h
++++ b/net/tls/tls.h
+@@ -147,6 +147,9 @@ void tls_strp_abort_strp(struct tls_strparser *strp, int err);
+ int init_prot_info(struct tls_prot_info *prot,
+ 		   const struct tls_crypto_info *crypto_info,
+ 		   const struct tls_cipher_desc *cipher_desc);
++int tls_install_crypto_info(struct sock *sk,
++			    struct tls_crypto_info *crypto_info, int tx,
++			    bool update);
+ int tls_set_sw_offload(struct sock *sk, int tx,
+ 		       struct tls_crypto_info *new_crypto_info);
+ void tls_update_rx_zc_capable(struct tls_context *tls_ctx);
+diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
+index d24e86e7f42d..71977a8f4860 100644
+--- a/net/tls/tls_main.c
++++ b/net/tls/tls_main.c
+@@ -618,6 +618,71 @@ static int validate_crypto_info(const struct tls_crypto_info *crypto_info,
+ 	return 0;
+ }
+ 
++/* Install the key in @crypto_info for one direction: offload it to the
++ * device if possible, in software otherwise. With @update, replace the
++ * current TLS 1.3 key, else @crypto_info is ctx->crypto_send or
++ * ctx->crypto_recv. Called with the socket locked.
++ */
++int tls_install_crypto_info(struct sock *sk,
++			    struct tls_crypto_info *crypto_info, int tx,
++			    bool update)
++{
++	struct tls_context *ctx = tls_get_ctx(sk);
++	int conf, rc;
++
++	if (tx) {
++		rc = tls_set_device_offload(sk);
++		conf = TLS_HW;
++		if (!rc) {
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
++		} else {
++			rc = tls_set_sw_offload(sk, 1,
++						update ? crypto_info : NULL);
++			if (rc)
++				return rc;
++
++			if (update) {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
++			} else {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
++			}
++			conf = TLS_SW;
++		}
++	} else {
++		rc = tls_set_device_offload_rx(sk, ctx);
++		conf = TLS_HW;
++		if (!rc) {
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
++			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
++		} else {
++			rc = tls_set_sw_offload(sk, 0,
++						update ? crypto_info : NULL);
++			if (rc)
++				return rc;
++
++			if (update) {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
++			} else {
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
++				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
++			}
++			conf = TLS_SW;
++		}
++		if (!update)
++			tls_sw_strparser_arm(sk, ctx);
++	}
++
++	if (tx)
++		ctx->tx_conf = conf;
++	else
++		ctx->rx_conf = conf;
++	update_sk_prot(sk, ctx);
++
++	return 0;
++}
++
+ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
+ 				  unsigned int optlen, int tx)
+ {
+@@ -629,7 +694,6 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
+ 	union tls_crypto_context tmp = {};
+ 	bool update = false;
+ 	int rc = 0;
+-	int conf;
+ 
+ 	/* TLS and sockmap are mutually exclusive. A socket already in a
+ 	 * sockmap (i.e. with a psock attached) cannot be upgraded to TLS.
+@@ -707,55 +771,10 @@ static int do_tls_setsockopt_conf(struct sock *sk, sockptr_t optval,
+ 		goto err_crypto_info;
+ 	}
+ 
+-	if (tx) {
+-		rc = tls_set_device_offload(sk);
+-		conf = TLS_HW;
+-		if (!rc) {
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXDEVICE);
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXDEVICE);
+-		} else {
+-			rc = tls_set_sw_offload(sk, 1,
+-						update ? crypto_info : NULL);
+-			if (rc)
+-				goto err_crypto_info;
+-
+-			if (update) {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYOK);
+-			} else {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXSW);
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRTXSW);
+-			}
+-			conf = TLS_SW;
+-		}
+-	} else {
+-		rc = tls_set_device_offload_rx(sk, ctx);
+-		conf = TLS_HW;
+-		if (!rc) {
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXDEVICE);
+-			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXDEVICE);
+-		} else {
+-			rc = tls_set_sw_offload(sk, 0,
+-						update ? crypto_info : NULL);
+-			if (rc)
+-				goto err_crypto_info;
+-
+-			if (update) {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYOK);
+-			} else {
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXSW);
+-				TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSCURRRXSW);
+-			}
+-			conf = TLS_SW;
+-		}
+-		if (!update)
+-			tls_sw_strparser_arm(sk, ctx);
+-	}
++	rc = tls_install_crypto_info(sk, crypto_info, tx, update);
++	if (rc)
++		goto err_crypto_info;
+ 
+-	if (tx)
+-		ctx->tx_conf = conf;
+-	else
+-		ctx->rx_conf = conf;
+-	update_sk_prot(sk, ctx);
+ 
+ 	if (update)
+ 		return 0;
 
-There may be more complex logic that we cannot express in the same manner
-today, but we could add synthetic CPU features for those.
+-- 
+2.55.0
+
 
