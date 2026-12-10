@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894329;
-	b=iRTO9DXixVnSShQeaSBfYXGBj7dCePiXmnXLo3Ck5HF/FKtqKJ+sOJyaOuAEPCglVWNk
-	 RLmHDm21szS1DdsxfVBBDjzKLIe60P5F8ZVMGUWUJMr8votu6hIbZlFaXQ54hjevyDMx6
-	 GZWMpKbpNOBVFMAqi25hWpf8+kGwNm4oJcJn3bjybPEJeNzRpJh1XnjALoK9ZRiFxCDiI
-	 9XKDt6LeTAtUcK2YvL+JBykXLIWevZdyM45iXeAoId+VwEODybqeelQs1pLdFMfbWKxio
-	 ZcrADsFwO1dMN1q+aZBtwHJ7BlOMb9/h+1/SvT+ENGW2pe4nYhvFsHDQlJSpiPE840A==
+	t=1796894837;
+	b=YUUXusjmA4v1iQC6Bpcg7hDTa+yaUtgdamIM+atbKQf4sEHanosKKP00mU+ZniVgGG42
+	 2l7dWcvBt88C2xGLGEydgbycbhlQVCIaoYgajLJP5CSMIyPpaak6/sQR/j4dymmNVWvrY
+	 DvR1uhRJJeyxuTya+2dTS/GCkdPnctWrWJ2AL5x9XE6fgiMwHCLvOTmDuhhYwO9Rj2bwa
+	 2QtxFjGXKSdcxKMS8bEQtPFKMKOoYadRkkz/e33L+XfSGxozdYKFRKD2BeLaJid5dybiq
+	 Etqe4nMQhPNn4/vZObgpkwh/e3HnKmDMZBurgd3HGEVtPqGtpcHmm6bMS1QQOvJ5Oyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894837;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4Gac7S4s0HDrB8Zh4LkqRNhkqKBOjsWu+2VF0Pw4Kgg=;
-	b=wwo4RNcRZq5oNVXr1qLVFU/7g6wOjoGg6z+slVF9bURPOnpHCPyUugVB8f1+xqxC/e17
-	 ameRwy3qFJQJaUp+wovF0Gb2IhzU7i28Wy5V5OEobrdmU/UMnke1PhgTFNMN7JUWtmHYO
-	 sLkC3bBurvQO6YGrVxkJ0ujTaD3P9CpFNpiqdANUA71XOk+anHlJH8Z16lL/6w1Eaoghy
-	 lqGrnsCtMAZzBL4Whp68DYuck/F5YxjK0vQQz/8UlL4wopou76k06jrNjnhMArZIYW9aF
-	 q5qnBhNswxTSv0Kt6ChUcdr1kARH1lO3aifAzq6N8nHi5ojlb8MI6waZcm+8v24eFoA==
+	bh=GHoYCIwdrpxG2YV5pNlqJbAo/Tb955S2llfS4nBZDf0=;
+	b=ahjSPv1Cqj/KS5S1EPdk6//KRCM7qYj3FqqQvfPcYQjhCmUL6jKfMV45+v40S+uIDVik
+	 yEMgDg/5Gr0W16hsFVL61N0S5/MOiu1OHT1OL141hgJk9eDGRla2m0EJlX/WNbQsyPzM6
+	 AvYUs6WFDQAWmR0d8VTk41wK3D/cLrfnJR8pjmssmSmY2FUyh2xUveGvDUqR4DYoL6tsz
+	 qxRy9niHSf/JgjwuV+8me+8wZJ646iM0KCpETTfJCwCQaPmGwpn07TbsL7KYrp1LEfllg
+	 A3hYn90WeKQqBHlg8Pp6oMSt8FLIGIl4njGwIlUdfSrlAEdU0G4/+V8d2eoMvKhOuHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnm9ZurR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OU+werx5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 995B2606A680;
-	Thu, 10 Dec 2026 09:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6F871606A31A;
+	Thu, 10 Dec 2026 09:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gnm9ZurR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5BD771F00A10;
-	Thu, 10 Dec 2026 09:18:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OU+werx5
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2D5B31F00936;
+	Thu, 10 Dec 2026 09:27:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796894329;
-	bh=4Gac7S4s0HDrB8Zh4LkqRNhkqKBOjsWu+2VF0Pw4Kgg=;
+	s=k20260515; t=1796894837;
+	bh=GHoYCIwdrpxG2YV5pNlqJbAo/Tb955S2llfS4nBZDf0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gnm9ZurR4duLlGC7/0ou8cZgv//CH0xpt2HGJiJxcBpvlid9lk/RZfDv8JzdQIDB0
-	 LOSPYi6p8JWDXMrQWrkwwqfqzSsNfx29xT1KZO+vqxoZ0xNHqgZBTLXX+8ftIJD1F3
-	 AZgisFbPdnWsd+vLjdBm2qsMA1jB0ZdSB70HrYHhw/525FDM2KKSkeAePAPFCaTlL8
-	 7lUVLnBh/j4Z93fCKXIlJdfTmW4/YARB+Hh93/DhZ3693nZh+NNCfw4d6uHdro/4CQ
-	 H0mJfRZK3585AYrpDv0s/juUrD5nCn4fiGTcCP2xS+en2Dfh/w//1rk5jLHClhsw7r
-	 15wWVC3B6vD8w==
-Date: Thu, 10 Dec 2026 10:18:45 +0100
+	b=OU+werx5cRaTslP7RRNl95h+L1oDHQvZeMr2jnFkj2vqRBU5tCMDxL4vqYKHCDRSE
+	 yBFoG2evdF1FFwPmBicxv2O2wyRsxi15DjQeRhWGr16e3+zPcWbBwfCuBqo6LsDGMe
+	 kKL2KvoUt6sHR5nooq1LobWoE6MyBphA1qVw4s4Ls+u/INaCs/KXIthRDpuyS4tir6
+	 PQ5nFUROgHxa2ZXK1a7RJ4pvaUxaxNu/SDmPk45BPyAE+5syOg/qbnRxYkFDvNdg7L
+	 Z+JaSPCCgZdFcrdJyUrGEm9fme3Oa9fMpqMcV+E82Kl0B9XwJj7cmFcAnuNaB5HGbA
+	 VdGQFZxwiLcrA==
+Date: Thu, 10 Dec 2026 10:27:13 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 Cc: Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
-	Stanimir Varbanov <svarbanov@mm-sol.com>, Thara Gopinath <thara.gopinath@linaro.org>, 
+	"David S. Miller" <davem@davemloft.net>, LABBE Corentin <clabbe.montjoie@gmail.com>, 
 	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	dmaengine@vger.kernel.org
-Subject: Re: [PATCH v2 7/8] crypto: qce: Size CCM decrypt output DMA for the
- tag length
-Message-ID: <pq75kuvbbft3ishkvm6xlclflb2rb5cuant66aukxogfvsymgx@rppartpn52v2>
-References: <20261210-codex-qce-dma-bounds-upstream-20261201-v2-0-0031e63a95bc@oss.qualcomm.com>
- <20261210-codex-qce-dma-bounds-upstream-20261201-v2-7-0031e63a95bc@oss.qualcomm.com>
+	stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: qce: Preserve negative destination SG errors
+Message-ID: <wi2d6k22zhn6he75gizprdkcl2wc6y4kagx74j6u2zzxidjxbh@oxbnfkm3iwur>
+References: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,46 +60,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210-codex-qce-dma-bounds-upstream-20261201-v2-7-0031e63a95bc@oss.qualcomm.com>
+In-Reply-To: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
 
-On Thu, Dec 10, 2026 at 02:39:35AM +0800, Wenjia Zhang wrote:
-> CCM decryption replaces the input tag with an equal number of zero
-> bytes. The driver instead requests a full BAM burst for the result
-> buffer. When authsize is smaller than a burst, the output DMA waits
-> for bytes that the engine does not produce and the selftest stalls.
+On Thu, Dec 10, 2026 at 12:23:39AM +0800, Wenjia Zhang wrote:
+> sg_nents_for_len() returns -EINVAL when the destination scatterlist
+> cannot cover req->cryptlen. The skcipher request handler negates this
+> negative value and returns +EINVAL to its asynchronous caller instead
+> of reporting a failed request.
 > 
-> Use authsize for the decrypt result tail and retain the burst-sized
-> result buffer for encryption. Validate the mapped CCM output length
-> against the payload, formatted associated data and result tail before
-> submitting the descriptors.
+> Return the negative error unchanged, as the source-list check already
+> does. This fixes the internal completion status for a short destination;
+> normal selftest vectors do not exercise this error path.
 > 
 > Prepared with assistance from OpenAI Codex.
 
-Drop these from your commit messages, it's irrelevant.
+This is irrelevant for the commit message, please drop it.
 
 > 
-> Fixes: 9363efb4181c ("crypto: qce - Add support for AEAD algorithms")
-> Link: https://lore.kernel.org/all/sashiko-outbox-242405@kernel.org/
-> 
+> Fixes: 4fa9948ca5bf ("crypto: qce - check return value of sg_nents_for_len")
+> Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
+> Cc: stable@vger.kernel.org # v4.5+
 > Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 > ---
->  drivers/crypto/qce/aead.c | 39 +++++++++++++++++++++++++++++++++++++--
->  1 file changed, 37 insertions(+), 2 deletions(-)
+> This fixes a pre-existing error path noticed by Sashiko while reviewing
+> the QCE skcipher DMA-bound patch. When the destination scatterlist does
+> not cover req->cryptlen, sg_nents_for_len() returns -EINVAL. Negating
+> that value in the request handler changes the failure into +EINVAL.
+> Return the error unchanged, as the source coverage check already does.
 > 
-> diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
-> index a42e29750182ad43e8b487868856cbb82418de94..ff7a83234140c999fda502383f01e23bb2ed0bf0 100644
-> --- a/drivers/crypto/qce/aead.c
-> +++ b/drivers/crypto/qce/aead.c
-> @@ -92,9 +92,15 @@ static struct scatterlist *
->  qce_aead_prepare_ccm_result_buf(struct sg_table *tbl, struct aead_request *req)
->  {
->  	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
-> +	struct qce_aead_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
-> +	unsigned int len = QCE_BAM_BURST_SIZE;
-> +
-> +	/* HPG 3.10/3.12: BAM decrypt replaces the tag with equal-sized zeroes. */
+> The error was introduced by 4fa9948ca5bf, first released in v4.5. The
+> patch includes the corresponding Fixes tag and a stable Cc. It applies
+> directly to next-20261208, 9506959bd8b3.
+> 
+> Testing:
+> - Tested on Kaanapali MTP (SM8850 revision 2.0). Probe observed internal
+>   completion statuses of -22 with the fix and +22 without it. The public
+>   entry returned -22 in both experiments.
 
-Please don't mention internal docs in upstream code. Most people don't
-have access to it anyway.
+This is because there's now an earlier check in qce_skcipher_crypt()
+since commit bbaf9aa906cf ("crypto: qce - Use fallback for fragmented
+skcipher payloads"). 
 
-Bart
+With that: do we really need this at all? I mean it doesn't hurt so
+FWIW:
+
+Acked-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+Thanks,
+Bartosz
