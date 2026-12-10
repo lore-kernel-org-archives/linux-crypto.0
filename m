@@ -1,115 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914080;
-	b=CTQtQV/JuTObqAxzSLIn9zuYV9deidsvjccFUnkPBzf7ajRviBrebrvWhExGK0lJZPLV
-	 9Xw2RWcEc8UoLj1SwqoLH/2WeoRuVifRbFJce2kiFEWlQ09ET4uMN1ELA+ful5pg1r7gt
-	 bnoFtyeZaReoEfu43pDgRuE/zzHMy8GY7qjHNCRoJHqg2T9StFGMw8w0kAnsFIsEp+R/x
-	 Tab4NTzEkkkgX2oGFSq27XLnx0O0KA4dKkR4iSDggPHIfYUIXquiXehK9bvOJgwvQBG2U
-	 HqQh1DIGhI0gnhQNwmjBLt9jw/wpUEhU5juh74Ssa6gBMzNXoA9qvAZQg+64o+Ch4Sw==
+	t=1796918480;
+	b=keU7fREwkMm7pYQ1xHowBYav+ZdmNrH3Qg3l0NDZMKELuu1ExaXQmYHF948LNWJHyP4n
+	 mzqgDUMAqnBTBEVcxqyk/MIP9Kpx0hBfHp9SbPA6sEBuOWSvPKs2pNiacnx2iJ4wTqp42
+	 A7QbMW0v46vw0Od4ZSkyx0DRQSFP0wH8ke5pHPpBBPujYmLWuPePIcbiSNRpSJ0nFrieB
+	 /b24a/z50aJVQI+wseCD8phHitzp8F7fEf+2A20Ki8fH6EtBjjvSSfiPoK+7Brbv9eQ0Q
+	 S51cplM8c0WlSDqlLYgs6m5Lo69lk2A2kCV9TG884dPzn7Wqz4CLhYnEF3aarfi4TRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914080;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aLvEzEloJW2QKCtcBhRLCEQwE+2vtNOs+XHi7nEUQ+4=;
-	b=sfMF99FYlkmnZ1ywbNyQMBChvv/+JQw7JM02CvVN5MF9QxcBDQebeAJZL01AzvvDjSuv
-	 t62iBrvWS8BRa0ZssZAjY5dLnZXevxA9Gve/oz3W0atpNZ8ciJCSuwhn3PrEcWzpY7s7j
-	 e6SsLgZkZauyIV6L4Q/vX52O7HOEyXu7pO615DluCloalb3u0xM+YzrLiRt0ATg/Xcfzh
-	 roi97UhePpKA1DHzNv22QPetrVuSIubQyFNhMtcfIy985YsBXt9UWMTIzkGW6sMFEQPOt
-	 BlgFj1mcTdiULv9sSvZFXy1nO2Of/z+24V8X2lCCMBByLoxgmuL53M+Lo8DAzyS6aoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918480;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=CGVC2higGiW4X29sEjiGZD44kKvYP5cJ9WdBGGgKyNU=;
+	b=uODmkzW341SNdN1daBuE50ru+YkfOniIOtEveqkFesS5L1C7dti3VGDPWrcq+ZQyDszd
+	 nsD3NqyzEtYT4NdZffPbATMJm8zHb7hlzPBdyj0TLVJijDKcI3+penadPwBP5znRef8D1
+	 SWrpvd8G4/mknOZmRt3fIFDdx1kccm+Mhqhb8tnLQdjQNfoiD8K8RaaWZdR/tIr6sxJc3
+	 QFWkpAj4Pa5aNYRl1sYnRKdrRJyBNO98eNj28PvWeq0rM3QaD/CQOxZFyDyGwpy1Gb8sU
+	 k/4sYUcG2jJmp6Pcq/HIdWRjHkREbzu3y1X4tq1iBi65iaTck4jsXaTdQefwYjrMPNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUVeC+sP;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=CTe4vfTZ;
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0a-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EE0606A339
-	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 14:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03EE0606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9568E606A31D
+	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 16:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9568E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aUVeC+sP
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so5377025e9.0
-        for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 06:47:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914078; x=1797518878; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aLvEzEloJW2QKCtcBhRLCEQwE+2vtNOs+XHi7nEUQ+4=;
-        b=aUVeC+sPh0zTBytCsXRG8cmIrQW70ahTOz2oYvotJVoi84P0jjL6XyQY44SNJv5mze
-         AWwI7WLZ/HEmvD8hrPzYsWGkkzFAWvgd2+58wC18aslFMZozPBtTYLXjQuMWzc+llug6
-         LJuA4aApfnx09rgGVYHdmwyeiyDT9j5OlB9jK2W/phQS4es33JwfxDJbcB7G7xgVDKGY
-         CZpRP9LVYYvgUBTrQfyUifOhbX10T2CJiR5Izym/8mYcPn2BEVoFZNqODvr6c+QVmO37
-         wQnTGUW0ZqcItw6IGbQ7twgZF6X1nPTyhw/vW8VHZOFfi4cGzsLuSMtZff1U3BPpvXbv
-         aZ7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914078; x=1797518878;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aLvEzEloJW2QKCtcBhRLCEQwE+2vtNOs+XHi7nEUQ+4=;
-        b=PQmpUo87i4tc7fldcgzRD3BTIr6+0Q6iSjPUyhs+p1DrLZdIyGgWeL7br+3PkLrrNj
-         qNJtvpRXg3HlDkrYhGV5pqXr4S3EoLDSbaj0Eg44V5OWBabvKBEAr/DEnV1H9M/ilMKh
-         fF7ZN9dZ3oGkN5944WdUfHBhm5ayIIWp3RUVv5D/e+eacIPM+r5sDNtqSvfziqpw76CT
-         wIac/PnHF281MljD90SLWain7xaafBtuzbDtlTi6jwJMaQVkRm9Buh4ZWxZYqw49DMqJ
-         lZ8+aC5ryRQ4PGfDsQs6CKN0hTRC9X3/iJUsv4tGYJXzbfiGnPsmWQFLmnp03Hkmafmw
-         z4IQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXOnOUcBjGu/8SFKz90V2EfmTcjdTZ+sd2G4o9EBnru3HJwwusq94kZfomiPC461hPVJc5/4FvfnI8TMA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HPEGJFbn1OmoUbBUOt5zyNYw0rAjeFPV4ahjFF0g/QOyBzpmN
-	oU54ecZF7ryDx6sHKYtYMuY1h1QxT/DslJFAO2JZ/Glyr7tJDayl9xQX
-X-Gm-Gg: AZFdTZeoeZvoEh3rSyfclZ1MkYvOZYVsjf/QLjdRycotB99S22b7bduNVbsNx4jQXwa
-	9feXnb5S1Rm1UAoBg0bX/piiaxCyfxBee5pkyRnvw/t8lYkBbkACtvXBEYFrspvzutAjiyG6huy
-	npFBzf/aCr6piK0aq+dj8+WFYfBLQmJR3Gc9XU0g55uq54BOkFM7dt0trkyNjDenknOh3ShRTJC
-	pdLfHCIqjMG/Mf/pJ+2UuM01A43xMXdFZc4lrGjs7h7UJs8MTPmGvUXpsFTiWuqweX34WR2d8TA
-	OKNmf/S43dJbgPxN9kYEMwWV4Z02YkxGQEGI05mrSK4Wp5GKKbCjkV4J7DQ3q8h3Ixr0Ic7Q4BJ
-	tavPCqFIsxOKe6D3LpyZrYNF8CN35GerawJxLnB8WO/j08grXZxoF5Cd0wIRN6G+uLjSRmAt7cX
-	Y1VSQF7I1yvteLnCEY88tN3QxmEgAgqOU9s1rIJt3LcBGqevNw/M/QIzqLzphnRssoDvZj++mBJ
-	bKwnFwQ1x2ZlQ3dPLqFUIWgAkP6JSYMTRRnB+R5i2zRRwDlghrMng7UYEPqFUa0EaAmWpvqre6Z
-	T+dagK/yFBj5w397wYJ6yUBEw85eYXgH4hlUXroHt0lxlduFgsH0M+gzNIsbm7U=
-X-Received: by 2002:a05:600c:c108:b0:4bc:2434:ccba with SMTP id 5b1f17b1804b1-4bc2434d488mr14909235e9.5.1796914078321;
-        Thu, 10 Dec 2026 06:47:58 -0800 (PST)
-Received: from flare5 ([212.58.121.92])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02585dsm66405405e9.11.2026.12.10.06.47.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:47:57 -0800 (PST)
-From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-crypto@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	olteanv@gmail.com
-Subject: Re: [PATCH v5 10/10] arm64: dts: qcom: Add Samsung Galaxy XR
-Date: Thu, 10 Dec 2026 14:47:07 +0000
-Message-ID: <20261210144707.3847891-1-lightofmysoul@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-261308@kernel.org>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com> <20261210-halliday-dts-v5-10-43cdd5b695dd@gmail.com> <sashiko-outbox-261308@kernel.org>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=CTe4vfTZ
+Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
+	by m0001303.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BA470Pv1029019
+	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 08:01:18 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=CGVC2higG
+	iW4X29sEjiGZD44kKvYP5cJ9WdBGGgKyNU=; b=CTe4vfTZY4/nMrX8MIbpxmBcs
+	r7/w+LTtALPYWcaXCh3AOo3K/8ZsPBbQyXsdjwc/2ooj2gGVmR/ARWMp+n4WQ8UX
+	9XDRydwvDfo4qrg2WHzsPUVwHwCF11l64Ii6A02z9kt2y0tjctKqZl2Ou4fP7Ckw
+	R+K+T2aSGfcxvZl7JlSkb0JAUNoHvEsdwBhFsO/Fvb78AuKa5hnl+W5FeKFmugGR
+	p8FenzjlCbbjJAyyxbLw7BBV3bFjauOstZWJtgqtxu+9sZ+/2GEoyrc7wEB4Fq0Q
+	7knuu8WHvOMrdX8aW+UuUZCP+pNDzHLKUnYvBLAI1TJNpKWhRwAvLEwwbr9+A==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by m0001303.ppops.net (PPS) with ESMTPS id 4jfm25kh2n-4
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 08:01:17 -0800 (PST)
+Received: from twshared43513.53.prn1.facebook.com (2620:10d:c085:208::7cb7) by
+ mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 16:01:05 +0000
+X-ThriftRelayHost: devvm45918.cco0.facebook.com
+Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
+	id 468A3314EF387; Thu, 10 Dec 2026 08:01:05 -0800 (PST)
+From: James Burton <jamesburton@meta.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>, <davem@davemloft.net>
+CC: <dhowells@redhat.com>, <jarkko@kernel.org>, <linux-crypto@vger.kernel.org>,
+        <keyrings@vger.kernel.org>
+Subject: [PATCH v2 0/1] crypto: af_alg: Require Read permission for keys used by hashes
+Date: Thu, 10 Dec 2026 08:01:02 -0800
+Message-ID: <20261210160103.2981813-1-jamesburton@meta.com>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -119,13 +76,88 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX+MP1tFidvfnx
+ zCrjbwPbD6v7qA6+tGB4oDSjdhAiJHv1ZBbblK9XtfGzZUfrNKyOO2KN06D7vPIunrOgHE5hQlc
+ jQK4JNz7p5MMNWfgfHf1HYB1R6H64XTN3r/1fXB8IESHHj6U8weL2Jn3tbNPLqbrLytQIdYoNQP
+ 8RGu1Sn0sTPU2rbCyD15AogZJDk02I2w0RYeHkUFpmogsU62t3K+LCs0Zk9c5eLoSquyqM6Od5a
+ UYRnKrX/hRjz1H7SewKD5NaI4ImaoMaeL19w9brZQrkVyKlLByvCUzqty7/vEGyD4b4x2QzMNkT
+ hLUDZGqZsno+oWz8V5XBK9CTSktDx/D6CM4G4PzSQfaHK6t03NNSVZzEMaEsgvmz0OAwKZCMoNp
+ 9NKtSZuNFcHJ52xmA72SUzcech+sOQbJtCQtPvYJqVQ94n5Y3x4DhChomNp6NlnG6RtKvkbZEM1
+ iW6cwONKboDxy6rTK3g==
+X-Proofpoint-ORIG-GUID: -VTNUn0ln8GUBabRs9MvH8amJ4gr5J8h
+X-Authority-Analysis: v=2.4 cv=WN3qzXsR c=1 sm=1 tr=0 ts=6b1accce cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=_78whYxrdx1mplLwxq1U:22 a=VabnemYjAAAA:8 a=J3pQfQ4N829BL6iw6hcA:9
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: -VTNUn0ln8GUBabRs9MvH8amJ4gr5J8h
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2MyBTYWx0ZWRfX9ok/tk26AhGh
+ gyb0GTliuS2hhJNbW3JcfxhYdGJg1uvohLlKdEY5xzBhpZLu0YXSi1IrqeIprjkJrcco7fHwXPg
+ vY70Hngc8elDSwZO8pCN94JQWNwejs4=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-On Thu, Dec 10, 2026 at 02:34:58PM +0000, sashiko-bot@kernel.org wrote:
-> - [Low] arm64: dts: qcom: invalid chassis-type value headset for
->   dt-schema 2024.4
+One fix in crypto/af_alg.c, found by code review against the current
+tree and confirmed in QEMU guests on current mainline and on a 6.12
+stable kernel (reproducer sent to the maintainers separately, not to the
+lists). The keyrings maintainers are in copy because the permission
+model is theirs. The patch follows as a reply.
 
-"headset" is in dt-schema main, it was added after the v2026.09 release:
-https://github.com/devicetree-org/dt-schema/commit/bcb597bbb0c988b490fdd6ed08d023d6ddc538b9
+AF_ALG KEY SERIAL HASH PATH USES SEARCH INSTEAD OF READ
+Current mainline: b83b037f934ea2bca81cc159e11e6814bb435ac7,
+present since 7984ceb134bf. At the default restriction level, an unprivil=
+eged
+user used hmac(sha512) with an unreadable logon key and another user's
+search-only key. The output matched user-space HMAC under the known keys.=
+ This
+is a chosen-message oracle, not key disclosure.
+Stable: A Debian 13 test of 6.12.118, which has ghash and no AF_ALG allow=
+list,
+returned each 16-byte key directly. The Search lookup and payload copy ar=
+e
+unchanged at the mainline commit.
+Reproducer: available, sent separately to maintainers.
+Conditions: The caller needs no capability. CONFIG_KEYS and
+CONFIG_CRYPTO_USER_API_HASH must be enabled. Current mainline also requir=
+es a
+registered keyed hash permitted by crypto.af_alg_restrict; hmac(sha512) i=
+s
+unprivileged at default level 1. The path accepts user, logon, encrypted =
+and
+trusted keys; the direct stable trigger uses user or logon with Search bu=
+t no
+Read permission.
+Suspected location: crypto/af_alg.c:lookup_key() and
+alg_setkey_by_key_serial().
+Proposed fix: require Read and accept only user keys for hash sockets, wh=
+ile
+retaining Search-based key use for skcipher and AEAD.
+Mitigation: Do not use the by-serial option with ghash or other keyed has=
+hes
+until patched. KEYCTL_READ behavior is unaffected.
 
-Stanislav
+Changes since v1:
+- Restore -ENOPROTOOPT for unsupported key types on every socket type.
+- Update Documentation/crypto/userspace-if.rst with the hash-socket Read =
+and
+  user-only rule while retaining the skcipher, AEAD, and RNG Search rule.
+
+The v1 submission had message id
+<20261210013316.3475918-1-jamesburton@meta.com>.
+
+James Burton (1):
+  crypto: af_alg: Require Read permission for keys used by hashes
+
+ Documentation/crypto/userspace-if.rst |  6 +++---
+ crypto/af_alg.c                       | 15 ++++++++++++---
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+--=20
+2.53.1-Meta
+
+
