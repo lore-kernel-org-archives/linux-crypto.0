@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889717;
-	b=ZA5WfaF9xoAZbewjhDBgamI+Y+GbrJvWOsy2/N9qeTHERmCGvJA5cDAV5s0SFLuNPP7v
-	 GvrTYO+hoTQ0ZWqCg6e0PAL2ftlA6jbzgfOodbc8b8qTnmmHF0lDWh9W+irsVmjHHvAUA
-	 dvNMQxEGCKSM6jBFauofIc02+4uvAo6ZxeopW6LjKcovrI3fJ0qcz4qbDWX6zy4BOcFhw
-	 D5JXpXFL2GGlK9k1pq0A2Jfc4ZKeD2+NltnfcgRlskefpK+DhYl+FIFWrBZUiJlQr4C7t
-	 m7Lz8/FYD1w9tf7vp8eegBOE6o0t9gdN9v1IldYXcQ9cBYYNpzV0Zcgv315I7ySB/3A==
+	t=1796890892;
+	b=fassfBq3bEzona1DvWO3s6EdvrbQ141O82Z7+YNXNcJ8FYaK3xYcgG2f+yJ6x9U0Swkn
+	 WZ4YUOY102RDnSLmAxtUb2vfsihAcBdnA0I05UGaT1GR7TYXRRJY62KGJM+SQCNZlkcgM
+	 jVgq3ee0F7vh3AVcbraMcyRivBphnFL1IoIysDvU6PiuyOK4mtB5g+DIM8FEwMlpU13V0
+	 JHkRHo+XC84U6mumsf2ikMtxwM9qVgivlnYQfDH631DeMWqZ42LQSEMmzjXxUdK0hKnyr
+	 aMQB/+4L/9ac2Cvx3gs1Hh/lcrW8CXGWlWdJi7ous2slvDUxeilWoqwQdqJ8OfS2QdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889717;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ob3eBE8daXJ6JL8kT9wpxeuBDp2fZdwU+Jqb19n6bJw=;
-	b=veEwYAERRqLcPd/RxTxdJorD2fIGkq2KdBgQQIznMYKQYy5U9nb6hEwF2Mq28/Z7ZICI
-	 nwDK/f5sIL1o1zYOsiM48CBTveAt5lAhkFE5H8yhVsjxkVLJNa6eqvEWsKlvXuye8mv7W
-	 +1tGVwIQeKOHkEqphSXXFJg7kjkoBGROV5i2D4C4rLtZsGTXPXyelKi6LWgMcxNB7DQ2B
-	 VZmm4Yd3bA7G7cwzaRAYnsd0GscCernffdZvq/rBY4jHmRYxoKlqTvNdziTYKPCOKN2FY
-	 901gICq/r3+47aAcf+cxfMV95rxSwpHg+N+gAHhghhMAQraNvZ5SIfWrqzlW+uBu9OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890892;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yNWjVd8kCkKrDNi4CUD2FpMZ7z9psKqbtJ4oBvizT2g=;
+	b=wlRQaWeldZd//xgeNJKLcj7FWdp0F5mDghoV8MwzP4dIzjXQTpOdZXcfsW5zWX+wN+8Z
+	 +9VRSNdkzvb5nEg0stQ9/hx5g3c9/uUhfN4TLVkD+MFIVmRgmrtIcAoDT9TTqmQ2YZY/A
+	 jd9OGM5S2lWpzudJnGkLqcHsl9qz7SpGCc4PH4OnSNaIkPCndqxD9tzXASICqpc3M8mQr
+	 luP2bl2VDc/oghtusSs2klxEL65t1paIIomwJQv+io/hrqFK/kI0SseTJmsOgq9W6VyU4
+	 Z/7JHVCYCysnktj9sTkR8ckfJ+LXswlseO1xu53ES5vImupiztl7dSUWz1zfVQGYbWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 53640606A31A;
-	Thu, 10 Dec 2026 08:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53640606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYn9zyDM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id 3B46A24282A;
-	Thu, 10 Dec 2026 09:01:56 +0100 (CET)
-Date: Thu, 10 Dec 2026 09:01:55 +0100
-From: Joerg Roedel <joro@8bytes.org>
-To: Ashish Kalra <Ashish.Kalra@amd.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, 
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Vasant Hegde <vasant.hegde@amd.com>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	"David S . Miller" <davem@davemloft.net>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	Michael Roth <michael.roth@amd.com>, Borislav Petkov <bp@alien8.de>, linux-coco@lists.linux.dev, 
-	iommu@lists.linux.dev, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] Fix SNP shutdown failure in amd_iommu_snp_disable()
-Message-ID: <axpcXciIZwJ47k4K@8bytes.org>
-References: <cover.1796672218.git.ashish.kalra@amd.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80CF606A31A;
+	Thu, 10 Dec 2026 08:21:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYn9zyDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6EC01F0092B;
+	Thu, 10 Dec 2026 08:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890892;
+	bh=yNWjVd8kCkKrDNi4CUD2FpMZ7z9psKqbtJ4oBvizT2g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NYn9zyDMhf3UzF6/05oId2+p+fKZr0qHvgwoEyLQZ4poFbsKBVm2UAeZYjjvVsBf2
+	 BmvntARriQfQtGoABi/RyUjDD3/h5jfgozmwcs0ezMUCH18KAmIkH63MueB00TVq0t
+	 4l3nRva37lWWqdBK0N1vZPRKzXXRDbUlnee8zqoCalEcOjtxbCSf94QxMWovKLzlHh
+	 TgE4poEjjjpg9hqP5L03vpUBvwufKkKPyrRTaV+j8EFBhUS009LxAPJWZijrGJThlD
+	 Q5Zbyfsgm89c19341KWqqUhAyNLf9AM4YKsF64sn3git+KmIqzVlyajFBjM7Xm1sT2
+	 qML3GGALXtVrQ==
+Date: Thu, 10 Dec 2026 00:21:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: hang.suan.wang@altera.com
+Cc: Dinh Nguyen <dinguyen@kernel.org>, linux-kernel@vger.kernel.org,
+	Olivia Mackall <olivia@selenic.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
+	linux-crypto@vger.kernel.org,
+	muhammad.nazim.amirul.nazle.asmade@altera.com,
+	tze.yee.ng@altera.com, chee.nouk.phoon@altera.com,
+	genevieve.chan@altera.com, adrian.ho.yin.ng@altera.com
+Subject: Re: [PATCH v3 0/2] Add FCS Random Number Generator (RNG) driver
+Message-ID: <20261210082130.GA11936@sol>
+References: <20261210044711.21178-1-hang.suan.wang@altera.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -55,6 +67,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1796672218.git.ashish.kalra@amd.com>
+In-Reply-To: <20261210044711.21178-1-hang.suan.wang@altera.com>
 
-Applied patches 1 and 2, thanks.
+On Wed, Dec 09, 2026 at 08:47:09PM -0800, hang.suan.wang@altera.com wrote:
+> Unlike existing hw_random drivers, this RNG produces data only while an
+> SDM crypto session is open (for example, via FCS_IOC_OPEN_SESSION on
+> /dev/socfpga-fcs). The session belongs to the file that opened it, not
+> to this driver.
+
+That will need to be fixed before this can be added to hwrng.
+
+- Eric
