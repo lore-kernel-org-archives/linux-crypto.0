@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865584;
-	b=RYWUSMGSJiBrWKQFkyrXK1HzRBF2G2Jgr5S0n7f1sQcMJKMZRbx6GaOPrqvWiClDI2k7
-	 nlCBQ0GRjCXpYHnaOUPDUW1ePOytZ0y3umO2PkBoLX7fFmZrp+u7h9YRmCX5+EQ3E3eTt
-	 CJ7PXd7uMoPtUO6ArbVPulomnfnPdHJ3hlVhhoHT4qoEhA/i60vja/pS1rC9rTttUFuZM
-	 FUskHKfZ9C2yGKeUureDRJV4y0iI9CmzD29St+qZVyechXDN5/h7gKQOuGfqpeY9k6oPV
-	 tkcyQ+aKSgeBbl/GTEu2ArBUyNQoOm9I/w9WYvIDkC61keXZ451Lw9IxpeK/rwCLtzw==
+	t=1796866402;
+	b=5RNveNFZ81UUcXRyMZYA579AlsIi6kgL/B8V5NiX0z6oXmy7oiFLaLbt2eCydUZno8gc
+	 MpRkyegD7JsTcjzNO0E5E94umnSPoEZ8uE7bI0OVcsVqh0NKzZhljtk0On0zWshmSAr8Y
+	 L463ZzR2fpBBl8PoG9+zszqYdy+g5w1qTZcmxDMucX3ojksGW1gYgI+pqqti7O+4o9ej0
+	 bYAQOlFVtDhq74NRydm9Y8wTZgTRxSCycE+eXCW0RO10mK5/2wVErqld3RpeE4EU2kOdn
+	 mZlr+LNop4FuxGhyNYJFKOhzVyUaC4h5vNbZydbzwW6uIFooRVebtxzjguekSnfz3aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ai7PdcDio1XoEr+L3grePwWxkQUi8YvwCEZsNA3iwEY=;
-	b=4RO8Emaf+yS99A0qgqjGhmsHkMShQOycLhpHzQwgfxZgpE8qFg+xtrwp2Z1mBlpCl2Ml
-	 g5pGLzjYPMVBz5KRdYXXVjGIdON15trX4Dre/pkMSYXB9dAxsMIIOQLSpHOCZt4V6yAqa
-	 FkAk6fb1mu0zH0VnkaKV9PDiFCzf71ioQVlQOBeq5i7A7a1180JubvED6/euRVkGB7MsJ
-	 ZBBPU/qZQTYjR37Sfs65DXSYEq6atvrmr0HJzdUmIWHv/QXDhIqCqim7MAmhKqovr1dUM
-	 ap6mDzDnrjxCre4bH2jzc1EcOYindjtLPv0Vbslx3dz9HDlygl+FlyGUBqB88k6nemA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866402;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-ThriftRelayHost:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version;
+	bh=o7ymza0A7OHAphQNaIDVl/OnLFsRP41+lpdEYDoX+NE=;
+	b=t4YR5cNMFsQaoATVn763kxBALb6Es8DbhrvD/S/pVC6kocw3sTSPt3NS/bJUw4UP+Cga
+	 Z5/NyMu5MhnSbzA1HWRlXgL+nNSyP8pHJQdzKEpd9Ho7tvDKokBiPWKzrEu6B3UEZZFM6
+	 5U4EjekadIoYEuroNnEnzJ1ViuyJWjf6IY41tuQB4lzMof452ECOY2DAtdedJK0jfZilC
+	 SNBpw4klzfyMr5Jgka5T8uljusnnhxaDOBMKfLg/1L1a+6U5yE4awvT/JdNcDDcCKw/EB
+	 tlgOzaqD4xx85lZ626PQt3bdkho2lsrSlcxvVQzjtM6kN11L4OZHqEv+nsMNhBjYTmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XxUI0/+d";
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrcaFGdc;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59062606A31A
-	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 01:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59062606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BD2606A31D
+	for <linux-crypto@vger.kernel.org>; Thu, 10 Dec 2026 01:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13BD2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XxUI0/+d
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e12426e874so172705b3a.3
-        for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 17:19:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796865584; x=1797470384; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ai7PdcDio1XoEr+L3grePwWxkQUi8YvwCEZsNA3iwEY=;
-        b=XxUI0/+d7D+w61iztiD5hW3DC1EWj7DE7ZvFimlnTx1IrYkBo3sngiXcf6bgj2Dsm7
-         B5cJZpEhhLNE8JjyRNe8GOmu6uHtGUvwzvMlw20YZ6yHTZsagmAb3tK39ZPPANsxXFL7
-         PWSmbkAu5WL7D9PGfp7AZvLKNTmW7MPQwmdL6gJcepS5AJ2K/EniCvDKwq8fIA8iX7/c
-         2VT+XKTx9spnXeRO4tYEv6KxCp7tw/7k7uzEKJeY2xzOXQk0XuCyevcV2xP3pnFORYVD
-         6yZGiTbqujUDUfpt8xls0W2nQdGmhZOKi6MekZtjK/+BndrDPUfaFfrQfCQi5/143y2w
-         QPOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796865584; x=1797470384;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ai7PdcDio1XoEr+L3grePwWxkQUi8YvwCEZsNA3iwEY=;
-        b=s0ZO5fbFdTtCKe9OBVjvYibTaUYM53hv/MDy8HNQkq1HDT9n6UIeYErlA3hyh4k8j4
-         CIbpdHB4okjyWgdYGYciGqU7EgB0p02DBX/CRcALjrBtpEpXTTJIRH8OBBVnUPnrEq+o
-         ry6TDMroS7VGSfxe+h221c2gipmQDBhSbz3/IVzCzlbzSnGSynf0J09EzJEXnH4f+nuL
-         tFaKIzdpAHcxlXTw9kQ5XfGNteZpNz+0WyKCcnyocxRZtSUQqzv0OQOPt6CPO44ie3jj
-         pzIG+IRobWQQKo9StPn+N5PBh7mRuRkNmRq9ktjujl+07ZG2Sv88WsgrXsoEPi/d4pj2
-         TaFw==
-X-Gm-Message-State: AB4q+uHFs1eOEsSyul+9pFlKSqXSIF5UQmBl+nPUkVF6A45uajt0pB5v
-	bECuthmrOIt30YajIJ/daLJkbUR+DTwUZHo1srbOftDT9JIA01RiIC7sK++Okj28/Lw=
-X-Gm-Gg: AZFdTZfLRR4LohWQOlHWZhY52q2qXp8L+SIyu8LW3I6I1E0TCSRVVJucHiFGBxZoZBF
-	9XRGxsZ+DBP2OgvD+ieJO2anEt+U0qvJ1sujfopXB9kOWNRZBFyHtaGpVv2DIy/Dn+Lm9K7yEtp
-	FkzWNXPdP192i0Q05jbbTys4jzUdcjQ/bK7fLP1XpQ9q8d47tmAYRL073TrvOH8NfOkfi7VJhtS
-	ZVwTSfz9O21lt92oCRnQijHyWXIGxssq/LgvoyCvI4+bGiMNuStMWvqrpxZ+9KLGUddtgT+pa6d
-	cdCggRHLoY0acvKbXqV30pTPgxWDy7U3V0wMx8rpQjxfkNiWvCSq9Py/wFU3CTGTkPjzU3vMekm
-	sloQgMMSfOpmAWBy1z7JrdmSxarGwalpEOfkkF8aWUic4MeXyKFs2rayaKR0yJxQ99LESOgH9Nx
-	iGPAMPBr97G/YD2nGgsy8MnbaY85Lv/FC5rtgJhSXrOwfDRekTJjkWUrKLr40tcF/T90WHEtzDR
-	o2e+ZW/EhZL64z3Bs8uESvSojjX9GIFH5YYePH5wr3g6Jne63q7v5ZXq1RS6nEFXUhiATJTh5cx
-	wuDEUh/+stE5IaGz5QYV5kWTZGbqVnZ/shdgBNCy44OX+S8n3aoGTXgf25f2iBJQEBwwZGOMyX6
-	9V07Ws5BdmCzkqDaZ8xNABIx+6ETk0PJ8iRQ=
-X-Received: by 2002:a05:6a00:94d3:b0:8e2:a1bd:5cdd with SMTP id d2e1a72fcca58-8e5a95f74acmr4410371b3a.2.1796865583567;
-        Wed, 09 Dec 2026 17:19:43 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb54a48sm2697492b3a.53.2026.12.09.17.19.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:19:42 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org
-Subject: [PATCH] crypto: geniv - copy the IV to dst for out-of-place decryption
-Date: Thu, 10 Dec 2026 10:19:30 +0900
-Message-ID: <20261210011930.3397-1-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=hrcaFGdc
+Received: from pps.filterd (m0528007.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9MXHQu2061959
+	for <linux-crypto@vger.kernel.org>; Wed, 9 Dec 2026 17:33:21 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=o7ymza0A7OHAphQNaIDVl/OnLFsRP41+lpdEY
+	DoX+NE=; b=hrcaFGdcZTEmHCKOBvaWrehV72ZAQ+PCiGmu2wDxzRjvtFRL6uwe+
+	WN0c1aFwCuvZWZ9ie88fiSO1PUjqpwrxp8rfW3XvQW9uV2wAMm3TsdYOjACANEck
+	Jx4mqjCYIqQVLRb+STEnly6iHiccLPqAZGQU61JirWXmVroRdKUSmhl3+RqOT9t9
+	CjP7duCKLFYtZc3Y1vddtUGOCV/0SOBxqHPZD/yLzB1a/r7xhFCmj+7dVM+vT9J7
+	YzNZUr8ScQPXeQhiqwGsDJn78vWVXDNDB5xNdn0alNM3GzqP9XQbRhTdspeovfJu
+	3/oJn2dLm1TjbuGDGbyg9L7+22/YPZfiw==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jffvss2m8-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Wed, 09 Dec 2026 17:33:21 -0800 (PST)
+Received: from twshared53479.51.prn1.facebook.com (2620:10d:c0a8:fe::f072) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 01:33:20 +0000
+X-ThriftRelayHost: devvm45918.cco0.facebook.com
+Received: by devvm45918.cco0.facebook.com (Postfix, from userid 235578)
+	id 7B4453122B647; Wed,  9 Dec 2026 17:33:19 -0800 (PST)
+From: James Burton <jamesburton@meta.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>, <davem@davemloft.net>
+CC: <dhowells@redhat.com>, <jarkko@kernel.org>, <linux-crypto@vger.kernel.org>,
+        <keyrings@vger.kernel.org>
+Subject: [PATCH 1/1] crypto: af_alg: Require Read permission for keys used by hashes
+Date: Wed, 9 Dec 2026 17:33:16 -0800
+Message-ID: <20261210013316.3475918-2-jamesburton@meta.com>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261210013316.3475918-1-jamesburton@meta.com>
+References: <20261210013316.3475918-1-jamesburton@meta.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -93,89 +79,114 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfX8sywybQZoGzN
+ 6Hes7D7mZ/Dzu9ppxmKsv3Y47E+fh/NXBAXgrQdremKzLTZqtmPfU+jOI6WGg+n9C2AabNy4joh
+ vo9ajDi0l2y0w1RxM++DQwqJsR8S55smiztGRRSpo3yb0T6lzEDXSDlF9pZpdF9+R5t3rKLR1+N
+ Bz71AnXSl6uf9kwXqVy3aPRhUOOZ819Sm/RqMhf+DEaNpE1UXrMJmwu6kbg1VMjgjbVhY/Xn60V
+ SbYP42mA4+3DjPgDT0cQ3ZvKir+YXwJlB6R6HrNm1n4GJKeKbIqBDarg+Xbd+y6AWb6LXe8Cw2q
+ 0KgbL/0ed8x/fARgcVBFSR90hfSEBLBLnbgMwKDzIbYGsEXXKIqf8kAeVEubyjDdP4QrpQDrY7A
+ TZTmUscIgjoNl/Ytg6w/NfyJC5kzlBEIZGdbRmSmKebhC8JwrmAieDFNWZtMhoNDEfau5cuvS4k
+ mbJ5rVzew9YLlcWFCCA==
+X-Authority-Analysis: v=2.4 cv=eZao7LEH c=1 sm=1 tr=0 ts=6b1a0161 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
+ a=4h92JMTCafKA-fb_NiOh:22 a=VabnemYjAAAA:8 a=mQ_ENDavXQufIn-axIQA:9
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-ORIG-GUID: r7v0ZyihKinMZBVCRszwARUpi-mjg3w-
+X-Proofpoint-GUID: r7v0ZyihKinMZBVCRszwARUpi-mjg3w-
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwNSBTYWx0ZWRfXwFeD/KrrWUlI
+ 3uaWBXFzvOEU8bC8uWFXDWdDH66B8t/xNXZ7q+LVuNt2pvcsTTyjwp29ToEn8UwfkmwvgTwwISG
+ ulco/1Wz5wBkW7M51anGXC4tp6vK21U=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-seqiv_aead_decrypt() and echainiv_decrypt() pass the IV to the child
-AEAD as part of the associated data, so the child never writes
-dst[assoclen, assoclen + ivsize). For an out-of-place request nothing
-else writes these bytes either, although they are part of the output.
+ALG_SET_KEY_BY_KEY_SERIAL looks keys up with Search permission and then
+copies their payload into any algorithm with a setkey method. This includ=
+es
+the hash socket type, although KEYCTL_READ requires Read before exposing =
+a
+user key. It does not expose the plaintext payload of logon, encrypted, o=
+r
+trusted keys.
 
-Since commit a664bf3d603d ("crypto: algif_aead - Revert to operating
-out-of-place") algif_aead decrypts out of place and copies only the
-associated data to dst, and recvmsg() returns the unwritten IV slot to
-user space. When the result is received with splice(), dst is a page
-allocated by copy_splice_read() without __GFP_ZERO, so each request
-returns ivsize bytes of the page's previous contents. With
-init_on_alloc=1 these bytes are zero.
+A caller holding only Search can consequently evaluate keyed hashes with =
+a
+key it cannot read. For a keyed hash with an invertible output, the resul=
+t
+discloses the key itself.
 
-Copy the IV to dst for out-of-place requests.
+Use Read permission for the by-serial hash path and accept only user keys=
+,
+the type whose payload is exposed by KEYCTL_READ. Keep Search permission
+for skcipher and AEAD so existing use of logon, encrypted, and trusted
+keys for symmetric encryption continues to work.
 
-Before v7.3 any user can bind these templates through AF_ALG. Since
-then they can only be bound with crypto.af_alg_restrict=0.
-
-The problem was found, and this change and its tests were prepared,
-with the help of an AI coding assistant (Claude).
-
-Fixes: a664bf3d603d ("crypto: algif_aead - Revert to operating out-of-place")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
+Fixes: 7984ceb134bf ("crypto: af_alg - Support symmetric encryption via k=
+eyring keys")
+Signed-off-by: James Burton <jamesburton@meta.com>
 ---
-Could you please take a look at this patch? When AF_ALG decrypts
-through seqiv or echainiv, the bytes at the IV position of the output
-are never written, and with splice() they carry the old contents of a
-newly allocated page. The patch makes both templates copy the IV to
-the destination for out-of-place requests. It applies to current
-mainline and to cryptodev-2.6.
+ crypto/af_alg.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-Tested in QEMU on x86_64 with v6.18.67 as an unprivileged user, and
-with mainline b83b037f934e as root with crypto.af_alg_restrict=0.
-Without this patch, decrypting through
-echainiv(authenc(hmac(sha256),cbc(aes))) and seqiv(rfc4106(gcm(aes)))
-and receiving the result with splice() returned old page contents in
-the IV slot in nearly every round. With it the slot held the IV in
-every round. Other stable series were not tested. A reproducer is
-available.
-
- crypto/echainiv.c | 7 +++++++
- crypto/seqiv.c    | 7 +++++++
- 2 files changed, 14 insertions(+)
-
-diff --git a/crypto/echainiv.c b/crypto/echainiv.c
-index e0a2d3209938..a7b8da71e342 100644
---- a/crypto/echainiv.c
-+++ b/crypto/echainiv.c
-@@ -93,6 +93,13 @@ static int echainiv_decrypt(struct aead_request *req)
- 	aead_request_set_ad(subreq, req->assoclen + ivsize);
- 
- 	scatterwalk_map_and_copy(req->iv, req->src, req->assoclen, ivsize, 0);
-+	/*
-+	 * The child treats the IV as associated data and does not write it
-+	 * to dst, but it is part of our output.
-+	 */
-+	if (req->src != req->dst)
-+		scatterwalk_map_and_copy(req->iv, req->dst, req->assoclen,
-+					 ivsize, 1);
- 
- 	return crypto_aead_decrypt(subreq);
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index ab84c4488a15..5bfd6d2b9159 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -328,11 +328,11 @@ static const u8 *key_data_ptr_trusted(const struct =
+key *key,
+ 	return tkp->key;
  }
-diff --git a/crypto/seqiv.c b/crypto/seqiv.c
-index 678bb4145d78..9ace1c0b1d93 100644
---- a/crypto/seqiv.c
-+++ b/crypto/seqiv.c
-@@ -119,6 +119,13 @@ static int seqiv_aead_decrypt(struct aead_request *req)
- 	aead_request_set_ad(subreq, req->assoclen + ivsize);
- 
- 	scatterwalk_map_and_copy(req->iv, req->src, req->assoclen, ivsize, 0);
-+	/*
-+	 * The child treats the IV as associated data and does not write it
-+	 * to dst, but it is part of our output.
-+	 */
-+	if (req->src != req->dst)
-+		scatterwalk_map_and_copy(req->iv, req->dst, req->assoclen,
-+					 ivsize, 1);
- 
- 	return crypto_aead_decrypt(subreq);
- }
--- 
-2.52.0.windows.1
+=20
+-static struct key *lookup_key(key_serial_t serial)
++static struct key *lookup_key(key_serial_t serial, enum key_need_perm ne=
+ed_perm)
+ {
+ 	key_ref_t key_ref;
+=20
+-	key_ref =3D lookup_user_key(serial, 0, KEY_NEED_SEARCH);
++	key_ref =3D lookup_user_key(serial, 0, need_perm);
+ 	if (IS_ERR(key_ref))
+ 		return ERR_CAST(key_ref);
+=20
+@@ -348,6 +348,7 @@ static int alg_setkey_by_key_serial(struct alg_sock *=
+ask, sockptr_t optval,
+ 	key_serial_t serial;
+ 	struct key *key;
+ 	const u8 *ret;
++	enum key_need_perm need_perm =3D KEY_NEED_SEARCH;
+ 	int err;
+=20
+ 	if (optlen !=3D sizeof(serial))
+@@ -356,14 +357,20 @@ static int alg_setkey_by_key_serial(struct alg_sock=
+ *ask, sockptr_t optval,
+ 	if (copy_from_sockptr(&serial, optval, optlen))
+ 		return -EFAULT;
+=20
+-	key =3D lookup_key(serial);
++	if (!strcmp(type->name, "hash"))
++		need_perm =3D KEY_NEED_READ;
++
++	key =3D lookup_key(serial, need_perm);
+ 	if (IS_ERR(key))
+ 		return PTR_ERR(key);
+=20
+ 	down_read(&key->sem);
+=20
+ 	ret =3D ERR_PTR(-ENOPROTOOPT);
+-	if (!strcmp(key->type->name, "user") ||
++	if (!strcmp(type->name, "hash") &&
++	    strcmp(key->type->name, "user")) {
++		ret =3D ERR_PTR(-EOPNOTSUPP);
++	} else if (!strcmp(key->type->name, "user") ||
+ 	    !strcmp(key->type->name, "logon")) {
+ 		ret =3D key_data_ptr_user(key, &key_datalen);
+ 	} else if (IS_REACHABLE(CONFIG_ENCRYPTED_KEYS) &&
+
+base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+--=20
+2.53.1-Meta
+
 
