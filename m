@@ -1,92 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945109;
-	b=Ha7xGIpLwKPKWaqr+7/AVIndhXk419V5ppupTawOMTNik8nZ29au/gtBzQYXe3F46Rh8
-	 oOmDPfnES5Gfk+EJUUe/72QNO/zxkHRT8u/avoyEc7XXtlhf8VIO8Dso+8MNLyjq3WXak
-	 0hrm8HrUDe1XjCw0bxyGLqmVV37NbZ7uJMok7ZV37Ujsz9kiE1re5zCAS9bdJUZjtH6TP
-	 tffOo+66KTZEXACpcbXuQvhHOSo5bhSXaR1Ly4QLXqgLmHm1MqvrHXFfCE78ZdUZ5znLR
-	 IwH/qG6SHAR587Wbrv82vXDgSQocoD0b3yPLKG2RscxACzwDqj6uPOyTjrxKvR/Yrjw==
+	t=1796946501;
+	b=FGDTY1x5r4lVGw8ejOhFllR2Viysl/5gvdm+gI7D7kp6cfHE0k/XcTjjW+RJpel73vRL
+	 Z5QctQ6FYduA7dQHk1nnQ4XAAW9jI7Kz8XTcewGhSUX1EkmTZ6v2/ODRzqU6AH8qfCgv0
+	 CLYJy8HnVbXhna/egsoJwgZbN6YwjiEwSZ5kA2NtcvqTLlL5s8JjASamHVd9S/9DF2h4a
+	 nmTjk/aSyot8zrxTCxPB22Cnc+naeAz9sTiggAsx28MRIp00AP2bnvrNCf0+7e8d1t0q2
+	 MRc1rdYUK4vPi92rjr3Qmw9OyJXSWd1P7hnLKxCGPUGw0ud2C4U3bdOA0IBbiROLfdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945109;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mwIoPeub3gLt7dgXOBmg50UWNtpeqljcbS3MQfTg78k=;
-	b=HyLSMBYxTKfThjd1VFC0XuDQkzgWSo/6Zar76gOlON8rzs5zOHTmdq2OfEA6aUPKBE2J
-	 AIvoGZD+BnkyZBg1EhcDOC7o/CeqHPGmueii+aclmoUd2uXMMKSnIeLrjfYTC3lmJ6IeE
-	 wS9HqzXl/2O+FThdfNq6MhnuANbcO1SrCvPh1/NE9xUXQbQhM/gRDoxyvwrCNkjHr4O8d
-	 vPKdHXnkHHHm+2kcoAigcv3qWVg13RnBPWQG46rz4v3bZEkGARexBB77xuO/H/IgVJLU8
-	 rmyvNJjqSxAKmVJnftzwLrIo0y+fUD9fVFxhQxBkGPPzWCa7Z9HloYgEtMnj7t9VUoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946501;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
+	b=Koy0dGvsda6eWkPEocYHEdsBaVdgkx76fOZbM5R7zdcsyyz9PQtEtYFHyDuiJiJgzL3i
+	 8f4Q6dDibOEZZRxofhXl7zpm1r9O0reJwhcg0RF5uBkVXR4+gjBMzAX7iXnmtFEix7r2I
+	 pYmcfEpr6XoMsSd05NnU3DDDQTzc/QJCgov2jq9EOT1IIYviiHPsmHnI3Crz6DjexBmfg
+	 Ui9ED5wTVPCrkB3Ju19so7gtEbwveMt+SaofYHvZ868alXezvOxAewHNv2VdV1WwULpl/
+	 um6KIM/dcluQOiJCnLrQSUq/lWi1/ZeB1M6o27QgZxrRPimks/hHhmw0lSuhaPyUtrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PO2VYApJ;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF220606A325;
-	Thu, 10 Dec 2026 23:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF220606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02822606A325;
+	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PO2VYApJ
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 4ADE140E0222;
-	Thu, 10 Dec 2026 23:25:06 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 1VNs8-687kBL; Thu, 10 Dec 2026 23:25:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796945103; bh=mwIoPeub3gLt7dgXOBmg50UWNtpeqljcbS3MQfTg78k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PO2VYApJgtLA4aQVI+XmIMM2oxzk+IjtA7NFK8jxuIEnUnNsEbjUWQrCViNNUlt1+
-	 kiEhVWa60de54+rZv0mDwKQthhyPry4Ez6a3f8CzXpmIdlzQId8d1MHKGOu3YaW6lK
-	 K6mp/KDH+k3GMZH/c50fzirDsH+6mzDFKSth3uIvzSqxxJ5jZFhiaNDODL5ucRsFoF
-	 etABBEp6eJnCx2WiX9StbtQu9jsPbfYya3kX4VY+CqgOXRtHRuWd1HraTKXQ6xLHlT
-	 j+BCjQPpSKKONmC6v0WLDEgQ/AQU1UJYKIiFOCT9ptUx+2DVTeXEIEybncfxbfmiyt
-	 58ejXlpWbg9OhBxiZAnWjq3iirmbkCQbPcpyFq7kHb9UqFUhAe98fJRvW8ro+ZEUsB
-	 1dLViloRgMcQC8StyXOXEpeUPRwbsQEA2QJaSxv47JLD+4Uu8QmT2AGDiMTiiZzFBX
-	 7ziYoXDgQX1ScohYWk2WKnDygVNsvPBLyPCPANEovftAc4NF4C3hJESL6BYwclf6Hw
-	 lBQyseU4xTNwoHwnq15mtj1Y59YO8fYQu3fRNdNrsRRR3Xew8eVber3ficJ6sp5Y2K
-	 DtohC7hJDRVxGMGerq+iUyPzhBHX3W2x58eOf0O3m0EWEi2ZXjrS+KtloOBLRuJSjX
-	 zSY8Z8k0M3/0peF2snnTDoEY=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 40CD540E01D2;
-	Thu, 10 Dec 2026 23:24:40 +0000 (UTC)
-Date: Thu, 10 Dec 2026 15:24:37 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
-	ssengar@microsoft.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
- <20261210230426.GB1957487@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0970A1F00936;
+	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796946500;
+	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l72D+TwtPcBKlWU4kpQy6OnMJzKjFvMBCL7x4X/sNUUZZdtwftHKr5LR+ullyYIIh
+	 iL/YLBCuq2pqaGRecFcCYGk6qqsK0yquMcmpuJZR8NkAk33QW5yV/r7zqFUxqP55LU
+	 ELV8thK6i0V9eyt+d6mgnDTZDEiGHZhCfJB+JD1BiYT4SqgnXkh5hNnQEjsWSoDaD7
+	 kRzL8G7sgACge8Y35DEvRANNkdltEQl/XLZum6WGESENLBb4/1sv0MfRZVwjj4OZJO
+	 XDleJfK4tYpr2ijrxcanztcQa0fRiQDnqADUewMV/tMGf7EuqO8KaMTkHadte31uqN
+	 N7VnnNlOz8Q6w==
+Date: Fri, 11 Dec 2026 01:48:17 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
+Message-ID: <axs6QXVIPI0ufxoC@kernel.org>
+References: <20261127055602.2357884-1-jarkko@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -96,19 +84,67 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210230426.GB1957487@google.com>
+In-Reply-To: <20261127055602.2357884-1-jarkko@kernel.org>
 
-On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
-> Speeding up boot is valuable, even if it's only by a little bit (and
-> mainly affecting systems with huge number of CPUs).
+On Fri, Nov 27, 2026 at 07:55:45AM +0200, Jarkko Sakkinen wrote:
+> OVERVIEW
+> ========
+> 
+> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
+> (OID_TPMLoadableKey, 2.23.133.10.1.3) and expose keyctl pkey-operations
+> directly on key_type_trusted. In addition there are some TPMKey
+> interoperability fixes.
+> 
+> I.e. this my old series with a twist: instead of introducing a separate
+> subtype for asymmetric keys, factor out pkey-operations into a separate
+> CONFIG_KEYCTL_PKEY-feature, and wire asymmetric operations to
+> key_type_trusted.
+> 
+> This work was originally derived from [3], is direct offspring of [2],
+> and folds in the prerequisite tpm2-sessions and tpm-buf cleanups from
+> [4].
+> 
+> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
+> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
+> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
+> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
 
-I don't mind at all when one is speeding up the boot, as long as it is not
-a hack.
+This is on halt for the time being, unless there is rationale to pivot
+it somewhere because:
 
--- 
-Regards/Gruss,
-    Boris.
+1. I agree with Eric that there is not enough evidence of momentum.
+   E.g., iwd alone is a bit too limited scope evidence.
+2. It is more fruitful to refine TPMKey policies as it extends
+   coverage of an already existing features, and there's a
+   patch set exploring this area available.
+3. James' spec will benefit the most from anchoring any possible
+   disperancies, and resolving policies has the biggest impact
+   on that.
+4. TPM2 asymmetric operations are slow and thus it makes sense
+   to limit their use only to the critical use case. I.e, to
+   the use cases where we are enforced to the use them, given
+   the conditions.
+5. Also, trusted keys should have very selective scope in use cases,
+   which are platform anchoring, block device encryption. In these use
+   cases, symmetric keys are across the board better, and are
+   not as quantum-exposed. And through policies they can be
+   also platform-unlocked. Optimizing this area progressively
+   further is to add more to their momentum.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+Just wanted to write these down so that I remember them after the
+holidays.
+
+The code is still re-usable, and well tested, at least these are
+worthwhile mentions:
+
+1. ECDSA related boilerplate.
+2. The whole shebang of signers for the RSA and ECDSA range of keys.
+
+I think this was good round for asymmetric keys because it pivoted
+trusted keys, and maybe even the spec, to a better direction.
+
+Eric, I can send the PKEY patch separately, if you want.
+
+Br, Jarkko
