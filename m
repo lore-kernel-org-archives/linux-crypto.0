@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797007413;
-	b=AVh+p407Apch5XyzEoX46xOlYlcEdKV3DuNLT8HwIc+bRKKzJSgYIhPPe+kxLoVzoqIk
-	 8spMgWHbmpToH/cXJ5xGyLRNY/taYFkXcPsG6lQbxAvLTKNCKJkFkeMhRyhTNL0FeYwlq
-	 tUFvH9CJGsKqyO2l9bTU5nMKVawT0B0Yiw1wotPjOKSpzBxJNxuXFAYQmQ3bPi0tk8MMl
-	 7IEk7EvYbFcLPK7pDOCoAzLpIDE2By9+Gg+6gE9J8HFzDPbkNEtG3rOqrx1HielgRy8cm
-	 MBTmvtIqaSfnZFNYqBdeeaonCbFksKprAJGTOWbuVArwI9mOL5fECeltUmltE23XOJw==
+	t=1797007608;
+	b=PEROJRHBr7OjYJpW9RBHiyXNlKcQztcUbtWjilefKIAptlEK7twbqIJo/6LR2YYvGkfz
+	 v6jIQEjxwWnUNeUCeohk73KtoWtR8UC+4c1ETTeWgN735RbRJt3PZj+PKQgllcWy7rmGl
+	 2tQCFUsdqn/fhDsvg6DrfNKCuA067xF6l9wR3LNID0ipwjZsNjjWekA69GvJ3maJW/b7o
+	 eEubz5ealRMOIVJcGH15ufWzEh+EHchdrYjw7sLN+s1ZnyM9lc3EPWEj/4PG6Z/CHAmJi
+	 KBp+/GkIb8E09VUnG9qOsEjTtK29cFo3GNzWcqX2b4bn7h2zE1Yxo395M/iN/715m9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797007413;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p4QtJVYOvi227zw8OkWLAFUiaVaw+4Hx4p449EL1Thc=;
-	b=lEa2fCpUz1TrgSAgvpu3ocD2j56BpANBGTpDQXmlEuRV0OxjCygapvazXqf5LEVd69AK
-	 SRA/iR2x6cRww//TWggZDXsiOtu/cAq85RBePpDFR/9ByLbhZ8eJyzCSMRP7gnNCVLxQg
-	 hGv5BBIcaixHp9ZI3X7iSDpSKM6/0NzZlYeXohzRJ6+Aald/gDq/X7sz6eMJm2nI9kV45
-	 HH+JhpPu+Y9Z1PhOYsqHudnvUf7nfJTHT9mkEiEbZyxUBOweRCfJsZ8n5TUvDAJWb54E/
-	 VI5xRkN/19WnGfZCAKKA1uMpwa96mlJ8cZAJdD5smx//OUPRVwnsmvMSTo00L+CGwhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007608;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=X1TX+wt83iVmmA5QNT4efDHBWbnmwl73sDw/rHUVQW8=;
+	b=lfQHmxuqs1ecj60DDzE0sEZIwx6GW/UvrdlaVwQDI9iPsc4edfdKh8YT+zgUrDQMvrxu
+	 53yA7MvcEUIAmi3Vn8WlT7utbygL1dPaQY4GXm4kr84xUiKSF1D3wLxojr/6IhDtwhLTu
+	 mVu7FPF1tgjWMsCGq3GOFRgMjjdamMQjBXkqhKgsjybJ9QamsjWTC9/fI2kJR6WCKXYgU
+	 OFzf/xALOCZuElw8AqfzpQ0EyXY3OZvtxm2TPPwBBMi9DeE9rs/TC7NXZ092k8cQpLl7T
+	 yX2Jlzqm882ci6KVVjZZ+tHyy1pvCvvMPUmBToHiPquUb3SGob3G8N89evfiJ2jYmww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z91Vp3zT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=QVdyNhS4;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B971C606A31A
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 16:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B3A606A31A
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 16:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z91Vp3zT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EB1A1F01563;
-	Fri, 11 Dec 2026 16:43:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797007413;
-	bh=p4QtJVYOvi227zw8OkWLAFUiaVaw+4Hx4p449EL1Thc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z91Vp3zTOYFHKWUVYdG5tpNXsBAOzUEqCaXSKGJJ03f7XdHKevSiC/DmIs1PBwlYO
-	 sL+5kPBvP1HMgQ60P/hpj/ZMqFo4fV9hIuAGOVX+fJtPW4t05c5XK7R6/S2zFyWBGX
-	 ZTRAZITPhjlOkQXb3BFmdMXFvvuTbayYwXMHJP5f3FaJjLrH41PRilguNgHX8IkfEq
-	 pUwYQ3/5FviTQzAYqFNneOwg60VdKW0aSNiVDZfjQew8ogNkzdNdxwAN/HXLMAGuEe
-	 E5ntYJCL4yVAhzl5bVUvIHbf0RmPU/rdRLfegX1Wv1KaozHCEIJAIYHQpitIWqt9KK
-	 +OsiP+9/Yv3yg==
-Message-ID: <sashiko-outbox-263998@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] crypto: skcipher - reject unsupported continuations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Forest Huang" <foresthhys@163.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261211162643.1426847-1-foresthhys@163.com>
-References: <20261209170407.632979-1-foresthhys@163.com>
- <20261211162643.1426847-1-foresthhys@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=QVdyNhS4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=X1
+	TX+wt83iVmmA5QNT4efDHBWbnmwl73sDw/rHUVQW8=; b=QVdyNhS4hdZvxjkCgh
+	EhI2vdOogQX3MAVGGHxHN5mhhTc0x5BNrCXMPj6RgPFKSfzPFYkHLh/kl+xGsk+E
+	KZFd4gnVRyRObIEnaTdb9J+7ZuRu0kHp7D0XdNGwmT8DVPvIOI5a4j8gHhOFEcwo
+	JkFXfka66VJLMacjWDqMtiIlU=
+Received: from pbo.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PikvCgDnd_LVKBxrzHfXFA--.62646S2;
+	Sat, 12 Dec 2026 00:46:13 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Stephan Mueller <smueller@chronox.de>,
+	linux-crypto@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: [PATCH] crypto: af_alg - initialize first_rsgl table in af_alg_alloc_areq()
+Date: Sat, 12 Dec 2026 00:46:11 +0800
+Message-Id: <20261211164611.186502-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,101 +61,60 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:43:33 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PikvCgDnd_LVKBxrzHfXFA--.62646S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tF1rJw4fAFWxuw1fCw47XFb_yoW8tFy8pF
+	W3t3yrKrWkJw18Gr15t34fA3y8X398AFWrtryUGws3uws8trn5W342vFW3GF1aka1UKr4r
+	tFWDKay5CF4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zina9fUUUUU=
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlxYhqGscKNaeIAAA3-
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] crypto: skcipher: missing CRYPTO_ALG_SKCIPHER_CONT breaks
-  arch/paes AF_ALG
-- [Medium] crypto: algif_skcipher - missing iov_iter_revert() in
-  _skcipher_recvmsg()
---
+Both _skcipher_recvmsg() and _aead_recvmsg() pass
+areq->first_rsgl.sgl.sgt.sgl as req->dst to the underlying crypto
+driver, expecting it to be a valid scatterlist even when the output
+length is 0 (just as both callers initialize areq->tsgl as a 1-entry
+scatterlist via sg_init_table(areq->tsgl, 1) when the input length is 0).
 
-commit 7c2ff2a065a76ac6fea3f8814877b614d6c3d7dc
-Author: Forest Huang <foresthhys@163.com>
+Currently, af_alg_alloc_areq() zeroes areq and assigns
+areq->first_rsgl.sgl.sgt.sgl without calling sg_init_table(). When
+af_alg_get_rsgl() is called with maxsize == 0 (for example, a 0-byte
+final skcipher request, or an AEAD decryption with assoclen == 0 and
+only the authentication tag where outlen == 0), its extraction loop does
+not run and first_rsgl.sgl.sgl[ALG_MAX_PAGES + 1] is left without an
+SG_END terminator. Any driver that counts or maps req->dst via
+sg_nents() without an early cryptlen == 0 return (such as QAT
+qat_alg_skcipher_blk_encrypt() or Nitrox nitrox_aes_encrypt() on kernels
+prior to commit 7524070f26d8 ("crypto: af_alg - Drop support for off-CPU
+cryptography"), or a cbc(paes) provider) walks past the 17-entry
+first_rsgl.sgl.sgl array into trailing struct af_alg_async_req fields.
 
-crypto: skcipher - reject unsupported continuations
+Initialize areq->first_rsgl.sgl.sgl with sg_init_table(..., 1) in
+af_alg_alloc_areq() to match the empty areq->tsgl initialization;
+af_alg_get_rsgl() reinitializes the table to ALG_MAX_PAGES whenever
+output buffers are extracted.
 
-This commit adds a CRYPTO_ALG_SKCIPHER_CONT flag for skcipher algorithms
-that support non-final and continuation requests, opts in the library AES
-ECB/CBC/CTR and generic CTR implementations, and rejects partial requests
-with -EOPNOTSUPP for unannotated non-lskcipher algorithms.
+Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+developed for academic research, and verified on mainline v7.4-rc6.
 
-[ ... ]
+Fixes: 2d97591ef43d ("crypto: af_alg - consolidation of duplicate code")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zizhen Liu <pointerliu@126.com>
+---
+ crypto/af_alg.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> diff --git a/crypto/algif_skcipher.c b/crypto/algif_skcipher.c
-> index 291dbd6989325..55a7adf8d9734 100644
-> --- a/crypto/algif_skcipher.c
-> +++ b/crypto/algif_skcipher.c
-> @@ -137,6 +137,11 @@ static int _skcipher_recvmsg(struct socket *sock, st=
-ruct msghdr *msg,
->  	if (ctx->more || len < ctx->used) {
->  		size_t excess =3D len % bs;
-> =20
-> +		if (!crypto_skcipher_supports_cont(tfm)) {
-> +			err =3D -EOPNOTSUPP;
-> +			goto free;
-> +		}
-> +
->  		len -=3D excess;
->  		iov_iter_revert(&msg->msg_iter, excess);
-> =20
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index ab84c4488a15..4f3be80f9b13 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -1199,6 +1199,7 @@ struct af_alg_async_req *af_alg_alloc_areq(struct sock *sk,
+ 	areq->areqlen = areqlen;
+ 	areq->sk = sk;
+ 	areq->first_rsgl.sgl.sgt.sgl = areq->first_rsgl.sgl.sgl;
++	sg_init_table(areq->first_rsgl.sgl.sgl, 1);
+ 	INIT_LIST_HEAD(&areq->rsgl_list);
+ 
+ 	return areq;
+-- 
+2.43.0
 
-[Severity: Medium]
-Does this error path leave msg->msg_iter advanced by len bytes?
-
-af_alg_get_rsgl() has already advanced msg->msg_iter by len bytes, and
-sock_read_iter() writes msg.msg_iter back to *to even on error.  On
-io_uring IORING_OP_READ, __io_read() converts nonblocking -EOPNOTSUPP to
--EAGAIN and returns without restoring io->iter.
-
-Since af_alg_poll() immediately reports EPOLLIN while ctx->used is
-non-zero, the retry reuses the advanced iterator and either completes
-with 0 instead of -EOPNOTSUPP or writes output at a shifted offset.
-Calling iov_iter_revert(&msg->msg_iter, len) before goto free avoids this.
-
-[ ... ]
-
-> diff --git a/include/crypto/skcipher.h b/include/crypto/skcipher.h
-> index 4efe2ca8c4d10..7792340e29437 100644
-> --- a/include/crypto/skcipher.h
-> +++ b/include/crypto/skcipher.h
-> @@ -377,6 +383,21 @@ static inline struct skcipher_alg_common *crypto_skc=
-ipher_alg_common(
->  			    struct skcipher_alg_common, base);
->  }
-> =20
-> +/**
-> + * crypto_skcipher_supports_cont() - check partial request support
-> + * @tfm: cipher handle
-> + *
-> + * Return: true if @tfm supports non-final and continuation requests.
-> + */
-> +static inline bool crypto_skcipher_supports_cont(struct crypto_skcipher =
-*tfm)
-> +{
-> +	const struct skcipher_alg_common *alg =3D crypto_skcipher_alg_common(tf=
-m);
-> +
-> +	return (alg->base.cra_flags & CRYPTO_ALG_TYPE_MASK) =3D=3D
-> +			CRYPTO_ALG_TYPE_LSKCIPHER ||
-> +	       (alg->base.cra_flags & CRYPTO_ALG_SKCIPHER_CONT);
-> +}
-
-[Severity: High]
-Does requiring opt-in CRYPTO_ALG_SKCIPHER_CONT break AF_ALG streaming for
-arch-accelerated and hardware ECB/CBC/CTR/PAES drivers?
-
-In crypto/aes.c, ecb/cbc/ctr-aes-lib only get priority 500 on x86 and
-RISC-V and 110 elsewhere.  On ARM64, ARM, PowerPC, s390, and SPARC64,
-skcipher_bind() selects higher-priority arch skcipher_alg drivers (such
-as arch/arm64/crypto/aes-glue.c) that omit CRYPTO_ALG_SKCIPHER_CONT.
-
-The same affects cbc(paes) drivers (such as arch/s390/crypto/paes_s390.c
-and drivers/crypto/caam/caamalg.c) and arch/hardware non-AES ECB/CBC/CTR
-drivers.  AF_ALG MSG_MORE, short recvmsg(), and multi-chunk receives now
-regress to -EOPNOTSUPP on those platforms unless those drivers opt in.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211162643.1426=
-847-1-foresthhys@163.com?part=3D1
