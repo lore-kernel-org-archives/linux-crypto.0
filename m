@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017771;
-	b=HOh8hSBgMAZ3/fBwPrYZox4FbyeE22524G8xDQzaj9/H7AvILRAI+SA6ZEa1g9KgC8Av
-	 xRj/g0eg6y4z8s0T1BdqPIPgnUrzX5YafeJyczdP/upBbW/3z/zp3/BLVQNpelEFpiikI
-	 njgIk+uURcW/6t+HLMYVJELx90p1Vw4OzKSqh7uohxDxHao6q8CEvnm63DmDdq0kiPbKp
-	 sqr98SWo2P7Yrl4Bc4khZ8HCV3613Zft+O8co9GgHw9anptsqzjZW6d99JObrkqce3Lok
-	 OLfIMl7F0qI7gQKRIyT4niJyCpMQ1BI82fv/hg+X5Vbav0h+p8seAEbue/GH/AJEDUA==
+	t=1797018767;
+	b=p0iRCoAlAVbMZrebrrehY0nnCvlWibNAKbTtlZxulxEEvBGii7WrZQ5Kb1YIuWYjcbbe
+	 UDYQJwPduL4TzqBx0ddvSa3HS+Y+T3mK2oBF8PuJXTdTs8Yn91E9zR3fbjaMPf0sMyjzw
+	 6NVt3f0G6/vz1BEqv9Qa4GSCxdkyhkesYlj4F5gHXSvESaJHt9zSb4Dc8Kwbbv/f8Q9zh
+	 b9es5h9GK3ZI4dEeIQtZjkqy7hFWpotQkz/s9Nz716L3Dfu2Z+gfFHGb9AgeUNTHhvkDY
+	 AOUDB3FJKYytpiY9Z6uInCrLaHsT1bk1o5f5e4AeCgFPKTnpdknlor4VMjUatoDS6Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017771;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=R8cfsnPfMf+RELS8/AO/AuRceyIaCWtMfjeEqxsn/DU=;
-	b=sgMPR+Kw2Kw2tOU3TiFC45ewo4tPz+NgAbpVVKI6OEqPt7W6SNJuH6xg8J1Wz+MHn2yr
-	 P/JHOor1wnomshe9/uWY/a7pR05B257taOCB2slpYTz4B72OHJWvW51Yv19gWr9Ub6Db7
-	 6O4yACjs/hTYHM9YxvxXJsBGf4Pw919obe5WbfuCP0HyAyDHt7774hUsPbCanSHYEnyyJ
-	 nBz8qh0v/ytX6lAZApRFBSw+7EwQTKk1jdsT5D54YqQ8nAA9+1Z+CIdhDMA2fBG3mgrua
-	 eQfSJXXePT1an+J1h2UdyWrZNHPNEtfGPfOv8N4KcMlOM/IiGzt71dRjkRWT1fyMhFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797018767;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NzG3o3Gp/501my0EAYncqZnlbyW+LuG9kcCMo0DHMlE=;
+	b=M33NK81+jndcmgCpELiKWA+z+f1yHqnwWrs0cVjGVJuqJDUZuDSp4z5BD4FoC98O+Jje
+	 Bh+jY0gMj835f3ke3JMQx+Gxw+vciK49BCPIdyRdwWM73oNUdc5tJ7qelqMZpZisUywSy
+	 YeRPZYks47kOfeq/N85Pm38A1R/OSCwWyGm0CpGNAJ3YblWy5yd0M7qQZ8twvewAX4lT9
+	 H0nvTlV5rmd5GeFV1smAvy3EkxkXw82GilvDnAcZfeP2Ugiuvfq5COYde+XXNeUFzNyUk
+	 H6+INrF3AkrYb4HMEM//HbMQbqTowlQxzuloDAhe4P1JFO3SwIadMCTnMrdI4q2qyWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OdyBqMoE;
-	arc=none smtp.remote-ip=109.224.244.121
-Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3wQGWbN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2713606A335
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 19:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2713606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A13D606A31A
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 19:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=OdyBqMoE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797017768; x=1797276968;
-	bh=R8cfsnPfMf+RELS8/AO/AuRceyIaCWtMfjeEqxsn/DU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=OdyBqMoEN0nXi45oXSYQBwri9rM9yHnOLHjj4qUnFQ63NmzH9Gej0pOkJyVmYuM8N
-	 PuDEAzcuaGssjj2KrTqesBFKcEZUj6lvIGQgpsjjeantX6H7hEwok2HURzRr2Z1cYa
-	 Icd0TBziYN6Pv/paaY3pfeHvGdnYByM11ILMNbZows70XqGbUpA4conVwAn9SvlAqn
-	 IzemqUUBX44WKyGs2qPA7me8LPQuwXvX1anDIZ4sgBX45Z+/McBQRp3fN+HzHixQLd
-	 81cIw5lTQ1JnpvqdhtWzLiyjXjOhCJcL/bi2eoIFjW+mkY7fBhxjbEcrBJnvMyeO+6
-	 SJxfx3PKj9B3g==
-Date: Fri, 11 Dec 2026 19:36:03 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, Ryan Prinz <rc4d5a@protonmail.com>
-Subject: [PATCH v7 3/3] crypto: hisilicon/hpre - fix missing DH/ECDH public key validation
-Message-ID: <20261211193512.1450839-4-rc4d5a@protonmail.com>
-In-Reply-To: <20261211193512.1450839-1-rc4d5a@protonmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3wQGWbN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77E6A1F01563;
+	Fri, 11 Dec 2026 19:52:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797018766;
+	bh=NzG3o3Gp/501my0EAYncqZnlbyW+LuG9kcCMo0DHMlE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=E3wQGWbNLEYgDZQLlTMkLi5y8xfEb8jUWTa70xzgkTLX+DEk/7sm45ANoBjp+26lJ
+	 9tVicfSkaLNnQPbpfLzPF1QbN5tliHHS3Mck4pwRXMCuqegQPNgk7QbiaZj7vp8BSb
+	 nIssSYhOuhFymUWSN9/j+lryREBQPybLmGa4gdpPvxc53SM2FS48BwMVbPEk1JOlDe
+	 28GlkiMm0jLBYG7qFL2vGBOuJb8ihmG+3aHfTSm6BIbBrEWvr7QxYVBFEAYjyBTn8B
+	 n0H5nIUT2qg5bLOErh0L1mv1Y0wiDcJotTViVyVxDjt1qYWg3JS1gdEcFH68xIa+7I
+	 TODR8rS4gDNHw==
+Message-ID: <sashiko-outbox-264466@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 3/3] crypto: hisilicon/hpre - fix missing DH/ECDH
+ public key validation
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ryan Prinz" <rc4d5a@protonmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
+Cc: "Zhiqi Song" <songzhiqi1@huawei.com>, "Longfang Liu" <liulongfang@huawei.com>, "David
+ S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261211193512.1450839-4-rc4d5a@protonmail.com>
 References: <20261211193512.1450839-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 4d9cd19f893ad3eace41e1bea321bb48980b0ee0
+ <20261211193512.1450839-4-rc4d5a@protonmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,277 +62,51 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Fri, 11 Dec 2026 19:52:46 +0000
 
-hpre_dh_compute_value() and hpre_ecdh_compute_value() pass the peer's
-DH/ECDH public value into the hardware queue without checking it
-first. Neither hpre_hw_data_init() nor hpre_ecdh_src_data_init() do
-any validation; they only format and DMA-map the buffer.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] crypto: hisilicon/hpre: commit log contradicts
+  dh_is_pubkey_valid() fallback
+--
 
-The generic software implementations this driver falls back to do
-check it: crypto/dh.c's dh_is_pubkey_valid() rejects a DH public value
-outside [2, p-2], and crypto/ecc.c's ecc_is_pubkey_valid_partial()
-rejects an ECDH public point that is zero, out of range, or not on the
-curve. HPRE's hardware-accelerated path is the default/primary path,
-not the fallback, so the DH/ECDH value check is normally skipped
-rather than normally run.
+commit ffd7be81f73c955d2fcc74501b108c7772222996
+Author: Ryan Prinz <rc4d5a@protonmail.com>
 
-Both algorithms are registered under their generic crypto_kpp names
-("dh", "ecdh-nist-p192/256/384"), so any caller requesting those names
-gets this unvalidated path whenever the hardware is present.
-Two in-tree callers are affected:
+crypto: hisilicon/hpre - fix missing DH/ECDH public key validation
 
-- drivers/nvme/common/auth.c requests "ffdheNNNN(dh)" for NVMe-oF's
-  in-band DH-HMAC-CHAP authentication, used by both
-  drivers/nvme/host/auth.c and drivers/nvme/target/auth.c. Forcing the
-  derived session key Ks to a known value lets an attacker who holds
-  a handshake transcript perform an offline brute-force attack against
-  the pre-shared key, which is what the DH exchange is documented to
-  protect against on top of plain CHAP. With bidirectional
-  authentication enabled, an attacker can obtain a transcript by
-  connecting to the target directly and requesting it without valid
-  credentials, exposing the target's authentication key
-  (dhchap_ctrl_secret). Cryptographic soundness then relies solely on
-  the strength of the target's key.
+This commit adds peer public key validation to hpre_dh_compute_value() and
+hpre_ecdh_compute_value() before requests are submitted to the HPRE hardware
+queue.
 
-- net/bluetooth/smp.c allocates "ecdh-nist-p256" for LE Secure
-  Connections pairing and performs no validation of the remote
-  device's public key before calling compute_shared_secret(); it
-  relies on the crypto_kpp backend. A peer can send an invalid
-  public key and force the resulting DHKey to one of a small
-  number of predictable values in a single pairing attempt.
+> The generic software implementations this driver falls back to do
+> check it: crypto/dh.c's dh_is_pubkey_valid() rejects a DH public value
+> outside [2, p-2], and crypto/ecc.c's ecc_is_pubkey_valid_partial()
+> rejects an ECDH public point that is zero, out of range, or not on the
+> curve. HPRE's hardware-accelerated path is the default/primary path,
+> not the fallback, so the DH/ECDH value check is normally skipped
+> rather than normally run.
 
-Fixed by validating the peer-supplied value before it reaches the
-hardware queue, in both compute_value() functions: for DH, rejecting
-any value outside [2, p-2]; for ECDH, reusing ecc_is_pubkey_valid_partial()
-after converting the raw big-endian coordinates HPRE already works
-with into the digit form that function expects.
+[Severity: Medium]
+Is this description of dh_is_pubkey_valid() accurate, and should DH
+validation stay consistent between the hardware and fallback paths?
 
-Fixes: c8b4b477079d ("crypto: hisilicon - add HiSilicon HPRE accelerator")
-Fixes: 05e7b906aa7c ("crypto: hisilicon/hpre - add 'ECDH' algorithm")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v7:
- - Reworded copy for accuracy per Sashiko.
- - hpre_dh_peer_pubkey_valid() no longer computes p - 1 or calls
-   crypto_dh_decrement_be(): crypto_dh_pubkey_in_range() (patch 1/3)
-   takes p directly again, without mutating y, so this function now
-   passes ctx->dh.xa_p + key_sz straight through, to satisfy
-   Sashiko's callout.
- - Removed the net/bluetooth/smp.c paragraph's explanation of a
-   hpre_ecdh_msg_request_set() dst_len bug blocking that call path:
-   that bug is already fixed upstream (commit 5184debe075b), so the
-   call now reaches this patch's vulnerable code directly, with
-   nothing blocking it.
+Since commit f66a211e8c5d ("crypto: dh - Make public key test FIPS-only"),
+dh_is_pubkey_valid() in crypto/dh.c returns 0 immediately when fips_enabled
+is false, so dh-generic skips DH public key checks in default non-FIPS
+kernels.
 
-v6:
- - Switched both rejection-path log lines (DH and ECDH) from dev_err()
-   to dev_err_ratelimited().
- - Corrected the net/bluetooth/smp.c paragraph: the 2 * key_sz
-   requirement belongs to generate_public_key() per
-   hpre_ecdh_max_size()'s own comment; hpre_ecdh_msg_request_set()
-   reuses it for compute_shared_secret() too, not the other way
-   around.
-(All found by Sashiko's automated review.)
+Because hpre_dh_set_secret() falls back to dh-generic for sizes unsupported
+by HPRE (such as NVMe-oF's ffdhe6144(dh) and ffdhe8192(dh)) and
+hpre_dh_compute_shared_secret() bypasses hpre_dh_peer_pubkey_valid() when
+ctx->fallback is set, those groups remain unvalidated in non-FIPS mode.
 
-No HiSilicon HPRE hardware was available to reproduce this. Verified
-by applying this patch to an unmodified kernel tree and building
-drivers/crypto/hisilicon/hpre/hpre_crypto.o directly (along with the
-crypto_dh_pubkey_in_range() changes in crypto/dh_helper.c), confirming
-both compile and link cleanly with no new warnings or errors. The DH
-fix now reuses crypto_dh_pubkey_in_range() unmodified, passing
-ctx->dh.xa_p + key_sz directly rather than computing p - 1; the
-standalone test described in patch 1/3 covers that function's
-correctness. The ECDH fix reuses ecc_is_pubkey_valid_partial() unmodified;
-a separate standalone test confirmed its zero-padding of a
-shorter-than-full-length coordinate produces the same byte layout as
-hpre_ecdh_src_data_init()'s existing shift-based padding. A third
-standalone test confirmed the coordinate-extraction offset correctly
-accounts for curves whose coordinate size differs from the hardware
-slot width (P-192's 24-byte coordinates inside the 32-byte P-256
-slot), while P-256 and P-384 (where the two sizes already match) are
-unaffected. A fourth standalone test confirmed the gap-byte check
-rejects a crafted P-192 value with a non-zero byte outside its real
-24-byte coordinate while still accepting both a plain 24-byte encoding
-and a caller zero-padded out to the full 32-byte slot.
+Conversely, when fips_enabled is true, dh-generic also checks y^q mod p =3D=
+=3D 1
+and the derived shared secret, whereas hpre_dh_peer_pubkey_valid() only
+checks [2, p-2].  The commit message should describe dh_is_pubkey_valid()'s
+FIPS-only behavior, and the hardware and fallback paths should be aligned.
 
-AI Disclosure: An AI assistant was used to assist with the
-analysis and testing. I have verified the issue, the fix, and the
-test results myself and take responsibility for this contribution,
-per Documentation/process/coding-assistants.rst.
-
- drivers/crypto/hisilicon/hpre/hpre_crypto.c | 110 ++++++++++++++++++++++++=
-++++
- 1 file changed, 110 insertions(+)
-
-diff --git a/drivers/crypto/hisilicon/hpre/hpre_crypto.c b/drivers/crypto/h=
-isilicon/hpre/hpre_crypto.c
-index 66a276786a7d..d9469c3a14f0 100644
---- a/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-+++ b/drivers/crypto/hisilicon/hpre/hpre_crypto.c
-@@ -6,6 +6,7 @@
- #include <crypto/ecdh.h>
- #include <crypto/rng.h>
- #include <crypto/internal/akcipher.h>
-+#include <crypto/internal/ecc.h>
- #include <crypto/internal/kpp.h>
- #include <crypto/internal/rsa.h>
- #include <crypto/kpp.h>
-@@ -471,6 +472,37 @@ static int hpre_send(struct hpre_ctx *ctx, struct hpre=
-_sqe *msg)
- =09return ret;
- }
-=20
-+static int hpre_dh_peer_pubkey_valid(struct hpre_ctx *ctx,
-+=09=09=09=09     struct scatterlist *src,
-+=09=09=09=09     unsigned int src_len, gfp_t gfp)
-+{
-+=09unsigned int key_sz =3D ctx->key_sz;
-+=09u8 *y;
-+=09size_t copied;
-+=09int ret =3D 0;
-+
-+=09if (!src_len || src_len > key_sz)
-+=09=09return -EINVAL;
-+
-+=09y =3D kzalloc(key_sz, gfp);
-+=09if (!y)
-+=09=09return -ENOMEM;
-+
-+=09copied =3D sg_copy_to_buffer(src, sg_nents_for_len(src, src_len),
-+=09=09=09=09   y + (key_sz - src_len), src_len);
-+=09if (copied !=3D src_len) {
-+=09=09ret =3D -EINVAL;
-+=09=09goto free_y;
-+=09}
-+
-+=09if (!crypto_dh_pubkey_in_range(y, ctx->dh.xa_p + key_sz, key_sz))
-+=09=09ret =3D -EINVAL;
-+
-+free_y:
-+=09kfree(y);
-+=09return ret;
-+}
-+
- static int hpre_dh_compute_value(struct kpp_request *req)
- {
- =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
-@@ -478,6 +510,7 @@ static int hpre_dh_compute_value(struct kpp_request *re=
-q)
- =09void *tmp =3D kpp_request_ctx(req);
- =09struct hpre_asym_request *hpre_req =3D PTR_ALIGN(tmp, hpre_align_sz());
- =09struct hpre_sqe *msg =3D &hpre_req->req;
-+=09gfp_t gfp =3D req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP ? GFP_KERNEL :=
- GFP_ATOMIC;
- =09int ret;
-=20
- =09ret =3D hpre_msg_request_set(ctx, req, false);
-@@ -485,6 +518,12 @@ static int hpre_dh_compute_value(struct kpp_request *r=
-eq)
- =09=09return ret;
-=20
- =09if (req->src) {
-+=09=09ret =3D hpre_dh_peer_pubkey_valid(ctx, req->src, req->src_len, gfp);
-+=09=09if (unlikely(ret)) {
-+=09=09=09dev_err_ratelimited(ctx->dev, "invalid peer public key, ret =3D %=
-d!\n", ret);
-+=09=09=09goto clear_all;
-+=09=09}
-+
- =09=09ret =3D hpre_hw_data_init(hpre_req, req->src, req->src_len, 1, 1);
- =09=09if (unlikely(ret))
- =09=09=09goto clear_all;
-@@ -1526,6 +1565,71 @@ static int hpre_ecdh_dst_data_init(struct hpre_asym_=
-request *hpre_req,
- =09return 0;
- }
-=20
-+static int hpre_ecdh_peer_pubkey_valid(struct hpre_ctx *ctx,
-+=09=09=09=09       struct scatterlist *src,
-+=09=09=09=09       unsigned int src_len)
-+{
-+=09const struct ecc_curve *curve =3D ecc_get_curve(ctx->curve_id);
-+=09unsigned int nbytes =3D ctx->key_sz;
-+=09unsigned int half =3D src_len >> 1;
-+=09u8 coord_buf[2 * ECC_MAX_BYTES] =3D { };
-+=09u64 x[ECC_MAX_DIGITS], y[ECC_MAX_DIGITS];
-+=09struct ecc_point pk;
-+=09unsigned int cbytes;
-+=09size_t copied;
-+
-+=09if (!curve)
-+=09=09return -EINVAL;
-+
-+=09/* ctx->key_sz is the hardware slot width, not the curve's own
-+=09 * coordinate size: HPRE pads P-192 (24-byte coordinates) out to
-+=09 * the wider 32-byte P-256 slot.
-+=09 */
-+=09cbytes =3D curve->g.ndigits << ECC_DIGITS_TO_BYTES_SHIFT;
-+=09if (cbytes > nbytes)
-+=09=09return -EINVAL;
-+
-+=09/*
-+=09 * Src_data is gx and gy concatenated, each zero-padded up to
-+=09 * nbytes, matching the convention hpre_ecdh_src_data_init() uses
-+=09 * for the hardware submission path.
-+=09 */
-+=09if (!half || half > nbytes || 2 * nbytes > sizeof(coord_buf))
-+=09=09return -EINVAL;
-+
-+=09copied =3D sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
-+=09=09=09=09    coord_buf + (nbytes - half), half, 0);
-+=09if (copied !=3D half)
-+=09=09return -EINVAL;
-+
-+=09copied =3D sg_pcopy_to_buffer(src, sg_nents_for_len(src, src_len),
-+=09=09=09=09    coord_buf + nbytes + (nbytes - half),
-+=09=09=09=09    half, half);
-+=09if (copied !=3D half)
-+=09=09return -EINVAL;
-+
-+=09/*
-+=09 * If half is wider than the curve's own coordinate size (only
-+=09 * possible for P-192 inside the wider P-256 slot), the extra
-+=09 * leading bytes of each half must be zero, or this isn't a
-+=09 * value this curve can represent.
-+=09 */
-+=09if (half > cbytes &&
-+=09    (memchr_inv(coord_buf + (nbytes - half), 0, half - cbytes) ||
-+=09     memchr_inv(coord_buf + nbytes + (nbytes - half), 0, half - cbytes)=
-))
-+=09=09return -EINVAL;
-+
-+=09/*
-+=09 * Extract each coordinate's cbytes-wide value from the end of
-+=09 * its nbytes-wide zero-padded region.
-+=09 */
-+=09ecc_swap_digits(coord_buf + (nbytes - cbytes), x, curve->g.ndigits);
-+=09ecc_swap_digits(coord_buf + nbytes + (nbytes - cbytes), y, curve->g.ndi=
-gits);
-+=09pk =3D ECC_POINT_INIT(x, y, curve->g.ndigits);
-+
-+=09return ecc_is_pubkey_valid_partial(curve, &pk);
-+}
-+
- static int hpre_ecdh_compute_value(struct kpp_request *req)
- {
- =09struct crypto_kpp *tfm =3D crypto_kpp_reqtfm(req);
-@@ -1543,6 +1647,12 @@ static int hpre_ecdh_compute_value(struct kpp_reques=
-t *req)
- =09}
-=20
- =09if (req->src) {
-+=09=09ret =3D hpre_ecdh_peer_pubkey_valid(ctx, req->src, req->src_len);
-+=09=09if (unlikely(ret)) {
-+=09=09=09dev_err_ratelimited(dev, "invalid peer public key, ret =3D %d!\n"=
-, ret);
-+=09=09=09goto clear_all;
-+=09=09}
-+
- =09=09ret =3D hpre_ecdh_src_data_init(hpre_req, req->src, req->src_len);
- =09=09if (unlikely(ret)) {
- =09=09=09dev_err(dev, "failed to init src data, ret =3D %d!\n", ret);
 --=20
-2.51.2
-
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211193512.1450=
+839-1-rc4d5a@protonmail.com?part=3D3
