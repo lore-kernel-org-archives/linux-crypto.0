@@ -1,72 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992524;
-	b=PDdxq6JCKBPY13XT2Mhmo39tGzcx5TS4GVeG09NdpHGo9jz+Ax/2uvGs1YszNu1PGcUC
-	 XEonTlsmqhpcBs9srHDJ9bjanRdZErdBVOAU33DUiUn1xM0F5p8RlKVlZrNYhkEqCeKU6
-	 +MyLGEGEVxTzWZZBIfu3/RtXP4wKOd/xdo08kmaCAiPWOWL9aTpbAQkwRP5GEcGFsRuRZ
-	 gkVuh3otAAAhVJGAIZuAEuCZankD/6W9pZ+3W42doe+JPzmQ6wpxI7ZUXYNo7gXpqlUV+
-	 vzQMsNckg3HhaHoqg5eQP1BgyJzQEu56MYjkJGSPnkwmw0yPp5vBog0bE6PvmD3yNcA==
+	t=1796992759;
+	b=HlCBSy0/k+5MtVrge0y0x17HbUQO9JhVsGE3MQms5pHidGqUOA93evuFN/POlATKdfcj
+	 vQAcuYpP996+ncIBdOkttLZuw0FBzBzOp0Lu+qr6RHDVbs1cgo4iXi7vvS+DPlX8l1i4d
+	 tcH0L4rtehIGA5YOOx0Lc9gdaWw0g+W5zf/N6zqo7LM0h0Mq6CQR5Z3iiRDRp181v5eM9
+	 E3AeoiKfeW82Fqm6/JWfXR3iV6Tckp08q+stIMuuLi/BZKxsYAn2BGxR6xORp9xirKEI5
+	 vnAYd6pVMpYnlDovtClurq1ZW08gEyVkiFbgsLwlSNyUT9VWYoMghO4DIUakgzND0HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992524;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PcvOWJzStYGs6hF4/EtbXUGhoBwKG06g3VekNuz+oWA=;
-	b=PU2Png/rq9TZqPwCm6Dv+AxrhTd1epJUS+5pTx6b7aPjUb2SQ8EuelC2gLhkBX+RSmbd
-	 GbsQlDRQKQNJIFGC/NKCwJ5eWZzPQWgsMDzkW9Lc8wiqi718clIAh2Wilg6f5OCTU4YJK
-	 ChX/sEVh67sml3VzGzSLQ3bHlqJ4b5u3AIDz3GfF/frMTDHxpHBWUAzis26xkPdzGOP+R
-	 qhkwEH/6CEwHVl2UV2BIP2HGibvzGHMkTMDR88mZe6nEb2aErTPFgsD93xi9Vl4X0twbW
-	 62FqaUXrxZeJmMIGJ0o7FyITg8ZqQrfr4SrdO6rVrU7u6gdXwY3lS1qRTbd1HzW5FCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992759;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rlvZRR1/m6xb0wk+QaQsAwONeDZ2VngVNN71dvokTM0=;
+	b=BHloQerpNWVS6wjuleHDybA9GmoMx0op5oXD5TeI8VzINnDSpZ/93TEi7ggnvmOQ0kCm
+	 KXyJslLNhp+lwo2flFQp8ifZ9KatLTpNI4J4BMpQWbDOC1ZVUr9lqoy+mkjtZ90MBR6x5
+	 ckiFV+V3o4bulQ5DDuNdsYrNvFvyHrIKTf6PT8VEBzRWVGdSYkrpCKySdGpK9gj8nizO0
+	 nxnaDtv6B0Stois79lahtcf2cWhdONmHc4jEFjaLj2r1S58oonVQQ+QnGscFCvVz9F976
+	 3hFCFzEgGrWbxJpi5MT9zxb0OUET5MEQ2wZJUKHZbSwOapKOU+EIdMrBZOJcrzWKkOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiAyR5ou;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EB683606A6A7;
-	Fri, 11 Dec 2026 12:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB683606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ensz8cpV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B5CA6606A68F;
+	Fri, 11 Dec 2026 12:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=LiAyR5ou
-Received: by linux.microsoft.com (Postfix, from userid 1127)
-	id 6ECC020B7167; Fri, 11 Dec 2026 04:35:19 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6ECC020B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1796992519;
-	bh=PcvOWJzStYGs6hF4/EtbXUGhoBwKG06g3VekNuz+oWA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=LiAyR5ou5zXrcGTtise5i0NSX7E8j4vzCEOOIJZMEttEtRJND2Zhjigo+VDpF2Dzt
-	 5gUpxqmrqq2OvRMxWKjqkPEJw3RYcdYZ+6E94DwCHbbSFi3ziM+2cPgC0xPTaDt6KK
-	 XWJ0a58wAVV91sgZRp8rNTebjms2+9PjIiUn+888=
-Date: Fri, 11 Dec 2026 04:35:19 -0800
-From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>, Eric Biggers <ebiggers@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H . Peter Anvin" <hpa@zytor.com>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
-	ssengar@microsoft.com, srivatsa@csail.mit.edu,
-	jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <axvuB7bxqZ+nIfMp@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
- <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
- <20261210230426.GB1957487@google.com>
- <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
- <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
- <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ensz8cpV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A5C951F0092B;
+	Fri, 11 Dec 2026 12:39:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796992759;
+	bh=rlvZRR1/m6xb0wk+QaQsAwONeDZ2VngVNN71dvokTM0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ensz8cpVgwPtMKYQPkFm+CVFPPWNdUUN7izuSqK9EqdiGLihi4d6mXgn/5awmObtc
+	 ouaWTipIUqbDpcGYyaeuLRM1gLp7weamE7RztzSS7H3tMPGTxBFjJSKpLzp6WbTxKu
+	 j1jCsDel6UgIe9TIWLpai8b6EGklk2QXBlroHMn1L7eJ4BmreZRZWSVn16+0H6qisx
+	 hI+NzZtiXbB9mhtFapmL4cdDBg3tjW5ZnB6F1QCp1/Wl1ardDlk9V21XOSIMgZkXi/
+	 mINpeLUrbwzf+lQv/GuHaXsvRD3ek0cuRo2KSfz/uV6zVKKPGNMM+ZiRl448oGN0oZ
+	 72b78SjGah+4g==
+Date: Fri, 11 Dec 2026 14:39:15 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Alasdair Kergon <agk@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	James Prestwood <prestwoj@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Jonathan McDowell <noodles@meta.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
+Message-ID: <axvu89b5rm1XtxWv@kernel.org>
+References: <20261127055602.2357884-1-jarkko@kernel.org>
+ <axs6QXVIPI0ufxoC@kernel.org>
+ <20261211023912.GB2514083@google.com>
+ <axvgg1S6iTzrrlCZ@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -76,64 +87,24 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="SVWdSPTiRY9LCWV+"
-Content-Disposition: inline
-In-Reply-To: <029aeef2-a7dc-4d6b-933b-59d4ec271a89@app.fastmail.com>
-
-
---SVWdSPTiRY9LCWV+
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <axvgg1S6iTzrrlCZ@kernel.org>
 
-On Fri, Dec 11, 2026 at 10:35:53AM +0100, Ard Biesheuvel wrote:
-> On Fri, 11 Dec 2026, at 05:39, Saurabh Singh Sengar wrote:
-> > On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
-> >> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
-> >> > Speeding up boot is valuable, even if it's only by a little bit (and
-> >> > mainly affecting systems with huge number of CPUs).
-> >>=20
-> >> I don't mind at all when one is speeding up the boot, as long as it is=
- not
-> >> a hack.
-> >>=20
-> >> --=20
-> >> Regards/Gruss,
-> >>     Boris.
-> >>=20
-> >> https://people.kernel.org/tglx/notes-about-netiquette
-> >
-> >
-> > Thanks everyone for the feedback. I'll drop this approach.
-> >
-> > Ard, if you post your cpu_features_enabled() work, or convert the
-> > x86 glue along those lines, I'm happy to test it on a 640-vCPU
-> > Hyper-V guest and report the boot time impact.
-> >
->=20
-> I pushed the PoC branch here:
-> https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/commit/?h=
-=3Dx86-crypto-alternatives
+On Fri, Dec 11, 2026 at 01:37:43PM +0200, Jarkko Sakkinen wrote:
+> On Fri, Dec 11, 2026 at 02:39:12AM +0000, Eric Biggers wrote:
+> > On Fri, Dec 11, 2026 at 01:48:17AM +0200, Jarkko Sakkinen wrote:
+> > > Eric, I can send the PKEY patch separately, if you want.
+> > 
+> > Yes, please do.  Enabling features like kernel module signing should not
+> > bring in the unrelated KEYCTL_PKEY* UAPIs by default.
+> 
+> Ok, thanks, will do (eventually).
 
-Thanks. I tested all 9 commits on next-20261210 in a 640-vCPU Hyper-V
-guest (AMD EPYC 9965), with the crypto libraries built in. I see improvement
-of 80 ms.
+I'll add also a note of subsystem interleave.
 
-I understand this POC is only first draft and we can improve alot further,
-extending this to other crypto initcalls, optmizing more static_call_update.
+I mean it's weird that router (own one myself of that brand, great
+stuff) patches go through Herbert in the first place. Probably both
+subsystems are happier without having this tie.
 
-- Saurabh
-
---SVWdSPTiRY9LCWV+
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCaxvuAAAKCRBbHLbp+maJ
-plybAP0V4sU7eR4e7flvF2zu1qXZJNcL9RtDmXmBcFBQbXj5PwD/XJyUtdH0Yw65
-SY3V29DLXWfXEnWrJgVd7ddsdJxCAAs=
-=dTiC
------END PGP SIGNATURE-----
-
---SVWdSPTiRY9LCWV+--
+Br, Jarkko
