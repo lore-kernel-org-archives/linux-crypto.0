@@ -1,82 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989063;
-	b=O2+dG1mg7R0pNTvW5EDX6NC4iRZzhJeDwrNCBq8Z/gkAMDd/2ZFtUw1keNbU3t1sx8QA
-	 Jc7+BjD1d+ksq6z7+Fw9k2FNvlRl8CMS4h+0cIVo69XN/PJi+Fghu8MgEJ2jyBOUCvZjI
-	 mCmzOS6IdbRT/vzZmnSleRFp6tsgTTQuraRV7suXeGhWbkDNGlLJGKohD6fs+e/CGVmVw
-	 vo5zSWTGAxryLD5cvkBvGCGQ5i+oRjX3SeRUHVrzoOuAeQvk2y792/qc2G6kN4oCDKlLz
-	 r3CW14Ak1TTIgErq7kSBgwkl1mjlwbebjTi3iV+BTu6kfsszQNKJKB4OvFoZyvscaUA==
+	t=1796989093;
+	b=UVo/u1k7JoKhqxg5YktjtrhldbNOT18ROpWIrMxH1yeQgacdZwJavP1m5Qnt97zxGZxR
+	 YCXAKfqDpke+D4sLDfiqU9tiDa1qyY25U1rpwKBWvVxraaaO613UqBDCKvDDaeVlt4MFH
+	 anU/z071UjLTIV4kHullK1tgeAUuDlBJ9q/j1ajM7+no/Klx3JP56Yddgxat4gIAzBNfU
+	 +NpVKgv90tR7sKNkKj3FrCvcvqvvRtDXqtvfOhj0Jujsrht8k19lrGFq1MAKX4lPzUjlU
+	 5XYcE3f+GSVJPt9xejdKL9Cf8whdmw/cuHpiYg31Q2AGLvP+UVyXaXe8hhlcVuxuIlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989063;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vKIGmSfZx+34niyNDJQH++tHTwIsdO5GFbzqq4BQ9As=;
-	b=lL8XxG7WNKEBs7ujkXZIFQt1L9zY6RmTJjah2trKUisie2/atlkxoGSNnD0QsuEsXQGq
-	 OWFO3TZ8Tucgcle/TArBJ+xO+hujHw0LrHz40jzEOt5XfiQLKwEk/IQMFZPVMqMX3HnWs
-	 rIEhrhYt/WK+xMzxlKHluj4L/85x+e4a1WqnKHMJfpfkXu3KhFuiOmvKSgtpl/QcLYM3/
-	 FVVP5zAwdjmWtuwFCa9Ze2H0nof8sUaJUJH4h05oBjEray2w6omC4H75/zTvHPY7uKnib
-	 AiuNE4Pq1F5bu8nHPn3+P/pUxi1nOlByG4uz3MpEOl7mS+nDAnaddxLZRBt8VkTS/sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796989093;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Ml9SPYHC96BrHnuz7gA8muEakJEr3NjHolEgFQ6QYh8=;
+	b=kfZi8v+BiwvLPdosT81K7dsLLPTDrIXtHEhhRTm0js7zt9miDzg+G57Vhu+hKtxHbA/n
+	 LTdW0Le4kJn3n4w+KBKJ0gNCuT/8omECIa9DJoLDKd8eenr8uiEjUD36XXdi8Cnr9Q6Ft
+	 71oAsumtE1WZ/Q4cOOwTT2QTFF0pocgQn3U7Av5W2c9cXLSPjs1PVUc0uS+MegyklMLuK
+	 BUYtgrNz3lo+XQIRCrINTQHmOWpNHaLyfWhrNetXd1uHZUt/jxS8yzZBaJxVV3BOnpspH
+	 j21FGqcydxDQW2OPdVstVWe17v1zKeVu4TOGReZTvpoQWb3YK/2k/OwI85qS8ESiSqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQT8+LCC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rDS9t0KX;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A9E26606A31A;
-	Fri, 11 Dec 2026 11:37:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4120606A31A;
+	Fri, 11 Dec 2026 11:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4120606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQT8+LCC
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C7D631F0093B;
-	Fri, 11 Dec 2026 11:37:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796989063;
-	bh=vKIGmSfZx+34niyNDJQH++tHTwIsdO5GFbzqq4BQ9As=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dQT8+LCCCIfmyxSOV3Xb24HwWpyGCbi3CVYwB/V2uEvTUW9glE+m3lMhAU72nfWtK
-	 emxPh6zAtiuklURPUJJ1EnTw0YMBQz4tsoqkEtbd3duUJz+m4xAtSjht51023g24to
-	 qaA4NfZnF8V8Q16XoP8BZjSHgik19OylSFconzVcUYRT8zwS0He4ql4BM8NcwuBisz
-	 jmkTGwmwzlx8a4Lxr/YfdFTutVrMozfF0M6vpa7pi4H5iTR4L5d73XyKAmd52RH5qb
-	 an/6AEne3A3RLWl1gDaUTkEfq7QcoJ+MV6/aeIqmxJNY3sAxbm63XOSTU8POCh1AV1
-	 3/qdFw+kT8L5Q==
-Date: Fri, 11 Dec 2026 13:37:39 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=rDS9t0KX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=Ml9SPYHC96BrHnuz7gA8muEakJEr3NjHolEgFQ6QYh8=; 
+	b=rDS9t0KXCIxueeg8BlLxKWY4+1Bjr6oL+/H+EU66Ura5mmf88aOPdLuwKirzIv8Q8WQhP+bx01M
+	naumBGod04RzSxdufWBVXjipsAC17aDs6+ESe1JrXThC8XmKuo/bhC4rjwIHwGoYMO4KT/bI7nZ2G
+	stAVS4kEWe4bVGHIlNWgn37vT6RHOWpZ/qaa+dmn3WzmUlp0deypR5USai6xWCIFUKoVNIwuu4Vs+
+	LjrPgivs9vJhBVaDvLjkcOvfkB/gUqX+M/bRzS82Lvr/msKuha+tA7YYzeAvgfxRK7cYfbVlAlOdv
+	1DdD3Iz2H9phGmd75FVLDtNGIXetxGeSPcPQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbywq-00000008216-1mav;
+	Fri, 11 Dec 2026 19:38:01 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 19:38:00 +0800
+Date: Fri, 11 Dec 2026 19:38:00 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: aousherovitch@rambus.com
+Cc: Saravanakrishnan Krishnamoorthy <skrishnamoorthy@rambus.com>,
+	Joel Wittenauer <Joel.Wittenauer@cryptography.com>,
+	Thi Nguyen <thin@rambus.com>,
 	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
-Message-ID: <axvgg1S6iTzrrlCZ@kernel.org>
-References: <20261127055602.2357884-1-jarkko@kernel.org>
- <axs6QXVIPI0ufxoC@kernel.org>
- <20261211023912.GB2514083@google.com>
+	Randy Dunlap <rdunlap@infradead.org>, linux-crypto@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH v10 4/5] crypto: cmh - add AES skcipher/aead
+Message-ID: <axvgmBk1rv7MQAXt@gondor.apana.org.au>
+References: <20261201-cmh-b4-a-v10-v10-0-400aeae79195@rambus.com>
+ <20261201-cmh-b4-a-v10-v10-4-400aeae79195@rambus.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -88,20 +77,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211023912.GB2514083@google.com>
+In-Reply-To: <20261201-cmh-b4-a-v10-v10-4-400aeae79195@rambus.com>
 
-On Fri, Dec 11, 2026 at 02:39:12AM +0000, Eric Biggers wrote:
-> On Fri, Dec 11, 2026 at 01:48:17AM +0200, Jarkko Sakkinen wrote:
-> > Eric, I can send the PKEY patch separately, if you want.
-> 
-> Yes, please do.  Enabling features like kernel module signing should not
-> bring in the unrelated KEYCTL_PKEY* UAPIs by default.
+On Tue, Dec 01, 2026 at 02:32:50PM -0800, Alex Ousherovitch via B4 Relay wrote:
+>
+> +	/*
+> +	 * Linearise input from scatterlist.  cryptlen is user-controlled up
+> +	 * to CMH_AES_MAX_CRYPTLEN, which can exceed KMALLOC_MAX_SIZE, so use
+> +	 * __GFP_NOWARN: an oversized request fails cleanly with -ENOMEM
+> +	 * instead of splatting the page allocator.
+> +	 */
+> +	rctx->in_buf = kmalloc(req->cryptlen, gfp | __GFP_NOWARN);
+> +	if (!rctx->in_buf)
+> +		return -ENOMEM;
 
-Ok, thanks, will do (eventually).
+This should go to the software fallback on failure.
 
-> 
-> Thanks,
-> 
-> - Eric
+Ditto for any other failure in the driver.
 
-Br, Jarkko
+> +static int cmh_aes_aead_init_tfm(struct crypto_aead *tfm)
+> +{
+> +	struct cmh_aes_aead_tfm_ctx *tctx = crypto_aead_ctx(tfm);
+> +	const struct cmh_aes_aead_info *info = cmh_aes_aead_get_info(tfm);
+> +
+> +	memset(tctx, 0, sizeof(*tctx));
+> +	tctx->authsize = info->maxauthsize;
+> +
+> +	if (info->type == CMH_AES_AEAD_CCM) {
+> +		struct crypto_aead *fb;
+> +
+> +		tctx->ccm = true;
+> +		fb = crypto_alloc_aead("ccm(aes)", 0,
+> +				       CRYPTO_ALG_ASYNC |
+> +				       CRYPTO_ALG_NEED_FALLBACK);
+> +		if (IS_ERR(fb))
+> +			return PTR_ERR(fb);
+> +		tctx->fallback = fb;
+> +
+> +		/*
+> +		 * The fallback subrequest cannot go on the stack: the generic
+> +		 * ccm template's request can exceed MAX_SYNC_AEAD_REQSIZE.
+> +		 * It is placed after cmh_aes_aead_reqctx and PTR_ALIGN()'d to
+> +		 * crypto_tfm_ctx_alignment() in cmh_aes_ccm_fallback().
+> +		 * Reserve that alignment as slack so the aligned subrequest
+> +		 * still fits within the request context even when
+> +		 * ARCH_KMALLOC_MINALIGN exceeds the struct's natural alignment.
+> +		 */
+> +		crypto_aead_set_reqsize(tfm,
+> +					sizeof(struct cmh_aes_aead_reqctx) +
+> +					crypto_tfm_ctx_alignment() +
+> +					sizeof(struct aead_request) +
+> +					crypto_aead_reqsize(fb));
+
+There shouldn't be a special case for CCM.  Either fix the
+infrastructure so that the same scheme works for CCM as it does
+for every other algorithm, or just drop CCM.
+
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
