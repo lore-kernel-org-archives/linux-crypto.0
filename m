@@ -1,92 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009331;
-	b=L2l50kAFKPlPAUUfY1iGqim4XXlZKAjJWq/81z00dauCE6SAWOvXPjtLsh03owEsr88J
-	 DTBWlf4+gD2SiuIUEhhX/nlkRJjiQu0A12OA/pXTY9o2bd5P4YniXa1hATALVvUWmGoSf
-	 mEpVdVxFII9PJuskaR5pF5hCKL0Bqwue5+XRzrgSG9XcSopFPX2lvHGXPj0v5OWFoZpgY
-	 pXaL0Mo3jroKrO3pB98mSZVP1pvoVSZOGmIKAWgNMaP+usU8VHXL5WrKX8PD4Hx9uWOi+
-	 rvzJID9QFuVDD4d8Mu2el6oqtfy1wJCS4uh6dK9NCFERbOpIfspdV1qVDlE1hJ0cAJw==
+	t=1797009339;
+	b=mvA43PcySvXflszeRC+AM6LAq3e2SVjlQk3Gm9Hzj2l3N0U/3EdeeCY8cckHjy+zz4rm
+	 ulvf+gW3WkMv+T9WjKvRxinu2b45vRujyPA3h1/TQMnS4U3OrQC7/J6xjkEETG+/2HUcn
+	 8HMXy30okzY9FVRgQdgZLNklqZGdiuP6A36scc5YeEcFowrX7DeE9AjJw5yrdBkDT18gG
+	 L2BcbqajyAiZg6ks6Qdz1Vm1Wca2GLONdRx6rsXFLWi0mT07u5P6JEkQFm0moKvA0HYH7
+	 0wkYVOIhgBHZvWw48agdn/lEddbK4lSdUPKGfDtfNTffn6fatLkrHMesHxRG7iTTiCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
-	b=xFmop/ilu+TBordKjktUUy3hNdfD+cRWvJ74L480rokUlyS/6Mb6emxG06KusO/nlT36
-	 b9fs8liNEQVUEh0yO5KGNJaHFUbktvPdtNMq4HNvnlqPa4LAKwLIUp9UXTR3iHJ0chuV9
-	 +9B+F7kGv8NPQH0zsrRdnzBfdm0A7dbIhErHi36aGhSQQtSnMkcmoWTTtSuNdi24kjD9p
-	 YF3QeCsxVneKUapmzaBpNW1rLzvq3kbsNFPiUGJHOBdh+3EjygC8MhMDU3TunJUdmQR9y
-	 oEyLhlJD5qkVKeL9H1oiCqVU2moimAyH1yXkOkAjUKDEPSMUDwUgnLTI/s6pfbSUZpA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jYOzFI3gd/2yEzItiuQRG6hRSfOzkUxadqPZHgcIkYQ=;
+	b=PjozhqbetjlJhhPZ+7kzZqos29EEihnMLQp9ew43jASFYC2daKsZd6uBXth8Ad9ACN9/
+	 mogqMywm31L7M+eecX8elJ+2VX/u4oMSEoIn+otqyAF8jK90UD3XVZjiUaXD+Demzxmow
+	 zHVUawyWytyslg5QpAJyxvRS0A7E6YmKT8YDVamD4EphbWI3A8Bt/5dfPUfMenT96cCCZ
+	 bHM8EXCBunL0vRPZP17XB+iEvwHEv9IfMY3cv11pOZAeVbm1oFbit7h8VesiBkeMQl6Hw
+	 X1yCylNXlgo3OKe10KHU+qXoWDcsLz1JxMNKVeasoNgoc2cBu63AHelp1coXzD1uJkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgVrFCbQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33D1606A31D;
-	Fri, 11 Dec 2026 17:15:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251BE606A31A;
+	Fri, 11 Dec 2026 17:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B961F01568;
-	Fri, 11 Dec 2026 17:15:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgVrFCbQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C563C1F01563;
+	Fri, 11 Dec 2026 17:15:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009331;
-	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
-	h=From:To:Cc:Subject:Date;
-	b=cIv8IeK7hmmHGnEFe0sRlLwqJDU7RsvK7+VAlSQXqqzqh+yXWSNBCWeRXCjW6Hvix
-	 05tBbDZrLvtLHMGUEuOxANOsFEwPSvkfPMvbKdcQCACK2DIZeEJ2VxU9mWbprUFoX+
-	 U/J2LDnE2AQjfLOC1St4PPIDpM1GcPdvEhyXfior/BwPqK29TFLnx507FLEQZhZg3w
-	 LSRth27kUDqRk27J4HijI/kENXjoC2huto6vXai+BOIbSkOMfWGeYncLJYVBuYjnYy
-	 DaD0n1zu/CNNddqw5Nh/m4HSujA5XB60zXa1AnGGXLHYHs5MJx2l/oKCz8s1/KFzhG
-	 iLBPcWhGZJNqQ==
+	s=k20260515; t=1797009338;
+	bh=jYOzFI3gd/2yEzItiuQRG6hRSfOzkUxadqPZHgcIkYQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YgVrFCbQHC9a+gQcF+QBe7CNrUjJ84lBeNIq+8gB6DCX1o3G8P5Xxg5uxAvLONbz1
+	 9sDqxc2Ky9yXqKDwuPHyDAjs0zkC6m9GpN4ZqPgUKSpoR5YPRmwCNKlV0zySgxDcYm
+	 +Uyye2x6VFvzqDLDiOZImaDiCJgcueyLIljzoM4up7b3qkveQTePuKLrHg+i2QpvAK
+	 hHVga50vlRI2gKfpgAaxfj95Hksd8shOZ7YdO5ffRBypoXKcdeDoSfxVVa137UqBy+
+	 Fj//DrRLKjbOUVOp5a1VXca1KJTIccE6TbXBlJLjuK+It7uDstEIxlUOKeODLaUMjX
+	 +45T/EPPJfjUQ==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
+To: lee@kernel.org,
 	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Brijesh Singh <brijesh.singh@amd.com>,
-	Bulent Abali <abali@us.ibm.com>,
-	Changwei Zou <changwei.zou@canonical.com>,
-	Dan Streetman <ddstreet@ieee.org>,
-	Dhananjay Phadke <dphadke@linux.microsoft.com>,
-	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
-	Gary R Hook <gary.hook@amd.com>,
-	Haren Myneni <haren@us.ibm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Joel Stanley <joel@jms.id.au>,
-	Johnny Huang <johnny_huang@aspeedtech.com>,
-	Kim Phillips <kim.phillips@freescale.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-crypto@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Neal Liu <neal_liu@aspeedtech.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
 	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Paul Louvel <paul.louvel@bootlin.com>,
-	Robert Jennings <rcj@linux.vnet.ibm.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
 	Sahil Malhotra <sahil.malhotra@nxp.com>,
-	Seth Jennings <sjenning@linux.vnet.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Thara Gopinath <thara.gopinath@linaro.org>,
-	Thomas Huth <thuth@redhat.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
-Subject: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path issues (batch 2)
-Date: Fri, 11 Dec 2026 17:14:07 +0000
-Message-ID: <20261211171522.144882-1-lee@kernel.org>
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>,
+	linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 01/12] crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+Date: Fri, 11 Dec 2026 17:14:08 +0000
+Message-ID: <20261211171522.144882-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
+References: <20261211171522.144882-1-lee@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -96,84 +66,40 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+rsa_edesc_alloc() calls sg_nents_for_len() for both source and
+destination scatterlists without checking for negative error returns
+(-EINVAL).  A negative count is subsequently passed to for_each_sg()
+and dma_map_sg(), causing out-of-bounds memory access or DMA errors.
 
-This second crypto batch fixes twelve DMA-mapping, bounds-checking,
-buffer-lifetime, and error-unwind bugs across crypto drivers.
+Check src_nents < 0 and dst_nents < 0 and return ERR_PTR() on failure.
 
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: "Horia Geantă" <horia.geanta@nxp.com>
-Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Ashish Kalra <ashish.kalra@amd.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Brijesh Singh <brijesh.singh@amd.com>
-Cc: Bulent Abali <abali@us.ibm.com>
-Cc: Changwei Zou <changwei.zou@canonical.com>
-Cc: Dan Streetman <ddstreet@ieee.org>
-Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
-Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
-Cc: Gary R Hook <gary.hook@amd.com>
-Cc: Haren Myneni <haren@us.ibm.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: Joel Stanley <joel@jms.id.au>
-Cc: Johnny Huang <johnny_huang@aspeedtech.com>
-Cc: Kim Phillips <kim.phillips@freescale.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-aspeed@lists.ozlabs.org
-Cc: linux-crypto@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Neal Liu <neal_liu@aspeedtech.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
-Cc: Paul Louvel <paul.louvel@bootlin.com>
-Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
-Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
-Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Tan Siewert <tan.siewert@9elements.com>
-Cc: Thara Gopinath <thara.gopinath@linaro.org>
-Cc: Thomas Huth <thuth@redhat.com>
-Cc: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
+Fixes: 8c419778ab57 ("crypto: caam - add support for RSA algorithm")
+Closes: https://sashiko.dev/#/bug/linux-e947f182-3e99-495e-964e-2a739858fabc
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/crypto/caam/caampkc.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Lee Jones (12):
-  crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
-  crypto: aspeed - Use software fallback when cryptlen exceeds DMA
-    buffer size
-  crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
-    path
-  crypto: nx - Account for hdrsize when sizing compress() bounce output
-  crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
-    check
-  crypto: ccp - Validate firmware-returned blob lengths before
-    copy_to_user()
-  crypto: talitos - Include eptr upper bits in
-    unmap_single_talitos_ptr()
-  crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
-  crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
-  crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
-  crypto: talitos - Check dma_map_sg() return values in
-    common_nonsnoop()
-  crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
-
- drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
- drivers/crypto/caam/caampkc.c              |   5 +
- drivers/crypto/ccp/sev-dev.c               |  30 +++++-
- drivers/crypto/nx/nx-842.c                 |   5 +-
- drivers/crypto/qce/aead.c                  |   2 +-
- drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
- 6 files changed, 124 insertions(+), 22 deletions(-)
-
+diff --git a/drivers/crypto/caam/caampkc.c b/drivers/crypto/caam/caampkc.c
+index 4f381b5010ab..ac8d4673ac5c 100644
+--- a/drivers/crypto/caam/caampkc.c
++++ b/drivers/crypto/caam/caampkc.c
+@@ -364,7 +364,12 @@ static struct rsa_edesc *rsa_edesc_alloc(struct akcipher_request *req,
+ 
+ 	src_nents = sg_nents_for_len(req_ctx->fixup_src,
+ 				     req_ctx->fixup_src_len);
++	if (src_nents < 0)
++		return ERR_PTR(src_nents);
++
+ 	dst_nents = sg_nents_for_len(req->dst, req->dst_len);
++	if (dst_nents < 0)
++		return ERR_PTR(dst_nents);
+ 
+ 	req_ctx->bounce_buf = NULL;
+ 	req_ctx->fixup_dst = req->dst;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
