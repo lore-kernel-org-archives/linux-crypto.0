@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009399;
-	b=r2dAOIcdX/O9Qx/cQAIbCQ8gThBNGiO5buPd4SBrg2dWIuAXJI3BwqKQzVAdfTuzF4xc
-	 4mMWjc7+3OXW4lG7LZXmhFh0BM+C3hokM847oH3/0Q/0jSs6VRWUyFdDdimBgQyYBsOby
-	 2HHahE/WuCi9+V0MdDoT3EsS0c+F+aNKlRxwzluduQFZwO3HsEPyNmooOJaRl3LJRR0pZ
-	 m+31nqYBnVGH3/6+qpQY4/lFjdJX/yi1aZhOA3ttGlCvemy473gBIL1jFEyOXxGXMe36x
-	 b1fIMxRgW99f2g9v7bxz5T87JOQnOoVDq3CZM1bZfF0yxmslMnb58cLEuo2iZ1lLgFQ==
+	t=1797009414;
+	b=bsLAXj0yL97rR6KjHERVluvOXgFsFhbWRhs8ylKqSlsTQ0tdxc7rtcX1VFebzLFQeoTq
+	 MrGeyV6QADMKFlmqxqF7GLfpUJiWowR04RglCVsyi9cB8OCi/6GP15viKVioZ0woYK1Dn
+	 FOcsf9r8Y6Q1gAu/jMZ8X7DtlzO9/BwalfMfafCtV0Rx9Tk5cs4w+FvEWsYf9hsUZ4smk
+	 8mE1pwgZAjnJgJrXfS5vTXbZ+2STvNMzJ69iVO14OW9NPmIaPbpp6syp58TcQdcJL/3PC
+	 LoRTCzoU5Tw8mQObgzv+G2wicKGT6sy2Q8ZSfr2vKFkpAEWWq4bDEHSyCslyK4Lw8Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009414;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e/87GrPA8c4M/F46+oyO38vFp6sj2tDgkvdTVrhQ1cY=;
-	b=LqQ0QLPIPcT+aavXTFi9Vr/kOcGJ25jqMYEgs52bZx+Cd73Qm++CZ94b9VTX8YLa7TC6
-	 0nJ+MW8dtkZwSkl4hLvwS/IPWBCn204WyrwGgNDuuVsdG0zkb1Ew9lRscSjIFj4HYsocG
-	 5oCr2iOEov43gsyLn1aRF1dGkBtyJ/bj6u9vPecnqeGH+UiA3x4FWo6Y/ciID440Kjbyl
-	 DQzquf/yBFSdQnjWR9kFKrDVPc2+yTjHJ155gyrfSzn4mh1xNbE3LF5c0Ps7Kcq3DW2KN
-	 3H/6/yptoH6xwTCZrDqgqSa+5hLVnM4em0UE6t8L61GeXMqn3WNrhxsolIhdxfAx+hg==
+	bh=WnUjdaEHB+GnZ/GyF9qNiIGcT9R+Vdp4TWiA6lLKduQ=;
+	b=V9dUPUh7A4rzAKSTrKYrXVBTT5KKtrsJOQXut3AWBP32FoCvgsSgv4RsBgpf8ECPNsQT
+	 yBqhsBhmPEYGTejAdNmva9naReA5d3lARORlUYEQUV8R6JV+chX8QXt0y//B9kjXqNG1f
+	 AbqGA2yizUvcxnQTLlcfyQ4AxpmNmfeoSqbovosE2U/VUNh58f5+fc/GXaBvX2kOuIvl4
+	 6JWAH7SZZ7O1I9bSRKwez2NNdNyKLZTQIxnuwvW+8JRXFL0yqvnUGb9W0uoAZncNTZ38E
+	 CryumLJHuRBvJLsxbj7mQdx5huIcw2DWhnBWnN4bhGECu5kegJ/SwAVmn/gkM55XEjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fh3YM8JZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwBjXNdb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77905606A325;
-	Fri, 11 Dec 2026 17:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F37A606A31D;
+	Fri, 11 Dec 2026 17:16:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fh3YM8JZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64FF1F01564;
-	Fri, 11 Dec 2026 17:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwBjXNdb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86ABF1F01563;
+	Fri, 11 Dec 2026 17:16:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009399;
-	bh=e/87GrPA8c4M/F46+oyO38vFp6sj2tDgkvdTVrhQ1cY=;
+	s=k20260515; t=1797009414;
+	bh=WnUjdaEHB+GnZ/GyF9qNiIGcT9R+Vdp4TWiA6lLKduQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fh3YM8JZL90K5UlVnkCvm7xm5m4HMToyXyPVshTWoJdh5oshmfXpno6L6nux0EVf3
-	 lwYkCWXEGBSQsW7jCMNjgZ2nLXXhKU/IJ5rZZeUbiWHyeS0+xJm50ft/sUHMg0Lyq0
-	 HDshKUmZlKSaWD96LHC+/4w5om6LF2QQVyuqFC9SCcU7g2sxvW36fbbLfc7jq2P9/R
-	 5YHgsOmecht9ao39ciV/iu5swTAcrVB1/1IwWIDFUqYFJuB9HssriFSseR+LLuheCs
-	 2q6LvxrY5ET0kk/A7Vi0L4jxGQv+3t5WiSO/ROef56QStvXTzTsgxmd3+kq+QI5RET
-	 ZXTHZp3myyZmw==
+	b=OwBjXNdbq4+jFWX8wsjgeI8WGwmtos7x9mnaqbKacmNkLeO7yc7LO35mNfAEZlpLj
+	 KC+BqflnmO7tqnJ80NCWnYlgrVFkk2solbM3hghGqzfH8iporCGAfR8HXomKEl+rrD
+	 WpHFzq9v6iBRQjgLyaeSyfdUGPRRnlqNich5lTH/TE7xIfS6AJ6lU8uxD2UpGVrbxV
+	 E86H4g2bIaIWh/0PHdImdQzdWilX01l/AooabOqm7fBZIzFIu4etHyeW2urU6Iex41
+	 P9poJKi2RKOQAi0xEkRVE0I2Qsj0BFjIyeCKQPmvsWxVzXJCYzFSsSFe7mVwzuw5og
+	 q0ZTvLimytnGw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -50,9 +50,9 @@ To: lee@kernel.org,
 	linux-crypto@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 09/12] crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
-Date: Fri, 11 Dec 2026 17:14:16 +0000
-Message-ID: <20261211171522.144882-10-lee@kernel.org>
+Subject: [PATCH 11/12] crypto: talitos - Check dma_map_sg() return values in common_nonsnoop()
+Date: Fri, 11 Dec 2026 17:14:18 +0000
+Message-ID: <20261211171522.144882-12-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
 References: <20261211171522.144882-1-lee@kernel.org>
@@ -67,49 +67,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-aead_setkey() and aead_des3_setkey() store the return value of
-dma_map_single() in ctx->dma_key without calling dma_mapping_error().
-If mapping fails, ctx->keylen remains non-zero while ctx->dma_key holds
-DMA_MAPPING_ERROR, causing hardware DMA failures and invalid unmaps.
+common_nonsnoop() ignores zero returns from dma_map_sg() when mapping the
+source and destination scatterlists, and discards the mapped entry count
+for the destination scatterlist.  On DMA mapping failure, descriptors are
+submitted with unmapped DMA addresses.
 
-Check dma_mapping_error(), reset ctx->keylen to 0, and return -ENOMEM
-on failure.
+Check both dma_map_sg() calls, capture the mapped destination count, and
+unwind any prior DMA mappings and the extended descriptor before returning
+-ENOMEM.
 
-Fixes: 2e13ce0812c6 ("crypto: talitos - DMA map key in setkey()")
-Closes: https://sashiko.dev/#/bug/linux-073ed984-987f-4960-b325-a787c4119f2a
+Fixes: 6a1e8d14156d ("crypto: talitos - making mapping helpers more generic")
+Closes: https://sashiko.dev/#/bug/linux-cfa763b6-400d-4208-9e2f-e96c3d4b7801
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/crypto/talitos.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/crypto/talitos.c | 34 +++++++++++++++++++++++++++++-----
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/crypto/talitos.c b/drivers/crypto/talitos.c
-index 8623628f8f0a..e68addffc269 100644
+index 443b3da7260b..ac5bdbebd391 100644
 --- a/drivers/crypto/talitos.c
 +++ b/drivers/crypto/talitos.c
-@@ -987,6 +987,11 @@ static int aead_setkey(struct crypto_aead *authenc,
- 	ctx->authkeylen = keys.authkeylen;
- 	ctx->dma_key = dma_map_single(dev, ctx->key, ctx->keylen,
- 				      DMA_TO_DEVICE);
-+	if (dma_mapping_error(dev, ctx->dma_key)) {
-+		ctx->keylen = 0;
-+		memzero_explicit(&keys, sizeof(keys));
-+		return -ENOMEM;
-+	}
+@@ -1706,13 +1706,18 @@ static int common_nonsnoop(struct talitos_edesc *edesc,
+ 	to_talitos_ptr(&desc->ptr[2], ctx->dma_key, ctx->keylen, is_sec1);
  
- 	memzero_explicit(&keys, sizeof(keys));
- 	return 0;
-@@ -1027,6 +1032,10 @@ static int aead_des3_setkey(struct crypto_aead *authenc,
- 	ctx->authkeylen = keys.authkeylen;
- 	ctx->dma_key = dma_map_single(dev, ctx->key, ctx->keylen,
- 				      DMA_TO_DEVICE);
-+	if (dma_mapping_error(dev, ctx->dma_key)) {
-+		ctx->keylen = 0;
-+		err = -ENOMEM;
+ 	sg_count = edesc->src_nents ?: 1;
+-	if (is_sec1 && sg_count > 1)
++	if (is_sec1 && sg_count > 1) {
+ 		sg_copy_to_buffer(areq->src, sg_count, edesc->buf,
+ 				  cryptlen);
+-	else
++	} else {
+ 		sg_count = dma_map_sg(dev, areq->src, sg_count,
+ 				      (areq->src == areq->dst) ?
+ 				      DMA_BIDIRECTIONAL : DMA_TO_DEVICE);
++		if (!sg_count) {
++			ret = -ENOMEM;
++			goto err_unmap;
++		}
 +	}
+ 	/*
+ 	 * cipher in
+ 	 */
+@@ -1723,9 +1728,15 @@ static int common_nonsnoop(struct talitos_edesc *edesc,
  
- out:
- 	memzero_explicit(&keys, sizeof(keys));
+ 	/* cipher out */
+ 	if (areq->src != areq->dst) {
+-		sg_count = edesc->dst_nents ? : 1;
+-		if (!is_sec1 || sg_count == 1)
+-			dma_map_sg(dev, areq->dst, sg_count, DMA_FROM_DEVICE);
++		sg_count = edesc->dst_nents ?: 1;
++		if (!is_sec1 || sg_count == 1) {
++			sg_count = dma_map_sg(dev, areq->dst, sg_count,
++					      DMA_FROM_DEVICE);
++			if (!sg_count) {
++				ret = -ENOMEM;
++				goto err_unmap_src;
++			}
++		}
+ 	}
+ 
+ 	ret = talitos_sg_map(dev, areq->dst, cryptlen, edesc, &desc->ptr[4],
+@@ -1749,6 +1760,19 @@ static int common_nonsnoop(struct talitos_edesc *edesc,
+ 		kfree(edesc);
+ 	}
+ 	return ret;
++
++err_unmap_src:
++	if (!is_sec1 || (edesc->src_nents ?: 1) == 1)
++		dma_unmap_sg(dev, areq->src, edesc->src_nents ?: 1,
++			     DMA_TO_DEVICE);
++err_unmap:
++	if (ivsize)
++		dma_unmap_single(dev, edesc->iv_dma, ivsize, DMA_TO_DEVICE);
++	if (edesc->dma_len)
++		dma_unmap_single(dev, edesc->dma_link_tbl, edesc->dma_len,
++				 DMA_BIDIRECTIONAL);
++	kfree(edesc);
++	return ret;
+ }
+ 
+ static struct talitos_edesc *skcipher_edesc_alloc(struct skcipher_request *
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
