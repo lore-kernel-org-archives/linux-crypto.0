@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009414;
-	b=bsLAXj0yL97rR6KjHERVluvOXgFsFhbWRhs8ylKqSlsTQ0tdxc7rtcX1VFebzLFQeoTq
-	 MrGeyV6QADMKFlmqxqF7GLfpUJiWowR04RglCVsyi9cB8OCi/6GP15viKVioZ0woYK1Dn
-	 FOcsf9r8Y6Q1gAu/jMZ8X7DtlzO9/BwalfMfafCtV0Rx9Tk5cs4w+FvEWsYf9hsUZ4smk
-	 8mE1pwgZAjnJgJrXfS5vTXbZ+2STvNMzJ69iVO14OW9NPmIaPbpp6syp58TcQdcJL/3PC
-	 LoRTCzoU5Tw8mQObgzv+G2wicKGT6sy2Q8ZSfr2vKFkpAEWWq4bDEHSyCslyK4Lw8Gw==
+	t=1797009407;
+	b=Ob+hSsgEhze1zVADYR8AyBAJcjrn3XWkM7lTtjPDLcIo7n9W9+4XcLQh8DeEyzDCOVMg
+	 hesHsBmh14+o5On58t8CcdoUXbUB6h/GJlJCdZ87mHM8G8XTdLbygMl+JG+CFlxp8J2Zo
+	 cPBI4g8jzqrd8i+OxiNiktKNNdN7pt0u4E3TbIuxAaGujqz0Uk7H+WX3bDgEcpMpUYsml
+	 sxCVC2kwCRttGi6j5OsPGMcSRRg25sWg11sTR2WRO6R4TiHryQlWE+VbEcsPfSKbBjDCI
+	 x0jVIhT+Me3lZeLP9N0QJ23kMOxCVimP5DiyuQJM5vs1eSLG1MoPdUQNrZcb5vpjipA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WnUjdaEHB+GnZ/GyF9qNiIGcT9R+Vdp4TWiA6lLKduQ=;
-	b=V9dUPUh7A4rzAKSTrKYrXVBTT5KKtrsJOQXut3AWBP32FoCvgsSgv4RsBgpf8ECPNsQT
-	 yBqhsBhmPEYGTejAdNmva9naReA5d3lARORlUYEQUV8R6JV+chX8QXt0y//B9kjXqNG1f
-	 AbqGA2yizUvcxnQTLlcfyQ4AxpmNmfeoSqbovosE2U/VUNh58f5+fc/GXaBvX2kOuIvl4
-	 6JWAH7SZZ7O1I9bSRKwez2NNdNyKLZTQIxnuwvW+8JRXFL0yqvnUGb9W0uoAZncNTZ38E
-	 CryumLJHuRBvJLsxbj7mQdx5huIcw2DWhnBWnN4bhGECu5kegJ/SwAVmn/gkM55XEjw==
+	bh=UGZzbHRqAnK/ZyUgdyU0fcYmNutf5cdRz966awtKeFI=;
+	b=Lc5WuaW9CPsaxGg+0e+8MBf5uxBLBiXI1HIwWmsjBMjlCrCBuWmABvQCia6BHwmoN/KC
+	 ueAdK0L4CQACgd5VtOUtc1nuduAy0Go0K+a693DyWgY1EgKrXUqSNrIiyaDTzvIdLnv71
+	 5KrhngGXlGZjoBi6AxJF7LUkRiLoflo227JMMPqsuuvvnfD2zwpm+hLKHpyuGAkRHz9bL
+	 yHS3bTK2DS1GKF7Bts7597kwzCTO6NweN413fAsZ394O2IeC55kuHWjY47A1L/pcA6Wix
+	 pxvcdE9uSGUEOTDvZFlS6Fs05iXLPDzCL4SXUnPpHQYkRsx4Nt9Di10J8HIEZ8slm6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwBjXNdb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvT6ijdt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F37A606A31D;
-	Fri, 11 Dec 2026 17:16:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39454606A31A;
+	Fri, 11 Dec 2026 17:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwBjXNdb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86ABF1F01563;
-	Fri, 11 Dec 2026 17:16:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvT6ijdt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2379C1F01563;
+	Fri, 11 Dec 2026 17:16:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009414;
-	bh=WnUjdaEHB+GnZ/GyF9qNiIGcT9R+Vdp4TWiA6lLKduQ=;
+	s=k20260515; t=1797009406;
+	bh=UGZzbHRqAnK/ZyUgdyU0fcYmNutf5cdRz966awtKeFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OwBjXNdbq4+jFWX8wsjgeI8WGwmtos7x9mnaqbKacmNkLeO7yc7LO35mNfAEZlpLj
-	 KC+BqflnmO7tqnJ80NCWnYlgrVFkk2solbM3hghGqzfH8iporCGAfR8HXomKEl+rrD
-	 WpHFzq9v6iBRQjgLyaeSyfdUGPRRnlqNich5lTH/TE7xIfS6AJ6lU8uxD2UpGVrbxV
-	 E86H4g2bIaIWh/0PHdImdQzdWilX01l/AooabOqm7fBZIzFIu4etHyeW2urU6Iex41
-	 P9poJKi2RKOQAi0xEkRVE0I2Qsj0BFjIyeCKQPmvsWxVzXJCYzFSsSFe7mVwzuw5og
-	 q0ZTvLimytnGw==
+	b=jvT6ijdtpKbvszOPVX0m9HGXLIQcokssobxiBzF3fDNBZQ9RTGhx6d8qlTNnJv7/l
+	 80dBctFj7f6jekWLFEYgWwFWKbaSESaFnm3T347eC2kmMNFQY7oPg0aea9Ou34UakG
+	 LMDCbdixSBqvAhE1cvwb9Qm/9wkgj69OTDBIBiG16DTqEewZGU6M5CPS/32nlP5oCh
+	 dYBcT7wUy8c34uToVxntoQL/yLiNQDnDOE2N9ikC7nw6QxnUttOA8R5FHQJjJpb/DC
+	 oyHr6UCyBG5dXJAGodxwMfKAA0pvxbSYwIOh8c3AeDLZhLc7LcxcxsySbSRMueBshk
+	 BnVPGkULaUHOg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -50,9 +50,9 @@ To: lee@kernel.org,
 	linux-crypto@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 11/12] crypto: talitos - Check dma_map_sg() return values in common_nonsnoop()
-Date: Fri, 11 Dec 2026 17:14:18 +0000
-Message-ID: <20261211171522.144882-12-lee@kernel.org>
+Subject: [PATCH 10/12] crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
+Date: Fri, 11 Dec 2026 17:14:17 +0000
+Message-ID: <20261211171522.144882-11-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
 References: <20261211171522.144882-1-lee@kernel.org>
@@ -67,17 +67,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-common_nonsnoop() ignores zero returns from dma_map_sg() when mapping the
-source and destination scatterlists, and discards the mapped entry count
-for the destination scatterlist.  On DMA mapping failure, descriptors are
-submitted with unmapped DMA addresses.
+ipsec_esp() does not check for zero returns from dma_map_sg() when
+mapping either the source or destination scatterlist, and discards the
+mapped entry count returned for the destination scatterlist.  If DMA
+mapping fails, hardware is programmed with unmapped or zeroed scatterlist
+entries and the extended descriptor is leaked or corrupted.
 
 Check both dma_map_sg() calls, capture the mapped destination count, and
-unwind any prior DMA mappings and the extended descriptor before returning
--ENOMEM.
+unwind any already-mapped DMA buffers and the extended descriptor on
+failure before returning -ENOMEM.
 
-Fixes: 6a1e8d14156d ("crypto: talitos - making mapping helpers more generic")
-Closes: https://sashiko.dev/#/bug/linux-cfa763b6-400d-4208-9e2f-e96c3d4b7801
+Fixes: 549bd8bc5987 ("crypto: talitos - Implement AEAD for SEC1 using HMAC_SNOOP_NO_AFEU")
+Closes: https://sashiko.dev/#/bug/linux-7c420ddf-ad6f-4245-9cf2-6ed3994494eb
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -85,17 +86,17 @@ Signed-off-by: Lee Jones <lee@kernel.org>
  1 file changed, 29 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/crypto/talitos.c b/drivers/crypto/talitos.c
-index 443b3da7260b..ac5bdbebd391 100644
+index e68addffc269..443b3da7260b 100644
 --- a/drivers/crypto/talitos.c
 +++ b/drivers/crypto/talitos.c
-@@ -1706,13 +1706,18 @@ static int common_nonsnoop(struct talitos_edesc *edesc,
- 	to_talitos_ptr(&desc->ptr[2], ctx->dma_key, ctx->keylen, is_sec1);
+@@ -1300,13 +1300,18 @@ static int ipsec_esp(struct talitos_edesc *edesc, struct aead_request *areq,
+ 	to_talitos_ptr(&desc->ptr[0], ctx->dma_key, ctx->authkeylen, is_sec1);
  
  	sg_count = edesc->src_nents ?: 1;
 -	if (is_sec1 && sg_count > 1)
 +	if (is_sec1 && sg_count > 1) {
  		sg_copy_to_buffer(areq->src, sg_count, edesc->buf,
- 				  cryptlen);
+ 				  areq->assoclen + cryptlen);
 -	else
 +	} else {
  		sg_count = dma_map_sg(dev, areq->src, sg_count,
@@ -106,10 +107,10 @@ index 443b3da7260b..ac5bdbebd391 100644
 +			goto err_unmap;
 +		}
 +	}
- 	/*
- 	 * cipher in
- 	 */
-@@ -1723,9 +1728,15 @@ static int common_nonsnoop(struct talitos_edesc *edesc,
+ 
+ 	/* hmac data */
+ 	ret = talitos_sg_map(dev, areq->src, areq->assoclen, edesc,
+@@ -1344,9 +1349,15 @@ static int ipsec_esp(struct talitos_edesc *edesc, struct aead_request *areq,
  
  	/* cipher out */
  	if (areq->src != areq->dst) {
@@ -127,8 +128,8 @@ index 443b3da7260b..ac5bdbebd391 100644
 +		}
  	}
  
- 	ret = talitos_sg_map(dev, areq->dst, cryptlen, edesc, &desc->ptr[4],
-@@ -1749,6 +1760,19 @@ static int common_nonsnoop(struct talitos_edesc *edesc,
+ 	if (is_ipsec_esp && encrypt)
+@@ -1393,6 +1404,19 @@ static int ipsec_esp(struct talitos_edesc *edesc, struct aead_request *areq,
  		kfree(edesc);
  	}
  	return ret;
@@ -147,7 +148,7 @@ index 443b3da7260b..ac5bdbebd391 100644
 +	return ret;
  }
  
- static struct talitos_edesc *skcipher_edesc_alloc(struct skcipher_request *
+ /*
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
