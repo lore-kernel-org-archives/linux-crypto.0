@@ -1,83 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992759;
-	b=HlCBSy0/k+5MtVrge0y0x17HbUQO9JhVsGE3MQms5pHidGqUOA93evuFN/POlATKdfcj
-	 vQAcuYpP996+ncIBdOkttLZuw0FBzBzOp0Lu+qr6RHDVbs1cgo4iXi7vvS+DPlX8l1i4d
-	 tcH0L4rtehIGA5YOOx0Lc9gdaWw0g+W5zf/N6zqo7LM0h0Mq6CQR5Z3iiRDRp181v5eM9
-	 E3AeoiKfeW82Fqm6/JWfXR3iV6Tckp08q+stIMuuLi/BZKxsYAn2BGxR6xORp9xirKEI5
-	 vnAYd6pVMpYnlDovtClurq1ZW08gEyVkiFbgsLwlSNyUT9VWYoMghO4DIUakgzND0HA==
+	t=1796992840;
+	b=GPidxklxGZgqbmqbWmY7rCnO+FGH9UqJEkF38oPu4zwVxRj8RRFdbibiGY0hzQhrjNrC
+	 7aH0JuQEKK0EdDUMwMb/YvPKPJv5qB1H330oAkLZJG8SE38DPkLFJja2cHHFTIcKxpBmT
+	 YjqYgkMpE5yANsg8VYBkXRL0el7rXFQt4rBYUTGkPYTtJ8JUxC38Do+7954MRt5s0hDGG
+	 lNMgFoqdrrwAiqpPEZQnME33CoBDex1ccxwv6p7zmkwpYV5MgwVcaTGUWIGzzXOpJf24Y
+	 t6L17mrD61mYHLwAt4GnKE+it3JgBeyLtLl4LtHkU/9fQcHfB862PhvCR4GJSAMFAkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992759;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rlvZRR1/m6xb0wk+QaQsAwONeDZ2VngVNN71dvokTM0=;
-	b=BHloQerpNWVS6wjuleHDybA9GmoMx0op5oXD5TeI8VzINnDSpZ/93TEi7ggnvmOQ0kCm
-	 KXyJslLNhp+lwo2flFQp8ifZ9KatLTpNI4J4BMpQWbDOC1ZVUr9lqoy+mkjtZ90MBR6x5
-	 ckiFV+V3o4bulQ5DDuNdsYrNvFvyHrIKTf6PT8VEBzRWVGdSYkrpCKySdGpK9gj8nizO0
-	 nxnaDtv6B0Stois79lahtcf2cWhdONmHc4jEFjaLj2r1S58oonVQQ+QnGscFCvVz9F976
-	 3hFCFzEgGrWbxJpi5MT9zxb0OUET5MEQ2wZJUKHZbSwOapKOU+EIdMrBZOJcrzWKkOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992840;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=jfXQsl9/9l9fwkSM1BkZik+itJTEs1MmUmKs/576fiQ=;
+	b=edA0TMKzt+vcJNtRaqOm7Eh40O069wqmYb+t/Izx7xP9xguo+Clvvi++fLoOgKSGJGjx
+	 6UEQZHbx92yTkvjPR5Xl9eUQRPTlx5cuhUcS4zYou9PfotW6/yA5q35H+4XBkL29+gej5
+	 wpT9758RV7Fzfz3wj48I39Nn6wIe5QS/Q+2+NacVSmeFRhFhR722ycWMIW13tsj/WKHob
+	 TeSeduxwGEuuln3RAUX1DKm2Z7RtJEzuWISBWv2Pe7773a/bZLHfS22eCbwDB7ksUrXWf
+	 Lr5x5Tj0ebJ6rmJIHdcgZfZXYJxkrGGkrvmC67v9SEiQZzJu1hlh9hDphEnqznVpTMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ensz8cpV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzZw8g+y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B5CA6606A68F;
-	Fri, 11 Dec 2026 12:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37566606A32F
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 12:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ensz8cpV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A5C951F0092B;
-	Fri, 11 Dec 2026 12:39:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzZw8g+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7759E1F0092B;
+	Fri, 11 Dec 2026 12:40:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992759;
-	bh=rlvZRR1/m6xb0wk+QaQsAwONeDZ2VngVNN71dvokTM0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ensz8cpVgwPtMKYQPkFm+CVFPPWNdUUN7izuSqK9EqdiGLihi4d6mXgn/5awmObtc
-	 ouaWTipIUqbDpcGYyaeuLRM1gLp7weamE7RztzSS7H3tMPGTxBFjJSKpLzp6WbTxKu
-	 j1jCsDel6UgIe9TIWLpai8b6EGklk2QXBlroHMn1L7eJ4BmreZRZWSVn16+0H6qisx
-	 hI+NzZtiXbB9mhtFapmL4cdDBg3tjW5ZnB6F1QCp1/Wl1ardDlk9V21XOSIMgZkXi/
-	 mINpeLUrbwzf+lQv/GuHaXsvRD3ek0cuRo2KSfz/uV6zVKKPGNMM+ZiRl448oGN0oZ
-	 72b78SjGah+4g==
-Date: Fri, 11 Dec 2026 14:39:15 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: keyrings@vger.kernel.org, dm-devel@lists.linux.dev,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
-Message-ID: <axvu89b5rm1XtxWv@kernel.org>
-References: <20261127055602.2357884-1-jarkko@kernel.org>
- <axs6QXVIPI0ufxoC@kernel.org>
- <20261211023912.GB2514083@google.com>
- <axvgg1S6iTzrrlCZ@kernel.org>
+	s=k20260515; t=1796992839;
+	bh=jfXQsl9/9l9fwkSM1BkZik+itJTEs1MmUmKs/576fiQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jzZw8g+yVAA1sOjnsa2AX7/aUdgthpEEtfhlt8zlnfJzr/e8mKawmUbrh5UyzmDmz
+	 yY407V0uuA+tFpkWemQgaRX0GvVY3rOWmYiq3xPHA0j8eeuwDQ+Nd+B89mPXwaJZql
+	 4AOht0jMWkft+UvAVp0v6qUiVf6fo3pJndBvmT56H8hNclZvmjhQQ3NusaEpAY7wmv
+	 YnpfaLELUttL51sBtYDho5TTEK6WJqaGSUh/0/loaClBDtCQpAQLRMLn0w2MAJl6P7
+	 x13Y/wEbl85hP4P0CRDpadVgvx3pfnkeTGRcHyseurfNyAw8NzCsfFpHHQKinnzBRS
+	 urIsZqpr+VeRQ==
+Message-ID: <sashiko-outbox-263415@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 1/3] crypto: dh - add shared DH public key range
+ check
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ryan Prinz" <rc4d5a@protonmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
+Cc: "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>, "Zhiqi Song" <songzhiqi1@huawei.com>, "Longfang
+ Liu" <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, qat-linux@intel.com, linux-crypto@vger.kernel.org
+In-Reply-To: <20261211123131.1396122-2-rc4d5a@protonmail.com>
+References: <20261211123131.1396122-1-rc4d5a@protonmail.com>
+ <20261211123131.1396122-2-rc4d5a@protonmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -87,24 +62,66 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axvgg1S6iTzrrlCZ@kernel.org>
+Date: Fri, 11 Dec 2026 12:40:39 +0000
 
-On Fri, Dec 11, 2026 at 01:37:43PM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 11, 2026 at 02:39:12AM +0000, Eric Biggers wrote:
-> > On Fri, Dec 11, 2026 at 01:48:17AM +0200, Jarkko Sakkinen wrote:
-> > > Eric, I can send the PKEY patch separately, if you want.
-> > 
-> > Yes, please do.  Enabling features like kernel module signing should not
-> > bring in the unrelated KEYCTL_PKEY* UAPIs by default.
-> 
-> Ok, thanks, will do (eventually).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] crypto: dh: crypto_dh_pubkey_in_range() mutates y, forcing
+  caller copies
+--
 
-I'll add also a note of subsystem interleave.
+commit 49968dde88b19c4ff09cb506a5f6eb9f667e3ec3
+Author: Ryan Prinz <rc4d5a@protonmail.com>
 
-I mean it's weird that router (own one myself of that brand, great
-stuff) patches go through Herbert in the first place. Probably both
-subsystems are happier without having this tie.
+crypto: dh - add shared DH public key range check
 
-Br, Jarkko
+This commit adds crypto_dh_pubkey_in_range() to validate that a big-endian
+DH public value satisfies 2 <=3D y <=3D p - 2 per SP800-56A rev3 5.6.2.3.2.
+
+> diff --git a/crypto/dh_helper.c b/crypto/dh_helper.c
+> index 2d499879328b7..3f53af7ca4d58 100644
+> --- a/crypto/dh_helper.c
+> +++ b/crypto/dh_helper.c
+> @@ -91,6 +91,50 @@ int __crypto_dh_decode_key(const char *buf, unsigned i=
+nt len, struct dh *params)
+
+[ ... ]
+
+> +bool crypto_dh_pubkey_in_range(u8 *y, const u8 *p, unsigned int p_size)
+> +{
+
+[ ... ]
+
+> +	/* y <=3D p - 2 iff y + 1 < p. */
+> +	for (i =3D p_size; i-- > 0;) {
+> +		if (++y[i]) {
+> +			overflowed =3D false;
+> +			break;
+> +		}
+> +	}
+> +
+> +	if (overflowed)
+> +		return false;
+> +
+> +	return memcmp(y, p, p_size) < 0;
+> +}
+> +EXPORT_SYMBOL_GPL(crypto_dh_pubkey_in_range);
+
+[Severity: Low]
+Can crypto_dh_pubkey_in_range() take const u8 *y instead of mutating y in
+place?
+
+DH backends still need the unmodified peer public key y afterward to compute
+the shared secret.  Because ++y[i] overwrites y, drivers like QAT
+(qat_dh_compute_value()) and HPRE (hpre_prepare_dma_buf()) cannot validate
+their existing buffers in place and must allocate and copy a scratch buffer.
+
+Checking y <=3D p - 2 read-only avoids mutating y or needing scratch space:
+scan from the most significant byte to the least for the first index i where
+y[i] !=3D p[i], accept if p[i] - y[i] > 1, and when p[i] - y[i] =3D=3D 1 ac=
+cept if
+any trailing byte j > i has p[j] !=3D 0 || y[j] !=3D 0xff.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211123131.1396=
+122-1-rc4d5a@protonmail.com?part=3D1
