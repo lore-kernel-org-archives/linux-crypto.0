@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979486;
-	b=zXHLDhJwj0fR1eKpoAEvjdY7o/tUlhcWdf8eRiabJOV91QGVs5Kk+ynZhOvZfypSbQX1
-	 fP7npU+mxIQ3RaiD8GeKwOoAUwN81Bur0zVTr4Cxeuxt3uo9eSGE1XYEdMngreG2oP61S
-	 SytxVw1R7Nq+VbBEtOupexp3y1UgrPGBQOrWn0hIakwFT0lywpHESm4swr1NsC1EV+ElT
-	 mOkLVKQGz8LcEsz3i8qZyF6iECEj0lj9U0roxUmpkLnVvMmvVSDF/uuYVVCtmI2j2FGYM
-	 E/EaRT4mMiLTqutYCgk588LfB7lxBpCTjHQHPZlN+iwtQQpj/53lY/uvshWNU41aWLQ==
+	t=1796981614;
+	b=GBmUWaeJ+c0z3mKtfufQrNfYWd1mpIvv0fnm1JHDEK4DxspCzEMaCtq7N8gZoJVo7sXS
+	 K6xuZ30HaPUjUi7TGiIsNaHYFB2OlVzblGqfbaNWV/1M3E78EKSC+jLfit43spB1Ifm5r
+	 uqlYdOYAMBtXzuemJtKuG/dfIoVRexhl7cMyoaCYf7HtDPVmWNrrsxnP/IIOYUMYxj+IK
+	 8XpSVFszHd9mdgoc2qY6eMUG5QV8czDXuk+3RUErIytJmx0p/a6aKRJC9+pTJRJRF+mle
+	 m/i31ogSriifFOdHLaBdAMnWLZgRjNC13cmEfWpm595fx+lbLlDjO3pGhhuxKH2ISsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979486;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981614;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ACBbWjRs090rRLs0mJy4TatQ11PM5ZCv/Gq7hck7rgs=;
-	b=vVdQ/8NjtRHKkzaDovFTuIVODv17PT9TQq+mdqou1Ybs/JNXnZfMEeUtfk6+LdBQSmwC
-	 2FloIqQFa4m6LhOSEpBl1BbqE8szNuKAUm+NVyzIYnA4iUMPrmiZ3wWL6FKQHji18yy/R
-	 ikSIYkE1Fz0Mo5g9TERfMIwjqQp8anfrumM4zlXbWotvpT+Mf/6AHP5Cvq2JvEcgMxNwT
-	 YoDVzxnW9n+lmEjsonOgyDmnJa8s83lF/eklL9gomr13ZVLLcd0FGOLMVGtfcMqKfnzWt
-	 ilOWU30Gx9Q6mzmJ1k+Ja0I2rC84XXFuk4WyHp12gBU8Hc7lxaN555AWcyrf0YsPzRg==
+	bh=gs0jAU+vnvPupG33OJiKLsbCw8pM3i5a9SLw5/UTBKQ=;
+	b=WHc6jOZFrFcX+kn85ujUlryZDmKEYXmkjD2bDe77uzDdcsIVNJE/vChUfp2olLoZMmZ+
+	 5MV9EsPJN/lTondBsxugIbnnPKFQrthOxnFozwTYA7hsAm7t8l1GNnD2lSm/th1Tq9oTU
+	 sDNULDHhZYnOWvYqWpMRwDDQkK5SRDlhPNgD0d/eF5e/IayIrD5JKrGdojFk5JohdCewn
+	 wTb8jCQGPqpZv48DxOfTv9Im4VAYuEO9QuGWEYwahNqGn+xr4HZ0hwtbVNESJXLQ7qTxH
+	 jOUKIKiE14wVYGKAJOYNPKUs52o2vXWv7oid6gIZm39js8+i34dkN3jAWuH1UaiERzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DFXxLYWD;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TR8yrKW5;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34D7606A681;
-	Fri, 11 Dec 2026 08:58:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A34D7606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4BB606A338;
+	Fri, 11 Dec 2026 09:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4BB606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DFXxLYWD
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TR8yrKW5
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709551f9a;
-	Fri, 11 Dec 2026 16:58:01 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096f1f4f;
+	Fri, 11 Dec 2026 17:33:28 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] crypto: mxs-dcp - initialize queues before requesting IRQs
-Date: Fri, 11 Dec 2026 16:57:58 +0800
-Message-ID: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
+To: Antoine Tenart <atenart@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: inside-secure - init ring work and locks before the IRQ
+Date: Fri, 11 Dec 2026 17:33:26 +0800
+Message-ID: <20261211093327.599174-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -61,75 +57,107 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26452da8003a1kunmda9654f8ce24b
+X-HM-Tid: 0aa26473509103a1kunmfdef6090d13cf
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSxhMVkNLT08eTE9MQkIaSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQkwdVh9JTkNOS0kaTB9KTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=DFXxLYWDbcjniu2w6upjmFvr/clx2UuFzQyhEkLopOW3+ArJ2jEcBdsuIlRHSPLXiL+VIpT4fuYI4mqBSvQ8qZOPvzooQT3D2I3L92SYrMt2qmypyWFinHw5Xw0CH4riOUVmRIWGWYSSZztdJuzvN+RqbAEBi5rt2VuP3r9INps=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ACBbWjRs090rRLs0mJy4TatQ11PM5ZCv/Gq7hck7rgs=;
+	b=TR8yrKW5DD2PKfKnNBzSGjCNx/uQSZFkV20s8c9qwPLYJOSkkh0ZeLyFM+Y6bZdsqiwdfShJSXHOqGdgPrFou9lPQR6V68DTlavBSGf61xAAtAGdszHfBwJQ8x7hOi2w9dOxp914wwTJgYqm0Btbl3/PTYIHtFmmp2swnPVC5pc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=gs0jAU+vnvPupG33OJiKLsbCw8pM3i5a9SLw5/UTBKQ=;
 	h=date:mime-version:subject:message-id:from;
 
-mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
-the per-channel spinlocks and completions are initialized. The lines are
-started by request_irq() and mxs_dcp_irq() completes
-sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
-an interrupt pending at probe time runs complete() on a zero-initialized
-completion and dereferences a bogus wait list in hardirq context.
+safexcel_probe_generic() registers each ring's threaded interrupt with
+devm_request_threaded_irq() before it initializes priv->ring[i].workqueue,
+INIT_WORK(&priv->ring[i].work_data.work, ...), crypto_init_queue() and the
+ring spinlocks.  The device clocks are already enabled and the ring
+interrupts are only masked later in safexcel_hw_init(), so an interrupt
+that arrives once the handler is registered runs
+safexcel_irq_ring_thread() against the zeroed ring:
+safexcel_handle_result_descriptor() takes the uninitialized
+priv->ring[ring].lock and queue_work() is called with a NULL workqueue.
 
-The pending status can be left by the bootloader, by kexec, or by a
-previous user of the block: the driver resets the block and clears
-MXS_DCP_STAT only after it has requested the interrupts.
+Move the per-ring initialization ahead of the interrupt registration so
+that everything the handler uses is ready before the handler can run.
 
-Initialize the per-channel state before the interrupts are published.
+The crash seen when an interrupt arrives during the window:
 
-Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
+ BUG: KASAN: null-ptr-deref in __queue_work+0x96/0x970
+ Read of size 4 at addr 00000000000001c0 by task irq/26-crypto-s/82
+ Call Trace:
+  <TASK>
+  __queue_work+0x96/0x970
+  queue_work_on+0x7c/0x80
+  safexcel_irq_ring_thread+0x37b/0x450 [crypto_safexcel]
+  irq_thread_fn+0x45/0xb0
+  irq_thread+0x275/0x470
+  kthread+0x1dc/0x220
+  </TASK>
+
+Fixes: 1b44c5a60c13 ("crypto: inside-secure - add SafeXcel EIP197 crypto engine driver")
+Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/crypto/mxs-dcp.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/crypto/inside-secure/safexcel.c | 29 +++++++++++++------------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
-out-of-tree (its Kconfig symbol depends on ARCH_MXS/ARCH_MXC), bound to a
-virtual platform device with two IRQs, and one interrupt was injected in
-the window after the first devm_request_irq(). Before the patch the guest
-reports "BUG: KASAN: out-of-bounds in complete+0x5f/0xe0" with
-mxs_dcp_irq() on the stack (3/3 runs); after the patch the same run
-produces no splat and the probe completes. Builds with W=1 and default
-options are warning-free.
+Tested on v7.3 (x86_64, KASAN + LOCKDEP) with an EIP97 platform-device stub:
+injecting one ring interrupt right after devm_request_threaded_irq() returns
+gives "INFO: trying to register non-static key" in
+safexcel_handle_result_descriptor() followed by a KASAN null-ptr-deref in
+__queue_work() from safexcel_irq_ring_thread() on the unpatched driver (3/3
+runs); with this patch applied the same trigger produces no warning and no
+crash (1/1).  Build tested with the same config before and after, both with
+default flags and W=1: no new warnings; checkpatch.pl --strict is clean.
 
-
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index 479fdaba8337..db14d7817c0a 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -1085,6 +1085,11 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	if (IS_ERR(sdcp->base))
- 		return PTR_ERR(sdcp->base);
+diff --git a/drivers/crypto/inside-secure/safexcel.c b/drivers/crypto/inside-secure/safexcel.c
+index c8b559bf084f..88f8448da29f 100644
+--- a/drivers/crypto/inside-secure/safexcel.c
++++ b/drivers/crypto/inside-secure/safexcel.c
+@@ -1643,20 +1643,6 @@ static int safexcel_probe_generic(void *pdev,
+ 		ring_irq->priv = priv;
+ 		ring_irq->ring = i;
  
-+	for (i = 0; i < DCP_MAX_CHANS; i++) {
-+		spin_lock_init(&sdcp->lock[i]);
-+		init_completion(&sdcp->completion[i]);
-+		crypto_init_queue(&sdcp->queue[i], 50);
-+	}
- 
- 	ret = devm_request_irq(dev, dcp_vmi_irq, mxs_dcp_irq, 0,
- 			       "dcp-vmi-irq", sdcp);
-@@ -1142,12 +1147,6 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, sdcp);
- 
--	for (i = 0; i < DCP_MAX_CHANS; i++) {
--		spin_lock_init(&sdcp->lock[i]);
--		init_completion(&sdcp->completion[i]);
--		crypto_init_queue(&sdcp->queue[i], 50);
--	}
+-		irq = safexcel_request_ring_irq(pdev,
+-						EIP197_IRQ_NUMBER(i, is_pci_dev),
+-						is_pci_dev,
+-						i,
+-						safexcel_irq_ring,
+-						safexcel_irq_ring_thread,
+-						ring_irq);
+-		if (irq < 0) {
+-			dev_err(dev, "Failed to get IRQ ID for ring %d\n", i);
+-			ret = irq;
+-			goto err_cleanup_rings;
+-		}
 -
- 	/* Create the SHA and AES handler threads. */
- 	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
- 						      NULL, "mxs_dcp_chan/sha");
+-		priv->ring[i].irq = irq;
+ 		priv->ring[i].work_data.priv = priv;
+ 		priv->ring[i].work_data.ring = i;
+ 		INIT_WORK(&priv->ring[i].work_data.work,
+@@ -1678,6 +1664,21 @@ static int safexcel_probe_generic(void *pdev,
+ 
+ 		spin_lock_init(&priv->ring[i].lock);
+ 		spin_lock_init(&priv->ring[i].queue_lock);
++
++		irq = safexcel_request_ring_irq(pdev,
++						EIP197_IRQ_NUMBER(i, is_pci_dev),
++						is_pci_dev,
++						i,
++						safexcel_irq_ring,
++						safexcel_irq_ring_thread,
++						ring_irq);
++		if (irq < 0) {
++			dev_err(dev, "Failed to get IRQ ID for ring %d\n", i);
++			ret = irq;
++			goto err_cleanup_rings;
++		}
++
++		priv->ring[i].irq = irq;
+ 	}
+ 
+ 	atomic_set(&priv->ring_used, 0);
 -- 
 2.43.0
 
