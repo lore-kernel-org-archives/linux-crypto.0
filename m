@@ -1,58 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796958877;
-	b=0ZSK6p7EWsWXVepRtPVr0QPM9DNb7b46W8NwtAVavDYRX4u8mlG7Kw15IScTZPXpBuNC
-	 V4P/mim6oUZRG2w1nAVZNS/qHoH+44ox6etKpSlL7fe4Bqsr06NDZj9lf5Scm3fxlHyOb
-	 NOVDd+v8R/MNdh9ZIfgQI2NZH+XKs/bCrZOBLo+lKES1M63RIjZLwWXC2bZZuBWCKUgN/
-	 2a20OEnnxPUqR/tiZ+2t81DnJvInDIrQIFHSBwqc+nG8pD/wlEDoGhAKa6SAszm89JbmE
-	 TntKwpuTu7S2ESCTcaXqPxAx10rEhuz91HO4QK7oGjcVhTz0bVlbjSYqQ7rVOiSt22A==
+	t=1796964008;
+	b=clyuoAz3YGLUmfR8iYEyuZDINUtkP9G85zCd7l2G+R5romY84+B5o7TR0f27kYrR1caY
+	 2se1GuQEPe0mPhSlprS9mgPw1MGi7VgcqWzof6++hJkIZ93cw9U6nmbn3TNMsWZDdj6Nj
+	 Ok8SVv7WFG5x2jaA6LTTfd6OayK8S7V3lSQ2jl2ntGYJdUtD9GfX8miaEnXHDWd0JeGH3
+	 GFB2tTozrQQJWAkiWm5YtL7Yuufnsa8vdA4rjGr2N3TsQvUdNTrC4ZyLt35cZcRMAjlJR
+	 ESxjqntySwdEX4rDTjVl3UV6yh7uHNCp/hkjjXh3uu87Nz4kRdfWOmll2i+jMFlcFww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796958877;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=MPvOHYfEKDV0kHMTF/K4kUfxH25TfFxTrBOeulgs5Go=;
-	b=Kfw7S1d/lXnJBzxEAoxvwm+D+2Ht8XvVBSbxQd3cTc7EUrteElbx0nAham7uo3/FRrZT
-	 YdV6azXfUsPigcxZqKOs2LLA9tTMBdE15PnuYShfDBMxI/7toCnjZj/3F8V6d17w7OedG
-	 rjo1o28z4+p5ahWDBEP/IBYwT8dboVi010AkCYZL+UBFVqa7JM2ffifyJcIYiWx14ZB6x
-	 6vT/AX47XPDgDhWef0NuiKL792jghwBFCNnRYMVcWgthdXkW4zFWgohn3u4QjSqvmWVzs
-	 MaXXjkJS7in744Xjd1jwKiEbReiC9L8aMBbv14rHV3Tqxm0yhUcIowxshNdBFkc7iBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796964008;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pY3P066I3j04/5ar5xK+MeJYn3/yzMUkvkGi2ixzxoA=;
+	b=VxdTrnPtHjApQOR1jMIrqbLVV20ZK+xvqhhtplW3fdYg/hWGly6AIy7UDa3CoWuydwCf
+	 0ecqovmTRfKIXc62udOROqp98N9rmhrmwldKQNeXUi16EMXfCbrUxOC5U/ejqQDHhc9GA
+	 DgdRvaPWaxySqFiurZ3O6aaazaNdPPqmDh0Z1Hr06IlqRA7tlc4NQ6RqSb/8tBBpQN4P5
+	 AUasJYWnyhkwSj7gmmxwT7i3DEoPcNRoIOQgNpWYF62TNfceHYfHYob6QCXgMT9SVdJtE
+	 wJ9nifnd65htlOZA45ZfiTDdfIXKhmybgP1A8xQKrAA//dj5MAnXkOde7wYN5MDVKoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFvcSks9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FED606A31D
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 03:14:37 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=N5DY5CZJ;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB833606A31A;
+	Fri, 11 Dec 2026 04:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB833606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFvcSks9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09F8D1F0093B;
-	Fri, 11 Dec 2026 03:14:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796958877;
-	bh=MPvOHYfEKDV0kHMTF/K4kUfxH25TfFxTrBOeulgs5Go=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fFvcSks98odnuzRrsqD9WeJdGCwdoycG2VJ+EXsHI+yjBD+UHSyTRRxlZvWxHIMIM
-	 MPSuU+MmCKrCbc4XzyfMIoYLEHbeHmOoR6kUJxxAPmfnt6G8FGBMpseNXC17Xm68P2
-	 svMQSciEo901slvbHKEzCZKPujE44ESn7HzAZics5rrtPTWVblwkzv8DQG7kCqWVOE
-	 JkV2cr/cF3nO3lUQWBpK0WE+ZSk7ewYLpO/M76C172bHxNKK1fpQgGTQITdv0zWW8x
-	 JO7uG1krHZVv1tUjZfZxaUlNxtKm1YyaY+dNcbos+blSaXlkzPOvIqJ3t/cyTRK26E
-	 WvKuRAU1uPYfg==
-Message-ID: <sashiko-outbox-262438@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: ccp - Reject PCI BARs that do not cover the
- register window
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shuo Qin" <23159100078@stu.xidian.edu.cn>, "Tom Lendacky" <thomas.lendacky@amd.com>
-Cc: "Herbert Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org, "Bin
- Yu" <byu@xidian.edu.cn>, "Cheng Wen" <wencheng@xidian.edu.cn>, "XinCheng
- Wang" <26031212453@stu.xidian.edu.cn>
-In-Reply-To: <20261211030519.22853-1-23159100078@stu.xidian.edu.cn>
-References: <20261211030519.22853-1-23159100078@stu.xidian.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=N5DY5CZJ
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 5512420B7167; Thu, 10 Dec 2026 20:39:57 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 5512420B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796963997;
+	bh=pY3P066I3j04/5ar5xK+MeJYn3/yzMUkvkGi2ixzxoA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=N5DY5CZJVlZ8cLYquzhZCbt6M1x3Kc4Db8Qe6b2XjFjpsH71jSSyg4iPMC1gAE4E4
+	 UacwUz4V8OhhuFErFlmJeLcIwJW2nrGj7/dHCF180tfs6A9ev5gH6+iG+cW4ueHLog
+	 FhR7nDvSrttfj/Vb7G2CqMu5KCYIleZb6E85VLIA=
+Date: Thu, 10 Dec 2026 20:39:57 -0800
+From: Saurabh Singh Sengar <ssengar@linux.microsoft.com>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+	ssengar@microsoft.com, srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com
+Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
+ SMP bringup on x86
+Message-ID: <axt+nTj2GWI49arU@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+ <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
+ <20261210230426.GB1957487@google.com>
+ <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,51 +74,58 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 03:14:36 +0000
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature"; boundary="QTxElEm7WY4oFjv8"
+Content-Disposition: inline
+In-Reply-To: <20261210232437.GDaxs0teJz2rz796Yc@fat_crate.local>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: ccp: sp_platform_probe() ignores
-  ccpv3_platform.io_regs_size
---
 
-commit 99964c3eb648c9a46a6b92873373164151a15eca
-Author: Shuo Qin <23159100078@stu.xidian.edu.cn>
+--QTxElEm7WY4oFjv8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-crypto: ccp - Reject PCI BARs that do not cover the register window
+On Thu, Dec 10, 2026 at 03:24:37PM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 11:04:26PM +0000, Eric Biggers wrote:
+> > Speeding up boot is valuable, even if it's only by a little bit (and
+> > mainly affecting systems with huge number of CPUs).
+>=20
+> I don't mind at all when one is speeding up the boot, as long as it is not
+> a hack.
+>=20
+> --=20
+> Regards/Gruss,
+>     Boris.
+>=20
+> https://people.kernel.org/tglx/notes-about-netiquette
 
-This commit records the required MMIO register span in each CCP version
-descriptor and validates that the PCI BAR is large enough to cover it in
-sp_pci_probe() before mapping the BAR.
 
-> diff --git a/drivers/crypto/ccp/ccp-dev-v3.c b/drivers/crypto/ccp/ccp-dev=
--v3.c
-> index d92de4ad31ac5..8a45f34bda4c5 100644
-> --- a/drivers/crypto/ccp/ccp-dev-v3.c
-> +++ b/drivers/crypto/ccp/ccp-dev-v3.c
-> @@ -589,6 +589,8 @@ const struct ccp_vdata ccpv3_platform =3D {
->  	.setup =3D NULL,
->  	.perform =3D &ccp3_actions,
->  	.offset =3D 0,
-> +	.io_regs_size =3D CMD_Q_CACHE_BASE +
-> +			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
->  	.rsamax =3D CCP_RSA_MAX_WIDTH,
->  };
+Thanks everyone for the feedback. I'll drop this approach.
 
-[Severity: Medium]
-Does anything read ccpv3_platform.io_regs_size?
+Ard, if you post your cpu_features_enabled() work, or convert the
+x86 glue along those lines, I'm happy to test it on a 640-vCPU
+Hyper-V guest and report the boot time impact.
 
-sp_platform_probe() calls devm_platform_ioremap_resource(pdev, 0) without
-checking resource_size() against ccp_vdata->offset + io_regs_size.
+Separately, as mentioned below the --- in this patch, I've posted a
+patch that batches the static call text patching, which reduces the
+cost of the cross-CPU syncs on systems with many CPUs:
 
-With a truncated ACPI or DT resource, ccp_init() accesses MMIO past the
-mapped window (up to CMD_Q_CACHE_BASE + CMD_Q_CACHE_INC * 4 on arm64),
-leaving the platform half of 970e8303cb8d ("crypto: ccp - Use devres
-interface to allocate PCI/iomap and cleanup") unfixed.
+https://lore.kernel.org/all/20261209183846.1067377-2-ssengar@linux.microsof=
+t.com/
 
-sp_platform_probe() could fetch the resource with platform_get_resource()
-and validate resource_size() before mapping it.
+It is independent of this change. Any feedback on it would be great.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211030519.2285=
-3-1-23159100078@stu.xidian.edu.cn?part=3D1
+- Saurabh
+
+--QTxElEm7WY4oFjv8
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYIAB0WIQSOqWrMiH3/c1LKmklbHLbp+maJpgUCaxt+mQAKCRBbHLbp+maJ
+pl3DAQClCkwJb8zyf3NdvvFE1pN0h4AmanxPa/zs0scGo0wxkQEAzfROb46WTKks
+GD4OMESF+RjAe8QD2sTOJKDhH4N90wM=
+=Ke2u
+-----END PGP SIGNATURE-----
+
+--QTxElEm7WY4oFjv8--
