@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991938;
-	b=EnH5J6+B4qCl7mx6K+LkdPWxHICrTmSaLkzlHdTnVkVOB5j8Niw9YrABH0dYb/q3Idk0
-	 y/MPI84nOAZaIfoJLD+kqx13jrVVGg2iUbvd6gZ5v/1VPfTfQp2HSgkh3H/x077tn0h4K
-	 C9MpT7OC6O/VBN3fk5k/CUJko/HixsreGW/7t/Phb0vA9ldDBtlptAT5zPv2Gi5mrDzCC
-	 ueJW6sAkZkXqDQB1cPLpdU8Z0fYlFrgffxNOM9Yx28UG+G4cmw+nEz9ETDpcaKChe/VHO
-	 tdxlymk8lfWbUZytcaHzSXzVdvRodMa1anO16DYGA+SVx1ziGJudBMqtjumVRwIafJA==
+	t=1796992042;
+	b=b8damIBJF85RWEVP+74EBnWlJCOUxgVvNPMWioWFjW63Db3Zskj8s1lBY8NHYXDM4/yp
+	 hlWDpcaK9GdN1IOkFlA7vZ4JU9XSKUc+SlI0PQVpXAJ411Q8bfK/N0atFRr90HbGFzhnF
+	 DQNwZD7TdKA7YiH+HzG7f5yiUwlSBjFLkKx0UfJVeflT7CgB5WGFXkJM0l/qQBsU6x+2P
+	 jOyzpiayG5sdX3WelI10sOeN/DaHPzHDzI1wnaDEEPpuH1qjQHtRQtv2aW4I0WuI+i3rf
+	 ej9KJHOWLfjdv53q5mbjNOXUqi6loqlOV1XKp4qHCR7m7OyBO4CR1N0iX32Z5rEhLlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992042;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=0MQlaax9jy4jwMod6KTynONpj+yb6hisL4B338p6yKM=;
-	b=Hw2AZ41DhUKfLS9iMo+kyM1nymcNeM9bPYgdO0Ul23IdBYxq1kre1ZmWYGaznp3H8lqM
-	 nJAGNlWxXElWDkp6MJHS0pg1/azjEP2uujT/tI9cNtkhWuoCAoeeTLcSUL3cwqtnMEF0O
-	 3eS27yUUs1shQY1SrULHelVaahJfTyzyD7LLh/jYw+sHOk4Oij3GolW2zgFmJ6KkQ2CW+
-	 85w0T+SzNckAcBgzBIYASNbRqG8VR/G7YTtMP9UVMIkIWmEw8hD3r66EHtb5scSt6dIxh
-	 vX6GSXXuoO82iBObJInTdxGy4+jUfQbqhflJTcA+5RAo16S1SnsD81pPiJr1N4z/t/A==
+	bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=;
+	b=VJhbNMXVZ32BFu4nVSFoEdwd5JYlPpW21XrmLcgTI/a0jA22OM29ZnfFMLw4xx12dBfN
+	 jgf6f3ciNyXxNvo2XrQ6rMSOit6Zh5eOCIc/K53BJuBiS7Ml1KtCW7k+xgzpWLFf6CUit
+	 PFzUOntL7QprYMPpeaGnlucJaj4eUfqrtfXE1e/EIba3Gorf97DtkY1SLYzV+8nVcBwQ/
+	 KJDIC4FlAnPX0IfSEicGAwZbtbBtZfrFgRi18xf/9oAVxuE9813I2TMpLHSc7pAYu5wtA
+	 zr99xvqVskEmtCOyxUH1uY50bzjqxoPBY/IuU4/QVc08dfsgPAALaGLv3RMVZjeHIzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=q+xzmM8j;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A0AE606A32F
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 12:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A0AE606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5626B606A31A;
+	Fri, 11 Dec 2026 12:27:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5626B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=q+xzmM8j
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=dCc7uRpI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=0MQlaax9jy4jwMod6KTynONpj+yb6hisL4B338p6yKM=; 
-	b=q+xzmM8j+3QNEZ7XxTCcsounexK3JMCJF8ArJYS7koMoCO5eniXKSUotaBq/80eJvoxwPgp1Pjd
-	Yac2WpQ5rP/F+TDQP1Cnq6Q23/ftPOtJkICou4E+UrGpYBRE0rZar2xvW98OufQKFOqgFrWUqZngr
-	IyB97547t0sAi2zU/LaPRU6l8gYKh6IoMwkOEGwrm37ANVcDcdzefPJrnSIpLWo9qTAKgeEKKKAo4
-	3iXZ1UKVGXb/083eIqKszoDAquJZ0iAGetUuCctIe+DcD84y59jZcb0DV4nFIlm+jpHil9lwTgwd0
-	S71C3zFFby2mzObxKzidXGttoNI83LLu5HAw==;
+	from:content-type:reply-to; bh=VsNKBFuwoVXq3zzDfINw2GBvoC+Q8ouxF2nS7Fa8qu0=; 
+	b=dCc7uRpIzZ43how6yA8OeLygWpuFKM6UPTiTDxU00yo3PQ33dp0F4Z6CI/ko1N6uqHFVg2mrmN5
+	D6TA2K5UfeiseAISMkJB6HWHHIoBA+hMwneJQtckWal9o6UPvd8EsjGAS9X8cqGdfnmMTwnHpq9ER
+	V0A2YFhlYJFgAOyzgqQ+0GVBJ9Oojx+RyIzCc8Bh4RC+iVOBmICdCYq2/SkF+rXizHDxMXAzik58u
+	4aI1SV3H0fBmaJTVUDvJ4PpGgd5E+k3sKq1eNAsp4hEAe9SPM4K+FbW25Qu24HCOnWnpjvNeizM3H
+	8R5pUrTCtIrnAxKHfccmA8nrjr17bLSvyxAQ==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzgq-000000082z1-2u9G;
-	Fri, 11 Dec 2026 20:25:33 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:25:32 +0800
-Date: Fri, 11 Dec 2026 20:25:32 +0800
+	id 1xbziX-00000008304-21MM;
+	Fri, 11 Dec 2026 20:27:18 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:27:17 +0800
+Date: Fri, 11 Dec 2026 20:27:17 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: linux-crypto@vger.kernel.org, linux-geode@lists.infradead.org,
-	Florian Bezdeka <florian@bezdeka.de>, Gert Robben <t2@gert.gr>,
-	Arnd Bergmann <arnd@arndb.de>, x86@kernel.org
-Subject: Re: [PATCH] crypto: geode-aes - Remove driver
-Message-ID: <axvrvK7ymmARFbby@gondor.apana.org.au>
-References: <20261204052433.2864924-1-ebiggers@kernel.org>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: davem@davemloft.net, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: scomp - Bound the single-page source scratch
+ buffer
+Message-ID: <axvsJc3ePXZVUDic@gondor.apana.org.au>
+References: <20261204081833.32720-1-fangxy@xiaopeng.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,63 +67,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204052433.2864924-1-ebiggers@kernel.org>
+In-Reply-To: <20261204081833.32720-1-fangxy@xiaopeng.com>
 
-On Fri, Dec 04, 2026 at 05:24:33AM +0000, Eric Biggers wrote:
-> Remove the geode-aes driver.  It supports only the AES engine of the
-> discontinued 32-bit AMD Geode LX processor (introduced in 2005), which
-> accelerates only AES-128 in ECB and CBC modes.  AMD Geode support was
-> marked orphaned in commit 4af2468b82bd ("x86: Mark AMD Geode support as
-> orphaned").
+On Fri, Dec 04, 2026 at 04:18:33PM +0800, Fang Xieyan wrote:
+> When a non-virtual source scatterlist cannot be mapped directly,
+> scomp_acomp_comp_decomp() copies it into a per-CPU scratch buffer that
+> is exactly one page (alloc_pages_node(..., 0)) yet passes slen straight
+> to memcpy_from_sglist() without checking that size, so a multi-entry
+> source totalling more than a page overruns the scratch and corrupts
+> adjacent kernel memory.
 > 
-> The driver has a history of long-undetected breakage:
+> Restore the source limit dropped when the scratch was shrunk to a
+> single page: at the top of the function, reject a non-virtual source
+> longer than a page with -ENOSYS, mirroring the destination side.
 > 
-> - cbc(aes) was completely broken for ~3 years (v4.10 to v5.5) after
->   commit 79c65d179a40 ("crypto: cbc - Convert to skcipher").
-> 
-> - For ~13 years (v2.6.20 to v5.5), the driver stored per-request state
->   in the shared transform context outside any lock.  This caused data
->   corruption with preemptible kernels or with callers that sleep between
->   walk steps.
-> 
-> The last known testing on real hardware was in 2019, when a few users
-> tested the fixes for these issues.  There has been no sign of any users
-> since then, and the driver has received only mechanical and treewide
-> changes.
-> 
-> Based on code analysis, the driver also still has several bugs:
-> 
-> - do_crypt() bypasses the DMA API and programs virt_to_phys() addresses
->   directly into the hardware.  This is incorrect for highmem pages.
->   It's also incorrect for the "aes" cipher algorithm, which accepts
->   arbitrary kernel virtual addresses that may not be in the direct map.
-> 
-> - geode_aes_crypt() busy-polls MMIO with interrupts disabled for up to a
->   page of data per call, then invokes BUG_ON() on timeout.
-> 
-> - geode_aes_remove() unmaps _iobase without waiting for active
->   transforms.
-> 
-> - The setkey functions clobber tctx->keylen before validating the key
->   length.
-> 
-> - The "aes" algorithm lacks CRYPTO_ALG_KERN_DRIVER_ONLY.
-> 
-> In summary: given the lack of evidence of any current users, the
-> orphaned and discontinued status of the platform itself, the remaining
-> bugs, and the presence of well-tested generic implementations of the
-> same algorithms, this driver isn't worth keeping.  Remove it.
-> 
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+> Link: https://lore.kernel.org/all/20261128145056.78807-1-fangxy@xiaopeng.com/
+> Fixes: 2d3553ecb4e3 ("crypto: scomp - Remove support for some non-trivial SG lists")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
+> Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 > ---
->  MAINTAINERS                |   1 -
->  drivers/crypto/Kconfig     |  12 -
->  drivers/crypto/Makefile    |   1 -
->  drivers/crypto/geode-aes.c | 436 -------------------------------------
->  drivers/crypto/geode-aes.h |  58 -----
->  5 files changed, 508 deletions(-)
->  delete mode 100644 drivers/crypto/geode-aes.c
->  delete mode 100644 drivers/crypto/geode-aes.h
+> Changes since v1:
+>   - Moved the bound to the top of the function as a single explicit
+>     contract, dropped the mid-function bail (and the added out: label
+>     and goto), and used -ENOSYS to match the destination-side limit.
+> 
+> Boundary analysis:
+>   - src_isvirt is true for DMA/non-DMA virtual sources; those take
+>     src = req->svirt and never enter the "!src_isvirt && !src" scratch
+>     branch, so bounding only the non-virtual path cannot reject them.
+>     req->src and req->svirt share a union, so the existing
+>     "!req->src" null check still passes for them.
+>   - Hibernation (kernel/power/swap.c) is the concrete caller that must
+>     stay served: non-DMA virtual sources of up to
+>     bytes_worst_compress(UNC_SIZE) (139333 bytes on 4 KiB pages) run
+>     through req->svirt, so !src_isvirt leaves them untouched.  zswap, an
+>     SG decompression user, stays within entry->length <= PAGE_SIZE.
+> 
+> Testing:
+>   - QEMU/KVM, KASAN probe build on d998a300b881 (7.3-rc7) with a
+>     built-in lzo trigger and WARN_ON_ONCE(slen > PAGE_SIZE) at the
+>     scratch copy.  Baseline: a 2-entry SG source with len0=2048 and
+>     slen=8192 warns at crypto/scompress.c:239 and still returns 0, i.e.
+>     the one-page scratch is overrun silently.
+>   - This patch: slen=4096 -> ret=0; slen=8192 -> ret=-38 (-ENOSYS) and
+>     the probe no longer fires, so the copy is refused before it happens.
+>     A single-entry SG that is directly mappable at slen=8192 goes from
+>     ret=0 to ret=-38, pinning the SG contract where there is no
+>     overflow.  No new WARN/BUG/KASAN in dmesg.
+>   - Hibernation shape, unaffected: non-DMA virtual source, compress
+>     slen=131072 -> ret=0 (cmp_len=131590), decompress that back with
+>     slen=131590 -> ret=0.  Herbert's unconditional check turns the same
+>     compress call into -ENOSYS, which is why the bound is scoped to
+>     !src_isvirt.  This is the acomp call shape, not a full
+>     suspend/resume cycle.
+> 
+>  crypto/scompress.c | 3 +++
+>  1 file changed, 3 insertions(+)
 
 Patch applied.  Thanks.
 -- 
