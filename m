@@ -1,57 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021033;
-	b=E5FOvbc4AI0wS+zzdW7L0iLXF1mjtPny0lSX8ArtKjotikHOAh8cmd6Q5XjtYuEyojzw
-	 Lcp5ioKzSewdoBrvGSpqyV2/F877Vz4U4aW8HvtpiOli8Rm7ewejXvPJAVEL1I/txEQca
-	 erDrsmiiruWa5XGBkCJXVHbjQJTh7+Qp+DTKv6jqkvoqSoKeZ6ViWqxTVkuHrF7IduFLv
-	 5W8T8ur2Ixi5Fnyub4UJA8TGWPT9Z8UFDmyryRZ/rJx1T8raXGQuUcrDa4SsrxUGMmXLx
-	 dhiR/40xOIai4w7V4b+hy9cfblJVQprDpInDvu4mdjWZQ7MDs83tTgU83VfJjBIw0Ng==
+	t=1797021034;
+	b=XxwMGIIysM++AW23RsB89ej4cyaDOQk8j6vwPf1ThgK1KTFi+uidM/xCaqgMeu30kLtP
+	 vwWliKcpz9vYdJmgHAmbH3EwoddAWeXyLcOHKIn7PbfHIJY0+gAva+AnvPsXWhFXpktGH
+	 hoCcEvHX91mC/PxsB+2LY5Q3whXibtZ4u04LuyONbSVL3CeO7ay+eMoG7OmVa8IfA9ilJ
+	 fTfNIM3O36Xpl87gxnEXIXiF5ERdwiYxJZv1W4+NOl8j1n0ad3swzXWamDdnmfoVKFZvB
+	 rW8EkhFjyoZVPYumELqBhAM9lJz5vwIvGlKaSMEraII0VvB4AP0cppRJxItXb2Cns2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021033;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qmfk+Z7Pa+ryNO582tRywvq2bpNwsRYm7mV+69WDT/c=;
-	b=DTmOyyIV0DckLFjsW1c4SIxAvv0KWrikvAOeAX2UJmY1m5AHd1nwDHAYAxV8XEcnohuz
-	 5qju4nX6C5Lvr8J5JmbCVzy945u3spkUg/Oaqa4Vm/Sou/DRl9leUeWgphI/ruqojg/Fe
-	 L2e4HNNOy1yUXLYNXYrqAF611hp3+xCRU/gVcWsAY9XyRNjVKpj8y2ULDWFj9oUGQqnHq
-	 NpA7RiLOxd+PJaHdj/Nk9M8nh7/8BvsfCvKgbRKebd8XJS0NgM4pbwMp9mthjCUq0B0tG
-	 h3AIRFuCViwvkucJSvaGFcE0XBQF5cbqtt897vtzNjZ7bl/9PznUfZsvK/zT7iuDaIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021034;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=R1rlzwVH9upI1ef5TfvF2dGzITthRHNFHD8EXWclg1E=;
+	b=UYkBLnfjWAwV51QKN3yD8W1b7kaKbdqfA32CGhCmD9JlitY64kYjkMv3CyNnXvIGYInE
+	 slXJmpC2SDfP5W4KFDc1jPssr1yrstOX8L5duoGr75KyoOD2lJhSpGWNsTIClKDfvs+ZZ
+	 odJoT/sbsYK6dXbnT5VT+eFj/fDJkuUPsHm0MCvwydH9RYUAusiPXGS/YObLFLFPURWW3
+	 mIaUs8oZ52aUs6Ft6jUs3M2wpPBwH4mJvXWQt0yOdEGxb72dU7g9OxBopSA7WMAzJTTxM
+	 Zr5r7QD3T0KY20ewNoqmbDizzYFXku5vig/bNaUnHjlhhTrjsnLqfkQjwQqARmUKBXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=HlpRK3aG;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=elmk0JKJ;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432AE606A31D
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 20:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432AE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9571606A32F
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 20:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9571606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=HlpRK3aG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797021030; x=1797280230;
-	bh=qmfk+Z7Pa+ryNO582tRywvq2bpNwsRYm7mV+69WDT/c=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=HlpRK3aGvHf1xVKZXH+RKOR3KvpwwU5PeCw1KqR63gNeXdQm+pw7lKyjxWSuT7U0Y
-	 0octVLErUf9gmkuQIm5oI48+wcjlHGbE8DFFN62yTmaYt5cP7OHjLgb1y8p46UI6wv
-	 4zSR/q/L+cs+l1vaCvBJnuD/27eNmapEZMeENKHp6fYWFEJrT9p/HuEiB7feYELabp
-	 LVtLubqjH1EH3YkkD2VFFo6graTYfJllD5ZxijJTAHvTMHpa9WDLYFw3VZYqIcAwZh
-	 lp4mN7cLaX6XfxpsnzcOoNJB0cclc+YmBlQiq7hejtemObGQHFUQnNVqH7xOyznSa/
-	 9nQq3WSxzazcA==
-Date: Fri, 11 Dec 2026 20:30:24 +0000
-To: Herbert Xu <herbert@gondor.apana.org.au>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Giovanni Cabiddu <giovanni.cabiddu@intel.com>, Zhiqi Song <songzhiqi1@huawei.com>, Longfang Liu <liulongfang@huawei.com>, "David S . Miller" <davem@davemloft.net>, qat-linux@intel.com, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v8 0/3] crypto: share and use the DH public key range check
-Message-ID: <20261211202957.1456924-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 96cdcc5b5438eef5f2cbd86d772331316e04c3ed
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=elmk0JKJ
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-536c8f958d7so9137241cf.1
+        for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 12:30:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1797021033; x=1797625833; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R1rlzwVH9upI1ef5TfvF2dGzITthRHNFHD8EXWclg1E=;
+        b=elmk0JKJgi5+UvgDnTrrNtc9BfQUq+aFkRgO157rE09wHA5hc1T2ECj/xQWlqePn2w
+         SmyZ2HUDcG3yAC4eLageuAAEU3PEv6gwY2tYuVX0zX9st+qZMpPIzjmMyBQgMTPolswQ
+         /E3KpMV7MTyd+zZjhVpmGkacHruoTK3qVBRY4WOT+a/HEeNi4jGiQss2Hizh9kP3F4mj
+         hKWqi5h0iQXl1OBUNOQ4QW7it249VWO0SSo87/wDJ0+0Mugz0FqPVpsfTc91noCYWQef
+         C6xVelzYpm6I7XIfOneBV7WzB5TyQEKJlWNrzsStPnxCG93zhbWWoN7/nLXBdXqYBefJ
+         USxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797021033; x=1797625833;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R1rlzwVH9upI1ef5TfvF2dGzITthRHNFHD8EXWclg1E=;
+        b=HXVqp3zACl/Vv5MT/Ro/vA13zYPh4swwDbx6KGlmQx3XcLVoiPapEE94usYBqND2Ue
+         yp7W8/OdHuAK6qSvLr9g671nZh6tSQV5HEUXcD0+9Ow00HxM7GYAzaYLti3ThxDeFWNF
+         u9NmKdP586V3+2SWfo5I0aAHH8ScIDV4b3iZn2nVpj6fXR0M+ffKROziCO1CnwUJU9QZ
+         MMm0FBLgxCHhC2qf/kHKcdlVttepf6czwc+nDFDU/7EBBBGbwcHG9Zxq4fkZnsmIgJ+R
+         53Zm2q6dRgsdKpWAMIGabfBh4AwiPddpg3CUjGLgA1DFkTXKl9uukHU7LsVBBYK0VpIW
+         OSeQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtvKuB7gnWTyf9VQTHUiovkzWU/IVasKPOwDQUjZBVCBnjKok4GTzYR2YSUhFZIsTEkuPqjbvW9tQhET8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wYc2L+U3N0tDbTzBnrD0JXc9UwgVfCiEBQQM8AXitJxVB6Cd0
+	M+EnKbYyyyVcWToysBYX291M04JmpcyYjGLzimpad8aCcJLXaF5iIO/AUNEK5Wrt5Ic=
+X-Gm-Gg: AZFdTZfAdCLY52Y8QQjGpN1S6TJHnwM6zxuT7Qv2MPWukJLbjDnQD3h6SYegXBmS7Z8
+	vug3kXISaB3jhZXwXoyNNQgl/XobybO/Y7w1qGxcu8AEqS1r7a6LFfnzGz0IPCsXGfiiEEYdFAb
+	/9XyRLig3yirfifhXw6R/vGrBe070rba1Qbzsgj5QXHPdXLoMvGeq6VIVS1gerEqzZzO2kAOb5n
+	Eg+t1fsBxmPazAXGsaH87HL+CXprkEG7rqMSrK2hgp3hinq8hGSZkzDMJn2ltMj65lN2DiONMdi
+	q6YPMrWfT2U3lJbAKWio77kGLkJT4WgYhKe+GoOtgdFSUWchAOBTM3KSraq+8N2Nvzhqr5IWgfO
+	c2Cui+kKfjeDEnBwLrPROI0NlpPR8Eecr2Pq1LAusGGdjmCCeuTJuxPc8joRzN1dx7ZJFOVY1dP
+	qJ6zp+rDa/xadoKQSq7BvGFA7FBx6ziMloboHaYYWQk6mti1oDqD0jJcQSOtZO7KDDqbjy/L4+2
+	nT4vSvnkS9czyWWXoH4ounLRdCf7pwM3VsdYxWB9TvpNVoBJLxCD+KyT3O9BSY0DzLZd0EDMe52
+	ZbleKttSeMB41GJmyiN8WHZCqyTMNOjKpk2nh2vMRQacbj1mhV1zseXbEfmZSrwgEBKQU1eOlzw
+	/gLWguVuiDy46cq0CS8e4AZvRBDSu1Vc=
+X-Received: by 2002:ac8:5d01:0:b0:536:71ce:5d53 with SMTP id d75a77b69052e-55e990b415amr68258491cf.15.1797021032490;
+        Fri, 11 Dec 2026 12:30:32 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1819dsm29376256d6.42.2026.12.11.12.30.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 12:30:31 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc7GB-0000000DbLX-1ZNw;
+	Fri, 11 Dec 2026 16:30:31 -0400
+Date: Fri, 11 Dec 2026 16:30:31 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>, Jiri Pirko <jiri@resnulli.us>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	"Steven Rostedt (VMware)" <rostedt@goodmis.org>,
+	Jonathan Corbet <corbet@lwn.net>, Jakub Kicinski <kuba@kernel.org>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Tycho Andersen (AMD)" <tycho@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Michael Roth <michael.roth@amd.com>,
+	Liam Merwick <liam.merwick@oracle.com>,
+	Pavan Kumar Paluri <papaluri@amd.com>,
+	Joerg Roedel <jroedel@suse.de>,
+	"Pratik R. Sampat" <prsampat@amd.com>, linux-coco@lists.linux.dev,
+	Santosh Shukla <santosh.shukla@amd.com>,
+	Scott Soule Cheloha <scott.cheloha@amd.com>,
+	Ackerley Tng <ackerleytng@google.com>,
+	Fuad Tabba <tabba@google.com>, Xu Yilun <yilun.xu@linux.intel.com>,
+	aik@ozlabs.ru
+Subject: Re: [PATCH kernel 4/4] crypto/ccp/tio: Move the SEV-TIO host TSM to
+ drivers/attestation/amd/host as a module
+Message-ID: <20261211203031.GJ2497031@ziepe.ca>
+References: <20261211103813.3880585-1-aik@amd.com>
+ <20261211103813.3880585-5-aik@amd.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,48 +132,33 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211103813.3880585-5-aik@amd.com>
 
-This regroups three previously-independent patches into one series,
-per Herbert's request on the QAT thread so Sashiko (and everyone
-else) can review them together: patches 2 and 3 both depend on the
-helper patch 1 adds.
+On Fri, Dec 11, 2026 at 09:38:13PM +1100, Alexey Kardashevskiy wrote:
+> Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
+> headers) out of crypto/ccp to drivers/attestation/amd/host/ and build them
+> as a separate module, sev-tio-host, instead of linking the objects into
+> ccp. ccp does not know about the TSM anymore.
+> 
+> The module calls what ccp exports: sev_do_cmd(), snp_alloc_firmware_page(),
+> snp_free_firmware_page() and sev_get_device() which is exported now.
+> SEV-TIO commands start with the length of the command buffer, ccp uses it
+> so it does not have to know the structure of every command.
+> 
+> sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
+> KVM calls them as before. The module also tries to create the TSM device
+> when it is loaded, and destroys it when it is unloaded. The state of the
+> host TSM is the driver data of the TSM device, the module finds it there,
+> it does not keep it in a global.
 
-1/3 adds a shared SP800-56A rev3 5.6.2.3.2 range check,
-    crypto_dh_pubkey_in_range(), in crypto/dh_helper.c, instead of
-    QAT and HPRE each carrying a byte-for-byte identical private
-    copy.
+The module init/exit functions seem really weird, can this exist
+independently of KVM or not? If we have to wait for kvm then kvm
+should be the only one to init. If we don't then kvm shouldn't be
+involved..
 
-2/3 is the QAT missing-DH-validation fix (previously posted alone as
-    v1-v3), now calling the shared helper from 1/3 instead of its own
-    copy of the comparison.
+I think this series is a decent step forward toward establishing some
+modularity here.
 
-3/3 is the HPRE missing-DH/ECDH-validation fix (previously posted
-    alone as v1-v4), with its DH half now calling the shared helper
-    from 1/3 the same way; the ECDH half (ecc_is_pubkey_valid_partial())
-    is unchanged.
-
-v8: resending with no changes, to match version numbers with patch
-3/3's commit wording change, in order for Sashiko to review.
-
-v7: each patch's own notes list what changed.
-
-v6: each patch's own notes list what changed, all found by Sashiko's
-automated review.
-
-v5: resent with a consistent version number across all three patches,
-per Giovanni's request.
-
-Ryan Prinz (3):
-  crypto: dh - add shared DH public key range check
-  crypto: qat - fix missing DH public key validation
-  crypto: hisilicon/hpre - fix missing DH/ECDH public key validation
-
- crypto/dh_helper.c                                  | 62 ++++++++++++
- drivers/crypto/hisilicon/hpre/hpre_crypto.c         | 110 ++++++++++++++++=
-+++
- drivers/crypto/intel/qat/qat_common/qat_asym_algs.c | 8 ++
- include/crypto/dh.h                                 | 15 +++
- 4 files changed, 195 insertions(+)
-
+Jason
