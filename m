@@ -1,109 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796989268;
-	b=GgPvj11+Lv4kmihWBORAPV1HiHKm6ujNybH6bzP+oB8iwmE81j1Na/fGdOcFXPbJQRxN
-	 5jXR9f5kQH8U4CaKpzO9D0zAslhv7jECZXcW0SsfTmMDlFZhHED68/D5eu8qxZxvMiUOJ
-	 k49T0Q/IVvm5pFF/TL+ymx3ELkPBE/ahSc8zSsBTIP3twOIZODfS0uL8GSnZ+fnnVFqUH
-	 6bavKoMQDKbp4TaH3a4uw2xiF77jKEXNN5SNTkR1ynDvbnsNtDAz95sRLflv9OX694RgB
-	 cTY3iXECGN3D8WqlYAFvSYPz6n0sla4psEdLhl4mvm1tbmf2kyu2wfpcbS4S0wAtvgQ==
+	t=1796990909;
+	b=DltgHqvsnyVaRZXsABtU6i5RDwGZ0p0PYz6dNbnl6QTu7fNivRK4lxM9oYsYD+kW0aDW
+	 5e3pg/7kErkQvIA9hJdlzo79/JBrBG0OSrKxhKWg+jqqMQcJv2ZTyCeBu8TodgdZD7ogq
+	 xPL3MQzbV6m5/2y8VfAWRc2pSrgMg75r3XANnwYOlumPAOF1W2WY9XOTa3XCKV3pgSnni
+	 eneJs6FxR6S30h8I4T0KPvs3O/5GBgMRMHvTOuQRgdUqFrsBt8+py1qi4j0eQd8y9cFYF
+	 cjPxbZSqqhdnyNfk5mQZuSmRlfQNKnQouaztICBGwNnVf10DPae42hHpnvuG/9sL3Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796989268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990909;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tImmFBGuznighNMMOFecDbytSYoWnxdFvMVc394rNQg=;
-	b=T4CKb+J5DxRbQ9Fmy/abeSDm35jhJuOsJinaiwAgURI1+r15NI//rAghehg2OFhRQ6aL
-	 RweEB0N9a0UqiLWffY8rGGjPPo1SlSIUwsxDgLqQv7s9ennLrDloGrY1Vd+f+d0XLg5v9
-	 BurhLYGcdbeUvrY9kk3KuXkIv1z8o6J5XslF0BkGbnhDhyytvbFqt75iFn+I1X7XWZHN8
-	 WMscq62ZVzj0Z/QNw3pV8XwodA+PY+FP5zs/LNccwSaqdsjfwCXbqEvTkFVz+fhsUHAoX
-	 uoRoGMq4hSwhoWu9Gaa7py9la/IKyk6pzvKStPD/iZY2sju0GxpYQNRM3duq0Wm3HZg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S6zFdwRGktm8Ye0M/aY7bB1OEMiVCGCSRHudXFXfOdw=;
+	b=E6MI1cTmtRMYZSi+vqPFDZWgTd3mrI5mfzSrYYiww0aFWF7D1R2pqgcgL4A6tUvv94fF
+	 MapW/36DVBLaC+U9dv1osQYCG3ToVMkPL+VQzJQ25dp9U41Aj4yDPTpCs9VdOiHdYPnmF
+	 RtSQWkJFM5p4cYhh77EHxkmjtijcPCQuOMPx3XD6WmQ9ubeCRS0K4ZyQhqf7d6829B2sj
+	 lDLsX/GLsNAUTQP/CtBmmrOsW0CagDNuV46N+5cqRJhnCFypn3M0CEM81BdzOifVg2j4g
+	 1lBpyJwRndOkhGXWHPRsZ5MGd8A8lcH9NSs/0AXcL7slCeF2BF8u8PlXx8S1PFIaZFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qob2gfKK;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uWe3yTcA;
+	arc=none smtp.remote-ip=74.125.224.129
+Received: from mail-yx2-f1.google.com (mail-yx2-f1.google.com [74.125.224.129])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E060606A31D
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 11:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E060606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93A22606A325
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 12:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93A22606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qob2gfKK
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc2275e4a0so6665425e9.2
-        for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 03:41:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uWe3yTcA
+Received: by mail-yx2-f1.google.com with SMTP id 00721157ae682-8b70fa0f163so2033117b3.0
+        for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 04:08:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796989266; x=1797594066; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tImmFBGuznighNMMOFecDbytSYoWnxdFvMVc394rNQg=;
-        b=Qob2gfKKMdMXb6B8lu0fgFA2PLkGeI/y/xC7gYlO4G7I7wUqzDLiXsMy4J+c33CVPo
-         6M3kDGX/5Dl2Z5SzTjA7MOlkwlBxQ2koM31WkzNuHfseVUrmw4hK+NgDLEcbZFvefr2o
-         Xnqz+oo9PCf6dNRwsjtPGP0ozzpsRNvh7/O7ChAyElBI+Rsl0MaTuA0D8JB604t29ZfJ
-         mjUYDC9NuiZO7JsrpWhY0xZhBzQ0gXGUOw6035wUp64LwBdAKry0jUjw7xdCDZ0X/a0h
-         NeDx3K4VYy8plG6HY6L3SdER+PTYbYaQV7xV3cIjKGKcNQ5nV1947Hhp2RcsLjlETfr7
-         8yiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796989266; x=1797594066;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796990908; x=1797595708; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tImmFBGuznighNMMOFecDbytSYoWnxdFvMVc394rNQg=;
-        b=pVG2qqk+vXcTgdFg1+Aarxnmiryz8eVwi8z/KpQR13b4UPK1jpqRXkwuMgjAEa35G1
-         pq2yshOhqVTEAVEFGWqACjsNk77rEjo+GpxdC1qP6iL7SnRPpkMn4+ixiN14mdge0zwy
-         bGuq9D0/dRWVNAQAda4wfrHMydjpOutwNL3DMxjd+kVyqPnn9UN3/b3wr1o6vnFFYY4C
-         pER3R2pZsNY0aTlqDCZ3JyjEBFvoBX8rID1nxJ6dZDdALj2IZ/ceqbGjf2yw+AJUlfAc
-         tD2dudqFAoH9QD/2WD014Ji5E0N5KVesuIfI9m/1CORAOdIKEzw+y3r8C94NcWNbSlZ3
-         YkHA==
-X-Forwarded-Encrypted: i=1; AL+hErEgTqJq7BTH4bzoWu12oA5SKxOUSob/hf3hSIhWUbreZgjQXFBouRHs9zFhVk5/p8Gqu6+Dg8xa61Nb0Yk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8IF3EuRqWSa5cbOrbBkdV2AXnyAlM4U19G9MrhFnTsz56H1xqM
-	R8tr8sB0Rt6SYiN6adbGvUN/aayZ7jRB0TXC6aseGGgCzR2t+ti1C/FU
-X-Gm-Gg: AZFdTZcApceNtmZkbP/vI2une7JBw6drxoYG7vR/ZtuKTFS35U7K8oNo4kxuoCuFn+4
-	XZETxfW8yg0gIe7POx3ijEDtd9w26H6vgTlZ3n2iZbSsJqeim9R/De72R671nxn7w//7U+G1Old
-	Ep8jKQvZFNb0meUh0VntUgNxStFA74RaxlgiQLdWaAxSv73vm+Cp8/TrpdF4QBucLmhqp2efEpk
-	qUhyjVSrRGD13COaSbzpSO3+K5ao5lYuv8TbSbTC9EBkqgixhp7LB1u8c6Fe32d3iaSz2IQ95f1
-	jdKUtk9afJ8s6P6jQQJgibPmRhLr1Gp27ItTJ1nC9mHOrYmWPa+sU0pRf83LTfQ+MlOFVFyDhfH
-	jaMApdyMNtsIj56JyMp3rtqzwEqu18Aw4VS6tCDt0kc784uE96SlNKEBAuUIicMBfQ7Ic83Yb7p
-	azr+mnThP6+3CgR6IZdLMQyH1d6Ebui0dfNIAfFqjseab+gDa1hOCk62pZyC3RmmcgQ13eYF/fK
-	Po1YFaT+N9JkuUIIlUKZJNUbBFCbhRa99ZRDo0656Q/2+oYlKtCyKwq5m5OfX1SjoWqZIMToULw
-	WCAvyYjmRJ6lBBwqBdsIERVj0tKwXte109NY80X7Vmg/pLFDvBadR2Tf+qVmIqW5RA==
-X-Received: by 2002:a05:600d:15:b0:4bb:d8f0:20a4 with SMTP id 5b1f17b1804b1-4bc27a30da0mr40548815e9.26.1796989266340;
-        Fri, 11 Dec 2026 03:41:06 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b1c383sm35119875e9.3.2026.12.11.03.41.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:41:05 -0800 (PST)
-Date: Fri, 11 Dec 2026 11:41:04 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Ard Biesheuvel" <ardb@kernel.org>
-Cc: "Eric Biggers" <ebiggers@kernel.org>, "Saurabh Singh Sengar"
- <ssengar@linux.microsoft.com>, "Jason A . Donenfeld" <Jason@zx2c4.com>,
- linux-crypto@vger.kernel.org, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen"
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H . Peter Anvin"
- <hpa@zytor.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Petr Pavlu"
- <petr.pavlu@suse.com>, "Daniel Gomez" <da.gomez@kernel.org>, "Sami
- Tolvanen" <samitolvanen@google.com>, "Aaron Tomlin" <atomlin@atomlin.com>,
- linux-modules@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>,
- "Mark Rutland" <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
- ssengar@microsoft.com, srivatsa@csail.mit.edu, jloeser@linux.microsoft.com
-Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
- SMP bringup on x86
-Message-ID: <20261211114104.5941e346@pumpkin>
-In-Reply-To: <8010a7e2-4ae4-41bb-9c20-637187a482b6@app.fastmail.com>
-References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
-	<20261210183100.GA1623288@google.com>
-	<axrzOgmhllba6ahx@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
-	<9e2aa4dc-0bfd-4491-94e9-45b8823352a6@app.fastmail.com>
-	<20261210192427.GC1623288@google.com>
-	<8010a7e2-4ae4-41bb-9c20-637187a482b6@app.fastmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=S6zFdwRGktm8Ye0M/aY7bB1OEMiVCGCSRHudXFXfOdw=;
+        b=uWe3yTcAdE10AVxPRTPish+M6uND8waLHavc0UA0ClUf+c++lrawg9rQHpPcLgwwLv
+         fiPt01BrsJAljdBo8LggmMWGtUsOwUQsWOM9QIy68R5drYoTeOGBYOZ44LLJFz+vlfjx
+         ejZfAwvr4BqTYFdFs9Y8yamGuU0GYlw4TyqOvUw7ffC+NoX3wxQDupOH3jxnJ2Slk5gG
+         4NVhVp5TW+IF9xBGN2m7XFZNkKbmkklfl+k9M+jH1w1iAoXFimpnqVc/HrurcY0uwUxB
+         b4do5qn5TbZh8YH2QHpUYy6tIxHulAcz+xwYC1IU4+P87bdE4e5o8i0i7+faVfo0VHIY
+         UToA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796990908; x=1797595708;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S6zFdwRGktm8Ye0M/aY7bB1OEMiVCGCSRHudXFXfOdw=;
+        b=pRnqtu3wGbBtHkFcI7xdggYdRVJYeFBmpI1s68IO77tsXvZ9IpNrGCcsSVQSlOC5jz
+         51I20qVGlu9Kk09DwuXDkZSMHYLMd3DSKd7tLECERjA4vX7+vzi7fLG4xdhXzb4mPdfp
+         n717pk6Sb5+xWnoMvtwukiVHToheoLXt/LP7VoKxS1DhVts5+O3UfTpT2HnTdsMqd6cd
+         6WrWC5Johvug+BoqRO5Ng0NtEk6VGnMr2AJkWjUIeAvTlVMZcasGYickTZsmxLdBkNYb
+         7Cl8UH/FHrEtbZ98LEN8vm/6elMR6HVYrT/b3Zzv71ksdhVywvvvLBqOTwcc67rY5xBk
+         8WUA==
+X-Forwarded-Encrypted: i=1; AL+hErHPYKsL0OXgt1G+A+77wKUhaHuI/ayRQQs+7fO9t0GhaEdnPwqgCLr/7AGgmuhodJklkSGla5yCqDAS3Ps=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUn0BpMqKxNvm5EZiBrSNsWOedWWIHDpfQKNPLOQ85IgdW/Iql
+	f0L1gQjCqZDNcPO5n1bzhedQ+Q/Am5zyTOCNrJNSn5+tODH6dqNmQtkr
+X-Gm-Gg: AZFdTZcPdUSKZ+cT0z7p78odqMcsEaUNyqySh9OPoSY6RuPP9QQpI04c3Yx5kuFFb/R
+	y6ZFqHs69ShNY6rG57yN9BAcUBaKuWg5mFfTfvMaD+LGL/W/Yh2zcfcalLKr4cKPoZVwtFj5keK
+	bDuiUL67+MsJCCTLTaFEP3T1McJVKameA39fvMsz7fcPHhAFGAzWKBbvIAR+eioCBlEKSQgV7gn
+	7/PRES4if+XPn1AkJiY/QBDMeiTJY8uT2hZA3rkU8dMi5FTihtj90+nvimNKub0wmp1h/fdjpVT
+	Qt4npVHmlZOKRzt8Etr/e8Z2VLOI8S+m+CsVy8NKnPHGaiLkl7farIilJvosJmm9MF8UGnbFbKr
+	tKhsCtmObaD80vbPvIckPkGFU9ZZrb5q6vKrkDYHTvgB9bj23CRPRqA3Y91ur5kI3TVXG0qR+mr
+	DCLEEFPZpGyz1ce10zvuAqHlILaLPWKxs5CRVhlDKfMHmAXOBuFMYvuutF3aL0HM+JZxNj2ECo7
+	aHWxffJOe9NhkB6WoyXHVV1CQ0u7lYkRMZGGLMYrJv7VXWkRBcbqU3LyI937cC5JTTjhvl/Bnh2
+	3By2wti28KNIyWwKttJw1Q3MS9dmXd8is0yB9y8qHlqkKy/vtCe6PEYoiw==
+X-Received: by 2002:a05:690c:6608:b0:8b4:ef8d:88a9 with SMTP id 00721157ae682-8b75e9ab039mr10862437b3.12.1796990908500;
+        Fri, 11 Dec 2026 04:08:28 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebffd57sm9270707b3.38.2026.12.11.04.08.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 04:08:27 -0800 (PST)
+Message-ID: <9c3f0b58-1c9d-48b4-8aca-59b80dad5196@gmail.com>
+Date: Fri, 11 Dec 2026 07:08:26 -0500
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -113,25 +92,63 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC net-next 4/4] handshake: perform TLS 1.3 KeyUpdate
+To: Hannes Reinecke <hare@suse.de>, Sabrina Dubroca <sd@queasysnail.net>,
+ John Fastabend <john.fastabend@gmail.com>, Jakub Kicinski <kuba@kernel.org>,
+ Chuck Lever <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+ Donald Hunter <donald.hunter@gmail.com>,
+ =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+ Hannes Reinecke <hare@kernel.org>,
+ =?UTF-8?Q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+ Eric Biggers <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>,
+ Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>,
+ Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
+ kernel-tls-handshake@lists.linux.dev, linux-nvme@lists.infradead.org,
+ drbd-dev@lists.linbit.com, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>
+References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
+ <20261210-keyupdate-handshake-rfc-v1-4-42c927f5b26c@gmail.com>
+ <3b5f0d99-a4f9-4e1d-9ee9-a63ba7f19b66@suse.de>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <3b5f0d99-a4f9-4e1d-9ee9-a63ba7f19b66@suse.de>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Thu, 10 Dec 2026 21:59:06 +0100
-"Ard Biesheuvel" <ardb@kernel.org> wrote:
 
-> Yeah that goes a bit beyond what I was anticipating.
-> 
-> I do wonder if the codegen really suffers that much from simply using
-> more complex cpu_feature() expressions, especially when they are all
-> ANDed together. _static_cpu_has() resolves to a NOP for the 'yes' case,
-> and a JMP for the 'no' case, and so there would just be a sequence of
-> NOPs rather than a single one.
 
-Could the cpu_feature() logic manage to support a logical AND of multiple
-feature flags provided they are in the same flag word?
-Seems like an exercise on getting the pre-processor to turn a list of
-bit numbers into a bitmask?
-(Which I did for the nolibc printf code.)
+On 12/11/26 06:39, Hannes Reinecke wrote:
+>> +    buf[0] = TLS_HANDSHAKE_KEYUPDATE;
+>> +    buf[1] = 0;
+>> +    buf[2] = 0;
+>> +    buf[3] = 1;
+>> +    buf[4] = request;
+> memzero()?
 
-David
- 
+All 5 bytes of the message are written here, and only these 5 bytes
+are sent (the function returns HS_KU_MSG_SIZE). So no byte of the
+buffer goes out uninitialized.
+
+>> +    u8 next[HS_KU_MAX_SECRET];
+>> +    int rc;
+>> +
+> memzero(next) before use?
+
+The first HKDF call writes next[] before it is read, and the
+function wipes it with memzero_explicit() before it returns. If the
+first call fails, next[] is not read at all. I will add "= {}" in the
+next version.
+
+About max-len 48 on 3/4: the netlink policy is static, so it can only
+give the upper bound (SHA-384). But you are right that the length
+should follow the cipher: handshake_keyupdate_attach() accepts 32 or
+48 bytes for any cipher today. v2 will check the length against the
+negotiated cipher (48 only for AES-256-GCM, 32 for the others).
+
+Thanks for the review.
+
+Martin
