@@ -1,57 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008044;
-	b=3pUBJARI+P73xAvPdhfEyBROhWxqsjtxsWaKFRsLhfPLuM4q+5fwZgIAlni4BtrCkm1O
-	 rXWClh2Po7hCUC/UzBZNJqWoP85OaAp0+SW3f7q7CuzPILIb1kEkHPVARru+Og4EhMNkn
-	 hG5MO3wLF0mungMZXTmY+gC75lFJQkpfxcLgrkBXYhKF5pk28Jkoci/2iwxCKulGk+/Ih
-	 dcCwavWVpr/f/DRpqRG+ddYt3AIHOlPfm2f9Qgf1huVZDlQWm6gt8dEFQfdxqY6NTv+FS
-	 lHlfrl83oF5lknnFRmpvl5nxaPZaZfaVylDCibVBCo0n6ZZIBmUCgaRFv3TXhrlQNLg==
+	t=1797009331;
+	b=L2l50kAFKPlPAUUfY1iGqim4XXlZKAjJWq/81z00dauCE6SAWOvXPjtLsh03owEsr88J
+	 DTBWlf4+gD2SiuIUEhhX/nlkRJjiQu0A12OA/pXTY9o2bd5P4YniXa1hATALVvUWmGoSf
+	 mEpVdVxFII9PJuskaR5pF5hCKL0Bqwue5+XRzrgSG9XcSopFPX2lvHGXPj0v5OWFoZpgY
+	 pXaL0Mo3jroKrO3pB98mSZVP1pvoVSZOGmIKAWgNMaP+usU8VHXL5WrKX8PD4Hx9uWOi+
+	 rvzJID9QFuVDD4d8Mu2el6oqtfy1wJCS4uh6dK9NCFERbOpIfspdV1qVDlE1hJ0cAJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008044;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Y8rD/CHnb94aDl/OO/FWuKM9dSLNC8yfJ3KnIs37+0g=;
-	b=ForrJHbxpEA21UEvaCXiBt+N9lEWExy8OKO1fVvLGocloD5DkVUy9m/1EZ1ZQcDeEevJ
-	 HfAqueHNitlUjRQpsKkznJ1qsuN62pcJGK8Y2F5Q5X6/RNhDQb2B1NNmPYbinIjlXfS2r
-	 +FXvB1HDyYZWE4Ow7mclcY1VXPy9XRozZRxweIworaNkEfSle2LOn5S45rT19O21aooe1
-	 xpxTt6C2rObJPHmwJqSDRzGs5tYHpshOLkfazeeB1feMOPhS/cpidW0ucIt5GgaUZaWI7
-	 eU0TN2Mx+SjVG9ZrVN8kBqUQkIx+5xxnbjadWTlMmiTKxU3Le1ycUD65VEtPrBcDp5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009331;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	b=xFmop/ilu+TBordKjktUUy3hNdfD+cRWvJ74L480rokUlyS/6Mb6emxG06KusO/nlT36
+	 b9fs8liNEQVUEh0yO5KGNJaHFUbktvPdtNMq4HNvnlqPa4LAKwLIUp9UXTR3iHJ0chuV9
+	 +9B+F7kGv8NPQH0zsrRdnzBfdm0A7dbIhErHi36aGhSQQtSnMkcmoWTTtSuNdi24kjD9p
+	 YF3QeCsxVneKUapmzaBpNW1rLzvq3kbsNFPiUGJHOBdh+3EjygC8MhMDU3TunJUdmQR9y
+	 oEyLhlJD5qkVKeL9H1oiCqVU2moimAyH1yXkOkAjUKDEPSMUDwUgnLTI/s6pfbSUZpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKi8Scec;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D36606A31A
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 16:54:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D33D1606A31D;
+	Fri, 11 Dec 2026 17:15:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKi8Scec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74C71F01562;
-	Fri, 11 Dec 2026 16:54:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B961F01568;
+	Fri, 11 Dec 2026 17:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008044;
-	bh=Y8rD/CHnb94aDl/OO/FWuKM9dSLNC8yfJ3KnIs37+0g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BKi8ScecEklrndRDmpvVM0l9F8ML4ZIflmOC4IzUIKCrdifS8gATMB3Dl013vVZm5
-	 njqWJoH8IwckC/1O0M7w9tDhCupHxtsrosrj/xwFIKexMgnt0qCVhr9zttcpQtJyMD
-	 Jeg8CbYkNpeSAv/Tt2auJLQ/vcpGjgLTkRDxQjUlWpq/krBKBY/Daex5ib742r5rZS
-	 Q99tR3oDOz8gjxMzg8+M+vsJdwNhBYBITMvYv+g9Ew8QbZ1YVvnRDnI4Yr9V6pXsPi
-	 VCZi6vJQLNbk7+UUIgLV0ymktMIvmcnhVtXTrlAgrwaydTf1PLaZ5v7aGMpWfJ0V8u
-	 8ZlfGBgqZD8nA==
-Message-ID: <sashiko-outbox-264016@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: af_alg - initialize first_rsgl table in
- af_alg_alloc_areq()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Zizhen Liu" <pointerliu@126.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S . Miller" <davem@davemloft.net>
-Cc: "Stephan Mueller" <smueller@chronox.de>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261211164611.186502-1-pointerliu@126.com>
-References: <20261211164611.186502-1-pointerliu@126.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797009331;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	h=From:To:Cc:Subject:Date;
+	b=cIv8IeK7hmmHGnEFe0sRlLwqJDU7RsvK7+VAlSQXqqzqh+yXWSNBCWeRXCjW6Hvix
+	 05tBbDZrLvtLHMGUEuOxANOsFEwPSvkfPMvbKdcQCACK2DIZeEJ2VxU9mWbprUFoX+
+	 U/J2LDnE2AQjfLOC1St4PPIDpM1GcPdvEhyXfior/BwPqK29TFLnx507FLEQZhZg3w
+	 LSRth27kUDqRk27J4HijI/kENXjoC2huto6vXai+BOIbSkOMfWGeYncLJYVBuYjnYy
+	 DaD0n1zu/CNNddqw5Nh/m4HSujA5XB60zXa1AnGGXLHYHs5MJx2l/oKCz8s1/KFzhG
+	 iLBPcWhGZJNqQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Brijesh Singh <brijesh.singh@amd.com>,
+	Bulent Abali <abali@us.ibm.com>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Dan Streetman <ddstreet@ieee.org>,
+	Dhananjay Phadke <dphadke@linux.microsoft.com>,
+	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
+	Gary R Hook <gary.hook@amd.com>,
+	Haren Myneni <haren@us.ibm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Joel Stanley <joel@jms.id.au>,
+	Johnny Huang <johnny_huang@aspeedtech.com>,
+	Kim Phillips <kim.phillips@freescale.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Neal Liu <neal_liu@aspeedtech.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Paul Louvel <paul.louvel@bootlin.com>,
+	Robert Jennings <rcj@linux.vnet.ibm.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Seth Jennings <sjenning@linux.vnet.ibm.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Thara Gopinath <thara.gopinath@linaro.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
+Subject: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path issues (batch 2)
+Date: Fri, 11 Dec 2026 17:14:07 +0000
+Message-ID: <20261211171522.144882-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,44 +96,84 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 16:54:03 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: inaccurate qat_alg_skcipher_blk_encrypt() example in
-  commit message
---
+These issues were reported by Sashiko.
 
-commit a0dfd77493361a0a71bffe5ba05dacbbd745e090
-Author: Zizhen Liu <pointerliu@126.com>
+This second crypto batch fixes twelve DMA-mapping, bounds-checking,
+buffer-lifetime, and error-unwind bugs across crypto drivers.
 
-crypto: af_alg - initialize first_rsgl table in af_alg_alloc_areq()
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Horia Geantă" <horia.geanta@nxp.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ashish Kalra <ashish.kalra@amd.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Brijesh Singh <brijesh.singh@amd.com>
+Cc: Bulent Abali <abali@us.ibm.com>
+Cc: Changwei Zou <changwei.zou@canonical.com>
+Cc: Dan Streetman <ddstreet@ieee.org>
+Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
+Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
+Cc: Gary R Hook <gary.hook@amd.com>
+Cc: Haren Myneni <haren@us.ibm.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Johnny Huang <johnny_huang@aspeedtech.com>
+Cc: Kim Phillips <kim.phillips@freescale.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-aspeed@lists.ozlabs.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Neal Liu <neal_liu@aspeedtech.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
+Cc: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
+Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Tan Siewert <tan.siewert@9elements.com>
+Cc: Thara Gopinath <thara.gopinath@linaro.org>
+Cc: Thomas Huth <thuth@redhat.com>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>
+Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
 
-This commit initializes areq->first_rsgl.sgl.sgl as a 1-entry scatterlist
-with sg_init_table() in af_alg_alloc_areq() so that it has an SG_END
-terminator when af_alg_get_rsgl() is called with maxsize =3D=3D 0.
+Lee Jones (12):
+  crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+  crypto: aspeed - Use software fallback when cryptlen exceeds DMA
+    buffer size
+  crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
+    path
+  crypto: nx - Account for hdrsize when sizing compress() bounce output
+  crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
+    check
+  crypto: ccp - Validate firmware-returned blob lengths before
+    copy_to_user()
+  crypto: talitos - Include eptr upper bits in
+    unmap_single_talitos_ptr()
+  crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
+  crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
+  crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
+  crypto: talitos - Check dma_map_sg() return values in
+    common_nonsnoop()
+  crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
 
-> Any driver that counts or maps req->dst via
-> sg_nents() without an early cryptlen =3D=3D 0 return (such as QAT
-> qat_alg_skcipher_blk_encrypt() or Nitrox nitrox_aes_encrypt() on kernels
-> prior to commit 7524070f26d8 ("crypto: af_alg - Drop support for off-CPU
-> cryptography"), or a cbc(paes) provider) walks past the 17-entry
-> first_rsgl.sgl.sgl array into trailing struct af_alg_async_req fields.
+ drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
+ drivers/crypto/caam/caampkc.c              |   5 +
+ drivers/crypto/ccp/sev-dev.c               |  30 +++++-
+ drivers/crypto/nx/nx-842.c                 |   5 +-
+ drivers/crypto/qce/aead.c                  |   2 +-
+ drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
+ 6 files changed, 124 insertions(+), 22 deletions(-)
 
-[Severity: Low]
-Is qat_alg_skcipher_blk_encrypt() an accurate example here?
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-qat_alg_skcipher_blk_encrypt() calls qat_alg_skcipher_encrypt(), which
-returns 0 early when req->cryptlen =3D=3D 0 before calling qat_bl_sgl_to_bu=
-fl()
-since commit a3af11399aa2 ("crypto: qat - do not offload zero length
-requests").
-
-Within QAT, qat_alg_aead_dec() is the path that actually reaches
-qat_bl_sgl_to_bufl() and sg_nents() on an empty dst scatterlist when
-decrypting a tag-only AEAD input, so citing qat_alg_aead_dec() instead (or
-dropping the QAT skcipher example) would match the driver code.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211164611.1865=
-02-1-pointerliu@126.com?part=3D1
