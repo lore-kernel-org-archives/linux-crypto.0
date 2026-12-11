@@ -1,55 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974686;
-	b=k/TSGM5LFaS5Gy6scIHUqiV1dPLXW9dDzWWXoXQmSvTytI6LPlKRbQJzX8kiLie0Aey5
-	 53KR4JF5GZJjhqGhMyWTaTZwn2UJIrxmtrME1wivUv/xymaSJ1LAnsxEctNiQ4TT9Tul6
-	 EZaLyIB7uVlPgIPFgkdOO2ApvsKiBXr+H0jj6AXwM/rYROea194FzdEHLb4sL+mWYa9R7
-	 WLSV6Ww/6gtuBbR0y6vzCjOWY6WyMJWS9nCDLPhkhFUi+u3s4cUso3BJDIF5VDLj0SspR
-	 r9aoVQSc0P5AvBMgHYOsTInvMuBVK1Yn7TkzhQtkXm0WooBaiNyPhH2R4gOwXhggigQ==
+	t=1796977078;
+	b=UBzOEFIOc319UHUl4PiNjHkOvK4NVbwNofRJKzIxZ1CTsD39aabdgmmbQHE0dfRFHWWn
+	 vry/t+KBltjsLRhJdbLnpChr93tivymWcfXETYdjklB/hM1DHlzEsPP2YfkLopzrJh2ts
+	 1k7nO5wc3evdmwdqHl9ahsDo2KBt70gCd7klVopwT5kDrMwkMua8sOaSJIwo9YJSuGznb
+	 BLD/V5Fkv5zPbgzZdDcyaWGDisSgfMGSlKHnybom+E9wrALF4NMEPf5PmyWeDssRquG5k
+	 YlBFz2SG4NpO3SBXLjITOfP/Aw2AlkkdxVtDkLZongZr0kqRjCNgiuIa1MinMwneuDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974686;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kWGLc47vYut7FuyStFDLOXBSLG5hZ7HPHg4o7eCPPbs=;
-	b=XtDLmLENeOsBlqmwwY2w6eXS0tSGbgfneA3R3ZgUjzX0nPamWkGk845w0negMJbi8Dm+
-	 jjP4WIFl07IGWDUDFRccFQ4qsejUwFYQJA6t/yqlZ3YdJ94TkFcW2Pjh77peOYChrry98
-	 el3QY23MH5xQmEc301zWeka+QXTgripAPOYS3Q8ACajhsbsk/KDkvT6dt7CWpGkv2ahyK
-	 xEdXPxgZPAUXzkbRI+7Ev7m3mQOQyW6s2VcEEbRGyHiygAXs94d6VbPYw/NZrXyi7HRVC
-	 sWrIDbOJl3wHIO0REIV1D8ITsKIFZ3PVwQwYrKgMp4yqAXYWlLeuwqRmgTw/aHDgqQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796977078;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NkDHvt+wDVg9TPrY5g/6DQguVLzJ9Kc/Z53P+BlKSsg=;
+	b=SCU9T3u3ZV1/508Z/bcS9JAtkzv/5wOyv+JaTKCO/WK38/gkfptigp5RkI7Rin5wxJK/
+	 nmWq8LUfg76265yrPdWPey74AvNJ5pDyddGfQCx7JGAX8vgffu5HmNUYBeeHUb1p5/KIG
+	 U6jdFV7eRxpzXnaOBFQvXclQBbTp5sq6UbP6bmmMrcwZd0+ogDmUkMhp9Vdv8mN9YvSEN
+	 lScQ51LUqljJLF+OIhB6Ap5oTkv7ym6CjTayNTmTdeVd8KnfvQJ29VM3rPxyrIjzzCtxi
+	 E6RsregYXcC7lZm5haz5HT0ENhRaMmKn2y7X8UNmeJD06H8lvkVDgM2UTr9A1UKNqDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66B56606A31D;
-	Fri, 11 Dec 2026 07:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B56606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PteR0dMh;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bILSYGMs;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFCE606A31D
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 08:17:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FFCE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PteR0dMh;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bILSYGMs
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BB4uZhn2975771
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 08:17:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NkDHvt+wDVg9TPrY5g/6DQguVLzJ9Kc/Z53P+BlKSsg=; b=PteR0dMh2Or3QoKk
+	qG3sXefk08uBCVuOeTGj2gX2TpiPSvC/TzUpc4d0UYxyCC2mpAT03RTgH3SYMcMs
+	HANyUrqraAxBii7NmblvAw+sJCrMn/Bsxhzz1bkMoKNKz0Zy5QTSSmO2G7S7as0k
+	GYSX3f2SiyErTFPs8uT17ioO+NnDGVkOEmUkicive6IRC1dIALDQf7uz904WH+Vb
+	jFVTO5wAgbmbJo66rDh0YCu7M7GZ3laHgO4owUJymsEpLN4YWgMe3mL9bdNkgfbS
+	aB6jisdNOyAYQOBZlmSoP3vg5CliZL0Gs4jV3gef1jTG2jtSy/YqD8eqqt2wmt7G
+	Ng+0Kg==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg2hdadce-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 08:17:56 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b930598cf0so1426141b3a.1
+        for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 00:17:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kWGLc47vYu
-	t7FuyStFDLOXBSLG5hZ7HPHg4o7eCPPbs=; b=cz/nJ+wpZmmmhEu8zGVBUJ4VjQ
-	gedG5rFsm6hUFgJZmVoB13+SQv3SNmgomuI4aysRhkExeZhCkQNdq4sN7LVRzaHs
-	JmL+AZgcZ19CAtC9YGUnKJCd7301kPIsBbrP0xM4wZ1qpFPn5pAKerZP99bgELxk
-	FQV4ZadxhEgCPSip0=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkBWepA8qBtr4uQjAA--.25218S2;
-	Fri, 11 Dec 2026 15:37:48 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Tom Lendacky <thomas.lendacky@amd.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH v2] crypto: ccp - Reject MMIO resources that do not cover CCP registers
-Date: Fri, 11 Dec 2026 15:37:31 +0800
-Message-Id: <20261211073731.28593-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=oss.qualcomm.com; s=google; t=1796977075; x=1797581875; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NkDHvt+wDVg9TPrY5g/6DQguVLzJ9Kc/Z53P+BlKSsg=;
+        b=bILSYGMse+dDQjoJOfzG6OQMwZsel0Oo1F7b1XNznuGAb2BKN1cbXz07iH+/XhFsPO
+         0dqaqWL1fdWRz0vWJj7Ywr3Ct8OQ0hahbuehstNNgs/G0TYm1I1pFLnl6sL6mgoRsmMc
+         dqMCppAN4LuSKhSWaLJ1qasTEPItA0FUIYAhYLCZTSD5QRO1A3VIxUOhFPkKGqMiFOK4
+         Y+ZBEUvIIcVfmcCaA1hZcarEfpn/M8y5DPk2Xk+gR887K5f+Ame6u1bP1jC7xCdrUqKI
+         bmreP8NsplWVUSQEHUr/YXGnhEE4Hc+O/L4+9Uw9n7OgAbVJSDHDOy8lf5vaSLdEXCp/
+         vAsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796977075; x=1797581875;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NkDHvt+wDVg9TPrY5g/6DQguVLzJ9Kc/Z53P+BlKSsg=;
+        b=iqq2F1jUQUK3In26XAW5zN+FVXCYzNmzyGlydeiyXdHbRdtMPPMzdWfOUBXCij0Szi
+         wSy+UGs1rJRo+yn40/gyJG8pBSYY61T9kTf90j08cas96BSYl7rwFj6U1BzsRfry1Luk
+         arxpAaibEyA2s4V8DLTAr2LHbgfEuwBrpMnKmpQj/XKePXxChTFKoXQeo6kdVUKIzuej
+         cIDz4U5vJ0myL6i1OlPa0DBclSj6vS5LAfNQKRdfaXkouNhenCviGk+/AgX/ZIf60JeK
+         F8VlbJzhyMf07aRkzGbhCmJ+0Eb4+pWxQaSPSVNKuGmrRp+bpbb2B/nAoeWP6AD0erC3
+         q01A==
+X-Forwarded-Encrypted: i=1; AL+hErGsd4+rF5zP9P/cRDPIHJQs/tf0v7DMgutx7kLKJzM4u3xkNkdnWtojYBwLRSIKPLzi4vomjdop8ZJJtdg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv7qTOELVTVgdBeuLv15Nk++h3UIdO3rmTK6aWv8w87Z8aDoe+
+	/PvES4PQPtniguc9W57MYPiKTQs0hHrDht5DQ+kCs/qZXN9Xx6eYltv6h3spz8fId8FuV6nqHif
+	JwC6G/vlzD5yG4BCP+qkCr49FaWc8l94SEpIxhcCUCqVgCeUodxEcRYAfTiOGvj6bcWs=
+X-Gm-Gg: AZFdTZeuJYOQnPMiH8NtyLbbdrR9mab/NKlx1flLqTNgouo6i91Y4D9T7lwHYDrlHSx
+	SW+94G31WRQCV4WyrTotuAcan5EMcSA4iKVIgDGrMWp7ZshIlKSdM5gG+5PDuEvPDxPJSvV/DmD
+	QEozfYXW2UlBPwdMk8ejsuo8SrYxmmLTVcUcaYfewVnU5Ae3iz+GfDtgORPiLdgS5ViwOD+m+Pt
+	KmfrYsVgSWm+3Lb1sX/YbAl7il3f9+rINiwUwzk1S/doorKw7bJlFStSfaQyqsj5TwZFbTMB0dw
+	CiOSj1Xvb0q83gyceypLuiXdDjvgg9KjWHtPLxy8g2svkKGSLl6/VDWOlj2P0R0Et2pImyT8Oed
+	gPEMHyDrfnNq022HqTdHIjAa8BVo5ZHV3MnE77jbFV6iQxETWvMqvPrXuaA+iyL2+EVhnxxs7Xi
+	cmMH8rbbKIMuh25X4Ch8xI+LK+OJzjohK67mbKZRxnp0G/lBrdOYJ9BO83BWuQI6Ws6A==
+X-Received: by 2002:a05:6a00:1daa:b0:8e2:5976:3e47 with SMTP id d2e1a72fcca58-8e7c78c7daamr1933756b3a.11.1796977075453;
+        Fri, 11 Dec 2026 00:17:55 -0800 (PST)
+X-Received: by 2002:a05:6a00:1daa:b0:8e2:5976:3e47 with SMTP id d2e1a72fcca58-8e7c78c7daamr1933734b3a.11.1796977074978;
+        Fri, 11 Dec 2026 00:17:54 -0800 (PST)
+Received: from [10.79.116.36] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e87b551becsm556339b3a.48.2026.12.11.00.17.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 00:17:54 -0800 (PST)
+Message-ID: <0daae75a-d662-4d9d-8c04-9e16044b859c@oss.qualcomm.com>
+Date: Fri, 11 Dec 2026 13:47:49 +0530
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,177 +116,79 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkBWepA8qBtr4uQjAA--.25218S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxKry5Kr4DXrW5Kw13XF4UXFb_yoWxJr4DpF
-	WkAaySyry8Kr4DGws7Aw1Uua4rW3sa934SkrWUJ34av3Z3XFW8trW3CFW7CFnFyFykAry3
-	tFWYyFW7ua1kZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
-	73UjIFyTuYvjxUcmiiUUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUECWsavV9xSAAAsg
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dt-bindings: crypto: qcom-qce: document the Seca crypto
+ engine
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+        devicetree@vger.kernel.org
+References: <20261209-seca-qce-v1-1-54d51b39df7c@oss.qualcomm.com>
+Content-Language: en-US
+From: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
+In-Reply-To: <20261209-seca-qce-v1-1-54d51b39df7c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: pwjX2LIw9EunXNKDscEhFZgnJ2tYxmZP
+X-Authority-Analysis: v=2.4 cv=RYUFmFtv c=1 sm=1 tr=0 ts=6b1bb1b4 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=YieGK-6WMtHxuM8UpQkA:9 a=QEXdDO2ut3YA:10
+ a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-ORIG-GUID: pwjX2LIw9EunXNKDscEhFZgnJ2tYxmZP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDAzMiBTYWx0ZWRfX2hmvBx3t6Kp7
+ uoYHaz4N27DD5ERqosJoKayVXB0s6aohu2FqWOGKtrijbiliqPxrjxs8g9SHMoI8l8SCsdT33+U
+ X/3hcwFo7D8j/dkJZdtbKn4SUBLCq4RIk+k0gPIpMbka+aAQRE9LztqcrXcLqwH8tq4AG2dqYjf
+ NSPTKuaH3rLOC4meigOSTSK1N0rbKem4evAP6GOJbE3LWyePA2Fx/E+WnSyEDszkk0RmOOe5Gja
+ XAxFwuVzc31f4SoOBY+Z77tT3H9nMQx6BhAXYMgaolu/TGQHVVbqkNDkEY1w8kzwbLVrXvkAweh
+ PuE97zeJYLCy7cu5VqcP+PXfd8Jq27/YEzmJ7yL+h8cm3VxT6deC4TQ4fullHfhpVQ6GVCvYapN
+ tP0AYxxa8bmASekCAlwV2B++6mKM3HckMNkPGQ+pZNrJMh4Xit2tPWHpUVaNpWVlbsBIZohjV1Z
+ BKbJTq5aObrz2aJZfgA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDAzMiBTYWx0ZWRfX7zHC2b0iCJwi
+ B1iPXGAtReJzt2L1DRrHx2SH60h5gIhoEVjtzMU5xOixmlZb2DlRR6t0bu6GdwV5TLl5Xmgx6DL
+ WvDYA0OQ7weLT1ScVSi8gs1VymxgvbE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_02,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 malwarescore=0 bulkscore=0 clxscore=1011
+ impostorscore=0 adultscore=0 suspectscore=0 priorityscore=1501 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110032
 
-The devres conversion removed the MMIO length checks from both the PCI
-and platform probes. A mapping can succeed even when the resource does
-not cover all registers accessed by the driver. PCI CCPv3 starts its
-register window at offset 0x20000, so a short BAR can put even the
-initial queue mask read outside the mapping. The platform variant uses
-offset zero but still needs space for the queue registers.
+On 12/9/2026 10:15 PM, Bartosz Golaszewski wrote:
+> Document the crypto engine on the Qualcomm Seca platform.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/crypto/qcom-qce.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/crypto/qcom-qce.yaml b/Documentation/devicetree/bindings/crypto/qcom-qce.yaml
+> index 5a653757ee752b004d1c9778e512b74ece469f36..f0aa9612895a02c98da5bcac1faa97ca5aa389e7 100644
+> --- a/Documentation/devicetree/bindings/crypto/qcom-qce.yaml
+> +++ b/Documentation/devicetree/bindings/crypto/qcom-qce.yaml
+> @@ -54,6 +54,7 @@ properties:
+>                - qcom,qcs8300-qce
+>                - qcom,sa8775p-qce
+>                - qcom,sc7280-qce
+> +              - qcom,seca-qce
+>                - qcom,shikra-qce
+>                - qcom,sm6350-qce
+>                - qcom,sm8250-qce
+> 
+> ---
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+> change-id: 20261209-seca-qce-40fa9a482078
+> 
+> Best regards,
 
-Record the required register span in each CCP version descriptor,
-including the last queue or configuration register and its access width.
-Check the PCI BAR and the platform memory resource against the span at
-the version's register offset before mapping. Return -ENODEV when the
-resource is too short.
-
-Fixes: 970e8303cb8d ("crypto: ccp - Use devres interface to allocate PCI/iomap and cleanup")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
-Changes in v2:
-- Validate the platform MMIO resource before mapping it, using the same
-  version-specific register span as the PCI path (Sashiko review).
-- Update the subject and commit message to cover both probe paths.
-
-v1: https://lore.kernel.org/linux-crypto/20261211030519.22853-1-23159100078@stu.xidian.edu.cn/
-
- drivers/crypto/ccp/ccp-dev-v3.c  |  4 ++++
- drivers/crypto/ccp/ccp-dev-v5.c  |  3 +++
- drivers/crypto/ccp/sp-dev.h      |  1 +
- drivers/crypto/ccp/sp-pci.c      | 14 ++++++++++++++
- drivers/crypto/ccp/sp-platform.c | 14 +++++++++++++-
- 5 files changed, 35 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/crypto/ccp/ccp-dev-v3.c b/drivers/crypto/ccp/ccp-dev-v3.c
-index 60a133e23e5f5c0597ed8430caec6f760881351d..3fb8c067f33ecbd47e63833e4e3b0d05eb63e7c6 100644
---- a/drivers/crypto/ccp/ccp-dev-v3.c
-+++ b/drivers/crypto/ccp/ccp-dev-v3.c
-@@ -585,6 +585,8 @@ const struct ccp_vdata ccpv3_platform = {
- 	.setup = NULL,
- 	.perform = &ccp3_actions,
- 	.offset = 0,
-+	.io_regs_size = CMD_Q_CACHE_BASE +
-+			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
- 	.rsamax = CCP_RSA_MAX_WIDTH,
- };
- 
-@@ -593,5 +595,7 @@ const struct ccp_vdata ccpv3 = {
- 	.setup = NULL,
- 	.perform = &ccp3_actions,
- 	.offset = 0x20000,
-+	.io_regs_size = CMD_Q_CACHE_BASE +
-+			CMD_Q_CACHE_INC * (MAX_HW_QUEUES - 1) + sizeof(u32),
- 	.rsamax = CCP_RSA_MAX_WIDTH,
- };
-diff --git a/drivers/crypto/ccp/ccp-dev-v5.c b/drivers/crypto/ccp/ccp-dev-v5.c
-index dcd6aab51e4767fca9e36c80d26155303ec1b722..e155d3e5a093d7dfbeca2d476319620b37a5d11f 100644
---- a/drivers/crypto/ccp/ccp-dev-v5.c
-+++ b/drivers/crypto/ccp/ccp-dev-v5.c
-@@ -1115,6 +1115,8 @@ const struct ccp_vdata ccpv5a = {
- 	.setup = ccp5_config,
- 	.perform = &ccp5_actions,
- 	.offset = 0x0,
-+	.io_regs_size = CMD5_Q_STATUS_INCR * MAX_HW_QUEUES +
-+			CMD5_Q_AX_CACHE_BASE + sizeof(u32),
- 	.rsamax = CCP5_RSA_MAX_WIDTH,
- };
- 
-@@ -1124,5 +1126,6 @@ const struct ccp_vdata ccpv5b = {
- 	.setup = ccp5other_config,
- 	.perform = &ccp5_actions,
- 	.offset = 0x0,
-+	.io_regs_size = CMD5_CLK_GATE_CTL_OFFSET + sizeof(u32),
- 	.rsamax = CCP5_RSA_MAX_WIDTH,
- };
-diff --git a/drivers/crypto/ccp/sp-dev.h b/drivers/crypto/ccp/sp-dev.h
-index a83751cfd00603c609ce037d83bbad39d7e87387..4bf7d6281a43d6aaf3933445ac85011a454ac783 100644
---- a/drivers/crypto/ccp/sp-dev.h
-+++ b/drivers/crypto/ccp/sp-dev.h
-@@ -41,6 +41,7 @@ struct ccp_vdata {
- 	void (*setup)(struct ccp_device *);
- 	const struct ccp_actions *perform;
- 	const unsigned int offset;
-+	const unsigned int io_regs_size;
- 	const unsigned int rsamax;
- };
- 
-diff --git a/drivers/crypto/ccp/sp-pci.c b/drivers/crypto/ccp/sp-pci.c
-index ede6ff9ad0c24e3207df0f8aa449d6b7b8ec5744..7cfbe69b5667b638f608b6139c42617cf0d43fcd 100644
---- a/drivers/crypto/ccp/sp-pci.c
-+++ b/drivers/crypto/ccp/sp-pci.c
-@@ -232,6 +232,8 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- {
- 	struct sp_device *sp;
- 	struct sp_pci *sp_pci;
-+	const struct ccp_vdata *ccp_vdata;
-+	resource_size_t min_size;
- 	struct device *dev = &pdev->dev;
- 	void __iomem * const *iomap_table;
- 	int bar_mask;
-@@ -260,6 +262,18 @@ static int sp_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 		goto e_err;
- 	}
- 
-+	ccp_vdata = sp->dev_vdata->ccp_vdata;
-+	if (ccp_vdata) {
-+		min_size = (resource_size_t)ccp_vdata->offset +
-+			   ccp_vdata->io_regs_size;
-+		if (pci_resource_len(pdev, sp->dev_vdata->bar) < min_size) {
-+			dev_err(dev, "BAR %u is too small for CCP registers\n",
-+				sp->dev_vdata->bar);
-+			ret = -ENODEV;
-+			goto e_err;
-+		}
-+	}
-+
- 	bar_mask = pci_select_bars(pdev, IORESOURCE_MEM);
- 	ret = pcim_iomap_regions(pdev, bar_mask, "ccp");
- 	if (ret) {
-diff --git a/drivers/crypto/ccp/sp-platform.c b/drivers/crypto/ccp/sp-platform.c
-index 3f9843fa77827c9be17b26d8a5e4d2fd2c5e4ec1..a1c230a5d3e08e8a3b606a4a2e93660f732c1b76 100644
---- a/drivers/crypto/ccp/sp-platform.c
-+++ b/drivers/crypto/ccp/sp-platform.c
-@@ -98,6 +98,8 @@ static int sp_platform_probe(struct platform_device *pdev)
- {
- 	struct sp_device *sp;
- 	struct sp_platform *sp_platform;
-+	const struct ccp_vdata *ccp_vdata;
-+	struct resource *res;
- 	struct device *dev = &pdev->dev;
- 	enum dev_dma_attr attr;
- 	int ret;
-@@ -120,7 +122,17 @@ static int sp_platform_probe(struct platform_device *pdev)
- 		goto e_err;
- 	}
- 
--	sp->io_map = devm_platform_ioremap_resource(pdev, 0);
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	ccp_vdata = sp->dev_vdata->ccp_vdata;
-+	if (res && ccp_vdata &&
-+	    resource_size(res) < (resource_size_t)ccp_vdata->offset +
-+				 ccp_vdata->io_regs_size) {
-+		dev_err(dev, "MMIO resource is too small for CCP registers\n");
-+		ret = -ENODEV;
-+		goto e_err;
-+	}
-+
-+	sp->io_map = devm_ioremap_resource(dev, res);
- 	if (IS_ERR(sp->io_map)) {
- 		ret = PTR_ERR(sp->io_map);
- 		goto e_err;
--- 
-2.34.1
-
+Reviewed-by: Pankaj Patil <pankaj.patil@oss.qualcomm.com>
