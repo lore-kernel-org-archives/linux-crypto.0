@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009362;
-	b=47uJ9R/iFDLAGQ6GmPAgcHft+KQSjUs8+IbF+zvQjrRU89thYfOkbdiyNURNlS5HMUGS
-	 w0B70q6esgpV3SX/9rn9e/q2vlaO9WveJz+m12dhdN6ekfl7OGEc1GVUrSvySo46DwH5b
-	 GDFUCqMSo3Bcq0VebKhoRvtr6mzzKvT3PnH3K+P9NBcFnGRrxqekij8vAGa72f7KuTxm3
-	 i1LmZeWSEE4/8FU9NTuS3QufHqudKCK5OVrwHhlqBAQhrpnM9P2mxhk4kOzs/+iieqSYD
-	 HnwrnZ1erisfe5OLGSo+MQRY+is6i9WvsXE9Jek6Qvnu6Y4kKZWGaHPbxhS08xaeFuw==
+	t=1797009370;
+	b=NMYPy0g2/BoMGULyVIwC3N+XsdtkFPTuPYYgpnKyjdDwLfYalOZb04nE3mRnl58w1dk4
+	 DvKz7DI8AbysUq19lsyu8hKeHeVOFMlUG5/ewzu3w1mm/KeCZPfpJpGPh91mlSHWAi0or
+	 8CZ4mUFPS8b6MU53Js078Ud+Pd9RQDl6NKhKwIgiCkxsAQDk+ds8bFcPq7UkjppbsUySq
+	 yp2FCBtlKvmjVNfa4ZWlYij1lDiOuLvWwzaNmb1hz/XgwdyVqRayhPF/09zU3qHk0fQvh
+	 3TUFKaAJ1adQ0VxRKeFu6p55Rg6N5wMD8yVtonTL/UzzlqcG6RdNod3F7aeqGxOe5WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HP4y/cb14K3PG8AFazovDgwrh5fWoK4CJtjGmpOEk5Y=;
-	b=N9OYAGJ1Wn+HD/0H7SwLxFXMI3dih79M5fJLWy6vOpCOsgdngNdsjUDSgThMk2YgUQTQ
-	 LAvtAYCUpO6hKdGdY84B3qk1Nq4wfetn55wRGTIdBtuHkvsGJf496g+7plYo340ZpJHUN
-	 2lRa0QmVpiSbVeBK9NbH6c3dAMjq3KGS2KaDnOHe08TQYz2+PP+BaaJvrerrKZLtAqXhB
-	 4z2cs8V7zhWiojAaiS9/97Tyt2KwUw5npR+bBf7uQZfFXEqnS+DpIojB6Pep8BlrYMFes
-	 9za859JtDmtO7J8AYKVGyzWKzHuIswk3mBjMnK1lsYZSfNqQHhfoopHbp+vOo9003Aw==
+	bh=YlgrAzwNs+SECUS8ZjVqyMwnXUvIpA02ooauPrjPjLM=;
+	b=rVo4fJuFgseLhTRg8/K0hYA2LzcDeXtKCWnd5eLSbAcTqZmivfdqiV0Q8ElfR2lD9XxG
+	 UyjODmPqfsvOqY9LfzymtaL//3Z17YcrdMF+gzo8Fm1Z8p7vr6fOtaDs+oJRhElaeU/xy
+	 qili05FYwkph8/J6Nx8po+kX4ecXr9Ca0w0LFN3BUjUmdz4sDfLd1shdRROGRZil1ZZG4
+	 f16OAb5x/t2KaEHTwPUV49DZko4MUJtf4LFh7ElsSkNqJ7u2+Uo3euTlOvEm6yU9B6BGN
+	 Sp2tdx7k9332AApUwX5zy2pFstutPvgLci5Pjt4IXar4oygEOed++4jns+7+/ZSco5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="He3Jyj2/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLniduuO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F606606A31A;
-	Fri, 11 Dec 2026 17:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFFA606A68F;
+	Fri, 11 Dec 2026 17:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=He3Jyj2/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0889B1F01562;
-	Fri, 11 Dec 2026 17:15:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iLniduuO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6D71F01567;
+	Fri, 11 Dec 2026 17:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009361;
-	bh=HP4y/cb14K3PG8AFazovDgwrh5fWoK4CJtjGmpOEk5Y=;
+	s=k20260515; t=1797009370;
+	bh=YlgrAzwNs+SECUS8ZjVqyMwnXUvIpA02ooauPrjPjLM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=He3Jyj2/aYpM9plRJKemcCf0j2SyADFvlTzTQWPvnfGpuAYDyc75NpYKVmOzDnpSr
-	 RVGKWZHBhcoeLGjJ07dqBPRD5NDmy7xnIfuNudRYqCQG4PG7EZ8QWpo860VIi1mYwA
-	 sW1O0f53Pghx2tXf9g2EJnburC/rc+mxz5p3rc+fOlGvmkDl/L+n6NHbbjH9INGWlH
-	 SntuotpZszoiv/7qFC+GUQk0V4hdCYLD1IaNWA/AHqhaMV5D4FM17cnfP5f0Cd+xlG
-	 JxsXi4qihTKr4OdPdr9K492Eb3/QLcbgGHVMQFn2GjTyNdXQAZxNjhrN1Zwa8H0xzB
-	 Dg9qPnY19wszg==
+	b=iLniduuOL674SVnVsER4OFIt+uCo61I1ttKd2cLx+0rT28kjFG4Wg7HJQEuygGiEb
+	 lX1WtdLptANccF3TAp2E9jS3FHk79b3erwQ9oxYEECMJ3r3KhRmT7q9i9QNMW9GHo8
+	 pP+Hlr2z89M/VbJxIAE+AqCOhhr3Gw7kTBxKwgVzfDgJ/RZvKUBIMonJUR3rh0U9xM
+	 aId3i0wQxvyoLyVxTLYjcdu7jZiYD8y/ZJDkEbRKLdcaZjKSaGM+O1BYIcon9aVHzK
+	 3RLNY7cP4ty4N9aqNHP+6qWfHPcVmiHJXHAsDHlAhKiX45P6KnskC5N+TZBO2An0ub
+	 A1D2kdT9bwD4Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Haren Myneni <haren@us.ibm.com>,
@@ -58,9 +58,9 @@ To: lee@kernel.org,
 	linux-crypto@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/12] crypto: nx - Account for hdrsize when sizing compress() bounce output
-Date: Fri, 11 Dec 2026 17:14:11 +0000
-Message-ID: <20261211171522.144882-5-lee@kernel.org>
+Subject: [PATCH 05/12] crypto: nx - Avoid 32-bit unsigned overflow in decompress() input check
+Date: Fri, 11 Dec 2026 17:14:12 +0000
+Message-ID: <20261211171522.144882-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
 References: <20261211171522.144882-1-lee@kernel.org>
@@ -75,37 +75,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When compress() falls back to the bounce buffer at nospc:, it sets dlen
-to min(p->oremain, BOUNCE_BUFFER_SIZE) without subtracting hdrsize.
-After compression succeeds, dskip is incremented by hdrsize and dlen
-bytes are copied to p->out + dskip, overflowing p->out by up to hdrsize
-bytes.
+In decompress(), padding + slen is evaluated in 32-bit unsigned
+arithmetic, so a large slen near UINT_MAX can wrap around and bypass
+the p->iremain bounds check, causing out-of-bounds reads from p->in.
 
-Subtract hdrsize from p->oremain when computing dlen in the bounce
-buffer path (p->oremain >= hdrsize + c->minimum is already verified
-earlier in compress()).
+Check padding > p->iremain || slen > p->iremain - padding instead.
 
 Fixes: ed70b479c2c0 ("crypto: nx - add hardware 842 crypto comp alg")
-Closes: https://sashiko.dev/#/bug/linux-f0b43673-8815-4f13-a7d9-658940af36b2
+Closes: https://sashiko.dev/#/bug/linux-5aca89f4-0bff-4de2-a1c4-fd752c3496a9
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/crypto/nx/nx-842.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/crypto/nx/nx-842.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/crypto/nx/nx-842.c b/drivers/crypto/nx/nx-842.c
-index 4f96c2b2397b..a5c3f1d61d0f 100644
+index a5c3f1d61d0f..2ab601536f61 100644
 --- a/drivers/crypto/nx/nx-842.c
 +++ b/drivers/crypto/nx/nx-842.c
-@@ -207,7 +207,7 @@ static int compress(struct nx842_crypto_ctx *ctx,
- 	if (dlen < c->minimum) {
- nospc:
- 		dst = ctx->dbounce;
--		dlen = min(p->oremain, BOUNCE_BUFFER_SIZE);
-+		dlen = min(p->oremain - hdrsize, BOUNCE_BUFFER_SIZE);
- 		dlen = round_down(dlen, c->multiple);
- 		dskip = 0;
- 		pr_debug("using comp dbounce buffer, len %x\n", dlen);
+@@ -355,7 +355,8 @@ static int decompress(struct nx842_crypto_ctx *ctx,
+ 	if (!slen || !required_len)
+ 		return -EINVAL;
+ 
+-	if (p->iremain <= 0 || padding + slen > p->iremain)
++	if (p->iremain <= 0 || padding > p->iremain ||
++	    slen > p->iremain - padding)
+ 		return -EOVERFLOW;
+ 
+ 	if (p->oremain <= 0 || required_len - ignore > p->oremain)
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
