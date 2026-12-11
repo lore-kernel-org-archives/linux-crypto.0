@@ -1,65 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009346;
-	b=ZWKd3HCvTD4e5cLyaYHUl3J8J1kdhtaCZR1T6EznrYIHFcU2xO6J0Iy6wK6VDktYGg+4
-	 t6+8ApQIDnlTHFEoShHUan+f1goiguaxY5ZC9eM57AMf8J1ly8lln6ij7YirHTsyW2WC7
-	 bfF1DwXOFimt5GfKFL2yYEwD3RsbhSNTDZZjFM9pcZIsB0nsvZZ+1I+XUr17xhXbRUr3U
-	 GelhOsLQdnkeddpNx4W0VTBuk+qiLE6WvBqrQ6sSnBwrAJmuAJgVANbeR1B6zRVd5VCDQ
-	 uQMpJRGLF4Rp9JYprrx/gJU+keXN49+XweUfMV14RMEbSPUI0kuc3yZZvv5waBXY/mg==
+	t=1797009354;
+	b=ZuKnVXDxFnmBfiehLohT5fQlZ6VKEfp5r8hQAATVPsf/QXVcf259fPxvhdpAHkDzOnmc
+	 SpdsdjKw9dXMe4nYJMUtyYHCJCmdT4A6/a38Xg7MNzD5eLiL1SCEhHrVy7nShuzCB/3fX
+	 tv0n4Dp3Vjyicb/LRB54E/YWjgjDicoe5BVcvYlhl5dGqshMKUeNTSr8IbYxjRum00hmU
+	 xBPaxxGSG5LBK67hP/4NdV6MjtXHVjGlR9l7tl7Gh6Dh7Lg1HTspxae1iLhzw69YoAO6f
+	 pyF3fzXN7xFIuTXGAv0VPK3OBDCiZY+janbW/IzDZfMlgGaSF/K8ze3NY2naDxzDytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009354;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Q38R+ixqeEOkWgePuTvJHuS2hCL5g57IClbdmUqAc9w=;
-	b=L7qnbWjCuz9PBKBZ6UEgDykOcHChbr2cZ0Vw2hXazSZXwv6q6Kj5nWlFgzTUWEl3Ien3
-	 xMEA0Gm/kBshHkH5tTB8SunrEBUmcwS9lH6nIzGj24h1slSAs+lo61YiBcuYBKJgyWCuL
-	 oFAlag1hTtv6BfDlYqMFgx1+TVTs297yE/KkggQ730ciGUmCnLk8qG8ofxiFqVh+zG7lw
-	 vABrPt3AKTivDBXO1/w0nkUSm2DOUut4V/7DB7pk1IP8vTsfkloie8+6zvav63VgH4RAV
-	 hmraENPKDe7F7bCUtVW+G+n1ValiN11CtGFCyEJ5hoWT9GBMyWx2r9WGUupNmJ7yPXQ==
+	bh=qmyYTrj4OFgAXzh7drUpW4DFQNHpnRY+itNeNsV+EyI=;
+	b=icjU/ZqBeYk7oXzWWVggTDnHzDetaPFQvGqwcnvmNucq7l7boDRAaxQWW+2wjhxa94+c
+	 10fdyHDdkq73+o65OauKP9fTPBpkjZ5QvJ7c72mANLwN2BEwu4LJ4gLYjFB2JSdSSjr+0
+	 qePbPIGBsOmNpJPBFoc865/Ie6iivfSxp1qSZ/vzaokNmq/1z93odaGOrR6tMYSUjBCmv
+	 I+yMkx7wRkQYW0KtOvfmZLdiCG8NZbnUUgLC01acPCZfbnR0lSpe4BjCnTJEXZ+b/88KH
+	 ZQ4e9ae3OQKKtQwQuGdAjxf+aN5LfG3ZW5RtqbGh+NfQ1ZqqgCKoJDWkTEs2O+YzcIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWhSHlZy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAeEIjjW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A68606A68B;
-	Fri, 11 Dec 2026 17:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E2F606A325;
+	Fri, 11 Dec 2026 17:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWhSHlZy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0476F1F01565;
-	Fri, 11 Dec 2026 17:15:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAeEIjjW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CDC1F01563;
+	Fri, 11 Dec 2026 17:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009346;
-	bh=Q38R+ixqeEOkWgePuTvJHuS2hCL5g57IClbdmUqAc9w=;
+	s=k20260515; t=1797009353;
+	bh=qmyYTrj4OFgAXzh7drUpW4DFQNHpnRY+itNeNsV+EyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NWhSHlZyH0FQ4hw7MnsxZISFYe+vV+9KKreZU3/HbGERH9JHHBCfmdoI57JCiVkFm
-	 nIqA/z/iYIlmkseoMp+NmM1DWHOr8i9HP2EsVePZlLMIlvjwbCseaZgBc0XiVMWb9u
-	 bpxWBHdPsvw7QEq9rAUknpaQGlmHs3TS6crjVgTG+HBWEeSSPcfr1MIrnTYsIcsre5
-	 S96S5BmMCGCF5NgrSmEKq4QdOsAQaiq7oU+6uyX1+sDvUow7vXwEnXfUw4Pil8D2Uj
-	 OLAbAjPsbM1djZq73cKgPtyQmG74w1h6vSnktluLH/q9k4xMkvXDhRui4EYXy3s4pC
-	 pco08P0gv+T7A==
+	b=RAeEIjjWilhG5wWyKZ2Zze4NyinbWFKId09XMgs78cCE2Z00ZhAKDvdY6TlfIBtse
+	 hO0M/VIGCKUdZZevcjtqKTE+rtunYHuGqGOuXl3eK/zEyqDTxwuRCUpHlZ0z5gXRem
+	 E4ORT1clEN5gXgsWBHu1M61FQFwgaEs6dyVzsL8YC3AGww4c4EPQg3Gyo0yTbuG95A
+	 Ffz0siy73nI74i9XTPPtrxFxrfmPCeSX80Wq3EJOCbftQvW4bOWdruLUOM30OIblrT
+	 BCS+/pzztLOONOevJ9ZbVGloAYmxwODsPFMn1aqZilzc922YzLPEuLMRYHsFK2f3B3
+	 myI321YR3vQPg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Neal Liu <neal_liu@aspeedtech.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Thomas Huth <thuth@redhat.com>,
-	Dhananjay Phadke <dphadke@linux.microsoft.com>,
-	Johnny Huang <johnny_huang@aspeedtech.com>,
-	linux-aspeed@lists.ozlabs.org,
+	Thara Gopinath <thara.gopinath@linaro.org>,
 	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
+	linux-arm-msm@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 02/12] crypto: aspeed - Use software fallback when cryptlen exceeds DMA buffer size
-Date: Fri, 11 Dec 2026 17:14:09 +0000
-Message-ID: <20261211171522.144882-3-lee@kernel.org>
+Subject: [PATCH 03/12] crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error path
+Date: Fri, 11 Dec 2026 17:14:10 +0000
+Message-ID: <20261211171522.144882-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
 References: <20261211171522.144882-1-lee@kernel.org>
@@ -74,38 +66,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On AST2500, aspeed_sk_start() copies areq->cryptlen bytes into the
-fixed-size coherent DMA buffer crypto_engine->cipher_addr (sized to
-ASPEED_CRYPTO_SRC_DMA_BUF_LEN) via sg_copy_to_buffer().  Because
-aspeed_crypto_need_fallback() does not check against
-ASPEED_CRYPTO_SRC_DMA_BUF_LEN, larger skcipher requests overflow the
-DMA buffer.
+For in-place CCM decryption with zero assoclen,
+qce_aead_ccm_prepare_buf() skips allocating rctx->dst_tbl.  While
+qce_aead_done() guards sg_free_table(&rctx->dst_tbl) against this case,
+the error_free path in qce_aead_async_req_handle() frees rctx->dst_tbl
+unconditionally, causing an invalid free of uninitialised table memory.
 
-Return true from aspeed_crypto_need_fallback() when areq->cryptlen
-exceeds ASPEED_CRYPTO_SRC_DMA_BUF_LEN.
+Guard sg_free_table(&rctx->dst_tbl) on the error_free path to match
+qce_aead_done().
 
-Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
-Closes: https://sashiko.dev/#/bug/linux-247abe65-4d73-4579-a319-681f18a90b2f
+Fixes: 9363efb4181c ("crypto: qce - Add support for AEAD algorithms")
+Closes: https://sashiko.dev/#/bug/linux-a2188572-e4f9-443a-b09e-edfefb23ca67
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/crypto/aspeed/aspeed-hace-crypto.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/crypto/qce/aead.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/crypto/aspeed/aspeed-hace-crypto.c b/drivers/crypto/aspeed/aspeed-hace-crypto.c
-index e7d3f611df05..ac20452f4259 100644
---- a/drivers/crypto/aspeed/aspeed-hace-crypto.c
-+++ b/drivers/crypto/aspeed/aspeed-hace-crypto.c
-@@ -49,7 +49,8 @@ static bool aspeed_crypto_need_fallback(struct skcipher_request *areq)
- {
- 	struct aspeed_cipher_reqctx *rctx = skcipher_request_ctx(areq);
- 
--	if (areq->cryptlen == 0)
-+	if (areq->cryptlen == 0 ||
-+	    areq->cryptlen > ASPEED_CRYPTO_SRC_DMA_BUF_LEN)
- 		return true;
- 
- 	if ((rctx->enc_cmd & HACE_CMD_DES_SELECT) &&
+diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
+index 8ce1a9f3c9d8..a1f84ca25cd3 100644
+--- a/drivers/crypto/qce/aead.c
++++ b/drivers/crypto/qce/aead.c
+@@ -486,7 +486,7 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 		sg_free_table(&rctx->src_tbl);
+ 		if (diff_dst)
+ 			sg_free_table(&rctx->dst_tbl);
+-	} else {
++	} else if (!(IS_CCM(rctx->flags) && IS_DECRYPT(rctx->flags) && !diff_dst)) {
+ 		sg_free_table(&rctx->dst_tbl);
+ 	}
+ 	return ret;
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
