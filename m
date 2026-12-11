@@ -1,69 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991052;
-	b=NWGaHfyi62iLfgnRiPTDEl1NQfGsrb48FGpxXXLBzd+0w0wPE/qpJfzndrKbLx9eGjx5
-	 1jMlYNeXRw7iaphH5TGUsxJtuW10Cqb8N2Vur4EHaMPjyVn1V6ejoRAX+gudTVLXTbKrr
-	 cEo1T89Gm/sgCGFksyjNOGYzidsuQPjjs6rfLJMup6XyuXBfPRXOhDBHuCXPMJ2GKdE6v
-	 DciOJ4OmFDyXrEu4lB/2j8g91Pmumm9Qyjl5dlZW5lAI96o1LUl9/2Qd2AT3LrYAb5gY2
-	 TJ3RADew8vFCwcO9b0AA6UnrxqQ5YMAKx9FL1+GeZhC8MgBhcqaaxK+anhe4FNFZTug==
+	t=1796991157;
+	b=FQ1DCINXWbWzGfjyx111+PpAfjM3RV4oy8lgOt7XMJg/94sv6Uw4jIliYjYT11Qfibui
+	 pV/mbmzsemtEmAZbIH2fB1tB9z/Ggs0oSBkVyrRFA+rOjXCKO4vi1iXNKbzSobSfktZrl
+	 CRKPWZO4xGzhslpjUWnX8uTMLGF7Bh8yUSRdmiH5Kq1YaAZQQzJ63KlkO4my6ySSixKkc
+	 C9zTlXyMuVLWC61OzyVyyVFVEP973vnt/jHc8BDW6n4/iFrIcH6zF7o1V+UQ07bZxmIIr
+	 FID4MVW9U7F9bLbGa8WjFlq23SADQHHffx6yr8nJ/wHILDSzMNd6S6QwFKNyXWuxsIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991157;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=dq01yB4iVjShTAOqsQe6rNE5GJC6/e8hdB+AalC61Gg=;
-	b=bs/nHsvObhtY+aGjsd1xjovndjgB3AiCNThM1pR+zDIA5x1xagOYCBTulbqSfOeb6mzl
-	 WTAH8ARWgBAdJIYTf6lgF2pNqkeewY+WaIXVThCIztUnT1fyVTK00Pb9owbFni22tJh0c
-	 4xKJ2BvuMTbXW8prs/rYROAu7hBZ2P4ccgxr6U6WPv+/f7+KBMS/XZiUpRfUOdH39In6T
-	 KyQTSoZEvutzDY9Nb8WnNMBS07qMgiWJa227M+iI4vDSHCczDfkDX/JDdUj/vJUcQfInQ
-	 45HKiWHH9/OO+sUyupqDG8NVv2o8PUdJPltvyhsNyRSRZN0eXPoAWJhcjwo59L2am7g==
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Newsgroups;
+	bh=eMkKQZEBFbnjNVptE1Yz1/2yahNitKGcTCn7Ytq0Pns=;
+	b=UUEKl8VQjVPa8DKURjOFRsAKJBXaSZUPGmOwId1KMF2Q23C1hjO+GeqUTSc/voda/OpZ
+	 hy+dfO26hwhL4Je7FZvtneoLneh/f9gleCbNVdLhypIuTmiXBeT0NSncc1vL1ZCzmdFc6
+	 3bAU3TWN+vh/4doPuHmZHP1Hhktk1lzDQzHo38w/ljESlocYfJtTfZRqbLcRgqUor6VyH
+	 4bQIHI6o+7e99lLKjXA4vcrWvNvC7UL9WZd77kjf1Gf2dS0a9uGuT01jVJZNkZAXsKEHN
+	 8Iw7upbm6nc12do9+hmD9TjLvuwoO578MpHhzwCAmvWiYU/Fw/ROp8LSHY1br24Z3Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=KjIG3WS0;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=oGS60fZ3;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FD7606A32E;
-	Fri, 11 Dec 2026 12:10:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FD7606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F62606A682;
+	Fri, 11 Dec 2026 12:12:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47F62606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=KjIG3WS0
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=oGS60fZ3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=dq01yB4iVjShTAOqsQe6rNE5GJC6/e8hdB+AalC61Gg=; 
-	b=KjIG3WS0vPlY4XDpyWXUUAtn7/pnJqyfrirVCZ8zOLE/uGHeZbd2UuthFxnqObUVrgXaDDQBX4b
-	t6FnT/TUHO4mx5T9E+C7f2zjeAckidt+k1gtNNZl0J9ovmUoEPTNef3pe3TyFmlHh+ZzNJC5MyKHY
-	sNIyes7UpeNZvWDHtHso/5I3CHGOldKD9gwE8D8OmLTRPEzoXS0XuvKlI20QqKeNMGcVX/sqa3uRi
-	a0GKpr8Moz1jicnGNlBzAul4hyNMZNAYM8fS1liVuiukcnMUJeUnS5zKBdOh03XLUAeWJ+0EnNe3Z
-	NwoMBj0mvmtaJUANe7yI7ADN7PhEgEFKPsTA==;
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=eMkKQZEBFbnjNVptE1Yz1/2yahNitKGcTCn7Ytq0Pns=; b=oGS60fZ32ED+iaijlFT2pvOCav
+	IfIrHmvAplBLeor6UYqOiSfAp8oO0IJm+Agujqa8E0Vsr/Dx2HxfOedTMiS96GybxRZcj4V3tQsqd
+	LCg57pe9ytMgbgMgNTrE6oGTWJeKv1zi799aNnqGQwkpjKPG1+ueQUmiLBSDjGM6ufodpWiyL2gsG
+	5Y1YVo7fpfHL385tS6y47WZzTu6kL5vjvNbAUzTwJkCkvBj56fTGmmsYRNO3mdXVtLxEHno5KLPP+
+	NJmdUsOVyQgC5cOM+3mUlkMqsr4jp0jKKHXllYLBvK6n8w+AfxFpqzchtX0tw34tQQfteTF1wsDD4
+	EFacEoDA==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzST-000000082a4-3ycN;
-	Fri, 11 Dec 2026 20:10:42 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:10:41 +0800
-Date: Fri, 11 Dec 2026 20:10:41 +0800
+	id 1xbzUH-000000082cL-2Zht;
+	Fri, 11 Dec 2026 20:12:34 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:12:33 +0800
+Date: Fri, 11 Dec 2026 20:12:33 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: zzjas98@gmail.com
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Yang Li <yang.lee@linux.alibaba.com>,
-	Jonathan Cameron <jic23@kernel.org>, linux-crypto@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] crypto: nx - Fix double of_node_put() in
- find_nx_device_tree()
-Message-ID: <axvoQfNSyMxBb0TP@gondor.apana.org.au>
-References: <20261201-kbug-l002-nx-powernv-v1-1-88a8525bb802@gmail.com>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: linux-crypto@vger.kernel.org, davem@davemloft.net, jhsiao@amcc.com,
+	rosenp@gmail.com, chunkeey@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH 1/8] crypto: amcc - fix scatter ring full check
+Message-ID: <axvosU1PlaskJRbI@gondor.apana.org.au>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -75,59 +66,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201-kbug-l002-nx-powernv-v1-1-88a8525bb802@gmail.com>
+In-Reply-To: <20261127040423.1023233-2-rosenp@gmail.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi
 
-On Tue, Dec 01, 2026 at 02:36:44PM -0600, Zijie Zhao via B4 Relay wrote:
-> From: Zijie Zhao <zzjas98@gmail.com>
+Rosen Penev <rosenp@gmail.com> wrote:
+> crypto4xx_get_n_sd() compares the scatter ring head with the gather
+> ring tail (gdr_tail) instead of the scatter ring tail. When
+> sdr_head > sdr_tail but sdr_head <= gdr_tail, neither branch of the
+> full check runs, and the allocation is granted even if it wraps over
+> scatter descriptors that are still in use.
 > 
-> nx_powernv_probe_vas() walks the children of an NX node with
-> for_each_child_of_node_scoped() and passes each child to
-> find_nx_device_tree(). When the child is a matching NX FIFO node and
-> vas_cfg_coproc_info() fails, find_nx_device_tree() drops the child
-> reference with of_node_put(). The caller then returns the error, and
-> the scoped iterator drops the same reference again when it goes out of
-> scope.
+> On an APM82181 (Meraki MX60), a stress test that keeps many
+> out-of-place requests in flight stalls the engine with this: the
+> engine stops at a packet descriptor that has HOST_READY set, no further
+> interrupts arrive, and every later request hangs. With the check fixed,
+> the same test runs to completion.
 > 
-> The helper never took a reference of its own, so the put there is
-> wrong. It was correct when the caller just returned, but
-> commit 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
-> added a second put in the caller's error path, which
-> commit f7738c07b5fe ("crypto: nx - Simplify with scoped for each OF
-> child loop") later turned into the scoped iterator cleanup.
+> Compare with sdr_tail.
 > 
-> With CONFIG_OF_DYNAMIC the node refcount is decremented once too often
-> when NX VAS configuration fails at init, which can make
-> of_node_release() complain about a bad of_node_put() on a node that is
-> still in the tree.
-> 
-> Remove the put from find_nx_device_tree() and leave the reference to
-> the iterator that owns it.
-> 
-> Jonathan Cameron pointed out this double put in 2024 while reviewing an
-> earlier conversion of this loop to the scoped iterator, but no fix
-> followed.
-> 
-> Found by a static analysis tool.
-> 
-> The fix and this changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Fixes: 1406f0f34402 ("crypto: nx - add missing call to of_node_put()")
-> Link: https://lore.kernel.org/all/20240204210804.0febf2fc@jic23-huawei/
-> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> Fixes: 049359d65527 ("crypto: amcc - Add crypt4xx driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
 > ---
-> The put is removed from the helper rather than the caller because, since
-> the switch to for_each_child_of_node_scoped(), the caller no longer has
-> an explicit put to drop. The same one-line removal also applies to trees
-> that still have the explicit of_node_put() in nx_powernv_probe_vas().
-> 
-> Testing:
-> - Compile-tested on powerpc (allmodconfig, W=1):
->   drivers/crypto/nx/nx-common-powernv.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/crypto/nx/nx-common-powernv.c | 5 +----
->  1 file changed, 1 insertion(+), 4 deletions(-)
+> drivers/crypto/amcc/crypto4xx_core.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
 
 Patch applied.  Thanks.
 -- 
