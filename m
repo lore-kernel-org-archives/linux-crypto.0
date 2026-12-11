@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797009339;
-	b=mvA43PcySvXflszeRC+AM6LAq3e2SVjlQk3Gm9Hzj2l3N0U/3EdeeCY8cckHjy+zz4rm
-	 ulvf+gW3WkMv+T9WjKvRxinu2b45vRujyPA3h1/TQMnS4U3OrQC7/J6xjkEETG+/2HUcn
-	 8HMXy30okzY9FVRgQdgZLNklqZGdiuP6A36scc5YeEcFowrX7DeE9AjJw5yrdBkDT18gG
-	 L2BcbqajyAiZg6ks6Qdz1Vm1Wca2GLONdRx6rsXFLWi0mT07u5P6JEkQFm0moKvA0HYH7
-	 0wkYVOIhgBHZvWw48agdn/lEddbK4lSdUPKGfDtfNTffn6fatLkrHMesHxRG7iTTiCg==
+	t=1797009346;
+	b=ZWKd3HCvTD4e5cLyaYHUl3J8J1kdhtaCZR1T6EznrYIHFcU2xO6J0Iy6wK6VDktYGg+4
+	 t6+8ApQIDnlTHFEoShHUan+f1goiguaxY5ZC9eM57AMf8J1ly8lln6ij7YirHTsyW2WC7
+	 bfF1DwXOFimt5GfKFL2yYEwD3RsbhSNTDZZjFM9pcZIsB0nsvZZ+1I+XUr17xhXbRUr3U
+	 GelhOsLQdnkeddpNx4W0VTBuk+qiLE6WvBqrQ6sSnBwrAJmuAJgVANbeR1B6zRVd5VCDQ
+	 uQMpJRGLF4Rp9JYprrx/gJU+keXN49+XweUfMV14RMEbSPUI0kuc3yZZvv5waBXY/mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797009339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797009346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jYOzFI3gd/2yEzItiuQRG6hRSfOzkUxadqPZHgcIkYQ=;
-	b=PjozhqbetjlJhhPZ+7kzZqos29EEihnMLQp9ew43jASFYC2daKsZd6uBXth8Ad9ACN9/
-	 mogqMywm31L7M+eecX8elJ+2VX/u4oMSEoIn+otqyAF8jK90UD3XVZjiUaXD+Demzxmow
-	 zHVUawyWytyslg5QpAJyxvRS0A7E6YmKT8YDVamD4EphbWI3A8Bt/5dfPUfMenT96cCCZ
-	 bHM8EXCBunL0vRPZP17XB+iEvwHEv9IfMY3cv11pOZAeVbm1oFbit7h8VesiBkeMQl6Hw
-	 X1yCylNXlgo3OKe10KHU+qXoWDcsLz1JxMNKVeasoNgoc2cBu63AHelp1coXzD1uJkA==
+	bh=Q38R+ixqeEOkWgePuTvJHuS2hCL5g57IClbdmUqAc9w=;
+	b=L7qnbWjCuz9PBKBZ6UEgDykOcHChbr2cZ0Vw2hXazSZXwv6q6Kj5nWlFgzTUWEl3Ien3
+	 xMEA0Gm/kBshHkH5tTB8SunrEBUmcwS9lH6nIzGj24h1slSAs+lo61YiBcuYBKJgyWCuL
+	 oFAlag1hTtv6BfDlYqMFgx1+TVTs297yE/KkggQ730ciGUmCnLk8qG8ofxiFqVh+zG7lw
+	 vABrPt3AKTivDBXO1/w0nkUSm2DOUut4V/7DB7pk1IP8vTsfkloie8+6zvav63VgH4RAV
+	 hmraENPKDe7F7bCUtVW+G+n1ValiN11CtGFCyEJ5hoWT9GBMyWx2r9WGUupNmJ7yPXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgVrFCbQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWhSHlZy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251BE606A31A;
-	Fri, 11 Dec 2026 17:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A68606A68B;
+	Fri, 11 Dec 2026 17:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgVrFCbQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C563C1F01563;
-	Fri, 11 Dec 2026 17:15:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWhSHlZy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0476F1F01565;
+	Fri, 11 Dec 2026 17:15:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797009338;
-	bh=jYOzFI3gd/2yEzItiuQRG6hRSfOzkUxadqPZHgcIkYQ=;
+	s=k20260515; t=1797009346;
+	bh=Q38R+ixqeEOkWgePuTvJHuS2hCL5g57IClbdmUqAc9w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YgVrFCbQHC9a+gQcF+QBe7CNrUjJ84lBeNIq+8gB6DCX1o3G8P5Xxg5uxAvLONbz1
-	 9sDqxc2Ky9yXqKDwuPHyDAjs0zkC6m9GpN4ZqPgUKSpoR5YPRmwCNKlV0zySgxDcYm
-	 +Uyye2x6VFvzqDLDiOZImaDiCJgcueyLIljzoM4up7b3qkveQTePuKLrHg+i2QpvAK
-	 hHVga50vlRI2gKfpgAaxfj95Hksd8shOZ7YdO5ffRBypoXKcdeDoSfxVVa137UqBy+
-	 Fj//DrRLKjbOUVOp5a1VXca1KJTIccE6TbXBlJLjuK+It7uDstEIxlUOKeODLaUMjX
-	 +45T/EPPJfjUQ==
+	b=NWhSHlZyH0FQ4hw7MnsxZISFYe+vV+9KKreZU3/HbGERH9JHHBCfmdoI57JCiVkFm
+	 nIqA/z/iYIlmkseoMp+NmM1DWHOr8i9HP2EsVePZlLMIlvjwbCseaZgBc0XiVMWb9u
+	 bpxWBHdPsvw7QEq9rAUknpaQGlmHs3TS6crjVgTG+HBWEeSSPcfr1MIrnTYsIcsre5
+	 S96S5BmMCGCF5NgrSmEKq4QdOsAQaiq7oU+6uyX1+sDvUow7vXwEnXfUw4Pil8D2Uj
+	 OLAbAjPsbM1djZq73cKgPtyQmG74w1h6vSnktluLH/q9k4xMkvXDhRui4EYXy3s4pC
+	 pco08P0gv+T7A==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Neal Liu <neal_liu@aspeedtech.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
-	Changwei Zou <changwei.zou@canonical.com>,
-	Tudor Ambarus <tudor-dan.ambarus@nxp.com>,
-	linux-crypto@vger.kernel.org
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Thomas Huth <thuth@redhat.com>,
+	Dhananjay Phadke <dphadke@linux.microsoft.com>,
+	Johnny Huang <johnny_huang@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 01/12] crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
-Date: Fri, 11 Dec 2026 17:14:08 +0000
-Message-ID: <20261211171522.144882-2-lee@kernel.org>
+Subject: [PATCH 02/12] crypto: aspeed - Use software fallback when cryptlen exceeds DMA buffer size
+Date: Fri, 11 Dec 2026 17:14:09 +0000
+Message-ID: <20261211171522.144882-3-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
 References: <20261211171522.144882-1-lee@kernel.org>
@@ -68,38 +74,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rsa_edesc_alloc() calls sg_nents_for_len() for both source and
-destination scatterlists without checking for negative error returns
-(-EINVAL).  A negative count is subsequently passed to for_each_sg()
-and dma_map_sg(), causing out-of-bounds memory access or DMA errors.
+On AST2500, aspeed_sk_start() copies areq->cryptlen bytes into the
+fixed-size coherent DMA buffer crypto_engine->cipher_addr (sized to
+ASPEED_CRYPTO_SRC_DMA_BUF_LEN) via sg_copy_to_buffer().  Because
+aspeed_crypto_need_fallback() does not check against
+ASPEED_CRYPTO_SRC_DMA_BUF_LEN, larger skcipher requests overflow the
+DMA buffer.
 
-Check src_nents < 0 and dst_nents < 0 and return ERR_PTR() on failure.
+Return true from aspeed_crypto_need_fallback() when areq->cryptlen
+exceeds ASPEED_CRYPTO_SRC_DMA_BUF_LEN.
 
-Fixes: 8c419778ab57 ("crypto: caam - add support for RSA algorithm")
-Closes: https://sashiko.dev/#/bug/linux-e947f182-3e99-495e-964e-2a739858fabc
+Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
+Closes: https://sashiko.dev/#/bug/linux-247abe65-4d73-4579-a319-681f18a90b2f
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/crypto/caam/caampkc.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/crypto/aspeed/aspeed-hace-crypto.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/crypto/caam/caampkc.c b/drivers/crypto/caam/caampkc.c
-index 4f381b5010ab..ac8d4673ac5c 100644
---- a/drivers/crypto/caam/caampkc.c
-+++ b/drivers/crypto/caam/caampkc.c
-@@ -364,7 +364,12 @@ static struct rsa_edesc *rsa_edesc_alloc(struct akcipher_request *req,
+diff --git a/drivers/crypto/aspeed/aspeed-hace-crypto.c b/drivers/crypto/aspeed/aspeed-hace-crypto.c
+index e7d3f611df05..ac20452f4259 100644
+--- a/drivers/crypto/aspeed/aspeed-hace-crypto.c
++++ b/drivers/crypto/aspeed/aspeed-hace-crypto.c
+@@ -49,7 +49,8 @@ static bool aspeed_crypto_need_fallback(struct skcipher_request *areq)
+ {
+ 	struct aspeed_cipher_reqctx *rctx = skcipher_request_ctx(areq);
  
- 	src_nents = sg_nents_for_len(req_ctx->fixup_src,
- 				     req_ctx->fixup_src_len);
-+	if (src_nents < 0)
-+		return ERR_PTR(src_nents);
-+
- 	dst_nents = sg_nents_for_len(req->dst, req->dst_len);
-+	if (dst_nents < 0)
-+		return ERR_PTR(dst_nents);
+-	if (areq->cryptlen == 0)
++	if (areq->cryptlen == 0 ||
++	    areq->cryptlen > ASPEED_CRYPTO_SRC_DMA_BUF_LEN)
+ 		return true;
  
- 	req_ctx->bounce_buf = NULL;
- 	req_ctx->fixup_dst = req->dst;
+ 	if ((rctx->enc_cmd & HACE_CMD_DES_SELECT) &&
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
