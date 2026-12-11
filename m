@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797030233;
-	b=aqkWtn1cu7tm59eDhn13hWUDT7FAaVp5yUitooO4l6X4QKxyeXsq2uH7w4Qy41TfR9U7
-	 VuU4o7MAqe7riD1vMukR1kDOHCK+qCrvuZZqe2pXK1V28ZENIzMTCdB/jkxcbHNK/0X/h
-	 ySWfoTpM8B/ZeNtVWgcYV8xd/vwgRAv2xM4vfkuJMSjP8qCsaKAaulaq6eHb0xIS+g/ae
-	 W3gmieeh8s262zuSERJE7wU3ZFgkRaBQaFqErLgkpFOO6RGyxjoaetDYR9dZ5ekmI+3Sa
-	 aVYzjg+iRoepH61UxqdNwsMO3zd2Smwp64rYrGxe3XNQK06tWF64epG/vZ++Wr55LRA==
+	t=1797030504;
+	b=XJJR+A27yHRVOh6gL1liC2Xf7giqMkdbzZHiunsOWuhuH/YP1OYlHoL55wmmrqJYXGEU
+	 VlLnSAxLSCwWoa3u0P2Uk0MoYhZ8vXsoxUYfWWFoHhrLA7I0gH3a3JLkIp8k1IcPEEUc4
+	 pRSNsUe+AzpXhVTYK2Oj591F7evZdsSpzMUOfMEBQHwhE/YiOoQ8yf+Hpz4ubBXXg1F8j
+	 UugyP7sTxUPx17YBUZsYeACBEAJesd5lVsoPPiCQuQOUvEi1jG/C6hdg9DW+JTa/t6IPg
+	 7eM334BODQKFqFxW8HsnRDtwHRo8MyCFkrGxQQ4mxUbTxsI8DWLM511jEc1HDaJyA1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797030233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797030504;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7/iCpA1mBXVPCLq88feF9XavOlR8vnk/IeCcwuDn15o=;
-	b=lNqzubLedxJLOluDqGxjgoSSFN5ApCB1ax+P1uXoJVFTHWkdiLeJh1BsaVj1T71i0sNE
-	 MpNMlP/PmfVFpk/Bm4WZJm0AImPHWgl7LLgoWZ7hTuPFR+AhY1JgCe1GeWN0cHa3yNics
-	 Z7Tgp2hzk6hSx/+adRcJvcqWtJJel6dW5YVHxjktPrFGQgUOg/0Uvu/ishqJGboy0Yl9W
-	 LBSatKksaWQ5fEyE9FZWovR46QEPpWsofjZJZ7ECP2y48OrsVqItdO4NSVquX1kTd4s7Y
-	 kgSijKi+Ub6ZpAdFo/d56DZir/jOtHzF0izKfAtg9vxQailBKfF/VL0Ee2exSLJPkMw==
+	bh=09rC0GG0nTbKzob98Fpwii2zaNl4+mV4i0agaTUP/Tc=;
+	b=0PX1TMqkZ9rqwfofgYmaimwwnVIvYrdIClqpSOaUBRVKBhDBC/lZOGXGfSyvzIxS61hM
+	 mFmLFxhtt6Yy+Ju3jmxMYbUGnO7f3wCnrQUzSB015tuS46XOmKtyhJCtG9XcnsvAvk9o1
+	 RzQTbNppqXlwcbwAwlow7ATkL6vQAeW/zISDsfqVoXfvdstvyE1hcRLI5Aw+z2jCKM0iv
+	 W4GOYJ5fer+x+If8oJb0c1SZ+LUn/tAmECpspZmYu6JgI1n0cQogU+NwHLXHgZbFRwK5s
+	 17JG5/vVd5DnD18m4RlvofYPvAgUWmVHZ5mWI/IZ6bdM54dECZtSVaO5EGqjQpSF/QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2b3lNzP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akMDU9Wt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC958606A31A
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 23:03:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C8D606A31A
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 23:08:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2b3lNzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5458E1F01562;
-	Fri, 11 Dec 2026 23:03:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akMDU9Wt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579361F01562;
+	Fri, 11 Dec 2026 23:08:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797030232;
-	bh=7/iCpA1mBXVPCLq88feF9XavOlR8vnk/IeCcwuDn15o=;
+	s=k20260515; t=1797030503;
+	bh=09rC0GG0nTbKzob98Fpwii2zaNl4+mV4i0agaTUP/Tc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q2b3lNzPwDS09v8jUj4t1O0FnXCLJh74yo305LTuSZDk6rIXkA0L8J/csRjGMyrwL
-	 olIJj+dUZC7NJrbcRTK+r8orVQVJnql8N7aeY0izm8ZQvjh/x4NZnSnFR8JGXNme5b
-	 INdmT4MczErAnGgWBHb+xibL0XxFaSR2TM/psCB0kr4vc/rRI9HMqYKBxu8jFXjRbC
-	 BjHSYw4gLcKVpE9oPTg3Z/PdMJgGWZH+vqM3oBceYyNhcUKRXpTlA2sqdi8sU4xeWZ
-	 hpnPiUUnNcB0Fk+asfW9fCtb4a8WaIM+ryVPxMYarb0qq3IaG1HPJr09wOBJ6raS7k
-	 UmWf1/BT+4VKw==
-Message-ID: <sashiko-outbox-264717@kernel.org>
+	b=akMDU9Wt063T3ity6UNglXFT8HGh9bxMH1Zs2HlokwlZR8OxS8eabYqp29JHPLorJ
+	 Cj0fKk5Ys+/dXxGTTG+pXag4QnMv+W0XUi7T9gEzfps9oV7HD1Lp8pyg8xfD1g6rQu
+	 ZC/3iJ0eD/aw60Nh3y32QKzrFO6asdNZ5iyJu7KeinhxD2ASf7IwffL3g1cjWuYfFi
+	 MmXRRTSEnanCkPUn0XK8ikAGf9pgND37jAZmUClh1vuSKR26IyFGggJcXW2tswCYe/
+	 roqJXlNf4McT4JCjXRACFc52pKVeSp4521hw512pbrL4rrPu6lncXD3ToVQ/xWLt7o
+	 5zMr7TqUoQQsg==
+Message-ID: <sashiko-outbox-264720@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] crypto: amcc - fix the DMA mappings of the
- source and destination
+Subject: Re: [PATCH v2 1/7] crypto: amcc - fix missing DMA memory barriers
+ in descriptor handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Rosen Penev" <rosenp@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
  S. Miller" <davem@davemloft.net>, "James Hsiao" <jhsiao@amcc.com>, "Christian
  Lamparter" <chunkeey@gmail.com>
 Cc: linux-crypto@vger.kernel.org
-In-Reply-To: <20261211224859.570943-6-rosenp@gmail.com>
+In-Reply-To: <20261211224859.570943-2-rosenp@gmail.com>
 References: <20261211224859.570943-1-rosenp@gmail.com>
- <20261211224859.570943-6-rosenp@gmail.com>
+ <20261211224859.570943-2-rosenp@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -63,80 +63,65 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 23:03:51 +0000
+Date: Fri, 11 Dec 2026 23:08:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] crypto: amcc: redundant DMA map and sync on busy/full
+- [Medium] crypto: amcc: missing WRITE_ONCE() on pd_ctl handover in
   crypto4xx_build_pd()
 --
 
-commit abfb238ef68da323fcf3291ad63ae70d9a8eb225
+commit 41c559c550328fcb5fee2c108f54efb2143eb19f
 Author: Rosen Penev <rosenp@gmail.com>
 
-crypto: amcc - fix the DMA mappings of the source and destination
+crypto: amcc - fix missing DMA memory barriers in descriptor handling
 
-This commit switches crypto4xx_build_pd() to map the source with
-dma_map_sg() and the destination with DMA_FROM_DEVICE before reserving
-ring descriptors, recording the mappings in pd_uinfo so the completion
-and error paths unmap what was mapped.
+This commit reorders descriptor submission in crypto4xx_build_pd() to
+clear stale pd_ctl state, publish PD_ENTRY_INUSE with smp_store_release()
+before setting PD_CTL_HOST_READY, and add DMA memory barriers on the
+submission and completion paths.
 
 > diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/c=
 rypto4xx_core.c
-> index cb4ba971957a3..c56298ad3a8fa 100644
+> index a2ad8cf1d2d52..dd3d946c64c67 100644
 > --- a/drivers/crypto/amcc/crypto4xx_core.c
 > +++ b/drivers/crypto/amcc/crypto4xx_core.c
 
 [ ... ]
 
-> @@ -702,6 +716,27 @@ int crypto4xx_build_pd(struct crypto_async_request *=
-req,
+> @@ -871,11 +877,20 @@ int crypto4xx_build_pd(struct crypto_async_request =
+*req,
 >  		}
 >  	}
 > =20
+> +	pd->pd_ctl_len.w =3D 0x00400000 | (assoclen + datalen);
+> +	/* Pairs with smp_load_acquire() in crypto4xx_bh_tasklet_cb(). */
+> +	smp_store_release(&pd_uinfo->state,
+> +			  PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0));
+> +
 > +	/*
-> +	 * Map the buffers before reserving any descriptors, so a mapping
-> +	 * failure has nothing to give back to the rings.
+> +	 * The engine may fetch the descriptor as soon as it sees
+> +	 * PD_CTL_HOST_READY, without waiting for the doorbell below, so
+> +	 * the descriptor and SA must be visible to it first.
 > +	 */
-> +	nmapped =3D dma_map_sg(dev->core_dev->device, src, src_nents,
-> +			     DMA_TO_DEVICE);
-> +	if (!nmapped)
-> +		return -ENOMEM;
-> +	num_gd =3D nmapped =3D=3D 1 ? 0 : nmapped;
-> +
-> +	if (!num_sd) {
-> +		dst_len =3D min(datalen, dst->length);
-> +		dst_dma =3D dma_map_page(dev->core_dev->device, sg_page(dst),
-> +				       dst->offset, dst_len, DMA_FROM_DEVICE);
-> +		if (dma_mapping_error(dev->core_dev->device, dst_dma)) {
-> +			dma_unmap_sg(dev->core_dev->device, src, src_nents,
-> +				     DMA_TO_DEVICE);
-> +			return -ENOMEM;
-> +		}
-> +	}
-> +
->  	/*
->  	 * The follow section of code needs to be protected
->  	 * The gather ring and scatter ring needs to be consecutive
+> +	dma_wmb();
+>  	pd->pd_ctl.w =3D PD_CTL_HOST_READY |
+>  		((crypto_tfm_alg_type(req->tfm) =3D=3D CRYPTO_ALG_TYPE_AEAD) ?
+>  			PD_CTL_HASH_FINAL : 0);
 
 [Severity: Medium]
-Does mapping src and dst before checking ring availability introduce a
-performance regression under saturation?
+Should this handover write to pd->pd_ctl.w use WRITE_ONCE()?
 
-Previously, crypto4xx_build_pd() rejected busy or ring-full requests
-before doing any DMA mapping.  Now every -EBUSY or -EAGAIN rejection
-maps both buffers and then unmaps them via crypto4xx_unmap() without
-DMA_ATTR_SKIP_CPU_SYNC.
+Both union ce_pd_ctl and struct ce_pd are packed, and big-endian PowerPC
+builds do not pass -mno-strict-align.  A plain store lets the compiler
+split the 32-bit write, exposing PD_CTL_HOST_READY to the polling engine
+before PD_CTL_HASH_FINAL is written and corrupting AEAD hash finalization.
 
-On non-coherent PPC44x (CONFIG_NOT_COHERENT_CACHE), both map and unmap
-run __dma_sync(), causing four full-buffer dcache sweeps for each
-rejected request.  Under overload on single-core PPC4xx SoCs, this
-competes with crypto4xx_bh_tasklet_cb() and worsens drop storms.
-
-Checking ring capacity before mapping, or at least passing
-DMA_ATTR_SKIP_CPU_SYNC on the err_unlock unmap path, would avoid this
-overhead.
+Publishing PD_ENTRY_INUSE ahead of this store also lets
+crypto4xx_bh_tasklet_cb() execute READ_ONCE(pd->pd_ctl.w) concurrently
+with it, creating an unmarked data race.  Using WRITE_ONCE() here matches
+the WRITE_ONCE(pd->pd_ctl.w, 0) clear earlier in crypto4xx_build_pd().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211224859.5709=
-43-1-rosenp@gmail.com?part=3D5
+43-1-rosenp@gmail.com?part=3D1
