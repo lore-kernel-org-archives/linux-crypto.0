@@ -1,119 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002900;
-	b=A/pQIGW6+CVWTRVVEh2LZcKVdPwQaZzpVpewBjGRIIdUwnDRVLhMWSb8Whvvv/CEVSzS
-	 OGaFK+cLmIZZPhnfAdBLwpLh8N3vQwi7T7jwwtzhOl+k8/TTGYNJro0a+XNSSOVIH+u2h
-	 yZ81FTkq3BVoEfXb42pSZi5O00Lh4nC1cy6TPhf2jplKDaWyqtLHi8VpTvr51dfnU3I2R
-	 whuAlru9dUFCZIPMhRTTo9CaEWKuwHqxEVQgdCAEgohUaR+YBPODEo7ond5yYo5O/pATF
-	 cwIIEOgAoJkYzTYtqa7mzzzty4fz5i02c6soc2pBBc9vfza1eCuT2VOKgZpMb2bnNAQ==
+	t=1797006433;
+	b=oSB6CEVQ3V5lAIHXwoivFssZQcn0V9nQdXlkAayLak1KUwdFQDb+4lcS7JMD2qIftXLa
+	 0TEFvGrUAdhkqgtcj6TdQftcbdNaoHpzBJKJJXxDy+n0hMDlwH0QJJjziP93GAMK7AJ2a
+	 Uns8P9HbuMDTPaKgrTccDABdpAH1DBhY3/PUTs4g9IgSyKsWlD9kT5mqx6eWB+OAvT3G7
+	 3tdi2wjMGoKpUVNSV4sHaGnN8OCp85x4p3m93ZgdQPGPNKMQ1opVF8VJxhfDBhJakqbnD
+	 2C1CkEaeN+7eodLWf3cWtPQO2J3mhwdKDnCWLpEUFvpUQtF1bRJ4YuXEceQ7v89uDfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002900;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HaOzPLMEqYHvTZobDI7OoVCm5jdgzqMLK+mRTD+JygY=;
-	b=E082hgNL++npb9fSpHnnOm9UArtR2QP4DvzKVFgTSaxJw4VZhQJDMMaUu7n59Avr32Bx
-	 2Xe3ymLhBJDEPoyaAJcvY0fjv8neonMtda3qwJ5725gJOI97sytk3NvzGlRfcTbYQn/gu
-	 u6GSU+h1pOBL+LXya5NOkqvheM6Bwv+vhO0lxsgWtK2kc/4XG9U8KCaksAys7vcRcklC0
-	 /SowZtw6v/uL0tJn7/gkMzWVSnfVzMEjCOskYiIvbNO7kxvQdwflSJypENbC3DnOzrvNF
-	 lP24IdsNmuzx/oQ1p56eYwHrxS1/JENbJOxExXydzRxGuJtE6vCajcP8DRfFxuT91KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006433;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=muAsNhuGlVZT3GOYY6vsZ+I8dD5SGIsjU7pHq7kdLhQ=;
+	b=ovqBXJKTyTAhH14FB6LHFW1Jbkibn4RdFv3I+3LECtnP/0+5GI8AsaKHH7xjOJDAN28h
+	 4cwHgCqTqr+V2z+NapizyZMLNciYqSBw90mZLON8owdcu/QCuxadGg4CyMb71ijFnUTtb
+	 dvISqpkenkW/y3ASq/4KYUX/5/HfpP5s12Xq5XIeSdXkNwAkXzMGjOLBxd/lmhZqgw9Ic
+	 VtbKVLGTlFBEbqnkGlI0h+kmhX4CnfZk1zC2/EgYExMd+IJsyyDGlYZldPG5gmI4dGkBD
+	 sWNA9LYyGV9qE2BiVmr8/M1Qhqj3Z2Es6tYxjh3kKOhl9T0+s5INYSYObqbwZPkIEUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cIp74VGS;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c8EFoeEy;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AEbwtt1i;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733FB606A329
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 15:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 733FB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC752606A31A
+	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 16:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC752606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cIp74VGS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=c8EFoeEy
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEvnhM897828
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 15:28:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=HaOzPLMEqYH
-	vTZobDI7OoVCm5jdgzqMLK+mRTD+JygY=; b=cIp74VGS/PNFdvXgqaX/7o5kHaF
-	kaok1rV0hqE39W9Yt3BmelB6NT9lqm19xAtOuVBEl9t8xS2gNjkRxPZMWC6Qthud
-	V/Hc3/aIDoJwJBY94IQGCHBsX11PZd2FWnxj4SIogcOHBiK1mjFcsXOPOS6TIg1B
-	/4lv6uNXEk2/xvFLvbWNUWRXfQ+5jxWywDkhJEi6GcJVDF6gqLqCMkvc9GDWbi4Y
-	7+9CRV0VJHYVgVDV9Gt9u0DmjyjlRC61NoYu8AJLa2f9W5AoR0Y1zVsbqjsfJhb8
-	ZTtxvvJV0EnDaTUNlMd/IajeHsyS+lsm8GC0sUrbqCX8UjYabREVgWphNNw==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgbt91vfp-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 15:28:19 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce139d76d1eso861212a12.0
-        for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 07:28:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797002898; x=1797607698; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HaOzPLMEqYHvTZobDI7OoVCm5jdgzqMLK+mRTD+JygY=;
-        b=c8EFoeEyg5SrWb/oY+PHsLmUS3Ymg6CihmXhAgyZYwerhrbtDFTQAFCUgt9w3s7SQr
-         wBrc1Mpvq9VgT2CDpbsfrVaWPHrxxzMjRRnfog4E44qeS5C0Hey6dnEBJmdYBb05H6Y4
-         WikpSVEAIkBtTEh8sfmHcsmL46ty1HCMeyY2HeaeTsGVed7+LZQdhUs7n3uoC+Upkdns
-         Qn9f2P1eQaF5/o78dESmnTNCDGOJmmntfAE6k/Z6aflRAkwLPix1rc7KLXT78MIy6H+G
-         3idLIigb+v8EuFzDA9tt6MqqWSOYfROCEe51yKBDwb1ATlHChVarbu3nJz/Ws2e37YLe
-         ZUrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797002898; x=1797607698;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HaOzPLMEqYHvTZobDI7OoVCm5jdgzqMLK+mRTD+JygY=;
-        b=IDtGFe5BZgvo0CXsjzf0g9OR4E1pxkFWWJ93WnHyHGr1xtyETfPJCsjtm6Inil9THy
-         uV6bpjHyDPxgNQJ67fR3QhHC69c2Of/ShBPOeWoRKu8f29wHmh8plQpWkMwY2FSoN5Wz
-         QilZbQIyNPvPtSxJjSI3y+hc7ko03DBcDOAXtMYkIU9mHT92vfItI2u9r7QMgPu+ZZLt
-         sYl3vS/IOJ8tNEV0cxfNyC/ETs/R20I48Bvr6Y+6gtPH+VekOCf6TwFyRBb/36sG4BOl
-         3l0xgixaTlfppd8Mz53nq7oU1fyVuFTArm5wXbbNNC6lvj+yk6oQ8Eo0VsJahl53qXZw
-         3Lrg==
-X-Forwarded-Encrypted: i=1; AL+hErENzYD/EO+4JPtMqJ787tZ7a1pCy9jWDa1+LSjiGjxHua98O47LQfmzUh8GoDgCAto9bKdWgeohpNU6RQo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFH+TuCw8LX5V2lAcyWtUL7izE1wQG26npN8AbxFoJGQC/XGvxi
-	i8YnwVloqGKkQUprpOrXQVw7sdUKikabzPT4P3nBvx14iiT9QwLE6jzHTdjLD4Y0LszwrNH6Vgn
-	ZtwAY9XU2hLi2LsiS9mhX+7Qf2E2kV7995kXMnBDxrp5UAy2RK0vEmNkPK7AqS9EVPb8=
-X-Gm-Gg: AZFdTZf1ULpRuLx7flVHHK1qVHzxDeoIKF7pQ27mHBhO9tGVipxZtXLnY7weDZ0Ub1T
-	Sf7ggKNWImToqdNWvk+K9DnAgR9pdWP7W1bxq8Ap2DqtQgmmGVeGBcdcLWdAsvIQ7zqu9iieZK9
-	i2I17DiTay8nj9zaBEXcwykpkA6TwRH0Hj2elTTfeuAablkKhieBFIZYmdtX5gw5Wb5Mgj5spP7
-	ZrxkB+Hr7GhmPylJsv7XxUoa74/g9EdOchAAQcU3Pz9P9QV7lufPJxVsERwZaT/WtFtTF4l29bS
-	SBEKodlqg0fRJ3xq9B5Lc9H45iZiW+WHL5sfPGPdypcxApndu8S56W6X5DKGdQfr3TQweC0xnjX
-	5iBcUi8Tq//czCAN7D5/iB45nev9wdYbV9T2w/0FP1DboFtWzph5eeaQXL2k9scQBwmnYi0E52a
-	HGFWnES5+UCZ1n4r6pR/0UQpV3//qAKfPqYBq5U8VOI/eCONkNLCeC28c=
-X-Received: by 2002:a17:902:f790:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f47ba00939mr29005145ad.37.1797002898367;
-        Fri, 11 Dec 2026 07:28:18 -0800 (PST)
-X-Received: by 2002:a17:902:f790:b0:2ed:1df2:8b35 with SMTP id d9443c01a7336-2f47ba00939mr29004945ad.37.1797002897923;
-        Fri, 11 Dec 2026 07:28:17 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d8d0ea4sm21326005ad.1.2026.12.11.07.28.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 07:28:17 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        devicetree@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>
-Subject: Re: [PATCH] dt-bindings: crypto: qcom,prng: Document Seca TRNG
-Date: Fri, 11 Dec 2026 20:58:12 +0530
-Message-ID: <20261211152812.1302297-1-yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <b13bc8fa6aac6e9164ce9ad0ab202d0df491331f.1795517666.git.yadu.mg@oss.qualcomm.com>
-References: <b13bc8fa6aac6e9164ce9ad0ab202d0df491331f.1795517666.git.yadu.mg@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AEbwtt1i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mu
+	AsNhuGlVZT3GOYY6vsZ+I8dD5SGIsjU7pHq7kdLhQ=; b=AEbwtt1ichzgOYMQyy
+	HHPcQBeshdfDihFG2mzXB9AOX9yskyE+avVa9kUcdG7nwB+HNJOergHYGkhd/1Bc
+	R8F/gr8dlkarM/9Lh1FdXniVM50gEgqteOwtGkKILgJH696OCYlQjCVxq70pQWKA
+	qTLi8JJvM9ICWjH2gc9IaCFUc=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgC3gDRDJBxrAjiGLQ--.74S2;
+	Sat, 12 Dec 2026 00:26:44 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Forest Huang <foresthhys@163.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org
+Subject: [PATCH v2] crypto: skcipher - reject unsupported continuations
+Date: Sat, 12 Dec 2026 00:26:43 +0800
+Message-ID: <20261211162643.1426847-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261209170407.632979-1-foresthhys@163.com>
+References: <20261209170407.632979-1-foresthhys@163.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -124,34 +64,183 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX2yVhGfM20ybz
- Y2BPEKewQF+WJGJS6tVJtCZodkvG6d7DhoxWod4Nm+uso3Xbc0wOgW8vFbW+ksCflacPsu8Dd8g
- 0UGUDZqExxcwgJoDRPaBqeq34AU6NGQ=
-X-Authority-Analysis: v=2.4 cv=VJBIDNPX c=1 sm=1 tr=0 ts=6b1c1693 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=XaBKu9dhVShpGIRw0_YA:9 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-GUID: QYz4eNh0xQ3wbJ9RnVMbql3_ziuCjFuZ
-X-Proofpoint-ORIG-GUID: QYz4eNh0xQ3wbJ9RnVMbql3_ziuCjFuZ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX50RF4Lv2XgPd
- sxBz5NsW9JGGtZlh0Zi/7pzmBulGjlGxVjrYTRjQ7JIocme1S7ls/iPHL0dKMobNfLx95nxIbHq
- PK26XGziVZ1ai8kjwLJmHJezArsQRbl18uEv8vKt3eNtKAh/PtRdF9NO9s3sUrlulbN296nqkIJ
- LVdfXHcTA40Qy+E282+amFfhfxcWOfvCn47E7i5Zxl7R4eyOUQfeuu7IY/cRBaNQEhVWB+pG523
- 5bVgxmaCtcD45HY6pthhYwFXF46UA95FSTpqrRgzc1Jf6qzgM9d5pAVMex93qlTnbQKNB7j91Dy
- DA0AjTANmTDRYFLwSuG5Sl6KsEMkLcmRGBKXtWRm4pXpRapO1S8WatN01s26G4heD7qQNzG+GRU
- BDqk6T7nUV7ByAZuYOrDAzMmjLHwCk7E8QMqhfZTYNLDtpf/4D1tB+UcPVVPjaXCMMU4KwF+QEf
- p/Nh3e8R4oBGxjNpThw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0
- priorityscore=1501 clxscore=1015 adultscore=0 spamscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110061
+X-CM-TRANSID:PigvCgC3gDRDJBxrAjiGLQ--.74S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuw4xtw4rXFWfJFy5tFyDAwb_yoWxZryrpF
+	4IkFZayFy5JF42934xJF95JryrG3Wfua12kw48Cr93GF97XrWrWrZ2yw15ZFW5XFn8JFyU
+	tr4q9w45uw1qgFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRhXosUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8gT7A2scJES0pAAA3J
 
-Superseded by v2, please drop this one:
-https://lore.kernel.org/r/07d2545b5bb6bc292ea394e1683ab3c5b757fe94.1796214626.git.yadu.mg@oss.qualcomm.com
+crypto: skcipher - reject unsupported continuations
 
-Yadu
+AF_ALG marks partial skcipher requests with CRYPTO_SKCIPHER_REQ_CONT
+or CRYPTO_SKCIPHER_REQ_NOTFINAL.  crypto_skcipher forwards these
+requests to every algorithm, although most implementations do not
+preserve state across requests.  xts(aes) then silently returns
+ciphertext that differs from one-shot processing.
+
+Add an explicit capability for algorithms that support partial requests.
+lskcipher implementations support them by construction.  Opt in the ECB,
+CBC, and CTR implementations that already handle incremental requests,
+and reject partial requests for all other algorithms before AF_ALG
+returns a partial result.
+
+Signed-off-by: Forest Huang <foresthhys@163.com>
+
+---
+
+Changes in v2:
+
+- Rework the fix from an xts(aes)-specific continuation change into a
+  generic skcipher capability check.
+- Remove the incorrect Fixes tag.
+- Add coverage for rejected XTS continuations and preserved ECB/CBC/CTR
+  continuation.
+
+Testing:
+- Unmodified kernel: xts(aes) MSG_MORE and short-receive continuation
+  return data that differs from one-shot output.
+- Patched kernel: both paths return EOPNOTSUPP.  One-shot xts(aes)
+  encryption and decryption succeed.  ECB, CBC, and CTR continuation
+  match one-shot output.  xts(camellia) continuation is rejected.
+- The patch passes checkpatch --strict with no findings.
+
+Original-bug reproducer and logs:
+console output:
+https://gist.githubusercontent.com/ForestHYS/c7303ce0b2700e181c8bcf2acebb6e61/raw/137f403972e69fb99b71c2b64b872af9b7061722/console-output.txt
+kernel config:
+https://gist.githubusercontent.com/ForestHYS/c7303ce0b2700e181c8bcf2acebb6e61/raw/137f403972e69fb99b71c2b64b872af9b7061722/kernel-config.txt
+reproducer:
+https://gist.githubusercontent.com/ForestHYS/c7303ce0b2700e181c8bcf2acebb6e61/raw/137f403972e69fb99b71c2b64b872af9b7061722/poc.c
+
+ crypto/aes.c              |  3 +++
+ crypto/algif_skcipher.c   |  5 +++++
+ crypto/ctr.c              |  1 +
+ crypto/skcipher.c         | 10 ++++++++++
+ include/crypto/skcipher.h | 21 +++++++++++++++++++++
+ 5 files changed, 40 insertions(+)
+
+diff --git a/crypto/aes.c b/crypto/aes.c
+index 9508a975d8ea..4caf06638a12 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -612,6 +612,7 @@ static struct skcipher_alg skcipher_algs[] = {
+ 		.base.cra_driver_name = "ecb-aes-lib",
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++		.base.cra_flags = CRYPTO_ALG_SKCIPHER_CONT,
+ 		.base.cra_blocksize = AES_BLOCK_SIZE,
+ 		.base.cra_ctxsize = sizeof(struct aes_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -628,6 +629,7 @@ static struct skcipher_alg skcipher_algs[] = {
+ 		.base.cra_driver_name = "cbc-aes-lib",
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++		.base.cra_flags = CRYPTO_ALG_SKCIPHER_CONT,
+ 		.base.cra_blocksize = AES_BLOCK_SIZE,
+ 		.base.cra_ctxsize = sizeof(struct aes_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -673,6 +675,7 @@ static struct skcipher_alg skcipher_algs[] = {
+ 		.base.cra_driver_name = "ctr-aes-lib",
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++		.base.cra_flags = CRYPTO_ALG_SKCIPHER_CONT,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_enckey),
+ 		.base.cra_module = THIS_MODULE,
+diff --git a/crypto/algif_skcipher.c b/crypto/algif_skcipher.c
+index 291dbd698932..55a7adf8d973 100644
+--- a/crypto/algif_skcipher.c
++++ b/crypto/algif_skcipher.c
+@@ -137,6 +137,11 @@ static int _skcipher_recvmsg(struct socket *sock, struct msghdr *msg,
+ 	if (ctx->more || len < ctx->used) {
+ 		size_t excess = len % bs;
+ 
++		if (!crypto_skcipher_supports_cont(tfm)) {
++			err = -EOPNOTSUPP;
++			goto free;
++		}
++
+ 		len -= excess;
+ 		iov_iter_revert(&msg->msg_iter, excess);
+ 
+diff --git a/crypto/ctr.c b/crypto/ctr.c
+index a388f0ceb3a0..7393739c1958 100644
+--- a/crypto/ctr.c
++++ b/crypto/ctr.c
+@@ -147,6 +147,7 @@ static int crypto_ctr_create(struct crypto_template *tmpl, struct rtattr **tb)
+ 
+ 	/* CTR mode is a stream cipher. */
+ 	inst->alg.base.cra_blocksize = 1;
++	inst->alg.base.cra_flags |= CRYPTO_ALG_SKCIPHER_CONT;
+ 
+ 	/*
+ 	 * To simplify the implementation, configure the skcipher walk to only
+diff --git a/crypto/skcipher.c b/crypto/skcipher.c
+index 617e840432b1..5d7c5a7bd9a3 100644
+--- a/crypto/skcipher.c
++++ b/crypto/skcipher.c
+@@ -439,6 +439,11 @@ int crypto_skcipher_encrypt(struct skcipher_request *req)
+ 
+ 	if (crypto_skcipher_get_flags(tfm) & CRYPTO_TFM_NEED_KEY)
+ 		return -ENOKEY;
++	if (unlikely((req->base.flags &
++		      (CRYPTO_SKCIPHER_REQ_CONT |
++		       CRYPTO_SKCIPHER_REQ_NOTFINAL)) &&
++		     !crypto_skcipher_supports_cont(tfm)))
++		return -EOPNOTSUPP;
+ 	if (alg->co.base.cra_type != &crypto_skcipher_type)
+ 		return crypto_lskcipher_encrypt_sg(req);
+ 	return alg->encrypt(req);
+@@ -452,6 +457,11 @@ int crypto_skcipher_decrypt(struct skcipher_request *req)
+ 
+ 	if (crypto_skcipher_get_flags(tfm) & CRYPTO_TFM_NEED_KEY)
+ 		return -ENOKEY;
++	if (unlikely((req->base.flags &
++		      (CRYPTO_SKCIPHER_REQ_CONT |
++		       CRYPTO_SKCIPHER_REQ_NOTFINAL)) &&
++		     !crypto_skcipher_supports_cont(tfm)))
++		return -EOPNOTSUPP;
+ 	if (alg->co.base.cra_type != &crypto_skcipher_type)
+ 		return crypto_lskcipher_decrypt_sg(req);
+ 	return alg->decrypt(req);
+diff --git a/include/crypto/skcipher.h b/include/crypto/skcipher.h
+index 4efe2ca8c4d1..7792340e2943 100644
+--- a/include/crypto/skcipher.h
++++ b/include/crypto/skcipher.h
+@@ -26,6 +26,12 @@
+ /* Set this bit if the skcipher operation is not final. */
+ #define CRYPTO_SKCIPHER_REQ_NOTFINAL	0x00000002
+ 
++/*
++ * Set if the skcipher algorithm supports non-final and continuation
++ * requests.  lskcipher algorithms support them by construction.
++ */
++#define CRYPTO_ALG_SKCIPHER_CONT	0x80000000
++
+ struct scatterlist;
+ 
+ /**
+@@ -377,6 +383,21 @@ static inline struct skcipher_alg_common *crypto_skcipher_alg_common(
+ 			    struct skcipher_alg_common, base);
+ }
+ 
++/**
++ * crypto_skcipher_supports_cont() - check partial request support
++ * @tfm: cipher handle
++ *
++ * Return: true if @tfm supports non-final and continuation requests.
++ */
++static inline bool crypto_skcipher_supports_cont(struct crypto_skcipher *tfm)
++{
++	const struct skcipher_alg_common *alg = crypto_skcipher_alg_common(tfm);
++
++	return (alg->base.cra_flags & CRYPTO_ALG_TYPE_MASK) ==
++			CRYPTO_ALG_TYPE_LSKCIPHER ||
++	       (alg->base.cra_flags & CRYPTO_ALG_SKCIPHER_CONT);
++}
++
+ static inline struct skcipher_alg *crypto_skcipher_alg(
+ 	struct crypto_skcipher *tfm)
+ {
+
