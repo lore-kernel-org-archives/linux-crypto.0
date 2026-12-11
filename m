@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992139;
-	b=fwhNZqPsNMoDbscyJ+AsuIgyGClq9pl9ip+ph1Ekb7qbIyjVRg/x+mHlMVMPZyMmK2+p
-	 6oFYG48ae09oPkoH1hgz6Qy96L/HPKcmeXEyOofMfga+lNU1MOBrd/DZWt+OJW8+GA8A/
-	 fDzDA4sn7w0IDNJvg5tbKc84Sg5C0wJE22qYgVjgOGGaWtVQhk+GvqrSL18e5/tcgiD7i
-	 9Bt6FLMgtNhmU+D9X1heb7X+aPuPfZbrDptwW7h9oBg1e8xNiU2cVbWOB3oEGhJ6xzCf3
-	 z6TvUP65un7rQXzx835a1VbJNsP4Tneb9iXjZtUl3yifrMycjBzZKClbWjz1RmEIIHw==
+	t=1796992147;
+	b=4uhz019gASU87QN3moW9aOwO1Dryjsw0NVEGZcQ7B/kYEMoXoBs2n6olwERrkhNgcDVs
+	 H17/oqweWsIQ6pyr4U1l+f6tMDz8/htq10ioo6qFpurOaYXRYQ9Nq+4zSVfEaWnQ27g3r
+	 3XWsowwSbDdRtH1tqkgaISqahJdIVuDaReVhUaSr14AxpMAeHLzZH0n3E2/NCj5Qy4J4w
+	 Q/83Rgy3tgw+A6ff+2qanJuGsIJ/Vs+b0Ocb4wLe/3vJIssl5zKjPv5i8OixJG4b3NVfH
+	 1cRxr07YLUvQ9KJvdW/Co+YFEsYfurDGqTaT8TEv56fyJD9T2Cm7bDTkp/QQKDaRJxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992147;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=cPd2tq28enOkKTMYYlfcMFpvaOIfnFu+nzljspLJjIQ=;
-	b=i+OfzW7qURViwh28BQqhnJ2ADjVxoLTzzEq4DVOO5bSXnWUxWoSmdP/K/qdLNAsxAYWW
-	 vqL5I3NLV2He9k96MtQOM36xeialif/YmbN8aaIQiwSB28aS6Z13IP0AxNm6hlQXpGVdq
-	 wbc0VqjUHpVOIS7ITCfgqmlCUuQKU0qf9qpQtDfjczhh1au6iC5wbbn0EwkfoIPrHsCne
-	 dIna2UPeX3MznM6uynIAqpZdbFEub4O+dcqziiRIOBBrJQKxR4TogXiuKN0eIWtjfRS8S
-	 DXEhIq8/LJr+xT8Sa38e/jB2xJh7fMYg8XMz5WHR/16Tndcl+u21WFYh5/3RWcx68Xw==
+	bh=0vUj8Lsb6C+TitW5/oPkejHDXrI138oKC4oCTTTIwTg=;
+	b=npfz7qzGhjEH3RdU0NSpQLqUcso0GDq3wnTm76Yxt9Iu/5SVQJ7UM15TtzKGlpszBGgl
+	 4Am8L5wNRt1nTIdeQpLqsBy5s2Y8GMV9OXwFE7JIdSNjimhJlUvyFpmUMPkj5HTH1+ymO
+	 S6llAaeHniwYfKIRtIJCYs7uJ41tTD82SV3kqK5Yy8Zu6aCMhUSjefSVWbXGsDcMlPVdW
+	 sQPOCeTolCqY6mlbapANbikfLtMv7hi6m2J2d9qaUSD9e9ARxabvst8UQn/ce/tfu6QEI
+	 b89HGiOPyfn2poMQIe+xMCUlC+C+OE2R8FUx8Zl3E+mT5kVPtzR9JZbDXo+4ElhdJfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=ZiGvBmdg;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=fwI47dux;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E8BD606A325
-	for <linux-crypto@vger.kernel.org>; Fri, 11 Dec 2026 12:28:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E8BD606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7B8606A31A;
+	Fri, 11 Dec 2026 12:29:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F7B8606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=ZiGvBmdg
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=fwI47dux
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=cPd2tq28enOkKTMYYlfcMFpvaOIfnFu+nzljspLJjIQ=; 
-	b=ZiGvBmdglevN3sgjRhbJGJ0GOHyZGspVF3BH6uV8xXp5ADxI74tYzyF/DOcQdl1m1X4XaX+DrY5
-	+eqqvtLHnq1oZfMgoUlJJkklMHFiO81fOIXMSRKvBnOPQaeEOmKqSRnEBJ9UudGE2xhzqV7H+n54S
-	+FEB0fm+q91owz7DMIRnNPdkrdFMOj0v61tY+tmS6cBubx6dfl3/ZEmlA3wIBAH34x31XCcLwWlc8
-	t2yxVbMeiTwiMr8yX60RyyXwFCHkWYcrgb7gXYqWk8VlQ0SD0xJ61sVx/iacUYxFiI6MOWo7XTweR
-	iMXLp9Vqyg2Gm32+IJbLpMfvLz8OhqZwIeEg==;
+	from:content-type:reply-to; bh=0vUj8Lsb6C+TitW5/oPkejHDXrI138oKC4oCTTTIwTg=; 
+	b=fwI47duxPZLXJHAdqyxN+QppcjqrLJD1mjB18pMSMbelH7j2X5goUL1yKWDv/X5zr2H104IoaCy
+	ygdHnGDuMEbSkX62KGABzUqvxp/UtbM6WCzGgMLuiqlL6cSMREmXVot89jTm+oDc6WhrH8MLUOYzg
+	EDfQWz1T3DZEV8IfMtgJlvZvwpuOvMAYZdjFQ69wIK7M5GKwETdiO4MBsyfuUegYzX2LRwTF+K5CD
+	RarvZfb+EYsN8XyCzLQn4m3gTSvS2IaW5NpiNH2DiYM7nEN4l9ic5GhkHSPw4lGjlrRuSfyaydt32
+	sJGd2l7s9EaB7YSHeZrR/M5EWmUCCatSGaAg==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzk3-0000000834w-1GTb;
-	Fri, 11 Dec 2026 20:28:52 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:28:51 +0800
-Date: Fri, 11 Dec 2026 20:28:51 +0800
+	id 1xbzkF-0000000835r-2g6p;
+	Fri, 11 Dec 2026 20:29:04 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:29:03 +0800
+Date: Fri, 11 Dec 2026 20:29:03 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Wang Jinchao <wangjinchao@xfusion.com>,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] crypto: pcrypt - Make sure the instance can be
- found by the requested name
-Message-ID: <axvsg9bDXYPfwv_W@gondor.apana.org.au>
-References: <20261204223734.4111964-1-antonio@mandelbit.com>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: crypto4xx - fix double-free in
+ crypto4xx_destroy_pdr()
+Message-ID: <axvsjynVE4YOJFfM@gondor.apana.org.au>
+References: <20261205015633.1478657-1-0xbeac@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,54 +67,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204223734.4111964-1-antonio@mandelbit.com>
+In-Reply-To: <20261205015633.1478657-1-0xbeac@gmail.com>
 
-On Fri, Dec 04, 2026 at 11:37:31PM +0100, Antonio Quartulli wrote:
-> v1 refused to wrap a pcrypt instance. As Herbert suggested, patch 1
-> instead refuses to create an instance that cannot be found under the
-> requested name. pcrypt keeps the inner cra_name, so this means the inner
-> algorithm must be named by its driver name.
+On Sat, Dec 05, 2026 at 09:56:33AM +0800, Yuansheng Yang wrote:
+> In crypto4xx_build_pdr(), if kzalloc_objs() fails for dev->pdr_uinfo,
+> the error path frees dev->pdr via dma_free_coherent() and returns
+> -ENOMEM without clearing dev->pdr to NULL.
 > 
-> This can break existing setups, so please decide whether that is
-> acceptable. Requesting pcrypt with a generic inner name, e.g.
-> pcrypt(rfc4106(gcm(aes))), has always returned an error (-EAGAIN, or
-> -ENAMETOOLONG once nesting overflows the name), but as a side effect it
-> registered a pcrypt instance, which later allocations by the generic name
-> pick up by priority. Setups may rely on that despite the error. With
-> patch 1 such requests fail with -EINVAL and register nothing, so those
-> setups silently stop using pcrypt.
+> Its sole caller, crypto4xx_probe(), jumps to err_build_sdr: on error
+> and invokes crypto4xx_destroy_pdr(), which checks if (dev->pdr) and
+> frees the same coherent DMA buffer a second time:
 > 
-> The only in-tree example is the setup in tcrypt_speed_compare.py. Under
-> virtme-ng on v7.4-rc4, its mode 211 run benchmarks
-> pcrypt(rfc4106-gcm-aes-lib) before patch 1 and rfc4106-gcm-aes-lib after.
-> Patch 2 makes it wrap the driver name.
+>   DMA-API: crypto4xx: device driver tries to free DMA memory it has not allocated
+>   Call Trace:
+>    check_unmap
+>    debug_dma_free_coherent
+>    dma_free_attrs
+>    crypto4xx_destroy_pdr
+>    crypto4xx_probe
 > 
-> If generic names should keep working, an alternative is to name the
-> instance after the request (driver name pcrypt(rfc4106(gcm(aes)))) so the
-> lookup finds it, at the cost of the driver name no longer identifying the
-> inner implementation.
+>   Trying to vunmap() nonexistent vm area
+>   Call Trace:
+>    vunmap
+>    dma_direct_free
+>    crypto4xx_destroy_pdr
+>    crypto4xx_probe
 > 
-> Tested on v7.4-rc4 with virtme-ng: generic-name requests through
-> crypto_user NEWALG and AF_ALG fail with -EINVAL and register nothing
-> (before: one more nesting level per NEWALG); driver-name requests work
-> as before and pass the selftests; a generic-name request with a pcrypt
-> instance present no longer nests.
+> Remove the redundant dma_free_coherent() call in crypto4xx_build_pdr()
+> so all PDR cleanup is handled uniformly by crypto4xx_destroy_pdr() on
+> probe error, matching commit 746c908c4d72 ("crypto: crypto4xx - fix
+> double-free in crypto4xx_destroy_sdr").
 > 
-> v1: https://lore.kernel.org/linux-crypto/20261124132443.3666372-1-antonio@mandelbit.com/
+> Fixes: 5d59ad6eea82 ("crypto: crypto4xx - fix crypto4xx_build_pdr, crypto4xx_build_sdr leak")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> ---
+> Cross-compiled for PowerPC 44x (ARCH=powerpc) with W=1 (0 warnings) and
+> verified on v7.4-rc5 in QEMU sam460ex (canyonlands.dtb) with
+> CONFIG_KASAN=y, CONFIG_DMA_API_DEBUG=y, and fail_page_alloc injected on
+> dev->pdr_uinfo allocation: before the fix, probing fails with DMA-API
+> and vunmap double-free warnings in crypto4xx_destroy_pdr(); after the
+> fix, 10/10 failed probe iterations return -ENOMEM cleanly with 0 errors
+> or warnings.
 > 
-> Antonio Quartulli (2):
->   crypto: pcrypt - Make sure the instance can be found by the requested
->     name
->   crypto: tcrypt - Wrap the driver name in the pcrypt speed example
-> 
->  crypto/pcrypt.c                             | 17 ++++++++++++++---
->  tools/crypto/tcrypt/tcrypt_speed_compare.py | 13 +++++++++++--
->  2 files changed, 25 insertions(+), 5 deletions(-)
-> 
-> -- 
-> 2.56.1
+>  drivers/crypto/amcc/crypto4xx_core.c | 7 +------
+>  1 file changed, 1 insertion(+), 6 deletions(-)
 
-All applied.  Thanks.
+Patch applied.  Thanks.
 -- 
 Email: Herbert Xu <herbert@gondor.apana.org.au>
 Home Page: http://gondor.apana.org.au/~herbert/
