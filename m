@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071927;
-	b=zExyjcKa7z7NzIf0zOd4ylACNA9NRNiZQ6Vl/9OZw2hbi0RxXzPXOpb7JISRdW0pJdWC
-	 qpS6WW0Rp8wd5NRMKXL1fv7jQvu3SWfkzt79OGvkHT8kTSzygt8SoqzYgv+RNN9/IeySI
-	 6eTo25NXlSex4Iw65Cnff4lzN9Sq2S3qBTTsU9gn0pzZ/REqqJge+w2e784Ee8L50efmJ
-	 zwxkwjwr3BiJnijasp2YQxpQIQx3VXB45kYFjU8JBO8Ujw2iIJbgbiGRafJEjSWCtKyDO
-	 zWDC70Djkp4HmbZOZkNyaQPgA3UYPuv9X9ht6GfZcTrpAoL8cfHgfaiXQjtUe4glTWw==
+	t=1797072932;
+	b=AOEmqlw/7B95TMRqWekpXXuKbc+bT6LSr6bgRyQM27zFmL5VijNKIUMftgAeXaoXvaik
+	 YzQVFn3W9/RRiiJTcbrLQfRZoVsV5Ewt49aoxoL5/pG/mbMVgX4akkbbWWFw6fKjH0DD5
+	 LmtY98U84WaupZoknKUsg1RAtReT786HFRInPSNUwsQJy4fHu2lSYAkvrNdes429DG69R
+	 wdZaIYeHUNc+C7FGxzgqnj7rQg9b4QMxh0DvbArzOVcxnx6RF2z0k+P+lvA/t8CjkducU
+	 04DfiOr/Qaq2kp8cUcnTiMs6vLXmMin2+YkzF7b6+xNHH+VRTZedfdNdAoGC/GLg6Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071927;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=L7CpCEhNe2c2Poyv6QtwxEi4Ao9crm7jp38KZxXDGhY=;
-	b=jhFu7OhPOllBzOO+8DfTUAHmWgy4kb4i0tKVhw6Xwdev7T621Y8OmXUxOPrGWCnQm5qT
-	 c6yFYLOUz/rH0O04KVRndcZvFZkOVclVOOw+f23ChkdrNwYrYtBAcZaQlzWdSQ2LeEvhf
-	 iw5Dn0LHyq6sBNMaQUgBwn0+Dl9R+GMkkp9JS5br8trEqD3QPBPDnIrYjT/y2BnFIcc3q
-	 oVyrznxZfPQgjymCTRhyHwhuSJ9cNsF0DMSZzX3losqRe93Ua7Dge7n/o/fy/mbitdkJV
-	 s/Fo5QXRxxqAx63R0dUDo0VQHsHXOMQvzDZcDLzjD1MaJgCYSJ8B08qnK8sHnut9xcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072932;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Chr8SmRS7K6xTXmJjtgtNVCEaVj56SpmXiWAWOSs3o0=;
+	b=L7F4V4QISpjW8bwktMPze6E1b2Lg7YYMmRS4xBhc1ifIdRIeeGbjEy1xGJ1b8K2LwqNL
+	 0eSFEcQcTb0rgMsg/9v0HyQ3wp4uuff3JP14A9ipIzeLxdCICCC1ueby+KQzmvwpWVx9H
+	 DIQ0RVnJYepm0CgLi53raoIfFL7K7DvqFTOXIMS01nneFFd0hNfF9iMwOKShnEGrgD9Xt
+	 srwE3l3og8hoaTniHa4gWWOeAeTzp+DrQTaZ2KS5WgI7hBaL68krIhQtKBkDKiUeXKVdy
+	 YIGpT1FUaHLmJxMzG7ZEglTMbEgtcGojxkg/jrrGGO6WqoVolUNJV8kYLCAFpOmtCpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3FXamHv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=T57jTLOz;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E81C606A31D
-	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 10:38:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0265E606A329;
+	Sat, 12 Dec 2026 10:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0265E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3FXamHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC59B1F01562;
-	Sat, 12 Dec 2026 10:38:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797071927;
-	bh=L7CpCEhNe2c2Poyv6QtwxEi4Ao9crm7jp38KZxXDGhY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=e3FXamHvF7sKK/p0i/uAf5GBmTk86ZR066DO9BkmVzKgx0C7cE23boNR8jmcU+bPF
-	 KIWKtFZrkogErU5+i1vyHi1uwgaa9M4bZM1/m+2+ZNXBlHaMk+PKYOkqQaAbNbIgAH
-	 0qxi9cz5VAQ3nNUoP+gvKjunbQv+z1cTw0jZ8ZwM28lXpaR5IJqjtYy86vYOADB0ZO
-	 gkNa8hn+bQiSqAJFY9M8n6ZbCeOMEYVKMm6nd5UE3eaRakAB4pJslqUiAMK7harZio
-	 wGOlabsgUcJtJV8pXe5cgE6TGOSSawYiqmn5X/VabYh9dNgRoN4l6bVpqqp14cCsgz
-	 tkLmvvvS3yKPQ==
-Message-ID: <sashiko-outbox-265410@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] crypto: qat - fix configuration use-after-free
- during removal
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lingfei Cheng" <chenglingfei@foxmail.com>, "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>
-Cc: qat-linux@intel.com, linux-crypto@vger.kernel.org, "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <tencent_42C1EBF089D261FFF3F4C5D9FC084312830A@qq.com>
-References: <sashiko-outbox-265020@kernel.org>
- <tencent_42C1EBF089D261FFF3F4C5D9FC084312830A@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=T57jTLOz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ch
+	r8SmRS7K6xTXmJjtgtNVCEaVj56SpmXiWAWOSs3o0=; b=T57jTLOzdoSoUDHMMQ
+	nvjAFKt/9UaIhVLzeYwU7UE1eS3w4n2u3ga57NOIsFI7HAF7MbNh/3WQZm90nClm
+	k81v1jP0yIcHL+GoOrplS5Pbz3bSRzkO+WPkyzEeEx4/Bc3cSgjXrJ9QWJPAAxDM
+	37yLcAaCvep9xBrHmZwLRyXLc=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3PzHkJx1rbKkoPQ--.7160S2;
+	Sat, 12 Dec 2026 18:54:29 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: marvell/octeontx - check array bounds before writing in ucode_load_store()
+Date: Sat, 12 Dec 2026 18:54:27 +0800
+Message-ID: <20261212105427.82898-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,109 +63,86 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 10:38:46 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3PzHkJx1rbKkoPQ--.7160S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWxJrW7Zr4xXr48Jw1kKrg_yoW5XF1fpa
+	93AayjyF18XF90kryrCrW8Crn8Jws7tFWfGrZ7KFn2yrnrJw1xXrW2y3WIgFW7WrWkAw1a
+	qay5Jry0qws8AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jNiSLUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wUluGsdJ+WdGgAA3c
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] crypto: qat: slab UAF of dev_cfg_data->lock in
-  up_read()/up_write()
---
+ucode_load_store() declares engs[] and ucode_filename[] on the stack
+with OTX_CPT_MAX_ETYPES_PER_GRP (1) entry each. The "se:" and "ae:"
+branches only check has_se/has_ae before writing engs[grp_idx], so an
+input specifying both engine types writes past engs[] before the
+post-loop check runs. Likewise, the filename branch checks
+"ucode_idx > 1", allowing a second filename to write past
+ucode_filename[].
 
-commit 01a010076bc6fad583c4a0d6f520ccd86be972b0
-Author: Lingfei Cheng <chenglingfei@foxmail.com>
+Guard grp_idx and ucode_idx against OTX_CPT_MAX_ETYPES_PER_GRP before
+indexing either stack array, and remove the now-unreachable post-loop
+checks.
 
-crypto: qat - fix configuration use-after-free during removal
+LLM assistance was used for code review.
+Runtime testing was not performed due to lack of the required hardware.
 
-This patch adds a cfg_lock rw_semaphore to struct adf_accel_dev to
-protect the lifetime of accel_dev->cfg during device removal.
-Configuration accessors acquire cfg_lock to capture accel_dev->cfg, lock
-cfg->lock, and then release cfg_lock before using and unlocking
-cfg->lock, while adf_cfg_dev_remove() clears accel_dev->cfg and frees it
-under cfg_lock.
+Fixes: d9110b0b01ff ("crypto: marvell - add support for OCTEON TX CPT engine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ .../crypto/marvell/octeontx/otx_cptpf_ucode.c    | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-> diff --git a/drivers/crypto/intel/qat/qat_common/adf_cfg.c b/drivers/cryp=
-to/intel/qat/qat_common/adf_cfg.c
-> index e2ef5284abef1..9b0ea80ac97c9 100644
-> --- a/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-> +++ b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
+diff --git a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
+index c66cd3229..89b7773c0 100644
+--- a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
++++ b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
+@@ -1351,7 +1351,8 @@ static ssize_t ucode_load_store(struct device *dev,
+ 			if (strlen(val) != 4)
+ 				goto err_print;
+ 		} else if (!strncasecmp(val, "se", 2) && strchr(val, ':')) {
+-			if (has_se || ucode_idx)
++			if (has_se || ucode_idx ||
++			    grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
+ 				goto err_print;
+ 			tmp = strim(strsep(&val, ":"));
+ 			if (!val)
+@@ -1363,7 +1364,8 @@ static ssize_t ucode_load_store(struct device *dev,
+ 			engs[grp_idx++].type = OTX_CPT_SE_TYPES;
+ 			has_se = true;
+ 		} else if (!strncasecmp(val, "ae", 2) && strchr(val, ':')) {
+-			if (has_ae || ucode_idx)
++			if (has_ae || ucode_idx ||
++			    grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
+ 				goto err_print;
+ 			tmp = strim(strsep(&val, ":"));
+ 			if (!val)
+@@ -1375,7 +1377,7 @@ static ssize_t ucode_load_store(struct device *dev,
+ 			engs[grp_idx++].type = OTX_CPT_AE_TYPES;
+ 			has_ae = true;
+ 		} else {
+-			if (ucode_idx > 1)
++			if (ucode_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
+ 				goto err_print;
+ 			if (!strlen(val))
+ 				goto err_print;
+@@ -1390,14 +1392,6 @@ static ssize_t ucode_load_store(struct device *dev,
+ 		if (!(grp_idx && ucode_idx))
+ 			goto err_print;
+ 
+-		if (ucode_idx > 1 && grp_idx < 2)
+-			goto err_print;
+-
+-		if (grp_idx > OTX_CPT_MAX_ETYPES_PER_GRP) {
+-			err_msg = "Error max 2 engine types can be attached";
+-			goto err_print;
+-		}
+-
+ 	} else {
+ 		if (del_grp_idx < 0 ||
+ 		    del_grp_idx >= OTX_CPT_MAX_ENGINE_GROUPS) {
 
-[ ... ]
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-> @@ -126,16 +148,20 @@ void adf_cfg_del_all_except(struct adf_accel_dev *a=
-ccel_dev,
->   */
->  void adf_cfg_dev_remove(struct adf_accel_dev *accel_dev)
->  {
-> -	struct adf_cfg_device_data *dev_cfg_data =3D accel_dev->cfg;
-> +	struct adf_cfg_device_data *dev_cfg_data;
-> =20
-> -	if (!dev_cfg_data)
-> +	down_write(&accel_dev->cfg_lock);
-> +	dev_cfg_data =3D accel_dev->cfg;
-> +	if (!dev_cfg_data) {
-> +		up_write(&accel_dev->cfg_lock);
->  		return;
-> -
-> +	}
-> +	accel_dev->cfg =3D NULL;
->  	down_write(&dev_cfg_data->lock);
->  	adf_cfg_section_del_all(&dev_cfg_data->sec_list);
->  	up_write(&dev_cfg_data->lock);
->  	kfree(dev_cfg_data);
-> -	accel_dev->cfg =3D NULL;
-> +	up_write(&accel_dev->cfg_lock);
->  }
->  EXPORT_SYMBOL_GPL(adf_cfg_dev_remove);
-
-[Severity: High]
-Can kfree(dev_cfg_data) here cause a use-after-free on dev_cfg_data->lock
-in a concurrent up_read() or up_write()?
-
-Because the configuration accessors drop accel_dev->cfg_lock before
-calling up_read(&cfg->lock) or up_write(&cfg->lock), adf_cfg_dev_remove()
-can acquire, release, and free dev_cfg_data while an unlocker is still
-finishing __up_read() or __up_write():
-
-CPU0                                CPU1
-adf_cfg_get_param_value()
-  down_read(&accel_dev->cfg_lock)
-  down_read(&cfg->lock)
-  up_read(&accel_dev->cfg_lock)
-                                    adf_cfg_dev_remove()
-                                      down_write(&accel_dev->cfg_lock)
-                                      accel_dev->cfg =3D NULL
-                                      down_write(&cfg->lock)
-                                        lock(&sem->wait_lock)
-                                        set RWSEM_FLAG_WAITERS
-  up_read(&cfg->lock)
-    __up_read()
-      dec RWSEM_READER_BIAS
-      sees RWSEM_FLAG_WAITERS
-                                        rwsem_try_write_lock() succeeds
-                                        unlock(&sem->wait_lock)
-                                      adf_cfg_section_del_all(...)
-                                      up_write(&cfg->lock)
-                                      kfree(cfg)
-      clear_nonspinnable(sem)
-      rwsem_wake(sem)  <-- use-after-free
-
-Acquiring and releasing an embedded rw_semaphore does not wait for a
-previous holder to finish waking waiters in __up_read(), __up_write(), or
-rwbase_read_unlock() on CONFIG_PREEMPT_RT.  Once CPU0 decrements
-sem->count, CPU1 can take the lock and free dev_cfg_data before CPU0
-accesses sem->owner and sem->wait_lock.
-
-The same race affects the other accessors that release cfg_lock early
-(adf_cfg_add_key_value_param(), adf_cfg_section_add(),
-adf_cfg_del_all_except(), and adf_cfg_dev_dbgfs_add()).  A concurrent
-sysfs read via cfg_services_show() during device removal can therefore
-still hit a slab-use-after-free and corrupt heap memory or panic.
-
-Keeping accel_dev->cfg_lock held until after up_read(&cfg->lock) or
-up_write(&cfg->lock) returns (or reference-counting
-struct adf_cfg_device_data) would prevent freeing the lock while an
-unlocker is still using it.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_42C1EBF089D=
-261FFF3F4C5D9FC084312830A@qq.com?part=3D1
