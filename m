@@ -1,81 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.192
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797069616;
-	b=dZhXvfCQc7tKuHYfKyrKIBWkixHJCfL41tqjVYXCcWB02Ag+oJg130tTtcuU3AtYEJQm
-	 DVtFk1ZAG/2L5/KKGA1gdWxz5y+F6k8XAca84WQ+Hy6GOQ8Br62H0ve3/LLnqWF+/JUtb
-	 IZyBcqdyhAEzCfwY1d6xvtmhjDkLWDpDaec++sFIDk7Woix6fG6RJt4wtFwMphjaVqz/T
-	 jDCUGkbdeEkFBgc8HrWjr0NWhs2ohD0I9g2HBHZIoVo3xFXEEQ+aL1HcnDR4MUcRf19gb
-	 UbFyeCGj/pAMsi2xZ6/llx3wyTBAxmCKfdj9ZTqgc8x/T4UgvDYqPEHCYOkWkFCX6+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797069616;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ercRlg4iNTK0f+znj+jnv86yEoH5NUkzGbxQng4Q+wk=;
-	b=4RMh23RHGJ4rPsMYnCG1owjR0a0Clb0j4Qb0hJ9GR5pmTPUWunzenZSa3KCKinHJj50m
-	 msrJrS+KS1MAH2Kci0tVoggiBOXlt9ld6XgAqm1n3+4+aWz9n5lkWHwVTw5/ynXdaziid
-	 xzCKpx64uT2YFzFF+XTadTiiwqg6PxmkfzMjcJ53uxYl2L1ZkPOB2VflAOlvoJ3wKgHVe
-	 48zKTgfWFBQIQeKL4PoT2VclNJ5Ankyy6SBbZ/9qK6iirg8nB8B0rWlOfDMegoTNYyDxE
-	 OEXQ3gHhmyOus5pbHwtQMlmpatugwvziU0rXdaOqYOIKkTBBtHxQ0FIONC7oBFeDZDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=wRxJYzMB;
-	arc=none smtp.remote-ip=203.205.221.192
-Received: from out203-205-221-192.mail.qq.com (out203-205-221-192.mail.qq.com [203.205.221.192])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797070041;
+	b=ZUd7mPW6Q4lIA2KI6CoJXDni1+TWOYu2VmoZhKg8ywkM8R62WI1S8MoRn3cqrsOSyI7U
+	 7mHgiyWIkxlAB9C8eo/4p843Atu47AqkMTlp2fEI4pn55UvF7ymmgmgPDW+aEIThSDeS+
+	 dhxGOvnDkt2Er+Ynn4Qdmm3jFkIypEtZ1dnILN8zO2/rqMv2VuD0M8oFiHuXBUD6Hdo5U
+	 rnq1eCqeEllx1kxrwtED3dTzmVeS88dk6eCzSLobJG03m2lqQ6BlxVTnZe6lepJKS1yF6
+	 KYtSfMGU1C+UtsamxwtvagoGrzAVtHPSyzhLMewAQsSmyLF1co7wkNf+d9N6tHHVwFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797070041;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
+	b=SeG/bKsKTKMFaaWjaSlDc8FJW/mCHFP3jwFKB88XZgVrezObUGVKjFSrJsrZ9TzqbwM/
+	 kus5/C+xEmjvlTy/aSiKYP9yfyNJGN2bVNqvcCk64lQTE7KFPrRD7AMzHLmr1m0tpbgzb
+	 RY32F29YCGkShzt9VigwZj11WWHQ8q8IJyve9m90KdyfaxZBk5gojVahW7mLcQDQ4wDGm
+	 slpR2TqdsSeP1cgfJVVdAeaIdNU3B1ZdCJv4og74WsZPeuRrEM4eLOfw7o76Q0y3Y+w8B
+	 6Km2psoV5dXXgpIQzV7rm+LffpdfgSO/kTGlKPANDk5SKLw7YYOuowsD24cAL3sThow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dZr0EenJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.37
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013037.outbound.protection.outlook.com [40.107.162.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFB8606A31D
-	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 10:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EFB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B44FD606A31A;
+	Sat, 12 Dec 2026 10:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B44FD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=wRxJYzMB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797069606;
-	bh=ercRlg4iNTK0f+znj+jnv86yEoH5NUkzGbxQng4Q+wk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wRxJYzMB2J7GhCwVHnI9BNV4UpsMT3UBUfHTuueWBSsd8ZofIuZ37YBfg448UuVZc
-	 cv7VJuTvF70uWA9k+iHdiym8RySslVJL+x1qmKf3ZHAoqut2nrUP4LW+KbT4bWOXhB
-	 LmKFqSwosMaGrfl+nOeTI/cX2tI+wddwaYG6kKPk=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 38EC44; Sat, 12 Dec 2026 18:00:03 +0800
-X-QQ-mid: xmsmtpt1797069603troy0x2hr
-Message-ID: <tencent_42C1EBF089D261FFF3F4C5D9FC084312830A@qq.com>
-X-QQ-XMAILINFO: Npb+f4q7yCDRvt3SOfVhRLIHuFnUq01DFnzwChgrMVEGuHMiKwv/XC7gWXFTXh
-	 E+tsFoSYOkJns+OWEThs68yfbOR9m+AvmB5LwgjJPYP7Ujch8lEfiyE8zqzMnWS17YZFaYYO0DpU
-	 /2I+Ar15fLbyJRqf3yMveuxM/b/znUDGE5Yrd9SoFxd8ZgdoCBJIiFnpKYEuNKsS1koYRx5YhguQ
-	 V6lRKOk89VO4DkPcMXWVkOiZJU6yMOxL7ke4aTNPhWtzyqdCmni9yXqLJ9Ymwk/suQ7lsx0ODg+p
-	 dr33irtyzXDMZQRioHiRphdrtAgMZvtx4W3aY6jHJyUU95GBpQiXUCPce2DPw2Y3uYJenpJZamnF
-	 N51oBItUxCSCKDYBAwDqgUFaf1WsH2Llb1vAySUFA4pP1dV3Rs5t0euQl5u9aLt1Gi1umTBsRJve
-	 UiHrEoSpXuu2Q5Nj7Qd/+xOVDKrpFKUa3WvhVe5K/NUxPnyXmLH4MYBxdIyae7GnvFtwed9XzSW6
-	 nTm/sziDsu0D01tY36zDnjcX3o07xPwJ5JhLSAqk5lWCrneVFOl0vfejItanOscFg95qJPzY6JON
-	 mXiz0cOPOEHWPFiRy2BXfaW5jJSn+HbKZ+sSSHXBf26kAOceCb+trtZhzBkqUygvDHx8ppWxZPuU
-	 zG8z9rFFju0GO9NX+6ia+w4CZY4Nm2j10Q52kCWOgnLBhOorlyowWvvudKbNG7+XWp4eTIszG+t0
-	 HCwefclbJhz8RapqkDar5u3mmOGkLOmyLcbnIjFSi7/7CtfL/ogsODF/h8RpasHT3t/mnCUgMbFm
-	 kMPAXKB0YDRu29QtnHL7Fjx0x2cFJ9YG6q/if74KWic9pnG1JkrppWSjPJBhsceGGQJMu2VThAGG
-	 4iBEFIEIA8yLWNCmtJL97Zn6W3MUdVYGYsZp/lwzuhzyhFPN44P5RRGYQ+taTGzJ81hQ+rZFW313
-	 kSyicw3hcLxjqbHFPpgvU/KsN8mtRPApPNE8XcaYllNnyNSNJgjgP2pgeaI+j2Syxnf2kAyokTeh
-	 Gc6VK4iJ/ILRC0k3ukYLg9o6l9Pd0WD6xqDFHnMs8qXFZBvu1CmLhw1A5+QDkh/vI0bH3rckgtpr
-	 Kr8l/Co/oUjwvvgK2GhGs965RXWO3aIVL+xNTF
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=dZr0EenJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=blIZIIHbFTN6regsRfcVJ2Ji0bjmuK0ZN+RIU+oMTZclIYxtTqinKN+JwKBZ6gTDXQV+drx5ykX78FplGpSCbbo0D9cextVd4QHhBC0VVhH2Kq9R0fiZDOT2otBrVBI4IZMUPpf4PTrpq8MdgPvTYXnnx/UnOqtUjHMWY5yaRm8a4GuCW9B3ma11632pYwJCafqlRMPUsO6i/VBSE0hz4UL9RYEUhQs/BbpLXBF5YwxmcA8fYlmgYk1phIMrplLQJ73Rda1FaO4Q7wme8PtmbTowgrVoUEZkvIQqVaftCDuEWB8kMg/IzSX2PIaqEgqw9qpnaSPCU+nspeCUoNLj0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
+ b=DITNChHLZhpWiRPPY08MKXflNpi+daUQ4UTebzn72PgVhoWslVY0inBYjfqi/gL5UPeNjGZEpbAECIXG6UrT/GmPvFTR8xgVzaEIIjt17KmkezKQPtmDcR7zPC6lnhH4d0Z3vz0pnqxWjUhkJFEkXl4SUrWSx/6g2qdXjdqhRilBXBDd1gewQLl/MZ8UuZZFOLV0X2Wun3Jd4Cguu6fR77WkPlbXXrDVLKXq2H9ip79wPrITLUOLYbV8xfkTIxyb1+ISLK0Rd4ytW+xaR7n+0Lz5GQe08kNLRl+WixoGWbUrxKlhyNf+bE0cDWkqLWqV29qSMxwbjfbQ2nsuhNgQtw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mLXOvvaMIyLV8/Zl4s049QslXpbUAsHyHyOYcNdbSDo=;
+ b=dZr0EenJo2c/qA8ZGX5UCv0I7q1EgzDzVfzjEXBJAldnmHTJmWX3UlDgPjLXdLpHbVUeMhl7+NrP6fFIHvjBhoFne34vyLCZqiXOpbgsb9Qj//0x/ECiqNrWaH5PDBFrf57sLtpQfDJrd0r/AyjQf/ilkyLYYJwY+t+t9UGETkleFabot2l1P6qfKOUilmDn0pyHEmvhMJQxwPBezQMpTn2Jv2Q96Pvyo6bcFDCRwIm32q3MIh6rlHboUVvz950ZRGoAepQ4+VgRGWOdWVvL28snGV8GT3uhQc/63famaR90CfDKJm6jGCHt/keEjccGFG7280UvJ2w2Zzaw45aFxg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from DBBPR04MB7883.eurprd04.prod.outlook.com (2603:10a6:10:1e9::23)
+ by AS8PR04MB8008.eurprd04.prod.outlook.com with HTTP via P2P; Sat, 12 Dec
+ 2026 10:07:16 +0000
+Received: from DBBPR04MB7883.eurprd04.prod.outlook.com
+ ([fe80::3a91:cf25:36c9:c3bb]) by DBBPR04MB7883.eurprd04.prod.outlook.com
+ ([fe80::3a91:cf25:36c9:c3bb%7]) with mapi id 15.21.0709.009; Sat, 12 Dec 2026
+ 10:07:16 +0000
+From: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Peng Fan <peng.fan@oss.nxp.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: qat-linux@intel.com,
+	"David S . Miller" <davem@davemloft.net>,
 	linux-crypto@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	sashiko-bot@kernel.org
-Subject: [PATCH v2] crypto: qat - fix configuration use-after-free during removal
-Date: Sat, 12 Dec 2026 10:00:00 +0000
-X-OQ-MSGID: <20261212100000.1535208-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-265020@kernel.org>
-References: <sashiko-outbox-265020@kernel.org>
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH] crypto: mxs-dcp - initialize queues before requesting IRQs
+Date: Sat, 12 Dec 2026 18:03:37 +0800
+Message-ID: <20261212100338.1604031-1-peng.fan@oss.nxp.com>
+X-Mailer: git-send-email 2.51.0
+In-Reply-To: <20261211085759.495219-1-yuanfuxie@stu.pku.edu.cn>
+References:
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2PR04CA0203.apcprd04.prod.outlook.com
+ (2603:1096:4:187::22) To DBBPR04MB7883.eurprd04.prod.outlook.com
+ (2603:10a6:10:1e9::23)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -85,315 +105,79 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: DBBPR04MB7883:EE_|AS8PR04MB8008:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 8857f216-98c3-4bbe-84b9-8fd2dd980b14
+request-id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
+X-MS-Office365-Filtering-Correlation-Id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|7416014|1800799024|19092799006|366016|22082099003|18002099003|10067099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|261009223027099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	MAWcxU+N7T27Frt7oC3LQB5M2wXvaGjUl59XCyug+bUCbQzmtWAq/CM/SsPy/Nx6ruAq1YylovAQSEc1qiJovTrR7oAIV3po8razlibIGx+OhmFA+6pNpeRhgoYfCme55+JqB9HiCzIsfv8ZvdPLot1FINzANu850C+BA0x+efvGej5yeUefJCRimChbptP3REdBrfQ24jFUeivfl8YuvRU9YmfSBvpUhrai3/68t21XWODRPh8oLjDlP4pAZ1AS+zIOAO6jFp/dPPpxoO45q7fJhifhMvNtF9TL4EcMsdDbObIFYyy2+lZKNOXPeBpQ7Fgy4o2JLGGegOOGbTWxl8vKLN1uQGY2N4U/3qIOT2iOsItUfOvn6wjszXyqWjEp/zjnMVqPXh9KYqNzBN56Btd/wn0ZXia+45JqVS1TmJxxThRHTwSn+bXPOdhw3ikOnAj0sD1xpZ85TstzGUhjYzMBVqWTmInaZWaOshUn0RW8dydm2SlPkpXjVRlftX2KH8u6BP00eUKgHFVvU5UIOOXwCFxE0SpEECn06pmTb4HTXUmZhg9f6psXk4jAUXKtQR8rBZhI1OXuB8d05A7Wp8TSc50ilNSTyQ8snk9UNQmJ+wkroFQ+B3KCAgnqLBs9REWbbHmPzNZrdx2C9zjH5OokXMjbbwO5RoZDl0+9KIk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(1800799024)(19092799006)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?8eo3kzw2T/nOudpJqgobcmiQbFY9gRxX9f87Sztvtx/wnn2L5zNbXs+iR4NK?=
+ =?us-ascii?Q?enR5NARjm9KhS5HN1rl/LskQve5PII5rvE2S3mXHvQbYJ9PEEj5CePApm2Vv?=
+ =?us-ascii?Q?3ttlajJO4AlztwZRUuCt+AKE0LjikcDgWQEd6yb0waNL//jMPJybRdWs0vfE?=
+ =?us-ascii?Q?2cAY5i0W1FwSRbBBY+zwU9X6L2+zZqKYiydvS0Vo5EMv6bbA43JLcv3mNxHF?=
+ =?us-ascii?Q?ko6KWoQkNJXEGch0V1ese64AKHuDl8Z/DoVLpAZq5knO3C6xAa6keuKprbjm?=
+ =?us-ascii?Q?2HEczp0N0vbLEppnhjFWUshf0wc3EkFBPJIYau6gAdcpuTxHJOaCP+4lypbg?=
+ =?us-ascii?Q?f/E7f0Hr09y4za4oYi3aHpvVYUgnXhMgKuRKPvBmm0EhjEuuFpSU9ESLJQuA?=
+ =?us-ascii?Q?ToLc5udLNXurAnPCt/q/ZEOuCVYyK+zPAIY4YHvcl3LU/VWgSE4vNTm0Q5zT?=
+ =?us-ascii?Q?XvU0dJp1uaAAUs0V6CptL6lDcW07GSLOJ6ML5eeI1hrNsnrDO4K+DQwkZNXM?=
+ =?us-ascii?Q?nW/F1SChxd1x7qS8cq+9ABpM0+mz3L+jSaAEa6lWtMwVG6suR/D55b+sRVMq?=
+ =?us-ascii?Q?anY8FAzPcQpoEmyKU6IW01idiIJOuIxtRfMPtRh2lPvJb8uJ7e9083KWHGXF?=
+ =?us-ascii?Q?mX0nUFzSQolrgIiP3wIDAtMn2hUjEVHSgrtH+bS8VcWpDqEtFj//XmOC2pGB?=
+ =?us-ascii?Q?7z5P4YfPy7am7f9DBaUX1nrgnnr0hDi82m/dNsV58Iz8PwBJ3YGpNGULCqND?=
+ =?us-ascii?Q?OOLCxpu6U4Ut8KkrT6s722FuXc8pKSKRjd+CkaUqduTS8wBVVn8xTrZWDQlH?=
+ =?us-ascii?Q?Ml1yTJCbHWoRolxLwsibkaX9m5rUPjBLKgFD92pn/KGyx3tZbekC3kHgW1v0?=
+ =?us-ascii?Q?dPL1WHRoAypICKEJpyQoodf0z1GZJN/ISYxAn3JtMSFlYEhufkpU4p4ADhL+?=
+ =?us-ascii?Q?cT3BLdXCE8NkcKfUIcydCZGVCZlc9SI+tWsRcPndM27vwJLw85f9RmJYMSTQ?=
+ =?us-ascii?Q?+t17KKY1SLHSnDn0mRrASn3mvrdtDTmxMatq/DPMwwz0HHmE6SS3yACyGZdb?=
+ =?us-ascii?Q?lLd0f/Al2HdvxV68Kagz19T/VeE7hbQqkFsaH5wOQ+cqYcYuOW5sBAVr6gt5?=
+ =?us-ascii?Q?YQsYxnF7Skh+KiRRKMztFraUchqVV9qbmi6tU6MnPuXB8cax/n2xTkpqchUl?=
+ =?us-ascii?Q?nAdwVKGjuLklEmvKhkc+7vmvUHazcvn9Ofp9/13tbFQIqQDpC+2vOlL/UQ7o?=
+ =?us-ascii?Q?XW6MU5W1YpeRyFBzvT7KjtJZH13QNpJmazeO984vZ4P3BYKSNPJ/2qqiCZ5C?=
+ =?us-ascii?Q?I+IT0RZVtiPpxWHD/vQbE8LfIuHBife63ONaZCHUTim53HWW36xrVjqnUEOf?=
+ =?us-ascii?Q?34xkxX5L/z0b/GyN5eLWb38tPJPyCQ0o66+N0ZERncAQlv70gTlLPbcBqb+W?=
+ =?us-ascii?Q?PrmtX66bIwkAIhrEI5MwLZoric21o8wdVkiJnzA2oQIEWMnH4d0O+6eaPqxT?=
+ =?us-ascii?Q?oIQpIz/f9abqzdRczYXTR6VA0hqvmgWd0M1lKoGX3mr6UURo2suHXIC7FWlW?=
+ =?us-ascii?Q?Y9mATlPP3D+Jsew1sRaq2LpiRQZby/Vh1ULxK4/2zsnX3ims9MJ7ij70GQ4Q?=
+ =?us-ascii?Q?8EgZre2FrSopM/FTYa9mQJnauPvqaz0Bq13dUeY11ZEh1otyOrwUaZa3zOd5?=
+ =?us-ascii?Q?MPCTwz2BgklZAVYs4FPONLAxc2wPBFITz73CVNNkNMdfU3ThIPkbvOWwnjgq?=
+ =?us-ascii?Q?WnPbZYbddVGEXmM3aU/A7HLKgsGNotUlz96K8FOKL8zamxb1sSiy?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2d8a4ae7-5054-46f6-2899-08df5837b2e5
+X-MS-Exchange-CrossTenant-AuthSource: DBBPR04MB7883.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 10:07:16.4311
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: b5mlgtjPXpil1w+yC9JFwNJHg3Fjsl0iS2xRejnC6x9mXwAi76P/y+fPYu/xlRsv81EKkhfqi9xHNH93AgbSc/XqI8DUML96E7pSc8GAViGfpzw3jJFAeQmc3+DHHM6e
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8008
 
-The QAT driver registers cfg_services with devm_device_add_group().
-The attribute remains visible until after the driver's remove callback
-returns, so a read or write can race with adf_cfg_dev_remove(). The
-remove path frees the configuration before clearing accel_dev->cfg,
-allowing a concurrent configuration API to acquire a lock in the freed
-object. KASAN reported the following error before the kernel panicked.
+On Fri, 11 Dec 2026 16:57:58 +0800 Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-  BUG: KASAN: slab-use-after-free in down_read+0x9d/0x300
-  Call Trace:
-   down_read+0x9d/0x300
-   adf_cfg_get_param_value+0x48/0xc0 [intel_qat]
-   cfg_services_show+0xfb/0x1c0 [intel_qat]
-   dev_attr_show+0x4d/0xc0
-   sysfs_kf_seq_show+0x159/0x280
+> mxs_dcp_probe() calls devm_request_irq() for both interrupt lines before
+> the per-channel spinlocks and completions are initialized. The lines are
+> started by request_irq() and mxs_dcp_irq() completes
+> sdcp->completion[chan] whenever the matching MXS_DCP_STAT bit is set, so
+> an interrupt pending at probe time runs complete() on a zero-initialized
+> completion and dereferences a bogus wait list in hardirq context.
+> 
+> The pending status can be left by the bootloader, by kexec, or by a
+> previous user of the block: the driver resets the block and clears
+> MXS_DCP_STAT only after it has requested the interrupts.
+> 
+> Initialize the per-channel state before the interrupts are published.
+> 
+> Fixes: 15b59e7c3733f90ff1f7dd66ad77ae1c90bcdff5 ("crypto: mxs - Add Freescale MXS DCP driver")
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Add a dedicated cfg_lock to protect the lifetime of accel_dev->cfg.
-Configuration accessors capture and validate the pointer under cfg_lock,
-acquire cfg->lock in the order cfg_lock -> cfg->lock, then release
-cfg_lock and use only the captured pointer. Pass that pointer to the
-lookup helpers instead of reloading accel_dev->cfg. Removal clears
-accel_dev->cfg under cfg_lock, waits for users of the captured object,
-and frees it before releasing cfg_lock. A repeated remove therefore
-returns without freeing the object twice.
-
-Hold only cfg_lock across debugfs_remove(). Debugfs removal waits for
-active readers, which take cfg->lock in qat_dev_cfg_start(). Holding
-cfg->lock during this wait can deadlock with a reader behind a queued
-configuration writer. Holding cfg_lock keeps the configuration alive.
-
-Initialize cfg_lock in adf_devmgr_add_dev() before returning to a
-QAT driver. The 4xxx probe can fail its hw_data allocation before
-adf_cfg_dev_add() and enter adf_cleanup_accel(), which calls
-adf_cfg_dev_remove(). Initializing the lock in the common add path
-covers that cleanup. Duplicate and failed adds do not reinitialize it.
-
-Fixes: d4cfb144f605 ("crypto: qat - expose device config through sysfs for 4xxx")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-Changes in v2
-- Use a dedicated cfg_lock instead of accel_dev->sysfs.lock.
-- Pass the captured configuration pointer to lookup helpers and make
-  repeated removal safe.
-- Initialize cfg_lock in adf_devmgr_add_dev() to cover early probe
-  failures.
-- Avoid holding cfg->lock across debugfs_remove().
-
-Tested as root on Linux v7.4-rc6 (292ac9b693fa) with KASAN and
-lockdep enabled, using a synthetic PCI device and a kprobe to widen
-the race window.
-
-Concurrent configuration reads and writes reproduced the KASAN
-use-after-free on the unmodified driver. With this patch, both
-tests completed without the reported error.
-
-Also exercised repeated removal, cleanup after a simulated hw_data
-allocation failure, and debugfs access concurrent with removal and
-configuration writes. The patched runs completed without the reported
-errors or deadlocks before guest shutdown.
-
-Testing did not cover physical QAT hardware or unprivileged users.
-A reproducer is available privately on request.
-
- .../intel/qat/qat_common/adf_accel_devices.h    |  1 +
- drivers/crypto/intel/qat/qat_common/adf_cfg.c   | 95 +++++++++++++++-----
- .../crypto/intel/qat/qat_common/adf_dev_mgr.c   |  5 +-
- 3 files changed, 77 insertions(+), 24 deletions(-)
-
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_accel_devices.h b/drivers/crypto/intel/qat/qat_common/adf_accel_devices.h
-index b77f461e8583..1fba3c971f59 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_accel_devices.h
-+++ b/drivers/crypto/intel/qat/qat_common/adf_accel_devices.h
-@@ -496,5 +496,6 @@ struct adf_accel_dev {
- 	bool is_vf;
- 	bool autoreset_on_error;
- 	u32 accel_id;
-+	struct rw_semaphore cfg_lock; /* protects the lifetime of cfg */
- };
- #endif
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_cfg.c b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-index e2ef5284abef..9b0ea80ac97c 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-+++ b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
-@@ -80,23 +80,38 @@ EXPORT_SYMBOL_GPL(adf_cfg_dev_add);
- 
- void adf_cfg_dev_dbgfs_add(struct adf_accel_dev *accel_dev)
- {
--	struct adf_cfg_device_data *dev_cfg_data = accel_dev->cfg;
-+	struct adf_cfg_device_data *dev_cfg_data;
-+
-+	down_read(&accel_dev->cfg_lock);
-+	dev_cfg_data = accel_dev->cfg;
-+	if (!dev_cfg_data) {
-+		up_read(&accel_dev->cfg_lock);
-+		return;
-+	}
-+	down_read(&dev_cfg_data->lock);
-+	up_read(&accel_dev->cfg_lock);
- 
- 	dev_cfg_data->debug = debugfs_create_file("dev_cfg", 0400,
- 						  accel_dev->debugfs_dir,
- 						  dev_cfg_data,
- 						  &qat_dev_cfg_fops);
-+	up_read(&dev_cfg_data->lock);
- }
- 
- void adf_cfg_dev_dbgfs_rm(struct adf_accel_dev *accel_dev)
- {
--	struct adf_cfg_device_data *dev_cfg_data = accel_dev->cfg;
-+	struct adf_cfg_device_data *dev_cfg_data;
- 
--	if (!dev_cfg_data)
-+	down_read(&accel_dev->cfg_lock);
-+	dev_cfg_data = accel_dev->cfg;
-+	if (!dev_cfg_data) {
-+		up_read(&accel_dev->cfg_lock);
- 		return;
-+	}
- 
- 	debugfs_remove(dev_cfg_data->debug);
- 	dev_cfg_data->debug = NULL;
-+	up_read(&accel_dev->cfg_lock);
- }
- 
- static void adf_cfg_section_del_all(struct list_head *head);
-@@ -106,9 +121,16 @@ static void adf_cfg_section_del_all_except(struct list_head *head,
- void adf_cfg_del_all_except(struct adf_accel_dev *accel_dev,
- 			    const char *section_name)
- {
--	struct adf_cfg_device_data *dev_cfg_data = accel_dev->cfg;
-+	struct adf_cfg_device_data *dev_cfg_data;
- 
-+	down_read(&accel_dev->cfg_lock);
-+	dev_cfg_data = accel_dev->cfg;
-+	if (!dev_cfg_data) {
-+		up_read(&accel_dev->cfg_lock);
-+		return;
-+	}
- 	down_write(&dev_cfg_data->lock);
-+	up_read(&accel_dev->cfg_lock);
- 	adf_cfg_section_del_all_except(&dev_cfg_data->sec_list, section_name);
- 	up_write(&dev_cfg_data->lock);
- 	clear_bit(ADF_STATUS_CONFIGURED, &accel_dev->status);
-@@ -126,16 +148,20 @@ void adf_cfg_del_all_except(struct adf_accel_dev *accel_dev,
-  */
- void adf_cfg_dev_remove(struct adf_accel_dev *accel_dev)
- {
--	struct adf_cfg_device_data *dev_cfg_data = accel_dev->cfg;
-+	struct adf_cfg_device_data *dev_cfg_data;
- 
--	if (!dev_cfg_data)
-+	down_write(&accel_dev->cfg_lock);
-+	dev_cfg_data = accel_dev->cfg;
-+	if (!dev_cfg_data) {
-+		up_write(&accel_dev->cfg_lock);
- 		return;
--
-+	}
-+	accel_dev->cfg = NULL;
- 	down_write(&dev_cfg_data->lock);
- 	adf_cfg_section_del_all(&dev_cfg_data->sec_list);
- 	up_write(&dev_cfg_data->lock);
- 	kfree(dev_cfg_data);
--	accel_dev->cfg = NULL;
-+	up_write(&accel_dev->cfg_lock);
- }
- EXPORT_SYMBOL_GPL(adf_cfg_dev_remove);
- 
-@@ -200,10 +226,9 @@ static struct adf_cfg_key_val *adf_cfg_key_value_find(struct adf_cfg_section *s,
- 	return NULL;
- }
- 
--static struct adf_cfg_section *adf_cfg_sec_find(struct adf_accel_dev *accel_dev,
-+static struct adf_cfg_section *adf_cfg_sec_find(struct adf_cfg_device_data *cfg,
- 						const char *sec_name)
- {
--	struct adf_cfg_device_data *cfg = accel_dev->cfg;
- 	struct list_head *list;
- 
- 	list_for_each(list, &cfg->sec_list) {
-@@ -215,12 +240,12 @@ static struct adf_cfg_section *adf_cfg_sec_find(struct adf_accel_dev *accel_dev,
- 	return NULL;
- }
- 
--static int adf_cfg_key_val_get(struct adf_accel_dev *accel_dev,
-+static int adf_cfg_key_val_get(struct adf_cfg_device_data *cfg,
- 			       const char *sec_name,
- 			       const char *key_name,
- 			       char *val)
- {
--	struct adf_cfg_section *sec = adf_cfg_sec_find(accel_dev, sec_name);
-+	struct adf_cfg_section *sec = adf_cfg_sec_find(cfg, sec_name);
- 	struct adf_cfg_key_val *keyval = NULL;
- 
- 	if (sec)
-@@ -252,14 +277,25 @@ int adf_cfg_add_key_value_param(struct adf_accel_dev *accel_dev,
- 				const char *key, const void *val,
- 				enum adf_cfg_val_type type)
- {
--	struct adf_cfg_device_data *cfg = accel_dev->cfg;
-+	struct adf_cfg_device_data *cfg;
- 	struct adf_cfg_key_val *key_val, *existing;
- 	struct adf_cfg_section *section;
- 	int ret = 0;
- 
-+	down_read(&accel_dev->cfg_lock);
-+	cfg = accel_dev->cfg;
-+	if (!cfg) {
-+		up_read(&accel_dev->cfg_lock);
-+		return -ENODATA;
-+	}
-+	down_write(&cfg->lock);
-+	up_read(&accel_dev->cfg_lock);
-+
- 	key_val = kzalloc_obj(*key_val);
--	if (!key_val)
--		return -ENOMEM;
-+	if (!key_val) {
-+		ret = -ENOMEM;
-+		goto unlock;
-+	}
- 
- 	INIT_LIST_HEAD(&key_val->list);
- 	strscpy(key_val->key, key);
-@@ -272,13 +308,12 @@ int adf_cfg_add_key_value_param(struct adf_accel_dev *accel_dev,
- 	} else {
- 		dev_err(&GET_DEV(accel_dev), "Unknown type given.\n");
- 		kfree(key_val);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto unlock;
- 	}
- 	key_val->type = type;
- 
--	down_write(&cfg->lock);
--
--	section = adf_cfg_sec_find(accel_dev, section_name);
-+	section = adf_cfg_sec_find(cfg, section_name);
- 	if (!section) {
- 		kfree(key_val);
- 		ret = -ENOENT;
-@@ -325,13 +360,20 @@ EXPORT_SYMBOL_GPL(adf_cfg_add_key_value_param);
-  */
- int adf_cfg_section_add(struct adf_accel_dev *accel_dev, const char *name)
- {
--	struct adf_cfg_device_data *cfg = accel_dev->cfg;
-+	struct adf_cfg_device_data *cfg;
- 	struct adf_cfg_section *sec;
- 	int ret = 0;
- 
-+	down_read(&accel_dev->cfg_lock);
-+	cfg = accel_dev->cfg;
-+	if (!cfg) {
-+		up_read(&accel_dev->cfg_lock);
-+		return -ENODATA;
-+	}
- 	down_write(&cfg->lock);
-+	up_read(&accel_dev->cfg_lock);
- 
--	if (adf_cfg_sec_find(accel_dev, name))
-+	if (adf_cfg_sec_find(cfg, name))
- 		goto unlock;
- 
- 	sec = kzalloc_obj(*sec);
-@@ -353,11 +395,18 @@ int adf_cfg_get_param_value(struct adf_accel_dev *accel_dev,
- 			    const char *section, const char *name,
- 			    char *value)
- {
--	struct adf_cfg_device_data *cfg = accel_dev->cfg;
-+	struct adf_cfg_device_data *cfg;
- 	int ret;
- 
-+	down_read(&accel_dev->cfg_lock);
-+	cfg = accel_dev->cfg;
-+	if (!cfg) {
-+		up_read(&accel_dev->cfg_lock);
-+		return -ENODATA;
-+	}
- 	down_read(&cfg->lock);
--	ret = adf_cfg_key_val_get(accel_dev, section, name, value);
-+	up_read(&accel_dev->cfg_lock);
-+	ret = adf_cfg_key_val_get(cfg, section, name, value);
- 	up_read(&cfg->lock);
- 	return ret;
- }
-diff --git a/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c b/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c
-index 4e6d860c9a60..ae3ea5ad1a50 100644
---- a/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c
-+++ b/drivers/crypto/intel/qat/qat_common/adf_dev_mgr.c
-@@ -195,7 +195,7 @@ int adf_devmgr_add_dev(struct adf_accel_dev *accel_dev,
- 			}
- 
- 			ret = 0;
--			goto unlock;
-+			goto init_cfg_lock;
- 		}
- 
- 		map = kzalloc_obj(*map);
-@@ -217,6 +217,9 @@ int adf_devmgr_add_dev(struct adf_accel_dev *accel_dev,
- 		map->attached = true;
- 		list_add_tail(&map->list, &vfs_table);
- 	}
-+init_cfg_lock:
-+	if (!ret)
-+		init_rwsem(&accel_dev->cfg_lock);
- unlock:
- 	mutex_unlock(&table_lock);
- 	return ret;
-
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
