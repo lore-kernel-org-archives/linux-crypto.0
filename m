@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071058;
-	b=0DFXUVH+z5301WwjobDOVJ31qzm3Zat1JWRRe631+SDdnimtmyeYicY9uXAu5NvgGk/D
-	 5EDc6A0FEy5XgVk54EWuRX7XsJFnArjLqkeIsKTJHNaocmPtarMSdZPW5VNpKmBTiMAPg
-	 BKh+vpHfQVDYflFN4mDIYkQ/f5kVjFpkTYz4Aw0WNbYngGyl+JLKnZQd47uh+cuq2s+Ly
-	 V1X6ewlp8rRYzFWhF+vtGa61Kj/VxI1bIvh25LRUbvmmkjvEkS4TIBgwTzTFSdT6YYITH
-	 Op1cwm1N0o6X1WyFqI/G9q4HLV2g9jHjhEB6wvENJamcIxxFFEzJoAn4MdOAehrUNnw==
+	t=1797071061;
+	b=z8IrLRYT8mYLZGDvwXhqqB318aJACPlHi+DBOTmu5TCUVtK9/rs7+TWDyMUDll3upObg
+	 lYe563ccEuJzUZ0obxsaxNaCib2TyiPCpQxof3ROUQBFIq6hwLXzqDmU1eBVU187lZ4/3
+	 bDUf0gIDT9o9zBV01Epkx8zTFa9JGXdp963UYKy4E6QLE3T5l1x218rD1n28hZeih0tT+
+	 Oy3Xb16d0Twoll3Y0kRXIvNSwmVs/bOp244XCWkotnZqReb+07l8J3ETXUeJvJp7q8M6M
+	 QELe82qrPTWGT4h4G1TNHbUcGKl5cyjZt7n5JBPE4ZSaaKOiBu2CVd0Kt3bbM4LasDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Whg2IBp4eUlPF3EDvLpAstiio1ifHqFIlwsvTFjjUzk=;
-	b=3RoOEUv1TlxAUr8oLyCAJ/GC6UBdh157kJyU2Hg2slrXCDw/r0auf7XoJ2EuGHKRo4Y2
-	 nAX/9Xu9dwcz3o8TgCNHQm0ONhg3iHiPa1x6reS7txBkMg1PgWj8GJRwjL7matkm0R+Pj
-	 tSx1orx0pEVDpDRBv8cDDXYiFJenWkqpWGTm5vkP5FLHXRVE4/VLWRNsqakp3GR6rVPcm
-	 FdGQ7Vk0XH5xhnF1DKLDfpUNp/WpcuYUFWuIfRTJsKeoEktBFtctJu+FNRUJ6iGr09t9L
-	 xhW4/31u/IWxVAOoPoAmUyj7DSoG9pLooUa9gPn/uptxV2PnsajTwBCRwZtq3KArJQA==
+	bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
+	b=gG96djLnGqbTNz3+XyL9HR7Gh54EIxz3oNY9XDJ2XsCyG2OraMp1X5dpuwJJeSalZA3a
+	 PxjUzjSGW+0KkMctITdWV+TjBUZqq3IGb+jSQ4V2wlBO5+4mK8zhSJ0lC1bwPEmc7bCll
+	 TktxNoEen+RtccYHXmZbvhqxXlxGjygYG/fKh1q5PYlzndhgVGrrAcIaLVjumd3BpkMPf
+	 hdCxCEpKYHHVGz7drqKptsiqCsr/14Dlwn3+5ShE7OLbsQRY654QpVmMLPckmIRkrqux4
+	 auX9FsL1vyy4KlDeOh8NZp5BOppGxr4pn0czOFzLSIWuigFlDtABvfH/R0iiqriIenA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=KGWIZRkY;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J+ZePiG0;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278F6606A330
-	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 10:24:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278F6606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4699D606A32E
+	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 10:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4699D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=KGWIZRkY
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4aa5833c263so1281675f8f.2
-        for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 02:24:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J+ZePiG0
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so12703375e9.3
+        for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 02:24:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797071056; x=1797675856; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1797071060; x=1797675860; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Whg2IBp4eUlPF3EDvLpAstiio1ifHqFIlwsvTFjjUzk=;
-        b=KGWIZRkYwKQL1l1d5k3IIOfyFKJagqbf1C0MQ0riTS6YDrja5Oqb2DFO4G+f11uq4R
-         W/rHBEG97zdNfl+DYKi6e5hOrqwCHd8jJdiOuZyOQRRt7cC/i2BzEF7jV9wNRqXPQw9u
-         3Y1f534+qSpZdvApWvFHe9Ek41BGvT/55LczMA00VjS7vnjTV5bv26JkHEDg6VnS6FIT
-         vRkdSW+ZrofN9Tjoe5xk4RRHRC0e7YWehuMQgZyJaReHAWmUgiPQ88A94ksfQnmhqXZv
-         ZCRqOtIdCh6YhhZcaI/2Du1Tei1jGltLoLaQRzTbh43C3ocASOvRuthbcgnmlkEaGBa3
-         nxWQ==
+        bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
+        b=J+ZePiG0cAMhPlJQjB2BI/3XLdQqFCrnbxCRGmwBo6TUXtDDvkZQpjqlTpcwPtrFhu
+         PSikSp7V8Lt+47fWnBd9iWaIJX0kK6E4/Hi/ayxaKez5kNA/H2bqYNBIxzFoPT7oen+r
+         OM3qABiHrb+vTG+zw1e3S84UbVPLdFpO8bihXk3nRScERvgDYyC1OYGwJijmPFuds+Kw
+         urGEdbQ9mzUcgF1yKDKU9qpXEb0/FQFZ5Cg6Y6PbFX/M3/eJhguvBZDIvvnyukKlInw3
+         BuU04GAgxNxjMf97jO2wBnGJDmy1guPFQSC4aEL9e6gImiadtEK4DyKZ6qosUNkraaMH
+         cvvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071056; x=1797675856;
+        d=1e100.net; s=20260707; t=1797071060; x=1797675860;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Whg2IBp4eUlPF3EDvLpAstiio1ifHqFIlwsvTFjjUzk=;
-        b=NUBxGJS615z9CGBLYI9Gxb9QmnPJ/awVfo0B0Xqu5x59tthUkibhRfl/lsox1mHZWe
-         pqZ0a5fx2Q7EZe3JzfB42nqMbvwrN2/OL6UaI9m+jo7b3jTPxZgiY8skXTHXKL8CnUIN
-         /lB+rxvFswvgvW2h2C76rk7uxwCrKbHCu4q3XYKU7fonetIBaDc4q0X/IJk/m/pYkC0a
-         K8C7D4ORwsX6CcjryG2WxWCcFNMpOdfZEvlU5iArloBgUqitv7c4xdWOjIrEeA/eBBPp
-         +Lu42HQ4NVARLOdbCI6dn9qyn9gg2W3+53iqheuoNLDb8BICyKcxWbEkMzK7v+RS/vBr
-         PuJw==
-X-Forwarded-Encrypted: i=1; AL+hErHtxQW2VbN0ZoTj9jDpFjrEqc7KHpgxQ1NfYEBSd61XGEEC/KAWmc/cz6hx5EGuoY5YH/JzqcOgTid888s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEIfUe1ZIpG3IrBfCsXrUzZXOopQ8T6m4k5+JVcDMO702tqsnA8
-	BvoaOQfZDzmWvsKi9PpgCGGRBHesh1SRXK71BujuRoKwO73RXLrgxlIVslJzrx8fJo8=
-X-Gm-Gg: AZFdTZesVQxDYn/PPCGgp71jx9FixtdS2WKQ+bB30RAzJ/+QsY9AYdlMD1lxPBCYBew
-	d3dAEds8HUnChRvR98zzD/1RmhwoFvPvGxTjdsiVXONgES96hOLw8F7kB9aqCaEphbG0qulkUsl
-	sKOGLXhdc+IQQKnithg4qZwFt92x3gC/cWnRAffAlJV9drVUzcQ4rRRrIosRTm/gLRgNBIAlXsi
-	RmYQOT3sgSNHTJ0bp4KwDP9yOw+AH21WuVXe0CFbzogHO52IrU9n2vuJ8PVoyqnCpbT2ydXEpmh
-	39p6b1ou1S1yFBJKZB4RluPYnCumCDxJQzSEMaS9xMYc/TZeZgVJ329idrMKhXgHMFsCakHjLbz
-	Wn2AhlVMgz2OsbwqbzMuM7+Ni9omp7gVT9XPQPPNcTQC2v2eSOl9aYatNWlIo1lxG9zxl0XcvkW
-	8DlbLZImdfxDjaxdem26ywjiXUOYjJF2VTqAq8j4Qktk9ynTRHbkHFB3RrzVNtj0ENtlef2OrgN
-	icJgSwpi5w0QVw/kcB0TUJsV6fgw3gbl8dae8U/NvOe5GXCGuzgGdYpoP2eZd09X/5rfqwDH9im
-	9oQ9L5C1ywTmb6FAGz/v
-X-Received: by 2002:a05:6000:25c3:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4e558ccabadmr1022656f8f.34.1797071056504;
-        Sat, 12 Dec 2026 02:24:16 -0800 (PST)
+        bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
+        b=VDAA8yfoZ8bs6NIr5ny0XIP9bgegVjiki3ScHp42sSrvt4o4Ucco/diE0TfI4XQ+en
+         czyEK4cMeAak0GxlYf/HwSUk8fTLWNlda1hzdi9iazjPEa6a+CYi6knsYZvBioST/Pdl
+         oNb6wJ7Htr4SU9HSnRiUzVDriopMyydd8eqAgNRf6DSInECPBTmn54daTQFREyoWWEgc
+         hEKjGWcEIb6MQrBlZ9boF7hZtaDNZqX6xhyMfJA2/IcPYfb7WyrromSC5tmEC/i29v/w
+         kk2cEgkIAUv7fViG9kDXVaBEWil1av+Ld4U5LiQPo9AETR0JkEFrX8n3Pn/O7GAY3XCE
+         pENw==
+X-Forwarded-Encrypted: i=1; AL+hErE6KSlTwjyJP3kieV+26LRmU+FhOu8U5FoxnaUE2RJZEtAJJFmSuXcVOFcpEWIVc9wazmxbB9a9/m6/bIA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/7MeSSztKw7ap3PdtU2oduu7jpt2w2aGyJmOdQkifn8tNO4DHU
+	F0kIUnn9JvNZIK6A3JrAxl5t82Qm5I/BLul5xnwtsWJwL3NBS5kkeHv2c5EfesBYTxI=
+X-Gm-Gg: AZFdTZdVOxVqWRtYtptOT0dLuaEyRpb516IjReifF53re+OcQVUvTxQuLLlAV/Tc06Y
+	7Ht8RqsJnh77x6bx/i//Ou4yEj+vVJe9w0+Xa6WyvuPbEDyA8gF7LcicCpJvhGLfEmPWnMBRft+
+	DFiijOQHvN10BRkKfBm1wMP2uAKLGZwq+380f0pAoCh2usmi9lXwLPcelrhjMp7SwR9vjQ2o0OS
+	lPS34gT3qs96L+9sTloFnRPJG1sIE/kZk9l/6dyWROOWZpU3E7XbLkR6LV7GQvkAzWOrQUDAKVU
+	F3YnoiReoheL0jKcxhifPQbmjHzZV9dGayty9qGr6wI8b3kCYlTw1844aGQegI7Ha7quorJ9UcQ
+	qi6W/C1F6WhzbMhdALTpt9AiUb5dEKGJwmL1lnW3dtFumNAh938JiaFkXz4U/mhFs8C1xwAqddH
+	wvtdcYzC2wFo0nzTeEmCq1tXw/Vw9MXaZvxupvt223LeeD6RZM8lg5+7+kz3FTajJoiaKcIM5Be
+	EC9CvNjm4/KMo4gpDjbdgiBLJG8K7qmPfNmOZpKFGO+l3pSm5Jqygm9w2BYf+aCIT+urT/fUxVr
+	XFbkjb8864dghJgnRR1X
+X-Received: by 2002:a05:600c:4f82:b0:4a2:a9:ed87 with SMTP id 5b1f17b1804b1-4bc368ae882mr13187945e9.19.1797071059459;
+        Sat, 12 Dec 2026 02:24:19 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e4707d41cfsm5279126f8f.32.2026.12.12.02.24.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e59sm11136291f8f.15.2026.12.12.02.24.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:24:16 -0800 (PST)
+        Sat, 12 Dec 2026 02:24:19 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Sat, 12 Dec 2026 13:24:03 +0300
-Subject: [PATCH v2 3/4] crypto: asymmetric_keys - Fix warning in
- pefile_strip_sig_wrapper()
+Date: Sat, 12 Dec 2026 13:24:04 +0300
+Subject: [PATCH v2 4/4] crypto: asymmetric_keys - Print the correct offsets
+ in PKCS#7 messages
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-crypto_trivial_v2-v2-3-5102e0810380@pereq.eu>
+Message-Id: <20261212-crypto_trivial_v2-v2-4-5102e0810380@pereq.eu>
 References: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
 In-Reply-To: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
 To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
@@ -107,28 +107,47 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-The order is reversed so the error message says the smaller number
-is larger than the bigger number.  Flip it.
+These messages print the wrong offsets.  The pkcs7_extract_cert()
+function prints the address of the parse context minus the address of
+the message.  Both messages also print where the element's contents
+start, not where the element starts.
 
-Fixes: 4fc5c74dde69 ("verify_pefile: relax wrapper length check")
+Old: PKCS7: Unknown OID: [39] 1.2.3.4
+Old: PKCS7: Cert began with tag 04 at 311626400
+New: PKCS7: Unknown OID: [37] 1.2.3.4
+New: PKCS7: Cert began with tag 04 at 57
+
+Fixes: 2e3fadbf730f ("PKCS#7: Implement a parser [RFC 2315]")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- crypto/asymmetric_keys/verify_pefile.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+v2: Subtract hdrlen so the offset is where the element starts, and fix
+    the "Unknown OID" message the same way (Sashiko).
+---
+ crypto/asymmetric_keys/pkcs7_parser.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/crypto/asymmetric_keys/verify_pefile.c b/crypto/asymmetric_keys/verify_pefile.c
-index 23918e3dfd47..18f5183872a1 100644
---- a/crypto/asymmetric_keys/verify_pefile.c
-+++ b/crypto/asymmetric_keys/verify_pefile.c
-@@ -148,7 +148,7 @@ static int pefile_strip_sig_wrapper(const void *pebuf,
- 	 */
- 	if (wrapper.length > ctx->sig_len) {
- 		pr_warn("Signature wrapper bigger than sig len (%x > %x)\n",
--			ctx->sig_len, wrapper.length);
-+			wrapper.length, ctx->sig_len);
- 		return -ELIBBAD;
+diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
+index 7f00e45a33cf..69e3b5e796e3 100644
+--- a/crypto/asymmetric_keys/pkcs7_parser.c
++++ b/crypto/asymmetric_keys/pkcs7_parser.c
+@@ -232,7 +232,7 @@ int pkcs7_note_OID(void *context, size_t hdrlen,
+ 		char buffer[50];
+ 		sprint_oid(value, vlen, buffer, sizeof(buffer));
+ 		printk("PKCS7: Unknown OID: [%lu] %s\n",
+-		       (unsigned long)value - ctx->data, buffer);
++		       (unsigned long)value - hdrlen - ctx->data, buffer);
  	}
- 	if (wrapper.length < sizeof(wrapper)) {
+ 	return 0;
+ }
+@@ -445,7 +445,7 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
+ 
+ 	if (tag != ((ASN1_UNIV << 6) | ASN1_CONS_BIT | ASN1_SEQ)) {
+ 		pr_debug("Cert began with tag %02x at %lu\n",
+-			 tag, (unsigned long)ctx - ctx->data);
++			 tag, (unsigned long)value - hdrlen - ctx->data);
+ 		return -EBADMSG;
+ 	}
+ 
 
 -- 
 2.53.0
