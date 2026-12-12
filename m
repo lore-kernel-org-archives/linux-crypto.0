@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797067831;
-	b=Xk7N7YkC5+b3vRQtv9osj2wBfGhoz3vgJb32H23XBHlU92l4e5BnWPMcT7I4tjOmOEHc
-	 ARW/1Da36+3ysooDt0IT98wDJcPrTz+iCG/KbQ5olqc6GjyNi4nDMPyH/AVO0x9DcCb1s
-	 oSvgn1qPHSmB1HWXlx8/5XRZQzEub6Fno5ypuj8qqCBC2auytjyJrMr4pvVKzNknKC1R1
-	 DoTXthNKIWeEt+AAcwwOPGzEagGxfinVpCh738Hd2x9gguAH9ap38JvK40o/Y92Afca7N
-	 0rjfAqivi1UJxRGooIQdJPUz0azlGd0KTFPWPIx9FfwICkkbH+zWM4T7gX/LrpPjufQ==
+	t=1797068697;
+	b=U+q+RBlU7GsZT/QOrq6r98KyDmOaNfRDdnzKY0is3MS+c/n0CNV9KHCi72cXaP8RHa6Q
+	 uYs5MDNztrxfsETO0p20r+9pnrVN5+KejpfM3yan7xMErTkoawUdyMCqMASQbpXOPBWWr
+	 efgsvdcboVpg9MeqS/9TkBGueUlIfiXDaSRKFij8pJpnHfjpdYpeFvcjYc127gva71x66
+	 1XlHAbvW+lmT7GdYt5PPKzledn13XmUmUzuf77YYtT0WKz0zh2zk9DBkIMXKgqDnoBVxI
+	 Dkt+p5R/hgxdUtAbNjINtgTDgnJqyGWhfQnMT9qe9qKp5fhgdRE/Inlr2Fs72AEdbkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797067831;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=12g5r6MVcvklgJIT9b2EO33Igt2srjazGx2yFT1MqGo=;
-	b=e57w7XV6Ysrvtas3Vpy6+elMB8dt8mevvpSyMnc4zYaGSoTU63Ge1C4AItXUZCkaJKoO
-	 g2wA2/iAl42B9PY1M/Yg/9okqgU0sP0xDfFpwce8zJM4nvWLqKcXA6Nmh+M37fjwzYeAU
-	 VWxRPZo2Y9MZKY43KBKsCAMYcc0ZZ2uwQNcvKRZ+9di5Mv75Hp1mVXGClUOS7x2kFnPUo
-	 9UH1NQUNC7Uio6FSSXHs9ctVlL3dqYvIQqm1yoo26GrsEEX5GIb802Lb5RsdCxJG4ptRf
-	 7haVw9pcOcwqoC42lvsnBNEvVAwtuUSUuIPsQ6PS9TeWbpM9dbCYfgMmLzwb5Vun1Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797068697;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bVryCRvRVlmyCT0QtAOwzyY2b3dS46VH/vLwGc9qeRc=;
+	b=O0Y28VdRX3MP/8rD0m+JtNKrajfiQpjeNGTWQEedBueP7meFSh+seJs07QKUt/ybER1D
+	 iyhZCg60Apq5tEC3wvpKO/6rZB5XeRL2kvEnutUXv7Tk25Uh/4Y6ZVo189kjd3IhyQYpn
+	 hqnWfOb/OihaxH1TC3RjRsvisxy7PrQ3nxEzyIkKG+WNTZSwr64q7Pb8wmUXCengo+xTL
+	 KaoDAhQ5lmIleDeNSqEJWU5iKrPy1cJxkLWOD1FB+oQA82senP64brUReN0riUSO30qTt
+	 y1Qys9hi9+ZE2+0gPNXDNE+i/0uiB5qHeqrvZwehfASqAqms0JBfWjAulsQ45z1lA3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WPV3WZkI;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK+2rrBl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4A7606A31A;
-	Sat, 12 Dec 2026 09:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C5E606A31A
+	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 09:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=WPV3WZkI
-Received: from PKU.. (unknown [223.104.3.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad97209;
-	Sat, 12 Dec 2026 17:30:26 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Srujana Challa <schalla@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] crypto: octeontx2: disable AF-PF mbox IRQ before destroy
-Date: Sat, 12 Dec 2026 17:30:24 +0800
-Message-Id: <20261212093024.2753956-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PK+2rrBl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E7C1F00936;
+	Sat, 12 Dec 2026 09:44:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797068696;
+	bh=bVryCRvRVlmyCT0QtAOwzyY2b3dS46VH/vLwGc9qeRc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=PK+2rrBl26ViF3biojKDv9b+K/stla2ICs9o3CsN3BIpUorCiAU/y5Tfb8xgC2M6Q
+	 DQ10mtZbruD2W0MDyjN01o2KlkwA9uskuz5ZtL/Euc7E/yWLKuCs63j+wEzIwCbW/e
+	 GzTypkxi4cxjEABsmmVpQkXRm/2tGfRMaVwKBUCFk+tKvV83O3AjK886KOb9MpfTF0
+	 tj0wJ5ViAe23pi3008z16Bp0bTHjrFKOzVr7F90c1zYuNVxYqHds7rtTBWqQZ5O7w4
+	 lgEvv6NqNAWnsmOjgTVpfXqhaRoS6+fCAvp10lDDXyt5I8q2RYstLBIRRaN+4qTclZ
+	 smqZMJaJskWuA==
+Message-ID: <sashiko-outbox-265303@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] crypto: cavium/cpt: unregister algorithms before
+ freeing queues
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hao Jiang" <haojiang@stu.pku.edu.cn>, "George Cherian" <gcherian@marvell.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>
+Cc: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261212093019.2753885-1-haojiang@stu.pku.edu.cn>
+References: <20261212093019.2753885-1-haojiang@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -58,119 +61,80 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26996e48a03a1kunm8163d4da11127c
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTkpMVhgZTkofGhpKS09CHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
-	hMVUpLS1VKQktLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=WPV3WZkIoqNtesq4D1HWKBAQDgHewYrHNZonGQBE44Anr60Bo4QKo2spNC/cpCtS5i09wv8yfORYVBO6EhVnV8++NVquawo3b9wdpM591FN185r7WyD1svyZ8QXpnGbfRWS1McYn39pIHBCJbLaNuueAawL1sFmUwGVt5ikUNqM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=12g5r6MVcvklgJIT9b2EO33Igt2srjazGx2yFT1MqGo=;
-	h=date:mime-version:subject:message-id:from;
+Date: Sat, 12 Dec 2026 09:44:56 +0000
 
-otx2_cptpf_remove() destroys the AF-PF mailbox workqueue and mailbox
-while the AF-PF mailbox interrupt handler is still registered.
-otx2_cptpf_probe() requests otx2_cptpf_afpf_mbox_intr() with
-devm_request_irq(), so the handler stays registered until
-devres_release_all() runs after otx2_cptpf_remove() returns.  The remove
-path only disables the interrupt source in the RVU PF registers with
-cptpf_disable_afpf_mbox_intr(), then calls cptpf_afpf_mbox_destroy(),
-which destroys afpf_mbox_wq and frees the mailbox allocated by
-otx2_mbox_setup(); the IRQ itself is neither disabled nor synchronized
-before the mailbox is freed.  An MSI-X interrupt already pending at that
-point, or raised by the AF after the PF clears the status bit, is still
-delivered to the registered handler, which then reads mbox->dev[0] from
-the freed allocation and queues work on the destroyed workqueue.  The
-window is short and only opens when an interrupt arrives across the
-teardown, which is why this has gone unnoticed.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] crypto: cavium/cpt: cvm_crypto_exit() move leaves UAF open in
+  cptvf_remove()
+--
 
-A KASAN report from Linux 7.4-rc6 (292ac9b693fa) is included below, and
-the same report reproduces on current mainline (07aa4b02beee) with the
-unmodified rvu_cptpf module.
+commit 0dde7da536eca6f123be9f3089278e9bf0256a89
+Author: Hao Jiang <haojiang@stu.pku.edu.cn>
 
-Stop the interrupt after cptpf_disable_afpf_mbox_intr() and before
-cptpf_afpf_mbox_destroy(): read the AF-PF mailbox vector with
-pci_irq_vector(pdev, RVU_PF_INT_VEC_AFPF_MBOX), then disable_irq() on
-it.  The handler stays registered with devm_request_irq(), so
-devres_release_all() still releases it after remove() returns;
-disable_irq() keeps otx2_cptpf_afpf_mbox_intr() from being invoked while
-the mailbox is torn down and waits for a handler that is already
-running.  Once it returns the handler can no longer reach afpf_mbox or
-afpf_mbox_wq, and no explicit free_irq() is needed.  The vector is the
-one probe() registered with, and a successful probe guarantees that it
-was requested.
+crypto: cavium/cpt: unregister algorithms before freeing queues
 
+This commit moves the cvm_crypto_exit() call in cptvf_remove() ahead of
+cptvf_sw_cleanup() so the cavium skcipher algorithms are unregistered
+before the VF queues are freed.
 
-Fixes: 83ffcf78627f ("crypto: octeontx2 - add mailbox communication with AF")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
-CONFIG_DEBUG_SHIRQ=y and CONFIG_DEBUG_OBJECTS=y, using a stub PCI device
-that models the RVU PF register window and the AF-PF mailbox window; only
-the test environment was modified and the rvu_cptpf module under test was
-unmodified. In the test environment only, the destroy window was widened
-with a kretprobe. Without the patch the report reproduces in 3/3 runs; with
-disable_irq() in place no report appears in 1/1 run, although the fake
-interrupt is still delivered 333 times inside the same removal window (the
-handler is not entered because the IRQ is disabled). A reproducer is
-available privately on request.
+> diff --git a/drivers/crypto/cavium/cpt/cptvf_main.c b/drivers/crypto/cavi=
+um/cpt/cptvf_main.c
+> index e07448098ac03..d021bf71fc598 100644
+> --- a/drivers/crypto/cavium/cpt/cptvf_main.c
+> +++ b/drivers/crypto/cavium/cpt/cptvf_main.c
+> @@ -820,11 +820,11 @@ static void cptvf_remove(struct pci_dev *pdev)
+>  		free_irq(pci_irq_vector(pdev, CPT_VF_INT_VEC_E_DONE), cptvf);
+>  		free_irq(pci_irq_vector(pdev, CPT_VF_INT_VEC_E_MISC), cptvf);
+>  		pci_free_irq_vectors(cptvf->pdev);
+> +		cvm_crypto_exit();
+>  		cptvf_sw_cleanup(cptvf);
+>  		pci_set_drvdata(pdev, NULL);
+>  		pci_release_regions(pdev);
+>  		pci_disable_device(pdev);
+> -		cvm_crypto_exit();
+>  	}
+>  }
 
-Frames marked [test_env] in the reports below are from the test helper
-module that models the missing hardware; they are not part of the driver
-under test.
+[Severity: High]
+Can cvm_enc_dec() still access freed queues and struct cpt_vf after
+cvm_crypto_exit() returns?
 
-[   44.787185] BUG: KASAN: slab-use-after-free in otx2_cptpf_afpf_mbox_intr+0x40/0x120 [rvu_cptpf]
-[   44.787216] Read of size 8 at addr ffff88800874bb80 by task reproducer/141
-[   44.787240] CPU: 1 UID: 0 PID: 141 Comm: reproducer Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
-[   44.787275] Call Trace:
-[   44.787282]  <IRQ>
-[   44.787433]  otx2_cptpf_afpf_mbox_intr+0x40/0x120 [rvu_cptpf]
-[   44.787482]  __handle_irq_event_percpu+0x110/0x430
-[   44.787502]  handle_irq_event+0x54/0xc0
-[   44.787517]  handle_edge_irq+0x19c/0x360
-[   44.787549]  inject_iw_fn+0x62/0xd0 [test_env]
-[   44.787570]  irq_work_single+0x94/0x110
-...
-[   44.788065] Allocated by task 73:
-[   44.788117]  otx2_mbox_setup+0x149/0x260 [rvu_mbox]
-[   44.788159]  otx2_mbox_init+0x2c/0x200 [rvu_mbox]
-[   44.788198]  otx2_cptpf_probe+0x307/0x920 [rvu_cptpf]
-...
-[   44.788366] Freed by task 73:
-[   44.788427]  otx2_mbox_destroy+0x40/0x60 [rvu_mbox]
-[   44.788466]  otx2_cptpf_remove+0xd1/0x130 [rvu_cptpf]
-[   44.788488]  pci_device_remove+0x69/0xe0
-...
-[   44.788639] The buggy address belongs to the object at ffff88800874bb80
-[   44.788639]  which belongs to the cache kmalloc-96 of size 96
+Even on the last VF, cvm_crypto_exit() -> cav_unregister_algs() ->
+crypto_unregister_alg() only unlinks the algorithms from future lookups.
+It returns without waiting for already-allocated skcipher tfms or
+in-flight cvm_encrypt()/cvm_decrypt() calls to finish.
 
- drivers/crypto/marvell/octeontx2/otx2_cptpf_main.c |    4 ++++
- 1 file changed, 4 insertions(+)
+An open tfm (for instance via unprivileged AF_ALG xts(aes)) does not
+block PCI unbind or SR-IOV teardown, and cptvf_remove() neither clears
+CPT_FLAG_DEVICE_READY or dev_handle.cdev[] nor drains active requests
+before cptvf_sw_cleanup() frees the queues:
 
-diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptpf_main.c b/drivers/crypto/marvell/octeontx2/otx2_cptpf_main.c
-index 14c998a9d..892d89670 100644
---- a/drivers/crypto/marvell/octeontx2/otx2_cptpf_main.c
-+++ b/drivers/crypto/marvell/octeontx2/otx2_cptpf_main.c
-@@ -831,6 +831,7 @@ static int otx2_cptpf_probe(struct pci_dev *pdev,
- static void otx2_cptpf_remove(struct pci_dev *pdev)
- {
- 	struct otx2_cptpf_dev *cptpf = pci_get_drvdata(pdev);
-+	int irq;
- 
- 	if (!cptpf)
- 		return;
-@@ -851,6 +852,9 @@ static void otx2_cptpf_remove(struct pci_dev *pdev)
- 	otx2_cpt_cleanup_eng_grps(pdev, &cptpf->eng_grps);
- 	/* Disable AF-PF mailbox interrupt */
- 	cptpf_disable_afpf_mbox_intr(cptpf);
-+	irq = pci_irq_vector(pdev, RVU_PF_INT_VEC_AFPF_MBOX);
-+	if (irq > 0)
-+		disable_irq(irq);
- 	/* Destroy AF-PF mbox */
- 	cptpf_afpf_mbox_destroy(cptpf);
- 	/* Free LMTST memory */
--- 
-2.43.0
+CPU0 (PCI unbind)                 CPU1 (open AF_ALG xts(aes) tfm)
+cptvf_remove()
+  cvm_crypto_exit()
+    crypto_unregister_alg()
+    (returns with tfm still live)
+  cptvf_sw_cleanup(cptvf)
+    cleanup_pending_queues()
+                                  cvm_encrypt()
+                                    cvm_enc_dec()
+                                      cdev =3D dev_handle.cdev[cpu]
+                                      cptvf_do_request(cdev, ...)
+                                        ...
+                                          get_free_pending_entry()
+                                            <-- use-after-free
+
+In addition, cvm_crypto_exit() decrements dev_handle.dev_count without
+locking, never clears dev_handle.cdev[], and only unregisters algorithms
+when dev_count reaches zero.  Removing any non-last VF leaves the
+algorithms registered and leaves dangling pointers in dev_handle.cdev[].
+
+Finally, cvm_crypto_exit() still runs after cptvf_send_vf_down() and
+free_irq() for CPT_VF_INT_VEC_E_DONE (inverting cptvf_probe(), where
+cvm_crypto_init() runs last), so requests submitted after free_irq()
+never receive a completion interrupt and are dropped without callbacks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212093019.2753=
+885-1-haojiang@stu.pku.edu.cn?part=3D1
