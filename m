@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797071061;
-	b=z8IrLRYT8mYLZGDvwXhqqB318aJACPlHi+DBOTmu5TCUVtK9/rs7+TWDyMUDll3upObg
-	 lYe563ccEuJzUZ0obxsaxNaCib2TyiPCpQxof3ROUQBFIq6hwLXzqDmU1eBVU187lZ4/3
-	 bDUf0gIDT9o9zBV01Epkx8zTFa9JGXdp963UYKy4E6QLE3T5l1x218rD1n28hZeih0tT+
-	 Oy3Xb16d0Twoll3Y0kRXIvNSwmVs/bOp244XCWkotnZqReb+07l8J3ETXUeJvJp7q8M6M
-	 QELe82qrPTWGT4h4G1TNHbUcGKl5cyjZt7n5JBPE4ZSaaKOiBu2CVd0Kt3bbM4LasDw==
+	t=1797071927;
+	b=zExyjcKa7z7NzIf0zOd4ylACNA9NRNiZQ6Vl/9OZw2hbi0RxXzPXOpb7JISRdW0pJdWC
+	 qpS6WW0Rp8wd5NRMKXL1fv7jQvu3SWfkzt79OGvkHT8kTSzygt8SoqzYgv+RNN9/IeySI
+	 6eTo25NXlSex4Iw65Cnff4lzN9Sq2S3qBTTsU9gn0pzZ/REqqJge+w2e784Ee8L50efmJ
+	 zwxkwjwr3BiJnijasp2YQxpQIQx3VXB45kYFjU8JBO8Ujw2iIJbgbiGRafJEjSWCtKyDO
+	 zWDC70Djkp4HmbZOZkNyaQPgA3UYPuv9X9ht6GfZcTrpAoL8cfHgfaiXQjtUe4glTWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797071061;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
-	b=gG96djLnGqbTNz3+XyL9HR7Gh54EIxz3oNY9XDJ2XsCyG2OraMp1X5dpuwJJeSalZA3a
-	 PxjUzjSGW+0KkMctITdWV+TjBUZqq3IGb+jSQ4V2wlBO5+4mK8zhSJ0lC1bwPEmc7bCll
-	 TktxNoEen+RtccYHXmZbvhqxXlxGjygYG/fKh1q5PYlzndhgVGrrAcIaLVjumd3BpkMPf
-	 hdCxCEpKYHHVGz7drqKptsiqCsr/14Dlwn3+5ShE7OLbsQRY654QpVmMLPckmIRkrqux4
-	 auX9FsL1vyy4KlDeOh8NZp5BOppGxr4pn0czOFzLSIWuigFlDtABvfH/R0iiqriIenA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797071927;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=L7CpCEhNe2c2Poyv6QtwxEi4Ao9crm7jp38KZxXDGhY=;
+	b=jhFu7OhPOllBzOO+8DfTUAHmWgy4kb4i0tKVhw6Xwdev7T621Y8OmXUxOPrGWCnQm5qT
+	 c6yFYLOUz/rH0O04KVRndcZvFZkOVclVOOw+f23ChkdrNwYrYtBAcZaQlzWdSQ2LeEvhf
+	 iw5Dn0LHyq6sBNMaQUgBwn0+Dl9R+GMkkp9JS5br8trEqD3QPBPDnIrYjT/y2BnFIcc3q
+	 oVyrznxZfPQgjymCTRhyHwhuSJ9cNsF0DMSZzX3losqRe93Ua7Dge7n/o/fy/mbitdkJV
+	 s/Fo5QXRxxqAx63R0dUDo0VQHsHXOMQvzDZcDLzjD1MaJgCYSJ8B08qnK8sHnut9xcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J+ZePiG0;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3FXamHv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4699D606A32E
-	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 10:24:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4699D606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E81C606A31D
+	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 10:38:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=J+ZePiG0
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so12703375e9.3
-        for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 02:24:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797071060; x=1797675860; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
-        b=J+ZePiG0cAMhPlJQjB2BI/3XLdQqFCrnbxCRGmwBo6TUXtDDvkZQpjqlTpcwPtrFhu
-         PSikSp7V8Lt+47fWnBd9iWaIJX0kK6E4/Hi/ayxaKez5kNA/H2bqYNBIxzFoPT7oen+r
-         OM3qABiHrb+vTG+zw1e3S84UbVPLdFpO8bihXk3nRScERvgDYyC1OYGwJijmPFuds+Kw
-         urGEdbQ9mzUcgF1yKDKU9qpXEb0/FQFZ5Cg6Y6PbFX/M3/eJhguvBZDIvvnyukKlInw3
-         BuU04GAgxNxjMf97jO2wBnGJDmy1guPFQSC4aEL9e6gImiadtEK4DyKZ6qosUNkraaMH
-         cvvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071060; x=1797675860;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+fz2DmYmLGIuFp6rOpjP9YQMNq7mgAxpk5rXhVaCThc=;
-        b=VDAA8yfoZ8bs6NIr5ny0XIP9bgegVjiki3ScHp42sSrvt4o4Ucco/diE0TfI4XQ+en
-         czyEK4cMeAak0GxlYf/HwSUk8fTLWNlda1hzdi9iazjPEa6a+CYi6knsYZvBioST/Pdl
-         oNb6wJ7Htr4SU9HSnRiUzVDriopMyydd8eqAgNRf6DSInECPBTmn54daTQFREyoWWEgc
-         hEKjGWcEIb6MQrBlZ9boF7hZtaDNZqX6xhyMfJA2/IcPYfb7WyrromSC5tmEC/i29v/w
-         kk2cEgkIAUv7fViG9kDXVaBEWil1av+Ld4U5LiQPo9AETR0JkEFrX8n3Pn/O7GAY3XCE
-         pENw==
-X-Forwarded-Encrypted: i=1; AL+hErE6KSlTwjyJP3kieV+26LRmU+FhOu8U5FoxnaUE2RJZEtAJJFmSuXcVOFcpEWIVc9wazmxbB9a9/m6/bIA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/7MeSSztKw7ap3PdtU2oduu7jpt2w2aGyJmOdQkifn8tNO4DHU
-	F0kIUnn9JvNZIK6A3JrAxl5t82Qm5I/BLul5xnwtsWJwL3NBS5kkeHv2c5EfesBYTxI=
-X-Gm-Gg: AZFdTZdVOxVqWRtYtptOT0dLuaEyRpb516IjReifF53re+OcQVUvTxQuLLlAV/Tc06Y
-	7Ht8RqsJnh77x6bx/i//Ou4yEj+vVJe9w0+Xa6WyvuPbEDyA8gF7LcicCpJvhGLfEmPWnMBRft+
-	DFiijOQHvN10BRkKfBm1wMP2uAKLGZwq+380f0pAoCh2usmi9lXwLPcelrhjMp7SwR9vjQ2o0OS
-	lPS34gT3qs96L+9sTloFnRPJG1sIE/kZk9l/6dyWROOWZpU3E7XbLkR6LV7GQvkAzWOrQUDAKVU
-	F3YnoiReoheL0jKcxhifPQbmjHzZV9dGayty9qGr6wI8b3kCYlTw1844aGQegI7Ha7quorJ9UcQ
-	qi6W/C1F6WhzbMhdALTpt9AiUb5dEKGJwmL1lnW3dtFumNAh938JiaFkXz4U/mhFs8C1xwAqddH
-	wvtdcYzC2wFo0nzTeEmCq1tXw/Vw9MXaZvxupvt223LeeD6RZM8lg5+7+kz3FTajJoiaKcIM5Be
-	EC9CvNjm4/KMo4gpDjbdgiBLJG8K7qmPfNmOZpKFGO+l3pSm5Jqygm9w2BYf+aCIT+urT/fUxVr
-	XFbkjb8864dghJgnRR1X
-X-Received: by 2002:a05:600c:4f82:b0:4a2:a9:ed87 with SMTP id 5b1f17b1804b1-4bc368ae882mr13187945e9.19.1797071059459;
-        Sat, 12 Dec 2026 02:24:19 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e59sm11136291f8f.15.2026.12.12.02.24.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:24:19 -0800 (PST)
-From: Dan Carpenter <dan@pereq.eu>
-Date: Sat, 12 Dec 2026 13:24:04 +0300
-Subject: [PATCH v2 4/4] crypto: asymmetric_keys - Print the correct offsets
- in PKCS#7 messages
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3FXamHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC59B1F01562;
+	Sat, 12 Dec 2026 10:38:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797071927;
+	bh=L7CpCEhNe2c2Poyv6QtwxEi4Ao9crm7jp38KZxXDGhY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=e3FXamHvF7sKK/p0i/uAf5GBmTk86ZR066DO9BkmVzKgx0C7cE23boNR8jmcU+bPF
+	 KIWKtFZrkogErU5+i1vyHi1uwgaa9M4bZM1/m+2+ZNXBlHaMk+PKYOkqQaAbNbIgAH
+	 0qxi9cz5VAQ3nNUoP+gvKjunbQv+z1cTw0jZ8ZwM28lXpaR5IJqjtYy86vYOADB0ZO
+	 gkNa8hn+bQiSqAJFY9M8n6ZbCeOMEYVKMm6nd5UE3eaRakAB4pJslqUiAMK7harZio
+	 wGOlabsgUcJtJV8pXe5cgE6TGOSSawYiqmn5X/VabYh9dNgRoN4l6bVpqqp14cCsgz
+	 tkLmvvvS3yKPQ==
+Message-ID: <sashiko-outbox-265410@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] crypto: qat - fix configuration use-after-free
+ during removal
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lingfei Cheng" <chenglingfei@foxmail.com>, "Giovanni Cabiddu" <giovanni.cabiddu@intel.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>
+Cc: qat-linux@intel.com, linux-crypto@vger.kernel.org, "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <tencent_42C1EBF089D261FFF3F4C5D9FC084312830A@qq.com>
+References: <sashiko-outbox-265020@kernel.org>
+ <tencent_42C1EBF089D261FFF3F4C5D9FC084312830A@qq.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -92,63 +62,109 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-crypto_trivial_v2-v2-4-5102e0810380@pereq.eu>
-References: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
-In-Reply-To: <20261212-crypto_trivial_v2-v2-0-5102e0810380@pereq.eu>
-To: Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, 
- Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, 
- David Howells <dhowells@redhat.com>, Vivek Goyal <vgoyal@redhat.com>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
- =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
- linux-crypto@vger.kernel.org, keyrings@vger.kernel.org, 
- Dan Carpenter <dan@pereq.eu>
-X-Mailer: b4 0.16.0
+Date: Sat, 12 Dec 2026 10:38:46 +0000
 
-These messages print the wrong offsets.  The pkcs7_extract_cert()
-function prints the address of the parse context minus the address of
-the message.  Both messages also print where the element's contents
-start, not where the element starts.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] crypto: qat: slab UAF of dev_cfg_data->lock in
+  up_read()/up_write()
+--
 
-Old: PKCS7: Unknown OID: [39] 1.2.3.4
-Old: PKCS7: Cert began with tag 04 at 311626400
-New: PKCS7: Unknown OID: [37] 1.2.3.4
-New: PKCS7: Cert began with tag 04 at 57
+commit 01a010076bc6fad583c4a0d6f520ccd86be972b0
+Author: Lingfei Cheng <chenglingfei@foxmail.com>
 
-Fixes: 2e3fadbf730f ("PKCS#7: Implement a parser [RFC 2315]")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
-v2: Subtract hdrlen so the offset is where the element starts, and fix
-    the "Unknown OID" message the same way (Sashiko).
----
- crypto/asymmetric_keys/pkcs7_parser.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+crypto: qat - fix configuration use-after-free during removal
 
-diff --git a/crypto/asymmetric_keys/pkcs7_parser.c b/crypto/asymmetric_keys/pkcs7_parser.c
-index 7f00e45a33cf..69e3b5e796e3 100644
---- a/crypto/asymmetric_keys/pkcs7_parser.c
-+++ b/crypto/asymmetric_keys/pkcs7_parser.c
-@@ -232,7 +232,7 @@ int pkcs7_note_OID(void *context, size_t hdrlen,
- 		char buffer[50];
- 		sprint_oid(value, vlen, buffer, sizeof(buffer));
- 		printk("PKCS7: Unknown OID: [%lu] %s\n",
--		       (unsigned long)value - ctx->data, buffer);
-+		       (unsigned long)value - hdrlen - ctx->data, buffer);
- 	}
- 	return 0;
- }
-@@ -445,7 +445,7 @@ int pkcs7_extract_cert(void *context, size_t hdrlen,
- 
- 	if (tag != ((ASN1_UNIV << 6) | ASN1_CONS_BIT | ASN1_SEQ)) {
- 		pr_debug("Cert began with tag %02x at %lu\n",
--			 tag, (unsigned long)ctx - ctx->data);
-+			 tag, (unsigned long)value - hdrlen - ctx->data);
- 		return -EBADMSG;
- 	}
- 
+This patch adds a cfg_lock rw_semaphore to struct adf_accel_dev to
+protect the lifetime of accel_dev->cfg during device removal.
+Configuration accessors acquire cfg_lock to capture accel_dev->cfg, lock
+cfg->lock, and then release cfg_lock before using and unlocking
+cfg->lock, while adf_cfg_dev_remove() clears accel_dev->cfg and frees it
+under cfg_lock.
 
--- 
-2.53.0
+> diff --git a/drivers/crypto/intel/qat/qat_common/adf_cfg.c b/drivers/cryp=
+to/intel/qat/qat_common/adf_cfg.c
+> index e2ef5284abef1..9b0ea80ac97c9 100644
+> --- a/drivers/crypto/intel/qat/qat_common/adf_cfg.c
+> +++ b/drivers/crypto/intel/qat/qat_common/adf_cfg.c
 
+[ ... ]
+
+> @@ -126,16 +148,20 @@ void adf_cfg_del_all_except(struct adf_accel_dev *a=
+ccel_dev,
+>   */
+>  void adf_cfg_dev_remove(struct adf_accel_dev *accel_dev)
+>  {
+> -	struct adf_cfg_device_data *dev_cfg_data =3D accel_dev->cfg;
+> +	struct adf_cfg_device_data *dev_cfg_data;
+> =20
+> -	if (!dev_cfg_data)
+> +	down_write(&accel_dev->cfg_lock);
+> +	dev_cfg_data =3D accel_dev->cfg;
+> +	if (!dev_cfg_data) {
+> +		up_write(&accel_dev->cfg_lock);
+>  		return;
+> -
+> +	}
+> +	accel_dev->cfg =3D NULL;
+>  	down_write(&dev_cfg_data->lock);
+>  	adf_cfg_section_del_all(&dev_cfg_data->sec_list);
+>  	up_write(&dev_cfg_data->lock);
+>  	kfree(dev_cfg_data);
+> -	accel_dev->cfg =3D NULL;
+> +	up_write(&accel_dev->cfg_lock);
+>  }
+>  EXPORT_SYMBOL_GPL(adf_cfg_dev_remove);
+
+[Severity: High]
+Can kfree(dev_cfg_data) here cause a use-after-free on dev_cfg_data->lock
+in a concurrent up_read() or up_write()?
+
+Because the configuration accessors drop accel_dev->cfg_lock before
+calling up_read(&cfg->lock) or up_write(&cfg->lock), adf_cfg_dev_remove()
+can acquire, release, and free dev_cfg_data while an unlocker is still
+finishing __up_read() or __up_write():
+
+CPU0                                CPU1
+adf_cfg_get_param_value()
+  down_read(&accel_dev->cfg_lock)
+  down_read(&cfg->lock)
+  up_read(&accel_dev->cfg_lock)
+                                    adf_cfg_dev_remove()
+                                      down_write(&accel_dev->cfg_lock)
+                                      accel_dev->cfg =3D NULL
+                                      down_write(&cfg->lock)
+                                        lock(&sem->wait_lock)
+                                        set RWSEM_FLAG_WAITERS
+  up_read(&cfg->lock)
+    __up_read()
+      dec RWSEM_READER_BIAS
+      sees RWSEM_FLAG_WAITERS
+                                        rwsem_try_write_lock() succeeds
+                                        unlock(&sem->wait_lock)
+                                      adf_cfg_section_del_all(...)
+                                      up_write(&cfg->lock)
+                                      kfree(cfg)
+      clear_nonspinnable(sem)
+      rwsem_wake(sem)  <-- use-after-free
+
+Acquiring and releasing an embedded rw_semaphore does not wait for a
+previous holder to finish waking waiters in __up_read(), __up_write(), or
+rwbase_read_unlock() on CONFIG_PREEMPT_RT.  Once CPU0 decrements
+sem->count, CPU1 can take the lock and free dev_cfg_data before CPU0
+accesses sem->owner and sem->wait_lock.
+
+The same race affects the other accessors that release cfg_lock early
+(adf_cfg_add_key_value_param(), adf_cfg_section_add(),
+adf_cfg_del_all_except(), and adf_cfg_dev_dbgfs_add()).  A concurrent
+sysfs read via cfg_services_show() during device removal can therefore
+still hit a slab-use-after-free and corrupt heap memory or panic.
+
+Keeping accel_dev->cfg_lock held until after up_read(&cfg->lock) or
+up_write(&cfg->lock) returns (or reference-counting
+struct adf_cfg_device_data) would prevent freeing the lock while an
+unlocker is still using it.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_42C1EBF089D=
+261FFF3F4C5D9FC084312830A@qq.com?part=3D1
