@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047078;
-	b=03BKvVES1jJkJZno86+PB00rxrLEDtgXXE7F0yy8RUPBPyYbkxN5QGPEcUMYd0YhNDjw
-	 mr5BGnMc3GlSfKL4iunPd2/6xK79KVErAQA8H8vrYy/jEtYyb/IclP27hBzTKvZMco9gt
-	 3luKCLU05d/jVqrLHRrrj55m7yEwVYhdo9QPs/3lmIpkNuARNNQ5Bb12gIR7gggBNIfBd
-	 5ngwhzem2o6SmYG3VJEeTaoKoR6zuWE9Mpp4IRs0mo0Y8n3GexGqBRIIphRpKScPiDNob
-	 8Bs7zD7kgHNtYv9TsxSlz3Ap9GQ7bvWwp1UiIFjETPU00FzQlFKSY3cmz/379Bnnlsw==
+	t=1797047096;
+	b=zlAbfkB7ApoZQ0RXFcjVbP5Ug/ik/d2BRKOBQ8Zss/4kcTYny5y860OZOi+DZwTMnN58
+	 Jo9IL7Y0lLt8WFQ3rT+3P2/MbjtjFeFhhXO3rrS5gyEiJB2Dvm9SFt+vj8BF9DHA7F+xf
+	 vyZDY7NUPFteNekTVWz/wfO3iQMqIqfUTLnG/1H+Z52ELGqfHteyRufKfxC11wgdHRH5e
+	 CaVTDCDLNERwK+j6drvQW4DtmSiCdrZ6iomdqM/TI1ual0FA2Dk5AKrSttTZBECQ3Da5J
+	 Q93RlhIJ4Ls1SATkqAYnJQrhM/88U1friW8kYaPtTURHsLHcbZ4CUJ/sFFppLGtbB9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047096;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=++jxMagERySxgnMF28wjWzDmblJOZEwspCPkbJ8CETo=;
-	b=UspNMY6pg8AS0ZuCWKfnhj2h4oXalQOLa0EPo8qc23XEcVJGtKPb41u+9h9tslv969Zw
-	 2UXI3UWchg5rlKeIaC2qYyG9d617lgwQDrUog8P5HavDkUwbyv67eT9h/4ZxgZve7Zq61
-	 htPYz44qdR6UTfiEozD3izNeyFoEMS8e5Ur0cJlAoZYZyA+F5BFhU8gSlRO1e2d6fyx7p
-	 z7gmelP2neIRIPuY4AXeo2xqB95CimtBqYALL6QcHLATg0U75uWqPbMUWavI7HlDEF4L9
-	 x8133p9mgjWgp8CxbkTSaJcib+tYnLPPCznys+uDh03bzINjSYI8SKdr1wnEwCC8ULg==
+	bh=VS3u8AFuZPdM1BEaUmwPez8vjaiOttD6dr5m3+EQCcA=;
+	b=thk+se3sq5OgXO9LcmAF51sQUuFFlw9WCOfBrXNpZxTE+TIkNJRfVbV6z+F35qt/0PbV
+	 ujLjG7Y/FIEGgCu2zr/eePx7Ec3KALrH20sOZg+NeqOvVuCjfsePKxApTHJ3vdgnNE1k6
+	 cS1+UNi2wzi2LLZXAkvJIq0aL1T9rgoWxvx3QoOBHOdMw7gumUBgePyNzEcZKRGlEvgfJ
+	 40kRc6zAFy0lrdbwmMiH8Pebqs2K7BI3iqiThG4bHEsup4W1K2V0AZhUOLI/eCjMRFuQZ
+	 Py36hVehuInRDD0X6GX0M9heVwdbSs5HWaalzL7UJxO1gee5byps/wTYpKcdPBt/rxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Lr38xhry;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NRpL4dwX;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2718C606A31A;
-	Sat, 12 Dec 2026 03:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2718C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FB0606A31D;
+	Sat, 12 Dec 2026 03:44:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5FB0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Lr38xhry
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NRpL4dwX
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a96a971;
-	Sat, 12 Dec 2026 11:44:32 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a96ab4b;
+	Sat, 12 Dec 2026 11:44:51 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
-	linux-samsung-soc@vger.kernel.org,
 	linux-crypto@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] crypto: s5p-sss: init tasklets before requesting the IRQ
-Date: Sat, 12 Dec 2026 11:44:26 +0800
-Message-ID: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] crypto: sahara - init dma_completion before the IRQ request
+Date: Sat, 12 Dec 2026 11:44:49 +0800
+Message-ID: <20261212034450.2879930-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -59,160 +56,112 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685a370403a1kunm7f6eefad1005ea
+X-HM-Tid: 0aa2685a81ca03a1kunm2799cc6910062b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTk4ZVhofTB5MGExPGUpDTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ09KVh4eGB1PTUIeSk1MSVYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Lr38xhrywmJMwh836jTVXBh8vlmk6H1hCyPYfzvroLvB4dFjnUNJjOsqPdQUr6x8wlalJ0g01QxFyNvKaJ3WE227O5Oj/hV8VqGkx3Xh1VB1pUO3CAImtT6Isn7ERQbwAVi6Z6LDdLmgrgooc+jNxmXk7OzCdl5pPoEpS77a1TQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=++jxMagERySxgnMF28wjWzDmblJOZEwspCPkbJ8CETo=;
+	b=NRpL4dwXcr3AG72KRv0GMw8qz+07xwP9tNinB6aF/dMRvFeL/5M1yb6kJPmdSqJggVCu0uP/xWwS+LRa5CK4tFo1K9mqbTkddHoM7loLOZ1gmS1H+jQKB0QdTc+PFkkzJ228tkXPV9uaqIxXuHiH7+cAFH01OXbrFiee9P5GCiE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=VS3u8AFuZPdM1BEaUmwPez8vjaiOttD6dr5m3+EQCcA=;
 	h=date:mime-version:subject:message-id:from;
 
-s5p_aes_probe() requests the feed control interrupt at
-drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
-pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
-published inside request_threaded_irq(): __setup_irq() stores it at
-kernel/irq/manage.c:1796 before the call returns. The natural window is
-only the rest of that setup and a few assignments, but
-s5p_aes_interrupt() can run while both tasklets are still zeroed.
+sahara_probe() requests its interrupt before it initializes the
+completion that the interrupt handler signals:
 
-pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
-NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
-sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
-tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
-is queued and tasklet_action_common() calls t->func(t->data) through a
-NULL pointer. The fault is in interrupt context, so the oops is followed
-by a kernel panic even with panic_on_oops=0. Reaching this needs one of
-those status bits set when the line is unmasked, for example left over
-from a warm reboot, kexec or a rebind.
+  err = devm_request_irq(&pdev->dev, irq, sahara_irq_handler,
+                         0, dev_name(&pdev->dev), dev);
+  ...
+  init_completion(&dev->dma_completion);
 
-With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
-delivered in that window produces:
+at drivers/crypto/sahara.c:1305 and :1371.
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- #PF: supervisor instruction fetch in kernel mode
- Oops: Oops: 0010 [#1] SMP KASAN NOPTI
- RIP: 0010:0x0
+devm_request_irq() passes no IRQF_NO_AUTOEN, so __setup_irq() starts the
+line up and unmasks it before it returns.  A device that raises an
+interrupt, or one left pending by the bootloader, is therefore delivered
+while dev->dma_completion is still the all-zero object that
+devm_kzalloc_obj() returned at :1288.
+
+sahara_irq_handler() (:1209) returns early only when the status register
+says the engine is busy (:1220); any other state, including the idle
+state of a device that has not been started yet, falls through to
+complete(&dev->dma_completion) at :1226.  complete() takes x->wait.lock,
+which is zero and not a real lock object, and then calls
+swake_up_locked(): list_empty() compares task_list.next == NULL against
+&task_list, so the list is taken as non-empty and list_first_entry()
+turns NULL into 0xfffffffffffffff8.  Reading curr->task from there is an
+out-of-bounds read; in interrupt context the resulting oops panics the
+machine.
+
+An interrupt delivered after the line is unmasked reaches complete()
+on the zeroed object:
+
+ BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
+ Read of size 8 at addr fffffffffffffff8 by task repro/84
  Call Trace:
-  <TASK>
-  tasklet_action_common+0x187/0x200
-  handle_softirqs+0x133/0x5f0
-  run_ksoftirqd+0x33/0x60
-  smpboot_thread_fn+0x156/0x490
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
+  <IRQ>
+  complete+0x5f/0xe0
+  sahara_irq_handler+0x56/0x210 [sahara]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  irq_sim_handle_irq+0x165/0x170
+  irq_work_single+0xfb/0x110
+  irq_work_run_list+0x46/0x60
+  </IRQ>
+ Kernel panic - not syncing: Fatal exception in interrupt
 
-Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
-before the interrupt is requested. The hash tasklet and queue are
-initialised unconditionally: the handler schedules them whenever hx_end
-is set, regardless of pdata->use_hash, so leaving them inside the use_hash
-branch would still leave them zeroed when the hash algorithms are not
-registered. Kill both tasklets unconditionally on probe failure and
-removal for the same reason.
+Initialize the completion before the IRQ is requested, so that any
+interrupt delivered from the moment the line is unmasked operates on an
+initialized object.  The initialization only touches dev->dma_completion,
+which is allocated earlier at :1288, and depends on nothing that is set
+up between the old and the new position; no failure path in between needs
+any additional cleanup.
 
-Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+Fixes: c0c3c89ae347 ("crypto: sahara - replace tasklets with kthread")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ drivers/crypto/sahara.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Tested in a QEMU guest on a 7.4-rc6 debug kernel with KASAN and lockdep,
-with s5p-sss built unmodified from that tree and bound to a stub platform
-device that reports HDONEINT. The natural window is a few instructions
-wide; a kretprobe on devm_request_threaded_irq stretched it to 2 s so the
-interrupt could land in it, and no run without the kretprobe was tried.
-The unmodified module oopsed and panicked in tasklet_action_common() in all
-five runs: four with CONFIG_CRYPTO_DEV_EXYNOS_HASH forced on for the build,
-one with it off. With this patch applied the test raised 11 interrupts in
-each of two runs, three of them in the window with the option on and four
-with it off; both completed with no report. The unpatched and patched
-modules built without new warnings on 7.4-rc6, with W=1 and with the
-default flags; checkpatch --strict is clean. The patch applies to master
-b3b75d4f18c4 and the order is unchanged there.
+Tested against a v7.3 kernel built with KASAN, lockdep and DEBUG_SPINLOCK,
+with drivers/crypto/sahara.c compiled unmodified as an out-of-tree module
+(a small stub supplied the crypto_engine API, which that kernel does not
+build) and a kretprobe holding probe() for 3 s right after
+devm_request_threaded_irq() returns while a kernel thread on the other CPU
+raises the interrupt: the report above appeared in 4/4 runs.  With this patch
+applied to the same tree and the same trigger, 145-146 interrupts landed in
+the window and no report appeared (2/2 runs).  checkpatch --strict is clean.
+On master b3b75d4f18c4 the patch applies and the order in sahara_probe() is
+unchanged; it was not built or run there.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
-index d06419c75f54..7617f0397c9c 100644
---- a/drivers/crypto/s5p-sss.c
-+++ b/drivers/crypto/s5p-sss.c
-@@ -2218,14 +2218,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 		dev_warn(dev, "feed control interrupt is not available.\n");
- 		goto err_irq;
- 	}
--	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
--					s5p_aes_interrupt, IRQF_ONESHOT,
--					pdev->name, pdata);
--	if (err < 0) {
--		dev_warn(dev, "feed control interrupt is not available.\n");
--		goto err_irq;
--	}
--
- 	pdata->busy = false;
- 	pdata->dev = dev;
- 	platform_set_drvdata(pdev, pdata);
-@@ -2233,6 +2225,17 @@ static int s5p_aes_probe(struct platform_device *pdev)
+
+diff --git a/drivers/crypto/sahara.c b/drivers/crypto/sahara.c
+index 81a3a3f2af20..66711dbe9918 100644
+--- a/drivers/crypto/sahara.c
++++ b/drivers/crypto/sahara.c
+@@ -1297,6 +1297,8 @@ static int sahara_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dev->regs_base))
+ 		return PTR_ERR(dev->regs_base);
  
- 	tasklet_init(&pdata->tasklet, s5p_tasklet_cb, (unsigned long)pdata);
- 	crypto_init_queue(&pdata->queue, CRYPTO_QUEUE_LEN);
-+	tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
-+		     (unsigned long)pdata);
-+	crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
++	init_completion(&dev->dma_completion);
 +
-+	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
-+					s5p_aes_interrupt, IRQF_ONESHOT,
-+					pdev->name, pdata);
-+	if (err < 0) {
-+		dev_warn(dev, "feed control interrupt is not available.\n");
-+		goto err_irq;
-+	}
- 
- 	for (i = 0; i < ARRAY_SIZE(algs); i++) {
- 		err = crypto_register_skcipher(&algs[i]);
-@@ -2244,10 +2247,6 @@ static int s5p_aes_probe(struct platform_device *pdev)
+ 	/* Get the IRQ */
+ 	irq = platform_get_irq(pdev,  0);
+ 	if (irq < 0)
+@@ -1368,8 +1370,6 @@ static int sahara_probe(struct platform_device *pdev)
+ 				     "Could not start crypto engine\n");
  	}
  
- 	if (pdata->use_hash) {
--		tasklet_init(&pdata->hash_tasklet, s5p_hash_tasklet_cb,
--			     (unsigned long)pdata);
--		crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
+-	init_completion(&dev->dma_completion);
 -
- 		for (hash_i = 0; hash_i < ARRAY_SIZE(algs_sha1_md5_sha256);
- 		     hash_i++) {
- 			struct ahash_alg *alg;
-@@ -2268,12 +2267,12 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 
- err_hash:
- 	crypto_unregister_ahashes(algs_sha1_md5_sha256, hash_i);
--	tasklet_kill(&pdata->hash_tasklet);
- 	res->end -= 0x300;
- 
- err_algs:
- 	crypto_unregister_skciphers(algs, i);
- 	tasklet_kill(&pdata->tasklet);
-+	tasklet_kill(&pdata->hash_tasklet);
- 
- err_irq:
- 	clk_disable_unprepare(pdata->pclk);
-@@ -2292,12 +2291,12 @@ static void s5p_aes_remove(struct platform_device *pdev)
- 	crypto_unregister_skciphers(algs, ARRAY_SIZE(algs));
- 
- 	tasklet_kill(&pdata->tasklet);
-+	tasklet_kill(&pdata->hash_tasklet);
- 	if (pdata->use_hash) {
- 		crypto_unregister_ahashes(algs_sha1_md5_sha256,
- 					  ARRAY_SIZE(algs_sha1_md5_sha256));
- 
- 		pdata->res->end -= 0x300;
--		tasklet_kill(&pdata->hash_tasklet);
- 		pdata->use_hash = false;
- 	}
- 
+ 	version = sahara_read(dev, SAHARA_REG_VERSION);
+ 	if (of_device_is_compatible(pdev->dev.of_node, "fsl,imx27-sahara")) {
+ 		if (version != SAHARA_VERSION_3)
 -- 
 2.43.0
 
