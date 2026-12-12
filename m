@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797054682;
-	b=kt0Gv7soNWmFPWB+87YJXHIvUvBC8mWBMx0PbNwC5i/bCzj70GdelsZJ5T6bxT2J3ZTo
-	 ih1MhNzGnyOGPedg7q1D/0aMx87beroenDBNwGuX27YWaCo+Qz0aT5j8ma5cWjCYgJ4bj
-	 m7E4bgWgbNnM3Ze6nW4R9r5UlFX0arhq7laf8pR2rvIYOwJpMPvz/gUvdNJCXxwa69Yri
-	 tYCtaSQ8owbBiyivHLEznz9X3p1qLShrEr9+KVgkGxOG2YfC2JQ4qmiJj4X48g0TxdegG
-	 TpbC4zyytv7fJJ7ILIv2pJ0TgOAYgFFnWrvjTNKfvXj5hx5b98TOOkVetCTiS0S4BCg==
+	t=1797055818;
+	b=Lji0AFl+MlbEhLdJ2dF5DPgGmRrQh17xGfv2rDOOD7AXllw2WXdyJYbstqdkh0rS1Bub
+	 HGdvTwJhw/eyBcNwF6VbIJkRCM6Jb1xmgKxphHRH8BaSsHw9FdaGmbGQoyGOsgpPB586+
+	 gjUrQm5C54ggzWOx/KewmpHeyCK55tHvHztQOkDh/TRfACl7P0r8pgmNno7+XNEMAahiP
+	 CQT0GXgCYqOb4lv0Zd2I6tMRplSaFDRrt93nz7M7yuUhgsV89yDUpwPF3fR6zt/q3bJ2b
+	 ZPx7isIcLd4vYmPuahAzl4IIWOlDzq9T8+lWFb2GlZCsSDYHr4eK1i6+JFfvLPF4C8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797054682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797055818;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GnXwjKXKQsrme9PNSPsKbyq3UuY7EWGwqzvOfh74wE4=;
-	b=Mcuhz9hLbCMzsN1RIVPIvND3rql2a5CzNzKEpmtfeEBNwmpM2Yltd/nDQy6XrmLh87bQ
-	 XIj9J6soZLKK82XixfiuSILpjtrTdrojNa1BjcproaBsKj/aoobWUdDzcH9aWFdKcfNgj
-	 sXY3HhhV2yB2TTmM8F85gkCEsoxT5GWKClsYPPT1VnH04lyNTBOgZmz6xa9ZX9qQtBVTd
-	 CcrKTXw5lQZzraCgbGOVZBS0fT3ua27FD4L0JNLC17e38SlCpU36GLfMYz5hxd7KlUSU+
-	 v6dY47QHThmWCrKDnkt2YpB52ltsPQ1rbmIj5KBmxIGUebjUw2YSuisRjwtOt0mq94Q==
+	bh=GQRO4wS6oHZI2D5bEBG2pqjxeBrm0jQcsof56V1UD9g=;
+	b=mrvJ0dwT3Fs3Cl3JFBRn7n+c9GyUNflrqhmusOaa0KK8lIwFJRVTnhhqKn2ad21tTSLF
+	 fxrbFGRvghVXS0NK79FOpXpwUDugFxXm33xU04tHnNoa/zMzDxhedqefQYy5R0GCSfAgE
+	 zOgwykNPajuZ128Mx+w6iqdDihmUzic2a4lt7keWzf5l9EXOHNMT/4BZtnSQNoqEEtMc2
+	 d1PwLXA2u5bpXfvYLJP9The2XvYi2pTuAZIH8Syn2UwS81DCNq6wGZC6uuddj920sHOQC
+	 poa6yFCbZV04FFCdAp0wSWhSTeBujpDhbcIAiuIFMurADCntynnxaUaSS+88SV6rQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Uj/afoCO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAtfgiYA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A390606A31A;
-	Sat, 12 Dec 2026 05:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81965606A31A;
+	Sat, 12 Dec 2026 06:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj/afoCO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 532BA1F00936;
-	Sat, 12 Dec 2026 05:51:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mAtfgiYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B01071F01564;
+	Sat, 12 Dec 2026 06:10:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797054681;
-	bh=GnXwjKXKQsrme9PNSPsKbyq3UuY7EWGwqzvOfh74wE4=;
+	s=k20260515; t=1797055818;
+	bh=GQRO4wS6oHZI2D5bEBG2pqjxeBrm0jQcsof56V1UD9g=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Uj/afoCOeD+tOAD8jO77pZoxwjmM09dBf9bu1IMqpIUeIPag8yglknUFEdU4MvtF7
-	 6Nh21JMHpy6/jjneyl5a2iQSx/qXlqX1F9CpdS/YMU0JUm+uCAhzzqNXDd8mX6wfB2
-	 QvsywNczTzrC5e3WeCFOvYLop8VcSkgcZjq6cc1ux7vGS+X6O4FxpHkRcviMiucQCD
-	 CD1RSpB3Hod3sv3kaIt/JOygjAb9wzeJllAfpyfYXVKldyr2j6La6cFB0bQCwJPmRc
-	 liHLAzO9iBL9xSpUOLPAh/beQXnGNIeS6Ec+ivRbW5xhfZUZq0l+06pB4iXrg3IC9C
-	 gJ1XMX/goWbtg==
-Date: Fri, 11 Dec 2026 21:51:19 -0800
+	b=mAtfgiYA+M9jP3ZaSC/+Kw/JvGr8o+DX+gyFIj6VrfNUIIWxP+CIBkKY4gh65Y/06
+	 +ZK2MK0W3SMuRaSg+BOcIdmETLkrVbNBG/gqgzam5jQAMw3jVT3bKrCX5mw/UCPfGf
+	 J1ZIqzo8bp59jxivdI9dqY0lznNrHaDdDjEDYilVxmDmiC6Ai9LX+W5CgRxKwo601j
+	 i7vXVvPk5VeirG1kdeIg1NTjCiYz/cM3MnfuYNxUDCpFKubP2FBGfx2JUWLY91NO/E
+	 3lV2MQLc7xFXn4BKBiEk7tN0QV6S/pu71Py+wfrboXYDjy55WDRmUu28rXDPe4yUaO
+	 MGy6A1VahsXCw==
+Date: Fri, 11 Dec 2026 22:10:16 -0800
 From: Eric Biggers <ebiggers@kernel.org>
 To: Jarkko Sakkinen <jarkko@kernel.org>
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
 	David Howells <dhowells@redhat.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -53,10 +53,8 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>
 Subject: Re: [PATCH] KEYS: keyctl: Decouple public key operations
-Message-ID: <20261212055119.GB15794@sol>
+Message-ID: <20261212061016.GC15794@sol>
 References: <20261211181216.963169-1-jarkko@kernel.org>
- <sashiko-outbox-264291@kernel.org>
- <axxCjM3OHv_65w5N@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,31 +66,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axxCjM3OHv_65w5N@kernel.org>
+In-Reply-To: <20261211181216.963169-1-jarkko@kernel.org>
 
-On Fri, Dec 11, 2026 at 08:35:56PM +0200, Jarkko Sakkinen wrote:
-> On Fri, Dec 11, 2026 at 06:28:29PM +0000, sashiko-bot@kernel.org wrote:
-> > Thank you for your contribution! Sashiko AI review found 3 potential
-> > issues to consider:
-> > - [Medium] crypto: CONFIG_ASYMMETRIC_KEY_PKEY defaults to n, breaking
-> >   existing configs
-> > - [Medium] crypto: CONFIG_PKCS8_PRIVATE_KEY_PARSER lacks
-> >   CONFIG_ASYMMETRIC_KEY_PKEY dep
-> > - [Low] KEYS: commit message refers to CONFIG_KEYCTL_KEY instead of
-> >   CONFIG_KEYCTL_PKEY
+On Fri, Dec 11, 2026 at 08:12:16PM +0200, Jarkko Sakkinen wrote:
+> Turris Omnia routers can have an ECDSA-P256 key burned into MCU's flash.
+> The private key has been by the physical construction made  unreadable by
+> the CPU. The board provides operations for signing and public key retrieval
+> through I2C bus, which are in turn enabled by Turris Omnia MCU driver to be
+> keyctl accessible.
 > 
-> Let's call these A, B and C.
+> Asymmetric keys and Turris Omnia MCU driver have kconfig-tie only for the
+> sake of providing keyctl pkey operations but have otherwise very little to
+> do with each other. Therefore, it makes sense cut this tie with a kconfig
+> flag, to which both subsystems can then depend on.
 > 
-> I'd presume that this what we want:
+> Introduce a hidden kconfig flag CONFIG_KEYCTL_PKEY controlling the
+> inclusion of public key operations:
 > 
-> 1. Do not follow A.
-> 2. Fix B.
-> 3. Fix C (made a typo).
+> 	-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
+> 	+obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
 > 
-> Please, just say, if I got anything wrong.
+> Introduce also a kconfig flag CONFIG_ASYMMETRIC_KEY_PKEY, which gates
+> keyctl pkey operations from asymmetric keys, and is off-by-default.
 > 
-> Br, Jarkko
+> On the other side, CONFIG_TURRIS_SIGNING_KEY selects CONFIG_KEYCTL_KEY
+> i.e., it'll be on-by-default.
 
-That sounds good.  KEYCTL_PKEY should not be on by default.
+This really buries the lede: the important thing is in the fourth
+paragraph.  Maybe mention that first, then only the obscure Turris Omnia
+router stuff afterwards.
+
+It would also be worth mentioning in the commit message that the new
+CONFIG_ASYMMETRIC_KEY_PKEY is intentionally off by default, to reduce
+attack surface and to follow the best practice of defaulting features to
+off; and that kernels that support iwd will need to turn it on for now.
+
+Actually it would be helpful to mention iwd explicitly in the kconfig
+help text as well, as it's the only notable user of the KEYCTL_PKEY
+UAPIs...
+
+PKCS8_PRIVATE_KEY_PARSER should depend on ASYMMETRIC_KEY_PKEY, as
+Sashiko mentioned.
+
+asymmetric_key_eds_op() could just be made a static function.
+
+Anyway, at a high level this looks good.
 
 - Eric
