@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797115171;
-	b=nvP1zOp9WP7Uc42IVZoy607SMkHwrFplKV/oStF29CwLB9+Ua8cgQEeKyrqfudqU9X4G
-	 E35Qh8+vdNti1TMZtcFMf/9IehnndZ1g3QlK43jW63wuarrWe2IBkiAqpVJ6uNorckLfr
-	 cCfecKnhx4Yu9lXbg+eVd1f/QaGCGCaHhIa5OtDc+Z7Jph28gJUIDgMeoZTcp01AWYw83
-	 AVDBbE7bLdsskOR/E7LixUl0r/mO0O1A/GO7WGsEiqAL/vQnmI4BB3paZqV6GAEdr0yJd
-	 OEOoEG6YmIWaJdufKBmHcZBmas0kzCoU+jdHtxtbKM/hCuHNXQ2IM5zHA370Hzm3SMw==
+	t=1797115833;
+	b=pHLJ9KQXmi0eWR7BUnnelEf54VkRKN+gTlZOD8E78yr8HCbF7mYRyvbpPsFe2oQlrxNs
+	 c+V7SQO+e/0x4SOttC6nsbtFJlNcQcy6ZGBMFeMqWUU9oOYptC6fo1tozw+KJV2b/4M9G
+	 GjHMqzKpoNCAY6rwSzxftfLtTOjNzcIBUwZSlpRiLI/kXBMzStLzQ4y6InPOcjzMVex3S
+	 4Guy5lFFUR9bS8pECMHkEWt1o+igYohyEds11YW1I8S7euQyiRyiNh1k/X7xpTLZtOqwZ
+	 69kvz7WredDCht5gyX45R8B7I1jzZihKsCQ2WzUZfrvKZWQWhgR/KW7lEshlcyry0zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797115171;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797115833;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=o+boRLYKOu/E1vPqoymMSkciuRm26HnHhE7Po3K4kbs=;
-	b=mkUDPNWdrDjLkrAnLDPaw00U0gOL1MrkPZbrGWoHdhAt4dX28F1DyU3ER7DT1rHy+MNo
-	 g/40DFIjDoSuYHzGOPjbdJnt2XLJtq4DXsLYV+iMZAUxGJBCM29IJNkM1ODcWMlC+B5IX
-	 SUPXVonTkWjlWYNSFJCn4H86xZK3n2QQEmM3gsEgZsDzM+puT42v8m9g6Ihavwv+8HYDP
-	 5cBl46qeiKV0Iomz8JKv0QdlhDP7eQd/0QMQc7Hjtoqg3Sp4ymJXLeIyaXyFg20bHwI2Z
-	 /TboRT9EKx5pkxv8ZJdikAPehT3r5VZS5RluJpns2NR2OdwkDMO0/7kriTVL5/LF3SA==
+	bh=LNHyeI4qlhDKlIqpSa72DoCGDBDGxAGD1kQYiT6VsAo=;
+	b=slnyBElrVybRYXS435kDyiiYAlcaCUpHjMxHCgE8CObMwJcV0Q8qK/6LuvVU6xonHRW5
+	 MZRpdQUkfNjB87C6VtnBYezZeoqa7Ep/x9dzCcShEEnNRndjCRM5VUmPFi5YsSGxf2vZU
+	 ePkQIpRPYh5TNT4Cwew0T1KnTXsqWksnVcwefpznnyovJR4SbhUjQc38l41JOoVVaLHLP
+	 jD/ojrMZU9LgooB9eiXtIEgyJAlEgUYdXwoenJqLGCIPYlDctGYXX1O4nvXC5s0CGG+29
+	 Fi4disgQDNpyTNT6onBxB4RiYwINpZiDa6xNKQ3U2J3LvNufaXTWOELO5j3Jwdg0/rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcz3+9Fu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxfPU6bG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AD14D606A31A;
-	Sat, 12 Dec 2026 22:39:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98425606A31A;
+	Sat, 12 Dec 2026 22:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fcz3+9Fu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id ACCE31F00936;
-	Sat, 12 Dec 2026 22:39:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxfPU6bG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F791F00936;
+	Sat, 12 Dec 2026 22:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797115171;
-	bh=o+boRLYKOu/E1vPqoymMSkciuRm26HnHhE7Po3K4kbs=;
+	s=k20260515; t=1797115832;
+	bh=LNHyeI4qlhDKlIqpSa72DoCGDBDGxAGD1kQYiT6VsAo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fcz3+9Fuu1LbPcXIxfg4B+yKwH6SBLHystE+lxo/8thh+jON4KqAr9JJ9b3/xV5FU
-	 NDeEFbtZtx17Em4yilbRndY5KfRLVJre8i307WKzUKMY+cDofliE/vL5VfRpkdJnTt
-	 nxu4HhmgNGTa9wjOpLLVwTBfO2n2IvjlFOKc2z+nfx5Ni1F0vbFiBD98g9hAaJdP7W
-	 ynY8OUEyj+1/SStbaOhMHgN1gLy4GTF2QPxOjyuyknB5dL0ng2Teijr8x9jiQVYyau
-	 jAaT+yag/zBW1smsjTQNKmUV0DQDSWlJ6lFBNtXwyPx7PMAcoNzfmuttAGVo2plAiS
-	 EkuWC8r2aeG1w==
-Date: Sun, 13 Dec 2026 00:36:45 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Eric Biggers <ebiggers@kernel.org>
+	b=DxfPU6bGBZh+TRPB6nLXl+gV5q5BELEm7EWqA4HEtAhLaAxFn9IYDLc89zH9ftlpW
+	 mxRQHp//oVQzNJA63R8848/CRwIEU8KWzUUonsn0vMk5VUs4u0Z2iyakKN0BWbe0fw
+	 5g0dzm12SPqStYDgJj+UQhyxRa/PjFI8888uS+Hf+RgEBP4M27BrYaVd5ahBxeAM8i
+	 JR8XrBoLFj1J0K8bogGElUZdUuLyj6xYnOGWFUI3G9hwdvPlV4M75Tav+aBRRBDwzn
+	 NlypZrx9MUgMcelodcrULQLgpkfoeK0iiis+OIGHm4JQRm9XWxyrpdSmeon6sSgd4y
+	 Kdp41vu9Zlc6Q==
+Date: Sat, 12 Dec 2026 14:50:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
 	David Howells <dhowells@redhat.com>,
@@ -54,9 +54,10 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	"Serge E. Hallyn" <serge@hallyn.com>
 Subject: Re: [PATCH v2] KEYS: keyctl: Introduce optional
  CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax3MfYmXLnaEORpU@kernel.org>
+Message-ID: <20261212225030.GB114276@quark>
 References: <20261212212049.3904104-1-jarkko@kernel.org>
  <20261212215219.GA114276@quark>
+ <ax3MfYmXLnaEORpU@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,38 +69,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261212215219.GA114276@quark>
+In-Reply-To: <ax3MfYmXLnaEORpU@kernel.org>
 
-On Sat, Dec 12, 2026 at 01:52:19PM -0800, Eric Biggers wrote:
-> On Sat, Dec 12, 2026 at 11:20:48PM +0200, Jarkko Sakkinen wrote:
-> > For the sake of reduced attack surface, make CONFIG_ASYMMETRIC_KEY depend
-> > on opt-in CONFIG_ASYMMETRIC_KEY_PKEY, which exposes the public key
-> > operations for the asymmetric keys.
+On Sun, Dec 13, 2026 at 12:36:45AM +0200, Jarkko Sakkinen wrote:
+> > Thanks.  The commit message still doesn't quite match the patch:
 > > 
-> > Updates on affected subsystems:
+> > - The option is CONFIG_ASYMMETRIC_KEY_TYPE, not CONFIG_ASYMMETRIC_KEY.
 > > 
-> > 1. Turris Omnia and MOX drivers depend now on CONFIG_KEY_PKEY, which
-> >    exposes only the public key operations.
-> > 2. PKCS#8 private key parser depends on CONFIG_ASYMMETRIC_KEY_PKEY, which
-> >    selects CONFIG_KEY_PKEY.
+> > - The dependency is the other way around: CONFIG_ASYMMETRIC_KEY_PKEY
+> >   depends on CONFIG_ASYMMETRIC_KEY_TYPE.
+> > 
+> > - CONFIG_KEY_PKEY doesn't exist; the new option is CONFIG_KEYCTL_PKEY.
+> > 
+> > - The Turris drivers don't depend on CONFIG_KEYCTL_PKEY.  Rather,
+> >   TURRIS_SIGNING_KEY selects it and no longer depends on
+> >   CONFIG_ASYMMETRIC_KEY_TYPE.
+> > 
+> > It would also be worthwhile to state explicitly that this is useful
+> > because many kernels need in-kernel signature verification functionality
+> > but do not need the unprivileged KEYCTL_PKEY_* UAPIs.
 > 
-> Thanks.  The commit message still doesn't quite match the patch:
-> 
-> - The option is CONFIG_ASYMMETRIC_KEY_TYPE, not CONFIG_ASYMMETRIC_KEY.
-> 
-> - The dependency is the other way around: CONFIG_ASYMMETRIC_KEY_PKEY
->   depends on CONFIG_ASYMMETRIC_KEY_TYPE.
-> 
-> - CONFIG_KEY_PKEY doesn't exist; the new option is CONFIG_KEYCTL_PKEY.
-> 
-> - The Turris drivers don't depend on CONFIG_KEYCTL_PKEY.  Rather,
->   TURRIS_SIGNING_KEY selects it and no longer depends on
->   CONFIG_ASYMMETRIC_KEY_TYPE.
-> 
-> It would also be worthwhile to state explicitly that this is useful
-> because many kernels need in-kernel signature verification functionality
-> but do not need the unprivileged KEYCTL_PKEY_* UAPIs.
+> s/many/most/ ?
 
-s/many/most/ ?
+I would go with "many" rather than try to claim "most", as it depends on
+what is being considered.  The major general-purpose Linux distros use
+wpa_supplicant by default, but they still support iwd as an alternative.
+So unfortunately they will need to turn the option on for now, to serve
+the minority of their users that choose iwd.  Most Linux kernels built
+for other purposes can keep it off, of course, and it definitely should
+be off by default and require explicit opt-in due to its consequences.
 
-Br, Jarkko
+- Eric
