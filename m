@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047096;
-	b=zlAbfkB7ApoZQ0RXFcjVbP5Ug/ik/d2BRKOBQ8Zss/4kcTYny5y860OZOi+DZwTMnN58
-	 Jo9IL7Y0lLt8WFQ3rT+3P2/MbjtjFeFhhXO3rrS5gyEiJB2Dvm9SFt+vj8BF9DHA7F+xf
-	 vyZDY7NUPFteNekTVWz/wfO3iQMqIqfUTLnG/1H+Z52ELGqfHteyRufKfxC11wgdHRH5e
-	 CaVTDCDLNERwK+j6drvQW4DtmSiCdrZ6iomdqM/TI1ual0FA2Dk5AKrSttTZBECQ3Da5J
-	 Q93RlhIJ4Ls1SATkqAYnJQrhM/88U1friW8kYaPtTURHsLHcbZ4CUJ/sFFppLGtbB9Q==
+	t=1797047105;
+	b=QuaNjWEpNTcQMaFKuDduMXGf3dfsHy4mS13GZU3iBzM+Nlx8be3L1VFPa14XJEemVLUN
+	 EV+aphzG1nBHmpBgUVB2HxIJ9raTY6igHO+clJAaHxTWL6FVw/yJiyBkAZ/fovA/mH07J
+	 LyW7JxtmC2b6h1RcXx/lL7FEhZyA46Q9jwPdP3T/zf/gi65LMlSCsePyfm807WrqmpTw/
+	 mNS4+7B0eNqWLqEQT57vDiQXfECoQc0Y79J9G8rynxv6oqUJPl7REmyGa1OnFzRu7biPa
+	 hI3y126F4Ugs7DmZTpnuXUBRYhRHYgb/y6HZwhLc58S/HIlQevgaKF1NEq40cTwBuzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047105;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
 	bh=VS3u8AFuZPdM1BEaUmwPez8vjaiOttD6dr5m3+EQCcA=;
-	b=thk+se3sq5OgXO9LcmAF51sQUuFFlw9WCOfBrXNpZxTE+TIkNJRfVbV6z+F35qt/0PbV
-	 ujLjG7Y/FIEGgCu2zr/eePx7Ec3KALrH20sOZg+NeqOvVuCjfsePKxApTHJ3vdgnNE1k6
-	 cS1+UNi2wzi2LLZXAkvJIq0aL1T9rgoWxvx3QoOBHOdMw7gumUBgePyNzEcZKRGlEvgfJ
-	 40kRc6zAFy0lrdbwmMiH8Pebqs2K7BI3iqiThG4bHEsup4W1K2V0AZhUOLI/eCjMRFuQZ
-	 Py36hVehuInRDD0X6GX0M9heVwdbSs5HWaalzL7UJxO1gee5byps/wTYpKcdPBt/rxg==
+	b=hwdtNIHx+pFCifJl2te5CibXcEIXWEvo0pswIXut7MgVsGozdirCR1cNhH7B0rUvN0pW
+	 CSpDUUpXHHEElolvw1JzgdrfozjiRMDTiLKPEci6t7rG+tY9NUPGKvaL+ofhtrupk7AXG
+	 3kW12GQUBAG5h+/Oy+hrI1F/pJ8etTQ+4SRJLRe9/CGCHTZIU5SIgbH08qpAbJ542vXNf
+	 WCruTdvdFxKl2ab3QaHr0m1ATDYchoh0opwVyOzcd82ktpbjXLPY2C5Qj4167+xOW6yxN
+	 iL994bcBQe4nOjKjHax3x9mUNH5VXq54yJWfJEK+I65bIDmlcm1mo0A8PDJ5dZv7EeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NRpL4dwX;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MOpScmcs;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FB0606A31D;
-	Sat, 12 Dec 2026 03:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5FB0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 889F2606A327;
+	Sat, 12 Dec 2026 03:45:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 889F2606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=NRpL4dwX
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MOpScmcs
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a96ab4b;
-	Sat, 12 Dec 2026 11:44:51 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a96ac08;
+	Sat, 12 Dec 2026 11:45:00 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -43,8 +43,8 @@ To: Herbert Xu <herbert@gondor.apana.org.au>,
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
 Subject: [PATCH] crypto: sahara - init dma_completion before the IRQ request
-Date: Sat, 12 Dec 2026 11:44:49 +0800
-Message-ID: <20261212034450.2879930-1-yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 11:44:57 +0800
+Message-ID: <20261212034458.2880251-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -56,14 +56,14 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2685a81ca03a1kunm2799cc6910062b
+X-HM-Tid: 0aa2685aa36603a1kunmbd3d83f510064a
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ09KVh4eGB1PTUIeSk1MSVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSB8fVh0YHU5JTBlMSBoYH1YeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=NRpL4dwXcr3AG72KRv0GMw8qz+07xwP9tNinB6aF/dMRvFeL/5M1yb6kJPmdSqJggVCu0uP/xWwS+LRa5CK4tFo1K9mqbTkddHoM7loLOZ1gmS1H+jQKB0QdTc+PFkkzJ228tkXPV9uaqIxXuHiH7+cAFH01OXbrFiee9P5GCiE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	b=MOpScmcsOAGzcaIchgODi6SdYRFgTMXlx0ewMt2zJjmFU9APJzSZxPQaY8uVyiO6jrj6b4CdUND5MODb3U4fvdT9D+E7Ih6MrTEb4Iwac1cgyMZfpCt/P3YLpO8wLfk+6/JyCSoMZCcM1jPcluPYk2mS2bpWeNGJSZ9pKQoBEJE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
 	bh=VS3u8AFuZPdM1BEaUmwPez8vjaiOttD6dr5m3+EQCcA=;
 	h=date:mime-version:subject:message-id:from;
 
