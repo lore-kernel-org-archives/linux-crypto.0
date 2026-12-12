@@ -1,52 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109671;
-	b=GpbVSmL1GjPkm/b1bntctj6qXqozm2JijxFAV1U013GfgmiCeUJ5O7MUYSwRtUcE1mrP
-	 wkBjlCNzMFqztNq3TXvfDc9kHmdlXrTHevuX3b1rNAbQR7t7iPUCea1OoNUOMmYj/4q9d
-	 CveKD0/EI1CbCYa/Jc/7TGXurZXXGU2jW+yGNKoipFdzI9jIIrUnp12063jCthZJT120m
-	 iTjFyiDiM2gQdPVV5LMehf15ka1bsxCSLcyZlf4aN4drYz3aktARgIwILI/Z8dUMQjgHN
-	 BNgbMEfhWQgdbsGhKyqLtvnXFH+0n8R96uqoJhpuFX6PpuoHiy6n5MAbIOFfdgjebgQ==
+	t=1797110640;
+	b=zdlOJfd+1qZavfCcqWmUladbYMmgxepVCCEC+Hie61jih9lV2wVOOpzF6lazIOW70egm
+	 Zv8CaszwoP1ubd3gpnrj1Z4gmDP8vji0mo/axZJAVo/W5kIRgiiCXKk3uox7roAcQYm8q
+	 rpYQ4yQnfPR2Gn+C8VIKkSISPdtkwTqoYg/MGQDgm8LBz2bqMh3Y9b5g2Q60/gTogojpA
+	 s2sFKIhpTjuk96l1+715HsYaOxqLnZU5hu70KCxCkvQz8cZ23+96AiKukQgtLf6xAczI+
+	 /18FcRKeKgvI8RL6G8m/DRaw39T3NqJuH5qBE0wyuB6IyzZeFEfaIkVoXTFlFeYZUaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109671;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3IGu2hCSmgQXQoRBbqEOCLViUZKcHSp54tNBDlLyofE=;
-	b=UMfx0+2z4L6IarJKRLy+65iWMHA1Lc9MyMoWcobboMtDRwEIOQqoYjQomsziG28WwN+s
-	 DerqDXIa6wVkidC2r7ogEECEuk73gq554Pqvmr1L0MkWq+/l3Tm3r96UDLxDYn5J1NNOz
-	 xYoHp1qWDK5fjwNukIkQIlHCJ3gXE3efp1kGRfz9xA8ppfoaiXedSLmeBgg/5OUMwveLi
-	 r2HsMcBYNumHI9XY9Fnu61ikpsZQQtfawBACSOTlCkKbbOODovRGpaHoFpX0d67Cf3VGU
-	 jk2/blTQWgABRfYvtos0+dUjwlK0s/24o0eGBMQYKcSxc1DBd9dBOqXhNFwxtDxoGJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797110640;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JO5Ri0duyW2x3JdLpoAccFd53Wcsx7icEYGgYIFoNzA=;
+	b=pzxzQi25gcWnSeAqdKKaLGVDWmYJP6WIRdIammRxyeSVe6ctmdycCOnhkshzuezEfstD
+	 7fuW9C4KXz6sedy9BWxqOUCfopbduPkjZvQGgdMjZsHgo5gUCigVGbxw/dviKZsv/JX4/
+	 6ezBGtb0sB+S7lOKq1uG6iBEGzlr0jXjPWjOo3pT8Y/KGLzYo+AhP7CeQ8M8WrzeMMYxO
+	 517YevgGE+u+nAzzbyJENDRmtLWCX4fKzjMzP2+9QnboYwcX/67PkUCAZhAUICLZuRM0T
+	 rfKsf/MtAsxvQuGbQ/ZI3sQKoKjPs9CzzS6St8L38DQxJsDmayMmxjp3mvzSvRQwDnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvmDG5qg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YX1+9fo/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 921CE606A31A
-	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 21:07:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6C9BC606A31A;
+	Sat, 12 Dec 2026 21:24:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvmDG5qg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014891F00936;
-	Sat, 12 Dec 2026 21:07:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YX1+9fo/
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 898BF1F00936;
+	Sat, 12 Dec 2026 21:23:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797109671;
-	bh=3IGu2hCSmgQXQoRBbqEOCLViUZKcHSp54tNBDlLyofE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UvmDG5qg8taHz9D5z+jfdPecPEdoANhwC00Bwdn/bukKcW/3TizOGZipc25XkUGqQ
-	 xr4SPDKgoSijzo8JjN4DkbtMuVLAJxoXSJhngsfyM3xE1RJ/zwTFGdVrQUQtUK7ysf
-	 QAGsBR2yVkuD1i5m6NdKm9wWODHA1llwOKEyfhbmFNCl7tyXnSLGUzRRP1Iwk4g0Mq
-	 Ff/eqFdxQ43QUtaW6iA3VMvWvOrkzg8gQdngcdrOX7wIufOlTYubJOuVfYNG35VkxX
-	 zSDZYi2EnSoTGBzxdxphQFJDObLGvyURWWScd9vF+yPG0bAvEd4J4W/vV0nZ8+rZZb
-	 PveerGcw2hpuw==
-Date: Sat, 12 Dec 2026 13:07:49 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Shreesh Adiga <16567adigashreesh@gmail.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org
-Subject: Re: [PATCH] lib/crc: Improve Barrett reduction for arm and arm64
- CRC-T10DIF
-Message-ID: <20261212210749.GB8422@quark>
-References: <20261212152328.1326895-1-16567adigashreesh@gmail.com>
+	s=k20260515; t=1797110640;
+	bh=JO5Ri0duyW2x3JdLpoAccFd53Wcsx7icEYGgYIFoNzA=;
+	h=From:To:Cc:Subject:Date;
+	b=YX1+9fo/933e2oqbEIkooqmel7wmElZ3un4ZGQFENZOogIokFyr4qBUDS7vu0Xdmu
+	 assM86kBtNUD4pHSPSb3ur87gHno3O4FPs2/ZGpH99+doMJsJHVJpg8tnaoib70J8Y
+	 ViuNMdeCZRggXQeUhk3IIUs/SBv290uwUU/VDhP0Kg1a8rFsZ49bZ60v14zlsBiWsU
+	 olUt0/W9FcrdjUrcxL13UGClgHrvAiGNO7u3uCAI/vp4HP8QPpduK0zOUHTlNVl91E
+	 jWBTx9GY79FzqlJRjrGhP63fCq3UGLlc1Y1HI2N3J/82b0X64MpMd7SyerlwbjbHHx
+	 quYor67D/152g==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>,
+	James Morris <jmorris@namei.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH v2] KEYS: keyctl: Introduce optional CONFIG_ASYMMETRIC_KEY_PKEY
+Date: Sat, 12 Dec 2026 23:20:48 +0200
+Message-ID: <20261212212049.3904104-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -56,156 +68,214 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212152328.1326895-1-16567adigashreesh@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 08:53:27PM +0530, Shreesh Adiga wrote:
-> Use 64-bit polynomial structure to implement the Barrett reduction
-> sequence with 3 PMULL rather than 4. This is based on x86's
-> implementation and is described in the Intel Whitepaper for 64-bit CRC
-> reduction.
-> 
-> The fold constants are kept as 16-bit values, as they are shared with
-> the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic,
-> x^128 mod G(x) can't be taken from the 16-byte fold constants, and is
-> kept as a separate final fold constant instead.
-> 
-> Also change the Byteshift table to be similar to the crc64_nvme one
-> and replace EOR with 0x80 by bitwise-not MVN which saves one
-> instruction.
-> 
-> Tested for correctness using KUnit for AArch32 and AArch64 using QEMU
-> for both PMULL and fallback cases.
-> 
-> Signed-off-by: Shreesh Adiga <16567adigashreesh@gmail.com>
+For the sake of reduced attack surface, make CONFIG_ASYMMETRIC_KEY depend
+on opt-in CONFIG_ASYMMETRIC_KEY_PKEY, which exposes the public key
+operations for the asymmetric keys.
 
-Thanks.  The math and instructions look right.  At some point I would
-still like to unify the different CRC variants (as x86 has), rather than
-optimizing each one separately.  I would also suggest that
-linux-arm-kernel@lists.infradead.org be Cc'ed on arm / arm64 assembly
-code changes.  Anyway, a few comments below:
+Updates on affected subsystems:
 
-It would be helpful to include before/after benchmark numbers.  I would
-not consider it mandatory in this case, since the 3-pmull reduction is
-known to be better (both from other implementations, and from first
-principles).  But it would be nice to include.
+1. Turris Omnia and MOX drivers depend now on CONFIG_KEY_PKEY, which
+   exposes only the public key operations.
+2. PKCS#8 private key parser depends on CONFIG_ASYMMETRIC_KEY_PKEY, which
+   selects CONFIG_KEY_PKEY.
 
-"both the p64 and p8 code paths" would be clearer than "PMULL and
-fallback cases", since "fallback" could also mean the generic C
-fallback.
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Ignat Korchagin <ignat@linux.win>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Lukas Wunner <lukas@wunner.de>
+Cc: "Marek Behún" <kabel@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Suggested-by: Eric Biggers <ebiggers@kernel.org>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+v1: https://lore.kernel.org/keyrings/20261211181216.963169-1-jarkko@kernel.org/
+---
+ crypto/asymmetric_keys/Kconfig           | 14 ++++++++++++++
+ crypto/asymmetric_keys/asymmetric_keys.h |  3 ---
+ crypto/asymmetric_keys/asymmetric_type.c |  8 ++++++--
+ drivers/firmware/Kconfig                 |  1 -
+ drivers/platform/cznic/Kconfig           |  3 +--
+ security/keys/Kconfig                    |  3 +++
+ security/keys/Makefile                   |  2 +-
+ security/keys/internal.h                 |  2 +-
+ security/keys/keyctl.c                   |  2 +-
+ 9 files changed, 27 insertions(+), 11 deletions(-)
 
->  	// Fold the high 64 bits into the low 64 bits, while also multiplying by
-> -	// x^64.  This produces a 128-bit value congruent to x^64 * M(x) and
-> -	// whose low 48 bits are 0.
-> -	vmull.p64	q0, q7h, FOLD_CONST_H	// high bits * x^48 * (x^80 mod G(x))
-> +	// x^64.  This produces a 128-bit value congruent to x^64 * M(x).
-> +	vmull.p64	q0, q7h, FOLD_CONST_H	// high bits * (x^128 mod G(x))
->  	veor.8		q0h, q0h, q7l		// + low bits * x^64
+diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kconfig
+index ca2c11f82e32..e09c8721156c 100644
+--- a/crypto/asymmetric_keys/Kconfig
++++ b/crypto/asymmetric_keys/Kconfig
+@@ -10,6 +10,19 @@ menuconfig ASYMMETRIC_KEY_TYPE
 
-The low 48 bits are still 0, and that's why the final CRC ends up in
-bits 48-63 after the Barrett reduction.  Please keep that part of the
-comment (in both files).
+ if ASYMMETRIC_KEY_TYPE
 
->  	// Use Barrett reduction to compute the final CRC value.
-> -	vmull.p64	q1, q0h, FOLD_CONST_H	// high 32 bits * floor(x^48 / G(x))
-> -	vshr.u64	q1l, q1l, #32		// /= x^32
-> -	vmull.p64	q1, q1l, FOLD_CONST_L	// *= G(x)
-> -	vshr.u64	q0l, q0l, #48
-> -	veor.8		q0l, q0l, q1l		// + low 16 nonzero bits
-> -	// Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of q0.
-> -
-> -	vmov.u16	r0, q0l[0]
-> +	vmull.p64	q1, q0h, FOLD_CONST_L	// high 64 bits * floor(x^128 / G(x)) - x^64
-> +	veor.8		q1h, q1h, q0h		// + high 64-bits
-> +	vmull.p64	q1, q1h, FOLD_CONST_H	// *= G(x) - x^64
-> +	veor.8		q0l, q0l, q1l		// + low 64-bits
-> +	// Final CRC value (x^16 * M(x)) mod P(x) is in upper 16 bits of q0l.
++config ASYMMETRIC_KEY_PKEY
++	bool "keyctl() public-key operations on asymmetric keys"
++	select KEYCTL_PKEY
++	help
++	  Allow userspace to query, encrypt, decrypt, sign and verify with
++	  asymmetric keys through keyctl(). Say Y if you use iwd as the
++	  wireless daemon.
++
++	  In-kernel signature verification, such as module and kexec
++	  verification, does not require this option.
++
++	  If unsure, say N.
++
+ config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+ 	tristate "Asymmetric public-key crypto algorithm subtype"
+ 	select MPILIB
+@@ -37,6 +50,7 @@ config X509_CERTIFICATE_PARSER
+ config PKCS8_PRIVATE_KEY_PARSER
+ 	tristate "PKCS#8 private key parser"
+ 	depends on ASYMMETRIC_PUBLIC_KEY_SUBTYPE
++	depends on ASYMMETRIC_KEY_PKEY
+ 	select ASN1
+ 	select OID_REGISTRY
+ 	help
+diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric_keys/asymmetric_keys.h
+index dc854cb737fb..4510260250ce 100644
+--- a/crypto/asymmetric_keys/asymmetric_keys.h
++++ b/crypto/asymmetric_keys/asymmetric_keys.h
+@@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_key_id(const char *id);
+ extern int __asymmetric_key_hex_to_key_id(const char *id,
+ 					  struct asymmetric_key_id *match_id,
+ 					  size_t hexlen);
+-
+-extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+-				 const void *in, void *out);
+diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric_keys/asymmetric_type.c
+index 16a7ae16593c..955e76d8787d 100644
+--- a/crypto/asymmetric_keys/asymmetric_type.c
++++ b/crypto/asymmetric_keys/asymmetric_type.c
+@@ -565,8 +565,9 @@ static struct key_restriction *asymmetric_lookup_restriction(
+ 	return ret;
+ }
 
-A few comment nits here (and in the arm64 version):
+-int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+-			  const void *in, void *out)
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
++static int asymmetric_key_eds_op(struct kernel_pkey_params *params,
++				 const void *in, void *out)
+ {
+ 	const struct asymmetric_key_subtype *subtype;
+ 	struct key *key = params->key;
+@@ -603,6 +604,7 @@ static int asymmetric_key_verify_signature(struct kernel_pkey_params *params,
 
-- Missing parentheses around 'floor(x^128 / G(x)) - x^64'
+ 	return verify_signature(params->key, &sig);
+ }
++#endif
 
-- For consistency, avoid the hyphen: "64 bits" instead of "64-bits"
+ struct key_type key_type_asymmetric = {
+ 	.name			= "asymmetric",
+@@ -614,9 +616,11 @@ struct key_type key_type_asymmetric = {
+ 	.destroy		= asymmetric_key_destroy,
+ 	.describe		= asymmetric_key_describe,
+ 	.lookup_restriction	= asymmetric_lookup_restriction,
++#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+ 	.asym_query		= query_asymmetric_key,
+ 	.asym_eds_op		= asymmetric_key_eds_op,
+ 	.asym_verify_signature	= asymmetric_key_verify_signature,
++#endif
+ };
+ EXPORT_SYMBOL_GPL(key_type_asymmetric);
 
-- Saying '*= G(x) - x^64' is a bit imprecise since only the high 64 bits
-  of 'q1' are multiplied, not all of 'q1'.
+diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
+index a3399b6c5b37..290e9c7df5c9 100644
+--- a/drivers/firmware/Kconfig
++++ b/drivers/firmware/Kconfig
+@@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
+ 	bool "Turris Mox rWTM ECDSA message signing"
+ 	default y
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
+ 	select CZNIC_PLATFORMS
+ 	select TURRIS_SIGNING_KEY
+ 	help
+diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kconfig
+index 61cff5f7e02e..850319fb8c67 100644
+--- a/drivers/platform/cznic/Kconfig
++++ b/drivers/platform/cznic/Kconfig
+@@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
+ 	bool "Turris Omnia MCU ECDSA message signing"
+ 	default y
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
+ 	depends on TURRIS_OMNIA_MCU_GPIO
+ 	select TURRIS_SIGNING_KEY
+ 	help
+@@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
+ config TURRIS_SIGNING_KEY
+ 	tristate
+ 	depends on KEYS
+-	depends on ASYMMETRIC_KEY_TYPE
++	select KEYCTL_PKEY
 
-Maybe something like:
+ endif # CZNIC_PLATFORMS
+diff --git a/security/keys/Kconfig b/security/keys/Kconfig
+index 3f64d60d0f8a..c0cd894d306c 100644
+--- a/security/keys/Kconfig
++++ b/security/keys/Kconfig
+@@ -22,6 +22,9 @@ menuconfig KEYS
 
-	vmull.p64	q1, q0h, FOLD_CONST_L  // high 64 bits * (floor(x^80 / G(x)) - x^64)
-	veor.8		q1h, q1h, q0h          // + high 64 bits * x^64
-	vmull.p64	q1, q1h, FOLD_CONST_H  // high 64 bits * (G(x) - x^16) * x^48
-	veor.8		q0l, q0l, q1l          // + low 64 bits
+ if KEYS
 
->  // Fold constants precomputed from the polynomial 0x18bb7
-> -// G(x) = x^16 + x^15 + x^11 + x^9 + x^8 + x^7 + x^5 + x^4 + x^2 + x^1 + x^0
-> +// P(x) = x^16 + x^15 + x^11 + x^9 + x^8 + x^7 + x^5 + x^4 + x^2 + x^1 + x^0
-> +// G(x) = x^48 * P(x), used for the final reduction
++config KEYCTL_PKEY
++	bool
++
+ config KEYS_REQUEST_CACHE
+ 	bool "Enable temporary caching of the last request_key() result"
+ 	help
+diff --git a/security/keys/Makefile b/security/keys/Makefile
+index 5f40807f05b3..aafd28f7ee2f 100644
+--- a/security/keys/Makefile
++++ b/security/keys/Makefile
+@@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) += proc.o
+ obj-$(CONFIG_SYSCTL) += sysctl.o
+ obj-$(CONFIG_PERSISTENT_KEYRINGS) += persistent.o
+ obj-$(CONFIG_KEY_DH_OPERATIONS) += dh.o
+-obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
++obj-$(CONFIG_KEYCTL_PKEY) += keyctl_pkey.o
 
-I'd prefer not renaming G(x) to P(x), as it adds churn to all the fold
-constant comments and diverges from the x86 code.
+ #
+ # Key types
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070227..1821ba1165c1 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
+ #endif
+ #endif
 
-The new constants can be expressed in terms of the 16-bit G(x) just like
-crc-pclmul-consts.h does: `x^48 * (x^80 mod G(x))` (unchanged from
-before), `floor(x^80 / G(x)) - x^64`, and `(G(x) - x^16) * x^48`.
+-#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
++#ifdef CONFIG_KEYCTL_PKEY
+ extern long keyctl_pkey_query(key_serial_t,
+ 			      const char __user *,
+ 			      struct keyctl_pkey_query __user *);
+diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
+index 22cdec278768..8a905e6d54a7 100644
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] = {
+ 	[0] = (KEYCTL_CAPS0_CAPABILITIES |
+ 	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
+ 	       (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)	? KEYCTL_CAPS0_DIFFIE_HELLMAN : 0) |
+-	       (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)	? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
++	       (IS_ENABLED(CONFIG_KEYCTL_PKEY)		? KEYCTL_CAPS0_PUBLIC_KEY : 0) |
+ 	       (IS_ENABLED(CONFIG_BIG_KEYS)		? KEYCTL_CAPS0_BIG_KEY : 0) |
+ 	       KEYCTL_CAPS0_INVALIDATE |
+ 	       KEYCTL_CAPS0_RESTRICT_KEYRING |
+--
+2.47.3
 
->  // For 1 <= len <= 15, the 16-byte vector beginning at &byteshift_table[16 -
-> -// len] is the index vector to shift left by 'len' bytes, and is also {0x80,
-> -// ..., 0x80} XOR the index vector to shift right by '16 - len' bytes.
-> +// len] is the index vector to shift left by 'len' bytes, and is also {0xff,
-> +// ..., 0xff} XOR the index vector to shift right by '16 - len' bytes.
-
-"and its bitwise NOT is the index vector to shift right by '16 - len'
-bytes." reads a bit more clearly now that it uses vmvn/mvn.
-
->  .Lbyteshift_table:
-> -	.byte		 0x0, 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0x87
-> -	.byte		0x88, 0x89, 0x8a, 0x8b, 0x8c, 0x8d, 0x8e, 0x8f
-> +	.byte		0xff, 0xfe, 0xfd, 0xfc, 0xfb, 0xfa, 0xf9, 0xf8
-> +	.byte		0xf7, 0xf6, 0xf5, 0xf4, 0xf3, 0xf2, 0xf1, 0xf0
->  	.byte		 0x0,  0x1,  0x2,  0x3,  0x4,  0x5,  0x6,  0x7
-> -	.byte		 0x8,  0x9,  0xa,  0xb,  0xc,  0xd,  0xe , 0x0
-> +	.byte		 0x8,  0x9,  0xa,  0xb,  0xc,  0xd,  0xe , 0xf
-
-Might as well fix the stray space before the comma between 0xe and 0xf
-while touching this line (in both files).
-
-> diff --git a/lib/crc/arm64/crc-t10dif-core.S b/lib/crc/arm64/crc-t10dif-core.S
-> index 71388466825b..e24d3566491f 100644
-> --- a/lib/crc/arm64/crc-t10dif-core.S
-> +++ b/lib/crc/arm64/crc-t10dif-core.S
-> @@ -320,8 +320,7 @@ SYM_FUNC_END(__pmull_p8_16x64)
->  	tbl		v1.16b, {v7.16b}, v2.16b
->  
->  	// v3 = first chunk: v7 right-shifted by '16-len' bytes.
-> -	movi		v3.16b, #0x80
-> -	eor		v2.16b, v2.16b, v3.16b
-> +	mvn		v2.16b, v2.16b	// v2 = v2 ^ [0xff, 0xff, ... 0xff]
->  	tbl		v3.16b, {v7.16b}, v2.16b
-
-This inline comment can be dropped to match the arm version, since `mvn`
-is self-explanatory.
-
->  	// Use Barrett reduction to compute the final CRC value.
-> -	pmull2		v1.1q, v0.2d, fold_consts.2d	// high 32 bits * floor(x^48 / G(x))
-> -	ushr		v1.2d, v1.2d, #32		// /= x^32
-> -	pmull		v1.1q, v1.1d, fold_consts.1d	// *= G(x)
-> -	ushr		v0.2d, v0.2d, #48
-> -	eor		v0.16b, v0.16b, v1.16b		// + low 16 nonzero bits
-> -	// Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of v0.
-> -
-> -	umov		w0, v0.h[0]
-> +	ext		v1.16b, v0.16b, v0.16b, #8      // high 64-bits to lower lane
-
-Spaces instead of a tab before the comment here.
-
-> +	pmull		v1.1q, v1.1d, fold_consts.1d	// *= floor(x^128 / G(x)) - x^64
-> +	eor		v1.16b, v0.16b, v1.16b		// + high 64-bits
-> +	pmull2		v1.1q, v1.2d, fold_consts.2d	// *= G(x) - x^64
-> +	eor		v0.16b, v0.16b, v1.16b		// + low 64-bits
-> +	// Final CRC value (x^16 * M(x)) mod P(x) is in upper 16 bits of v0.1d.
-
-Nit: `v0.d[0]` is clearer than `v0.1d` in prose (matching `v0.h[3]` below).
-
-- Eric
