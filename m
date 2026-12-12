@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797066123;
-	b=wpuulet4RTlDg5sc0vNVTi7ifNre9YESWeZtamtf+epBJGV5gfLkmIUxuMJmCZMCuytj
-	 mkfznB34mzTvNSReNLobzP1tZN77xljun21wcA+4bp+/xzZXCGScQD1H/mGX/5rTREZ8p
-	 2BSZ7ctBIMQOoHzkG197egMUQB3fK/PG2zzKPE1dMjwB/DfQlkR2kErU0lGKdsXPTiknm
-	 Pn+8tbjP1OeJXzzVHsQNilVIXu+GKil+tmDHqcXOhiIk1q3GlF7S5lbuUbPlx5kKdi0Me
-	 sF+ULhzYnURwPicGe1tPmbZ4GYYCOIjbBmrXo5BEqjx+aiMldiGHW9Frf41sK6VMzgw==
+	t=1797067824;
+	b=mbP4v2ZDefv3HfBJ/kcAprqPbBlIx9Oy0l5lWn9AXWdt0WtRNb38VdN9ZiKS1VxDeLsg
+	 ZtNnlaqM0KLjxe4vutVDe84ZK3Z80hWjBx4/DDhhRw7rJ81gVEHS6GOAuHDidqBGA6cE2
+	 HuqLs9g+5yX6Khs2UF1u+NICNiNyRGCBVxdCqILN2jwA7UEQ9riFJPSRTjhNFWIJeYM+8
+	 6uV0wq2ibZEWTa5WOqvUTZ0riajF6zkr5seA0yR0X6X+Eb0Hfz1/ZYql4fDz2qPFMHu+d
+	 jERSyku2athh5q21Td2bLKIE/J9xlIn8fWMDL7VPwLtprwGSylxUxkGvyp1Fe/W+KDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797066123;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Zn/LDerOapVTkl7S0G0MoN5/s1eY6gynMaoD7/I9A7c=;
-	b=qoB84G24h1yQX3jiqtb/2OV2hOy1Gr+CEuewXLxNQZFtiIrbNJ7PjeSRDlawI84ulE2/
-	 8TyAqAAHVyAu42vsZxtS9C/KcB/cIjNLLvzxQew8lZgsISXWvL1AyCSsHAApg/4KjsxMU
-	 RVvg3BIFb3tdY6/+qbIOCSNfV/gTEIgUfNeVzSfX0F6mSKJ5V/X5jr2fEfmutwBF68itD
-	 0FHORQRChPIMxSEy7V4wyN95xS1RIM7jkjsDo/zeUV9oA4fEQPE+ZGEc0jzVndAEk0+QW
-	 tvba9qnekHROZxBE+zSYL0qB1ety3cDFvCgj3j7WK6WeKPgQrf8y0RPtOeh9GrWJk2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797067824;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=SLhMuqAuaiRsoGDTDzNEDLPuW4VRbhi/IDCnJ0SY7YU=;
+	b=OifnvPOHuv/BE8DynA0C0Pers9OEl479g4DlPJJZkcqsjHndEAarin9FKJ4der0tTKZn
+	 q9OaeGiddQXzRiKanQh5zrY5aCiWBPlZcSTGdmXHuhGyJvI71nvmLeCa6ITlzThidct2c
+	 5llE0e+aX8FWgfha29PFnfugO5aZEgNjV00a4t9hjovt11GPWiBqEu/ykKWT41M2MQ9RH
+	 JSYCfb3MZFPvaOuAhfl2hAwKQYIoYpJtgqwIl1nureGw2S8HZHYUvMl0IiQeQc+Y8UHZ2
+	 G4Wv7Ja6RGZWiJb8YrrZp8f9D570/q7nKS3EGTq8ycmXMETFWFE04TA7BCT+zBz4Exg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7ztXOXU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dpO4gZgi;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077B6606A327
-	for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 09:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB059606A325;
+	Sat, 12 Dec 2026 09:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB059606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7ztXOXU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8568C1F00936;
-	Sat, 12 Dec 2026 09:02:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797066122;
-	bh=Zn/LDerOapVTkl7S0G0MoN5/s1eY6gynMaoD7/I9A7c=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m7ztXOXU4B2bVHwvm7W5KTW95eWueHru/mLKXwVAPGpWMuRKUHVS7+NAXuso8ov1Y
-	 EtPb2OlbzotIG5vavwzA3WFQQM9Whlm5g7q2Cml7J2qsbPwp3PKpIcCIVmvdgEXV7u
-	 nH1KZnhknkKPdVBBAeIJ9iHbG6VMcrt6/9KbjYcH09YcYjmYMvTUU4ltcdevd45fDG
-	 N/A1vP75lPTNBnvnd07vhktYimMisnSkaPb8MCzl/R+eqU7vAM9O+82R8IWcgFcOiA
-	 m/Lt+As6teocPWIF2EC/xJi+qf1dBo4YY/EuY6J1OnBemG8+ivGiZRj5WpeorNPbGC
-	 Z93MH6Ihk+M4g==
-Message-ID: <sashiko-outbox-265254@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH crypto v3 2/2] crypto: safexcel - Map AEAD buffers with
- accurate DMA directions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ralf Lici" <ralf@mandelbit.com>, linux-crypto@vger.kernel.org
-Cc: "Antoine Tenart" <atenart@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Nikita Zhandarovich" <n.zhandarovich@fintech.ru>, "Antonio
- Quartulli" <antonio@openvpn.net>, "Christian Marangi" <ansuelsmth@gmail.com>
-In-Reply-To: <9700eeb70e49358757490ed4daac6d973093858d.1797064549.git.ralf@mandelbit.com>
-References: <cover.1797064549.git.ralf@mandelbit.com>
- <9700eeb70e49358757490ed4daac6d973093858d.1797064549.git.ralf@mandelbit.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=dpO4gZgi
+Received: from PKU.. (unknown [223.104.3.225])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad96995;
+	Sat, 12 Dec 2026 17:30:20 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: George Cherian <gcherian@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] crypto: cavium/cpt: unregister algorithms before freeing queues
+Date: Sat, 12 Dec 2026 17:30:19 +0800
+Message-Id: <20261212093019.2753885-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,135 +57,81 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 09:02:02 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26996cd3503a1kunm544abca9111266
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGUhMVhhKS09LQ0xKGB1MTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSktPVUhVSUlOWVdZFhoPEhUdFFlBWU9LSFVKS0hKT0
+	hMVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=dpO4gZgijB0f2yIUc5F/PDR43GlI16WoVacXgsYcmpRk55WlEW9YHrDS0pEEWHA+yW/2FrvV9NqqXo+XasdwYBt91BDz0YvnbDFzQ1ccZE2TvyhVRHpzWwx10h++8heK/4vqHFQ7OvkShYSs7sYGYoOCtRlDnfacBdYaaTJ4Ycg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=SLhMuqAuaiRsoGDTDzNEDLPuW4VRbhi/IDCnJ0SY7YU=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] crypto: safexcel: safexcel_map_aead() multiplies DMA barriers
-  per SG entry
-- [Medium] crypto: safexcel: AEAD fields bloat shared
-  safexcel_cipher_req by 84 bytes
---
+cptvf_remove() frees the pending and command queues of the VF with
+cptvf_sw_cleanup() before cvm_crypto_exit() unregisters the cavium
+skciphers.  The algorithms are registered globally when the fourth VF is
+probed, so they stay reachable through crypto_alloc_skcipher() until the
+end of cptvf_remove().  A request that resolves to cvm_encrypt() after
+cptvf_sw_cleanup() has run enters cptvf_do_request() ->
+process_request() -> get_free_pending_entry(), which reads
+pending_entry->busy from the freed pending queue.  The window is only a
+few instructions wide, which is why this is not seen in normal operation.
 
-commit 3a0b0da32f11dd6cd74cf627b541c642f684cf0c
-Author: Ralf Lici <ralf@mandelbit.com>
+A KASAN report obtained on Linux 7.4-rc6 (292ac9b693fa) is included below.
 
-crypto: safexcel - Map AEAD buffers with accurate DMA directions
+Unregister the algorithms before the queues are freed.  cvm_crypto_exit()
+does not depend on the queues, cannot fail, and only updates the global
+crypto registry and dev_handle, so moving the call across
+cptvf_sw_cleanup() changes the ordering without adding a failure path or
+new locking.  Once it has run, a new crypto_alloc_skcipher() lookup can no
+longer select the cavium implementation, so cvm_encrypt() cannot reach the
+freed queues.
 
-This commit maps in-place AEAD scatterlist entries with per-entry DMA
-directions on devices that need DMA syncs, and skips the reserved AAD
-space when mapping out-of-place AEAD destinations.
+Fixes: c694b233295b ("crypto: cavium - Add the Virtual Function driver for CPT")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) and on current mainline
+(07aa4b02beee), with CONFIG_KASAN=y and a software PCI environment built
+from stub modules (the VF driver needs four VFs, MSI-X and a PF mailbox).
+Without the patch the KASAN use-after-free reproduces in 3/3 runs on
+7.4-rc6 and in 1/1 run on mainline; with the patch applied it does not
+appear in 2/2 runs with the same test setup, and the lookup inside the
+window falls back to the generic cbc-aes-lib implementation.  The module
+under test was the unmodified tree build in the unpatched runs.
+A reproducer is available privately on request.
 
-> diff --git a/drivers/crypto/inside-secure/safexcel_cipher.c b/drivers/cry=
-pto/inside-secure/safexcel_cipher.c
-> index b9d8f5179de6c..ef5358420a904 100644
-> --- a/drivers/crypto/inside-secure/safexcel_cipher.c
-> +++ b/drivers/crypto/inside-secure/safexcel_cipher.c
+Note that the reorder only takes effect when the removal drives
+dev_handle.dev_count to zero, i.e. it is the last bound VF; removing a VF
+while other VFs stay bound is a separate teardown path that this patch
+does not change.
 
-[ ... ]
+[   10.321722] BUG: KASAN: use-after-free in process_request+0x7d4/0xe70 [cptvf]
+[   10.321748] Read of size 1 at addr ffff88800c3a0000 by task repro/83
+[   10.321773] CPU: 0 UID: 0 PID: 83 Comm: repro Tainted: G           O        7.4.0-rc6 #2 PREEMPT(lazy)
+[   10.321806] Call Trace:
+[   10.321954]  process_request+0x7d4/0xe70 [cptvf]
+[   10.322093]  cvm_encrypt+0x255/0x280 [cptvf]
 
-> @@ -72,7 +73,14 @@ struct safexcel_cipher_req {
->  	/* Number of result descriptors associated to the request */
->  	unsigned int rdescs;
->  	bool needs_inv;
-> +	/* in-place AEAD entries are mapped with per-entry directions */
-> +	bool aead_dirs;
->  	int  nr_src, nr_dst;
-> +	unsigned int output_offset;
-> +	unsigned int output_len;
-> +	/* destination as mapped, past the AAD when out of place */
-> +	struct scatterlist *dst;
-> +	struct scatterlist dst_sg[2];
->  };
-
-[Severity: Medium]
-Can adding these AEAD-only fields to struct safexcel_cipher_req inflate
-per-request slab allocations across both skcipher and AEAD hot paths?
-
-On arm64 (with CONFIG_NEED_SG_DMA_LENGTH), struct safexcel_cipher_req grows
-from 20 to 104 bytes.  All skcipher transforms share this reqsize, bumping
-skcipher_request_alloc() from kmalloc-128 to kmalloc-192 and adding 84
-unused bytes to every dm-crypt bio.
-
-For non-fallback AEAD transforms such as gcm(aes) and rfc4106(gcm(aes)),
-the same growth doubles per-packet GFP_ATOMIC allocations from kmalloc-256
-to kmalloc-512 for linear packets in ovpn_aead_crypto_tmp_size() and
-esp_alloc_tmp(), even though ovpn operates in-place and never uses dst_sg[].
-
-Splitting AEAD fields into a separate struct, deriving output_offset and
-output_len from the request on completion, and tracking a split destination
-entry by its DMA address and length instead of dst_sg[2] would avoid both
-regressions.
-
-[ ... ]
-
-> +static void safexcel_unmap_aead(struct device *dev, struct scatterlist *=
-sgl,
-> +				int nents, unsigned int output_offset,
-> +				unsigned int output_len)
-> +{
-> +	struct scatterlist *sg;
-> +	unsigned int offset =3D 0;
-> +	int i;
-> +
-> +	for_each_sg(sgl, sg, nents, i) {
-> +		enum dma_data_direction dir;
-> +
-> +		dir =3D safexcel_aead_dma_dir(offset, sg->length, output_offset,
-> +					    output_len);
-> +		dma_unmap_page(dev, sg_dma_address(sg), sg_dma_len(sg), dir);
-> +		offset +=3D sg->length;
-> +	}
-> +}
-> +
-> +static int safexcel_map_aead(struct device *dev, struct scatterlist *sgl,
-> +			     int nents, unsigned int output_offset,
-> +			     unsigned int output_len)
-> +{
-> +	struct scatterlist *sg;
-> +	unsigned int offset =3D 0;
-> +	int i;
-> +
-> +	for_each_sg(sgl, sg, nents, i) {
-> +		enum dma_data_direction dir;
-> +
-> +		dir =3D safexcel_aead_dma_dir(offset, sg->length, output_offset,
-> +					    output_len);
-> +		sg_dma_address(sg) =3D dma_map_page(dev, sg_page(sg), sg->offset,
-> +						  sg->length, dir);
-> +		if (dma_mapping_error(dev, sg_dma_address(sg)))
-> +			goto err_unmap;
-> +		sg_dma_len(sg) =3D sg->length;
-> +		offset +=3D sg->length;
-> +	}
-> +
-> +	return nents;
-> +
-> +err_unmap:
-> +	safexcel_unmap_aead(dev, sgl, i, output_offset, output_len);
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does replacing dma_map_sg() and dma_unmap_sg() with per-entry
-dma_map_page() and dma_unmap_page() multiply DMA barriers on multi-SG
-in-place AEAD requests?
-
-On non-coherent arm64 platforms, dma_direct_map_sg() and
-dma_direct_unmap_sg() emit a single arch_sync_dma_flush() (dsb(sy)) per
-list, whereas dma_map_page() and dma_unmap_page() pass flush=3Dtrue and emit
-dsb(sy) on every entry, even for DMA_TO_DEVICE entries on unmap.
-
-For a fragmented in-place IPsec ESP packet, sg[0] already overlaps the
-output so every entry is DMA_BIDIRECTIONAL, yet safexcel_send_req() still
-routes the request here and emits 2 * nents dsb(sy) barriers instead of 2
-(and bypasses IOMMU SG batching when behind a non-coherent IOMMU).
-
-Keeping the single dma_map_sg(..., DMA_BIDIRECTIONAL) path when no entry is
-DMA_TO_DEVICE, or batching contiguous same-direction runs while handling
-IOMMU-coalesced zero-length entries in the descriptor loops, would avoid
-this regression.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1797064549.gi=
-t.ralf@mandelbit.com?part=3D2
+ drivers/crypto/cavium/cpt/cptvf_main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/crypto/cavium/cpt/cptvf_main.c b/drivers/crypto/cavium/cpt/cptvf_main.c
+--- a/drivers/crypto/cavium/cpt/cptvf_main.c
++++ b/drivers/crypto/cavium/cpt/cptvf_main.c
+@@ -820,11 +820,11 @@
+ 		free_irq(pci_irq_vector(pdev, CPT_VF_INT_VEC_E_DONE), cptvf);
+ 		free_irq(pci_irq_vector(pdev, CPT_VF_INT_VEC_E_MISC), cptvf);
+ 		pci_free_irq_vectors(cptvf->pdev);
++		cvm_crypto_exit();
+ 		cptvf_sw_cleanup(cptvf);
+ 		pci_set_drvdata(pdev, NULL);
+ 		pci_release_regions(pdev);
+ 		pci_disable_device(pdev);
+-		cvm_crypto_exit();
+ 	}
+ }
+ 
+-- 
+2.43.0
