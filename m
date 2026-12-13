@@ -1,95 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154450;
-	b=vKeKAUOy9LdtOyB2OuXZdWLsf0U8aGVss0GqMHvQM5/ELXn2X9Bt0DLvnPgRQVoxp/8X
-	 t8f5Q8SIh8A9/vwYH4mSYS15hUAe63aDXzMjkMOC01oxrlE4TfwUZii1OtL6vTdXg788s
-	 3EIGU+uC76V9fk7rJPfpR2jpSqHFzWCGTeHZ0UFruJyyq5Rz8ZFgcSYxuj0p1GYQ56kmc
-	 ebmYUutlM31LvRQNZIXjRfTIxsfXFP9E7QyDMoFGqgkg+UV6Ojekaj/X5cb46VlO2Bg+A
-	 LRciJnpn4KJgYbz2x3sujiPMWF1D5tlkYSvwrAaztIbogUG4s+Z44a3D2Aufay1N5Rg==
+	t=1797154452;
+	b=yV/X6TahiGLlLAGpJLS25sM5iyW/OFeIc0bVhcdJ9OUMhg43aKZynHnyFX+UbLieWocn
+	 nJKBGbEa0o3SmhF+D42BtzeBFii6ecVsMNWrpsGp6pt20HCdTjiQfJJkOsqifTcLivhs1
+	 uARWEG1+Nxvk44wSIw5ffrxzszVg5ENXkc5SHSKp3QdNoIC5MvWLq91WDHwbqX0VLDaHM
+	 FxH8wJoeLoZGFlcTPRD6dNx5J3+6v+i5EUOMhJ8KFQc4rXlTFF7uGOZ0WyDpGMsLdlcfb
+	 R9s9M597h+vUXmfv7m5qhgPzbRTh+Cn4lch4ahjEPjahqEsuIT+004SHVuIq3xpARFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154452;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=A6OrChL1qEd/AsJMYMjXJjC026XvMmcYBuCOphzW6AY=;
-	b=YmwJ6IbmFHHUDFY1j8kcajNHbPit5/Srua+lZrlBxZBXrlevJOAd2eBIqSl/rMgw85pA
-	 OzjW5VtsopyHobmF+zvtqzj8p2bdyBX6Sy+eWJxUmmQZ0aX2gfiBnk7qaTB06jtkViJGI
-	 Xx/XMm8uCzGLdhgCwMvbeX89fU1fsYEz/OzbGjP1GN0kqIgEcnM9isxO7m4UdzvII/miq
-	 KuR4p5EQoGRN9u4QyjU2vpphFX0EAf2eZskPBqGJbv+o0JH22WZ8hkVLRBmozivkZh/sY
-	 85MCd6jxr9d3P8ScQ56ge4Nl96Ca+DrXQPb4e3Tgb4LPKceRu4Wz7pR4ApJURLB+uig==
+	bh=MDR4BS73Ywf4kfEzX5OtNP5oXk7D1PzZujJavTUfPwM=;
+	b=KUhfyVTsJPJGWstTg4O0kjtYp95HkzTx6/aE01fjG0oMJxKTIEsO/0OtBkfE/MH0kJxU
+	 lq4kJjhElA35wnq/Z61BDv5Lvunn9BLD1NVid8IVPlkkOD77ImGRjYaU7fsGbG5khZa47
+	 xRKQwlkUAEGA8KDg3hLl6VU3MrcIf6QmxO3eRUf4xkk9iCLFicta6SQ4QC5vjX2AuTvd/
+	 3xtYEzmzBvvIejpC2uGYpAE4ZvWfRGJN+f/CiaTaeYuTuUf9FDc6p591tijzMdwb1yQim
+	 F79h/YAxj7P+Cxdtx8gPCCTOcQf0xa8jzrbaIUALv8H9gw/ICODOI8m0zRra+MloMNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRTeLgle;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WLHPKRAK;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42296606A327
-	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 09:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42296606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C12606A327
+	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 09:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C12606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SRTeLgle
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8d1aec63541so1291577b3a.3
-        for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 01:34:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WLHPKRAK
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1590014a91.1
+        for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 01:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797154450; x=1797759250; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797154452; x=1797759252; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=A6OrChL1qEd/AsJMYMjXJjC026XvMmcYBuCOphzW6AY=;
-        b=SRTeLgleoCGJm+3m57+Pmc1h0FoR5Gym8h0cE1TT76CIgCtY/jj0Wdwy1A+LZxn80e
-         OYY03XMj1p8hFCunqYOEdR6xgRtoq3882n8wgh+RI8mVGA4rHrEPrbalUSoS5019js61
-         A+n7Q5Xl2D+BhyeEo+uTTZcuCYtWRT0O9UiIszlp/c5CZ0kA0vjH8A1tf/RkHCIUsNSC
-         tZ9J/4XGTJplqDjRRnU9Y0aOSTbJxelTSj+VS1IQ7szp0F4ARwrRFv2zMcnq+JaQGPtv
-         KGxD3CNFS1jQSpfbesuSRQPRHchTK+R5P4sap1qDrMup191e36Jf/M9bFH64YlHgorIw
-         IqOg==
+        bh=MDR4BS73Ywf4kfEzX5OtNP5oXk7D1PzZujJavTUfPwM=;
+        b=WLHPKRAKoJXL/Hk0ITZEyxoemFs+H/Torx9qetlFB7zW3gPCwwC4MCw15430DwyOi4
+         kqlncvnxZ/YFrznp/9ldznQz/Wqo3Jw+CRVhWpn48FdVqYfILl/CowngYQdT04tqHGcl
+         k/s71TpPmZK95me1LEOo0bMMfpX735b2jUWYwp5JLsGAb8KpJji2eDLNqU8QjR+w+bHq
+         qVbyimIw6TTj6OTvJzsVmRcI7ZRAT76E6C1h6ztIhYWpoB7lbATzwLx/DDLaHE9/2qeK
+         mEMRu11rvzvyhz2pUD66SP0mVSaExWee0swHJrJ+0uioubEDQBVazvQp9cFNkMtgL6FU
+         dwjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797154450; x=1797759250;
+        d=1e100.net; s=20260707; t=1797154452; x=1797759252;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A6OrChL1qEd/AsJMYMjXJjC026XvMmcYBuCOphzW6AY=;
-        b=NjLtF5763QRxu4y7RWNQiikEkcuN30g/MBDM1PpMl3my2j99WFD5OZnv586zis9xWo
-         /2Ot+uV8rnMV/T+dJ8NPUHWgQ/Trd08S312flNsgiRiNylY8icK7VbsiojXvZOdAzucI
-         aLs/pCdlCn7bceE5wrM7YtEHj33j1ix3foZ9UbRbxDaetDUZp5JS0ItACVsO3oe6kk2c
-         Gh9CEw9JtJZ+5dYI6jdYrRWFPlHhanwal8r7Tk7egZonAgVljCxQRKekBhFKY3INb/RQ
-         HVOuesBtrXxE6BQ6J4EeRKVd46AOa9eU1QEBRJZ1+6XVV6xdqj6X4bQc2ohLhOHD0OCW
-         FFxw==
-X-Gm-Message-State: AB4q+uG6+H+hwoRHCqPPV6JZWvmZnSrPwGdoOCour/TcVEr1NwVE3Dq8
-	kTIbIgYPQWy9Wts1PAxC6gacMoF3yjWOL9w/jyrYhEXydj7kLu63vji0
-X-Gm-Gg: AZFdTZeTiWaAyr1KX5pnDMU/W0WiKoG5nZ2HDJ0+eVWWC180KJzyUiFSGrvwcTx64iO
-	bsUsXgedTemVEwZpqSoNIV8O/ndp+eGVy8LLoGinIdN0ABgcsGO+31Re2FMYuPf11HIbsU4jNxn
-	+CYKEoZhVz/HnwMvLtL0c/CxeLkXQSs2qyFIqxFi3ctIpd00+0PyWjzWnd08HiLFhSbwMgawy7A
-	lWXzFEd1XOUrZE2tiOJVL21P9yTkeJPWQpkufnLM1dhyXLXkaS6m6ZjsoH75C3IuFyD+MfIBhGy
-	XSQP8U/2oqCqyj0SiWn24NKh/4gDqiczNws8FlruObrHm92LJa82n9BdQ9T33Z3U7fZDeSE+3GY
-	tTAlc9itT+RMMVbddQeHqG4FP6vPulK2oH0/yKl4oQ89EirwjwhpeDUHo1RJVXqj7zAAd2wr9qO
-	Y2ejEWXFgf5HCqY4gy/vQnYNAz42EQ2cL6KDcFH3S4oQ+/M6AM9aKzlACFCsxAKgqaXSCliWZpN
-	BWfOQR2UBKHCn99IlaXkYZU+CZ5FQ0+5yh6A5X3MtDleHawbaNCEI5F0nenfB0EwjLs8RSk6IrE
-	gY/mBMWq/0L8Sy3me9n2W3EbwFDIYEpnhzvdsMxXTS9JzpKoYznNEHHYxHMKS0xzFZWE6wkGFNk
-	l6TgwlRkOAJVkaBQg78JQgx6fibDXB41HU8LBHipT6nvGtytqZee57b30xCd5smY/bHxEutRq6Y
-	DtxF4IhhStYC1wqquFLnM6YLng0knKCa8LqxkwnILoccBPgOcIvn7DyTri3FQ=
-X-Received: by 2002:a17:90b:4ecc:b0:3b8:bb1f:8e61 with SMTP id 98e67ed59e1d1-3b8e9d2c078mr2076639a91.9.1797154449578;
-        Sun, 13 Dec 2026 01:34:09 -0800 (PST)
+        bh=MDR4BS73Ywf4kfEzX5OtNP5oXk7D1PzZujJavTUfPwM=;
+        b=MYJmqUW+su2L/SmtYE9eMuLZpwkCEzGY6X9+9NB/y3m+5KOguN587otvOdxnBBvys9
+         Rn23xc20ckksb2TC8b5YdvO3ZPwsCfSWUKIv0cqgDXxefcHqSf9qK6TmuptA+7IKzsl2
+         YV91iP5PYTcn9nHoNCGOOgy9i/wAyf0CeQrXqmjOAukj61lAKRRv6YC62+76TWlSTUTO
+         tRCxe6xyWVwwOWiAIeV2Yoo9xEgr7ie2LRSlWCBzuuE3XMlSMamR4ePjtN2tOXKVhoPD
+         WyTpPs5VqbZ08RHhjLD78rdI6VyoOCKSl6sz5IyyBUduMToDog4vFuS9QomGrGf/T+++
+         fHeA==
+X-Gm-Message-State: AB4q+uGqYB/e/acXUjWeHnv2VKqYUGlw6EwATdh4g3iTaft8Zfaso2BI
+	XrFU9LnNmhQ/TKL/Et7XVaJl8XwlUz2aWWsWVyG4/0nhle4+kBaExbFh
+X-Gm-Gg: AZFdTZf7UntyYZyfFpGp3HDaK1T/lqhtVQHSQ3E71UJq+spLVB6U3t3oxQs+r84de9L
+	FgjvHxUZBlwav2k2rD+62NeCxYubhGhDj6KG9tPPbrf73lFcHG8JLmdNwslSDHQn5LDIAprOpER
+	R2tFCF8xRY5dalHiGg04WL9QQuP/hyup91MHJ+wlCTJhvvKOUQFFn42kvDb0yQwuHE6lNQBlfhH
+	cj4PHByDU2+/Zg1seGQrqG/jMZNoAPFXMXRKj2ridvl+uYujLuWic9m6pI7OF8PWt0alGMjytjf
+	L1jrDxoSefi2GjgVuedGxGqH8/tjbckT+cwjzWRkAiqXmmtykuuDLdKQyTvyU9SpI3xV6zRtRNo
+	HO5hTxStHXGTDYkg72FcfrOYut+5oOunYHbjI3P8uiqkjIamsFn87PNsAgZ6T3UFn6GUyXfYkoD
+	fRarBWq0LQJm5oQC2LM3+1VN6ipH7yieqpEYvd0SQWT3DYvbxGD/bgBDbHhJ9N4EXaNPrR5PnCE
+	z39lDsKfw1vydGTPU2DZJcQYX8mfaFgAQAH4bDnUUiUub2lh7NLYOnr0BYtJK1FWT/MtuXXAnQw
+	sLyJ0jv8Kwb/ojSRWsQvQ/EoXQ6wkLNHaGEjbWFqf57WntuwozZuBhBsQaYJnlsVEfzXZt2FUuK
+	yoBwiWNLF5XEtp9oGcQ0lpeoiwdOYyiPC6/VtxBhmXW8cFn+tg1tGN/iDY7F0P27Yr4T76c8t49
+	9bppcDMFuJC/QBQa/uK6zMLzlaXfFlMqleYJLLLUVYzAGrMW2GxJYNhxS24Bw=
+X-Received: by 2002:a17:90b:17c6:b0:3ac:450b:164c with SMTP id 98e67ed59e1d1-3b8ea01c8ccmr1934870a91.47.1797154451730;
+        Sun, 13 Dec 2026 01:34:11 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc42d334sm5782898a91.3.2026.12.13.01.34.07
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc42d334sm5782898a91.3.2026.12.13.01.34.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:34:08 -0800 (PST)
+        Sun, 13 Dec 2026 01:34:11 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
 	James Hsiao <jhsiao@amcc.com>,
 	Rosen Penev <rosenp@gmail.com>,
 	Christian Lamparter <chunkeey@gmail.com>
-Cc: linux-crypto@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/7] crypto: amcc - fix missing DMA memory barriers in descriptor handling
-Date: Sun, 13 Dec 2026 01:33:54 -0800
-Message-ID: <20261213093400.3369899-2-rosenp@gmail.com>
+Cc: linux-crypto@vger.kernel.org
+Subject: [PATCH v3 2/7] crypto: amcc - allocate all algorithm wrappers before registering
+Date: Sun, 13 Dec 2026 01:33:55 -0800
+Message-ID: <20261213093400.3369899-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213093400.3369899-1-rosenp@gmail.com>
 References: <20261213093400.3369899-1-rosenp@gmail.com>
@@ -104,109 +103,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The descriptor ring lives in coherent memory that the engine scans on
-its own, and PD_CTL_HOST_READY in pd_ctl is the ownership handover; the
-INT_DESCR_RD writes are only a doorbell. crypto4xx_build_pd() sets
-HOST_READY before writing pd_ctl_len, and nothing orders the descriptor
-and SA writes before it, so the engine can fetch a descriptor with a
-stale length. The wmb() before the doorbell does not help, since
-HOST_READY is already visible by then.
+crypto4xx_register_alg() allocates a wrapper and registers it, one
+algorithm at a time. If an allocation fails partway, it returns
+-ENOMEM with the earlier algorithms still registered. The probe error
+path does not unregister them, but devres frees the device context and
+descriptor rings they point to. The next request on one of them,
+typically its own self-test, is a use-after-free. With an allocation
+failure injected at the third algorithm on an APM82181:
 
-Write pd_ctl_len first, then dma_wmb(), then HOST_READY.
+  crypto4xx 400180000.crypto: probe with driver crypto4xx failed with error -12
+  BUG: Unable to handle kernel data access on write at 0xe4fbd028
+  NIP [e4f9bb4c] crypto4xx_build_pd+0x174/0x83c [crypto4xx]
+  [c188b7b0] [e4f9c888] crypto4xx_ctr_crypt+0xc8/0x188 [crypto4xx]
+  [c188b9e0] [c035f098] test_skcipher_vec_cfg+0x3bc/0x890
 
-The completion handler takes an entry as finished when it is marked
-PD_ENTRY_INUSE and pd_ctl has PE_DONE set and HOST_READY clear. Because
-the entry state is written after HOST_READY, an engine that finishes
-quickly can complete a request whose entry the handler then skips as
-not in use, and nothing completes it until the next interrupt. Marking
-the entry in use earlier is not enough on its own: pd_ctl is never
-cleared when an entry is recycled, so it still holds PE_DONE from its
-previous use, and the handler would complete the half-built request.
-Clear pd_ctl when the entry is taken, mark it in use before HOST_READY,
-and publish the state with smp_store_release(), read with
-smp_load_acquire() in the handler. The handler can then read pd_ctl
-while HOST_READY is being written, so write it with WRITE_ONCE().
+Unregistering the algorithms on that path is not safe either: with
+self-tests enabled, a test that started on registration may still hold
+the algorithm and have requests on the engine.
 
-On the completion side, crypto4xx_pd_done() reads the descriptor and
-result data right after the PE_DONE check with no barrier in between.
-Add a dma_rmb() after the check.
+Allocate every wrapper first and only then register, so an allocation
+failure leaves nothing registered.
 
 Fixes: 049359d65527 ("crypto: amcc - Add crypt4xx driver")
-Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/crypto/amcc/crypto4xx_core.c | 44 ++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 13 deletions(-)
+ drivers/crypto/amcc/crypto4xx_core.c | 24 +++++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
-index a2ad8cf1d2d5..3fc30a9e69e3 100644
+index 3fc30a9e69e3..66831e33a3c1 100644
 --- a/drivers/crypto/amcc/crypto4xx_core.c
 +++ b/drivers/crypto/amcc/crypto4xx_core.c
-@@ -762,6 +762,12 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
- 	spin_unlock_irqrestore(&dev->core_dev->lock, flags);
+@@ -976,15 +976,32 @@ static int crypto4xx_register_alg(struct crypto4xx_device *sec_dev,
+ 				  struct crypto4xx_alg_common *crypto_alg,
+ 				  int array_size)
+ {
+-	struct crypto4xx_alg *alg;
++	struct crypto4xx_alg **algs, *alg;
+ 	int i;
+ 	int rc = 0;
  
- 	pd = &dev->pdr[pd_entry];
 +	/*
-+	 * pd_ctl still holds PE_DONE from this entry's previous use. Clear
-+	 * it before the entry is marked in use below, or the completion
-+	 * handler would take the half-built descriptor as finished.
++	 * Allocate every wrapper before registering anything: a registered
++	 * algorithm may already have its self-test running on the engine,
++	 * so it cannot simply be unregistered again if a later allocation
++	 * fails.
 +	 */
-+	WRITE_ONCE(pd->pd_ctl.w, 0);
- 	pd->sa_len = sa_len;
++	algs = kzalloc_objs(*algs, array_size);
++	if (!algs)
++		return -ENOMEM;
++
+ 	for (i = 0; i < array_size; i++) {
+-		alg = kzalloc_obj(struct crypto4xx_alg);
+-		if (!alg)
++		algs[i] = kzalloc_obj(*algs[i]);
++		if (!algs[i]) {
++			while (i--)
++				kfree(algs[i]);
++			kfree(algs);
+ 			return -ENOMEM;
++		}
++	}
  
- 	pd_uinfo = &dev->pdr_uinfo[pd_entry];
-@@ -871,11 +877,20 @@ int crypto4xx_build_pd(struct crypto_async_request *req,
- 		}
++	for (i = 0; i < array_size; i++) {
++		alg = algs[i];
+ 		alg->alg = crypto_alg[i];
+ 		alg->dev = sec_dev;
+ 
+@@ -1004,6 +1021,7 @@ static int crypto4xx_register_alg(struct crypto4xx_device *sec_dev,
+ 			list_add_tail(&alg->entry, &sec_dev->alg_list);
  	}
  
--	pd->pd_ctl.w = PD_CTL_HOST_READY |
--		((crypto_tfm_alg_type(req->tfm) == CRYPTO_ALG_TYPE_AEAD) ?
--			PD_CTL_HASH_FINAL : 0);
- 	pd->pd_ctl_len.w = 0x00400000 | (assoclen + datalen);
--	pd_uinfo->state = PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0);
-+	/* Pairs with smp_load_acquire() in crypto4xx_bh_tasklet_cb(). */
-+	smp_store_release(&pd_uinfo->state,
-+			  PD_ENTRY_INUSE | (is_busy ? PD_ENTRY_BUSY : 0));
-+
-+	/*
-+	 * The engine may fetch the descriptor as soon as it sees
-+	 * PD_CTL_HOST_READY, without waiting for the doorbell below, so
-+	 * the descriptor and SA must be visible to it first.
-+	 */
-+	dma_wmb();
-+	WRITE_ONCE(pd->pd_ctl.w, PD_CTL_HOST_READY |
-+		   ((crypto_tfm_alg_type(req->tfm) == CRYPTO_ALG_TYPE_AEAD) ?
-+			PD_CTL_HASH_FINAL : 0));
- 
- 	wmb();
- 	/* write any value to push engine to read a pd */
-@@ -1022,16 +1037,19 @@ static void crypto4xx_bh_tasklet_cb(unsigned long data)
- 	do {
- 		pd_uinfo = &core_dev->dev->pdr_uinfo[tail];
- 		pd = &core_dev->dev->pdr[tail];
--		if ((pd_uinfo->state & PD_ENTRY_INUSE) &&
--		     ((READ_ONCE(pd->pd_ctl.w) &
--		       (PD_CTL_PE_DONE | PD_CTL_HOST_READY)) ==
--		       PD_CTL_PE_DONE)) {
--			crypto4xx_pd_done(core_dev->dev, tail);
--			tail = crypto4xx_put_pd_to_pdr(core_dev->dev, tail);
--		} else {
--			/* if tail not done, break */
-+		/*
-+		 * Pairs with smp_store_release() in crypto4xx_build_pd(): an
-+		 * in-use entry has its stale PE_DONE cleared.
-+		 */
-+		if (!(smp_load_acquire(&pd_uinfo->state) & PD_ENTRY_INUSE))
- 			break;
--		}
-+		if ((READ_ONCE(pd->pd_ctl.w) &
-+		     (PD_CTL_PE_DONE | PD_CTL_HOST_READY)) != PD_CTL_PE_DONE)
-+			break;
-+		/* Read the results only after seeing PE_DONE. */
-+		dma_rmb();
-+		crypto4xx_pd_done(core_dev->dev, tail);
-+		tail = crypto4xx_put_pd_to_pdr(core_dev->dev, tail);
- 	} while (head != tail);
++	kfree(algs);
+ 	return 0;
  }
  
 -- 
