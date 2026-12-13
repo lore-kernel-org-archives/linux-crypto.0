@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154452;
-	b=yV/X6TahiGLlLAGpJLS25sM5iyW/OFeIc0bVhcdJ9OUMhg43aKZynHnyFX+UbLieWocn
-	 nJKBGbEa0o3SmhF+D42BtzeBFii6ecVsMNWrpsGp6pt20HCdTjiQfJJkOsqifTcLivhs1
-	 uARWEG1+Nxvk44wSIw5ffrxzszVg5ENXkc5SHSKp3QdNoIC5MvWLq91WDHwbqX0VLDaHM
-	 FxH8wJoeLoZGFlcTPRD6dNx5J3+6v+i5EUOMhJ8KFQc4rXlTFF7uGOZ0WyDpGMsLdlcfb
-	 R9s9M597h+vUXmfv7m5qhgPzbRTh+Cn4lch4ahjEPjahqEsuIT+004SHVuIq3xpARFg==
+	t=1797154455;
+	b=sydaewrogsJFbuTJe1hIuUHCw89e6vhaeqMDIP5u5UZsqJhra/i4mtIqjr/GOmJxSm/k
+	 0yDNqNj9wKF9CULp8em7+mT8VQWq1m3lCBmiEeG2A6uWQqaVf26xcrQtO67CHUdfShn7V
+	 6DXIsb/Dsohh8oX35QwJaz3ye3LLYtft88fnQ8+1SUN0njCBvuTOgDRv1JGVpj4tW2CEe
+	 T9+gLVDQmg4NEjaIX27xVlxkqcaDbPFkgBrt1DZbNFKDRQlXrJIADaFI2EK9pS8b1xwbl
+	 VcjEKAjfQ4E9ji70Pnj/3qBIbZz1LlV2o9IDNg1sccvqfhGy4+tyNp/O832ZO5DvBLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797154455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MDR4BS73Ywf4kfEzX5OtNP5oXk7D1PzZujJavTUfPwM=;
-	b=KUhfyVTsJPJGWstTg4O0kjtYp95HkzTx6/aE01fjG0oMJxKTIEsO/0OtBkfE/MH0kJxU
-	 lq4kJjhElA35wnq/Z61BDv5Lvunn9BLD1NVid8IVPlkkOD77ImGRjYaU7fsGbG5khZa47
-	 xRKQwlkUAEGA8KDg3hLl6VU3MrcIf6QmxO3eRUf4xkk9iCLFicta6SQ4QC5vjX2AuTvd/
-	 3xtYEzmzBvvIejpC2uGYpAE4ZvWfRGJN+f/CiaTaeYuTuUf9FDc6p591tijzMdwb1yQim
-	 F79h/YAxj7P+Cxdtx8gPCCTOcQf0xa8jzrbaIUALv8H9gw/ICODOI8m0zRra+MloMNg==
+	bh=9Iqc363RyIuZEE3fXJ4tIFk4B9ptZc/5NIu1vYLP4Ms=;
+	b=nL3eQnP2kBI7bb8s4vElQbM6yYyRpzZQ8rAjbj6NbiLTkK5Aoz3bdyjEMWGT5V90iwaK
+	 9NGo6sS5IFAJ1r9EUtpOxKkrV+LN35d8fbEvTr9jwTBiAYHumqWn+PK82+uo+riPK46wB
+	 /lmbl/USyLSsCr2ZE0/YJcqnVxGjeKwXVptB3TdDGlIeqFAQ/jpGV9fSBFU1AaeqGNTI7
+	 izfY25eY/9dN0p1vMi3PuwysbXo6NanrpSUuGhi7LQkJHXKWlCCDo1AIjKfpqo/sCiJ+N
+	 H0iwzvmMtV+2OI3KbKRTzrbbRyx24VRp7mxTVcL03I9ZSQamFY0HS8WwRA+pzJrcUlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WLHPKRAK;
-	arc=none smtp.remote-ip=209.85.216.43
-Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Us512vMj;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C12606A327
-	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 09:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69C12606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1224606A31D
+	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 09:34:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1224606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WLHPKRAK
-Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so1590014a91.1
-        for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 01:34:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Us512vMj
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f05bc71e01so13455305ad.0
+        for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 01:34:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797154452; x=1797759252; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797154454; x=1797759254; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MDR4BS73Ywf4kfEzX5OtNP5oXk7D1PzZujJavTUfPwM=;
-        b=WLHPKRAKoJXL/Hk0ITZEyxoemFs+H/Torx9qetlFB7zW3gPCwwC4MCw15430DwyOi4
-         kqlncvnxZ/YFrznp/9ldznQz/Wqo3Jw+CRVhWpn48FdVqYfILl/CowngYQdT04tqHGcl
-         k/s71TpPmZK95me1LEOo0bMMfpX735b2jUWYwp5JLsGAb8KpJji2eDLNqU8QjR+w+bHq
-         qVbyimIw6TTj6OTvJzsVmRcI7ZRAT76E6C1h6ztIhYWpoB7lbATzwLx/DDLaHE9/2qeK
-         mEMRu11rvzvyhz2pUD66SP0mVSaExWee0swHJrJ+0uioubEDQBVazvQp9cFNkMtgL6FU
-         dwjQ==
+        bh=9Iqc363RyIuZEE3fXJ4tIFk4B9ptZc/5NIu1vYLP4Ms=;
+        b=Us512vMjV1f6mSMGDNIiEYybSWvkpC8PRnzoFbXyi7VWoHurfAfBP9TF9drIeVyQZQ
+         8mrzSpP/UifkA1EypT1vWC3whhBgudT3WFCJB5oxevUz6oTnfMtT2Bd+AU/SHZbThX8q
+         8x21wyFotSYdhq6CkIeO8o3VsEh9PC2w2/J87MfOE6thhIwpdTBV+E3Na9+tD1s4BcgC
+         Z+xPwW3nCarQQNeEMXBwidn9z+FXdCg9VDAU18Xa+DR0S2aybhiqxQLvjZNlOflh+wAs
+         2XuTR9jNwqHvcIwPCXGcErer+K1wr4x4oMHxVVf4lLyI3N/kHPRiUlZS7sOq0l+arUBA
+         Vc5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797154452; x=1797759252;
+        d=1e100.net; s=20260707; t=1797154454; x=1797759254;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MDR4BS73Ywf4kfEzX5OtNP5oXk7D1PzZujJavTUfPwM=;
-        b=MYJmqUW+su2L/SmtYE9eMuLZpwkCEzGY6X9+9NB/y3m+5KOguN587otvOdxnBBvys9
-         Rn23xc20ckksb2TC8b5YdvO3ZPwsCfSWUKIv0cqgDXxefcHqSf9qK6TmuptA+7IKzsl2
-         YV91iP5PYTcn9nHoNCGOOgy9i/wAyf0CeQrXqmjOAukj61lAKRRv6YC62+76TWlSTUTO
-         tRCxe6xyWVwwOWiAIeV2Yoo9xEgr7ie2LRSlWCBzuuE3XMlSMamR4ePjtN2tOXKVhoPD
-         WyTpPs5VqbZ08RHhjLD78rdI6VyoOCKSl6sz5IyyBUduMToDog4vFuS9QomGrGf/T+++
-         fHeA==
-X-Gm-Message-State: AB4q+uGqYB/e/acXUjWeHnv2VKqYUGlw6EwATdh4g3iTaft8Zfaso2BI
-	XrFU9LnNmhQ/TKL/Et7XVaJl8XwlUz2aWWsWVyG4/0nhle4+kBaExbFh
-X-Gm-Gg: AZFdTZf7UntyYZyfFpGp3HDaK1T/lqhtVQHSQ3E71UJq+spLVB6U3t3oxQs+r84de9L
-	FgjvHxUZBlwav2k2rD+62NeCxYubhGhDj6KG9tPPbrf73lFcHG8JLmdNwslSDHQn5LDIAprOpER
-	R2tFCF8xRY5dalHiGg04WL9QQuP/hyup91MHJ+wlCTJhvvKOUQFFn42kvDb0yQwuHE6lNQBlfhH
-	cj4PHByDU2+/Zg1seGQrqG/jMZNoAPFXMXRKj2ridvl+uYujLuWic9m6pI7OF8PWt0alGMjytjf
-	L1jrDxoSefi2GjgVuedGxGqH8/tjbckT+cwjzWRkAiqXmmtykuuDLdKQyTvyU9SpI3xV6zRtRNo
-	HO5hTxStHXGTDYkg72FcfrOYut+5oOunYHbjI3P8uiqkjIamsFn87PNsAgZ6T3UFn6GUyXfYkoD
-	fRarBWq0LQJm5oQC2LM3+1VN6ipH7yieqpEYvd0SQWT3DYvbxGD/bgBDbHhJ9N4EXaNPrR5PnCE
-	z39lDsKfw1vydGTPU2DZJcQYX8mfaFgAQAH4bDnUUiUub2lh7NLYOnr0BYtJK1FWT/MtuXXAnQw
-	sLyJ0jv8Kwb/ojSRWsQvQ/EoXQ6wkLNHaGEjbWFqf57WntuwozZuBhBsQaYJnlsVEfzXZt2FUuK
-	yoBwiWNLF5XEtp9oGcQ0lpeoiwdOYyiPC6/VtxBhmXW8cFn+tg1tGN/iDY7F0P27Yr4T76c8t49
-	9bppcDMFuJC/QBQa/uK6zMLzlaXfFlMqleYJLLLUVYzAGrMW2GxJYNhxS24Bw=
-X-Received: by 2002:a17:90b:17c6:b0:3ac:450b:164c with SMTP id 98e67ed59e1d1-3b8ea01c8ccmr1934870a91.47.1797154451730;
-        Sun, 13 Dec 2026 01:34:11 -0800 (PST)
+        bh=9Iqc363RyIuZEE3fXJ4tIFk4B9ptZc/5NIu1vYLP4Ms=;
+        b=gXJr+02muIUUhKbnxsZsQQPJchj3ZMRWEk/z3tUdpVti4yG+mgIb+NEtmyoL680OGi
+         66xk2oVI2nwvluIPB8ZAiyZ1JNH3bhz0GRBH3JoNo0feBjtNuy3uppq8lqyiL3Be8+EN
+         FFvEvQZR9vs8ZrKx8T+F7mzeTQ/DrAudmhd18ZCVigOvYzgU+45GryVskSHGttXQMBJ0
+         l0zjEEVRUKsRs5q28+NRnyCEae+iEPU6qx8rx+Q1y9rLUDW2AtGrIC9oMW+OvuJ8MwZX
+         15NpfhU7kpxiiqMgJGZlXTULsdNGrjJwFGr0TymlaWe/EovBN7uKEI3sTh2vOAKa2+bK
+         PzfA==
+X-Gm-Message-State: AB4q+uHpCM142BF5rB/ogQXtq3aj3V1JNrdEQZpC5CsbFa7g0PtdamGW
+	qF8m0lC79hR3k8TaltsHuQUt9gvq+2OLmI2p3/2gSIM/lcI8wIXnvoba7PmLVg==
+X-Gm-Gg: AZFdTZe99A4YaxdSU14c6XvUf+1tkX2GWPPhbOgM2TP+x4zqmcWQ6wmW6CcTnSo9xW0
+	myE4TzCe4pRlQJS/7grYicViqMs4mBcSJ4re52ODyGhSn+e+qjD77guVvuIKjk0wpUfx/JiXz4v
+	F2gOJV+795bDn+/RWmxgUXdCLv8J08CeK9sXa87j6HN/OA2lDUYngdfTjpVZOXuEweIslFe8Wgf
+	qTpqerGcf8H7K28zZrfTE6zQUBsrGQupYuq8vrtOgwu/EgeT+Z0isK5eH3Dy7caxa13IvW4d7w9
+	1W4Rr85PykpHUzbjNNP/rH3KhORZlSaUpKKyXFPESRxHAc+N3z4NXET5gv4MAm9qm/VQfLohbYP
+	KvTjH4/ZRg/xEoNqfRr/j0Kd7HcbMxkeEFOZ9AYzcTgV2IrMyDlwlDhwYQyRsPsiMbvTxFPNNoU
+	zHI/0JPYYW2i+xAMj7cnUQ66k8s8rd5XfyWZUNSvbdz0W9EpmWQA1VHbZdFrw/nYUc97V4vXuBu
+	webkWNiR+i7vtazoK6WYdND6I74iL4zTUlhqUWK/PYEY6AlUaDrTd/im9xgc+5TjxeeWsI80j19
+	cN6UP1O93R3WYXM7d/4gn1vpLtjj4WZV7NthGgzxbrdCvh8qZSkOmXVGK9enP44IEOk53npc2/A
+	xDWZJ0Q00j9iVQnjbnkH3o6ayjH1E9rF3PTMAOEBI2C5JMm5osGK4OJEqVyhyBffhtefl2jNG81
+	SElOyjmO5U/oSQKbQXXmK7Q5+IagCKfiaaL1T12gQS0TLBYp0HqWtgqljz/4Y=
+X-Received: by 2002:a17:90b:58f0:b0:3b5:175:5aa8 with SMTP id 98e67ed59e1d1-3b8ea0101e6mr2049228a91.11.1797154453956;
+        Sun, 13 Dec 2026 01:34:13 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc42d334sm5782898a91.3.2026.12.13.01.34.09
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc42d334sm5782898a91.3.2026.12.13.01.34.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 01:34:11 -0800 (PST)
+        Sun, 13 Dec 2026 01:34:13 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -86,9 +86,9 @@ To: Herbert Xu <herbert@gondor.apana.org.au>,
 	Rosen Penev <rosenp@gmail.com>,
 	Christian Lamparter <chunkeey@gmail.com>
 Cc: linux-crypto@vger.kernel.org
-Subject: [PATCH v3 2/7] crypto: amcc - allocate all algorithm wrappers before registering
-Date: Sun, 13 Dec 2026 01:33:55 -0800
-Message-ID: <20261213093400.3369899-3-rosenp@gmail.com>
+Subject: [PATCH v3 3/7] crypto: amcc - set up the TRNG before registering the algorithms
+Date: Sun, 13 Dec 2026 01:33:56 -0800
+Message-ID: <20261213093400.3369899-4-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213093400.3369899-1-rosenp@gmail.com>
 References: <20261213093400.3369899-1-rosenp@gmail.com>
@@ -103,81 +103,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-crypto4xx_register_alg() allocates a wrapper and registers it, one
-algorithm at a time. If an allocation fails partway, it returns
--ENOMEM with the earlier algorithms still registered. The probe error
-path does not unregister them, but devres frees the device context and
-descriptor rings they point to. The next request on one of them,
-typically its own self-test, is a use-after-free. With an allocation
-failure injected at the third algorithm on an APM82181:
+crypto4xx_probe() registers the algorithms and then probes the TRNG. If
+ppc4xx_trng_probe() fails, the error path unregisters the algorithms
+again. With self-tests enabled, a test that started on registration may
+still hold the algorithm and have requests on the engine at that
+point. crypto_unregister_alg() then warns that the algorithm is busy,
+the driver frees it under the running test, and the IRQ and descriptor
+rings are torn down with test requests still in flight. With a TRNG
+failure injected on an APM82181, each algorithm hits:
 
-  crypto4xx 400180000.crypto: probe with driver crypto4xx failed with error -12
-  BUG: Unable to handle kernel data access on write at 0xe4fbd028
-  NIP [e4f9bb4c] crypto4xx_build_pd+0x174/0x83c [crypto4xx]
-  [c188b7b0] [e4f9c888] crypto4xx_ctr_crypt+0xc8/0x188 [crypto4xx]
-  [c188b9e0] [c035f098] test_skcipher_vec_cfg+0x3bc/0x890
+  WARNING: CPU: 0 PID: 2547 at crypto_unregister_alg+0xfc/0x158
 
-Unregistering the algorithms on that path is not safe either: with
-self-tests enabled, a test that started on registration may still hold
-the algorithm and have requests on the engine.
+and the module is left with references it never drops.
 
-Allocate every wrapper first and only then register, so an allocation
-failure leaves nothing registered.
+Probe the TRNG first and register the algorithms as the last step, so
+nothing can fail after registration. crypto4xx_register_alg() only
+fails before registering anything, so its error path just tears down
+the TRNG again.
 
-Fixes: 049359d65527 ("crypto: amcc - Add crypt4xx driver")
+Fixes: f033e862a32c ("crypto: crypto4xx - use int for ppc4xx_trng_probe()")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/crypto/amcc/crypto4xx_core.c | 24 +++++++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ drivers/crypto/amcc/crypto4xx_core.c | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
-index 3fc30a9e69e3..66831e33a3c1 100644
+index 66831e33a3c1..d16a4dd95718 100644
 --- a/drivers/crypto/amcc/crypto4xx_core.c
 +++ b/drivers/crypto/amcc/crypto4xx_core.c
-@@ -976,15 +976,32 @@ static int crypto4xx_register_alg(struct crypto4xx_device *sec_dev,
- 				  struct crypto4xx_alg_common *crypto_alg,
- 				  int array_size)
- {
--	struct crypto4xx_alg *alg;
-+	struct crypto4xx_alg **algs, *alg;
- 	int i;
- 	int rc = 0;
+@@ -1340,19 +1340,23 @@ static int crypto4xx_probe(struct platform_device *ofdev)
+ 	/* need to setup pdr, rdr, gdr and sdr before this */
+ 	crypto4xx_hw_init(core_dev->dev);
  
+-	/* Register security algorithms with Linux CryptoAPI */
+-	rc = crypto4xx_register_alg(core_dev->dev, crypto4xx_alg,
+-			       ARRAY_SIZE(crypto4xx_alg));
++	rc = ppc4xx_trng_probe(core_dev);
+ 	if (rc)
+ 		goto err_irq;
+ 
+-	rc = ppc4xx_trng_probe(core_dev);
 +	/*
-+	 * Allocate every wrapper before registering anything: a registered
-+	 * algorithm may already have its self-test running on the engine,
-+	 * so it cannot simply be unregistered again if a later allocation
-+	 * fails.
++	 * Register security algorithms with Linux CryptoAPI. This must be
++	 * the last step: their self-tests may start running on the engine
++	 * right away, so nothing after this point may fail and unwind.
 +	 */
-+	algs = kzalloc_objs(*algs, array_size);
-+	if (!algs)
-+		return -ENOMEM;
-+
- 	for (i = 0; i < array_size; i++) {
--		alg = kzalloc_obj(struct crypto4xx_alg);
--		if (!alg)
-+		algs[i] = kzalloc_obj(*algs[i]);
-+		if (!algs[i]) {
-+			while (i--)
-+				kfree(algs[i]);
-+			kfree(algs);
- 			return -ENOMEM;
-+		}
-+	}
- 
-+	for (i = 0; i < array_size; i++) {
-+		alg = algs[i];
- 		alg->alg = crypto_alg[i];
- 		alg->dev = sec_dev;
- 
-@@ -1004,6 +1021,7 @@ static int crypto4xx_register_alg(struct crypto4xx_device *sec_dev,
- 			list_add_tail(&alg->entry, &sec_dev->alg_list);
- 	}
- 
-+	kfree(algs);
++	rc = crypto4xx_register_alg(core_dev->dev, crypto4xx_alg,
++			       ARRAY_SIZE(crypto4xx_alg));
+ 	if (rc)
+-		goto err_crypto;
++		goto err_trng;
  	return 0;
- }
  
+-err_crypto:
+-	crypto4xx_unregister_alg(core_dev->dev);
++err_trng:
++	ppc4xx_trng_remove(core_dev);
+ err_irq:
+ 	free_irq(core_dev->irq, core_dev);
+ err_tasklet:
 -- 
 2.56.1
 
