@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797123589;
-	b=IuQxByGFBGPFMpdN1PvgqsfGlwfIEjMsxTHgTfzADOZfAUvYHeeXf2Q/YSt5lZjOs4Z+
-	 G9LR2Ox/N6U0u0pOKFYcuo8brwRAvTIdTCakb8yeDe0JHfb/a6wgDOFnaqZmI5KzCt4v0
-	 xccXHIxNEE7T5inGiGYXQW3WmzDXNW+bvPABSmktJhOfhPwurHXqsTbMXzBaqwFYdIXjT
-	 eFJObmDbQcxubALI2txSxV6GWhk8lAnNYsNXFtyFiTtMuTgMnff4LD/WOncNthCmT6yWJ
-	 3n0vbZrqpl1NwOoFh4/DmDD1+6UaBQrVGt1h4Mq/Y+tgQzwZ2GfRjwFRjRk0I4uD50w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797123589;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
-	b=fkgUWtUCcaeg8hJi6SU+vbbSdRl21xlzRiNiA4b8I4St1hFTYXv2BA6fICU6Znobc885
-	 ITD3g2QXzwp3CEYv2DrIdow2/vTeg0JCWJFAQVQoFSQVxcc4YjoNviETkK0Z+8XQCaF5y
-	 ZcXGkwPYh4l0oZqQxcNmzPU+MXqPmod3WoDGrpY++U2y8DdpGPE643x67PQwNbqp8mMsa
-	 Byny3n0uuEBMNAg2AWNMqa+ifiotsftPivIl2/JW3DnrhOhpVz21KTIyctYWZNzmSBJLz
-	 uRsjmS6ucd3kn+Sjuh/OROnYnXkvF9BqgTIhvfIH6+NfHZtHKbN9bpBaMa3G9LuCPLA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zx2c4.com;
-	spf=pass smtp.mailfrom=zx2c4.com;
-	dkim=pass header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20261015.g header.b=krCJUNgc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797126956;
+	b=pcdb9QtAPR+OXkM0g6hwxRh7w3Z27HvG5PVy5sh2SPheSfZoSlmKMqoEsRHB+cZe5cR5
+	 lZaYTSGvT/Zda3MBiL+ZUta/kQc2oGXAHLJw71D7KOs6P4UQN5pCh8h7mqdctxcKFj02V
+	 dAfSLCGDdTaba/k08cwrlSu79GLDgOCm5kWBhfbCrnXgh4MeZmzM+NrF9Px/xQYQ6MIWt
+	 F6yEM1g4gRWHogbxI/hrQPLqiNi3dZuUS3you0vg2sqVsejfZwP4Ck5p2jbcQhtBjf7uR
+	 /PMCgCliny01fYpqHPAQ7nP4TiuPP9LPvbX6pgs/6bM1ztmybSZX/qlsYvuhbBGIxjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126956;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LJS1zv4XX7g2SoWewzk2ckeotQnLyewQxBVCwxn/tmg=;
+	b=Kco1PrZvkRmSCSR4bETQI0sZQiEu/c2SoJJcSKMY4bqdAo6jdnh7LLx1FmspFjEoYIAu
+	 44w1qLVK6BbKgNSmQEXXceb3AAkBoFnVw9Ge1u6ROD35uBeGYL7z5lw4vAmtzzFXqRwQ/
+	 XIyDJDNgCfZXQL/W66aqvm9KVY7Emhecj4CDHof6Q7hvQLkGH2hP3/8XY2GO7Nb1DNwuC
+	 7wWAfw/s/CkfEo6llZCtWuztOiHcPglx8VpHnbIhd+OUKx4Hp4+9Rn2VFJED8kK3rj5lM
+	 hJV1PbI3ygOlhPeXiAIM+H6X2VczMqMjQ3Hfjv5QeH6UkeGne7R6YR3MTZrPbhE0omA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fukJ3Uum;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4031C606A31A
-	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 00:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4031C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=zx2c4.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zx2c4.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D77606A31A;
+	Sun, 13 Dec 2026 01:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20261015.g header.b=krCJUNgc
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5552e47aa3so280945066b.3
-        for <linux-crypto@vger.kernel.org>; Sat, 12 Dec 2026 16:59:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797123586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=V2Z7NgNw4w8X1TvaED9uumfCqcDPHQjbwB9r9MB70mOX1j4EWjwXO4N5fcZLhfRVdH
-         5epwqyzBeTkECeFvPLj/IgNiEpTANMiux4BFSouhnpYOVu+EL2oZN0ggiHOyMKfWVsRR
-         3eqCbLB0II5uaeMXAkcdwKRY2YjS7qwvWChKIBqJw6M/V+rH+NAXCf7BabYF94DucZsq
-         AuzyLoITNfRnojGC+pIuJCewFwGm65JDPq9W9Vet6dGZEILpRNb/cN8brrXU+oE3epZw
-         1GpKJNc3ORow7lsmbSot9y/um8kmp1o8FPCccPJSLOctbmjcTKlvFSX9Rnwk1+TF7TDk
-         vSxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
-        fh=aLxhgAmCd/A1shxc0dSsfy+VA9RPQje2aokjuFS5XcQ=;
-        b=mpJW32zFBjuVCJfzS+tqT4ZfrgcixYAKAusU0oieyEN3e70NTlVUHHANhQa4wb7/vm
-         62mnNG7i1zNfc8Sa80KVVC+ZJaC6YLZQLSWWNQzakL+ZfmMujQK+fYvnEPjYdCrtkWnQ
-         2lfNFpsPD/0yaZR4XcjqdN1NR+z04hKGJs3YzV+gHxnIxfVH9VgkvMnmSn7fJsjmKJmz
-         aUxpYi/ZBGofJhtsuVvWvkuB3sYSZTj3n3QEUMIOV/jV94ee2MZYyxv+lEdrqpJ03E5o
-         QqjoWXVruR84l/n43NflKmcUOdINaEMN7GtwGBaXAMn2rN9K+twZ0q5FAyPuao4QeE/8
-         gGqA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=zx2c4.com; s=20261015.g; t=1797123586; x=1797728386; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
-        b=krCJUNgcPVXnB+4ZHfAODdUBkqNbz+8nTKdAUsULS37TATt8JyPoOHUtcxPDcKSnIt
-         n/zE3w+ZE9BX4/o4AD3oxfCu277+Tds4PnmlvdvrnQnomXzy/892mln8H+8bsvKzqnfN
-         RWvGzER7NrnMC2Jv51eg8EXZA1lXNRn0mALsGvScucrBUe39U1QVmYbqi5sCaPyEfe1C
-         kerHz1EZD6nZ52DS/zV/7qUhw2Ym0bvhAX/UlwDLj+M7opMhkbbFmlVXS54og/cwvIB7
-         UEkmjgUNjrPBs+m/9MblMeJfKsI9XnF2m/EuSq5rS+PlwEIpUeMxJ0ju82DBYIXxDGOB
-         YgQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123586; x=1797728386;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HFBYDA8u5EJTBc3ljKspG8dJvYfSDgsDAq6JTQog0/I=;
-        b=vSUS0LtFvyHlP+zn+/F7Fq/JQZslnFIY+bvWMTh2VO/AQ0D97rKI9ASvn9UWkdICgm
-         eueYUPjoeDEmgu8M5ai/5jV0gZ8bCrKKAO+Mkhu2q89XvSzU+YWHydMgsDKRV2hFOgbj
-         FQT+n/PeO0v95yUQQVP3G7rnwEy4RhgG0BwyWK7ORCX+CemQBLkB/9UiSRmFfrrSQ68o
-         W+QEALifjVuMc+OHsvifI/ECYciafAU0GMuFacBCTZUgx0WHwq5TP7BKeyr1mFiSB1M0
-         xMhPv+0sL07M/yCGvhXcl/bIGPcEXdjpW/D0pWMdRaPRq+Y7F1YbwAeo1vreIWkR8cM1
-         1AGQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3VywWBup7uqfImegvNKvaXq9CZX94CqTT5UjlIcXHBXUthwHC0GE3oLOxc4UGIklLPqy+3+3xIGFxX/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+WSZ1i/m6bBADMcqbthXF1qq8SKW4oPsQKif8EDoOrBB+qejrJ
-	5ePY9y4Two/PNJf9IEN70sopPJzSY9/+53oMjVImCpAFzxIjR2zAQOVmJ0YncuMUXCALSrL84IE
-	WkDcALKmr2CyrKAKjawUG9VSJA6Lsd0XF/gX56geWU7U=
-X-Gm-Gg: AZFdTZeVZ2SywDko1eRbkl8GaWarEbyOOnq7n2JXusmRwE6+vGcc4ZlgUpTZTp8x+hw
-	XDcNlA8fNXxdR3bE0GgXB2R+bX7felNtxzFtwoSF4ghwmSOov1sz2sHwciMWTJ2E9VRoS9CgnpK
-	gtcVN77VW0Wtr7942QFC0buMWOiS1v2Hrwh7lKEYgh6ZeXYynxJKt8Z49pwpnpeEwoV5YjWtuUt
-	YRKkWBfcgg1dNpQWT/fgNVyeOZ4KJ9LJtYNJPtPrHjhXijoYvPlAJpEteZqDNU7tkz3jAK1+v0n
-	2q2fy6zvqwBQRDLlG/pucwClhC9vLtIivBS1r0whQifYmL0z9Z3vbrVRWMHdRFWjq0lE+Twz/FE
-	kVhag73fI/ajMsnHBZmWcWmAzjU/tb6fKq//oq0dN1yNbBi6RkZQchWa98/dTbKRULZ6jX2OZAW
-	TBgrr5AaZhW1O+vo6OGDGY3vrKwbmDnsCdLXihyxkH2mIQXJm3UQ==
-X-Received: by 2002:a17:907:d310:b0:c51:982e:28be with SMTP id
- a640c23a62f3a-c55edd72146mr143838066b.26.1797123585941; Sat, 12 Dec 2026
- 16:59:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fukJ3Uum
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246491F00936;
+	Sun, 13 Dec 2026 01:55:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797126955;
+	bh=LJS1zv4XX7g2SoWewzk2ckeotQnLyewQxBVCwxn/tmg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fukJ3UumNpILWzUlI90t4JQUZR2jqjY7LArEw0EYOLHCSneAFdhrdRpPlGUivJCW2
+	 wCeIBqKxrx0MdE92BEtZhla0RZStJzD3a4QBR7eQrL4tD4XTQqtwqU2iqp24lk7r8K
+	 OVQm4u1TrCWnz3krvXwLo0YWYzLKR0JnetU8dV7/ENrLnnB1rUeOk5sFhGp2+C8wjW
+	 Fr/c1QecGDPD2WKdIOMZNGlCgZq1DNX4peBxzmnrw3JPxucr472Y+V8aMWTc/4Yap6
+	 X3BQVTMxbXUWDdoTPRYS7Pkts86dGuE10+vOFYZF6pIKzaUYIYRWZcWJgYhdlrwxMI
+	 lSTw8UFuo7WZA==
+Date: Sat, 12 Dec 2026 17:55:53 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Xiubo Li <xiubli@kernel.org>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	ceph-devel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ryan Appel <ryan.appel.333@gmail.com>,
+	Chris Leech <cleech@redhat.com>, Ilya Dryomov <idryomov@gmail.com>
+Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
+Message-ID: <20261213015553.GD114276@quark>
+References: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -105,25 +60,147 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 In-Reply-To: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
-From: "Jason A. Donenfeld" <jason@zx2c4.com>
-Date: Sun, 13 Dec 2026 01:59:34 +0100
-X-Gm-Features: Aa3M54qQ2tUURPSRVK59Go89YpNuPlZKQ5Ne4kwfpblXbtYuvEFr_kSJcjKh6fA
-Message-ID: <CAHmME9qm7u26WBDoDd9UYDGi7auiwQsYmnhtRefT5mGXifWzDA@mail.gmail.com>
-Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
-To: Xiubo Li <xiubli@kernel.org>
-Cc: Eric Biggers <ebiggers@kernel.org>, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, ceph-devel@vger.kernel.org, 
-	Ard Biesheuvel <ardb@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Ryan Appel <ryan.appel.333@gmail.com>, Chris Leech <cleech@redhat.com>, 
-	Ilya Dryomov <idryomov@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 12:54=E2=80=AFAM Xiubo Li <xiubli@kernel.org> wrote=
-:
-> - Groups: X25519, X-Wing
+On Sun, Dec 13, 2026 at 12:53:57AM +0100, Xiubo Li wrote:
+> Hi Eric,
+> 
+> The Ceph kernel client (libceph, used by CephFS and krbd) would be such
+> a user.  We have a libceph series, built on this one, that adds a
+> forward-secret and post-quantum key exchange to the msgr2 "secure"
+> connection modes.  The userspace side is under review in Ceph:
+> 
+>   https://github.com/ceph/ceph/pull/74488
+> 
+> The kernel patches are not posted yet; they depend on this series.
+> 
+> What libceph does with it:
+> 
+> - Every secure msgr2 connection (CephX authenticated, AES-GCM) gets an
+>   ephemeral key exchange inside the auth handshake.  The client sends
+>   one key share per group it offers, the server picks one group and
+>   answers with its share (a ciphertext for the KEMs), and the shared
+>   secret is mixed into the connection secret with the CatKDF of ETSI
+>   TS 103 744.  The key shares are covered by the existing pre-auth
+>   signature, so a peer that strips or replaces them is refused.
+> 
+> - Groups: X25519, X-Wing, SecP256r1MLKEM768 and SecP384r1MLKEM1024
+>   (the draft-ietf-tls-ecdhe-mlkem hybrids), and ML-KEM-1024 alone.
+>   X-Wing is the default, as you suggest.  The others are there because
+>   of the compliance rules our users have to follow: BSI TR-02102 lists
+>   only the two NIST-curve hybrids for TLS (neither X25519 nor X-Wing),
+>   and CNSA 2.0 asks for ML-KEM-1024.
+> 
+> - The kernel is only ever the client, so it calls xwing_keygen(),
+>   xwing_decaps(), mlkem{768,1024}_keygen() and mlkem{768,1024}_decaps().
+>   The server side is the Ceph daemons, which use OpenSSL 3.5's ML-KEM,
+>   so every handshake is also an interop check against an independent
+>   implementation.
+> 
+> Two things we ran into with the API, and one small thing:
+> 
+> 1. The ML-KEM functions are in the CRYPTO_INTERNAL namespace.  The two
+>    NIST-curve hybrids and ML-KEM-1024 alone are built by the caller,
+>    from ML-KEM and the ecdh-nist-p256/p384 kpp algorithms, so libceph
+>    has to import that namespace.  Would you consider exporting the
+>    ML-KEM functions for general use, or adding the two TLS hybrids next
+>    to X-Wing?  Other users that follow the TLS group list will likely
+>    need the same.
+> 
+> 2. keygen/encaps/decaps allocate their workspace with GFP_KERNEL.
+>    libceph sets up connections on the writeback path of krbd and CephFS,
+>    so we call them under memalloc_noio_save(), which works fine.  It
+>    may be worth saying in the kerneldoc that they allocate with
+>    GFP_KERNEL, not only that they might sleep.
+> 
+> 3. Minor: when the public key is malformed, mlkem{768,1024}_encaps()
+>    return -EBADMSG and zero the ciphertext but leave @ss as it was,
+>    while mlkem_decaps() and xwing_encaps() fill @ss with random bytes
+>    on failure, as a "safer default".  I checked this with a small KUnit
+>    case (a public key whose first coefficient is 0xfff).  It does not
+>    matter for callers that check the return value, but the same
+>    behaviour everywhere would be nicer.
+> 
+> I found nothing else wrong when reading the code against FIPS 203 and
+> draft-connolly-cfrg-xwing-kem-10.
+> 
+> Testing, with this series on top of the ceph-client testing branch
+> (v7.4-rc2), KASAN and lockdep enabled:
+> 
+> - The mlkem and xwing KUnit suites pass (not tested with fips=1).
+> 
+> - The kernel client against Ceph daemons using OpenSSL 3.5, with each
+>   of the five groups, in secure (AES-128-GCM) or secure-aes256
+>   (AES-256-GCM) mode: CephFS and krbd I/O with the data verified, and
+>   the daemons see the expected group on every connection.
+> 
+> - CephFS and krbd with SecP384r1MLKEM1024: fio with crc32c verify,
+>   OSD and MDS restarts under I/O, 30 minutes of socket failure
+>   injection on every daemon (each reconnect runs the key exchange
+>   again), 20 clients with 74 connections set up at once, and 300
+>   mount/umount plus 100 rbd map/unmap cycles that switch between
+>   SecP384r1MLKEM1024, SecP256r1MLKEM768, X-Wing and crc.  No data
+>   corruption.  A bpftrace trace of the libceph allocations over the
+>   churn run found nothing leaked, and an earlier run counted ~150k key
+>   share allocations, all freed.
+> 
+> - xfstests -g quick and 30 minutes of fsstress on CephFS over
+>   secure-aes256 + SecP384r1MLKEM1024: the same results as with an
+>   unencrypted mount.  An earlier round did the same with X-Wing.
+> 
+> - A man-in-the-middle proxy that strips the key exchange feature bit
+>   from the banner, drops all key shares or drops only the ML-KEM one
+>   is refused every time.
+> 
+> dmesg stayed clean throughout: no KASAN report, lockdep splat, WARN or
+> hung task.
+> 
 
-Based on the recent rumors, it seems like X25519 might not be the most
-appealing thing to use in new designs.
+Thanks for trying it and testing it!  I can address (2) and (3) the next
+time I send the ML-KEM patches.  (Also, if the memory allocations turn
+out to be a problem, we could add support for preallocation.)
+
+So you're asking for 5 different key exchange algorithms: X25519,
+X-Wing, SecP256r1MLKEM768, SecP384r1MLKEM1024, and ML-KEM-1024.
+
+That's a lot!  Having to implement so many different algorithms is
+always something that's really problematic from a maintenance and
+interoperability perspective.
+
+But I'm afraid you might need to check the news, as well.  Everyone is
+currently working to urgently migrate away from 256-bit elliptic curves
+due to upcoming cryptanalytic results from Anthropic and OpenAI.  See
+e.g. https://www.anthropic.com/news/joint-statement-cryptography
+
+Unfortunately, that means that new designs should not use X-Wing or
+SecP256r1MLKEM768.  Nor should they use X25519 alone, for that matter
+(that was already the case, as it's classical-only).  The patches in
+this series that add X-Wing support do not make much sense anymore.
+
+ML-KEM-1024 alone is not a hybrid, so it should not be considered.  The
+push for non-hybrids has been from the NSA, who has now started
+accepting hybrids when interoperability calls for it.  I do not think it
+would be appropriate, wise, or necessary to support a non-hybrid.  Users
+who think they need ML-KEM-1024 alone for CNSA 2.0 should treat it as a
+policy issue, and solve the problem by working to get hybrid use
+approved for the use case as an interoperability exception.
+
+So, the only one of the 5 that actually makes sense is
+SecP384r1MLKEM1024.  I would strongly suggest just supporting that.
+
+Of course, from an implementation perspective, the kernel will have a
+clean ML-KEM library with the first three patches of this patchset,
+whereas the implementations of the much older NIST ECC algorithms are
+ironically quite far behind: they're available only through crypto_kpp,
+and they need a bit of work and proper tests to get them up to spec.
+
+So yes, getting high-quality implementations of the NIST ECC algorithms
+into lib/crypto/ and offering library APIs for the hybrids with them is
+definitely something that needs to be done.  I would like to move pretty
+soon on that, as it seems other people will need that too (though
+there's a lot else going on, of course).  I hope we can skip the
+temporary step of a public ML-KEM API + crypto_kpp as a workaround.
+
+- Eric
