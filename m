@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797155202;
-	b=LpXdrc9VbLfta8VhaH6+JYYNeo3D4G+F8FuTaU7mwLnBvkSDqQsp2FHhdaSx+nbeRhKP
-	 UiJuU5tSOZBRW5LmS+wEYSoRjIT12j1ubG8f23JyXZnCejwmO7W5VUS/gBwsPAcRrf54h
-	 hEjweJEVRdCvQwyNDhoarH+p1sRiuecQXVxIwLhpdPfiLx6q5Lb/ezAFkIqI+vk5ZFj83
-	 P4JZTHNXzzhBzJUoaCZiELznBllUOq30lZugOiHD2395A+nUuoeZmd2LbWGEMG0TVOfvc
-	 odh49yvwZurMtmExF92ES+kBzjcFaTx+oK6IQBBgbeJtwIsbLxHFPp/PH32VS62XvWQ==
+	t=1797156953;
+	b=pqrEzXhbfp2YPY4DJ9FUS1muXcsjpjvVgTUIu+NXFPN9G9XiYv4X2YynT9ezeVEfBtj6
+	 JE5Wx1HcHa190zDrOVYUxvPH+aTnnWgv6Lunz/vi9ApDTEi8wK2vqj24Ul0p1G/HGGx9m
+	 cVOpoceqaG2tV5rWEVQNH1y3frxaTqDBGoD+/VtOCuZJc136a3hU1coIOVBQkw5CUr+2y
+	 xJEOHPyCsMaZ0whVjzJdwmDBa3gM0kD6dpPfdt3D7e9WJdp2G3DNWQfE1g/ZDfTLXc/eT
+	 VEIr8k+U+z7NPOvPOltWfDEq4b8FqcsNr6Rrm4m7Saywt9dsXdgPEhYPrtI9BIZzfKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797155202;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=jiepD3zlKpFePafSbh97JrSMy3bOMXPDVjmc59Asb+8=;
-	b=zElEsX2hlMkY8Ndm/4BJslfcOzywm3bLNMKNxOUyk6/1yX+sQVc+g45x8PVoR2zO/1cz
-	 PcnJoyZkVXD5BcEHXDGzxkqCp2iOUTkRONpM/gErnHO4a2JNQsjuxQintxFlqZhdwwBxh
-	 t6/n3J+3DEd9JPSJRuMMtKhgE6LoJMrRFfdCBcs7b4VNYpPxDoc8cinBXbURD03Dp1CzC
-	 TIcC++CAbJerIFxlLnZkR4pJrlNc/LM3s55cpXW0nLFv0UIX1syqtoCk6flbqokqDk+Ub
-	 7yK+X9BYk/S5dLuZBSiQSrdEf5Bb5mdn/uSTQzt46srkiTXD+HeyCnK8dPJ5GyZatbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797156953;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PJjIL6pHYMpxEkquC15as07Jb1EVmkXim0E9Ja6APi0=;
+	b=K+KTL4LUGFZy+8VETk/Fuep8Pn+YV+njyyiPCr2MGUOCUwiMxqZVywWv2wZPgOUfT2tl
+	 PqaBX/SHHJlcCAtXK4RHBxIWIU7TgaAMXWhjyrmGl2uhRwGOq7mB5ciw1iHxIUzAdgmMH
+	 HwsrkUt9w0t9C4ONg3N/qpixhC/RompjV1o+UWnu2kqgBRHS0V1Fs6pKUJRCFYoApD0v+
+	 3N/od1+U1NPzHXR+9hhwTMz5wDaeK4hjlF8UjiYpPgxfBWRgJSWAofyUDSao3zOLILOc7
+	 p1/IHYoOaLU7zYZmiRyYUQI1d7Hb8pcK9nfwO5K2EqDH74dfy8/N6p9ohNIk7Iycv5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxtuTs1Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090FA606A327
-	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 09:46:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxtuTs1Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13DE1F00936;
-	Sun, 13 Dec 2026 09:46:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797155201;
-	bh=jiepD3zlKpFePafSbh97JrSMy3bOMXPDVjmc59Asb+8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hxtuTs1QKAEJdPFkEe6Iz7+9Yr4LlH0/p49/zfqS4kyJFw6AFbuGeK3JZvmBpDZCC
-	 dtAD8E+ohdM+p7QM1cAxgZdghdpnjsQE98VIak4/KU17NLsxit+pRKuenqyF/Zl/vU
-	 mDI54D2EQpwSryep4zxzdWINRdT3Yt9iLQiiR3uEqMajPLTtKk1fvxHRonvUyfs1EP
-	 Re3xzgjBDT7MbIRmc9toOpmjlABytXHHgPMP0XlKBD7nQDp3C9fcF+StMeVuwdIs+Z
-	 B073o9VTmsdZdzRVE5MumoDoThMcs+cpazAXAPJ/3ua7t/WMxpkoioYvw0Yias0li6
-	 krNQHt7Ncyibg==
-Message-ID: <sashiko-outbox-266582@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/7] crypto: amcc - fix the DMA mappings of the
- source and destination
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Rosen Penev" <rosenp@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "James Hsiao" <jhsiao@amcc.com>, "Christian
- Lamparter" <chunkeey@gmail.com>
-Cc: linux-crypto@vger.kernel.org
-In-Reply-To: <20261213093400.3369899-6-rosenp@gmail.com>
-References: <20261213093400.3369899-1-rosenp@gmail.com>
- <20261213093400.3369899-6-rosenp@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F4DD606A68C;
+	Sun, 13 Dec 2026 10:15:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F4DD606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 7B9ABE97;
+	Sun, 13 Dec 2026 11:15:43 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 18DB76010EAE; Sun, 13 Dec 2026 11:15:43 +0100 (CET)
+Date: Sun, 13 Dec 2026 11:15:43 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <ax5wT1ZmN5pjNR4C@wunner.de>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,107 +64,102 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 09:46:41 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] crypto: amcc: premature DMA map and cache sync before ring
-  checks
-- [Medium] crypto: amcc: redundant dcache clean on DMA_TO_DEVICE unmap
---
-
-commit c18c2e81053d3bcae84772afc9de2fb7f4a32a15
-Author: Rosen Penev <rosenp@gmail.com>
-
-crypto: amcc - fix the DMA mappings of the source and destination
-
-This commit maps the source scatterlist with dma_map_sg() and the
-destination page with DMA_FROM_DEVICE before reserving ring descriptors in
-crypto4xx_build_pd(), and records the mappings in pd_uinfo so completion
-and error paths unmap them.
-
-> diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/c=
-rypto4xx_core.c
-> index 31f544f806cf4..fae400ca27d24 100644
-> --- a/drivers/crypto/amcc/crypto4xx_core.c
-> +++ b/drivers/crypto/amcc/crypto4xx_core.c
-> @@ -477,6 +477,25 @@ static void crypto4xx_copy_pkt_to_dst(struct crypto4=
-xx_device *dev,
->  	}
->  }
-> =20
-> +static void crypto4xx_unmap(struct crypto4xx_device *dev,
-> +			    struct scatterlist *src, int src_nents,
-> +			    dma_addr_t dst_dma, u32 dst_len,
-> +			    unsigned long attrs)
-> +{
-> +	if (dst_len)
-> +		dma_unmap_page_attrs(dev->core_dev->device, dst_dma, dst_len,
-> +				     DMA_FROM_DEVICE, attrs);
-> +	dma_unmap_sg_attrs(dev->core_dev->device, src, src_nents,
-> +			   DMA_TO_DEVICE, attrs);
-> +}
+On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
+> +++ b/crypto/asymmetric_keys/Kconfig
+> @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
+> 
+>  if ASYMMETRIC_KEY_TYPE
+> 
+> +config ASYMMETRIC_KEY_PKEY
+> +	bool "Asymmetric key operations via keyctl()"
+> +	select KEYCTL_PKEY
+> +	help
+> +	  Allow unprivileged processes to query asymmetric keys and use them
+> +	  to encrypt, decrypt, sign and verify data through keyctl().
 > +
-> +static void crypto4xx_unmap_pd(struct crypto4xx_device *dev,
-> +			       struct pd_uinfo *pd_uinfo)
-> +{
-> +	crypto4xx_unmap(dev, pd_uinfo->src_va, pd_uinfo->src_nents,
-> +			pd_uinfo->dst_dma, pd_uinfo->dst_len, 0);
-> +}
-
-[Severity: Medium]
-Does unmapping src with attrs =3D 0 trigger a redundant dcache clean on eve=
-ry
-completed request?
-
-On non-coherent PPC4xx, arch_sync_dma_for_cpu() does not skip DMA_TO_DEVICE
-and calls __dma_sync_page() -> clean_dcache_range() across every source
-segment in softirq, even though the hardware only read src.
-
-Passing DMA_ATTR_SKIP_CPU_SYNC on the DMA_TO_DEVICE dma_unmap_sg_attrs()
-call avoids the extra cache sweep while still unmapping the scatterlist.
-
-[ ... ]
-
-> @@ -702,6 +718,27 @@ int crypto4xx_build_pd(struct crypto_async_request *=
-req,
->  		}
->  	}
-> =20
-> +	/*
-> +	 * Map the buffers before reserving any descriptors, so a mapping
-> +	 * failure has nothing to give back to the rings.
-> +	 */
-> +	nmapped =3D dma_map_sg(dev->core_dev->device, src, src_nents,
-> +			     DMA_TO_DEVICE);
-> +	if (!nmapped)
-> +		return -ENOMEM;
-> +	num_gd =3D nmapped =3D=3D 1 ? 0 : nmapped;
+> +	  Private-key operations are supported only with RSA and are not
+> +	  hardened against timing attacks. This interface is not suitable
+> +	  for security-critical use.
 > +
-> +	if (!num_sd) {
-> +		dst_len =3D min(datalen, dst->length);
-> +		dst_dma =3D dma_map_page(dev->core_dev->device, sg_page(dst),
-> +				       dst->offset, dst_len, DMA_FROM_DEVICE);
-> +		if (dma_mapping_error(dev->core_dev->device, dst_dma)) {
-> +			dma_unmap_sg(dev->core_dev->device, src, src_nents,
-> +				     DMA_TO_DEVICE);
-> +			return -ENOMEM;
-> +		}
-> +	}
+> +	  Say Y if you use the iwd wireless daemon. In-kernel signature
+> +	  verification, such as module and kexec signature verification,
+> +	  does not require this option.
+> +
+> +	  If unsure, say N.
+> +
 
-[Severity: Medium]
-Can mapping src and dst before the ring checks hurt throughput when the
-rings are saturated?
+This feels backwards.  I suggest exposing KEYCTL_PKEY in the menu so that
+users can select that if they have a need for the keyctl API.  Then have
+KEYCTL_PKEY select or depend on ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
 
-On non-coherent PPC4xx, dma_map_sg() cleans the dcache for src and
-dma_map_page() invalidates or flushes it for dst before taking
-dev->core_dev->lock.  Unmapping with DMA_ATTR_SKIP_CPU_SYNC at err_unlock
-on -EBUSY or -EAGAIN does not undo that cache maintenance.
+>  Config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+>  	tristate "Asymmetric public-key crypto algorithm subtype"
+>  	select MPILIB
+>  	select CRYPTO_HASH_INFO
+> -	select CRYPTO_AKCIPHER
+> +	select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
+>  	select CRYPTO_SIG
+>  	select CRYPTO_HASH
+>  	help
 
-Under ring saturation, every rejected request pays full-buffer cache
-maintenance, evicting in-place buffers from L1 dcache and burning CPU
-cycles that compete with crypto4xx_bh_tasklet_cb().
+This would also become clearer if written as:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213093400.3369=
-899-1-rosenp@gmail.com?part=3D5
+	select CRYPTO_AKCIPHER if KEYCTL_PKEY
+
+... because it makes it obvious that encrypt/decrypt operations are
+currently only needed by the keyctl API, whereas any in-kernel usage
+is constrained to sign/verify operations.
+
+> +++ b/crypto/asymmetric_keys/asymmetric_keys.h
+> @@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_key_id(const char *id);
+>  extern int __asymmetric_key_hex_to_key_id(const char *id,
+>  					  struct asymmetric_key_id *match_id,
+>  					  size_t hexlen);
+> -
+> -extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+> -				 const void *in, void *out);
+
+Making this function static and removing the declaration from the header
+could be a patch of its own to avoid distractions in this patch.
+
+> -/**
+> - * query_asymmetric_key - Get information about an asymmetric key.
+> - * @params: Various parameters.
+> - * @info: Where to put the information.
+> - */
+> -int query_asymmetric_key(const struct kernel_pkey_params *params,
+> -			 struct kernel_pkey_query *info)
+> -{
+> -	const struct asymmetric_key_subtype *subtype;
+> -	struct key *key = params->key;
+> -	int ret;
+> -
+> -	pr_devel("==>%s()\n", __func__);
+> -
+> -	if (key->type != &key_type_asymmetric)
+> -		return -EINVAL;
+> -	subtype = asymmetric_key_subtype(key);
+> -	if (!subtype ||
+> -	    !key->payload.data[0])
+> -		return -EINVAL;
+> -	if (!subtype->query)
+> -		return -ENOTSUPP;
+> -
+> -	ret = subtype->query(params, info);
+> -
+> -	pr_devel("<==%s() = %d\n", __func__, ret);
+> -	return ret;
+> -}
+> -EXPORT_SYMBOL_GPL(query_asymmetric_key);
+
+Moving this function around and making it static is another distraction
+and also not mentioned or explained in the commit message.  All these
+cleanups could be put in a separate patch for clarity.
+
+Thanks,
+
+Lukas
