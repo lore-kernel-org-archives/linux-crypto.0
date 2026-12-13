@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797187581;
-	b=H8oUXTRzWi6cBqbj+Ixk+7aO4tOTj/gN3Atm0/efBKyeE1zpbkSYA8S88WZ/NG+kLm9n
-	 raYBpjLSVHPNQ2uNG31myxBgRxO5MKMIGdaA09g9lWrTUORaT1RRP+v3QRvUN3bVmhRCU
-	 lTxTWcJ/TyXV5Ka+uIHQrGLRGcoYXYFW9z+pBikjFtUD0z0n4r5+1Q3CybrzINFej9cAx
-	 vT/AroxVeu+gZEXO40ybSYMPikjwrodrJ4qpLgdFmzZ3mh6IV3eyWnmMx4/n3Z+zkPgYQ
-	 0ZhnZVFA+BNixyewyq7oRcaqj0hP4D4xqAsB9xxrLHORvwDQgDRUcM5wlrurbzOly/w==
+	t=1797192608;
+	b=c2pD14mj3oXB6MYb5EtxVafkaWex2hWtplHX2Z/rpeGKKmOnppsIsI80coyzoOuLkS0W
+	 czS+B7ludvzjgCxPRYjEh1yyt7GPKK8sAk8vXc8XtDP9Ksi6QyySq0Kbaj8+PGzGJaJ+U
+	 V2FWbAgNfDKfD59PQKjQRhjfaNjF+ofiMfLh5AWNbnGExxCIRjQGosqklwXjs1b9sYfwn
+	 RTSofdhtNGmY1gh1E+ECQ9WeaX6RVS34U6O8huAadqJqCA9pMpRHZQnQLnSfDeiMzriBh
+	 JcbqV2wfcbgro4dUMiVdK0oiRVx3z5WUdvQnyIP9C7gM4znYIiXbdbG4/ReiTnmi29g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797187581;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WBVJnNNdKjyRnpwwv/OdG2lnjVHALAZ2Z+71K6jsTn8=;
-	b=SWoAMHcmJeIDj+C7Sb3G9jZnKUD3oMUQD7Q56MhdoqmHZpa1tX0hqr2joTdQHEAqadT6
-	 6ii4C7cDgVKY2OMkhWBwhBakRE2BsUw8bIQ7sEv5bQPNH6uP8y27IFwjHnFTcgISpFYeS
-	 G5I3Occ8lK4v8LJkqgV7uHS2voLXXSdBMLpLcx2tg3Hf7dFDIhwMVhosvOwfPqbS6qmUJ
-	 PC0dXh6KwZHcjXUmrFhPAr7GpTK2wy+R2oen9peX1iaN24RO8fKBzwq34Ca5e02AIkGMM
-	 m7G4v2F/Gag9/Sfjbrx5bmFEmL2vEJk8dA4P1U9Mwn9DVKV3HVVGUfgMXtF9BKUUdXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797192608;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4jaA2BB2Lz9j+m+MACacHVq8UwChelqX3cWQX4b1W0c=;
+	b=F+tYUd076mXbARX9/JhCk2wMUeKjv8Fhp+JteTMW7aZZ0eC8SWnE29cnfJn4+mjXa8py
+	 wcgfs+N9sxIhq+sG41kWf1fVC+rQvy+HJyBYR80K9xfypUg7B+uZNMpzte6Uzs3N0EAWL
+	 7VlqgWtHP/IUpGmoMZunYs3efAO9Wigjozv3j4AGIgiL/zWm57eA+4pTzjSEANkJfVxcv
+	 8Dwvj5kQvlBCFibMqRrsM7iyMhXJhIC/5QkdZpL2LLL0LrzI63FegkWPQtUH6+CBBrRU4
+	 eiFWrrOgjkPu0E4h87pJ+ncbBdUwWznBnmeoEohNHQriVNF7Jp8GDwCMNyQIt3Oxj1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5iqGdDn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=iu2NZRyc;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7A4606A31D;
-	Sun, 13 Dec 2026 18:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73829606A327
+	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 20:10:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73829606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5iqGdDn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B886E1F00936;
-	Sun, 13 Dec 2026 18:46:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797187581;
-	bh=WBVJnNNdKjyRnpwwv/OdG2lnjVHALAZ2Z+71K6jsTn8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F5iqGdDnikh/0HWxjqiI1euNJzuDp3ihr1yXXJB+MCmF6N55/+rK4Bi3MarZ4LB/0
-	 Pdwh04BJOQruaUH7dRX579aHLKW9fHajoNsH5A7uymE+EqriOv0TSXnAnezm2eEZ1c
-	 sXbYgYDZ9//MIOcKo189b+lPSTLG6ev4mJa/DVPinD7mez8kHVIPVfWckpNZl4VPtV
-	 yZDF4TSVae+xS43b4t/e01PikCsj1puD382FiZQXSciACFrxPX/SMbuTx95vBIWxTY
-	 yUSKRZZtGFli93vqS+Y77GC+M1BwJtdfg6l2XIpr5zDjyLMjL4lLdnyw4C4XofxWk2
-	 pUFBUmEjxb/ZA==
-Date: Sun, 13 Dec 2026 10:46:19 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Lukas Beckmann <lbckmnn@mailbox.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-rt-devel@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
-Message-ID: <20261213184619.GA2106@sol>
-References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=iu2NZRyc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797192603; x=1797451803;
+	bh=4jaA2BB2Lz9j+m+MACacHVq8UwChelqX3cWQX4b1W0c=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=iu2NZRycC+kx6G1SWsESc39yECFgLG89p14u64xcZQrIswVopFOrlyZ1MxscCDj9A
+	 GFgSvQTVAetBJn25IsgC172tWlnhFV5RPQcNkOUiG1IttW5a1zuTTN5vx86ei9C5ZT
+	 whR376OWiCqS4tHfbyyQ/ji5ve1ZgAQ78QuPHtWbtMun30oDbw1ZK4iThkZIl4M5go
+	 i0LJFjOevX9isfuzT8HyY7gVFxzdHJvEGD67YJxsRbAq9NuRkHtOQLnqnIEsasydOl
+	 4ZW/HzRxwAi/pcq+2TqsbsBQScjymr8y2iOlar/baZv9dro+qc/iCncaUfsw0Af9ut
+	 Q+LqXoxdxELfQ==
+Date: Sun, 13 Dec 2026 20:10:01 +0000
+To: "linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>
+From: CLS Labs <cls-labs@protonmail.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>, "cryptsetup@lists.linux.dev" <cryptsetup@lists.linux.dev>
+Subject: [RFC] crypto: Reintroducing Threefish for storage encryption
+Message-ID: <4l2rO7Bg9XjRgiCma-OgfcDB0itYkJF1TW_sr2ccypds-HydcmHnLQU7ys-EhDRGlcV70gtCVRQQosOgDX4xiwil76h1OnonKMYwP4b_-uQ=@protonmail.com>
+Feedback-ID: 240981044:user:proton
+X-Pm-Message-ID: e59a50ae7c3908595a3d0233c4767906b9111b13
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,88 +62,39 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
+Content-Transfer-Encoding: quoted-printable
 
-[ +Cc x86@kernel.org ]
+Hello everyone,
 
-On Sun, Dec 13, 2026 at 06:59:21PM +0100, Lukas Beckmann wrote:
-> The x86 implementations of sha256 and sha512 process all blocks inside a
-> single FPU critical section which, for large inputs, disables preemption
-> for milliseconds. I have encountered this while tracing latencies on a
-> PREEMPT_RT system in two ways so far:
->  
->     - (unexpected) module load (wget caused the tls module to be loaded)
->     - AppArmor profile (re)load
-> 
-> Searching with an LLM for additional callers which pass large data to
-> these functions also revealed BPF program and firmware loading.
-> 
-> This series limits the FPU critical section to 4 KiB, allowing
-> rescheduling in between chunks in the same way as gf128hash_blocks_x86(). 
-> The chunk size was chosen based on the rationale in 
-> commit 706024a52c61 ("crypto: arch/lib - limit simd usage to 4k chunks").
-> 
-> The patches reduce the max latency reported by cyclictest during loading
-> the xfs module a couple of times from 5133 us to 19 us. 
-> 
-> Kunit tests of SHA-256 and SHA512 are passing.
-> 
-> Throughput was tested on a (PREEMPT_RT) system with an Intel Atom
-> x7425E. Since the existing benchmark is capped at 16KiB (only 4 chunks),
-> the 1MiB length was added locally. The CPU frequency was fixed to 2 GHz.
-> In general there seems to be a slight performance decrease.
-> 
-> Throughput (median of 9 runs) in MB/s: 
-> 
->        SHA-256 (SHA-NI)    SHA-256 (AVX2)   SHA-256 (SSSE3)
->     len   before  after     before  after     before  after
->      64      307    305         93     93         80     79
->     128      496    495        136    136        112    112
->     256      718    718        174    174        140    140
->      4K     1235   1235        235    235        184    184
->      1M     1297   1294        239    238        187    187
-> 
->         SHA-512 (AVX2)  SHA-512 (SSSE3)
->     len  before  after    before  after
->      64     139    138       117    115
->     128     157    156       129    129    
->     256     223    223       181    180
->      4K     370    370       291    291
->      1M     382    381       303    303
-> 
-> Signed-off-by: Lukas Beckmann <lbckmnn@mailbox.org>
-> ---
-> Lukas Beckmann (2):
->       lib/crypto: x86/sha256: Limit FPU sections to 4 KiB
->       lib/crypto: x86/sha512: Limit FPU sections to 4 KiB
+I would like to propose reconsidering the inclusion of Threefish in the Lin=
+ux kernel Crypto API, with dm-crypt and LUKS2 storage encryption as potenti=
+al use cases.
 
-Thanks.  It's annoying that x86 kernel-mode FPU is non-preemptible
-(compared to arm64 where it's preemptible), even on PREEMPT_RT.  And of
-course the vast majority of users of hashing in the kernel don't pass
-lengths that run into this.  But sure, I guess we do need to limit
-these, due to the use cases you mentioned.  It's been done for some of
-the algorithms already, but others including SHA-* have never had it.
+My understanding is that Threefish was removed from the staging tree in 201=
+8 due to a lack of adoption.
 
-Do you think 4 KiB is the right number (3.1 μs at 1235 MB/s SHA-256, or
-11.0 μs at 370 MB/s SHA-256)?  Some of the existing code uses 4 KiB, but
-I think it was fairly arbitrary, and it doesn't really account for how
-fast these algorithms actually are when acceleration is available.
+Considering ongoing advances in quantum computing and the potential future =
+applications of AI to cryptanalysis, I believe it may be worth revisiting T=
+hreefish as an additional option for cryptographic diversity and long-term =
+data protection.
 
-You cited gf128hash_blocks_x86() using 4 KiB, but I'm actually bumping
-that up to 32 KiB in
-https://lore.kernel.org/linux-crypto/20261129200245.146503-1-ebiggers@kernel.org/
+In particular, Threefish-1024 offers a 1024-bit key, a 1024-bit block size,=
+ 80 rounds, and a native 128-bit tweak. While these parameters alone do not=
+ guarantee superior security, they make it an interesting candidate for fur=
+ther evaluation.
 
-However, GHASH is typically over 10x faster than SHA-256, and on my
-system it will be 39348 MB/s which is only 0.8 μs per 32 KiB (granted,
-that's with a desktop CPU with AVX-512; elsewhere it's slower).  So
-maybe because of the speed difference, 32 KiB makes sense for GHASH
-whereas 4 KiB makes sense for SHA-256.  But there are speed differences
-everywhere else too, and the 4 KiB was a guess in the first place.
+The intention is not to replace existing algorithms or change encryption de=
+faults, but to explore an optional alternative using an appropriately revie=
+wed storage encryption construction.
 
-I'm wondering if you have any sort of specific number for the max μs per
-non-preemptible section that would be considered acceptable.  If there
-was, we could be a bit more methodical in how we set these.
+I would greatly appreciate your thoughts on the feasibility of this proposa=
+l.
 
-- Eric
+References:
+https://www.schneier.com/academic/skein/threefish/
+https://lkml.indiana.edu/hypermail/linux/kernel/1807.0/00809.html
+
+Thank you very much for your time and contributions.
+
+Kind regards,
+CLS Labs
