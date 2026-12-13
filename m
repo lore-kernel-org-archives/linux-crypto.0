@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797179673;
-	b=0rp8XHczLiXxOLxZMzILWZcKk/O89OjSBlrn0xcUsTau20jVu3zqIiI+pWU8Ce0/OyfX
-	 Va3WW2pe2EGtrufFih0b+HEzRF/Id+lQ9kzt7QAHjw+hWiUCiREyA6NzEgigbyrL4DUQR
-	 uzyZLSMe/UKc05Ft0oRxmsKzbz9zhAMo0Bm7Bo5+kvgOGSpSiW5gW1ekVgvZQUcd+j8vQ
-	 wPVr5sYHG6P+B/GxEtf80zLZwhrt+DDOV5IkNcm5I3vELy5zRpfPNHbOAVDuvIlEOu3cc
-	 OXPTJpFFt9eatPL2JYfSh8dOim9yy5biUsXc91hTp2GFbU/sEVJuNS8utM3oiC3gghA==
+	t=1797184798;
+	b=qUIkbVYM7dWqIpllAOPULc5uo41eEdOtDmN6P9Mzcag1HSBNs+DSwTe1zYanimN882xh
+	 D4Ig5irpK3gzZaFwcO1ArjTXKklzLOo4BZSnHzmv1iynYmZURdt0saRNITY++0e2ps4Wz
+	 qLCCWztVIY899QJqn7EyGRMW56kJLU0PWo3ZQ4WpY/EL0pXACdh3vBa9jUEK2OY+moZee
+	 xo8xhpPxMuWuo42VcDkc6Z4Q7FU40U+EIADvGSXVtzJeoKSPCQgqnLPyYSn/cgMdgWRV+
+	 0i85CcfFP+KHBWAv9BjDl0NNeBfbbI6WYjR0VQ7yimSHjcSsg3xuG2ncHu+7sVcno/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797179673;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IUl7lgvMKTeuKWOLGnfTQmKu3l1cdkdV0FzfwDijZHM=;
-	b=q1UTOvSZpgb6sxKIS93qpQCkevvQeulJOGsMBQ8BZCc6xESufW37QgFtfS715G7ZMBb1
-	 ST//mfPQUZJy6vhZ9uCQZNc11sqPh7zLRXxqN1dGqS1BjYrYj6bmLbYcttau09RAHCGAV
-	 dM/n33pEVm6onK82r6pdBLkcHpszug+SjveWeNXtzgN1IhaN+Si9tTAxsr34w5zfyv7kh
-	 pMfmuikgE3N4AONZEkuiOoTTxwgXVseDCuIr5IHRyIC8A3hPcstgmxl/1DlzQO5i8Ngt+
-	 AxoogZ8XJjU8b2ZBlmJ4g6/bvYMJDkOdF7r4CjYG2uVQN80bP1iUDpMXK8CFAYZf1VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797184798;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=MDJhu0KnvLRapDnFxNLSeS3ejuIrvDN787Ot4E6AUbg=;
+	b=c9wnZYYTUxBRvoyCZ+K6yARBXsiAf5a2nPPlDzPn7qS/p4j7K/H0OexQ//FQ46199tYU
+	 AM6rerGofDGf0tc8NkASPngvQYAzwuqEW2NqJYg3V3PK0gceCFoVS6xgJ3Ovi2oGSMP8/
+	 yCyBOrtMdjGhHTJaTJmDv0Kwi3YHmGR5/O6dSaeOEJcabC3N3msg3DfdayI0MyNo95qQx
+	 KqqwcTZ1p0IhDJtf8IkVJnA5/qMoO0nB9eDnCDJNq1J6kQUw+DajHo+7fyvWuhhdtom9u
+	 VanJgQQCYuKfdAWKuh2kKrN25EeirohhVEo1vSK6W90zNtJPIbHoi6jx02JZ0K79rQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QX6uI4MM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=R0HsYmZE;
+	arc=none smtp.remote-ip=80.241.56.172
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org [80.241.56.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 60395606A32E;
-	Sun, 13 Dec 2026 16:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD25F606A31D
+	for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 17:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD25F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QX6uI4MM
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7513A1F00936;
-	Sun, 13 Dec 2026 16:34:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797179673;
-	bh=IUl7lgvMKTeuKWOLGnfTQmKu3l1cdkdV0FzfwDijZHM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QX6uI4MMzmz8Od1FzctEJUhuozsZz0/WEqNghkpWFKPIaAMlmnEsk3h5ElI+HVpKj
-	 CxcMVzxNbl08lIddvvm04ZXUiH/Les9AnZNfD/iFlDfRSZioYJyJIC3FZPW4Lm6VXR
-	 MQWWqy5QTZQYWpBza0COnqDBvsePA18M53x6qQ5ZS2qTQCv5uRChnVYvo+dFVLJ2ku
-	 +KVdJXF3n1aGKDyYaQpzEvQSVeKdD6tjKtz/i6nrqF2+5rbXArdStLN7RMJjg7IKQV
-	 8UaKMjoAEYC5EW8pE6IGGPx9A5FJBBLoQ1Kv9IAIWNRLcmh0oRNJUppEXv0V+NFnng
-	 G+054IuWs+5oA==
-Date: Sun, 13 Dec 2026 18:32:18 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax7IkscZTYHcwwEA@kernel.org>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
- <ax7AKgNVpIftW1u1@kernel.org>
- <ax7BLEG3Y20E9Xbd@kernel.org>
- <ax7DJEk1q5PCFMwl@wunner.de>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=R0HsYmZE
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jnWL11cmWzMlnb;
+	Sun, 13 Dec 2026 18:59:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797184793;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MDJhu0KnvLRapDnFxNLSeS3ejuIrvDN787Ot4E6AUbg=;
+	b=R0HsYmZEns1sNJRQoSif+8wqFyyYgwPirfCbC6H+ptHojOFf0KzNx8GJjoYPLYCY2cycNQ
+	ZlxAuJbXN244INgRVmj8F9lgqIm1LIMTAsAtRMe0vT/7gDAozVW24lr645pXh2zY8H+Nkt
+	L3cWQFXf3sNWsz9tlIcGtSe+MMC2fMKWCZhBVS4yJuWrZn32Hw3PB+IIiOHMb/tX8nu/wE
+	pA9Sp925Z6Oa0e7/XXqc7OepfvKZGX8tIXp3os3weHlm3iRDGfvm0D3kPGCKf+jeBkbqhy
+	LSfUv7yJE38g5cHLxG1G/P9PrLjLMNLrgipBUzUaHH7ZHIUtvOaKq0toCZdaZw==
+From: Lukas Beckmann <lbckmnn@mailbox.org>
+Date: Sun, 13 Dec 2026 18:59:23 +0100
+Subject: [PATCH 2/2] lib/crypto: x86/sha512: Limit FPU sections to 4 KiB
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,32 +63,65 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ax7DJEk1q5PCFMwl@wunner.de>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261213-b4-x86-sha-fpu-chunking-v1-2-2e5de73b7e92@mailbox.org>
+References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
+In-Reply-To: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
+To: Eric Biggers <ebiggers@kernel.org>, 
+ "Jason A. Donenfeld" <Jason@zx2c4.com>, Ard Biesheuvel <ardb@kernel.org>
+Cc: linux-crypto@vger.kernel.org, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ linux-rt-devel@lists.linux.dev, Lukas Beckmann <lbckmnn@mailbox.org>
+X-Mailer: b4 0.15.2
+X-MBO-RS-META: aarpw1r34qm8kk1rp57bcqkzzmcieepz
+X-MBO-RS-ID: 8f8e1530182d4fa6506
 
-On Sun, Dec 13, 2026 at 05:09:08PM +0100, Lukas Wunner wrote:
-> On Sun, Dec 13, 2026 at 06:00:44PM +0200, Jarkko Sakkinen wrote:
-> > Lukas, would it make sense for you if I split this into debatable and
-> > less debatable patches?
-> 
-> Sure, the cleanups are uncontroversial from my point of view.
+On x86 the sha512 functions run in a single FPU critical section
+regardless of the input size. Since FPU critical sections disable
+preemption, large inputs can lead to scheduling latency in the
+millisecond range.
 
-Controversial or not there is force majeure reason to do this inherited
-from SubmittingPatches. I.e, regardless should be split :-) Even if
-you fully supported the change as a whole.
+Process the data in chunks of at most 4KiB and enable preemption in
+between chunks as it is already done for other x86 functions using FPU.
 
-> 
-> My point was just that for anyone reading your patch, it's easier
-> to see the "meat" of the patch if the distracting / unrelated changes
-> are separate.
+Signed-off-by: Lukas Beckmann <lbckmnn@mailbox.org>
+---
+ lib/crypto/x86/sha512.h | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-Yes. It's a regression in this patch.
+diff --git a/lib/crypto/x86/sha512.h b/lib/crypto/x86/sha512.h
+index d4d15ac0ee7c..4ef481f6c35d 100644
+--- a/lib/crypto/x86/sha512.h
++++ b/lib/crypto/x86/sha512.h
+@@ -15,13 +15,21 @@ DEFINE_STATIC_CALL(sha512_blocks_x86, sha512_blocks_generic);
+ 	static void c_fn(struct sha512_block_state *state, const u8 *data, \
+ 			 size_t nblocks)                                   \
+ 	{                                                                  \
+-		if (likely(irq_fpu_usable())) {                            \
+-			kernel_fpu_begin_mask(0);                          \
+-			asm_fn(state, data, nblocks);                      \
+-			kernel_fpu_end();                                  \
+-		} else {                                                   \
++		if (unlikely(!irq_fpu_usable())) {                         \
+ 			sha512_blocks_generic(state, data, nblocks);       \
++			return;                                            \
+ 		}                                                          \
++		do {                                                       \
++			/* Allow rescheduling every 4 KiB. */              \
++			size_t n = min_t(size_t, nblocks,                  \
++					 4096 / SHA512_BLOCK_SIZE);        \
++									   \
++			kernel_fpu_begin_mask(0);                          \
++			asm_fn(state, data, n);                            \
++			kernel_fpu_end();                                  \
++			data += n * SHA512_BLOCK_SIZE;                     \
++			nblocks -= n;                                      \
++		} while (nblocks);                                         \
+ 	}
+ 
+ DEFINE_X86_SHA512_FN(sha512_blocks_ssse3, sha512_transform_ssse3);
 
-> 
-> Thanks,
-> 
-> Lukas
+-- 
+2.56.1
 
-
-Br, Jarkko
