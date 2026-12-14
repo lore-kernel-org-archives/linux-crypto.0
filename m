@@ -1,62 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797218703;
-	b=YSjC388WWBMo2dSle0G9eBBNfbPcLsu1U0k9AqXgAl1dOuozmzCrDi44PB0GZC1DVQUm
-	 VP4YbEgvntGH/rIYZeP+gmrDr0+QkvkTA+ge6HDYDXgmmdxzKj8UlJMNDncEqVTEGy1th
-	 TKhgIo0ikOSrlYKZ2byiabZKzkKbTNTmboxElU0xBTtEqgJaEGERQMB+Jsx/yqyStWVxe
-	 MHP4jWVsgjiW3tPb80PBeskOD9dcNldJN8HUUDyP5/jCi8JcWVvHBcVMLjKpYl6nH7RzP
-	 HXBkvVW8dNbkuJWGFSULSjU/Bjs+G3TzDX5paUYQ+93pQxuJyOJ15GIDJRmwD/RtfOA==
+	t=1797220093;
+	b=Ek4PD4d6y2oFBmZTs9r59SIcdNgP+xnkHVf56MgCSAi6ZBLBB8nJEVLNP5gs6dIYxzLJ
+	 ww+kkzuAb8qyw3e7sOWtoHHzvYoUsHWyu74BLaajQMiUHMRr9oForAWPJc6cz+RkkALRS
+	 q8INJFBhxeZKPtudRUcjKkoQeS7SBsHkKXk9yWISygqh911+ZlAaHaHVq8lifDRivZIif
+	 sWK0oG90Dn82HzlMh1W0a3hICJI3I+fI9W6dmEXiqvfFrirlYwH76kBlGBlsWE2IMOE3k
+	 73d56PgGzUPGig1eGJwUiQvlfCNQTLHLpGhUvXyGMtKBCaNVHWCmR2TptcWthTS4T/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797218703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220093;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nb6cJ4F6DDhcuY5o1TjaUQVingh51ey3OK1rHoqGmJc=;
-	b=vt54ZLjTv81p7OG7iowzs+tJJaDJSYS26ia21KfFTEm0E5/ycBVXY7LWSFFGGxGsI0IQ
-	 UVoZycN+bMEn+BFSxFDEU96wLVhoLF1h/yoOoodTLPSWx5MEWi6EDlGf7EqK5zigwm+EW
-	 zOqQr8HFMpdeeMK3a6l+lRcnRqQoNayPrhojjkEbgL7vCcWDem/BzLuwyFKuSDRnYrWrK
-	 Z4DRdHyLdtUCEgAV5hr2ehQzMatoXlCioCaiCgKpALIRsmgOFybyFdK1WhZTOvT4YdIhV
-	 xt5uH0ANsqR4xVZuLFAJYui25oAqg9hndgwE+qvMCv88GOSQA32Xk0ADyBPrV2A8xvQ==
+	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=;
+	b=MwGDyNl2FDHNdpmxxiTC7PTqsV13kMF4BJWbgluLEBO4R/sw5bpOhorRcaXVxHLsSGH4
+	 ZAMifb3fCLFSIWC2slkPuVIKcGyRhMvGXoXPGhW9qqQX+GyLPE3ys7tRmxSow0izB9O/s
+	 QXxl/gnjvmExJB9uitYQtgzfwIiR8WO290JRqbud5VLU6UkLhxd6BbdqCaOe7rFATmF6X
+	 1ssirFRtyMmT5UDO89hjMzIQqfROHFVNNJR+E6k6zRGksmWP2O/JC+vbs+8optlAxrb8K
+	 d0DzEXVfNvdpPE/LdD3bxZI456M6rrlMa1AZ2RHYCGtpL5wm5Ni6G1zAujcYRvfA2ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKKjRCQU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7obMvz9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B093606A31D;
-	Mon, 14 Dec 2026 03:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5747B606A31D
+	for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKKjRCQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0091F01563;
-	Mon, 14 Dec 2026 03:25:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7obMvz9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1479E1F00936;
+	Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797218702;
-	bh=nb6cJ4F6DDhcuY5o1TjaUQVingh51ey3OK1rHoqGmJc=;
+	s=k20260515; t=1797220093;
+	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TKKjRCQU7nc80GRcmPzahM5++tLL1mnoy1GIAf3wDS6ekPMT8Bseh7az8dakjWBVP
-	 /q4wdgiqB0hzWAv2i7Ygycfjfh1xLmn7Y8xzuxLeKxJzGPc6RuffaVpolhInowMmbj
-	 gtoIo5CrDx7/7CTqhVlD6qfvqV+hX319rhviycV341+Yva33rZU1UcSSu7kv4oSDsx
-	 /QjAndmlCtF1I7Cvs7bL1P2GyH2kKs/GasQORBMTNArTGXvRx4Ts7fkeFcoKd5mrP0
-	 cRs5n+Nx3c9cG7kgKO/hrHj/R0dBDmUbuugvZ4KZJ04rdBeoGJEPnxU2epe8d6e1pA
-	 pFAwmS+8Wscmw==
-Date: Sun, 13 Dec 2026 19:25:00 -0800
+	b=G7obMvz9Ea1kzsqjoMIsV9yTXwu4cXHLvSTGUgZTyBDmqmA/SOY4lLIZ5FObKmhyN
+	 lybThu0mGGTFn7A0aEJRXkSKw2kRw48VzpV43DbeHzjp4+yOG/XKmPHH9GjvqwXv8Z
+	 V9OuXfIKj/QcZOQ5X6jFz5wnKcSv3Kc+mbXrPmBzeozz6EWwg/Pr4c5jjp9tEznnD2
+	 gMJJ7ZseUci0wxeLvRffJ7gkf/0xQyYwUHEm3O1ue+WAQv5p0GjFJFgOVE77TKWg0F
+	 dOQurHcEHi24428kmLWQmtsjIETI5pBv3hmvwIM5xJAy7VJok8lkCY+Z3kGVC6H1uB
+	 rmFi1sFcJ6o+Q==
+Date: Sun, 13 Dec 2026 19:48:11 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Lukas Wunner <lukas@wunner.de>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <20261214032500.GA2112@sol>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
+To: Shreesh Adiga <16567adigashreesh@gmail.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH v2] lib/crc: Improve Barrett reduction for arm and arm64
+ CRC-T10DIF
+Message-ID: <20261214034811.GB2112@sol>
+References: <20261213053924.408770-1-16567adigashreesh@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,66 +59,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ax5wT1ZmN5pjNR4C@wunner.de>
+In-Reply-To: <20261213053924.408770-1-16567adigashreesh@gmail.com>
 
-On Sun, Dec 13, 2026 at 11:15:43AM +0100, Lukas Wunner wrote:
-> On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
-> > +++ b/crypto/asymmetric_keys/Kconfig
-> > @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
-> > 
-> >  if ASYMMETRIC_KEY_TYPE
-> > 
-> > +config ASYMMETRIC_KEY_PKEY
-> > +	bool "Asymmetric key operations via keyctl()"
-> > +	select KEYCTL_PKEY
-> > +	help
-> > +	  Allow unprivileged processes to query asymmetric keys and use them
-> > +	  to encrypt, decrypt, sign and verify data through keyctl().
-> > +
-> > +	  Private-key operations are supported only with RSA and are not
-> > +	  hardened against timing attacks. This interface is not suitable
-> > +	  for security-critical use.
-> > +
-> > +	  Say Y if you use the iwd wireless daemon. In-kernel signature
-> > +	  verification, such as module and kexec signature verification,
-> > +	  does not require this option.
-> > +
-> > +	  If unsure, say N.
-> > +
+On Sun, Dec 13, 2026 at 11:09:23AM +0530, Shreesh Adiga wrote:
+> Use 64-bit polynomial structure to implement the Barrett reduction
+> sequence with 3 PMULL rather than 4. This is based on x86's
+> implementation and is described in the Intel Whitepaper for 64-bit CRC
+> reduction.
 > 
-> This feels backwards.  I suggest exposing KEYCTL_PKEY in the menu so that
-> users can select that if they have a need for the keyctl API.  Then have
-> KEYCTL_PKEY select or depend on ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
-> 
-> >  Config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
-> >  	tristate "Asymmetric public-key crypto algorithm subtype"
-> >  	select MPILIB
-> >  	select CRYPTO_HASH_INFO
-> > -	select CRYPTO_AKCIPHER
-> > +	select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
-> >  	select CRYPTO_SIG
-> >  	select CRYPTO_HASH
-> >  	help
-> 
-> This would also become clearer if written as:
-> 
-> 	select CRYPTO_AKCIPHER if KEYCTL_PKEY
-> 
-> ... because it makes it obvious that encrypt/decrypt operations are
-> currently only needed by the keyctl API, whereas any in-kernel usage
-> is constrained to sign/verify operations.
+> The fold constants are kept as 16-bit values, as they are shared with
+> the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic,
+> x^128 mod G(x) can't be taken from the 16-byte fold constants, and is
+> kept as a separate final fold constant instead.
 
-It's not backwards.  KEYCTL_PKEY has two different providers:
-ASYMMETRIC_KEY_PKEY and TURRIS_SIGNING_KEY.
+This should say `x^48 * (x^80 mod G(x))`, not `x^128 mod G(x)`.
+`x^128 mod G(x)` is already in `.Lfold_across_16_bytes_consts` (0xa010).
 
-TURRIS_SIGNING_KEY is a separate key type that doesn't use
-ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
-can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+> -	// Load G(x) and floor(x^48 / G(x)).
+> +	// Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48'.
+>  	ld1		{fold_consts.2d}, [fold_consts_ptr]
+>  
+>  	// Use Barrett reduction to compute the final CRC value.
+> -	pmull2		v1.1q, v0.2d, fold_consts.2d	// high 32 bits * floor(x^48 / G(x))
+> -	ushr		v1.2d, v1.2d, #32		// /= x^32
+> -	pmull		v1.1q, v1.1d, fold_consts.1d	// *= G(x)
+> -	ushr		v0.2d, v0.2d, #48
+> -	eor		v0.16b, v0.16b, v1.16b		// + low 16 nonzero bits
+> -	// Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of v0.
+> -
+> -	umov		w0, v0.h[0]
+> +	ext		v1.16b, v0.16b, v0.16b, #8	// high 64-bits to lower lane
+> +	pmull		v1.1q, v1.1d, fold_consts.1d	// *= (floor(x^80 / G(x)) - x^64)
+> +	eor		v1.16b, v0.16b, v1.16b		// + high 64-bits * x^64
+> +	pmull2		v1.1q, v1.2d, fold_consts.2d	// high 64 bits * (G(x) - x^16) * x^48
+> +	eor		v0.16b, v0.16b, v1.16b		// + low 64-bits
+> +	// Final CRC value (x^16 * M(x)) mod G(x) is in upper 16 bits of v0.d[0].
 
-Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
-keyctl() operations or CRYPTO_AKCIPHER.
+Unlike x86 pclmulqdq and arm32 vmull.p64, arm64 has no cross-lane pmull,
+so shuffling v0 with ext puts an extra instruction on the critical path.
 
-Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
-patch does, is the right design here.
+Moving the constant instead (duplicating floor(x^80 / G(x)) - x^64 into
+the high lane off the critical path and using pmull2 directly on v0)
+avoids that.
+
+For example, with .Lbarrett_reduction_consts placed before the final
+fold constant (untested):
+
+        // Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48',
+        // and load 'x^48 * (x^80 mod G(x))' into both lanes of v3.
+        ld1        {fold_consts.2d}, [fold_consts_ptr], #16
+        ld1r        {v3.2d}, [fold_consts_ptr]
+
+        // Fold the high 64 bits into the low 64 bits, while also multiplying by
+        // x^64.  This produces a 128-bit value congruent to x^64 * M(x) and
+        // whose low 48 bits are 0.
+        ext        v0.16b, v2.16b, v7.16b, #8
+        pmull2        v7.1q, v7.2d, v3.2d        // high bits * x^48 * (x^80 mod G(x))
+        dup        v3.2d, fold_consts.d[0]       // floor(x^80 / G(x)) - x^64 in high lane
+        eor        v0.16b, v0.16b, v7.16b        // + low bits * x^64
+
+        // Use Barrett reduction to compute the final CRC value.
+        pmull2        v1.1q, v0.2d, v3.2d        // high 64 bits * (floor(x^80 / G(x)) - x^64)
+        eor        v1.16b, v0.16b, v1.16b        // + high 64 bits * x^64
+        pmull2        v1.1q, v1.2d, fold_consts.2d    // quotient * (G(x) - x^16) * x^48
+        eor        v0.16b, v0.16b, v1.16b        // + low 64 bits
+
+That ordering also gets rid of the unused .quad 0 (optional; on arm32
+.L16x64perm would then need to move to keep its 16-byte alignment).
+
+> +    eor        v1.16b, v0.16b, v1.16b        // + high 64-bits * x^64
+> +    pmull2        v1.1q, v1.2d, fold_consts.2d    // high 64 bits * (G(x) - x^16) * x^48
+
+Nits: "64-bits" => "64 bits", here and in the other comments.  Also,
+"high 64 bits" in this last comment refers to the quotient in v1, not v0
+as in the preceding lines.  Saying "quotient" would be clearer.  Same
+for the arm32 version.
 
 - Eric
