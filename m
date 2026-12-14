@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797220093;
-	b=Ek4PD4d6y2oFBmZTs9r59SIcdNgP+xnkHVf56MgCSAi6ZBLBB8nJEVLNP5gs6dIYxzLJ
-	 ww+kkzuAb8qyw3e7sOWtoHHzvYoUsHWyu74BLaajQMiUHMRr9oForAWPJc6cz+RkkALRS
-	 q8INJFBhxeZKPtudRUcjKkoQeS7SBsHkKXk9yWISygqh911+ZlAaHaHVq8lifDRivZIif
-	 sWK0oG90Dn82HzlMh1W0a3hICJI3I+fI9W6dmEXiqvfFrirlYwH76kBlGBlsWE2IMOE3k
-	 73d56PgGzUPGig1eGJwUiQvlfCNQTLHLpGhUvXyGMtKBCaNVHWCmR2TptcWthTS4T/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797220093;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=;
-	b=MwGDyNl2FDHNdpmxxiTC7PTqsV13kMF4BJWbgluLEBO4R/sw5bpOhorRcaXVxHLsSGH4
-	 ZAMifb3fCLFSIWC2slkPuVIKcGyRhMvGXoXPGhW9qqQX+GyLPE3ys7tRmxSow0izB9O/s
-	 QXxl/gnjvmExJB9uitYQtgzfwIiR8WO290JRqbud5VLU6UkLhxd6BbdqCaOe7rFATmF6X
-	 1ssirFRtyMmT5UDO89hjMzIQqfROHFVNNJR+E6k6zRGksmWP2O/JC+vbs+8optlAxrb8K
-	 d0DzEXVfNvdpPE/LdD3bxZI456M6rrlMa1AZ2RHYCGtpL5wm5Ni6G1zAujcYRvfA2ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7obMvz9;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797224768;
+	b=VlXNyDsRyZMaZfrYFoSysYve3iPgksiTflQDgkJM2lXWSVDTOjLkcGwxSN/KWwbNn1aw
+	 yPpqoUYKWXOmxJzl9s9C9Y1Mt/fBtvfesUPjO1iIPP9ki5ERT6KpxG8hLd4JUH43N7cLF
+	 JpsduMWXYGfZrB5VbupvSNNgQBHaG7K/DT1A2BBVAp6515pTDcr72sQ94DY4KIqOPBOZ5
+	 ZQllqRnuisd6seQko2LR5BMDTcvaK0EZJvxucmqQCjPLlpTM25xJ3LCfBRQ67vjpDkKhC
+	 SKQ82H3dtofu61PryzNdiuWgP+g08KoNTV+Xdx1/p4bB8WuX6K5jRi5hgLomnfvwVEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797224768;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=kr3Tud2w8eB1mYhg+6j3l7VAhHFOkDPrNahbI4f3J+E=;
+	b=IPSOanL5gmqF8inf2tVLjv4wfJQsOUuJ6R/qa4h2q08eZDvyHRRNMv2u0Tm9oj0hOEGx
+	 EhHupkYOYSGx0pi+M+duonIWpK936yX2BZ6dRZBbkKvHuFacg3utP1pXC0XaxiJBEhItK
+	 O+wdWN6FQzjjPPPhycZOJG3mSPLvIzvkPfmitWMtvQ+GEfSmjJVrFc2Tjak8b5y/IAsme
+	 Z04BgWk3ZmlQ8F0BUreeeaJ7BML1M2aHN/Zo7E22rS+ZHUXJzcyR1bnEVjYCBtLogXPG0
+	 q7Ggo/41UqCgdyiX2QRuhJd6ot90r9bquaNjsTdArCHZX9DvQXv6d0SDhkuhfCmsHFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AGK/P6AO";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5747B606A31D
-	for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F2E60A2633;
+	Mon, 14 Dec 2026 05:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G7obMvz9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1479E1F00936;
-	Mon, 14 Dec 2026 03:48:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AGK/P6AO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797224767;
+	b=jYB9TUHQ7RL6JKlF7TmqCBzESlm0CMrUHl7v+TvJIFC5R3Qpp11yC3p718hpoDJb3pNT
+	 j+TPRBipQCipixQAesBN4dbhXZVz84l2qCTDXGWaXH4Go8PqXU/MA8YB/BhfatkFclBv1
+	 gIQZUG3ry5NQN9u1yv5INoiqfazfy8KXjbwIMjY/U3Ma0ppoq+NuZK5lfG48kY0sDTeDu
+	 692EWO2QkGACJJ5D7ly0ils+7YlDUo+Z89kcsO0WT43xU6ob4YR0EkKz1oXm2Q3pm1Xtx
+	 ehingfEsY32Fc+n7SCkTykzWtao2dXSIQ18Qzkh2xa98hhbkLS2xeab/p3dKDtz/0UQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797224767;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=kr3Tud2w8eB1mYhg+6j3l7VAhHFOkDPrNahbI4f3J+E=;
+	b=Wl1Ts44kRO+lTupzBMO6zyjHfsPw/g4T4DSPduCO8+Qo87U2yfVqqCzjd/NriKTdDrm3
+	 txKaCVrAhE37Uo/mc/SUFZiDPLtTe/O5oS/eoJPTYOEgdUKaMETDT1DQ340AsdUryVLFH
+	 DB/ExXNaQyq/FB8zNmbXERY4A9AxZhoJNl7r5S/caAugQaxjBojMG/bV7EUGQTp8aNFly
+	 lGk8308tFKsyu++bxJdHT+3DIhTcRXs/CE/fr2nmuF2XVzXgFoRSO5azkOJYgaV+QuiSh
+	 N4m+ELtbvqLUJT2Kijoe+a1E2kX+ulXw/y/XuuVcdCA8qgmYAzIh01muXTLDwEKJJLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8FDD11F01D7F;
+	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797220093;
-	bh=8EDko4EIuzIroqz6riv2vRtis7b2HcRMYjC4JjukuFY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G7obMvz9Ea1kzsqjoMIsV9yTXwu4cXHLvSTGUgZTyBDmqmA/SOY4lLIZ5FObKmhyN
-	 lybThu0mGGTFn7A0aEJRXkSKw2kRw48VzpV43DbeHzjp4+yOG/XKmPHH9GjvqwXv8Z
-	 V9OuXfIKj/QcZOQ5X6jFz5wnKcSv3Kc+mbXrPmBzeozz6EWwg/Pr4c5jjp9tEznnD2
-	 gMJJ7ZseUci0wxeLvRffJ7gkf/0xQyYwUHEm3O1ue+WAQv5p0GjFJFgOVE77TKWg0F
-	 dOQurHcEHi24428kmLWQmtsjIETI5pBv3hmvwIM5xJAy7VJok8lkCY+Z3kGVC6H1uB
-	 rmFi1sFcJ6o+Q==
-Date: Sun, 13 Dec 2026 19:48:11 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Shreesh Adiga <16567adigashreesh@gmail.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v2] lib/crc: Improve Barrett reduction for arm and arm64
- CRC-T10DIF
-Message-ID: <20261214034811.GB2112@sol>
-References: <20261213053924.408770-1-16567adigashreesh@gmail.com>
+	s=k20260515; t=1797224767;
+	bh=kr3Tud2w8eB1mYhg+6j3l7VAhHFOkDPrNahbI4f3J+E=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=AGK/P6AO3poWRcPhp4w8psjHG+eAgvjNx4+VkXLB8CStR+QH3TXU0nH4eaCYq9Z6e
+	 Nokwqe7wwOKUQvpd5aH1trmH5eRUHCZdFJpX1+z47ye0Y59qwjAGIIDEzUlmtSh0bN
+	 1eEeRVZazthNxTLuePGRXPXKaPee4o7IH7QLtRgaw5azkqoKf4h9NsHt1X5BP9sIZQ
+	 QP37uTlvjf9kglizu5kwVwKXheGZeak9Vi+1kUmyRpKDXx1F/0f8o+m1/IISJdn0yY
+	 0vL6KBjCxv6nDkk81eh9KLb4B07JwWGN0/gBzkYcW9srN7s6SWdHSvRMgLRWrze6U6
+	 0qtc19YjhKLTg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 18ADC53945;
+	Mon, 14 Dec 2026 05:06:05 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v4 0/3] hwrng: Add Cortina Systems CS7542 TRNG support
+Date: Mon, 14 Dec 2026 08:06:03 +0300
+Message-Id: <20261214-b4-cs7542-trng-v4-0-c713bc231b9d@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -57,82 +83,79 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261213053924.408770-1-16567adigashreesh@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNQQ6CMBQE0KuYrq3p/61IXXkP44KWD9QImBYJx
+ nB3C5pINC4nmTfzYIG8o8D2qwfz1Lvg2iYGtV4xW2VNSdzlMTMUmACg5EZxG3ZbhbzzTckhA6M
+ LsLnUyCK6eircMA8eT68cbuZMtptWpkblQtf6+/zYw9T7O94DF1xjrovCEm0lHMo6c5eNbWs2j
+ fe45OqHY+QCNGq5M0oZ+ubyw1Ho2Q7D28po42WapkQJ5WJpx3F8Ah08v6M5AQAA
+X-Change-ID: 20261123-b4-cs7542-trng-1a1b9f1cd392
+To: Olivia Mackall <olivia@selenic.com>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-crypto@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797224764; l=2112;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=hJwmsYJO1JKIFRJMjOECQZ+ryKBDFKAaX5qo+ne03kk=;
+ b=TxFr9+gfa077HOo1GtDB3k8VdMZM8lhwN/C92F9pbMSopEdmh+UKxXU/WMAhzL9n45w4JrZu/
+ BVJRBRPQGILDSZRrTdR80NjTftcVzcNn7hlbYpL+0XK7Su6YI7Vx7Qe
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-On Sun, Dec 13, 2026 at 11:09:23AM +0530, Shreesh Adiga wrote:
-> Use 64-bit polynomial structure to implement the Barrett reduction
-> sequence with 3 PMULL rather than 4. This is based on x86's
-> implementation and is described in the Intel Whitepaper for 64-bit CRC
-> reduction.
-> 
-> The fold constants are kept as 16-bit values, as they are shared with
-> the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic,
-> x^128 mod G(x) can't be taken from the 16-byte fold constants, and is
-> kept as a separate final fold constant instead.
+This series adds the binding and driver for the hardware random
+number generator on the Cortina CS7542 A1. The series applies independently
+of the CS75xx platform and clock patches. The board DT must provide
+a phandle to the global syscon for the driver to probe.
 
-This should say `x^48 * (x^80 mod G(x))`, not `x^128 mod G(x)`.
-`x^128 mod G(x)` is already in `.Lfold_across_16_bytes_consts` (0xa010).
+Changes since v3
+- Finish any outstanding GEN_NEW before requesting a reseed.
+- Keep an unfinished reseed pending for the next operation.
+- Sleep between polls on blocking reads. For nonblocking reads,
+  check the status once and retain the request if it is still busy.
+- Move the MAINTAINERS entry under Cortina Systems to avoid a
+  conflict with the new ARM platform entry.
+- Add module authorship and rebase on v7.4-rc7.
 
-> -	// Load G(x) and floor(x^48 / G(x)).
-> +	// Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48'.
->  	ld1		{fold_consts.2d}, [fold_consts_ptr]
->  
->  	// Use Barrett reduction to compute the final CRC value.
-> -	pmull2		v1.1q, v0.2d, fold_consts.2d	// high 32 bits * floor(x^48 / G(x))
-> -	ushr		v1.2d, v1.2d, #32		// /= x^32
-> -	pmull		v1.1q, v1.1d, fold_consts.1d	// *= G(x)
-> -	ushr		v0.2d, v0.2d, #48
-> -	eor		v0.16b, v0.16b, v1.16b		// + low 16 nonzero bits
-> -	// Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of v0.
-> -
-> -	umov		w0, v0.h[0]
-> +	ext		v1.16b, v0.16b, v0.16b, #8	// high 64-bits to lower lane
-> +	pmull		v1.1q, v1.1d, fold_consts.1d	// *= (floor(x^80 / G(x)) - x^64)
-> +	eor		v1.16b, v0.16b, v1.16b		// + high 64-bits * x^64
-> +	pmull2		v1.1q, v1.2d, fold_consts.2d	// high 64 bits * (G(x) - x^16) * x^48
-> +	eor		v0.16b, v0.16b, v1.16b		// + low 64-bits
-> +	// Final CRC value (x^16 * M(x)) mod G(x) is in upper 16 bits of v0.d[0].
+I built the ARM driver on v7.4-rc7. On an earlier build I tested 64
+transitions from a busy GEN_NEW request through initialization to
+subsequent reads on the Almond+. I also read from /dev/hwrng.
+The reseed timeout was tested with a register model.
 
-Unlike x86 pclmulqdq and arm32 vmull.p64, arm64 has no cross-lane pmull,
-so shuffling v0 with ext puts an extra instruction on the critical path.
+I tested this driver in a v7.4-rc6 RAM boot on the Almond+ with the
+local board DT. In 64 iterations, a nonblocking read of /dev/hwrng
+returned EAGAIN and the following blocking read returned all 64
+requested bytes. This exercise covered the userspace read path.
 
-Moving the constant instead (duplicating floor(x^80 / G(x)) - x^64 into
-the high lane off the critical path and using pmull2 directly on v0)
-avoids that.
+OpenAI Codex assisted with the changes and tests.
 
-For example, with .Lbarrett_reduction_consts placed before the final
-fold constant (untested):
+Previous revision: https://lore.kernel.org/all/20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com/
 
-        // Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48',
-        // and load 'x^48 * (x^80 mod G(x))' into both lanes of v3.
-        ld1        {fold_consts.2d}, [fold_consts_ptr], #16
-        ld1r        {v3.2d}, [fold_consts_ptr]
+---
+Fil Dunsky (3):
+      dt-bindings: rng: Add Cortina Systems CS7542 TRNG
+      hwrng: Add Cortina Systems CS7542 TRNG driver
+      MAINTAINERS: Add Cortina Systems CS7542 TRNG support
 
-        // Fold the high 64 bits into the low 64 bits, while also multiplying by
-        // x^64.  This produces a 128-bit value congruent to x^64 * M(x) and
-        // whose low 48 bits are 0.
-        ext        v0.16b, v2.16b, v7.16b, #8
-        pmull2        v7.1q, v7.2d, v3.2d        // high bits * x^48 * (x^80 mod G(x))
-        dup        v3.2d, fold_consts.d[0]       // floor(x^80 / G(x)) - x^64 in high lane
-        eor        v0.16b, v0.16b, v7.16b        // + low bits * x^64
+ .../bindings/rng/cortina,cs7542-trng.yaml          |  43 +++++
+ MAINTAINERS                                        |   7 +
+ drivers/char/hw_random/Kconfig                     |  11 ++
+ drivers/char/hw_random/Makefile                    |   1 +
+ drivers/char/hw_random/cs75xx-trng.c               | 200 +++++++++++++++++++++
+ 5 files changed, 262 insertions(+)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261123-b4-cs7542-trng-1a1b9f1cd392
 
-        // Use Barrett reduction to compute the final CRC value.
-        pmull2        v1.1q, v0.2d, v3.2d        // high 64 bits * (floor(x^80 / G(x)) - x^64)
-        eor        v1.16b, v0.16b, v1.16b        // + high 64 bits * x^64
-        pmull2        v1.1q, v1.2d, fold_consts.2d    // quotient * (G(x) - x^16) * x^48
-        eor        v0.16b, v0.16b, v1.16b        // + low 64 bits
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
-That ordering also gets rid of the unused .quad 0 (optional; on arm32
-.L16x64perm would then need to move to keep its 16-byte alignment).
 
-> +    eor        v1.16b, v0.16b, v1.16b        // + high 64-bits * x^64
-> +    pmull2        v1.1q, v1.2d, fold_consts.2d    // high 64 bits * (G(x) - x^16) * x^48
-
-Nits: "64-bits" => "64 bits", here and in the other comments.  Also,
-"high 64 bits" in this last comment refers to the quotient in v1, not v0
-as in the preceding lines.  Saying "quotient" would be clearer.  Same
-for the arm32 version.
-
-- Eric
