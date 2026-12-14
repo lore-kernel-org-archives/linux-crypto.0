@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242157;
-	b=HuwyHvqnwcM92MEvd6/fIddJXwcFvVaKOKMs2fwVcdXEPxyXoX0h6D5nMe1yD59HRVYm
-	 C2DjQidPNCZt2ZKFjkQcAd7eQvpie4Gljz74McPXbOpkUDX/Lzzbt2Xo1r2mQ0363vh3f
-	 qL+uKoJd1tuBM3mx1kzOiTlXUd6ckV7MRJeONRHDGHl3RPWvqm9NuSDa+zIw1hywCvMhI
-	 4ERUt2cF2juN1fja1NsNvnyaSzm3PjsOnBwkkD9g7z6dn9Gn4XdXi1AGSv+zbkAkj5umg
-	 yUdnQG/Gzu3+xWGViuaqLGBwKWGvpRFIQZ4RgJ08fPTWLahSP5dY2zQ0zysbzTB8l6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242157;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dL6N6ksOlHQNhtR3EMe8NXBQDu9YYpsB397qa+CZYcU=;
-	b=tx8nhtyGELVJvnJYyIOSWReEU2grZZsle/1VNppG2tbf18D8XoaM4obEhRNCLi0SxMjQ
-	 hNqn+4elexzSsj7CKEwnHm3yzmb9QCukA/dIAzoaQ55RBRTJ9SeMHlwwfngDT3OTuZEuF
-	 iUX3KMgmUmURzSv0N8HSiY9QIVHn4/PILidhGuJfaLihalA76qTYXc8tS1q9WkEydDOmH
-	 6ywMutyFOTNMWkfOZduxxQs5nh2C6rWvbtcjk6sumKWd2oFjVzYXbeaVNgh8WppSwV7z1
-	 +waWDSHphZU8YWcn5UdyRc8qYRa1UB3JFFWoOt739LGsx4jjnIE/apu702BFSqIzwfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797246502;
+	b=d1fjwqscyea44eu1A/4P+V9AauiUm4tBaF4CM20C1h4IH8iLeExJvJo/IlntWeQpesE9
+	 7TRxJbaZ1GMcnDlpCB+P2fgL73TpD6naEDyzBSJDjnfjmA4P/IQxsz/LUWs014fbGDMjN
+	 8tX7PS4uLfCHpPgM7NhMMg7vQG7F6DdPWsiS9WNGd3Z3bhmbFpxmcgj99+eBrPqoC5DuL
+	 kf2rrZCsk9R1sEdXh7Ngb9uY/F2veiOnIhfuX1R6z8zr/sGlxerFI1qzCCmuop6fERUkP
+	 cnzIgVGfUwwwHgKuj/KzJQFRx6qSjbU+6w90bSFBOdmMGuL9Wb7BNeh1wJl0nCGPhdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246502;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=WaWQeJv8yggo6eQU13Ic8Aov2h1CbNDTvVZcI83igws=;
+	b=JQFUqkH8QOQ3BH6jpIIVUGIAhvT+3oix209ze8SNJbd15JiITybabsAgXrNKhXBMKRlz
+	 MRosA8Bw4iczkgqB1PUaY6jc0JV3iOd04knW6rwvzSL2MBMm6rYxg0Oma4l2nuZ10xwvn
+	 NmpwolgavG2ksfRG2S0KXim2ZyyYk1nWcstNp4VXMuZKgpqKiG1kRJvFAEGdRlNrcA6i7
+	 CTAvqxCATlCGGL7ixmLKMw6IpC2zidQw4DvLaTMNVDoME/0GvLD8TqAdQW3X/WcEG3k0D
+	 lY1FcmWLKxxoaPchEnIfDagG29iXhpJufthS/WGVapNZFldro+ir8aiv0FQoEAxi1iQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=S9liVeem;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.53
+Received: from sender-of-o53.zoho.in (sender-of-o53.zoho.in [103.117.158.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A24606A327;
-	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A24606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id 8C0396C7;
-	Mon, 14 Dec 2026 10:55:47 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 84DB96018CF1; Mon, 14 Dec 2026 10:55:47 +0100 (CET)
-Date: Mon, 14 Dec 2026 10:55:47 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
- CONFIG_ASYMMETRIC_KEY_PKEY
-Message-ID: <ax-9I9cPMVvCongk@wunner.de>
-References: <20261212232652.4115402-1-jarkko@kernel.org>
- <ax5wT1ZmN5pjNR4C@wunner.de>
- <20261214032500.GA2112@sol>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8778D606A31D;
+	Mon, 14 Dec 2026 11:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8778D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=S9liVeem
+ARC-Seal: i=1; a=rsa-sha256; t=1797246395; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=E7zGIM2z/2mDvbUkjDwHqwtW3Ae2PYdw7unBXJ2SEqppTaHvDqlf1v3CsuGejE5MG4EiPDmBrxzNBXIK5RtB6kqLTXDTKXaABMZ9FQn4lL/fGlls64OGrlS3o7q7R/X9OyKvA3C6EQB0R+x7n0letyW/stn0lIi3Zp9qmn80KkE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797246395; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=WaWQeJv8yggo6eQU13Ic8Aov2h1CbNDTvVZcI83igws=; 
+	b=IvVVem2mieRYHLUmNX9G2Rkagy11pyuikIOvqTs1K0OISsj52yCPiHKz+8j6WKS3PNVedRp/ILKJXdhHh0d0C0ehknc48lHrm4kdhXoewfdkNBMzFPvYusWcCjNFYN0TJCiSsA/UqO+btgb3pznTbSHZBwW0euBJqkZ93E2MVSk=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=S9liVeemEndoKQvGIWTJADrHRGMVv07OroUL/3Vjd9xTQUHnkzyw+6UrWd25Q3YbPyNHLGZlqvUJ3+0StvXDam3/kqBU2LY30FEytnB7LaMoZe2RBG3/rsYvFRyfOB6GIDlQcvk7xKEfFBHJY2Kf+H9M7ZF7iWfbrbU7lcMSk8o=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=WaWQeJv8yggo6eQU13Ic8Aov2h1CbNDTvVZcI83igws=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797246392582263.000509238243;
+	Mon, 14 Dec 2026 16:36:32 +0530 (IST)
+From: Aditya Choudhury <mail@inferno0230.in>
+Date: Mon, 14 Dec 2026 11:06:20 +0000
+Subject: [PATCH v2 02/22] soc: qcom: pd-mapper: Add support for Camano
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -66,29 +59,65 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214032500.GA2112@sol>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-sm7550-soc-id-v1-v2-2-05cf157bf454@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, Aditya Choudhury <mail@inferno0230.in>
+X-Mailer: b4 0.15.2
+X-ZohoMailClient: External
 
-On Sun, Dec 13, 2026 at 07:25:00PM -0800, Eric Biggers wrote:
-> TURRIS_SIGNING_KEY is a separate key type that doesn't use
-> ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
-> can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
-> 
-> Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
-> keyctl() operations or CRYPTO_AKCIPHER.
-> 
-> Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
-> patch does, is the right design here.
+Add support for the Qualcomm Camano SoC to the protection domain mapper.
 
-Understood, thanks for the explanation.
+It has the same exact protection domain configuration as SM8550 SoC,
+so reuse that.
 
-Aside from splitting out the cleanups, this is
-Reviewed-by: Lukas Wunner <lukas@wunner.de>
+Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+---
+ drivers/soc/qcom/qcom_pd_mapper.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-The patch may cause breakage for iwd users who don't know that they need
-to enable an extra Kconfig item now.  I'm not sure if that's okay.
+diff --git a/drivers/soc/qcom/qcom_pd_mapper.c b/drivers/soc/qcom/qcom_pd_mapper.c
+index 9e2e7c8cf943..b8027c92ddc1 100644
+--- a/drivers/soc/qcom/qcom_pd_mapper.c
++++ b/drivers/soc/qcom/qcom_pd_mapper.c
+@@ -650,6 +650,7 @@ static const struct of_device_id qcom_pdm_domains[] __maybe_unused = {
+ 	{ .compatible = "qcom,apq8084", .data = NULL, },
+ 	{ .compatible = "qcom,eliza", .data = sm8550_domains, },
+ 	{ .compatible = "qcom,apq8096", .data = msm8996_domains, },
++	{ .compatible = "qcom,camano", .data = sm8550_domains, },
+ 	{ .compatible = "qcom,glymur", .data = glymur_domains, },
+ 	{ .compatible = "qcom,hawi", .data = kaanapali_domains, },
+ 	{ .compatible = "qcom,kaanapali", .data = kaanapali_domains, },
 
-Thanks,
+-- 
+2.56.1
 
-Lukas
