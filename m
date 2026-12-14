@@ -1,54 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211459;
-	b=NTHQzmtGr67sFxvF3ulcfGNxMPKYtTViKgOLMsPbv7Ur4IMJWGqVyGC9mvgXFZhSPn/P
-	 MRMfcG09gx4W+smhaSRlLQkdQSjD7gxA9J51PIIZURZwCqrX6cAboye2SX40y7lr5b9Iy
-	 1imQ6D7NkQ2YXGw9RLaV3LmeNj3AhA7y/xDEhRhmil/ozxTk+/M79xet26c5quB1Jiux3
-	 pT9NwnXTG+IcmSLRFETqWUEElHXDxVyqzaWEcW8zkxmXVfxQ3kti4sHhB9TBs3zAORuAq
-	 LVTi9+Cv0CUtelupAr1mDtKLfc3xiDwtAkIyF8JONknKkq6gkzT/Jkup9jJlQTtL0iA==
+	t=1797218703;
+	b=YSjC388WWBMo2dSle0G9eBBNfbPcLsu1U0k9AqXgAl1dOuozmzCrDi44PB0GZC1DVQUm
+	 VP4YbEgvntGH/rIYZeP+gmrDr0+QkvkTA+ge6HDYDXgmmdxzKj8UlJMNDncEqVTEGy1th
+	 TKhgIo0ikOSrlYKZ2byiabZKzkKbTNTmboxElU0xBTtEqgJaEGERQMB+Jsx/yqyStWVxe
+	 MHP4jWVsgjiW3tPb80PBeskOD9dcNldJN8HUUDyP5/jCi8JcWVvHBcVMLjKpYl6nH7RzP
+	 HXBkvVW8dNbkuJWGFSULSjU/Bjs+G3TzDX5paUYQ+93pQxuJyOJ15GIDJRmwD/RtfOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211459;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=2rKWIJ+xD/a+9/GzsJCxl02Q5rxAD5rFlwZZ23YDmOg=;
-	b=kX8U38jOulFog3vqOEDKxks4qFxZgXCHiJ/b0ty1esW4/ia3W6sK8N1iCbx1Naf/2C+I
-	 MQBG5PErVpLok63XLNItnzIMlmEpkTBmk24erpVGII7w0E0AoDKgm9eJsreQlB3QqGAoO
-	 OVZnHu/fqRAt6OF86hMNW6/gGGRBGWk2YsRvwKBJFPII/Dw1sM8IbkEFpsE79cDyNpzuU
-	 31U6YYz1N+EK/RASAgkS4DkATwnrvGOniau+YV2AehTyG6q5fYDvdl0ReQwkVUMJXqg6K
-	 MQbBjLwr1cwsJP98q6zRScGlMPoAXJzfUBX7pokYijzZxln+YoqBFLIucSRMUUBsxfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797218703;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nb6cJ4F6DDhcuY5o1TjaUQVingh51ey3OK1rHoqGmJc=;
+	b=vt54ZLjTv81p7OG7iowzs+tJJaDJSYS26ia21KfFTEm0E5/ycBVXY7LWSFFGGxGsI0IQ
+	 UVoZycN+bMEn+BFSxFDEU96wLVhoLF1h/yoOoodTLPSWx5MEWi6EDlGf7EqK5zigwm+EW
+	 zOqQr8HFMpdeeMK3a6l+lRcnRqQoNayPrhojjkEbgL7vCcWDem/BzLuwyFKuSDRnYrWrK
+	 Z4DRdHyLdtUCEgAV5hr2ehQzMatoXlCioCaiCgKpALIRsmgOFybyFdK1WhZTOvT4YdIhV
+	 xt5uH0ANsqR4xVZuLFAJYui25oAqg9hndgwE+qvMCv88GOSQA32Xk0ADyBPrV2A8xvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpN6tSrA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKKjRCQU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1874606A31D
-	for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 01:24:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B093606A31D;
+	Mon, 14 Dec 2026 03:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpN6tSrA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3D01F01568
-	for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 01:24:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TKKjRCQU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F0091F01563;
+	Mon, 14 Dec 2026 03:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797211459;
-	bh=2rKWIJ+xD/a+9/GzsJCxl02Q5rxAD5rFlwZZ23YDmOg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mpN6tSrAkK9jrIrtI0rkdzHSK6DpiEuO9Dt8qqbN0EYuveziWy268r3lk1rQ05+m0
-	 GGpJxZpL+PUrBspGgwgxwjVzQvDMnME8AC/qpFso9OERApbAF4+zxX0F12bR4h8yyF
-	 dNPGtB9kgmwe9gmxm49aukxFE5YZMZFCKyBFf7jBUqwf/ytppuMIxxqYI33YdLciF2
-	 2oCaBdWNza9oxhx9wk8nb7AP/NUNDUUMuMyEMwcvdK6LzG6QCj4QlrbXl749o5nGuo
-	 oUmsjk/+K443WRpM7bMHRFkzOYO9XA+EXAIRfsqbckhdIidE9uaoAzLRdHjo+jbqUY
-	 kEwq4NyligN1A==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a4128725so2136668e87.3
-        for <linux-crypto@vger.kernel.org>; Sun, 13 Dec 2026 17:24:19 -0800 (PST)
-X-Gm-Message-State: AB4q+uH34/BCXC6KUIZrNd322bWUAkrnqC2L/B7Z7OdeVVcrJZ+L4Jt/
-	0uuUxD5i2jJhr8MSIRHWNB0jXcfNW4pvK7p33hf22itecjBl96Ij3e77ZqvszV4gql/1RfQtsMM
-	u+lMl1BWfrIAydXodOB2vumIxS75jlgI=
-X-Received: by 2002:a05:6512:401b:b0:5c3:9601:55fd with SMTP id
- 2adb3069b0e04-5c515f63171mr1123947e87.41.1797211458248; Sun, 13 Dec 2026
- 17:24:18 -0800 (PST)
+	s=k20260515; t=1797218702;
+	bh=nb6cJ4F6DDhcuY5o1TjaUQVingh51ey3OK1rHoqGmJc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TKKjRCQU7nc80GRcmPzahM5++tLL1mnoy1GIAf3wDS6ekPMT8Bseh7az8dakjWBVP
+	 /q4wdgiqB0hzWAv2i7Ygycfjfh1xLmn7Y8xzuxLeKxJzGPc6RuffaVpolhInowMmbj
+	 gtoIo5CrDx7/7CTqhVlD6qfvqV+hX319rhviycV341+Yva33rZU1UcSSu7kv4oSDsx
+	 /QjAndmlCtF1I7Cvs7bL1P2GyH2kKs/GasQORBMTNArTGXvRx4Ts7fkeFcoKd5mrP0
+	 cRs5n+Nx3c9cG7kgKO/hrHj/R0dBDmUbuugvZ4KZJ04rdBeoGJEPnxU2epe8d6e1pA
+	 pFAwmS+8Wscmw==
+Date: Sun, 13 Dec 2026 19:25:00 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Jarkko Sakkinen <jarkko@kernel.org>, keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <20261214032500.GA2112@sol>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+ <ax5wT1ZmN5pjNR4C@wunner.de>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -58,71 +66,68 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAOuZWzyunL4L8zO0vd+ELBshg9fSEWx5ke6AAwWmc9JhzqZz4w@mail.gmail.com>
- <20261213015553.GD114276@quark>
-In-Reply-To: <20261213015553.GD114276@quark>
-From: Xiubo Li <xiubli@kernel.org>
-Date: Mon, 14 Dec 2026 02:24:06 +0100
-X-Gmail-Original-Message-ID: <CAOuZWzzeOJQCy_DGf+M9Rpw2bAKrOmSax5vYVuRWuymdwXYzag@mail.gmail.com>
-X-Gm-Features: Aa3M54q0H0ki5pScQLYR8IC2sm2vtXb7Ak7k0f9dM1vKArqDn7I2-YhVXS6pRDw
-Message-ID: <CAOuZWzzeOJQCy_DGf+M9Rpw2bAKrOmSax5vYVuRWuymdwXYzag@mail.gmail.com>
-Subject: Re: [PATCH 0/5] ML-KEM and X-Wing support
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ceph-devel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, 
-	"Jason A . Donenfeld" <Jason@zx2c4.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Ryan Appel <ryan.appel.333@gmail.com>, Chris Leech <cleech@redhat.com>, 
-	Ilya Dryomov <idryomov@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax5wT1ZmN5pjNR4C@wunner.de>
 
-Hi Eric,
+On Sun, Dec 13, 2026 at 11:15:43AM +0100, Lukas Wunner wrote:
+> On Sun, Dec 13, 2026 at 01:26:52AM +0200, Jarkko Sakkinen wrote:
+> > +++ b/crypto/asymmetric_keys/Kconfig
+> > @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
+> > 
+> >  if ASYMMETRIC_KEY_TYPE
+> > 
+> > +config ASYMMETRIC_KEY_PKEY
+> > +	bool "Asymmetric key operations via keyctl()"
+> > +	select KEYCTL_PKEY
+> > +	help
+> > +	  Allow unprivileged processes to query asymmetric keys and use them
+> > +	  to encrypt, decrypt, sign and verify data through keyctl().
+> > +
+> > +	  Private-key operations are supported only with RSA and are not
+> > +	  hardened against timing attacks. This interface is not suitable
+> > +	  for security-critical use.
+> > +
+> > +	  Say Y if you use the iwd wireless daemon. In-kernel signature
+> > +	  verification, such as module and kexec signature verification,
+> > +	  does not require this option.
+> > +
+> > +	  If unsure, say N.
+> > +
+> 
+> This feels backwards.  I suggest exposing KEYCTL_PKEY in the menu so that
+> users can select that if they have a need for the keyctl API.  Then have
+> KEYCTL_PKEY select or depend on ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+> 
+> >  Config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+> >  	tristate "Asymmetric public-key crypto algorithm subtype"
+> >  	select MPILIB
+> >  	select CRYPTO_HASH_INFO
+> > -	select CRYPTO_AKCIPHER
+> > +	select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
+> >  	select CRYPTO_SIG
+> >  	select CRYPTO_HASH
+> >  	help
+> 
+> This would also become clearer if written as:
+> 
+> 	select CRYPTO_AKCIPHER if KEYCTL_PKEY
+> 
+> ... because it makes it obvious that encrypt/decrypt operations are
+> currently only needed by the keyctl API, whereas any in-kernel usage
+> is constrained to sign/verify operations.
 
-On Sun, Dec 13, 2026 at 2:55 AM Eric Biggers wrote:
-> So, the only one of the 5 that actually makes sense is
-> SecP384r1MLKEM1024.  I would strongly suggest just supporting that.
+It's not backwards.  KEYCTL_PKEY has two different providers:
+ASYMMETRIC_KEY_PKEY and TURRIS_SIGNING_KEY.
 
-Done for the kernel: libceph now implements SecP384r1MLKEM1024 only,
-and it is the default on the Ceph daemons, so a kernel client always
-finds it there.  The group id stays on the wire, so another hybrid can
-be added later without a protocol change.
+TURRIS_SIGNING_KEY is a separate key type that doesn't use
+ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
+can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
 
-To check the design before the library API exists, I built it on top
-of the first three patches of your series, with P-384 from
-crypto_kpp ("ecdh-nist-p384").  That prototype is for testing only and
-will not be posted.  Against OpenSSL 3.5 daemons, on a KASAN + lockdep
-kernel, it passed the interop tests, a downgrade and malformed share
-MITM test, xfstests quick, socket failure injection soaks and a
-mount/unmount leak check, with no regressions against crc mode.  The
-only KASAN report, under fsstress, was in the netfs read path and is
-unrelated to this change.
+Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
+keyctl() operations or CRYPTO_AKCIPHER.
 
-The Ceph daemons still keep two opt-in, userspace-only groups, because
-Ceph reviewers asked for them: ML-KEM-1024 alone for CNSA 2.0 and
-SecP256r1MLKEM768 for FIPS deployments that want the TLS group of that
-name.  Neither is on by default, the kernel does not offer either, and
-I have passed your points about both on to the Ceph review, so they
-may well go before the series is merged.
+Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
+patch does, is the right design here.
 
-> I hope we can skip the
-> temporary step of a public ML-KEM API + crypto_kpp as a workaround.
-
-Fine with us.  We will keep the libceph patches out of tree and rebase
-them onto the lib/crypto P-384 hybrid API when it lands.
-
-One note for that API: Ceph does not use the TLS concatenated secret
-directly, it feeds the two shared secrets into its own KDF.  Either
-form works for us, as long as the public key and ciphertext encoding
-follows draft-ietf-tls-ecdhe-mlkem (the ECDH share first, then the
-ML-KEM part), which is what the daemons get from OpenSSL 3.5.
-
-> (Also, if the memory allocations turn
-> out to be a problem, we could add support for preallocation.)
-
-Not needed for us; the allocations are fine under memalloc_noio_save().
-
-When the P-384 and hybrid patches are posted, I am happy to test them
-with the Ceph kernel client against the OpenSSL 3.5 daemons, the same
-way as this series.
-
-Thanks,
-Xiubo
+- Eric
