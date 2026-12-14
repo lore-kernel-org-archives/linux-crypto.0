@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.23
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797267926;
-	b=H+Abypy0YCrUMwR7Daiano2aUMH0qW8IP23mBXOAs4JactEL495koV5YnkwU9hFShDsv
-	 zKkwkRc9Ub2MrlTsEsBj/fwXSppu229s8Af16RwlaXjjbOJlJESe0JWuYbszWM2jWCgDZ
-	 D0Le9b+F+K4L39kvP4injsbE8YS6JmiRe1oWxuYbhhXWcsAKEycsv2L9xAljqvpAh7oZ6
-	 XUb+SgXTCXhdrjF2aU1cdK63IEGnKwQrdV5z+Qus+G10ZgG+/wPTAMnrk/sqB4zVVwyv5
-	 sH7IlH/2ZbmKKFrzmLS/Wd1Bw94tR7KApH8KSlPNrMsrIi4YALQAbdUNLRsCp9M6G0w==
+	t=1797268591;
+	b=47ykPGr+Ix6KhqP88S0Gku0+YtNwxG4FZw5dsxJAFsXY1YInMQnRnHD2Es7F/V65i57x
+	 EJaOWYkSEWNPtyVD4SbMWzRGzNYQ4+6fGMO5HHGJrsd5ZNnFkXQTh8VeFIfYp4yvtfup6
+	 qg6p0S3CWCeGLuU7H2W+z9vJVQ637A0/8xEdQ+Rtgjz48HbtRHwvBERLODV7XXFhSfVer
+	 SE3UUrofzF81MPiyVATKvvsZ5MY3iRpeDNLnUqpI7bK8g3rRmCsezlh4Rj5QTNzLT1klm
+	 1tFp9wI7QPNdsUisVb+D/31rtmGXD6jx8NdTDXGWv7HF0JHyVZo6OR3ySr+lcchTiPQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aXLrV2k2HyJC18YgUyumfagSIL0AyGN8/K1TKJNjX5Q=;
-	b=M/Y5qHk86uzCBgEaxYSqSNagrSUKhcrxCmRGsR+i1HjZW4Ka15McyQTUUPcFI+z7GpKl
-	 ATyZGbpT8azH/Lf+KhZWTNghrod9ZXyeKw0dLrvMc9SH6hMGhkERKub67ggcgofNsKChW
-	 BxZaIFP6h4UMPeIdc0FZ1DxWyhTt40p9laGl9UgWzzbgXErUGqGKx+GCp/cYCrEApFicY
-	 4o2LvkkSid2vsp8EWkRiM6wA9PZAJdj3RzorkM2A6Vb0ynWGhgwyru/Tmz4PjRNGNgMWD
-	 bDFoO8dkUjLCvAvF0wv/qMgMjVf7PnOPNpF4429pDdnFXpQ7Avav+ADUUjvDcFJBWRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797268591;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ns96MrCYT6efeBB5E03kP9CMMjKuDM+dCEjoBRXs5Vw=;
+	b=Yaz+Dd71hXt3UICEaEJaabv25cHvuD/yMb8MQheyUE1jGBfyC3WAeogcFrYyejIFaRAE
+	 LM071mBmA+jBb43j1ZN0YqsgX60SksaTqvczMOv7vmYjvc6YbwjHVGVWSce6SoAxDTNaE
+	 RP3Dp9Yh7psKsD5fPRyV9IUB8YlDiwML4F1QUsAFH59gqho8rY3piZaZP81Mgy/n1dVck
+	 xHZJ9lxGYn2alXoSTESJ15Va20fQ9iWIJz1EHbGFK4sDsubkUKsSVNvP6eFDhBnDBpIYZ
+	 o4bFrYUoosEugBfw0z1k/gKihcsWr+TdWOyQ0Agj8G9b0kBRbTb5nEEfH70+QnyKPJg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+V+dFSN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=M6ihMv54;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.23
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011023.outbound.protection.outlook.com [52.101.65.23])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96D09606A31D
-	for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 17:05:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96D09606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FA4606A31D;
+	Mon, 14 Dec 2026 17:16:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90FA4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C+V+dFSN
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4815751a12.2
-        for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 09:05:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797267924; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PeaNT6ZMFZDlhpkFfSAey2ngtWxnx2i7wvwX4xXtfOOG5rXyHorhmryzjY8TXs7+4X
-         FNYiJFyIOpC3OYTNZUhZxkE6DeN+kFWSpexxcQYvWDkn3E7EYwxMKfibjzpJjvKAPzdA
-         cc4KApsb5n13g6NrSqP/auchbzD4AGvIm6WWM1vpjIXxdna3R8Qs3Kc67OU9Nyq8IHiW
-         lvIsvqTiwGag6SL4VkiQnylsLdD0HluW19+8EDE+sxv+11tiv9HAucgoDUPG2IPlD3bY
-         TYgJdTMM5r41aGKsF5NO0PROBa3uh4sG0sCl0u6XIKZFVtWkinqi6YImqXCzyOxe/Cr4
-         Wtxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aXLrV2k2HyJC18YgUyumfagSIL0AyGN8/K1TKJNjX5Q=;
-        fh=iGkWipeX5buG1XOVrTwJHqT0irpcJAtunb5M5ZJ95No=;
-        b=X+dMa90Wca71FStOvJpSbS8bWmc9SbCBYGOeG2iNW2l5RVbPiTwMKWDW1nR+qBzFBi
-         EkAz8bL/l6rIo9/L737QTB8Yg8uXhrGJWPa8qd/a3qkBSPPvca+3F3cPCqhCLDoeJUEs
-         gnsf4KavasGSSNkhhIQj9FCslAOvcEnd0mpAlSxZ8dhBo6pW0sq/k1jbTAEEo8658GHF
-         p48Iwpo1jCbo+tBsOOdvD5ZPuv0IanPsAW5Q3VuPwjXknqU9SGM7gF2sIhf8HaoJTWeN
-         ddOomjooUlQ6jmQmu0vjX4IVC/613vPPjfnK4fG1lYknPtup+KVVto9nWzf2sxDLX38U
-         /f0g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797267924; x=1797872724; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aXLrV2k2HyJC18YgUyumfagSIL0AyGN8/K1TKJNjX5Q=;
-        b=C+V+dFSNLYjJnsQrGfnJhOkdIV3RdMOWt+NxJ+yE0pyodd8yaeDxA1C18mFf2oolas
-         pUKdsnZy7sZumI2uO8IGub0DKCOS2MQhCW5B4W4igA4X+aXgwar/VCw+WG6lAZnbXZw0
-         +5r0x9T3PBcedMRrPM99wKGIiIzs5CCgqD7Xk8vhqCL+IEedUbmspiXw/8tELn594Co9
-         R9AbEUKWA+Yw+LMdfvkXyOr1ELy2gh5peVNtFpd4A9OQqm72lFtNWDzdKuHq45WCZA8h
-         72UQm7XaD20TBYRTiOGMx4q0bW4nainSuNGBKhlvvurx1/J6N5FlEd1dgFdmZbinIKuJ
-         BKIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797267924; x=1797872724;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aXLrV2k2HyJC18YgUyumfagSIL0AyGN8/K1TKJNjX5Q=;
-        b=bbkGRIbHunWBk9ByONG3O8lXdUht03GslItT0EZC6wpc804fZpmY1zUVnN0FOXWsnW
-         wLVOBgAqLhmdi7c7bJmSuzF+cnh9XIhFlThBDklmvLxSjpPtYpYxJSbPuyYTQDhFvFII
-         RDT/v+8tGN3esnNkcU0/rOYF4Ti8tW+AACRvOLoMjOWH3jIT9BWyP90FPpjnjyqYXF+D
-         1wPGS2teyLQHfV/6Cyk6G5CjIRengKejSJFkMRPJrQJXcUY3Ynhs+L0rcxMG3mzdBLAS
-         kISEPocXzVooFD9e7acyFebPz7zQWfZIxkeB/KApEcAI9A6T50q1jpi+lnrxDMN5vcn3
-         vfmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJSeCIXBEyM4QzziEn1j3EgLrxWR912h58S8adnrn2UENMY77jl2bHxXpG/aqVJ6oNiR7dlcXWSo2OodE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSd4gBtAB6l9Cu1F2MhPP6qKiRF+rpBFZES/r378InSACsl+yU
-	5qDRo7V6uJSkOsxTSBpk+RRJsRHs7TisHsc4HhCwL9th5ssOuKqeCZhmp17l+NYlV/TF3l3I/i9
-	MQIcPxNOIAUgDvDFlyeY6xsFt3hiwr9w=
-X-Gm-Gg: AZFdTZftiggfMjJ8nziA4pTw0pkwQ7Abo7Ds2N/6jyfJ0vNMKiA40YySVUQxC/rSSt9
-	fK9Iu7vEgDPxeW9NGCDrkUmNbk+WnkmmUq3hNpUmE3OWF3Nt6k5Oyl5HfyXAsPgHvNitUqDbiWa
-	Xk78vfiT4t5JkVkiJ+IQLovSsMgKjzxB76pjCqKKhYEmzBx85LHBa5+r7qGSZbC+BLQibpwFLYY
-	y6f25L/3MLpJ8iWqpRb3VJVxpHqoIaSNHg1jiw075PheQgDNtXfNPuSf1LP665YeIvjth0dch2h
-	WqioQfeWSPEHKBIZoxMjXH7ZyWnWgMDkDT6UMptH98KIS7IanyXhWHDhUKYajiDpZlHB1MOhlCS
-	6ei/VfDdfAszjv0yYFlOBnBgiJqGyFDnXxfk5SU+0iig4SneTMdHqo2dwfjU=
-X-Received: by 2002:a05:6402:ce49:20b0:6c4:3497:40d5 with SMTP id
- 4fb4d7f45d1cf-6c434a68495mr2496489a12.20.1797267923800; Mon, 14 Dec 2026
- 09:05:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=M6ihMv54
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ytAkTBlxFFqahanPCi8/Pka9bjZVYK4Q0qslTtSv6wFDJQ4NcTqvmbF316NNff8SnLyQxkLP9fASPub3neSMhGrdu1tg0/6Ja9IAnY2hyK6jbNBo0Z4Nrlw4u3+FVMYfem4IdUTt2af2gPrUB8kWaOVObnbVHw/7fBnplcrSM/SKk8pilWwqCsCylySRIGwSKQGajL58HWWmRINTfjhbLqXLi3/8BPFr5CE+Of599Rg8ShTTqTWQOOwnDJZCa6kdlyktuWAkgc5oIe1wJ2hkcwoAyQnUpY/9ZV3QDLitgKKBehPYUhGjfFQ8NmiQbnqOXX04XiZa/nFYntAdAnPwrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ns96MrCYT6efeBB5E03kP9CMMjKuDM+dCEjoBRXs5Vw=;
+ b=mMGbpcitUVJJrS8uD3IaklQrVbaYvlqp7gnTkomYn3zZWWOYitKvpaZs7Lxz3rRj04cOIqP4QPBRubahf5XMkOj9VOPcPQ9GAVr5SjQd0XnBMyA45iHvFk5WqQvym1QwecMvPwl7y4oew23MMFqtDOPEx1Pz08TkUHqg1ANE5ajy0pSDn0+B/FIhX/eOBDpk2QrVcYcsoZcf7e67nAfkdt7YoNxlkSJTZp2nIN9eZaB2hAa64h8aJcbtnMsexIGQ3ebysTFx7VIhXJ+9JL+0bXJ3rlrfO9M+t1ot/QoGN8tQo93lu7MnbLV8ZYNlpJpLDk/Fk1u2GLt5kPbixvUevA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ns96MrCYT6efeBB5E03kP9CMMjKuDM+dCEjoBRXs5Vw=;
+ b=M6ihMv54Jup6WZUesaS9alnjczhRbbchPQpYSQxqKMeuStKFAPNKI/Wsj2liHNkK0zrXQB5rTXEY2tHsOvUVLl7Ksos+QffX3CbXF25aixN17KbTqYnUdNuItGmXOnN6rLTX/U80ZYCn2S14aeK95zcQcF6fwoNwBluszGeURntGzgichsAiUf74steat0gVxJFlYRiKyTiCFcVd5CVlutJbd3YV/1cN1dHYtCltWqydE8KH+zkXX3uRNlmT1CmDgqaA0L5/Z5XMLrG29aDSGRNJKcWh2Y04zR+dkVeD7erfJamSqm+urUK/B21Ap13Yf2d0gxmzTGGuiNTtPtfzfA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS8PR04MB8786.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 17:16:27 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 17:16:27 +0000
+Date: Mon, 14 Dec 2026 11:16:17 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Tomas Paukrt <tomaspaukrt@email.cz>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
+	Franck LENORMAND <franck.lenormand@nxp.com>,
+	Leonard Crestez <cdleonard@gmail.com>, linux-crypto@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] crypto: mxs-dcp - Do not submit an empty bounce
+ buffer
+Message-ID: <ayAkYdO4krrSML9V@SMW015318>
+References: <20261213231310.397182-1-tomaspaukrt@email.cz>
+ <20261213231310.397182-2-tomaspaukrt@email.cz>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213231310.397182-2-tomaspaukrt@email.cz>
+X-ClientProxiedBy: SJ0PR13CA0174.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c7::29) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -104,119 +102,105 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213053924.408770-1-16567adigashreesh@gmail.com> <20261214034811.GB2112@sol>
-In-Reply-To: <20261214034811.GB2112@sol>
-From: Shreesh Adiga <16567adigashreesh@gmail.com>
-Date: Mon, 14 Dec 2026 22:35:12 +0530
-X-Gm-Features: Aa3M54oR8Inmt_nlzfPALtG-k50XPgaEJ5I8hM2cd_CUA_u-PGupcFyD7Kk7pcI
-Message-ID: <CA+-x59Y8+oOsY-ebpxJ=1iYt6jtGK84yq7_aomgN=fakTAoyAQ@mail.gmail.com>
-Subject: Re: [PATCH v2] lib/crc: Improve Barrett reduction for arm and arm64 CRC-T10DIF
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-crypto@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB8786:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: db3ec6e3-9e77-46b6-a7aa-f3ebe70e0241
+request-id: e813ac75-0614-4462-bd6f-08df5a05fc94
+X-MS-Office365-Filtering-Correlation-Id: e813ac75-0614-4462-bd6f-08df5a05fc94
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|18002099003|22082099003|10067099003|261021121427099003|261026140227099003|261022105027099003|261021123027099003|261026121527099003|261028144727099003|261102123227099003|261009223027099003|11063799006|4143699003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	uZFZY6q1PaOKS9okvWcx/kTenBQNFvDV3C6/9Ai0qxhMpn8UXyfitALaRcBXGkJYvhOVFWgK956CCzknSYWgh78G/ogg6FPNP7NuXaW4VPEiw56x//bNKxGcHdsZ+RH7j0YPkKuy4QYO1emWbRPLNhdCN8hbK+/MwdJtfiHcl3X7EZuZPWjU0JuBr+SCuCVNFaMgRvk0ENujggSTr0sHucSCAaijPOd5tT16SQ3oWnC613uh8a/Rg3KntqZxkOQNjIbC3lHZqMwsrayOnEAU8xvnDNfDh8DxnQAANu2IYZi///C8GaIpiyxsVzwG1uO8ZdFqhPf98EJXfWzUAmvVIXFKmotB+NsKClswk9rWZFmVoA+zcTcMJ6DMAleJK7q2yXi7QSqre41ZC0uSlg60ccATjOj4E7y3NDEuosmNztEIqmodjL3m/ivtcPggnJ4uXoGn0v7i/CPwriPjXz9oHkC+z/1NT3o4GdotubBuqXE3/XE1y6f8xlqLyzZuDhdbLTFkQAw693etkjTHd1B3KuuCBAFkxZfk+ZlSj7VbDEhN45tUZtvF+jun5KLiFH+md3Q47qTJfz1OdadXHBkDEtow4da+XKVPTSXe7PMce3XX7r/dOmTLecd5d86QB7kDp/u71/6JXG5QxrBQQluw2AKKjIcJA4moPEm6tgd2lVg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026140227099003)(261022105027099003)(261021123027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+bYUMulGnG0VioYDYuvT3Xe3BSusvdM96OlHppxEGykzp+JBusLVQ40U8MeN?=
+ =?us-ascii?Q?WKIyBIvmY0rg9stE9n9dvQJdHgnFGCbsatdcEsqIWtwXSXfOsdkw5oSij8oZ?=
+ =?us-ascii?Q?asNjy2WD2at+MT6Y1t9CuQK0p6VveoYrLUrR/2/yfGCrqxjwP/0N8qMJLWMM?=
+ =?us-ascii?Q?tRyDjQxG+4ChcJ6D3Te71gXS93IFaqHfs++E3S459pKVOgIIPznBwDjuPl4/?=
+ =?us-ascii?Q?jlEFGEPGZNZz78clTCSYD97UMyE3xZPzztbru56/yKtrp/TSsa+PE/yzkVPW?=
+ =?us-ascii?Q?n2PeLclHkDbN3aCDE3pDLVyHZbt/xGBRrBnzAcEJt3RWUk5nv2iKboJ3OVtf?=
+ =?us-ascii?Q?iMAC/ryzBH84FKwmPKnOVT/yZmwSRUn5jSe5PP9GqxtDXLjU/SD/CwxbsBe/?=
+ =?us-ascii?Q?hIzt4002hCoXyF25UKn/f31gaLDw+iKtfr95Z9Wg9+Kk/dGwPrw2OOQIy1k/?=
+ =?us-ascii?Q?2pGQbbO7uXqcG7EOQapwyHvS5UORcI2tN/GQpGX+irHLIS//OmAJsFj9jqcq?=
+ =?us-ascii?Q?vBpxw3ddpapptGaMhu8Lc8+2EffULDGg9dNrJxEEo4jJqUEwAiWMb2btLIUg?=
+ =?us-ascii?Q?9pPZwfK7k56unKkDAHBLvzP82vDK6vngAXlHboScoV4fIR24Fyea+/lHL8OI?=
+ =?us-ascii?Q?73vB2WPyIa0vWTGqWS7EOAJGgHdIFqvrS/Rz0aYf1rYSwtX0iS6m0uo1y9r9?=
+ =?us-ascii?Q?CltFQ8HkFm/dWrt4uESAkp4O+Rd5YFmXuNX04CS9mOu1SwBs31aN5a7pZp2G?=
+ =?us-ascii?Q?NefB7SD83ETUdkWwpEr2YSOox9kXwZRYgbcD9Xq7JpcREMzC6BPJ5GmT0Y5t?=
+ =?us-ascii?Q?+nLxdMGOmCxDGrsRRCM1kOqJ3shk1U+r66Jb37KMp/ucx3COM3HH6/i4Ozv0?=
+ =?us-ascii?Q?PfZiuMLicMgjw0oz5/xzuhc3rhexL5Fc2HKIy6lbMNW40eu56O7JtZvpFgwK?=
+ =?us-ascii?Q?+uBlM7pjdC7+DqdqhOCCf+yYTxMaZx+/nf1BKYhiTey4sOyPhI1JGp12aYrB?=
+ =?us-ascii?Q?Trm5Legrv9wBq5RAOE/TIf6Lp3bZwvmdnWQtiuuX1W8uIxKjufSXWOi387iw?=
+ =?us-ascii?Q?1Q8vZI9WXaApcjvKpOS0rXBxCkYKwoiCsjuhLI+1FqxK8IG69P7Eml2bAOSk?=
+ =?us-ascii?Q?V9RSeCLbHnDYmqMPXt/gfc8FJS++BZgzHEl9rMHGEDzV1AmgmZchJLq3P2Gy?=
+ =?us-ascii?Q?eWBVLFaOUwOnymW5cVhlekqJRTI3rlPE903NA4DrNrTipWPyHH1yhrMYsGna?=
+ =?us-ascii?Q?y6x8bYOY48J40gQTlWFijk9jwEBi4Ajc7pEMPR6qqCf2dcnB5wQHSOTArw8w?=
+ =?us-ascii?Q?AXE7IOZEOBad8cS8fmbP7pkz8W//7kH/lgzG7f2vOJAb3EYdEdLqxfIgnRR2?=
+ =?us-ascii?Q?Afu3kd2g3pnAzngyv0cspM4B2Y6fSdoCdBfO1U+JL8+L+Q6L34pqIOb8Bh09?=
+ =?us-ascii?Q?N50rMnvxNHWrMT2pc5IZH+rnMG6b1exVs2nevpXp1w4/ryXKalx1Jm7869oO?=
+ =?us-ascii?Q?lFO5klcccFhbT5mzya+NvFYVYyTkvqe5aPuXsJv0+e2+q4ZFuFmF1PkwM9zF?=
+ =?us-ascii?Q?IWhTfJd+he5MjBbrMdfuwP+m8m/SCBM36MOUQyYqTPZw65gUXDKtJi+Pj+jZ?=
+ =?us-ascii?Q?3VWgRCDFrfS+V1pLMDB6g7rrfc+N7PvPQ1WixWAD2lRFEJ6RdISM5gBs0Hv3?=
+ =?us-ascii?Q?euoItZR7v/hmbrroUmm/uG6crcLJirLCpwkL3mktkBy0ednCf2CQqPGFf/vb?=
+ =?us-ascii?Q?BXNLEYZGrMfbQbl9bARbXgcijroN5NUkbQ0NER8Gjm3dGjFf4gsU?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e813ac75-0614-4462-bd6f-08df5a05fc94
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:16:27.1075
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wZ7ZhB5ufVIoymiEwylTFfnDMVCIcKDTGdXUVFNbU0IPiinNXV2TK+W8YZl90XzKG7lQB+pku6EfOHDaYU4zPRy+z6cLuPXzXJpDzRuL0uQriaF2IynsXN9RKGq9UyL4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8786
 
-Hi Eric,
+On Mon, Dec 14, 2026 at 12:11:27AM +0100, Tomas Paukrt wrote:
+> [You don't often get email from tomaspaukrt@email.cz. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> The data of an AES request is copied to the bounce buffer, which is
+> submitted when it is full, at the last entry of the scatterlist or when
+> the length of the request has been reached. If the length of a request
+> is a multiple of the size of the bounce buffer and the data ends at the
+> end of a scatterlist entry that is not the last one, the full buffer is
+> submitted first and then the empty buffer once more for the next entry.
+>
+> The transfer of zero length sets last_out_len to zero. The CBC
+> completion path then subtracts AES_BLOCK_SIZE from this unsigned value
+> when updating the IV, so the IV is copied from in front of the bounce
+> buffer and the request returns a wrong output IV.
+>
+> Submit the bounce buffer only if it contains data.
+>
+> Fixes: fadd7a6e616b ("crypto: mxs-dcp - Fix AES issues")
+> Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
+> ---
 
-On Mon, Dec 14, 2026 at 9:18=E2=80=AFAM Eric Biggers <ebiggers@kernel.org> =
-wrote:
->
-> On Sun, Dec 13, 2026 at 11:09:23AM +0530, Shreesh Adiga wrote:
-> > Use 64-bit polynomial structure to implement the Barrett reduction
-> > sequence with 3 PMULL rather than 4. This is based on x86's
-> > implementation and is described in the Intel Whitepaper for 64-bit CRC
-> > reduction.
-> >
-> > The fold constants are kept as 16-bit values, as they are shared with
-> > the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic=
-,
-> > x^128 mod G(x) can't be taken from the 16-byte fold constants, and is
-> > kept as a separate final fold constant instead.
->
-> This should say `x^48 * (x^80 mod G(x))`, not `x^128 mod G(x)`.
-> `x^128 mod G(x)` is already in `.Lfold_across_16_bytes_consts` (0xa010).
->
-> > -     // Load G(x) and floor(x^48 / G(x)).
-> > +     // Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48'.
-> >       ld1             {fold_consts.2d}, [fold_consts_ptr]
-> >
-> >       // Use Barrett reduction to compute the final CRC value.
-> > -     pmull2          v1.1q, v0.2d, fold_consts.2d    // high 32 bits *=
- floor(x^48 / G(x))
-> > -     ushr            v1.2d, v1.2d, #32               // /=3D x^32
-> > -     pmull           v1.1q, v1.1d, fold_consts.1d    // *=3D G(x)
-> > -     ushr            v0.2d, v0.2d, #48
-> > -     eor             v0.16b, v0.16b, v1.16b          // + low 16 nonze=
-ro bits
-> > -     // Final CRC value (x^16 * M(x)) mod G(x) is in low 16 bits of v0=
-.
-> > -
-> > -     umov            w0, v0.h[0]
-> > +     ext             v1.16b, v0.16b, v0.16b, #8      // high 64-bits t=
-o lower lane
-> > +     pmull           v1.1q, v1.1d, fold_consts.1d    // *=3D (floor(x^=
-80 / G(x)) - x^64)
-> > +     eor             v1.16b, v0.16b, v1.16b          // + high 64-bits=
- * x^64
-> > +     pmull2          v1.1q, v1.2d, fold_consts.2d    // high 64 bits *=
- (G(x) - x^16) * x^48
-> > +     eor             v0.16b, v0.16b, v1.16b          // + low 64-bits
-> > +     // Final CRC value (x^16 * M(x)) mod G(x) is in upper 16 bits of =
-v0.d[0].
->
-> Unlike x86 pclmulqdq and arm32 vmull.p64, arm64 has no cross-lane pmull,
-> so shuffling v0 with ext puts an extra instruction on the critical path.
->
-> Moving the constant instead (duplicating floor(x^80 / G(x)) - x^64 into
-> the high lane off the critical path and using pmull2 directly on v0)
-> avoids that.
->
-> For example, with .Lbarrett_reduction_consts placed before the final
-> fold constant (untested):
->
->         // Load '(floor(x^80 / G(x)) - x^64)' and '(G(x) - x^16) * x^48',
->         // and load 'x^48 * (x^80 mod G(x))' into both lanes of v3.
->         ld1        {fold_consts.2d}, [fold_consts_ptr], #16
->         ld1r        {v3.2d}, [fold_consts_ptr]
->
->         // Fold the high 64 bits into the low 64 bits, while also multipl=
-ying by
->         // x^64.  This produces a 128-bit value congruent to x^64 * M(x) =
-and
->         // whose low 48 bits are 0.
->         ext        v0.16b, v2.16b, v7.16b, #8
->         pmull2        v7.1q, v7.2d, v3.2d        // high bits * x^48 * (x=
-^80 mod G(x))
->         dup        v3.2d, fold_consts.d[0]       // floor(x^80 / G(x)) - =
-x^64 in high lane
->         eor        v0.16b, v0.16b, v7.16b        // + low bits * x^64
->
->         // Use Barrett reduction to compute the final CRC value.
->         pmull2        v1.1q, v0.2d, v3.2d        // high 64 bits * (floor=
-(x^80 / G(x)) - x^64)
->         eor        v1.16b, v0.16b, v1.16b        // + high 64 bits * x^64
->         pmull2        v1.1q, v1.2d, fold_consts.2d    // quotient * (G(x)=
- - x^16) * x^48
->         eor        v0.16b, v0.16b, v1.16b        // + low 64 bits
->
-> That ordering also gets rid of the unused .quad 0 (optional; on arm32
-> .L16x64perm would then need to move to keep its 16-byte alignment).
->
-> > +    eor        v1.16b, v0.16b, v1.16b        // + high 64-bits * x^64
-> > +    pmull2        v1.1q, v1.2d, fold_consts.2d    // high 64 bits * (G=
-(x) - x^16) * x^48
->
-> Nits: "64-bits" =3D> "64 bits", here and in the other comments.  Also,
-> "high 64 bits" in this last comment refers to the quotient in v1, not v0
-> as in the preceding lines.  Saying "quotient" would be clearer.  Same
-> for the arm32 version.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Have incorporated the changes in the v3 follow-up. Instead of ld1 +
-ld1r and moving the constants memory layout, I've retained layout and
-used ldp which should save one instruction. I've left the arm32
-version as is though. In case if I should use the ld1 + ld1r instead
-of ldp then do let me know.
-
-Thanks,
-Shreesh
+>  drivers/crypto/mxs-dcp.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
+> index 2273921bb176..eb6170b90deb 100644
+> --- a/drivers/crypto/mxs-dcp.c
+> +++ b/drivers/crypto/mxs-dcp.c
+> @@ -375,8 +375,8 @@ static int mxs_dcp_aes_block_crypt(struct crypto_async_request *arq)
+>                          * If we filled the buffer or this is the last SG,
+>                          * submit the buffer.
+>                          */
+> -                       if (actx->fill == out_off || sg_is_last(src) ||
+> -                           limit_hit) {
+> +                       if (actx->fill && (actx->fill == out_off ||
+> +                                          sg_is_last(src) || limit_hit)) {
+>                                 ret = mxs_dcp_run_aes(actx, req, init);
+>                                 if (ret)
+>                                         return ret;
+> --
+> 2.43.0
+>
+>
