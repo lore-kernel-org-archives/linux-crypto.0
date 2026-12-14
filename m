@@ -1,73 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247022;
-	b=VAtSNgBMMMR4E+2n+h6VoEtlobeC98aQXapwNEjTK9+AmSxCV6TTiCks38fEkWAmh+m+
-	 awBWvUYYQfHterCssK6vAtyBGw3MfTaF/CiR5PMlLbzRXuOdEnRZg6Eil0FoqWaBn7FBJ
-	 9LdmXKlgeck42mcrcHUElXyQ4LmEnkULV7/Gi+jFWVetrPRcOLNjvSFkiZnW+mkKLx3yC
-	 tlEHqsaATCoK76AY3a2aH4Y5zEGzKxjmzk57UxHVtn/9Tg444i5L4s7b/9coBhxrqC686
-	 OWvbfp00F7Q6z6OAdwJe4vbbLLFDabqb00pc4If8tffTLu2coDS3g0rauzyulpe9AnA==
+	t=1797247177;
+	b=wqwV3AXy72n1kVPdZ6gkmbGb2O3OapezAYvn/5V6ANqGMBaY/2/Xfu3XSlolV/7q6a3Y
+	 Klbq4h+Sx7UXUbki12vlpJ1QqHbiOYteKUtzymeQHY+GEEtpOEIjq0XkqPPxP+DS0nEpt
+	 NwxbBq86JlFfTnJHyiE47admqtRLD1wmuHTsKp2G6qBc94hP2mo1Ipe/FzJHfO8vaZH8X
+	 jY8zJyZLB4O47MwfLxuYaZj1HPGUDsQt6i2RC/NS+oHpPQVkCWMAhFVbC+wB/y2Isw0BA
+	 2XxMKh7CILK/XzM0LuriJdVDQRG32jcv+NkyeHDlJjAkkeZXJjPTxR7dA6pRdAHXRMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247022;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=HvHoXz6+Smafz2mSC6U2d0GbcLp+ZS1TSWzPUakJBZA=;
-	b=jQWe4hh22wb74/4R6UzVYDyzHHBIn2zKD8jSY17at7214f5n1vqK0lqi2fXoyUJSXTfJ
-	 TcOjk7P7yRaTHJZhrVGIFVYGp42B/NM587ZKYGkdqaJPxzLJenDA+bBZnPVOLt7rvbmH0
-	 QL+xToXFoMvE6E2VcRBrII7VYUpSMCVDCAL84k08QJKIVQ8MvNM22+jzn/66oxR3IHs4W
-	 0VZgOMcNfvPAuOfEoRNBJ5eGO+uS3fwKUw41qMtLyYGHvxu/mSaxf8icPJyZQ80ncRqll
-	 6/0QvH1b1GOarzpcljYBDtAVql8pgzTqlSEmbl/EYTAKZTrX5J+eWh55EJ2XkGVFhNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247177;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aaNZ+Kuxz2PKGCl3olnWZFg56U6uS0+PMLy6nxApMHg=;
+	b=HXG7sf2qkYdCEjmCaOtpjx/p+valCl3AHwq7mNNOFfKRj/UIjHsV2bLuscuAHKBZS4cB
+	 63eDExn37xA4A5AbM+QfmEynUS43JbL67a+BBNaYBJRd14ZyL3l0ztdTMhZQGgLEdq9kV
+	 emGVozah4fOEkBVxxC82bVB3HHqKUvAUB5OifySwFK7sEJgdwuo2wQTd6XV8fVN1nzbMM
+	 nJNTsIXrUsabaAQ3KhoUvRF0X0UUYyowdYJtmLh+UW/tI0ugw9anUBwjBn/28dHdOKDP5
+	 peDbkotggN0zzadlXG1uUMmkU+nvMseiljd2gIynwAcqr5sfuAy/0HTHj/QTRg5O1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ur13/lcz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loxtRxpX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC0A606A6B3;
-	Mon, 14 Dec 2026 11:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33DA7606A681;
+	Mon, 14 Dec 2026 11:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur13/lcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C0D1F00936;
-	Mon, 14 Dec 2026 11:17:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loxtRxpX
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6ECA41F00936;
+	Mon, 14 Dec 2026 11:19:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247022;
-	bh=HvHoXz6+Smafz2mSC6U2d0GbcLp+ZS1TSWzPUakJBZA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ur13/lczbJeSsAJxEIdWWn+xrsKeyv0leDDRuFch2B0RVR+BVV/VJvVRYzRyKqhph
-	 NA/6pftLMC5+M34kdatG4zw5+dZT7kWFCPNOPtiku1UzY/FN3WbjnJpBwszRxu94MZ
-	 UdWRdKJ2SZP8aE8+ReAVjE9ZGIQh5kTRmDa6eRzdPpCsKA3PI2CA86oQUOeJucJla3
-	 17Hr8AV8kei8+ofExLJ5H/j9aXPw9vugJMb1sIsHHZ6pTzTurNio63Pcq+UJhntAjr
-	 id5cYwsw1lDbBC+7y+BQ/ziFNCKB7L1Lgb+44WYiF8ZKTe/SwMFZc/rqxv+eLKFQ2I
-	 8A3U5NoD+jvYg==
-Message-ID: <sashiko-outbox-268420@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/22] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy:
- document the Camano QMP UFS PHY
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-3-05cf157bf454@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-3-05cf157bf454@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797247177;
+	bh=aaNZ+Kuxz2PKGCl3olnWZFg56U6uS0+PMLy6nxApMHg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=loxtRxpXlL3JGTwmAbrDT3VJW09QAMoqXpRImX6zoZfzvXFRs1PrOC4tRYUfxzssb
+	 nfI2rr4gnEJRwB3DpwZ00PzsnQxPZWaNLXYuHmM78CfjHfb4M9SQ3GmoZrdACIzMyp
+	 tFjOvv/18MxtlVrOnQbi4XgeuePuk1o1j4LoZxUBQZOsHniO7h/VP+RXF9wmgiCnnG
+	 gS8Th8Kr+kdDJS0K0dHw5QNxzU5jKk1dMKypY0ilw7vb4XHPOF54g7QAMlIkc/vdvc
+	 fNJGumZcCpD6T0ZD2a7BUIw/v6cOQWSJEDuuBrGfrF6sgZOaZzyV8MSawDpir/edgp
+	 eJSYRA25ezLeA==
+Date: Mon, 14 Dec 2026 13:19:33 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: Eric Biggers <ebiggers@kernel.org>, keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Ignat Korchagin <ignat@linux.win>, James Morris <jmorris@namei.org>,
+	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional
+ CONFIG_ASYMMETRIC_KEY_PKEY
+Message-ID: <ax_QxYVfp_QHNDsK@kernel.org>
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+ <ax5wT1ZmN5pjNR4C@wunner.de>
+ <20261214032500.GA2112@sol>
+ <ax-9I9cPMVvCongk@wunner.de>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -77,45 +68,36 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:17:00 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax-9I9cPMVvCongk@wunner.de>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: unsorted Camano
-  fallback entry
---
+On Mon, Dec 14, 2026 at 10:55:47AM +0100, Lukas Wunner wrote:
+> On Sun, Dec 13, 2026 at 07:25:00PM -0800, Eric Biggers wrote:
+> > TURRIS_SIGNING_KEY is a separate key type that doesn't use
+> > ASYMMETRIC_KEY_TYPE or ASYMMETRIC_PUBLIC_KEY_SUBTYPE.  So, KEYCTL_PKEY
+> > can't depend on or select ASYMMETRIC_PUBLIC_KEY_SUBTYPE.
+> > 
+> > Also, enabling TURRIS_SIGNING_KEY shouldn't silently enable asymmetric
+> > keyctl() operations or CRYPTO_AKCIPHER.
+> > 
+> > Having a hidden KEYCTL_PKEY symbol selected by each provider, as this
+> > patch does, is the right design here.
+> 
+> Understood, thanks for the explanation.
+> 
+> Aside from splitting out the cleanups, this is
+> Reviewed-by: Lukas Wunner <lukas@wunner.de>
+> 
+> The patch may cause breakage for iwd users who don't know that they need
+> to enable an extra Kconfig item now.  I'm not sure if that's okay.
 
-commit a00ee5f2fd7c160adf66e8f505d9cab608845742
-Author: Aditya Choudhury <mail@inferno0230.in>
+Thank you, I'll let this rest for a while and think about how to
+do this properly.
 
-dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
+> 
+> Thanks,
+> 
+> Lukas
 
-This commit adds the qcom,camano-qmp-ufs-phy compatible string to the
-qcom,sc8280xp-qmp-ufs-phy binding with qcom,milos-qmp-ufs-phy as its
-fallback.
-
-> diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-=
-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.=
-yaml
-> index 10435a0b52308..25071bf84786e 100644
-> --- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-> @@ -41,6 +41,10 @@ properties:
->            - enum:
->                - qcom,kaanapali-qmp-ufs-phy
->            - const: qcom,sm8750-qmp-ufs-phy
-> +      - items:
-> +          - enum:
-> +              - qcom,camano-qmp-ufs-phy
-> +          - const: qcom,milos-qmp-ufs-phy
-
-[Severity: Low]
-Should this entry be placed between the qcom,hawi-qmp-ufs-phy and
-qcom,sa8775p-qmp-ufs-phy fallback blocks?  The existing fallback items
-under compatible are sorted alphabetically by their const fallback
-compatible, and keeping them sorted avoids unnecessary merge conflicts
-across concurrent SoC patches.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sm7550-soc=
--id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D3
+Br, Jarkko
