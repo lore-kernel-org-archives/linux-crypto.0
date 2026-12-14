@@ -1,84 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261487;
-	b=ewR2Zch6cabDDVZZFxAGTeIQUn+7P9t0UgMyvc2vOcOkOm4Q4183RgpOq6fydjthDN7u
-	 hvnTtK5SE3o6mz3n3/W8WviPnWbcdpMbxqL372UJmksEFlbOZYNGiD43zDkJEBGwF7xgh
-	 c2ajA2knyC5EYG6LnO/9eJ2LLgTl3Ttnhzq4v+Zs6gVeMrYS3jBIfPGfWKl5efIRqRTmC
-	 LqrQng8hbrjOeZd7zO629bv8kYKUnlDFjKpdEUHkH3eZHXSuRhrTb48wswVM7E3aVwUjT
-	 XreA4eMWtLYcghPZAlNBq+gS8xK3fHeqwmEG3R6Uahpsc3lNPkoA/nNEy1MSzZCp00Q==
+	t=1797261674;
+	b=vhrK/WPQyep9RrZvsYJrYFQlrrI24Dx829+qpAgZgbh5ULeTXE9F+PZcefd9VHfLUQ7F
+	 c04LussAIx4XpN9PKLKVfBKS8Smwu04Znrt4ymnREUbRD0TtWKYABEjKcKdifIQvViKxd
+	 FA/nDQcf9YOVmWaxiGUFEUB0/R/yyvPEqDFIlCO/ARe862gzZdrdxt8vJgmQA+ZRs8fvV
+	 nGTgron9UsMmiLsMOdrRM/t4SgXG8k6VPMScIOeLICni/DRa0gadpKvSQ+7i5CuzOtLVJ
+	 vaZtVxN3+9937jRHc57AEVK5uj65UJIoMoe/JyJEy6nHNYywBBu53nZwW9qJSU9LpTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261487;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kkqTvs/Ib0RC3o74H9oEXnC9Pjjv/VmjSFhvLAT8vZI=;
-	b=R2A6LAhxLT3R141kMVaW5URsvHlDkIlXJW55b3p8B89HJi9bxgYdbdvZxM8hVF6wmWr7
-	 KhEHIjQrd6xLRpbtplTfpr5EuSJK1Dn6xem81sdzYGYBffFl+f7gI85hwQ9PwhcgJ5rT6
-	 fheyc0mJS2jj//fdvVzfaahJdQ13JUlU50Fg2mQwycIAcgoMNtJWEKJpPqCUAu4EZ0LdL
-	 oqgdeMORX/O7Mu153H1DQkWRciSN5ooEqr+P0P6biqyIievB12Zuc1eSv8jFcnQ600X9d
-	 p0NZtDSsm5pFJ4zNubj4voBL9yju+VtmzncWp13JcDtfQLZGMHaDyHwlu4Y1mXtpx3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261674;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W5EtEqb5I5vfmzHW/w0VL2diHA7C4xjk3XQ0pxjPeQA=;
+	b=QNsK9NvNtpLWSF8237NSvW/CgA8FFwfYEG3dg3ab9obeOY8FBsLsCKVVIfTfSi4huCHK
+	 xQBUvvnA6laiSlSWb/kF7rGRj+2o77Ax5sRkgSPlClBadO4Uip1PEecgqI8fJXDGhZENa
+	 Q/bHRggM9urQ74soWy4BX1kVEw62kZqrgODjUv+Um2ynojNgQkVvCSM33YPWQEhGWrDWs
+	 vStacoUTiz63gXGQEbmH0pP4NWjU37O5dAnTtYMxaOJ+lW6bCnWwWx9WS/njsJLid6qte
+	 jzb6j9ETUQLeRAK4gMY6uMkENz0eZq2ddoSNjcwITJz3AvOvCNaYEFpofSqVOoKRJDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHi7uZvi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ng7FNoyu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0F33606A31D;
-	Mon, 14 Dec 2026 15:18:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45594606A31D;
+	Mon, 14 Dec 2026 15:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHi7uZvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9823D1F00936;
-	Mon, 14 Dec 2026 15:18:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ng7FNoyu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3A871F01564;
+	Mon, 14 Dec 2026 15:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261487;
-	bh=kkqTvs/Ib0RC3o74H9oEXnC9Pjjv/VmjSFhvLAT8vZI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YHi7uZvia4dYN6nLjHoFjBtTapAS7LdDLbMW7iiSbxoiqm5Me02kzG3udT8c8iQKn
-	 Wbftl22hlpnLpkRhcwLeSrxgtllfxQxuya6XQm7EeMMMAiQwZUks7OMhCoAH08o/jw
-	 Z6dceJ1tuMIaLXLsHBALGWYQ6ahZD5Dphh1agSlC0Vnyh59rZcoAIJw30mWgzP7Vmy
-	 KbppzWnRF9K3tqfKDtQtcgWrTJai1tlazb/pP6IetSnsE1aP5rKJ11E5MtyILkZjGZ
-	 3YudIXCvHMmbKUnaXDtLVsMqcZ9QMbODmrL7pZR/RlNVL6i5gPdzun6gQIfkXoEgal
-	 udsKjNm8iJqrw==
-From: Will Deacon <will@kernel.org>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: catalin.marinas@arm.com,
-	mark.rutland@arm.com,
-	kernel-team@android.com,
-	Will Deacon <will@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	iommu@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-phy@lists.infradead.org,
-	linux-crypto@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Subject: Re: [PATCH v5 00/10] Add initial support for Qualcomm Halliday and Samsung Galaxy XR
-Date: Mon, 14 Dec 2026 15:16:59 +0000
-Message-ID: <179725588170.445748.6282745945605361189.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+	s=k20260515; t=1797261673;
+	bh=W5EtEqb5I5vfmzHW/w0VL2diHA7C4xjk3XQ0pxjPeQA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ng7FNoyupGNW9HMm5taGFLVIJ7e9M0UeHcN++2MzO6tVRQaD4fDVRMpmz+UjLvkzf
+	 kCIkA0VUhkcKnxtfvVD5ErZaNGxNHxJ2qxMF2MDOdBPhSICgDvxtkc/rb02edMYV/l
+	 tsFkq1Fe4bwrKdVqtsx6dry/+R/JciYAgcJraK85yeFjSf0MSVz0JYpqOn3xCAMQH5
+	 WbhTuPYvJJgSWgXPDJUW5K4YkUYDCR4uWwb0ny/+d3MLGR7crp9DkZ9FYFo3nrQUge
+	 mk7axHf57VqtLdlVKU9RyP2av3ep2MG4wmu3YY0J1qyjhLHkiu39uFmorsGgShenhG
+	 Ssi68LMoI0hHw==
+Date: Mon, 14 Dec 2026 08:21:11 -0700
+From: Tycho Andersen <tycho@kernel.org>
+To: Connor Williamson <connordw@amazon.com>
+Cc: Ashish Kalra <ashish.kalra@amd.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, nh-open-source@amazon.com, 
+	Herbert Xu <herbert@gondor.apana.org.au>, "Pratik R. Sampat" <prsampat@amd.com>, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] crypto: ccp - Add the remaining SNP_PLATFORM_STATUS byte
+ 03h bits
+Message-ID: <ayAJRuN6xlfBuPfv@tycho.pizza>
+References: <20261214141659.22177-1-connordw@amazon.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -88,28 +59,34 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214141659.22177-1-connordw@amazon.com>
 
-On Thu, 10 Dec 2026 14:20:40 +0000, Stanislav Aleksandrov wrote:
-> This series introduces initial Devicetree support for the Qualcomm Halliday
-> (SXR2250P / Snapdragon XR2+ Gen 2) and the Samsung Galaxy XR headset
-> (board compatibles "samsung,xrvst2-rev22" and "samsung,xrvst2-rev25").
+On Mon, Dec 14, 2026 at 02:16:57PM +0000, Connor Williamson wrote:
+> The SEV-SNP firmware reports three status bits in byte 03h of the
+> SNP_PLATFORM_STATUS output, next to IS_RMP_INIT:
 > 
-> With this DT and the driver series, the headset boots to an initramfs
-> with a shell over USB NCM.
+>  - ALIAS_CHECK_COMPLETE (bit 1): the firmware has completed memory alias
+>    detection since the last reset and found no aliased addresses. This
+>    is the mitigation for CVE-2024-21944.
 > 
-> [...]
+>  - IOMMU_W_SAFE (bit 2): the IOMMU write buffer vulnerability is
+>    resolved. This is the mitigation for CVE-2023-20585.
+> 
+>  - IS_TIO_INIT (bit 3): TIO_INIT has succeeded and SEV-TIO is
+>    initialized in the firmware. Cleared by SNP_SHUTDOWN_EX with IOMMU=1.
+>    Only reported when the firmware supports SEV-TIO.
+> 
+> All three are currently part of the reserved field in struct
+> sev_user_data_snp_status, so userspace has to decode the raw bits
+> itself, e.g. to check whether a host is mitigated.
+> 
+> The structure layout and size are unchanged.
+> 
+> See SEV Secure Nested Paging Firmware ABI Specification (#56860),
+> revision 1.60, section 8.5, Table 47.
+> 
+> Signed-off-by: Connor Williamson <connordw@amazon.com>
 
-Applied SMMU bindings change to iommu (arm/smmu/bindings), thanks!
-
-[02/10] dt-bindings: arm-smmu: Add Halliday SMMU
-        https://git.kernel.org/iommu/c/38f890edea54
-
-Cheers,
--- 
-Will
-
-https://fixes.arm64.dev
-https://next.arm64.dev
-https://will.arm64.dev
+Reviewed-by: Tycho Andersen (AMD) <tycho@kernel.org>
