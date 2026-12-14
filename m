@@ -1,73 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255920;
-	b=qtyrCUB8NL4isQYmLnSTrxe8oSPQyx++00X9unYuzgTj84s7cFuX4iryjAgoQhJSqyPo
-	 qlImPq2fSvuVfIbQLkBiNe8DXmTAzEycQGf/c5kD7RGAWN9cmeJRENN9NtenekFRY+y9s
-	 8Dm6NjAmA2mDlJde6u0NgarKSx/dweo6V5/xL5GVptzWUMREn9JNGB80u1Rpb19vVl6+M
-	 hv9SDzdd1FZpztRM5IJQ96A1QjxVuEn1HPgncO4YsvrmXDbobyBf8YkhdnYSIob6IBbwG
-	 0fUxq7cpuZEE2A/3LK/tZ1ysr0/Z/JYNSb3q/7qZNYIFSeCDBMjwOtaTD4e66mMRbOw==
+	t=1797257849;
+	b=euIlul0CdyNUt6XO2t6lbGfOuahx1Zz6BAsRMqBOydTz8GAvyQQeeDGGXHkY4u7QAcbm
+	 /1ftpExqAPyFuVnRsVWGOZR0LatbhRpeWGXyoZJKCjps3jv2f3+negRSIz989OYsiVjYN
+	 kAbzRNsq0KLZEJoD1+qAys42bRZ/PB45srgIaR6VOYJDcx2EoDeOIZBhlMOQJ/BJJB38z
+	 F3JiywOUD364jPgdCOnPx7laFLU6+mDVNzEMZ6z+l4yPiKokFeKc5X62RJ2z/0fFNp5ut
+	 /nIXkYbQoJea2DRTF773jLa2eBpMFE7StJTiZDT+wie5NhmCNMq2qKK/qRGu/vplTqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255920;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=4HCUbrp3+/tBCWNFrHRwFmsBoUBulvdxvhULu4dsxLo=;
-	b=NX7OQYBYqI+mLiIXBN1x4EjcIUzRynd0yIZkfy4qhLoR3jd6lXRRZFuJqP+SZIjfx33v
-	 MmS8ZAQjsAaSjRiK/A3iPSSZyx641wLfCFJe+n/rWXkoej7oGneAxASbqv1tusj8KyhK7
-	 w9vzQJWf3ZXZPwWQ7jA+zAIv3hiQdiF0OcpH6psk+sdN7Yeq3GRVW91CDHk8nV1vzdZxl
-	 CXycf0ZWDy7jAX7XJDz4RGonEvyvuEHF7Q8Zaw9iSChmrTEr8iCN+YibeaMQs/B2zZ7Al
-	 hdJuElIx/ForQgtNH63/GC1nhb/hkHeZ3qXP9uKtgRG6RTnlblaZqhRss6vLzU62CEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797257849;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-Ironport-Invalid-End-Of-Message:X-IronPort-AV:Received:Received:
+	 X-Farcaster-Flow-ID:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=WVPPUwmBCE0G33/SJX+FkaO2O3kxoIlOmpqaoS+j3Y4=;
+	b=qw8cbtxlufRVCtE8BY5FOOlB+fVIYiCcsym4ZdzBEVfzPOiMJzFF0esaUqYCAvVnDgPx
+	 7YyXop117Eb+i9cELNAbq21Ri+Fm01ERzXiebFnqjmoTBblGxhqySLssyB+AmP2Oy/5ck
+	 DxncD0CSgPLm66h3/LcsCxJ5Cwj/oarISZNAAsfZQdCM+NgMr1u35jPIe0gQ+f7MoxTXc
+	 n32u11JI5OskjFYf4C1VHKOQqiIA5DtciuRQ2TJ4N5Q3kEKXdIhBQFwXtRyDEr3ouR2B5
+	 hpuXEGugtjaCar8CVA5dKlY3PI96gZSS8304bsaz0PXS6oz4yt698x5scSm4FJnRgyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYDLoMXW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.co.uk;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=AX2kFwM0;
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00649606A31D;
-	Mon, 14 Dec 2026 13:45:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF07606A31D;
+	Mon, 14 Dec 2026 14:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF07606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYDLoMXW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1331F01563;
-	Mon, 14 Dec 2026 13:45:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255919;
-	bh=4HCUbrp3+/tBCWNFrHRwFmsBoUBulvdxvhULu4dsxLo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=cYDLoMXW6TwZX6h8CG69n8mwTvGHUTS8zbRwyvFWLGRD6hIaeHfvheNMqqa4dph1M
-	 Ff4LvhX9fMvAUzhJJEMnkLoLcuY/R9il0Vyerpb4Gg5uvxCXKOzZT1Ti/s693E+Hzi
-	 Sh05eFWQPDEaLHh82D0fiSqf5GXyEKvrc0pq5SMrxHgrzHdBQWd0jKuuSKOMXFEBkx
-	 Ll8Bgmj76O2uAbn6+UN3oF7TocaJY/V5vX4w32JFVq8ZT8xAEiGP9Jg6dN+xqpCi0l
-	 uJns3RApDE+yYvdDPhOnvsvWMFNztK84WQwlvoafIH16Fs51qXwsK4yzmPFK+KZVbW
-	 PJSlrmsD0V6PA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 8AD991980050;
-	Mon, 14 Dec 2026 08:45:17 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-01.internal (MEProxy); Mon, 14 Dec 2026 08:45:17 -0500
-X-ME-Sender: <xms:7PIfa_FxTYcyUblt--Le22r0Ruiw9PtqRhja6dDDUlOlEUShisPQHg>
-    <xme:7PIfa3LdEhSmrpIoCVqJzhEj2RK4jF1xCcrGmn0iXcmPNOvwEuHhTumdtW-Ps_OmB
-    zzKAbl1fttC6yY7Hko0hETQA0UK1uqFhq4sqAfk6NsBg5LGaCSvvfiZLQ>
-X-ME-Proxy-Cause: dmFkZTEedO8T67icNVMhuEB5o05z+ktltzcRoU7f+jSsAyEh+fmnziEdSC8TlIHZuqwVYN
-    7q9Iua/gQ8bLKfdh5CDa10E6/ldmlpUiwFIGhXCIEkHU3F4x89a2mTDhmDUXRChBAjikWj
-    ZHiVBFuOl2qH7w+mtWj5gJLvnd0+85Geg5jqCZ1lWdK8O9jzWp3sYaaj7TlS2bEbOwebV5
-    EO4BIRYNM7fIm0Z10wD0DYk8RFLQcmPU+90GE+KKlUNc1qA6QgW+TOr6Bu4TkE5irZyYyf
-    joFUgyVawwn4I4eDcVoNCYVr28UkuoA7XPqpoSkHiJnwRVxuk2L0Bzt1OPpUFKr5GspqSv
-    iKBjtyF+EUzdtLlScA/36CSGFPhMRv2Gnk/yrmV+u20Q7AcvXq0c14oUUraE2+0TteYGAD
-    L5o9x78JD0xE+kjxHiSa1lApmqBNBCa5yLMyme4GaEcwLvhFZTeIeq49FishlPrZNaxb8W
-    8KinapGQ9q/ufxWR1hexvNB+kcdOwvi6NIeS2tX4bsFee4ae9q3pRPU9sWdDkmoxGwE5sW
-    x9Pf2ityq3WqeYZQQiYTrSFUn5tpMUXjuAE5IURg3gEzD0tUZnImfQhVbAP+krdnA2tcZL
-    4o8FNo+Bt7wJ0DONG4yp6B0YbeTyeqjS095t+WfaUyDep5NCi7BW7AeizikQ
-X-ME-Proxy: <xmx:7fIfayqUrFPTUEJrqCOomO0IG5AL1ZycRk1Xk-AqsxsF9kEy621eKg>
-    <xmx:7fIfay7WHq_Tzc25PHJa2aL6zn-Hx3mewbE1giy1qvAPDtNpEZ5zIw>
-    <xmx:7fIfa5dhOoYiRZnOmbkvQOpjy3HMq_J0r4tYnMe-U4Qntzb5bXTJkw>
-    <xmx:7fIfa36lbBLbimpOKW6PPc6aVTN1etOb_isOWVPbj2UediebLuY8vQ>
-    <xmx:7fIfawt_zpCAySS9YnGbUjFuJedbhFadXSCoTgTUBBeiMYwkQndHAxjL>
-Feedback-ID: ia3204a8f:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 0FFDC2F8005A; Mon, 14 Dec 2026 08:45:16 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=AX2kFwM0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797257848; x=1828793848;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=WVPPUwmBCE0G33/SJX+FkaO2O3kxoIlOmpqaoS+j3Y4=;
+  b=AX2kFwM0jigbh374ltIWe/DG7j4u53kxt2qiJErmnEZ+ktKXyM6rSWMs
+   IDCWOGFyMIbsdvfIrZdhNXYJCG3fqbtkkA8hy9StgnXDJJfTC8YlIMLoD
+   JcpGDagN4LFoT+9iupJUJnL6cp2QmxWu/mXc8IGRG6lrQEtSiuR0SHUSu
+   plxs5TTqDLRExHly0c4Vge5D0zt2TtPhX8dqNbAprJbRVszSIOPG3F1Gw
+   yUGI+tbR+PY9AcxQmXI1pbgkaGhVMFWMBIo/hXdVPI6iEOBgCCtxU2aOM
+   GTKokwMFMiSvFY2EocLWhLkl5CKGaujkhHPwFut5Pgs4D5UdXFfkO6KEv
+   w==;
+X-CSE-ConnectionGUID: mwcJOu9vReyEwt0OYHH0aA==
+X-CSE-MsgGUID: 8HOUTqM9RQGBqAJsbLHYPw==
+X-Ironport-Invalid-End-Of-Message: True
+X-IronPort-AV: E=Sophos;i="6.29,100,1794873600"; 
+   d="scan'208";a="36949687"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 14:17:20 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:14242]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
+ id 128a7c46-26f8-413c-a292-869091f53093; Mon, 14 Dec 2026 14:17:20 +0000 (UTC)
+X-Farcaster-Flow-ID: 128a7c46-26f8-413c-a292-869091f53093
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 14 Dec 2026 14:17:19 +0000
+Received: from dev-dsk-connordw-1a-43da851f.eu-west-1.amazon.com
+ (172.19.98.255) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 14 Dec 2026
+ 14:17:18 +0000
+From: Connor Williamson <connordw@amazon.com>
+To: Ashish Kalra <ashish.kalra@amd.com>, Tom Lendacky
+	<thomas.lendacky@amd.com>
+CC: <connordw@amazon.com>, <nh-open-source@amazon.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, "Tycho Andersen (AMD)" <tycho@kernel.org>,
+	"Pratik R. Sampat" <prsampat@amd.com>, <linux-crypto@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH] crypto: ccp - Add the remaining SNP_PLATFORM_STATUS byte 03h bits
+Date: Mon, 14 Dec 2026 14:16:57 +0000
+Message-ID: <20261214141659.22177-1-connordw@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -77,51 +87,68 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AIX5q7MTLBKN
-Date: Mon, 14 Dec 2026 14:44:55 +0100
-From: "Imre Kaloz" <kaloz@kernel.org>
-To: sashiko-reviews@lists.linux.dev, "Eric Biggers" <ebiggers@kernel.org>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
- "Ard Biesheuvel" <ardb@kernel.org>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- linux-crypto@vger.kernel.org
-Message-Id: <79c18633-f7e7-4b6f-8ea9-1d14292ca79a@app.fastmail.com>
-In-Reply-To: <sashiko-outbox-268622@kernel.org>
-References: <20261214132952.11288-1-kaloz@kernel.org>
- <20261214132952.11288-4-kaloz@kernel.org> <sashiko-outbox-268622@kernel.org>
-Subject: Re: [PATCH 3/4] lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Mon, Dec 14, 2026, at 14:40, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] lib/crypto: mips: missing Fixes trailer for Octeon SHA-512 LE
->   fix
-> --
->
-> commit 81482049ac1e5d083981583d26281f35382ed6cf
-> Author: Imre Kaloz <kaloz@kernel.org>
->
->> lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
->>
->> COP2 takes the SHA-512 message as big-endian 64-bit words, but the
->> message words are passed in native byte order. Convert them, as the
->> SHA-1 and SHA-256 block macros already do.
->>
->> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
->
-> [Severity: Low]
-> This fixes a bug in the Octeon SHA-512 block macros on little-endian
-> kernels.  Should this include:
->
->   Fixes: da3cd5d7a703 ("crypto: octeon - add instruction definitions 
-> for SHA1/256/512")
+The SEV-SNP firmware reports three status bits in byte 03h of the
+SNP_PLATFORM_STATUS output, next to IS_RMP_INIT:
 
-No Fixes tag on purpose: the Octeon SHA code is disabled on
-little-endian kernels since dd2a4edb26e1, and 4/4 is what enables it
-again, so no released kernel runs this path. The same holds for 2/4.
+ - ALIAS_CHECK_COMPLETE (bit 1): the firmware has completed memory alias
+   detection since the last reset and found no aliased addresses. This
+   is the mitigation for CVE-2024-21944.
 
+ - IOMMU_W_SAFE (bit 2): the IOMMU write buffer vulnerability is
+   resolved. This is the mitigation for CVE-2023-20585.
 
-Thanks,
-Imre
+ - IS_TIO_INIT (bit 3): TIO_INIT has succeeded and SEV-TIO is
+   initialized in the firmware. Cleared by SNP_SHUTDOWN_EX with IOMMU=1.
+   Only reported when the firmware supports SEV-TIO.
+
+All three are currently part of the reserved field in struct
+sev_user_data_snp_status, so userspace has to decode the raw bits
+itself, e.g. to check whether a host is mitigated.
+
+The structure layout and size are unchanged.
+
+See SEV Secure Nested Paging Firmware ABI Specification (#56860),
+revision 1.60, section 8.5, Table 47.
+
+Signed-off-by: Connor Williamson <connordw@amazon.com>
+---
+ include/uapi/linux/psp-sev.h | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/include/uapi/linux/psp-sev.h b/include/uapi/linux/psp-sev.h
+index 536626abe6db..5c552ba8927f 100644
+--- a/include/uapi/linux/psp-sev.h
++++ b/include/uapi/linux/psp-sev.h
+@@ -196,6 +196,10 @@ struct sev_user_data_get_id2 {
+  * @api_minor: API minor version
+  * @state: current platform state
+  * @is_rmp_initialized: whether RMP is initialized or not
++ * @alias_check_complete: whether memory alias detection has completed since
++ *			  the last reset and found no aliased addresses
++ * @iommu_w_safe: whether the IOMMU write buffer vulnerability is resolved
++ * @is_tio_initialized: whether SEV-TIO is initialized or not
+  * @rsvd: reserved
+  * @build_id: firmware build id for the API version
+  * @mask_chip_id: whether chip id is present in attestation reports or not
+@@ -215,7 +219,10 @@ struct sev_user_data_snp_status {
+ 	__u8 api_minor;			/* Out */
+ 	__u8 state;			/* Out */
+ 	__u8 is_rmp_initialized:1;	/* Out */
+-	__u8 rsvd:7;
++	__u8 alias_check_complete:1;	/* Out */
++	__u8 iommu_w_safe:1;		/* Out */
++	__u8 is_tio_initialized:1;	/* Out */
++	__u8 rsvd:4;
+ 	__u32 build_id;			/* Out */
+ 	__u32 mask_chip_id:1;		/* Out */
+ 	__u32 mask_chip_key:1;		/* Out */
+
+base-commit: 33ef9b450225bf0e6d6578849a4491476db4c232
+-- 
+2.47.3
+
