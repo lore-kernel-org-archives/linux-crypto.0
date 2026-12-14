@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255003;
-	b=qJwYHDgIMWNwyTvvTVv23z/QZThEGFZ5qfD+jgL90tDG/mhegPXRPoElpYS0qmLCTr9f
-	 JK6HXuoyOngJawUsts/+a30Sd50cbKHCtskxl/iSD4d0wgl73ulaBm+ZrG0ZCWILT7gNn
-	 cgq+B22DrpwwxvbHhsGQi7V7cGm26KRGfVqBroJd9wJSmhX63M5jDFC5QSiIHdRoMogbD
-	 erFVGCcEOuL/FE8bcoqinx4gM8+5+JpxJSO0I+j6mP/XC+2/oucLLcJ8bJiUA/cSdVacB
-	 7aXbkhoRPZmHqyDktN1tWp5WqyFnr2mgd21MQxFj1wt9nAYlFMLKa9y2ERilABH1BrA==
+	t=1797255005;
+	b=NP8DU7yc9pVb+Q/mJMMQDzGkdNQ8Vqzh2YR9m3mxTOUd6qJHGeUAtC7leAW3s3cUknAK
+	 wBW8ac+TusFS0qbKcW7MEOjKPFFdBzghMBui+FNbUY83dGi+q0Y9s5HRFik0yqglbUzoV
+	 1HONMnDJjal7qJhGI/aaLf84az1E4JIfmMCsxivpE8Whdj1y+eOs+dAxq4bC0JpWxWStN
+	 6zX20YNVjLcglgVX5AoRJEdF2LMfHcaQxn3fXtAOwaXGmdqBzW1jJzcWNg6YTmu+S+7M/
+	 z3eCgG+eUhaYbIIZjtt2lGOr5CTis+fHmIi018BF0f94nS/v5tUtXkbt2yIvnnxEwPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255005;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=F+DmKoeoR99c6U1CLPMTgzje+3KhNh35XNSF+AJmyHk=;
-	b=5EVJB2Wab/yFWCP4pT/rFehINYXkgp44t62gjbdM8t63SzrH07AOOGwyVZ+gPCNpBGHH
-	 LiGn9/XHgJXxex/y0JHmU0g82HCOi8C17CSf9qtlatc1v9/QksX9niREu0zvXPiZnAGdt
-	 9mdO+b+f/AuHYZzIDyXtXzJZi/gcTClI2ltt1O0Mnk6loFYRy/nGbBAcGoWL4mUMq2nzY
-	 NcpAABtSB0bcRkubN5//kSKnPoDwbHrSoYpWFK+uKivacpGpX5U7vY7fmqF8dNAvNZJG1
-	 Mj0NjPP6d+chFkV3dVhD1nbMSU4bhEYPxEaDbGNWCBkuCjkPKMgqryrAbar6xCP7uBg==
+	bh=l/q8g3CBZ1idrzRm2sxUeBnlTkCr9FnQSo+AnnuK5nM=;
+	b=hcyy82mVTJZ28Bjosq4A2Uqttpt9JRJ9knxy7HIk+vNSu4d2XwNJtV0td0PnZeqxtJ24
+	 XW+Onrx43o/OvvC+Ok10uzYv+d2S9//7q0wfPw8VmgoJQVvXhYeDMKBe5LKzSIyEJnIj8
+	 vst/3bdQJr4I3tXiGnoBKTMwDGruZ2XsKAuiRWsh0guMFza1fY97QscACMKXqCobqJNWT
+	 hwUrR+Dv+pQeCJEItjaNQmxz67tF0ZCqvxwDMd7b8TFp7lXNou037eXLIjP2w7xa2J79n
+	 +/qQmhg8C4PBfuEVAPMI2nN/OQKYw/EgAIPAMrtbJW11KdFLZZlFKDqhTJdZ1XLxBpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAaYROSW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5g3qZi9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D20606A32E;
-	Mon, 14 Dec 2026 13:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CFC606A329;
+	Mon, 14 Dec 2026 13:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAaYROSW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D275B1F01564;
-	Mon, 14 Dec 2026 13:30:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5g3qZi9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD40D1F00936;
+	Mon, 14 Dec 2026 13:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255003;
-	bh=F+DmKoeoR99c6U1CLPMTgzje+3KhNh35XNSF+AJmyHk=;
+	s=k20260515; t=1797255005;
+	bh=l/q8g3CBZ1idrzRm2sxUeBnlTkCr9FnQSo+AnnuK5nM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HAaYROSWgp23SmDS2GNqRL8Yd0dNJkn4hd4VxuFkMKbaCM7TI57FuKWGTX2rZuNTY
-	 3RFIqsbwCEKQ7yaYbKGVTWoVZsjEXn4qHXrNRhPfHykaird65qW3xlhbgsqR3yDjX0
-	 Gcyqqg0znk/uXvjp4BMAnRK0qEWPjWpin1vKS10vlFHwAV8IkreV8Sj9O1jp9bBrJW
-	 vyqHDCYYsb91J6IGaDnbGL04vbBy9wywPJVGfA8ecEY0IRjT1iv/ovBf9FcKbBcwKj
-	 ToZZOofM0Y1IWm14UL/BIBOupb1if7XSrw+kd+XdF3l23/YxgeJidb5gCSeIoWSyyB
-	 zsKO+GOYz4pWg==
+	b=F5g3qZi9SVmkSH0iZ1mDkmvmR+3rVqp1bbH5LzQN5QU3Gq2i2zsM2tb9bq0MGNTZg
+	 Ddg0rDgqt8Vv7cIwWRj/L51SLei0Alcy1EXILRSlKMg+NJ2AAQ+quOOZzgx4yp9VeG
+	 S4KtF9DrFsHX44joaqHBQvwtSlDjrFjlmYK55UOBnxEXQjOFeIbKFEwqRnrPQBL6QO
+	 KGh92Wr1/FbjUNYGUsIXpLcMBEQbh/NfJRQul89yRe26UW0+9IJxjAJOXGpXuBZuE4
+	 NZyKPwtDt2NbsUEhQWTxRjeYDNCsg8Se4SVXCYDek8uXARc3XdHqF4hBdjxpRu1Z40
+	 kfm6ve6BB0yCQ==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Eric Biggers <ebiggers@kernel.org>
 Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
@@ -46,9 +46,9 @@ Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
 	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	linux-crypto@vger.kernel.org,
 	linux-mips@vger.kernel.org
-Subject: [PATCH 3/4] lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
-Date: Mon, 14 Dec 2026 14:29:51 +0100
-Message-ID: <20261214132952.11288-4-kaloz@kernel.org>
+Subject: [PATCH 4/4] lib/crypto: mips: Re-enable Octeon SHA code on little-endian kernels
+Date: Mon, 14 Dec 2026 14:29:52 +0100
+Message-ID: <20261214132952.11288-5-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214132952.11288-1-kaloz@kernel.org>
 References: <20261214132952.11288-1-kaloz@kernel.org>
@@ -63,37 +63,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-COP2 takes the SHA-512 message as big-endian 64-bit words, but the
-message words are passed in native byte order. Convert them, as the
-SHA-1 and SHA-256 block macros already do.
+The Octeon SHA-1, SHA-256 and SHA-512 code now writes the message and
+the state to COP2 correctly on little-endian kernels, so enable it
+there again. This reverts commit dd2a4edb26e1 ("lib/crypto: mips:
+Disable Octeon SHA code on little-endian kernels").
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/include/asm/octeon/crypto.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ lib/crypto/Kconfig | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/arch/mips/include/asm/octeon/crypto.h b/arch/mips/include/asm/octeon/crypto.h
-index 8015a79dbccf..8c9f61b0300d 100644
---- a/arch/mips/include/asm/octeon/crypto.h
-+++ b/arch/mips/include/asm/octeon/crypto.h
-@@ -144,7 +144,7 @@ do {							\
- 	__asm__ __volatile__ (				\
- 	"dmtc2 %[rt],0x0240+" STR(index)		\
- 	:						\
--	: [rt] "d" (value));				\
-+	: [rt] "d" (cpu_to_be64(value)));		\
- } while (0)
- 
- /*
-@@ -155,7 +155,7 @@ do {							\
- 	__asm__ __volatile__ (				\
- 	"dmtc2 %[rt],0x424f"				\
- 	:						\
--	: [rt] "d" (value));				\
-+	: [rt] "d" (cpu_to_be64(value)));		\
- } while (0)
- 
- #endif /* __LINUX_OCTEON_CRYPTO_H */
+diff --git a/lib/crypto/Kconfig b/lib/crypto/Kconfig
+index 1a5ca6409756..eb9fbafab17c 100644
+--- a/lib/crypto/Kconfig
++++ b/lib/crypto/Kconfig
+@@ -233,7 +233,7 @@ config CRYPTO_LIB_SHA1_ARCH
+ 	depends on CRYPTO_LIB_SHA1 && !UML
+ 	default y if ARM
+ 	default y if ARM64
+-	default y if MIPS && CPU_CAVIUM_OCTEON && CPU_BIG_ENDIAN
++	default y if MIPS && CPU_CAVIUM_OCTEON
+ 	default y if PPC
+ 	default y if S390
+ 	default y if SPARC64
+@@ -251,7 +251,7 @@ config CRYPTO_LIB_SHA256_ARCH
+ 	depends on CRYPTO_LIB_SHA256 && !UML
+ 	default y if ARM && !CPU_V7M
+ 	default y if ARM64
+-	default y if MIPS && CPU_CAVIUM_OCTEON && CPU_BIG_ENDIAN
++	default y if MIPS && CPU_CAVIUM_OCTEON
+ 	default y if PPC && SPE
+ 	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+ 		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
+@@ -271,7 +271,7 @@ config CRYPTO_LIB_SHA512_ARCH
+ 	depends on CRYPTO_LIB_SHA512 && !UML
+ 	default y if ARM && !CPU_V7M
+ 	default y if ARM64
+-	default y if MIPS && CPU_CAVIUM_OCTEON && CPU_BIG_ENDIAN
++	default y if MIPS && CPU_CAVIUM_OCTEON
+ 	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+ 		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
+ 	default y if S390
 -- 
 2.47.3
 
