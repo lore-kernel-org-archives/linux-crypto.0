@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797255001;
-	b=AFJl2D0uvCZVL2gY+5WLhDlLTXcLv6fPB0K/wHBmS7hStNAOu7N1h1aR8IVFA2sz8opk
-	 VnBkuz/1ojGG+PD+OmB2TtMNpS98jFsBuxkCzKCxpk+Xus4yWlxvd86hEdHgG8CFyGmlm
-	 rTKGFoDgK9c6BJTr07OFb7vpu1tj1DKGpmmoKU2YLkwUtDxHM8jxUzfDhTEHoMQMRd/r0
-	 qc5L3WLVBblh+oNJHSy5skCr3Q1/23SWQGCGXDNbwtgXOZFoiD3H50lRPttqci7PaRs+4
-	 jAsC0DkOeM/dbdQ6C98kq4YWBN5uQwfxj5XxuFOTKhTnSW+mTyUS+x/m8N96VR7hBDA==
+	t=1797255003;
+	b=qJwYHDgIMWNwyTvvTVv23z/QZThEGFZ5qfD+jgL90tDG/mhegPXRPoElpYS0qmLCTr9f
+	 JK6HXuoyOngJawUsts/+a30Sd50cbKHCtskxl/iSD4d0wgl73ulaBm+ZrG0ZCWILT7gNn
+	 cgq+B22DrpwwxvbHhsGQi7V7cGm26KRGfVqBroJd9wJSmhX63M5jDFC5QSiIHdRoMogbD
+	 erFVGCcEOuL/FE8bcoqinx4gM8+5+JpxJSO0I+j6mP/XC+2/oucLLcJ8bJiUA/cSdVacB
+	 7aXbkhoRPZmHqyDktN1tWp5WqyFnr2mgd21MQxFj1wt9nAYlFMLKa9y2ERilABH1BrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797255001;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797255003;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SUiZQ/Ulej14rlQV/q8Ffd6MS59Zzm0LbTYhD75qd0E=;
-	b=mvOPvjCWV3D8usr8Iru7Sqs26b8S7z4466YOx6++6gCPCenZH7mRgDXqFJunExMTvLmV
-	 U2G1VDw37+xm5OAvmP822hT3JIyLG8qSOGxLYwkWtZM0iC6WK8tcst+Jmxe2o0l9yHfa1
-	 WAkrKHNaJJ0jSkMF+91EtIHDxPVElbbbkm6N7fL4ltgt8lCTYMyhj7aoh6/Gjl+k+Bjee
-	 qWuBTD727UkZvEpm5HLjBjY6COn9j80Sbk2RjGeJXeCwN7Mno5zcLbJx5QN+/oQxzNuG3
-	 QikEaqYvHL0KIDyOgvCKY6FzywAd1Ny7LDwNa8wLLomVw3IeW99X5I9UvPafWUtf9hA==
+	bh=F+DmKoeoR99c6U1CLPMTgzje+3KhNh35XNSF+AJmyHk=;
+	b=5EVJB2Wab/yFWCP4pT/rFehINYXkgp44t62gjbdM8t63SzrH07AOOGwyVZ+gPCNpBGHH
+	 LiGn9/XHgJXxex/y0JHmU0g82HCOi8C17CSf9qtlatc1v9/QksX9niREu0zvXPiZnAGdt
+	 9mdO+b+f/AuHYZzIDyXtXzJZi/gcTClI2ltt1O0Mnk6loFYRy/nGbBAcGoWL4mUMq2nzY
+	 NcpAABtSB0bcRkubN5//kSKnPoDwbHrSoYpWFK+uKivacpGpX5U7vY7fmqF8dNAvNZJG1
+	 Mj0NjPP6d+chFkV3dVhD1nbMSU4bhEYPxEaDbGNWCBkuCjkPKMgqryrAbar6xCP7uBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPjtzHrs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAaYROSW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C376C606A32C;
-	Mon, 14 Dec 2026 13:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D20606A32E;
+	Mon, 14 Dec 2026 13:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPjtzHrs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB5B11F01563;
-	Mon, 14 Dec 2026 13:29:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HAaYROSW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D275B1F01564;
+	Mon, 14 Dec 2026 13:30:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797255001;
-	bh=SUiZQ/Ulej14rlQV/q8Ffd6MS59Zzm0LbTYhD75qd0E=;
+	s=k20260515; t=1797255003;
+	bh=F+DmKoeoR99c6U1CLPMTgzje+3KhNh35XNSF+AJmyHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JPjtzHrsrPAW0fzNNhnAV0hwu+rmD75Lu5j4NKZ6GneiDtKraX9wpUhMbzvQwCO1A
-	 T95GpZ8Ud5Nu8zXvncwGEUeskNYMYRjq5HAMZWrU+ZSSAMqU1E8NBpxGlTMXTkFHDi
-	 QrPBZU4PluGqTjTfu4MQak/vFoOMJ2B6EWqDZkeetjfXiHBl/3DOX8OPTfCxg+ecPG
-	 3IqggB10HCbr7Of6HvH2PyCCjLNRAQCq58dv5oHznQjFFRC7Awdc6x9clI3tsglNeG
-	 xCLor8LVQysVYHlYPG0lu82+BGg5/USRossV3t5UD2UM8Xk8SzLbGXogckjQkMrqDB
-	 byUrueEhIUsVQ==
+	b=HAaYROSWgp23SmDS2GNqRL8Yd0dNJkn4hd4VxuFkMKbaCM7TI57FuKWGTX2rZuNTY
+	 3RFIqsbwCEKQ7yaYbKGVTWoVZsjEXn4qHXrNRhPfHykaird65qW3xlhbgsqR3yDjX0
+	 Gcyqqg0znk/uXvjp4BMAnRK0qEWPjWpin1vKS10vlFHwAV8IkreV8Sj9O1jp9bBrJW
+	 vyqHDCYYsb91J6IGaDnbGL04vbBy9wywPJVGfA8ecEY0IRjT1iv/ovBf9FcKbBcwKj
+	 ToZZOofM0Y1IWm14UL/BIBOupb1if7XSrw+kd+XdF3l23/YxgeJidb5gCSeIoWSyyB
+	 zsKO+GOYz4pWg==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Eric Biggers <ebiggers@kernel.org>
 Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
@@ -46,9 +46,9 @@ Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
 	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	linux-crypto@vger.kernel.org,
 	linux-mips@vger.kernel.org
-Subject: [PATCH 2/4] lib/crypto: mips: Fix Octeon SHA-1 and SHA-256 on little-endian kernels
-Date: Mon, 14 Dec 2026 14:29:50 +0100
-Message-ID: <20261214132952.11288-3-kaloz@kernel.org>
+Subject: [PATCH 3/4] lib/crypto: mips: Fix Octeon SHA-512 on little-endian kernels
+Date: Mon, 14 Dec 2026 14:29:51 +0100
+Message-ID: <20261214132952.11288-4-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261214132952.11288-1-kaloz@kernel.org>
 References: <20261214132952.11288-1-kaloz@kernel.org>
@@ -63,91 +63,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-COP2 takes message dwords big-endian, and each pair of 32-bit state
-words with the first in the upper half. On little-endian kernels, also
-convert the last message dword of each block, and swap each state word
-pair instead of byte-reversing it.
+COP2 takes the SHA-512 message as big-endian 64-bit words, but the
+message words are passed in native byte order. Convert them, as the
+SHA-1 and SHA-256 block macros already do.
 
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- arch/mips/include/asm/octeon/crypto.h | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ arch/mips/include/asm/octeon/crypto.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/arch/mips/include/asm/octeon/crypto.h b/arch/mips/include/asm/octeon/crypto.h
-index a0d090309393..8015a79dbccf 100644
+index 8015a79dbccf..8c9f61b0300d 100644
 --- a/arch/mips/include/asm/octeon/crypto.h
 +++ b/arch/mips/include/asm/octeon/crypto.h
-@@ -12,6 +12,7 @@
- #ifndef __LINUX_OCTEON_CRYPTO_H
- #define __LINUX_OCTEON_CRYPTO_H
- 
-+#include <linux/bitops.h>
- #include <linux/sched.h>
- #include <asm/mipsregs.h>
- 
-@@ -26,29 +27,39 @@ extern void octeon_crypto_disable(struct octeon_cop2_state *state,
-  */
- 
- /*
-- * The index can be 0-1 (MD5) or 0-2 (SHA1), 0-3 (SHA256).
-+ * The SHA-1 and SHA-256 state is an array of native-endian 32-bit words,
-+ * moved to and from COP2 64 bits at a time.  COP2 holds the first word of
-+ * each pair in the upper half of the register.
-+ */
-+static inline u64 octeon_sha_state_dword(u64 dword)
-+{
-+	return IS_ENABLED(CONFIG_CPU_BIG_ENDIAN) ? dword : ror64(dword, 32);
-+}
-+
-+/*
-+ * The index can be 0-2 (SHA1), 0-3 (SHA256).
-  */
- #define write_octeon_64bit_hash_dword(value, index)	\
- do {							\
+@@ -144,7 +144,7 @@ do {							\
  	__asm__ __volatile__ (				\
- 	"dmtc2 %[rt],0x0048+" STR(index)		\
- 	:						\
--	: [rt] "d" (cpu_to_be64(value)));		\
-+	: [rt] "d" (octeon_sha_state_dword(value)));	\
- } while (0)
- 
- /*
-- * The index can be 0-1 (MD5) or 0-2 (SHA1), 0-3 (SHA256).
-+ * The index can be 0-2 (SHA1), 0-3 (SHA256).
-  */
- #define read_octeon_64bit_hash_dword(index)		\
- ({							\
--	__be64 __value;					\
-+	u64 __value;					\
- 							\
- 	__asm__ __volatile__ (				\
- 	"dmfc2 %[rt],0x0048+" STR(index)		\
- 	: [rt] "=d" (__value)				\
- 	: );						\
- 							\
--	be64_to_cpu(__value);				\
-+	octeon_sha_state_dword(__value);		\
- })
- 
- /*
-@@ -81,7 +92,7 @@ do {							\
- 	__asm__ __volatile__ (				\
- 	"dmtc2 %[rt],0x4057"				\
+ 	"dmtc2 %[rt],0x0240+" STR(index)		\
  	:						\
 -	: [rt] "d" (value));				\
 +	: [rt] "d" (cpu_to_be64(value)));		\
  } while (0)
  
  /*
-@@ -92,7 +103,7 @@ do {							\
+@@ -155,7 +155,7 @@ do {							\
  	__asm__ __volatile__ (				\
- 	"dmtc2 %[rt],0x404f"				\
+ 	"dmtc2 %[rt],0x424f"				\
  	:						\
 -	: [rt] "d" (value));				\
 +	: [rt] "d" (cpu_to_be64(value)));		\
  } while (0)
  
- /*
+ #endif /* __LINUX_OCTEON_CRYPTO_H */
 -- 
 2.47.3
 
