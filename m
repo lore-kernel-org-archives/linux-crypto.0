@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317166;
-	b=eWrg1CzMQc7L1UzQvKNEtgVBeA8YxRTh/yaKiEzm75aex5hd2ZXKguuTebc+oank4qeC
-	 7Zzl3G96hfkgOCXmxt7jYY6h6tCEV0kbvDL02uYDK40NEdeDWAY52EsO864j99BRE2cBV
-	 BuaF4/O8sfLaIt9v+5oq0/kg1etdAfY6la5VaBwMaMScThrM48fwlsGBtllBmFiBlDDHN
-	 Kh0h2m7OneRxa+EqlQslMgNmpl3iBd+TfdlAhRf11c2G3RnApwn6LVUeg09oi0HjT5Eog
-	 RRdBbKitQBjLiG6E89MipAIVQd1KOEqNuREwDOZrgq2gc0sAYhX76Ch0aYXI3u19YEQ==
+	t=1797317415;
+	b=P3FRTmfMqHQ8YHWxLWdFiGImw3zbLgZWCVmCAcOq2IwPZrcmScfraXk9kRz6dum9saGD
+	 KEwyRPvjO/yT96lvIZxJW7vuZ0oAMLQV1cP0dN+ZsGagZIpwnh7u8v1fBtGlJsIU+pK6c
+	 VcvD7LzNviSKn/Behs+MsEBKE0KaXjsNZGB54IhI6UpbxArQHlPVY1ZBBi4C4pCX9HisS
+	 4ALvGdYDBog7iuOmqFGDCvXnEseCQ1khKxVHoYveYQo7vp9kZHq6tmneFbgYHn56WdGjM
+	 d/ZZpyVKegEAeR2iX9XAtubQ5ANu3Jd4GdAQtfo21C8IkiBTQEvq1FfMl5tqRqWAKJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317166;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2a/qPLRqTqBa0J4GaI2DJ6xxWJMpAc/J7ksXriYY4Oo=;
-	b=tZGc6j5VLIvKy6w5xy6if0AoDJjYkDcMHCOQWAnCSWGiwDIMcWDfGdsshDQt14lv2Exw
-	 0B8f0Fk0f0fRKj3dq7ecglk94Pm71AqRs8BjKfQBzvYH5k+nbkRJxSZ+Q6smnRQcPMrfY
-	 hpa2VB05uC68sc2wjNifbwYdLdcxZbNtVPF5hexL77vZd6gUFRIn6r/uHPYzDDEwanBQz
-	 IJc/hoS2vZMSBClJYze8nHHR1+riwt1JUoqUb5vukCAPUKv8/QL8TJKP8uSkHra4KRIMg
-	 ijXpFkzTZ6d029SnqC46Ggnw+iL7KrkCES9udv3mvBOzcOCm0HlCI2PdYOCkztd018Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317415;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=RSB9gmPtammRLjx04eydoVu6+9sBHxDOPmVFXmZ5U+I=;
+	b=MiubOpHgpS21kY8Yg+4Ol98vNIAAfcj+V7IrzofAyAjhu2gjritsnYeeS+59aHflPriH
+	 gALjRbVSV7iZi/MuohzThLIyyGmbW/qghbBwuM2q2MetN0shV1/tfmokZYdInZUMAPfq7
+	 kPTeOaKXQO96KlQmPIgwnHqsdGUClbQ5RT+oRCMQyIKIJzsjD8OUWX58/Epu3XXOc+CvW
+	 ZUpKLRCZ6ArCz1Pb2DvWbPn2xTzdvqR4+viB77phoKa6i8uaIEIqYVpaMJpgEsuBocFDU
+	 1bl5tABABE5wzzDuftZ2Ck5+VyH9fzUXM8a/7oFEsQZVQPnQhIW2vxEJ7tEps3JkQig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOla3TXX;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BbCo/rpD";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0ADC606A31D
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 06:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0ADC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B144606A31D;
+	Tue, 15 Dec 2026 06:50:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOla3TXX
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e647b688a3so492052b3a.0
-        for <linux-crypto@vger.kernel.org>; Mon, 14 Dec 2026 22:46:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797317165; x=1797921965; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2a/qPLRqTqBa0J4GaI2DJ6xxWJMpAc/J7ksXriYY4Oo=;
-        b=UOla3TXXPi5kVKE6O3ZtgXsLA95lXvx3hyHxTbrgZiXJ4dhIgmecTylZ1NEE7YYi5E
-         OV8rXWvrwMNl0DBirorAhLcclswCpBt+w+C28WQkpi68ou0PeeArWHPGYE5CJaLLz7MJ
-         M94awbdBytF6b9bUjL3/vKFEqd0XMISOOjIJnht+Q5V3W42BES8JT4GoZ7L97uWYW6z6
-         /UJzRrJ3RVQZD/WLGNdTiNqWWF8vWF0J1NNWS/Xu+4Nin8yTWExhlxVOx/PuLczP5y8R
-         IUpyt1Hv8ATmA5kHPDc6diSEkol97qVQqqUHF9uR0eSahieDLmIC90xNS3ygV8DTktkj
-         AefA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797317165; x=1797921965;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2a/qPLRqTqBa0J4GaI2DJ6xxWJMpAc/J7ksXriYY4Oo=;
-        b=Vqce9WI84kdjqhMWzXbivIWW6taMKPziFVR6V7OonUUWbhCsLG1HziUg+4K2AXIQZx
-         eZ/ROIednCWr3maEYJ3CxprGfCWErJMCd3oZI2Th1yYWErXsyOoDdLs0rwIhibXPv5as
-         2PjMFartf+j7LqBMLGlarckoHOqE/CxUmhCMUZKBdvtJOLyRfzL3bAhNkjRuqC4haeXt
-         HZnzmWq8guw4b1SaoCQaDPrWaYNDKirJjo1UhyK69dIx+MrFR8hhJy/3hlN/oVoyfp4y
-         /e4//+SvZnMXC5DjYe26w4ZsOrokJfQ1fzP+KnqUZvfk+vBvhejHmqYmT2Lfyfp1GhcA
-         tlug==
-X-Forwarded-Encrypted: i=1; AL+hErEHM2MR5e3QRcAHxSXhC/nw6LoQJS7bspeUZejeC4i3ZfNpnD5KkIJIHI1JG7pIQMIdxeYTr4IAPXsoiSs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAm7/qMdeMbAug5aXxB/G154IqNST/UfyvMcBSh3UgWlUDigIo
-	FCvpzPufC1W+sJDAoYbEiKYezUI7prE36xoceWVdd63SmuVOUdltifUR
-X-Gm-Gg: AZFdTZd9qjBMtiYa2G15tYO81v/vCczcIeml0M7YT6bpmLJq5lDT80vQK3PtiGzja0g
-	jwvuuAjvvoGPkfXB+YK5dPSr2WkMvgGKvNG58lEYw6Pjjyos9u51Cjk2D3B8DPceGXFYOjy1t8r
-	FTYPjzbA53JABqhd2xwVjHpg0EZI9OVBveG8RCPvLb2uk85GIzhelJxSUutddEFSpvttFZOE1N/
-	0eC8Cw+xxBshvshA3VmJ6VcHCDL1ARuFOY/NXhvgIu3ZQ1qodmNbQNEuV23pM79ugISsPzXP3rD
-	ZyYud1SnXjHnB3ciaHzOatpUZH0Sp1248pGRdSJpRowM8Ai75oqcrbmX4OTqh6Yy5LV/8LRE3s+
-	dbm+967dmR8deIsNq0vrnIlncSMjDXrwkiN8hyJOnLZAtXyBYM3nEf3h2g03RCgYxEsddP+B2Ls
-	PRRMJwnFTRKKZ6hA62hq3Ga76bEUZLrTdTHHtSwROrmCSNrWbPXE4rfoQJVQueSdtE8D7zy3t++
-	Qh0CKn28kVe1mD6pd0lgUewyBXSBV9FqgRA6peeYWJT5kIj3kVcdE5jOuHctzkZ6b/7QrTvXbC3
-	ezfK0w2WEy2GA3qfP/zxNfXqoo/vJQ==
-X-Received: by 2002:a17:90a:a81:b0:3b0:a7b5:c044 with SMTP id 98e67ed59e1d1-3b931c9d9a6mr514114a91.1.1797317164825;
-        Mon, 14 Dec 2026 22:46:04 -0800 (PST)
-Received: from raiz ([45.251.35.28])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm1893099a91.16.2026.12.14.22.46.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 22:46:04 -0800 (PST)
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-To: terrelln@fb.com,
-	dsterba@suse.com
-Cc: herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-Subject: [PATCH 2/2] crypto: zstd - Fail on incomplete compressed input
-Date: Tue, 15 Dec 2026 12:15:45 +0530
-Message-ID: <20261215064546.17004-2-raizudeen.kerneldev@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215064546.17004-1-raizudeen.kerneldev@gmail.com>
-References: <20261215064546.17004-1-raizudeen.kerneldev@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbCo/rpD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B1D1F01564;
+	Tue, 15 Dec 2026 06:50:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797317414;
+	bh=RSB9gmPtammRLjx04eydoVu6+9sBHxDOPmVFXmZ5U+I=;
+	h=From:To:Cc:Subject:Date;
+	b=BbCo/rpDjXmvvMIYc6rYCZvDmW/IcWwMRCy/yJLPlQ0Z6gEmBflSWSmm9bFwIasBr
+	 AKB7BcVmhQpXlZa8oeF+BvNdTSjQ+pCAi/02jrLPK8XW5h3gyzFVqwYZqD5cW5QKvi
+	 KX96dyhD8LDpxKYzLSnAM0RBPOtWkuFHz/IngwqdyMIrk4lgjG1AjQVMbjZ3BDO+XG
+	 akpPOS3rCuvq+cFi5Sw8Ca7jQI2KTKZM3zrE6mAf3/t5E6DgTzf+TSoY6aBOCv4h3X
+	 mD8Yo/gEK7z1ftq+4fM3tBjgJrkVgzip8CAJapOOqFTJoWxjL01E2lRfviXkEB2QGi
+	 en3Oij6PkppkQ==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	Lukas Beckmann <lbckmnn@mailbox.org>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] lib/crc: x86: Yield kernel-mode FPU section occasionally
+Date: Mon, 14 Dec 2026 22:49:44 -0800
+Message-ID: <20261215064944.567323-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -100,49 +58,126 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zstd_decompress_stream() returns zero only when the whole frame has been
-decoded. The driver never checked for that, so input that ended in the
-middle of a frame still returned success with only the data decoded so
-far in dst.
+Since x86 kernel-mode FPU sections are non-preemptible (and also disable
+softirqs), limit kernel-mode FPU sections in the CRC library to 32 KiB.
 
-Return -EINVAL in that case, this matches what the one shot path already
-returns for a bad frame.
+The choice of 32 KiB stays under 20 μs (the target requested at
+https://lore.kernel.org/r/ax-nJgz1ks7sE82U@lukas-arch/) as long as
+throughput is at least ~1.6 GB/s, which for CRCs is quite conservative.
 
-Fixes: f5ad93ffb5411 ("crypto: zstd - convert to acomp")
-Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+Modern x86 CPUs achieve at least ~4 bytes per cycle, now reaching up to
+~15 bytes per cycle with 512-bit VPCLMULQDQ.  Based on published
+instruction timings, the worst cases are old CPUs such as Intel
+Silvermont, Westmere, Sandy Bridge, and Ivy Bridge, and AMD Bulldozer,
+Piledriver, and Steamroller, which are limited to roughly 0.8-1.1 bytes
+per cycle for PCLMULQDQ-based CRCs.  Even on those CPUs at low clock
+speeds, 32 KiB should stay near or only modestly above the 20 μs target.
+
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- crypto/zstd.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ lib/crc/x86/crc-pclmul-template.h | 28 ++++++++++++++++++++++------
+ lib/crc/x86/crc32.h               | 31 ++++++++++++++++++++++++-------
+ 2 files changed, 46 insertions(+), 13 deletions(-)
 
-diff --git a/crypto/zstd.c b/crypto/zstd.c
-index af011de06273..7726d4e294e1 100644
---- a/crypto/zstd.c
-+++ b/crypto/zstd.c
-@@ -252,7 +252,7 @@ static int zstd_decompress(struct acomp_req *req)
- 	struct acomp_walk walk;
- 	zstd_in_buffer inbuf;
- 	struct zstd_ctx *ctx;
--	size_t pending_bytes;
-+	size_t pending_bytes = 0;
- 	int ret;
+diff --git a/lib/crc/x86/crc-pclmul-template.h b/lib/crc/x86/crc-pclmul-template.h
+index 124946f441a97..3f9964c66e8ba 100644
+--- a/lib/crc/x86/crc-pclmul-template.h
++++ b/lib/crc/x86/crc-pclmul-template.h
+@@ -12,6 +12,7 @@
  
- 	s = crypto_acomp_lock_stream_bh(&zstd_streams);
-@@ -269,6 +269,13 @@ static int zstd_decompress(struct acomp_req *req)
- 			inbuf.size = scur;
- 			inbuf.src = walk.src.virt.addr;
- 		} else {
+ #include <asm/cpufeatures.h>
+ #include <asm/simd.h>
++#include <linux/sizes.h>
+ #include <linux/static_call.h>
+ #include "crc-pclmul-consts.h"
+ 
+@@ -50,18 +51,33 @@ static inline bool have_avx512(void)
+  * to userspace, since the XSAVE and XRSTOR occur only once.  Considering that
+  * and the fact that the [V]PCLMULQDQ code is lighter on the dcache than the
+  * table-based code is, a 16-byte cutoff seems to work well.
++ *
++ * Limit each kernel-mode FPU section to 32 KiB.  However, don't split off a
++ * tail of 128 bytes or fewer, as that would be inefficient; this also keeps
++ * every chunk at least 16 bytes long, as the [V]PCLMULQDQ functions require.
+  */
+ #define CRC_PCLMUL(crc, p, len, prefix, consts, have_pclmulqdq)		\
+ do {									\
+ 	if ((len) >= 16 && static_branch_likely(&(have_pclmulqdq)) &&	\
+ 	    likely(irq_fpu_usable())) {					\
+-		const void *consts_ptr;					\
++		const void *_consts_ptr;				\
++		const u8 *_data = (p);					\
++		size_t _remaining = (len);				\
++									\
++		_consts_ptr = (consts).fold_across_128_bits_consts;	\
++		do {							\
++			size_t _chunk_len = _remaining;			\
++									\
++			if (_chunk_len > SZ_32K + 128)			\
++				_chunk_len = SZ_32K;			\
+ 									\
+-		consts_ptr = (consts).fold_across_128_bits_consts;	\
+-		kernel_fpu_begin_mask(0);				\
+-		crc = static_call(prefix##_pclmul)((crc), (p), (len),	\
+-						   consts_ptr);		\
+-		kernel_fpu_end();					\
++			kernel_fpu_begin_mask(0);			\
++			crc = static_call(prefix##_pclmul)(		\
++				(crc), _data, _chunk_len, _consts_ptr);	\
++			kernel_fpu_end();				\
++			_data += _chunk_len;				\
++			_remaining -= _chunk_len;			\
++		} while (_remaining);					\
+ 		return crc;						\
+ 	}								\
+ } while (0)
+diff --git a/lib/crc/x86/crc32.h b/lib/crc/x86/crc32.h
+index fb07ed449ae4e..52c6ad5edf2c6 100644
+--- a/lib/crc/x86/crc32.h
++++ b/lib/crc/x86/crc32.h
+@@ -67,13 +67,30 @@ static inline u32 crc32c_arch(u32 crc, const u8 *p, size_t len)
+ 		 * crc32c_x86_3way() and crc32_lsb_vpclmul_avx512().  The latter
+ 		 * is needed anyway for crc32_le(), so we just reuse it here.
+ 		 */
+-		kernel_fpu_begin_mask(0);
+-		if (static_branch_likely(&have_vpclmul_avx512))
+-			crc = crc32_lsb_vpclmul_avx512(crc, p, len,
+-				       crc32_lsb_0x82f63b78_consts.fold_across_128_bits_consts);
+-		else
+-			crc = crc32c_x86_3way(crc, p, len);
+-		kernel_fpu_end();
++		do {
++			size_t chunk_len = len;
++
 +			/*
-+			 * zstd_decompress_stream() returns zero only when
-+			 * a frame has been fully decoded. A pending frame
-+			 * means that the input was truncated.
++			 * Limit kernel-mode FPU to 32 KiB, but don't split off
++			 * a tail of CRC32C_PCLMUL_BREAKEVEN or shorter.
 +			 */
-+			if (pending_bytes)
-+				ret = -EINVAL;
- 			break;
- 		}
++			if (chunk_len > SZ_32K + CRC32C_PCLMUL_BREAKEVEN)
++				chunk_len = SZ_32K;
++
++			kernel_fpu_begin_mask(0);
++			if (static_branch_likely(&have_vpclmul_avx512)) {
++				const void *consts_ptr =
++					crc32_lsb_0x82f63b78_consts.fold_across_128_bits_consts;
++
++				crc = crc32_lsb_vpclmul_avx512(
++					crc, p, chunk_len, consts_ptr);
++			} else {
++				crc = crc32c_x86_3way(crc, p, chunk_len);
++			}
++			kernel_fpu_end();
++			p += chunk_len;
++			len -= chunk_len;
++		} while (len);
+ 		return crc;
+ 	}
  
+
+base-commit: 798bb7cc5b1fadd8fbc08e218a509c04ff53d952
 -- 
-2.53.0
+2.56.1
 
