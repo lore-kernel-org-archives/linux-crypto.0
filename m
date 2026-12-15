@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303366;
-	b=rIyHkvdhsqFEszdLzFcTW5g/zp+7pB8NasARBG/YWDC2Tuxr0Xdn/YNyXn5ZI1w1Jav5
-	 T2GwxqeXt5/qAq02o6oYn8eORsdu4r/ypolA3/xeyBObyUEYF5Uzcd66VrtDOZeF9NIUA
-	 maa8JYd+AaBBgCaBqe7F46DnFEPR9ievOvc6zYXVISLJJNIICQcpIKpz2d+k59WvZqCec
-	 eXqBAGWpxU3ldbYmv19n9gjugPMDBKYs1KEXmv6HYxBju/xxO4fIuXdmoFMR+Wgm9UEK7
-	 qLvbQStlq9GFSgqIiE4Ouh+rvvtqg14Y1eIQ1d+vAyr6k+lRkiSRjtpaHevEHBxMfzQ==
+	t=1797308091;
+	b=HVmF/GAWLcRhwaAVX4MKobochjYP6ips69ywT5XD8VtnuOkWQuIEZNcnpOqnvv9uzjf6
+	 5Jm3W2TtcVvwfglaBGpcVLDCxqTK1IpnH+jP+ofIwOzDrv1StQ34A2UTjQvRz+84hFzin
+	 oMjCJq4Jkl7B2xq4UzZe0pFFzHQKmR63ZuLzTFJNxOAO/36Kx1bySVOHM3Zl44Zeateop
+	 TIeYZksqv7H7JMuckwhDV/3ZpUnl8yv/xN7+XwRx1EcNSLh49aUkBQ5K8uSl4fG1idnbb
+	 hdwq5AYV4qcB7YEnSkPRGVlKxH+/I2xaGGbMv3d53hGukiG+EnMRBO/vg7m9lWqfbzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303366;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308091;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sEil9bGx3iNfEK4y+vjg895StXNWdiTv25OJEt38Ve8=;
-	b=mO+6axgHQPDzqiG8GvhHk5LRCH95Yh7ncHK+OKaExPgDymESTAegNFNvNGaJaF7O+r8m
-	 ruOwT6H/FlMKQ1lk4t+GGbYyDcQA2dvGz8U1t9sUC1l9eoEYyNMWlgi/TLTCfX+MU5bPm
-	 C35MUEtw/ZoAIOMY2muis+NF17poHXAVOpAvn5mv8sgm/K/Yabnp2fc8Zko5z046H2+Me
-	 PbYpYNtNMkmamcMVcyQIqFCbzeOPcBdcKMQuybwVSl8l7Qgz85vKzxQtJ1Ek2EVsLe85m
-	 BBD4DO4JNMGZEHy4pYaW2oCkIIZgA9klep+AR8tgv5Nh3RNR8OiEgdC6/9HFE5tof5A==
+	bh=0MVwNKv3f3jsoWal6SY4KTKP1ibkwVfjspfSCs/IyMw=;
+	b=EUB5V42G3FyhXtyi50rW3sDd/mNnBGdlLQAtZiaAuE8aWCp3pdW9pNxgyKlMj73rBpWz
+	 6xwFBAuE2uMMIBxwclJyOfvzlqp4TKWKEE/TreAHSVfP4zHhYZWT+pE3YHSyIg0aqHw9q
+	 zE3EH8FrotVmF4JQm5BkuzreAn2KpkggEZAGRChSbuoygPhMWpMgL+OUCUo4879DBdcLp
+	 aUs7hNtkiJcRpxiNg/Num6sDcHTaFD8xDlcVgxEbaSuvIEXOY8xLYaITRekWQFNz6sTFy
+	 zcnhAEN9D+laHAFeUomsjiL3a/2+0q1HQjqkyMo8E/ha5Lx2tjLfSZjANqlcVwD1a/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nY6aT/Md";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCRCCHOM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1211606A33B
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 02:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF47606A31F;
+	Tue, 15 Dec 2026 04:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nY6aT/Md
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 596FC1F01565;
-	Tue, 15 Dec 2026 02:56:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCRCCHOM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B8EF1F00936;
+	Tue, 15 Dec 2026 04:14:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303365;
-	bh=sEil9bGx3iNfEK4y+vjg895StXNWdiTv25OJEt38Ve8=;
+	s=k20260515; t=1797308090;
+	bh=0MVwNKv3f3jsoWal6SY4KTKP1ibkwVfjspfSCs/IyMw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nY6aT/MdDyyjk+WUByYK8q81mpQ0ztya1E/eBqpEEArvpRiNTeTHVTXK4ZhZr8gE/
-	 OvFXekVCst1LLhhVvBrKbHTTOIhBto4lUk91EmGMyRnFzCZEToVevxp4xFnqwK6OkM
-	 WuiGNZ/v7TlLdCvD0XD4r+t3FBeOOxpvQgwA6VppLJD/Kb8YRKwVToMluj+LlGrSg8
-	 AJB21D1s2IVY7F8wgnzCkbkX3bLuvL1fYTfe7PJC5vKAPrT/88CMdfsN4d4UfVhabt
-	 M4xLUWFOBF1YpdnY/79uC5TjMVGwYBtThiAS7o4PByRszAMxX6l/l5fMj2hnZvj9Ih
-	 AHS4B2PRs8w6w==
-Date: Mon, 14 Dec 2026 18:56:03 -0800
+	b=YCRCCHOMyYmuCOD3MnORoQFJFfYCG//9pMymvzNgU3Wj3V3zHGUGf8X//Qo5YySRg
+	 0bbmc83Fb2hyHunuADVNgfNNCBZGaXRnWcdZDqKeOhmXYwXVLq9M4OasScPijqAIfW
+	 WFztvR7HmMOg9mK0DvLgbKM0deEdsDVZ3rvFiWUDsJx5lV9Yk/VOM4RfRGUPzU0fma
+	 fARt8kqR2ov6Es2Kcj2HRmwOz+kpgQ06XiBkGD6Ia/FCZPFH0lXFLkGbbCw91Q5LLO
+	 X+jcCeGw1SCW907wyMcDl+TolkwGatpmlW37qMmmh9mxXj/BIJclLt/ploIkvvkRCM
+	 jzOj437l8x3oQ==
+Date: Mon, 14 Dec 2026 20:14:49 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Shreesh Adiga <16567adigashreesh@gmail.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH v3] lib/crc: Improve Barrett reduction for arm and arm64
- CRC-T10DIF
-Message-ID: <20261215025603.GA2830@sol>
-References: <20261214165019.501112-1-16567adigashreesh@gmail.com>
+To: Imre Kaloz <kaloz@kernel.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	linux-crypto@vger.kernel.org, linux-mips@vger.kernel.org
+Subject: Re: [PATCH 1/4] lib/crypto: mips: Remove duplicate Octeon SHA macro
+ definitions
+Message-ID: <20261215041449.GC2830@sol>
+References: <20261214132952.11288-1-kaloz@kernel.org>
+ <20261214132952.11288-2-kaloz@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,28 +62,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214165019.501112-1-16567adigashreesh@gmail.com>
+In-Reply-To: <20261214132952.11288-2-kaloz@kernel.org>
 
-On Mon, Dec 14, 2026 at 10:20:18PM +0530, Shreesh Adiga wrote:
-> Use 64-bit polynomial structure to implement the Barrett reduction
-> sequence with 3 PMULL rather than 4. This is based on x86's
-> implementation and is described in the Intel Whitepaper for 64-bit CRC
-> reduction.
+On Mon, Dec 14, 2026 at 02:29:49PM +0100, Imre Kaloz wrote:
+> The SHA-1, SHA-256 and SHA-512 instruction macros in
+> <asm/octeon/crypto.h> are defined twice, identically, since the patch
+> adding them was merged through both the crypto and the MIPS trees.
+> Remove the second copy.
 > 
-> The fold constants are kept as 16-bit values, as they are shared with
-> the non-PMULL (p8) code path. So unlike x86 crc-pclmul-template.S logic,
-> x^48 * (x^80 mod G(x)) can't be taken from the 16-byte fold constants,
-> and is kept as a separate final fold constant instead.
-> 
-> Also change the Byteshift table to be similar to the crc64_nvme one
-> and replace EOR with 0x80 by bitwise-not MVN which saves one
-> instruction.
-> 
-> Tested for correctness using KUnit for AArch32 and AArch64 using QEMU
-> for both p64 and p8 code paths.
-> 
-> Signed-off-by: Shreesh Adiga <16567adigashreesh@gmail.com>
+> Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 
-Applied to crc-next.
+Applied to libcrypto-next
 
 - Eric
