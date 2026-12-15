@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324148;
-	b=ibRV0FfVdLmZmn2kl3dxni+hudgioZVP74oOzr3SDZftsOT3qMphn2ef3EL33ROhqUyr
-	 vuyfuuCywZlY8161BKiRKFAcH4R5zBO7oTmpGpMNsVcv/kV6SO5+C3kLY84r0SmBMK6Ou
-	 JcwnXs6QBSl7BaZIRpoan5C1vpeqsP+8HaBaBIhsZIgdmDx7wKBoIKwlF9FygFnhLfIBm
-	 ioPpnBk/TJxD144OPqHWybZbc3PBG/tOTGSVoYjYpH4WzqcGAH4cAQUFDkqBE42zneluf
-	 ujVewhoNsxafuT9sVxZsuHqwbM80bcghqFzRdu+kgKuvNalpP+gbTAxKqBa/I6Lr+XA==
+	t=1797324149;
+	b=yK48ml1gAbLtjN6lBxUOnzZmw70nbE+wB+YKD3PWqibQtlsblTOQXRnky42jCBscaNHa
+	 XxFNgdMcCtMhoAalsfpXdsqPz0ysn89RwVxbysHjQzDsNT3zqvMDlM4BBCcYNlaC+6GQr
+	 Nq/KhnPEHZn1+E3iD4PNYeBAL4rsTYvT1SOLnG1xk8cQVawxOe5acaEcmk7LMjTWGtUlG
+	 BDy/BdXP3Zc5OMbPE8QoV5rP0ga406HSexU5MoM0RLfpRKofuYwcLSDg/5/3mxE48hZ1t
+	 6RO7mUM/WQ+lW6RkEydDVjd6Qjdgt+84up6WQb+b8E/drk4IWTerQulraQczkVQBI5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324149;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D6DhIdsKFjpMthiomMpYQ/HmvyMJkhahHzkQokXe50Y=;
-	b=VfUt4akkjsy12A+4u11E7pTXlP4tZGQjUENZV/X9QjGu72p+KabgctA9AUOTPWAlipsG
-	 LvuOnFVFVeBLdnkcXYeI9QzrOY5kCQG/PlqteMOVlrn9DQj3m1ub9v+AY79Lxxm+uLilP
-	 tDldYfHLSB9ePOBefEKeY5C6zeMXBFHBW7dVcymPc8NBw+DPcZltgxEZSAPpjd4mq+cPz
-	 aW9MQBRwFI/DnviIfCAUMljLPb316ErV+H9nCuSBy+/ZeJlvQ8dqHgZ0+XxRjOqCcax8R
-	 KIH/TLXEJBxuNMYfhHE55hgbvRH/kmNpYcAAP5BrB6DHN2QdkrVJlnQkW+tTdgKkGUw==
+	bh=jmX5pyP0NFT5spc711qLPqI/QwAn1pkt0K+60ccOHDo=;
+	b=IXY9n6eTluxt844PBDQLo8HNDYG241Ey6jN7Q4iehpzMe89Icr/wukf4e1mjd3Relfxz
+	 0C7kQo6M4uMkowJxhKOhSnk6G2FhlJnRPNUYkcdPtjO4tnJvi/kT0MuaUBDUt4bnpfSvq
+	 mfJ11z4+6vnZ4vrUEshiN6oOWGvjgKCwhDCmB7UIfWRRor/fYuKa7WhoVVT3gOBZaUVIf
+	 xb9fHCt9zAfKpUwvCq4JBqA0FG8rwVW3J7Yi0s537r5MOHrnhm/Rrq+3HyCqrzxjzKRke
+	 KdPuDr0yTg6cRDjkznD529s6V5w1F25MjlpQkTfoG/1K6/XYY6Kr+guUVbn7dNzvPHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IZXln8C1;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z3bpfaQc;
 	arc=none smtp.remote-ip=74.125.82.48
 Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16259606A6AD
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 08:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16259606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDB760A2601
+	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 08:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DDB760A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IZXln8C1
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so697783c88.1
-        for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 00:42:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z3bpfaQc
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so444625c88.0
+        for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 00:42:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324147; x=1797928947; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797324148; x=1797928948; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D6DhIdsKFjpMthiomMpYQ/HmvyMJkhahHzkQokXe50Y=;
-        b=IZXln8C1uMOfXAporYPOJpfk9Qm2QUMAYVtZdafTQlUrQz3K/Wu/KGEoT0EUmJStre
-         xrymNQ4lZaVO6y99rDELdeEgn/VdT/UR/hgbhSP6vPtRgSEyMPZxXB4TS9uKSmJQUJdU
-         iHBAR58vscfyXYb5E5O2xMFiDa7ToX8+FIVoZbz8Vjjr/DDEtQSt2wTCH2m7uPKdBK9i
-         s+wK0cVjurLRr2e8VP1c03OKSYWOji/TYzaHLrr/31lEccj/B8i1DOOkScwL76hp//1H
-         7AGqBOcKmPNCkB/tiGBOwyuh+M0HHx1wFRhMHwwLOM0sB0dxL4VfRIVDwzU/VkD1pATF
-         DnQw==
+        bh=jmX5pyP0NFT5spc711qLPqI/QwAn1pkt0K+60ccOHDo=;
+        b=Z3bpfaQcNPIcy4HpMZZFeZelcdCe+VBb8BIHhgW5vznf2x3ziPL2DI4MuSmxcLappm
+         gakZciLDDLkaJcOWFQuNrYq2NIuhK4uEQA5WMV/37rrbmcNoJn0wb9whhyKNgjewcduH
+         vRIPs3dPzdxgWXqeo83Nyxf1PBhL8wCSsy1RVtUOcNayEBcVVSd7DQqqxHGLn3fyHDcu
+         nrriC0l5gLOE6dmTeGqT03eN9WnzKhx0EgOZptxjUVbdoizbdjgp01cBO2LKf5Nd1/Wj
+         4NHk1DLMXfAXIUcvX2R/ahcvAoVK+ieL6O4FXa1xIgm6ViPvayqElZVS1J/1cG6tQVul
+         3ZQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324147; x=1797928947;
+        d=1e100.net; s=20260707; t=1797324148; x=1797928948;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D6DhIdsKFjpMthiomMpYQ/HmvyMJkhahHzkQokXe50Y=;
-        b=oG/V8EPBiiTK5YKTQzw87TNrTRj/D9fxqSt7mVS6qNOq0m3VlXY5FYbLkPFeaHJBqW
-         LRg0V84LnPYMMc8QHluI97vIDYvUqVij+7+DpcRCIK7OPlK4oNbdyPl6J+hRHWNKollu
-         ASKZxnzMURy4WM0gW0yQvOb9YJ9y5ILqI0LigUZcQz/aBMmHJlA8iWNUovavZ2eBhD2G
-         ERZOcwnUAuh2PpmhjdBgeVT4u+dGjMWJ/wMY89w2aYK4L+BCp7JLw41QJ+CNIKfjEbel
-         R6aDHOyApSL26zx9wopth9GgGzrCuV2aERDZou6riFi8gqGYXigFTMhkme1XBJZLJeOn
-         dFWA==
-X-Forwarded-Encrypted: i=1; AL+hErFwZdf6tO3MFHYnNuh6NPtG8MrN+Ceph0s+fy3luNUhEfBsBqYYxrloVxVqYlhMovsnfuSgpX0GavK90J4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YcSxKqJ7YPJoIZ7k8CGO1Fv0kD467E45vcOg52iQyU/d1cpU8
-	5A0Cpkk9WNBzSbsPoM0lKJMWmRLqoT8NfQ7VC8NTXKU1ibp/D6xGX8ob
-X-Gm-Gg: AZFdTZe7+h2J2al6KjWbZI3LaRzBtmZ6ENt8Ezly+rjtm2XgEdfOW+uX4rcgibgQLmr
-	1Yn8Djnhh5jhf8tncJkCnlQwiF1Zc+QdF+w8w9CMpc721Dcbd01X3NKEa31TYZX3Lw+4y3nS88C
-	bi/z3IVxKnexUMzcgDXiZm5K6XzYqIs/XBKUHRiXwybSWC37ZHkEgv8qLNkx9Ryb/F4c4GCDx3O
-	gDL387EUtarUkAoqmKUKF1zJNXU9Sgj3GJi/FOoZLpEzFgjqs2xFuHjNHQyO6DU3ZZKnKDimRa6
-	51BRPbbDCkz4EZHNFXRAx247osZ7g7wfnbtSwEU1NV0rGT7Tr9WUmqmJ3L74gxsanXZVJ3twCth
-	31vinbi6H6H5+EN/7XSEn4KewdhiMTQpc/Nl0QWpku/iFvhy/RH7x6otZclQ7GRrzLu6N9+Tp6X
-	z6hTmGZffE5l2+ZqteO3zFtpVeygVlHGXcggNV8N25XblT4iJ/96sONM+8+yNtlhWdzlHFN4swq
-	xRJm2m6wxentF5k2Ad+jOkSn4ze8hJO1hcISdK1MPPSHJ8VCxVs5nSGSQv588yyavI1CDf6/Z0u
-	Eq0IkPq3t8CZhJn+hqDXveOJ4YtlIKBcpb5iTQUTsqFfhYZA9cOan+M6HWVrqk0=
-X-Received: by 2002:a05:7022:b18f:10b0:1b7:7753:28a5 with SMTP id a92af1059eb24-1b777532949mr3756095c88.7.1797324146996;
-        Tue, 15 Dec 2026 00:42:26 -0800 (PST)
+        bh=jmX5pyP0NFT5spc711qLPqI/QwAn1pkt0K+60ccOHDo=;
+        b=Ds8D5ygvNKr2mMIwHUePR/kNQeI1AaA/5uEULczicUtKg07TtTMPFcsXyLfKOdPpwT
+         F3F+JDtT7O5OqRigBf+Mg0P+SpEJPQBfR5lAe5M1y22Vq3tKlNadTbOfwXVLtL/Q0qFT
+         8qu9niANcncecDdlPYtypapG1RU902xoGsC+zIRUag5vYdZ1Nc0TTSvUowdmgRKVrNsG
+         TBgsUctrn8Abpkwv7Fo6hrcZeYGRd/RPzSNO7CDeD0F8df5eEWzSPDx3gg30yGaUeudL
+         C+9YGLx/zjHWONcwU2h6t8FGwwTyj6W260wsCq6mXY2pqArkgqokYWZan2lL0YTF+ApK
+         tW4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEvG5CVSACwVxQKMZRVc8DZT8bZpphjOF0YFrlLirE3/fvXJdmv0B/tWNep86zfmu6D/JAGvvez/IVCYHM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/K8JKE3SWjcyIY/57oPL2x3x28mO4PtmIKHZMIuFoAD2jlqf1L
+	ln9CPGm+Lg+u+vJalATJZC55e5ie1VPW7qLU90UvMH9ztSG+9hk5bESN
+X-Gm-Gg: AZFdTZdkPaIHOgLvZxPxfvQ88O5Z4Bg11rC5l6Kk5BhaPFADzowSYw8NVTyoh9cv0Vn
+	b+8NtX8pQlaOUG6B+4oT9r6tAYjnO7wWGtb6f7uSr9cu4YIRVmx56o7oFV98zra/hXMThbl8TIR
+	TCfllS1gZYeU79TjNQ3UIX6u7nOMlFyMpcEB0s7qVQcNc/EY6/ASdWyGPykpe9Gi03sD96WMVmJ
+	g4gCXhu05FQW//zLIPTKGWew0qn1gp8GIEke+eG5Q5M0WB0VGnl/0lSDoEEMHDAgPQXa3JQ0nAw
+	D2jNKaXovmgvricl/w11Jgj6Rgr7BqDL7I4L3w4+ml7C5/csIcB6WoOfcNY18BpeFvXrjF1DOYO
+	YIFmNFW1mzIdrRc2jb+RhHiCBpO8qHYaEQ03LeLNGPVdW2A0Ajex8giAQpV/zfL2A1ZfgnBCoLS
+	0Fs7YQ+39H915Cpd9T9HHpgg8/7gIAif/UxBdg2XpsqFOr6dCT5YPUkb1++/kJ5ENuQag76KsJx
+	6xqzUPS2RtDYIHkj/a1FCT7ROhKiuv2XDHyHtgtr2kPI8P25ThJ+A2iwFo+4dAOEt76XgdY6lgd
+	xdnTlxV29H6KtgrTj6vmUz2p13PhuPJ35S6vhLgn1Q==
+X-Received: by 2002:a05:7023:c9d7:20b0:1b6:1fd3:dece with SMTP id a92af1059eb24-1b783bcb038mr1192473c88.7.1797324148215;
+        Tue, 15 Dec 2026 00:42:28 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm2702177c88.5.2026.12.15.00.42.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm2702177c88.5.2026.12.15.00.42.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:42:26 -0800 (PST)
+        Tue, 15 Dec 2026 00:42:27 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -93,9 +93,9 @@ To: hannes@cmpxchg.org,
 Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org
-Subject: [PATCH v7 03/10] mm: zswap: Store large folios in batches
-Date: Tue, 15 Dec 2026 00:42:09 -0800
-Message-Id: <20261215084216.426-4-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v7 04/10] mm: zswap: Batched objcg charging/referencing and pool referencing
+Date: Tue, 15 Dec 2026 00:42:10 -0800
+Message-Id: <20261215084216.426-5-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
 References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
@@ -110,19 +110,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use batching when storing large folios in zswap. A new constant,
-ZSWAP_MAX_BATCH_SIZE is defined as 4U to support processing batches of
-up to 4 pages at a time while storing large folios. This commit
-modifies the "store single page" approach to "store a batch of pages".
+A new obj_cgroup_charge_zswap_many() is added to enable batch charging
+of compressed bytes for multiple pages/incompressible pages in order to
+accurately update the MEMCG_ZSWAP* counters.
 
-zswap_store_page() is replaced with zswap_store_pages(), which processes
-a batch of pages with vectorized loops, and allows for batching
-optimizations.
-
-Obtain the nid once to use during each batch store of a large folio. To
-facilitate this, a "struct zswap_store_context" is introduced to cache
-information that doesn't change across batches, and to keep function
-parameter lists and stack sizes concise.
+With this, zswap_store_pages() does the zswap atomics counter
+increments, getting pool references, getting objcg references and objcg
+zswap charging at the batch level.
 
 Performance validation with ZSTD on Intel Sapphire Rapids:
 ==========================================================
@@ -133,33 +127,33 @@ usemem30 with Silesia dataset at 100% over-commit:
   zswap compressor: ZSTD
   mTHP enabled: 2048kB
 
-                    mm-unstable      This patch
+                         before          after
  ----------------------------------------------
  Workload metrics (Average across 10 iterations):
 
- Sys time (sec)      3,737.9983      3,725.2198
- CoV Sys time             0.85%           0.85%
- Throughput (KB/s)       63,311          63,329
- CoV Throughput           0.99%           0.88%
- zswap_store()       2,285.2471      2,271.4653
+ Sys time (sec)      3,725.2198     3,731.5372
+ CoV Sys time             0.85%	         0.63%
+ Throughput (KB/s)       63,329	        63,260
+ CoV Throughput           0.88%	         0.71%
+ zswap_store()       2,271.4653	    2,265.9400
    aggregate
    latency (sec)
- CoV zswap_store()        0.04%           0.04%
+ CoV zswap_store()        0.04%	         0.03%
    latency
 
  zswap_store() latency distribution - PMD folios:
- Average (us)        16,006.664      15,925.824
- p50 (us)            16,883.760      16,801.496
- p95 (us)            20,323.428      20,269.154
- p99 (us)            20,689.746      20,591.615
- Calls                  922,601         922,600
+ Average (us)        15,925.824     15,850.314
+ p50 (us)            16,801.496     16,713.317
+ p95 (us)            20,269.154     20,199.495
+ p99 (us)            20,591.615     20,543.885
+ Calls                  922,600        922,607
 
  zswap_store() latency distribution - 4K folios:
- Average (us)            29.383          29.155
- p50 (us)                29.310          29.068
- p95 (us)                31.924          31.695
- p99 (us)                33.835          33.533
- Calls              275,147,524     275,130,861
+ Average (us)            29.155         29.203
+ p50 (us)                29.068         29.114
+ p95 (us)                31.695         31.709
+ p99 (us)                33.533         33.509
+ Calls              275,130,861	   275,170,246
 
  Note:
    zswap_store() bpftrace latency runs were done separately, so as to
@@ -170,323 +164,172 @@ usemem30 with Silesia dataset at 100% over-commit:
    Coefficient of variation (relative standard deviation) measures
    spread relative to the mean rather than statistical variance.
 
-Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- mm/zswap.c | 244 +++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 162 insertions(+), 82 deletions(-)
+ include/linux/memcontrol.h | 13 ++++++++---
+ mm/memcontrol.c            | 16 ++++++++-----
+ mm/zswap.c                 | 46 ++++++++++++++++++++++----------------
+ 3 files changed, 47 insertions(+), 28 deletions(-)
 
+diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+index e58506977552..535776ce4455 100644
+--- a/include/linux/memcontrol.h
++++ b/include/linux/memcontrol.h
+@@ -1249,6 +1249,11 @@ struct mem_cgroup *mem_cgroup_from_css(struct cgroup_subsys_state *css)
+ 	return NULL;
+ }
+ 
++static inline void obj_cgroup_get_many(struct obj_cgroup *objcg,
++				       unsigned long nr)
++{
++}
++
+ static inline void obj_cgroup_get(struct obj_cgroup *objcg)
+ {
+ }
+@@ -1951,7 +1956,8 @@ static inline void mem_cgroup_calculate_protection_path(struct mem_cgroup *root,
+ 
+ #if defined(CONFIG_MEMCG) && defined(CONFIG_ZSWAP)
+ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg);
+-void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size);
++void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t size,
++				  u8 nr_pages, u8 nr_incomp_pages);
+ void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg, size_t size);
+ bool memcg_zswap_writeback_enabled(const struct mem_cgroup *memcg);
+ 
+@@ -1965,8 +1971,9 @@ static inline bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ {
+ 	return true;
+ }
+-static inline void obj_cgroup_charge_zswap(struct obj_cgroup *objcg,
+-					   size_t size)
++static inline void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg,
++						size_t size, u8 nr_pages,
++						u8 nr_incomp_pages)
+ {
+ }
+ static inline void obj_cgroup_uncharge_zswap(struct obj_cgroup *objcg,
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index f077e59a339f..cfc888ba912f 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6348,14 +6348,18 @@ bool obj_cgroup_may_zswap(struct obj_cgroup *objcg)
+ }
+ 
+ /**
+- * obj_cgroup_charge_zswap - charge compression backend memory
++ * obj_cgroup_charge_zswap_many - bulk charge compression backend memory
++ *                                from compressing a batch of pages.
+  * @objcg: the object cgroup
+- * @size: size of compressed object
++ * @size: total compressed length of a batch of compressed objects
++ * @nr_pages: # of pages that were compressed to store in zswap
++ * @nr_incomp_pages: # of incompressible pages to store in zswap
+  *
+  * This forces the charge after obj_cgroup_may_zswap() allowed
+  * compression and storage in zswap for this cgroup to go ahead.
+  */
+-void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
++void obj_cgroup_charge_zswap_many(struct obj_cgroup *objcg, size_t size,
++				  u8 nr_pages, u8 nr_incomp_pages)
+ {
+ 	struct mem_cgroup *memcg;
+ 
+@@ -6374,9 +6378,9 @@ void obj_cgroup_charge_zswap(struct obj_cgroup *objcg, size_t size)
+ 	rcu_read_lock();
+ 	memcg = obj_cgroup_memcg(objcg);
+ 	mod_memcg_state(memcg, MEMCG_ZSWAP_B, size);
+-	mod_memcg_state(memcg, MEMCG_ZSWAPPED, 1);
+-	if (size == PAGE_SIZE)
+-		mod_memcg_state(memcg, MEMCG_ZSWAP_INCOMP, 1);
++	mod_memcg_state(memcg, MEMCG_ZSWAPPED, nr_pages);
++	if (nr_incomp_pages)
++		mod_memcg_state(memcg, MEMCG_ZSWAP_INCOMP, nr_incomp_pages);
+ 	rcu_read_unlock();
+ }
+ 
 diff --git a/mm/zswap.c b/mm/zswap.c
-index 7e7dc1456337..eff1b4bf1a1a 100644
+index eff1b4bf1a1a..434bf0a63448 100644
 --- a/mm/zswap.c
 +++ b/mm/zswap.c
-@@ -85,6 +85,11 @@ static bool zswap_pool_reached_full;
- 
- #define ZSWAP_PARAM_UNSET ""
- 
-+/* Store batch size for large folios. */
-+#define ZSWAP_MAX_BATCH_SIZE 4U
-+
-+static_assert(ZSWAP_MAX_BATCH_SIZE <= U8_MAX);
-+
- static int zswap_setup(void);
- 
- /* Enable/disable zswap */
-@@ -225,6 +230,14 @@ struct zswap_entry {
- 
- static_assert(MAX_NUMNODES <= S16_MAX);
- 
-+struct zswap_store_context {
-+	struct folio *folio;
-+	unsigned long folio_start;
-+	int nid;
-+	u8 nr_pages;
-+	struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
-+};
-+
- /*
-  * No RCU section is needed around the returned pointer: a stored entry pins
-  * its pool via percpu_ref (taken in zswap_store_page()), so the id cannot be
-@@ -761,20 +774,37 @@ void zswap_memcg_offline_cleanup(struct mem_cgroup *memcg)
- **********************************/
- static struct kmem_cache *zswap_entry_cache;
- 
--static struct zswap_entry *zswap_entry_cache_alloc(gfp_t gfp)
-+static void zswap_entry_cache_free(struct zswap_entry *entry)
- {
--	struct zswap_entry *entry;
-+	kmem_cache_free(zswap_entry_cache, entry);
-+}
- 
--	entry = kmem_cache_alloc(zswap_entry_cache, gfp);
--	if (!entry)
--		return NULL;
--	zs_handle_init(&entry->handle);
--	return entry;
-+static inline void zswap_entries_cache_free_batch(struct zswap_entry **entries, u8 nr_entries)
-+{
-+	u8 i;
-+
-+	for (i = 0; i < nr_entries; ++i)
-+		kmem_cache_free(zswap_entry_cache, entries[i]);
+@@ -481,12 +481,12 @@ static int __must_check zswap_pool_tryget(struct zswap_pool *pool)
  }
  
--static void zswap_entry_cache_free(struct zswap_entry *entry)
-+static bool zswap_entries_cache_alloc_batch(struct zswap_store_context *zc)
+ /* The caller must already have a reference. */
+-static void zswap_pool_get(struct zswap_pool *pool)
++static inline void zswap_pool_get_many(struct zswap_pool *pool, u8 nr)
  {
--	kmem_cache_free(zswap_entry_cache, entry);
-+	u8 i;
-+
-+	for (i = 0; i < zc->nr_pages; ++i) {
-+		zc->entries[i] = kmem_cache_alloc(zswap_entry_cache, GFP_KERNEL);
-+
-+		if (unlikely(!zc->entries[i])) {
-+			zswap_reject_kmemcache_fail++;
-+			zswap_entries_cache_free_batch(zc->entries, i);
-+			return false;
-+		}
-+	}
-+
-+	for (i = 0; i < zc->nr_pages; ++i)
-+		zs_handle_init(&zc->entries[i]->handle);
-+
-+	return true;
+-	percpu_ref_get(&pool->ref);
++	percpu_ref_get_many(&pool->ref, nr);
  }
  
- /*
-@@ -1520,100 +1550,141 @@ static void shrink_worker(struct work_struct *w)
- * main API
- **********************************/
- 
--static bool zswap_store_page(struct folio *folio, long index,
--			     struct obj_cgroup *objcg,
--			     struct zswap_pool *pool)
-+/*
-+ * Store multiple pages in @zc->folio, starting from the page at index @start up
-+ * to the page at index @end-1.
-+ */
-+static bool zswap_store_pages(struct zswap_store_context *zc,
-+			      unsigned long start,
-+			      unsigned long end,
-+			      struct zswap_pool *pool,
-+			      struct obj_cgroup *objcg)
+-static void zswap_pool_put(struct zswap_pool *pool)
++static inline void zswap_pool_put(struct zswap_pool *pool)
  {
--	swp_entry_t page_swpentry = folio_swap_entry(folio, index);
--	struct zswap_entry *entry, *old;
-+	u8 i, store_fail_idx = 0;
-+	bool ret;
+ 	percpu_ref_put(&pool->ref);
+ }
+@@ -1560,7 +1560,8 @@ static bool zswap_store_pages(struct zswap_store_context *zc,
+ 			      struct zswap_pool *pool,
+ 			      struct obj_cgroup *objcg)
+ {
+-	u8 i, store_fail_idx = 0;
++	u8 i, store_fail_idx = 0, nr_incomp = 0;
++	size_t total_batch_comp_length = 0;
+ 	bool ret;
  
--	/* allocate entry */
--	entry = zswap_entry_cache_alloc(GFP_KERNEL);
--	if (!entry) {
--		zswap_reject_kmemcache_fail++;
--		return false;
--	}
-+	zc->nr_pages = end - start;
-+	zc->folio_start = start;
+ 	zc->nr_pages = end - start;
+@@ -1627,22 +1628,10 @@ static bool zswap_store_pages(struct zswap_store_context *zc,
+ 		if (unlikely(old))
+ 			zswap_entry_free(old);
  
--	if (!zswap_compress(folio, index, entry, pool))
--		goto compress_failed;
-+	VM_WARN_ON_ONCE(zc->nr_pages <= 0 || zc->nr_pages > ZSWAP_MAX_BATCH_SIZE);
+-		/*
+-		 * The entry is successfully compressed and stored in the tree,
+-		 * and further failures will be cleaned up in zswap_store().
+-		 * Grab refs to the pool and objcg, charge zswap memory, and
+-		 * increment zswap_stored_pages. The opposite actions will be
+-		 * performed by zswap_entry_free() when the entry is removed
+-		 * from the tree.
+-		 */
+-		zswap_pool_get(pool);
+-		if (objcg) {
+-			obj_cgroup_get(objcg);
+-			obj_cgroup_charge_zswap(objcg, entry->length);
+-		}
+-		atomic_long_inc(&zswap_stored_pages);
++		total_batch_comp_length += entry->length;
 +
-+	ret = zswap_entries_cache_alloc_batch(zc);
-+	if (unlikely(!ret))
-+		return false;
+ 		if (unlikely(entry->length == PAGE_SIZE))
+-			atomic_long_inc(&zswap_stored_incompressible_pages);
++			++nr_incomp;
  
- 	/*
--	 * Set pool_idx before the xa_store() below publishes the entry, or a
--	 * concurrent reader could resolve a stale pool_idx left by slab reuse
--	 * to an unrelated live pool.
-+	 * Co-locate entry initialization as much as possible here to
-+	 * minimize potential cache misses.
- 	 */
--	entry->pool_idx = pool->idx;
--	entry->nid = folio_nid(folio);
--
--	old = xa_store(swap_zswap_tree(page_swpentry),
--		       swp_offset(page_swpentry),
--		       entry, GFP_KERNEL);
--	if (xa_is_err(old)) {
--		int err = xa_err(old);
-+	for (i = 0; i < zc->nr_pages; ++i) {
-+		/*
-+		 * Set pool_idx before the xa_store() below publishes the entry, or a
-+		 * concurrent reader could resolve a stale pool_idx left by slab reuse
-+		 * to an unrelated live pool.
-+		 */
-+		zc->entries[i]->pool_idx = pool->idx;
-+		zc->entries[i]->swpentry = folio_swap_entry(zc->folio,
-+							zc->folio_start + i);
-+		zc->entries[i]->objcg = objcg;
-+		zc->entries[i]->referenced = true;
-+		zc->entries[i]->nid = zc->nid;
-+		INIT_LIST_HEAD(&zc->entries[i]->lru);
-+	}
- 
--		WARN_ONCE(err != -ENOMEM, "unexpected xarray error: %d\n", err);
--		zswap_reject_alloc_fail++;
--		goto store_failed;
-+	for (i = 0; i < zc->nr_pages; ++i) {
-+		if (!zswap_compress(zc->folio, zc->folio_start + i,
-+				    zc->entries[i], pool))
-+			goto store_pages_failed;
+ 		/*
+ 		 * We finish by adding the entry to the LRU while it's already
+@@ -1657,6 +1646,25 @@ static bool zswap_store_pages(struct zswap_store_context *zc,
+ 		zswap_lru_add(entry);
  	}
  
--	/*
--	 * We may have had an existing entry that became stale when
--	 * the folio was redirtied and now the new version is being
--	 * swapped out. Get rid of the old.
--	 */
--	if (old)
--		zswap_entry_free(old);
-+	for (i = 0; i < zc->nr_pages; ++i) {
-+		struct zswap_entry *old, *entry = zc->entries[i];
-+
-+		old = xa_store(swap_zswap_tree(entry->swpentry),
-+			       swp_offset(entry->swpentry),
-+			       entry, GFP_KERNEL);
-+		if (unlikely(xa_is_err(old))) {
-+			int err = xa_err(old);
-+
-+			WARN_ONCE(err != -ENOMEM, "unexpected xarray error: %d\n", err);
-+			zswap_reject_alloc_fail++;
-+			/*
-+			 * Entries up to this point have been stored in the
-+			 * xarray. zswap_store() will erase them from the xarray
-+			 * and call zswap_entry_free(). Local cleanup in
-+			 * 'store_pages_failed' only needs to happen for
-+			 * entries from [@i to @nr_pages).
-+			 */
-+			store_fail_idx = i;
-+			goto store_pages_failed;
-+		}
- 
--	/*
--	 * The entry is successfully compressed and stored in the tree, there is
--	 * no further possibility of failure. Grab refs to the pool and objcg,
--	 * charge zswap memory, and increment zswap_stored_pages.
--	 * The opposite actions will be performed by zswap_entry_free()
--	 * when the entry is removed from the tree.
--	 */
--	zswap_pool_get(pool);
--	if (objcg) {
--		obj_cgroup_get(objcg);
--		obj_cgroup_charge_zswap(objcg, entry->length);
--	}
--	atomic_long_inc(&zswap_stored_pages);
--	if (entry->length == PAGE_SIZE)
--		atomic_long_inc(&zswap_stored_incompressible_pages);
-+		/*
-+		 * We may have had an existing entry that became stale when
-+		 * the folio was redirtied and now the new version is being
-+		 * swapped out. Get rid of the old.
-+		 */
-+		if (unlikely(old))
-+			zswap_entry_free(old);
- 
--	/*
--	 * We finish initializing the entry while it's already in xarray.
--	 * This is safe because:
--	 *
--	 * 1. Concurrent stores and invalidations are excluded by folio lock.
--	 *
--	 * 2. Writeback is excluded by the entry not being on the LRU yet.
--	 *    The publishing order matters to prevent writeback from seeing
--	 *    an incoherent entry.
--	 */
--	entry->swpentry = page_swpentry;
--	entry->objcg = objcg;
--	entry->referenced = true;
--	INIT_LIST_HEAD(&entry->lru);
--	zswap_lru_add(entry);
-+		/*
-+		 * The entry is successfully compressed and stored in the tree,
-+		 * and further failures will be cleaned up in zswap_store().
-+		 * Grab refs to the pool and objcg, charge zswap memory, and
-+		 * increment zswap_stored_pages. The opposite actions will be
-+		 * performed by zswap_entry_free() when the entry is removed
-+		 * from the tree.
-+		 */
-+		zswap_pool_get(pool);
-+		if (objcg) {
-+			obj_cgroup_get(objcg);
-+			obj_cgroup_charge_zswap(objcg, entry->length);
-+		}
-+		atomic_long_inc(&zswap_stored_pages);
-+		if (unlikely(entry->length == PAGE_SIZE))
-+			atomic_long_inc(&zswap_stored_incompressible_pages);
-+
-+		/*
-+		 * We finish by adding the entry to the LRU while it's already
-+		 * in xarray. This is safe because:
-+		 *
-+		 * 1. Concurrent stores and invalidations are excluded by folio lock.
-+		 *
-+		 * 2. Writeback is excluded by the entry not being on the LRU yet.
-+		 *    The publishing order matters to prevent writeback from seeing
-+		 *    an incoherent entry.
-+		 */
-+		zswap_lru_add(entry);
++	/*
++	 * Each batch entry is successfully compressed and stored in the tree,
++	 * and further failures will be cleaned up in zswap_store().
++	 * Next, we do bulk accounting for the batch: grab refs to the pool and
++	 * objcg, charge zswap memory, increment zswap_stored_pages and
++	 * zswap_stored_incompressible_pages. The opposite actions will be
++	 * performed by zswap_entry_free() when the entry is removed from the
++	 * tree.
++	 */
++	zswap_pool_get_many(pool, zc->nr_pages);
++	if (objcg) {
++		obj_cgroup_get_many(objcg, zc->nr_pages);
++		obj_cgroup_charge_zswap_many(objcg, total_batch_comp_length,
++					     zc->nr_pages, nr_incomp);
 +	}
- 
++	atomic_long_add(zc->nr_pages, &zswap_stored_pages);
++	if (unlikely(nr_incomp))
++		atomic_long_add(nr_incomp, &zswap_stored_incompressible_pages);
++
  	return true;
  
--store_failed:
--	zs_free(pool->zs_pool, &entry->handle);
--compress_failed:
--	zswap_entry_cache_free(entry);
-+store_pages_failed:
-+	for (i = store_fail_idx; i < zc->nr_pages; ++i) {
-+		if (zs_handle_is_allocated(&zc->entries[i]->handle))
-+			zs_free(pool->zs_pool, &zc->entries[i]->handle);
-+	}
-+
-+	zswap_entries_cache_free_batch(&zc->entries[store_fail_idx],
-+				       zc->nr_pages - store_fail_idx);
-+
- 	return false;
- }
- 
- bool zswap_store(struct folio *folio)
- {
--	long nr_pages = folio_nr_pages(folio);
-+	unsigned long nr_pages = folio_nr_pages(folio);
- 	swp_entry_t swp = folio->swap;
- 	struct obj_cgroup *objcg = NULL;
- 	struct mem_cgroup *memcg = NULL;
--	struct zswap_pool *pool;
-+	int nid = folio_nid(folio);
- 	bool ret = false;
--	long index;
-+	struct zswap_pool *pool;
-+	unsigned long start, end;
-+	struct zswap_store_context zc = {
-+		.folio = folio,
-+		.nid = nid,
-+	};
- 
- 	VM_WARN_ON_ONCE(!folio_test_locked(folio));
- 	VM_WARN_ON_ONCE(!folio_test_swapcache(folio));
-@@ -1647,8 +1718,17 @@ bool zswap_store(struct folio *folio)
- 		mem_cgroup_put(memcg);
- 	}
- 
--	for (index = 0; index < nr_pages; ++index) {
--		if (!zswap_store_page(folio, index, objcg, pool))
-+	/*
-+	 * Store the folio in batches of ZSWAP_MAX_BATCH_SIZE. This gives better
-+	 * performance than invoking zswap_store_pages() per-page, due to cache
-+	 * locality of working set structures.
-+	 */
-+	for (start = 0; start < nr_pages; start += ZSWAP_MAX_BATCH_SIZE) {
-+		end = min(start + ZSWAP_MAX_BATCH_SIZE, nr_pages);
-+
-+		ret = zswap_store_pages(&zc, start, end, pool, objcg);
-+
-+		if (unlikely(!ret))
- 			goto put_pool;
- 	}
- 
+ store_pages_failed:
 -- 
 2.39.5
 
