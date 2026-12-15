@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366665;
-	b=acS3e3xXJ8Yl2IP2N+mpPDUF3RxNwlPQNm8v0lMqWGHlKVG8gqgiPHaUAhWqAfwoAjQG
-	 k11N/MNEyMkpCB5pn/NJ1scPwBEW0hqvwRTjgNegXutQ40ZydTPeZOvZoAShgMogH7Apl
-	 HorboV77prz76YD08m+r0pjX6bTqU/MLzjD/5D4dwUKTA86/Zb9HCg4V8sSR2Fh+hm+CT
-	 7yjqY+V6O0bDnjdwvr54p5qCB/LqReY7vxMBK3GnVP82J0jclufEx0WXALD86ZAzUhsxm
-	 GWZjkam+o9/C7oOq8ZCN6Q50+n2VQpQVuzlIAjlOoc9gYElPEWtvKsOnhMkwt2i11Ew==
+	t=1797369617;
+	b=ydOC6r4117kIXE7BwF+VsjazqIrQM1ayVOtaAlHjSbuIlhDprT8JguKa5QtBsubYO7QA
+	 G5pVxwcyIfVYUkg5TzVFPnpPF7IOnUOa0qHgYfWjAIYcLkqyYpkDL5kxdmz9KRytihXTm
+	 Z1BBizr7ZnG+idg2QEPFS8bIOXTeHMaDSli2ZWv+AZFlga4xAqyHrFUxSAl7vSd7cWcHz
+	 /+S/WdTf2V8a0gjkS52q7e1STKpBYUrf6xVThyJhtmYC3hh1R2pB2b461k6jQjpr1aMeI
+	 XEJT7O8ktfGGvbOuIQ4PoksF/Wn3KRE8c7/o/CEzos8xI/+BuxbSY5i3E+7KYFPrtbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366665;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mBV67Z6ehc2REtV4FCuNXMhCDzS9CeFHXaGL9ybT4GI=;
-	b=ZCvI6Ve6WTaIA2e8M+FTOfg/OUbnwo8KPzN0t54GMuEerHubujn7sEroQsSuu3Sud3rE
-	 nf6ZUWgcYOXXWKK5jXXfBUAhTlWhHQbqrDw+W61InsRPvKz9XngBR63pL0K1dBuFxOCWw
-	 lSjnx9s9g757na8nxw/hMF2NcKh3BlJX+zF7itMXIupe6bhOGces5/0riN97CSrWzeolI
-	 IA5O2PTytUGtEFJKQNka9J71IcQPDL5OAScerpBw5Ygj3owYu37lyDGdUsiXoqyExLDih
-	 Vq7zYHjEMNtRd9HKJQM00Gmln47UiyIZXUKznrWSSSJWLvys41OfmszeDzuA5LOF7xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369617;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=L5D7N2rzySpRxYxCQxxVVYHq2NiZunsMmnXw04Z4W3o=;
+	b=tNW7nr0hvCHI7ApPE2yUx6zrIItxUpVI/uk9DKdAvm0yB7z5RmmuwDi3vb2Kvkwtvqo1
+	 NwRfWwfFfVbTWkHDu4U4dKNLBcj1+iX4khZQJqWIELP/Q5dfqGs0jVvwTf4x5xAbfPcQ9
+	 jJXpJgNw3QWheM1yYw9xWcDqV/YqLyGwOI4TOVaKlwcBfBFrCRf5gwHo+z4TpEVjdHggC
+	 01IxP9HtVFQUxejLIlRDcADDwXrlsKsgCowojAADO4uANl0Idddg0Y2wsoI59tFbDc8Fh
+	 cqVl/vUOGH/Sb4IjkbyYeT6Qs3Ll/7bDY/l/w93a6dixlzjQycN4ogDwuA2MSAULpbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoTWgzby;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVVJkXWw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85318606A321
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 20:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 50B7D606A31D;
+	Tue, 15 Dec 2026 21:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BoTWgzby
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C8F1F0156D
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 20:31:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVVJkXWw
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 58F0C1F00936;
+	Tue, 15 Dec 2026 21:20:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366665;
-	bh=mBV67Z6ehc2REtV4FCuNXMhCDzS9CeFHXaGL9ybT4GI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BoTWgzbyO3XpjlZ+FYzN0/n/E6SKeJJzJi4VrD+pfLkwfLHdDdf/lUIyKKc3VfwsH
-	 ifbNOZqK6rWu9hNJeyEjFqjE3Vm2F1xLlks6Hc5WfQL/LD0a4iWhRrlKIq7XBJtfBc
-	 Kc/SPckuQfLzjiE+QXX386E/j8m7+v2w6cb3W0PpqleMn6bkr9DQtPVIsFQI6iI29w
-	 bL6SJJ2rVuN03BtnA0Dma2G8KNoEninSsepLLgG4WMWF9zHNQlY2NVVMcdHW2c0Aey
-	 1b2ZABZGaxTNei63pGX0ySdu+rZoaUkxo1Bi8sD2RViflTJtdFHzvnKwb9cU70RGoM
-	 sAZFSAUM4w2yQ==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55abbe80d3so41752866b.3
-        for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 12:31:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHStxwQsk6h8Mkzdmu07S82HLcrc3Po1ZVwoSi5DQhiIHV9iPicSOy0V4ZUR4yhg4Zn38Ht0PGixpWsKm4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGENGYwLVD6gLn+zCiLQFThvxf2dfdHxFjepJz5YEw0xPFmHzl6
-	NYfx97AIjzAr0bptp0PzmkaNI34yETSQA/J8iMy9v/1z6hdVmYZJBq+LDduPOTVPslPWwKMEKmm
-	lsIRMqbrIa3e5NHfjgZ0lDhl1jdv4VLs=
-X-Received: by 2002:a17:907:72d4:b0:c52:1b7a:5e5a with SMTP id
- a640c23a62f3a-c566e264ec3mr74056066b.5.1797366664117; Tue, 15 Dec 2026
- 12:31:04 -0800 (PST)
+	s=k20260515; t=1797369616;
+	bh=L5D7N2rzySpRxYxCQxxVVYHq2NiZunsMmnXw04Z4W3o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AVVJkXWwDzjIaugFvrlqCD7aqq1Y9gAFqeO3sJdbPZ2/zP5mGZj+L6xT6LqL9fr/g
+	 rqpXoxaos8qA3K9uIuLQteQUKCXyz5grd9tqaJhNpeFZBsOBASASnNvJagrCIujcC5
+	 /TslvMf575xQVvcny1bchr77vDhVJqWF2CoYSC9Nexs8iuLpW5kwyB4kolS8h1rBoq
+	 GFn3dIB8FhVeny+Ral9/tfKkw6GLElnBEJDyFiBI/RDs8EDjkPi6ITAWf/iOxinMfN
+	 AboPKzIGDEX7QYzMb/NQFQWGzU9h50eKkpmmeFOtCqzlSo8zki1kRhbCQi+xdcX5Kx
+	 RYOfEuvC+l2Mg==
+Date: Tue, 15 Dec 2026 23:20:12 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Volker Diels-Grabsch <v@njh.eu>, Mimi Zohar <zohar@linux.ibm.com>,
+	David Howells <dhowells@redhat.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+Message-ID: <ayGvDIXL4yrTgF5U@kernel.org>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+ <20261215201803.GC3183571@google.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,98 +64,61 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
- <CAO9r8zP77ff9HRTCQw=n-Va=VhVK+2HsMGA=ZZ8-MeWN-tvsFw@mail.gmail.com> <CACpmpoeM0rzM4afEoJJAHdyuR6hZYzZtUASdSnVR8AvqcA3L0w@mail.gmail.com>
-In-Reply-To: <CACpmpoeM0rzM4afEoJJAHdyuR6hZYzZtUASdSnVR8AvqcA3L0w@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 15 Dec 2026 12:30:51 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPvOOobA-t3WRKTqi2oa=LAusUrShm5OuM5HUg-45cPNA@mail.gmail.com>
-X-Gm-Features: Aa3M54qUeVPSGEESNe_wmma6RTZ_zCt36zxa60kr_NgBTfK1k40UPbvPbjijto4
-Message-ID: <CAO9r8zPvOOobA-t3WRKTqi2oa=LAusUrShm5OuM5HUg-45cPNA@mail.gmail.com>
-Subject: Re: [PATCH v7 00/10] Batched zswap_store() framework with compression batching
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
-	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
-	senozhatsky@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215201803.GC3183571@google.com>
 
-On Tue, Dec 15, 2026 at 12:24=E2=80=AFPM Kanchana P. Sridhar
-<kanchanapsridhar2026@gmail.com> wrote:
->
-> On Tue, Dec 15, 2026 at 11:26=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> w=
-rote:
-> >
-> > On Tue, Dec 15, 2026 at 12:42=E2=80=AFAM Kanchana P. Sridhar
-> > <kanchanapsridhar2026@gmail.com> wrote:
-> > >
-> > >
-> > > v7: Batched zswap_store() framework with compression batching
-> > > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> >
-> > In case it wasn't clear, my NACK still stands, and will remain
-> > standing until the feedback I have given in previous versions is
-> > properly addressed. Sending a new version after a NACK without a
-> > response or any attempt to actually address it is.. a choice.
->
-> Hi Yosry,
->
-> I have addressed all your comments, and Sashiko's. Please see the
-> "Changes since v6" section of v7. I have posted incremental data on
-> patches 3, 4, and 10 to clearly quantify the gains with the Silesia
-> dataset, where there is no ambiguity wrt zsmalloc page locality
-> because Silesia is an industry standard compression dataset.
->
-> I realize you have objected to zswap_compress() batching that I have
-> included in the latter half of v7. However, I urge you to take a look
-> at incremental data on batch compression gains in zswap_store()
-> latency posted in patch 10 and reconsider.
->
-> I hope we can agree that the data should guide your decision on Ack/Nack.
->
-> Thanks for providing the folio_memcg_zswap_writeback_enabled() API.
-> Based on Sashiko's suggestions, some of your other feedback was either
-> directly addressed, or covered/obviated by the v7 changes.
->
-> Benchmarking data:
->
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->     usemem30 with Silesia, ZSTD, PMD folios, 100% over-commit
->                 Average across 10 iterations
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->                     mm-unstable            p3           p4
-> p6          p10    Gain
->                      12-12-2026
->                   v7
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->  Workload metrics:
->  -----------------
->  Sys time (sec)       3,737.9983   3,725.2198   3,731.5372
-> 3,710.4901   3,698.1512   -1.07%
->  CoV Sys time              0.85%        0.85%        0.63%
-> 0.69%        0.67%
->  Throughput (KB/s)        63,311       63,329       63,260
-> 63,705       63,815   +0.80%
->  CoV Throughput            0.99%        0.88%        0.71%
-> 0.86%        0.80%
+On Tue, Dec 15, 2026 at 08:18:03PM +0000, Eric Biggers wrote:
+> On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
+> > init_encrypted() allocates "cbc(aes)" only to read its IV size and
+> > block size, and fails the module init if the cipher cannot be
+> > instantiated at that moment. That is the case where the modules
+> > providing it are neither loaded nor loadable through request_module(),
+> > as in an initramfs or VM image whose module set was computed from
+> > modules.dep: encrypted-keys has no symbol dependency on them.
+> > 
+> >   (with CONFIG_CRYPTO_AES=m on >= v7.3)
+> >   (with CONFIG_CRYPTO_CBC=m on < v7.3)
+> > 
+> >   # echo /bin/false > /proc/sys/kernel/modprobe
+> >   # modprobe encrypted-keys
+> > 
+> >   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> > 
+> > With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> > cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> > pmem device is then unusable although no encrypted key is involved:
+> > 
+> >   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+> > 
+> > This was found on a 6.18 VM whose initramfs lacked cbc.ko.
+> > 
+> > Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
+> > relies on that for its IV buffers and padding. Use the constant and
+> > drop the allocation, so that the module can always be loaded. The
+> > cipher is still allocated whenever a key is encrypted or decrypted. If
+> > it is unavailable then, only that operation fails, with:
+> > 
+> >   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
+> > 
+> > Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=m and
+> > with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
+> > configurations named above, the commands fail without this patch. With
+> > it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
+> > with insmod in modules.dep order and no modprobe. Key blobs written by
+> > an unpatched kernel load on a patched one and the other way round.
+> > 
+> > Not tested on real hardware or on other architectures.
+> > 
+> > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
+> 
+> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
-The throughput improvement is within the noise, and the sys time
-reduction is barely beyond the noise. Please drop compression batching
-from the series. We can always revisit later, I really do not
-understand the logic behind insisting on keeping the changes together.
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-Same goes for other parts of the series that I mentioned dropping
-before, like the tree manipulation refactoring.
+> 
+> - Eric
+
+Br, Jarkko
