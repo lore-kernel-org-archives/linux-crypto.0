@@ -1,60 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297841;
-	b=T0VGCQPjlVGHt+jTKgkI4AwPqKRoZNgs0NvV5PR0ditxdg0pgrZXNtEwWsR9cHLnGj7Z
-	 WhEliW4QzwY56NGjWKlofa5VvdoaBOq6Q4lghka/WHO/pzsPZrNzj8Y66V3dSM+nwVWk1
-	 5WAxcn9vM9qYUN7NcABRX/4dv4gOcc5xaUlxuiAthJLIFM5dabXz5AtWBUeY68uVBxg/9
-	 3/ybRe4Pr6N5MH9gC0ycO00skvpFE9LaX9WImduuyfXj6+C/uMwWoLGuwImAjIzzMFLzO
-	 86aYOTgq8GtXkHlfFec8oKKkfPUndkbDJ4QHpK7bYqnd6GYDmfLfr7rplevDZbXIXbw==
+	t=1797302444;
+	b=r9nglriiCzlBaOH28Q/IordVvnX9Sd8xLspDzs6x7hHCkzYuvAx/fQcSCx34i0ofMEiF
+	 tP7mPmzj0saYe26Uto0QR84Nkh7vNabe6aVChctSI8wlY7j4o/uGGXswKP3cClRlkvOQx
+	 gA70bf7E34LVFOO4f5iC2n5rSKTUf5ibjR4dTfDeiNp8CijHBgiS2crWiKuj8SasFEPVq
+	 ZTG0TMJxLmViDWEPPyetcWagTbgmxKtagdryzlw9o+gozLPLpX9GaLEAsN8llBiy0xIhg
+	 0sYMBFwVF+ipP+WYl9+TG5rhTqSYSLDS+Z7X4rURx8OTEc3TNqcyt+EHe8vaGagf+gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=N2zgLUKx/aKySYTEt9nPZKgfeTldwLEzrFXz1gsz0wQ=;
-	b=eugcKKJuhHTelkDr1CLRyXkm1oGMN13mZEwZwcYDVMMua/j1fEl+4laoQwnCP+bVLtZC
-	 FPk+RKqEUYhshpxMYpPFrH1Z/342+hISnsIIgxuBfCl1NI1ygFBm5peoypi6dXhvuRpRS
-	 fENP5D2SAizFx3aS5aeeF0EAgyFjunBil6e9MsruEFi40JYqXlgj+9mtSZYfe3wPMQrZK
-	 MC1aARmnGwxYk02YtTRtuGatVbtWkezCPf2S5AorB+AUU5thof0Vn0hk711gIhfTVI3/0
-	 keK8e7DZsTVybIJ4x9XRnkNFgt58QRZcPBN/5XfrF4JeHG2xylsNX75A9k4JK9qIPug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302444;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	b=CgUkQmVAj7TUf7Ts5FdGeKFlO/p5YceLapfwdFH8Nrc3oNew3kwH+/hu39GHVDdfpTUD
+	 CLSjoWgK1O09WlMozLUYZh9wz1blFPkj2X9CWx7HvVlpliEexk3z5EUuEI2NSQBkkBGH+
+	 aXSBvi2bSZNlDxW0y5BRxuvGmQshk8AUswcm4fm7ytRhpMz7m5KRptIqk92xuKN7lkt9S
+	 jn10QN7+bYd9rk3maOWt5BOxqGkYlAs8sfpnJrJBGJ/tkQep9OfI2MKjg/yROOmp5ygOI
+	 wDNL0ZI67w6QwlaIA66r4yi8VQIvPTWuuPrVPPt6vKHJ+kgBi1f0KSkOdtd3I2QhXYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA551BO6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10433606A31D;
-	Tue, 15 Dec 2026 01:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFF8606A31D;
+	Tue, 15 Dec 2026 02:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA551BO6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D8B11F01564;
-	Tue, 15 Dec 2026 01:24:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178611F00936;
+	Tue, 15 Dec 2026 02:40:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297840;
-	bh=N2zgLUKx/aKySYTEt9nPZKgfeTldwLEzrFXz1gsz0wQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MA551BO6ziRXnjF6YGL/UfA4GKBr2mWNm2GamF1QvjZ4kymOLYLYLyKiuOAanrMQB
-	 0WdzE4ccs1yNfyqTqZNzBPxZB8sNz13dvEv28p0nVFXOBtIXqOwEhHdA6vRGyI/qKE
-	 1tqkBPRIWd6oUd2iaI9MSDtRr5YDjFZGOwr69yme19KL/ltR2gwv1k2803uwmJf/b1
-	 Giy04h0HZ5tlLUNbZxf3Jgo8xXDCmPzhx8hET8Cgx+9czASw0XycC21Oc4oBCMoqWF
-	 kJ1TZG9oRkSFWsYxifFMY2ycewo4y9P365xUL8QcdPK70tAnym55Y8eEvpCMOmuMxo
-	 nPDjf5UszVvIw==
-Message-ID: <sashiko-outbox-269755@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/9] crypto: qce: Bound hash input DMA to the current
- segment
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wenjia Zhang" <wenjia.zhang@oss.qualcomm.com>, "Bartosz Golaszewski" <brgl@kernel.org>, "Herbert
- Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, "Vinod Koul" <vkoul@kernel.org>, "Frank
- Li" <Frank.Li@kernel.org>, "Stanimir Varbanov" <svarbanov@mm-sol.com>, "Thara
- Gopinath" <thara.gopinath@linaro.org>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org
-In-Reply-To: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-2-fba1486dbf2c@oss.qualcomm.com>
-References: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com>
- <20261215-codex-qce-dma-bounds-upstream-20261201-v3-2-fba1486dbf2c@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797302443;
+	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oab9JFCtN/Fz2CLd/GTzn+p8mrkMy0VinC1ZIVi68j9th/Jw2w3GdyC5UD00/v6QG
+	 tvWyxpgpA6gmVZtzCP2jR460WI94AsHfiC4lDkVTGWNk5EOK9sDItUP11eyZnw9oPP
+	 Y5o8n4z7wFptVYmYJv0Z5G2wCQnfZeyCkZowous68uZJrPCQGuPA/doQ0CewFNbWDr
+	 4bWyoY2/zYkX7cVppNmcNHnHemqj2xqMYJ3/0cYjzzJY12o3No45hs5cWEUBc4g4/8
+	 lMWC8lItV7MWuzGNjUMRnfL9pNITlZ76ptGWbcDhTC3ILnpI1/D1Woypl71ZDpNZHh
+	 ObWMlM/7qy1VQ==
+Message-ID: <5687de4f-1c89-41be-a533-19208490f09d@kernel.org>
+Date: Tue, 15 Dec 2026 03:40:28 +0100
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,104 +51,101 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:23:59 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] crypto: qce: GFP_KERNEL from dequeued req flags in
-  qce_ahash_prepare_src()
-- [Low] crypto: qce: unnecessary restore_req hook and duplicated restore
-  in sha.c
---
+On 14/12/2026 12:06, Aditya Choudhury wrote:
+> Changes in v2:
+> - Send the SoC ID together with the SoC support, as Krzysztof asked.
+> - Use the Camano codename, as Konrad asked.
+> - Drop the qcom,ids.h patch. New SoC IDs go in
+>   include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
+>   socinfo patch adds the define there.
+> - Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
+>   changed. Please take another look. Konrad's Reviewed-by was on the
+>   qcom,ids.h patch, which is gone.
+> - Add the bindings, the SoC dtsi and the board dts.
 
-commit ef5833631a516d44ced5b9186cf5885f4ad73f8c
-Author: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+Please do not remove the link to previous version. It was added
+automatically on purpose.
 
-crypto: qce: Bound hash input DMA to the current segment
-
-This commit builds a bounded source scatterlist table for QCE ahash
-requests so DMA only maps the active hash segment, advertises
-CRYPTO_ALG_ALLOCATES_MEMORY, and restores modified caller request fields
-on error paths including runtime PM failure and rejected enqueue.
-
-Link: https://lore.kernel.org/all/sashiko-outbox-242399@kernel.org/
-
-[ ... ]
-
-> diff --git a/drivers/crypto/qce/core.h b/drivers/crypto/qce/core.h
-> index 6eda6e617b811..4d1d8c929c013 100644
-> --- a/drivers/crypto/qce/core.h
-> +++ b/drivers/crypto/qce/core.h
-> @@ -56,12 +56,14 @@ struct qce_device {
->   * @register_algs: invoked by core to register the algorithms
->   * @unregister_algs: invoked by core to unregister the algorithms
->   * @async_req_handle: invoked by core to handle enqueued request
-> + * @restore_req: restore caller fields if dispatch fails before the hand=
-ler
->   */
->  struct qce_algo_ops {
->  	u32 type;
->  	int (*register_algs)(struct qce_device *qce);
->  	void (*unregister_algs)(struct qce_device *qce);
->  	int (*async_req_handle)(struct crypto_async_request *async_req);
-> +	void (*restore_req)(struct crypto_async_request *async_req);
->  };
-
-[Severity: Low]
-Does struct qce_algo_ops need an ahash-only restore_req callback?
-
-restore_req, qce_restore_request() in core.c, and qce_ahash_enqueue() only
-exist to undo sha.c overwriting caller-owned req->src and req->nbytes
-before enqueueing.  Outside sha.c, req->src is never read for ahash and
-req->nbytes is only read in qce_setup_regs_ahash(), so keeping the active
-segment pointer and length in struct qce_sha_reqctx would avoid mutating
-caller fields and drop the extra core plumbing altogether.
-
-If the in-place mutation is kept, qce_ahash_async_req_handle() at
-error_restore_req and qce_ahash_done() still duplicate the two restore
-assignments inline instead of calling qce_ahash_restore_req().
-
-[ ... ]
-
-> diff --git a/drivers/crypto/qce/sha.c b/drivers/crypto/qce/sha.c
-> index 1f929b8d7c5a8..74cb3aa3234da 100644
-> --- a/drivers/crypto/qce/sha.c
-> +++ b/drivers/crypto/qce/sha.c
-
-[ ... ]
-
-> +static int qce_ahash_prepare_src(struct ahash_request *req)
-> +{
-> +	struct qce_sha_reqctx *rctx =3D ahash_request_ctx_dma(req);
-> +	struct scatterlist *sg;
-> +	gfp_t gfp;
-> +	int ret;
-> +
-> +	rctx->src_nents =3D sg_nents_for_len(req->src, req->nbytes);
-> +	if (rctx->src_nents <=3D 0)
-> +		return rctx->src_nents ?: -EINVAL;
-> +
-> +	gfp =3D (req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP) ?
-> +		GFP_KERNEL : GFP_ATOMIC;
-> +	ret =3D sg_alloc_table(&rctx->src_tbl, rctx->src_nents, gfp);
-
-[Severity: Medium]
-Can sg_alloc_table() sleep in atomic context here when qce_handle_queue()
-dequeues a different caller's request?
-
-qce_handle_queue() runs qce_handle_request() -> qce_ahash_async_req_handle()
--> qce_ahash_prepare_src() synchronously on the current enqueuer's call
-stack, using the head of qce->queue rather than necessarily the caller's
-own request.  If a sleepable caller enqueues a request with
-CRYPTO_TFM_REQ_MAY_SLEEP set and an atomic caller without that flag (such
-as net/ipv4/ah4.c:ah_output()) later enters qce_handle_queue() when
-qce->req is NULL and dequeues it, sg_alloc_table() is called with
-GFP_KERNEL in atomic context and can sleep in direct reclaim.
-
-Using GFP_ATOMIC unconditionally here, or deriving gfp from the current
-execution context instead of the dequeued request's flags, avoids sleeping
-while atomic.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-codex-qce-=
-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com?part=3D2
+Best regards,
+Krzysztof
