@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317751;
-	b=EXWkfqKlXRiXFsvx6kLJqU8t8RYmjU8CNY/zFp4k5hpWwIT45S61Ni0UrhApF91HxuFB
-	 8xtz4DRm2UkUv6d2hfVRHvZi3ziwjtblHLkJb6mzZqyvWGz8kwQyWKyHZcUaLINizdBdy
-	 KLMwINN6kJHqGdq5m7wvTxaMma/0T3tymnmRdKne7F02mE3NCEIgeA3Rfg6K7UdBSBabc
-	 VVLA6/yvmv7ISIT2nvRRvDK0cRsqJaEqU+DGbNfSVQ38iXqyLHHWwQU6xJasXNgIepT/9
-	 ZEt7A2NWx+2V82kW5Tio/ne6QP4mfaH3wGXLhdrsRyvAcXriT3Yqmz0DqHfz+FZqDHQ==
+	t=1797317809;
+	b=BNxcb7YFFHC/mCtJEXh6fXGs87nhBLJD/5Lq0sUKaGQzkKKOFeVRW1ziE8igOfqsROIt
+	 PKzQDxZ6vWGT7UazYjqCbNQugXRo8qWS2rqFCh1tkBi6OsTKcZYci5HJij8n90sR0tAAa
+	 swIaQaPmRF4QwHVtqOfYmA9liWX87KuYdvQ6Mq604ZUUgUE8axwwTMicRgRvaKlkvDVCk
+	 oP6KLqIK8CPAPL3sdYEl7g0MWwt89TT7mJF44B01msEEnOl7RZVVooQ2Gtaghp4XAKqXG
+	 0zJ2XjsUREOfKJ3cKY11i+bOqW1k+OR1Eq4LyvLT8uFrv29T/GcD8VLg+jiUsu8lJiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317751;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317809;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PREZt9Ss9w5eA6ucrN7W5aGJErv73ngYoOmmEED0iFk=;
-	b=obbRT3M2MijKXQ+rsdlNa4jkINQNeIyHaHyBjyp8HS75Fldy1x9KoFMK2o/1jsXYb1BL
-	 kGt8Y2A60dhF14MBC3CPW4Xid0CoK0nPdJJslWOEBXJmybDEA7+CEdg6f1AuhNjrewZnb
-	 k3rGmJFo3Ooze9duRuncIaooGQ01a+1fKJ0nLU2MpdQ5XjPRtlctQ687tUbJBY1dJqUP/
-	 dPYd28Fckhzryh1hGFc/aT11YP+olEVPb+79z3Rz5spQfpqKFV1fi0TQ5eBHeZ/hbVR7G
-	 H4gwvg6VmqA47f06p1vRsQ/Gp9DaY3Xt73V3q8/75kJyq3Io19nbE1STmdw2FfGa/wA==
+	bh=OC6KCSZvU+7vXAkIshV/gy5cnQOJMocu9gs8paC61dg=;
+	b=wcTXCmSX6rT7NkEt2MMS24qXTEXbJ78cOTOKot0ajcJUQlBT2po9TSgdm2lDGaLZETLL
+	 6JSjGlecLTj+YEn10yo+N+oPkvKkDT8nvYkaI00hg+frS4WdVdVFw9cpuSO8wQir0gpP7
+	 nfGnP9dhqygEOHt4wU9N3aFP0TNG+IWxchFdtelcrwImUwMVmdnAEN2uGa3CmQXiybkYb
+	 RDJvOSYoG3STG71N3oU7YW0+WDpJbtSseZ1tirzQCnUzBK2r4pMJmEvpQOMTzDt6gCrzd
+	 mU5+NFFwLGHpwPZJ760fKeQ0tFlARRKk9TTmMHd7e5KU9HvlH7Rl09rvOSHLZciuHWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTCDUi6I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdaaGHd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 054FC606A31D
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 06:55:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3729606A31D
+	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 06:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RTCDUi6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005061F00936;
-	Tue, 15 Dec 2026 06:55:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdaaGHd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C131F00936;
+	Tue, 15 Dec 2026 06:56:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797317750;
-	bh=PREZt9Ss9w5eA6ucrN7W5aGJErv73ngYoOmmEED0iFk=;
+	s=k20260515; t=1797317808;
+	bh=OC6KCSZvU+7vXAkIshV/gy5cnQOJMocu9gs8paC61dg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RTCDUi6IPpAYu35flcqpxZ4M8SVVYnadRKfzsdGMd/QgXkeQYEdhfKZuSyrZt1Xxm
-	 GyBHlKAUiOJBOmCEh9pHOQmWSbM/iHRRJmKPCk08/GQ/Awi+pLCX5TDB885ud5w011
-	 Fw12UsBego/JpKJ32JI4wby3z81Zxr3svT8Y3psAZppx+SxpfhnCtwfhRqkXRWHev7
-	 snr7wMhkBTHsxOv/uDogla5kLg4/cmZTsvJOwhw+8MtlyyuVc1kVizHGLG9o6aYC5A
-	 pXIJ9sZ3IS4fRbYx3rHfndaaGYsXp349cyHmAlt7UdyRKQP1sx0ZKh6GOO8vyGtchM
-	 QnCSW7+H3ta9A==
-Message-ID: <sashiko-outbox-270090@kernel.org>
+	b=eIdaaGHdObloF1Ne5lxIL2F8AYMCMZS8hMvkC6SEuPFVvf4p+G/jNnRulpe0kyfmX
+	 niWOOHsJPZ0vp/5V13xhv0Qmkl2v0VSbnXPcICJVJbuHpV65xmsQ5gZ2gvahGFynUV
+	 xTJ6z9yeAcSNNTBnLP41vAdFmxJIl7ZIPCLOTj6UwmNa6wzm/3sxwG/SB9eTrYI+R9
+	 7M51fTLBn+4LQR2WEgJ/OZlOyfBa7IzXQLzadd8zNcppwMaYBBcVLmjPj+I2CL0rxv
+	 wkZH8T9LUl7U7QkeGFmAhHbFyvzJZqKWgb9ux7Wv/SfhPb6VGsS113QG/WTc4iDVpr
+	 QGV033NAJIp/Q==
+Message-ID: <sashiko-outbox-270095@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] crypto: zstd - call zstd_end_stream() until it
- returns zero
+Subject: Re: [PATCH] lib/crc: tests: Test longer lengths up to 1 MiB
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohamad Raizudeen" <raizudeen.kerneldev@gmail.com>, terrelln@fb.com, dsterba@suse.com
-Cc: herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
-In-Reply-To: <20261215064546.17004-1-raizudeen.kerneldev@gmail.com>
-References: <20261215064546.17004-1-raizudeen.kerneldev@gmail.com>
+To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
+Cc: x86@kernel.org, "Lukas Beckmann" <lbckmnn@mailbox.org>
+In-Reply-To: <20261215065020.567530-1-ebiggers@kernel.org>
+References: <20261215065020.567530-1-ebiggers@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -60,92 +59,55 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 06:55:49 +0000
+Date: Tue, 15 Dec 2026 06:56:47 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] crypto: zstd: missing acomp_walk_done_dst() on
-  zstd_end_stream() error
-- [Low] crypto: zstd: duplicated zstd_end_stream() dst-walk loop in
-  zstd_compress()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] lib/crc: crc_test_long() comment and log misstate x86 32 KiB FPU
+  chunking
 --
 
-commit 43cc7e2f39e683a6565ea61844b2430ffd7a1602
-Author: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+commit 69cfa49036751ac99ce6318ae72049086ab17030
+Author: Eric Biggers <ebiggers@kernel.org>
 
-crypto: zstd - call zstd_end_stream() until it returns zero
+lib/crc: tests: Test longer lengths up to 1 MiB
 
-This commit adds a loop in zstd_compress() to keep calling zstd_end_stream()
-across additional destination chunks until it returns zero, returning -ENOS=
-PC
-if the destination buffer runs out.
+This commit increases the crc_kunit test buffer to 1 MiB, adds
+crc_test_long() to test longer lengths incrementally, and adds longer
+lengths to crc_benchmark().
 
-> diff --git a/crypto/zstd.c b/crypto/zstd.c
-> index 76bdaca327330..af011de06273e 100644
-> --- a/crypto/zstd.c
-> +++ b/crypto/zstd.c
-> @@ -179,10 +179,39 @@ static int zstd_compress(struct acomp_req *req)
-> =20
->  	pos =3D outbuf.pos;
->  	num_bytes =3D zstd_end_stream(ctx->cctx, &outbuf);
-> -	if (ZSTD_isError(num_bytes))
-> +	if (ZSTD_isError(num_bytes)) {
->  		ret =3D -EIO;
-> -	else
-> -		total_out +=3D (outbuf.pos - pos);
-> +		goto out;
-> +	}
-> +
-> +	total_out +=3D (outbuf.pos - pos);
-> +
+> diff --git a/lib/crc/tests/crc_kunit.c b/lib/crc/tests/crc_kunit.c
+> index 9428cd9136253..89213eb06aa14 100644
+> --- a/lib/crc/tests/crc_kunit.c
+> +++ b/lib/crc/tests/crc_kunit.c
+
+[ ... ]
+
+> @@ -190,6 +202,78 @@ static void crc_interrupt_context_test(struct kunit =
+*test,
+
+[ ... ]
+
+> +static void crc_test_long(struct kunit *test, const struct crc_variant *=
+v)
+> +{
 > +	/*
-> +	 * zstd_end_stream() must be called until it returns zero: a positive
-> +	 * return means that the rest of the frame is still buffered inside
-> +	 * the library.
+> +	 * Lengths around the chunk boundaries of powerpc's 32 KiB MAX_SIZE loop
+> +	 * and x86's 32 KiB kernel-mode FPU sections.  x86 doesn't split off a
+> +	 * tail of 128 bytes or fewer, or 512 bytes or fewer for crc32c_arch().
 > +	 */
-> +	while (num_bytes) {
-> +		dcur =3D acomp_walk_next_dst(&walk);
-> +		if (!dcur) {
-> +			ret =3D -ENOSPC;
-> +			goto out;
-> +		}
-> +
-> +		outbuf.pos =3D 0;
-> +		outbuf.dst =3D (u8 *)walk.dst.virt.addr;
-> +		outbuf.size =3D dcur;
-> +
-> +		num_bytes =3D zstd_end_stream(ctx->cctx, &outbuf);
-> +		if (ZSTD_isError(num_bytes)) {
-> +			ret =3D -EIO;
-> +			goto out;
-> +		}
-
-[Severity: Medium]
-Does this error path leak the destination page mapping from
-acomp_walk_next_dst()?
-
-When compressing into a scatterlist destination on CONFIG_HIGHMEM,
-acomp_walk_next_dst() maps the page via scatterwalk_next() and
-kmap_local_page().  Jumping straight to out: without calling
-acomp_walk_done_dst(&walk, 0) leaves that mapping active and unbalances
-the per-task kmap_local stack.
-
-> +
-> +		total_out +=3D outbuf.pos;
-> +		acomp_walk_done_dst(&walk, outbuf.pos);
-> +	}
 
 [Severity: Low]
-Could stream finalization be folded into the existing outer dst-walking loop
-instead of adding a second loop here?
+Is the description of x86's 32 KiB FPU chunking in this comment and the
+commit message accurate?
 
-This loop duplicates the acomp_walk_next_dst() call, -ENOSPC check, outbuf
-setup, and acomp_walk_done_dst() from the main loop while leaving the first
-zstd_end_stream() call outside it.  Handling finalization inside the main
-loop before acomp_walk_done_dst(), similar to Z_FINISH in
-deflate_compress_one(), would remove the duplication and keep every
-zstd_end_stream() call inside a mapped destination segment.
+Both CRC_PCLMUL in lib/crc/x86/crc-pclmul-template.h and crc32c_arch()
+in lib/crc/x86/crc32.h process the full length inside a single
+kernel_fpu_begin_mask(0) to kernel_fpu_end() section, with no 32 KiB
+yielding loop or 128/512-byte tail-splitting rule at this commit.  If
+x86 FPU yielding is planned for a follow-up change, it should not be
+described here as already present.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215064546.1700=
-4-1-raizudeen.kerneldev@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215065020.5675=
+30-1-ebiggers@kernel.org?part=3D1
