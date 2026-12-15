@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341194;
-	b=Rl2UB2hWCX2BO/UTBPa6VWjMQYZZijcdR1ZNGzTFZ8fILwTet0ymtVbBBfK7frFJqQ1j
-	 9KV0w9y0H+ZpN4S+gwI+uNV7PwIiCM/23KP6AB6BdL4RgGl5tZcFn6RE1BK1o1avV5pM7
-	 GYNZGslzWql74C7IEyHbmMbezjhwgqz4MZbos9ZuOa7r5FcfmgrznYrh7IhFssuv8idp1
-	 bMNuw2+n43dCadAlRwKYxvFqElfMmdGH3HUvGOBmvBsOMKF19pMSGN1D0i29LEs9i/sCz
-	 q3CjoU3AN0FyWuQGkRMuioehKbWe1Wx8B18Te9XQgVLeCr+Mu9f5frEXNuijATHOwBA==
+	t=1797341240;
+	b=Co6PbnMF+MGdLHqQwaN9agIaS55gp6ebDc3lW0Eljsx0baQAVAanxpHRnGlLBqDoeYq3
+	 2v0Y+Z+FA5cuqKcpRqQ6knLP/77hOrWYKPojPwkydUzsh2/gJ7g1v8NffCAbvTklzxwyY
+	 I2GaQI0cd+s1mDspIrbettcKGrO2/oDBSZuoevN5idz9R+2sLCapFMc1esFcggK44H+mu
+	 5r5lrqXvBLK/SL1o5owVyPlPxucqjnSaa/J/CiEOQzu4KZzyiBPf+MEyCkRBO240WsiBe
+	 wDHW93OKEwF7FfBZ0RrNmh5BvhKA2dtOEhI1zillclBGmb/sp/8r0N/qW+ajTbPRxFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341240;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A6F7DZ5rhKKsoFsjJ0MNH6jnMFdvRCdduOOE90L3qaA=;
-	b=O4stfVCvvMIu/6XLrltsnhHGY9sXAk/en7F0sHTyBj/aSJxAUMNb+tlVx9HB+b2iIvFJ
-	 6ehM23klzKTyoZx7TCsFutsIQiqwdZnE/fgO5st+caR+36Y8o+kwWrJ4UXazms04KHJpU
-	 n36Tl4CsjAZ3+FxtJp+zNSxjq2GlcIBIvdBPqiDhwynGZAXDm2hVzpvWfirkBDzVJnyib
-	 UrUo7KPMlVdg1/K9rb800iqOUd6wQ2XsL6DeYB2XDG083iecR61NIioXxr2YvscajFirZ
-	 mEnhQbeU+vTq8CyKDNnZvqAe3jaE6ChShWiQYVrj6l5EazdCxiibYoWR2hkQguZTYrA==
+	bh=8Oj1u5iY47Z7itusqfWIseZyn7c/OXCDNdje6ZNHKfo=;
+	b=xnjB3exNNAKwq4h6z5H+4hNBpWPYP4qtfe8fAJgDWABxTHUE/jv5j5B9q5zksPjEm5y7
+	 EpsGt7riI+l7dnWm4uCU0vkw8WFUWGwtqM7ykmF+rWQRKuqpYD72dfzqf+ixKDjXA9F3b
+	 iJvUL6VYhPc0FHPko+jmwCS40HUXX7Phq17w0kAHPVshWAIbpodwnBrZ7HuYUYXlmuOji
+	 co36Ld+y8hClfS9oTSmxyCTKk9AUvrSHytuJEiVN69vYQo+HRoJp/hs60O2VBUZmrA6fW
+	 pA1lGiSFJlLa1qwMduHmK+oRC0IaasNJxo2uUgDonLfM3qXKx7j941rirvbREhqrykQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaQTyNTH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btCZsjbO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 548EA606A321;
-	Tue, 15 Dec 2026 13:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 81E73606A336;
+	Tue, 15 Dec 2026 13:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaQTyNTH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 99F9F1F01564;
-	Tue, 15 Dec 2026 13:26:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=btCZsjbO
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 681DA1F00936;
+	Tue, 15 Dec 2026 13:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341193;
-	bh=A6F7DZ5rhKKsoFsjJ0MNH6jnMFdvRCdduOOE90L3qaA=;
+	s=k20260515; t=1797341240;
+	bh=8Oj1u5iY47Z7itusqfWIseZyn7c/OXCDNdje6ZNHKfo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YaQTyNTHEx1/FwRzU/cyJx2vhkTMPJX/GKSnEx8Q5k2HI0ZCMGzehHWcI5iBSf5Q5
-	 2jS0qPRg+T+CDlseOOgCoN0RxoK+mYpCyyfLMBF9LFnt8IS4/TFgISAFPJ5hA2xwal
-	 +D4jNJdtg6s2/p7VNtVKqpNgS3TpESIaD1TdckjcKKLbBkIj3WySBMo4/V1pXr+0Ne
-	 yh4j0TJWOGM9f1p2BbdBIlv+cwXF5QANL2WzCEimmwrUCi5PlpxYhC2YiPkDa1f4ZB
-	 CNWG0AknlnqdjmVZMbnAFCBkRD9WbuOps1Vs74rjBfLlLGDLyMfblBS5XQbviVtkx/
-	 W+Ifye/XI7TCA==
-Date: Tue, 15 Dec 2026 14:26:30 +0100
+	b=btCZsjbORlgR8WA0an9XAF4HHf3J8+NSCE/ueZHGuQaDNbPHI/IVsZYNDeiuFazZ3
+	 eUiYP8q5/nzJhsEnrcLqO1CBwdyBGfSUeFN8WTnH+JSoWwguqT7HNX1QOBzjiqv5Om
+	 BnagyxRThFctEXHHUrP85XOWZROxgz9leFOtMkFmmLfcfxsCtB2Nh67+1TCEIB3z0F
+	 u66a9KbdV0nVqba1tptkIc9zX+/HgQfLsa+HWTzcGE32vNEDqqLaFNS5L3zgUVk+Lj
+	 Qxv9gLzQGNJWoGFIEkxkVGo0O1j/QqRkh+dkVRqF4SekJ3asZnMYeKEWy2HP9MFSgo
+	 UCcOkJDEms/vg==
+Date: Tue, 15 Dec 2026 14:27:17 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -62,11 +62,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
 	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 17/22] dt-bindings: crypto: qcom-qce: Document the
- Camano crypto engine
-Message-ID: <dgb4zlrpc32jvxorqa7cs3vaefkcwbww23gsn272m3qljifadl@zmhgxr5apcbt>
+Subject: Re: [PATCH v2 16/22] dt-bindings: dma: qcom,gpi: document the Camano
+ GPI DMA Engine
+Message-ID: <pmgksrmwy547oaebbrihhqjsdu7g46qh4jxu3bcognmzbnq5rj@vnrn3x7lokrd>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-17-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-16-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,12 +78,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-17-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-16-05cf157bf454@inferno0230.in>
 
-On Mon, Dec 14, 2026 at 11:06:35AM +0000, Aditya Choudhury wrote:
-> Document the crypto engine on the Camano platform.
+On Mon, Dec 14, 2026 at 11:06:34AM +0000, Aditya Choudhury wrote:
+> Document the GPI DMA Engine on the Camano SoC.
+> 
+> It is fully compatible with the GPI DMA engine found on SM6350,
+> thus using qcom,sm6350-gpi-dma as fallback compatible.
 > 
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
