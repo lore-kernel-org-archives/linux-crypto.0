@@ -1,60 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.10.199.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359724;
-	b=k/u/FlYMNTWY/8BG7jyA9lzZwK/auYrHYxzXTtRsNsEaw+BFGhmafsikjkh104bgA7k7
-	 YmpuohGV5puRKIFyzBfQAnWrwfshXsl4pWcpaw93Ysvz7h/D1CVGK4y6jxGEV9ccKaNFl
-	 WkE8mylHfMkx39rZ8f3S/KB3Kyfp4WbDkCLC0GXM5W8QxzfktZcQOddj5I9YiPWkbN5rC
-	 iDqVGbeSPP/6slD8f1y5X03MFku+Kb4vYmGp+/ULaq4jZMCPOqBafhq3OI51LaUSt/AhP
-	 gz9ZRY53VkIvjPZPGK9R21YdCj4silpLbvChkiipm7++seizbhGkwEH73Xb4LCFvRnQ==
+	t=1797359979;
+	b=gJoCCcujDfqqMaFmr7D/l6O6JkSPZCw9t8+cYZFHIHUIubtRGTMi1/xvFYSkqYUOnROh
+	 u0eQTfRHqb9SEfAJhuPmsCq/q4Xc3De3llg0x9eYX73I0mtiAgkti/fWTcnCSvEXyrftc
+	 BTM+dxPhMyysH8kVx6U63jziVatt5h47Am8e5Yajic2XE3Y+XGDqXa7tR1CcDe8ENxn9N
+	 8OBiNeQPiV4p7qhpfUeQkvw7+ZTOJ6ibdnVKue4/t2QNpN05/rOwTqeZWtihV2csfcyl+
+	 o/ij8m6yX+Tb7UUTqwQjrgn6lisRxzit8RU1R5GlLxAY+kyEcwEV+Al+9LwtNC0HS5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359724;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=NopAUEwoQRrR9QaOhaq+o5CytyeaOPzmsdkeFgMAiSE=;
-	b=0Tq0xoWiU3N2sG97GEzYHiP2BAeMZ1y4/r08Hqpd5mOYVw2ZY8bcWy5QJVvzspi661ql
-	 O1xayGpr/eLwVA1EnH4e2mhRCW0jRPcG13QratQqpU34uBgypaLn9gSchYlHaRLGBaFtK
-	 BSuApn81TRl5eUVECXmAzQ9jBo4j0+egw6FMrQBDVg/SL84DvTgIEurKPraScFkgbbOkP
-	 HWcaKmLRGFiT/kSmyax6U5vnX8cebZMvKnwJ95+1QnLDEG387Gw9HzWxFIUHribCiYcfE
-	 D3gxBSyIyy0sbOoa4wAvTqQuq7d7nYx/ur733LqpJ2bbUQ0Fd8Rd0rtZx7yTEb2RMwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359979;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=7PJm0N7rwA+cTOIqYtlhWpchd3scFed75PAE7IHTrPg=;
+	b=nXHER394PsSOPIUNm7fQ/sXgtLeelnq0r1ev/2V7+V4jdNkWKUmAagjB3iZSq7OUJx2I
+	 uvP7r3EMNjmmOae7jJOdz8mhiio78zYmfIOLXq8PWj67YDo74YTc/0g4ZkUCvysd08+Ms
+	 EhY+2XcnO0F161nXwU0e2bsLeLZrjnuNU944r+sMZ0yNqYTAiRCXR+B7kKMVhFmqggikG
+	 sGHMtWtLjrey01dWM2oie1Hdgi8qZLkZs6AkJuHO39r28rDH1F9DWXxrNyQaPoLbc5Otz
+	 8OAEPVb8baZi0EMRgusAaZHPgJBqLzo3z8pzhhZupluczyhJSoLI5c6HdbAG+2TUsPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=126.com;
-	spf=pass smtp.mailfrom=126.com;
-	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nUiZ7+oM;
-	arc=none smtp.remote-ip=220.197.31.6
-Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=njh.eu;
+	spf=pass smtp.mailfrom=njh.eu;
+	arc=none smtp.remote-ip=85.10.199.6
+Received: from mail.notjusthosting.com (mail.notjusthosting.com [85.10.199.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7D4606A31D
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 18:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nUiZ7+oM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=No
-	pAUEwoQRrR9QaOhaq+o5CytyeaOPzmsdkeFgMAiSE=; b=nUiZ7+oMoYfavWmliZ
-	1XudeB1pnsdxckyfzKSb74P+1HkjUkmDMf1vJx3vaaPBe2JT3ctBfwPKXB5GoN9A
-	Md2tsNLY2sO3UqQmmbNBzyplLimILtYAWgou9IL+jBrAybLBsvu5uYvOazRIVoFQ
-	bvyAnwtfMFeRwoQx8Uld2oEok=
-Received: from pbo.. (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3N6hOiCFre4RjFQ--.59689S2;
-	Wed, 16 Dec 2026 02:34:55 +0800 (CST)
-From: Zizhen Liu <pointerliu@126.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Stephan Mueller <smueller@chronox.de>,
-	linux-crypto@vger.kernel.org,
-	Zizhen Liu <pointerliu@126.com>
-Subject: Re: [PATCH] crypto: af_alg - initialize first_rsgl table in af_alg_alloc_areq()
-Date: Wed, 16 Dec 2026 02:34:48 +0800
-Message-Id: <20261215183448.2339802-1-pointerliu@126.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211164611.186502-1-pointerliu@126.com>
-References: <20261211164611.186502-1-pointerliu@126.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E83B8606A31D;
+	Tue, 15 Dec 2026 18:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E83B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=njh.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=njh.eu
+Received: from dynamic-2a02-3100-1ace-8b00-f606-adec-f3fd-b6f9.310.pool.telefonica.de ([2a02:3100:1ace:8b00:f606:adec:f3fd:b6f9] helo=vlap)
+	by mail.notjusthosting.com with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.89)
+	(envelope-from <v@njh.eu>)
+	id 1xdXQl-0003bl-7j; Tue, 15 Dec 2026 19:39:19 +0100
+Date: Tue, 15 Dec 2026 19:39:18 +0100
+From: Volker Diels-Grabsch <v@njh.eu>
+To: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Eric Biggers <ebiggers@kernel.org>, Dan Williams <djbw@kernel.org>,
+	keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: [PATCH] KEYS: encrypted: Add soft dependency on aes
+Message-ID: <ayGJVuk8EZ_9y6We@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,21 +54,83 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3N6hOiCFre4RjFQ--.59689S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRpyxiUUUUU
-X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlw9Y32shiE9ZYAAA3r
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Sat, 12 Dec 2026 00:46:11 +0800, Zizhen Liu wrote:
-> Initialize areq->first_rsgl.sgl.sgl with sg_init_table(..., 1) in
-> af_alg_alloc_areq() to match the empty areq->tsgl initialization;
-> af_alg_get_rsgl() reinitializes the table to ALG_MAX_PAGES whenever
-> output buffers are extracted.
+init_encrypted() allocates "cbc(aes)" and fails the module init if that
+does not succeed. With CONFIG_CRYPTO_AES=m the cipher is in aes.ko, and
+because it is looked up by name, neither modules.dep nor
+modules.softdep says so. The crypto API falls back on request_module(),
+which cannot help where modprobe or aes.ko is missing, as in an
+initramfs or VM image whose module set was computed ahead of time:
 
-Self-NAK: please drop this patch. On re-review, there is no reachable
-in-tree path on current mainline. A false positive in my local test.
+  (aes not loaded yet)
 
-Sorry for the noise,
-Zizhen Liu
+  # echo /bin/false > /proc/sys/kernel/modprobe
+  # modprobe encrypted-keys
+
+  trusted_key: encrypted_key: failed to alloc_cipher (-2)
+
+With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+pmem device is then unusable although no encrypted key is involved:
+
+  libnvdimm: Unknown symbol key_type_encrypted (err -2)
+
+Add a soft dependency on aes, so that modprobe loads it before
+encrypted-keys and image builders that follow soft dependencies include
+it. Tools that read only modules.dep are not helped by this.
+
+Backporting note: before commit
+
+  20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+
+in v7.3, the generic "cbc(aes)" was built from the cbc template, so
+v7.2 and earlier need "pre: aes cbc", even with
+CONFIG_CRYPTO_AES=y. That is how the problem was found, in a 6.18 VM
+that could not use its virtio-pmem device. This patch applies to those
+trees unchanged but does not fix them. 7.3.y can take it as it is.
+
+Tested in QEMU (x86_64) on v7.4-rc7 with CRYPTO_AES=m: the commands
+above fail without this patch and succeed with it, and virtio_pmem then
+loads as well. dracut 060 puts aes.ko into an initramfs for virtio_pmem
+only with this patch. With CRYPTO_AES=y the problem does not occur.
+
+Not tested on real hardware or on other architectures.
+
+Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+Cc: <stable@vger.kernel.org> # see patch description, needs adjustments for <= 7.2
+---
+The 6.18.y version ("pre: aes cbc") follows as a reply to this mail, so
+that both can be reviewed together. It is meant to be applied only once
+this patch is in mainline.
+
+Eric's conversion of encrypted-keys to the AES-CBC library (patch 19 of [1])
+would make the soft dependency unnecessary in mainline, but it is not
+stable material. If you would rather have a single patch for all trees,
+I can declare cbc here as well.
+
+Tool use: I ran into the failure myself in a NixOS 6.18 VM, and used an
+LLM (Claude) to track this down.  The LLM then found out that mainline
+is affected in a different way, and assisted me with the test setup
+to check all this in a QEMU VM.
+
+[1] https://lore.kernel.org/r/20260707053503.209874-1-ebiggers@kernel.org
+
+ security/keys/encrypted-keys/encrypted.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/security/keys/encrypted-keys/encrypted.c b/security/keys/encrypted-keys/encrypted.c
+index fca809819f8e..32768ec21661 100644
+--- a/security/keys/encrypted-keys/encrypted.c
++++ b/security/keys/encrypted-keys/encrypted.c
+@@ -1008,3 +1008,4 @@ module_exit(cleanup_encrypted);
+ 
+ MODULE_DESCRIPTION("Encrypted key type");
+ MODULE_LICENSE("GPL");
++MODULE_SOFTDEP("pre: aes");
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.43.0
 
