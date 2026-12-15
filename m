@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317809;
-	b=BNxcb7YFFHC/mCtJEXh6fXGs87nhBLJD/5Lq0sUKaGQzkKKOFeVRW1ziE8igOfqsROIt
-	 PKzQDxZ6vWGT7UazYjqCbNQugXRo8qWS2rqFCh1tkBi6OsTKcZYci5HJij8n90sR0tAAa
-	 swIaQaPmRF4QwHVtqOfYmA9liWX87KuYdvQ6Mq604ZUUgUE8axwwTMicRgRvaKlkvDVCk
-	 oP6KLqIK8CPAPL3sdYEl7g0MWwt89TT7mJF44B01msEEnOl7RZVVooQ2Gtaghp4XAKqXG
-	 0zJ2XjsUREOfKJ3cKY11i+bOqW1k+OR1Eq4LyvLT8uFrv29T/GcD8VLg+jiUsu8lJiQ==
+	t=1797318392;
+	b=tA1fJIVyK/SYCr87fIQbbvA0+eTX5wkoMrFlgpEhOTtpHltvDEotxrqWbck+VPmQpjCG
+	 4c5kfOqFSvyDj3fguPh8yNJ+nFcrX93EQaYQb8qXzDhaEKuZppQyxNtXNMWzmHDTsBWhi
+	 zS/yO2b5ERu++7elfW5Ah5PCq7BsifjS0XMPlavvaqsALK/rx+2VBHeDL0VuBSqCJIrqQ
+	 3chCNvGX5fQ4F8lrsAgLkIY5HEgDzlivD/GTcEDsALEZjNc8/FxiemBwAdFLr0zd45kpl
+	 hdyRACwZqv6g4ITONdLBdxx8KGgzLXZsUU++zHlJ8liubyk8OcTB6GIn38kJLapY1Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317809;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=OC6KCSZvU+7vXAkIshV/gy5cnQOJMocu9gs8paC61dg=;
-	b=wcTXCmSX6rT7NkEt2MMS24qXTEXbJ78cOTOKot0ajcJUQlBT2po9TSgdm2lDGaLZETLL
-	 6JSjGlecLTj+YEn10yo+N+oPkvKkDT8nvYkaI00hg+frS4WdVdVFw9cpuSO8wQir0gpP7
-	 nfGnP9dhqygEOHt4wU9N3aFP0TNG+IWxchFdtelcrwImUwMVmdnAEN2uGa3CmQXiybkYb
-	 RDJvOSYoG3STG71N3oU7YW0+WDpJbtSseZ1tirzQCnUzBK2r4pMJmEvpQOMTzDt6gCrzd
-	 mU5+NFFwLGHpwPZJ760fKeQ0tFlARRKk9TTmMHd7e5KU9HvlH7Rl09rvOSHLZciuHWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318392;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wcHRnzz7waSa4DB6fFcfFn6K1bMz6zmlQPp4gddyD6Y=;
+	b=K8m5Pq52n8mxSn2EoA1PCirVp+7qRM5FSA8bb6pim3UHeePrf7ydvkGM85od9SlM27+6
+	 Fmec3DDkz462EmWh79tt5GduIYGcQ1qdyU0VMqWuyaX7TorEVo0fTOQ39o+ONQMreoLXv
+	 AneDi4/6r6m0VN4NRQ8a3yB1jUn6u0tf9d+pYdOXCydXnHigOjXtunQS/OQ9Qe3niahPP
+	 OF+9ZXPz1iGqMaQ4sQP//umwAtNlGjeSAS24EXOR6dtICra9crZk2swQM6wsNXWBFbatu
+	 7304WiXZc/6X3Gtg6+WAMdGlqyczjRkMk2W32fJcef56lVGNvIamjAez+6b6YSviIhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdaaGHd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVqmWBdF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3729606A31D
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 06:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD1B606A31D;
+	Tue, 15 Dec 2026 07:06:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIdaaGHd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C131F00936;
-	Tue, 15 Dec 2026 06:56:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVqmWBdF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 410061F01566;
+	Tue, 15 Dec 2026 07:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797317808;
-	bh=OC6KCSZvU+7vXAkIshV/gy5cnQOJMocu9gs8paC61dg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eIdaaGHdObloF1Ne5lxIL2F8AYMCMZS8hMvkC6SEuPFVvf4p+G/jNnRulpe0kyfmX
-	 niWOOHsJPZ0vp/5V13xhv0Qmkl2v0VSbnXPcICJVJbuHpV65xmsQ5gZ2gvahGFynUV
-	 xTJ6z9yeAcSNNTBnLP41vAdFmxJIl7ZIPCLOTj6UwmNa6wzm/3sxwG/SB9eTrYI+R9
-	 7M51fTLBn+4LQR2WEgJ/OZlOyfBa7IzXQLzadd8zNcppwMaYBBcVLmjPj+I2CL0rxv
-	 wkZH8T9LUl7U7QkeGFmAhHbFyvzJZqKWgb9ux7Wv/SfhPb6VGsS113QG/WTc4iDVpr
-	 QGV033NAJIp/Q==
-Message-ID: <sashiko-outbox-270095@kernel.org>
-From: sashiko-bot@kernel.org
+	s=k20260515; t=1797318392;
+	bh=wcHRnzz7waSa4DB6fFcfFn6K1bMz6zmlQPp4gddyD6Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kVqmWBdFOGjree28xqPKemYtxfemCfufMwVfm84MIAqx9+JsebCSiaKmgQhV29O7p
+	 qgzJHMi+pdLXtfr/US9rdxdU5ods/JFVOO/AiDoIS5oe/4qy8aNyL4UPOHzDJmKf2Y
+	 Gq612ihUeS7Zs3Di91qIIBXuLqs9fh2W/NiPBPovKfONlrWssdugl3x0tRxPE5RMvI
+	 Qh4fwR6/fq+pAYjlqEE7RbHIBdNscxTECRyfu9OfT/TpjC2DVcduBnkytB9ZxzJzNj
+	 SSUBq+gN21jVOJzIo6JDLriTtHG0GUgk5Wh5ZlDrH4iKTitVwdSqgAtbJXRe8oaFj7
+	 jBYqhKoiPZm4Q==
+Date: Mon, 14 Dec 2026 23:06:30 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-crypto@vger.kernel.org, x86@kernel.org,
+	Lukas Beckmann <lbckmnn@mailbox.org>
 Subject: Re: [PATCH] lib/crc: tests: Test longer lengths up to 1 MiB
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
-Cc: x86@kernel.org, "Lukas Beckmann" <lbckmnn@mailbox.org>
-In-Reply-To: <20261215065020.567530-1-ebiggers@kernel.org>
+Message-ID: <20261215070630.GH2830@sol>
 References: <20261215065020.567530-1-ebiggers@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <sashiko-outbox-270095@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,55 +57,22 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 06:56:47 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-270095@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] lib/crc: crc_test_long() comment and log misstate x86 32 KiB FPU
-  chunking
---
+On Tue, Dec 15, 2026 at 06:56:47AM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Low]
+> Is the description of x86's 32 KiB FPU chunking in this comment and the
+> commit message accurate?
+> 
+> Both CRC_PCLMUL in lib/crc/x86/crc-pclmul-template.h and crc32c_arch()
+> in lib/crc/x86/crc32.h process the full length inside a single
+> kernel_fpu_begin_mask(0) to kernel_fpu_end() section, with no 32 KiB
+> yielding loop or 128/512-byte tail-splitting rule at this commit.  If
+> x86 FPU yielding is planned for a follow-up change, it should not be
+> described here as already present.
 
-commit 69cfa49036751ac99ce6318ae72049086ab17030
-Author: Eric Biggers <ebiggers@kernel.org>
+It's done by the patch I sent right before this one.
 
-lib/crc: tests: Test longer lengths up to 1 MiB
-
-This commit increases the crc_kunit test buffer to 1 MiB, adds
-crc_test_long() to test longer lengths incrementally, and adds longer
-lengths to crc_benchmark().
-
-> diff --git a/lib/crc/tests/crc_kunit.c b/lib/crc/tests/crc_kunit.c
-> index 9428cd9136253..89213eb06aa14 100644
-> --- a/lib/crc/tests/crc_kunit.c
-> +++ b/lib/crc/tests/crc_kunit.c
-
-[ ... ]
-
-> @@ -190,6 +202,78 @@ static void crc_interrupt_context_test(struct kunit =
-*test,
-
-[ ... ]
-
-> +static void crc_test_long(struct kunit *test, const struct crc_variant *=
-v)
-> +{
-> +	/*
-> +	 * Lengths around the chunk boundaries of powerpc's 32 KiB MAX_SIZE loop
-> +	 * and x86's 32 KiB kernel-mode FPU sections.  x86 doesn't split off a
-> +	 * tail of 128 bytes or fewer, or 512 bytes or fewer for crc32c_arch().
-> +	 */
-
-[Severity: Low]
-Is the description of x86's 32 KiB FPU chunking in this comment and the
-commit message accurate?
-
-Both CRC_PCLMUL in lib/crc/x86/crc-pclmul-template.h and crc32c_arch()
-in lib/crc/x86/crc32.h process the full length inside a single
-kernel_fpu_begin_mask(0) to kernel_fpu_end() section, with no 32 KiB
-yielding loop or 128/512-byte tail-splitting rule at this commit.  If
-x86 FPU yielding is planned for a follow-up change, it should not be
-described here as already present.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215065020.5675=
-30-1-ebiggers@kernel.org?part=3D1
+- Eric
