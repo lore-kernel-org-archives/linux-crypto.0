@@ -1,59 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330257;
-	b=UVp6R/KfSQSN/KRDeFD93K+AAQ4zQBfVdssBzv0YazRMyhhPln+9xT7FTV8nq2gCAKCz
-	 tnF7gwraN3DjN6Z16ioQwHcPZqg9B+s4y5gcCo+N36v5q4SwbuFovSi4l4bzQCqxemThk
-	 pN8oW8sZ/k1eh439emqDrSB5You7AylIwYhfZ1W8zln5/iTl8dm4ebLG7sb3Q7EPXZnP+
-	 +VBSVc3INwfujvQQiFeuacJFmK2ClLuz6aTNm6Dy+lHot7buxq2qTeTSvDAGv8/tylATA
-	 UqW/gT0F2nmOX2FiC1RfWlwZUa0weJUvuMOyzaTsW5T6NeqpSLwyflfIumeHJBMO/8g==
+	t=1797330374;
+	b=aIM15xuyAvfwxfJfLX9dJxQCXe3gW/Pqzl/v/ib+HqNgEY1S3bC33tsXdVzGnRSE7hb5
+	 kHywbN2lsB1a55xQsGBxqnnhYA3d2DVolwNqORW+ruf40dlJQORRoQFd8mxgixB18T3TT
+	 pmO6sg1cMG7vUoMpJUbf/I0g4l+EhpSEoL4+JBYH+W2Pz1SXOli8OJM5EvuB7zth5wBqs
+	 yX7aryIhaqqY3ohI+p4oPH7RLIL4dID9BZNokfT3gFIp6zhkJqfTF2kW/GtP1AgTto1Hp
+	 8QLSZ3e4U+xfcDu8F8mNWqyh0cOMpt9KdhNlcLL042wFomILQultNWD7/ICMSSiCqMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330257;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=L88P29130VZPpBAcR2MkAOXUpZc/kqZZrvcAxtmZvIA=;
-	b=McXZ2DeyHH5bZvUBVsB9uEtktPi/mey/oVStqG5plLfUPn+SrzcFcaLgBjRGHZKDeheQ
-	 dBmDpTE7iY+p7ScxwChSCUrIMe3TMZM2qotv5DB5mYGDAyG3zWWONvHum/66Q+WQvHBK9
-	 g0GMuyCLDFehrAhULGwExby2E4ChAGn1Wupw/WnNFmbiFYJl7+/nRHNnnOTtDr5mk5xE5
-	 tq9+HzWCVcynpc+zQbOmeqm8utVNela2ly9r6SSvnFNreQPiU2n3vQZKvi2KpUq/BgnSG
-	 kTfjQwNXRMSDgNFstqHnGYCYlproqRfDKjVbPlaoV9QDdexFopBM01eIAh0zNTXBIew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330374;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=9hIUX3lOvtv1d4PHN3GKwrVOg3kpcPinQCKKa8O3orY=;
+	b=SP6dJCtOl76XFnwUJf+n5XdnMM9slchjaahOUpQ+IFPMVUJnaoEGuoNw7YNhS5x4gk1y
+	 t8+xOaQhaHBiKzE9FG512uXp/K9LUMsjyXl3Oc89k4GBsDYPUXdRdPYrf4au7B7jf98KM
+	 Q9HatnDzG2w2hTSzIOtPb7fzgAUlxtfWTg8qYqmKXWNtqnkHcp7mBT7BxP4ApBxjOZq+E
+	 7PcTrcXAacLcMB3F1+6/5bMFLu5bLTTuF1HsPkrwJwNmxNdWXWUBFguh/yeVrwmSF9QQk
+	 gp4VOyEDh165SSX2/YsxHW9ITvNIJ2zNdFFxiwhkagw9kk2rxa9vlZtsekTetoE3PnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZubtGall;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B87A606A31D
-	for <linux-crypto@vger.kernel.org>; Tue, 15 Dec 2026 10:24:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZubtGall
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6765B1F00936;
-	Tue, 15 Dec 2026 10:24:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797330257;
-	bh=L88P29130VZPpBAcR2MkAOXUpZc/kqZZrvcAxtmZvIA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZubtGally4vNUPbdHa24PJAP7CO79UK1GZd+pYNpNYqL6KHO9LJKQfcQnIC74dBl4
-	 1LxTiqnD8IjmlrUiGMZJsZ9ceiIYo0ZSE8mIiFhgg5bbA/17+X2JkwkjYft6ijOrRh
-	 BuoGtKyYJ+c+ilq8iUtq9QTx7Rd3MapEnqFS+PvDYSFAO/cK+tuhL2Uf0BjP+2kqAW
-	 KI8D+DJMra5dOz8+BUD/ner+dlxuG6AntFMTeVMG+kGswS6cAXn/DSE9V5FtLXFtmS
-	 wqk7aHrb3OJ26/wfWN3+aq1orgL+lz53DH1YsobTpWjCq4apDojA6ZbDQQyLrhTZ0n
-	 XJ98hrFdWafwg==
-Message-ID: <sashiko-outbox-270373@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v12 1/2] crypto: ti - Add support for SHA224/256/384/512
- in DTHEv2 driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "T Pratham" <t-pratham@ti.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>
-Cc: "Sebin Francis" <sebin.francis@ti.com>, "Manorit Chawdhry" <m-chawdhry@ti.com>, "Vishal
- Mahaveer" <vishalm@ti.com>, "Praneeth Bajjuri" <praneeth@ti.com>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261215100554.3865990-2-t-pratham@ti.com>
-References: <20261215100554.3865990-1-t-pratham@ti.com>
- <20261215100554.3865990-2-t-pratham@ti.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF375606A31D;
+	Tue, 15 Dec 2026 10:26:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF375606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id B0D18C04;
+	Tue, 15 Dec 2026 11:26:10 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 8A36C600E61A; Tue, 15 Dec 2026 11:26:10 +0100 (CET)
+Date: Tue, 15 Dec 2026 11:26:10 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: =?iso-8859-1?Q?=D8rjan_K=2E?= Albriktsen <orjan.albriktsen@gmail.com>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	dhowells@redhat.com, ignat@linux.win
+Subject: Re: [BUG] X.509: Subject Key Identifier parsing assumes short-form
+ DER length
+Message-ID: <ayEVwgQM3XPN3Sjg@wunner.de>
+References: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,211 +57,142 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 10:24:16 +0000
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] crypto: ti: re-registering hash_algs inflates statesize and
-  cra_reqsize
-- [Medium] crypto: ti: 64-bit modulo in dthe_hash_import() breaks 32-bit
-  builds
-- [Medium] crypto: ti: host-endian IDIGEST access breaks big-endian SHA
-  digests
-- [Medium] crypto: ti: dthe_hash_run_dma() clobbers state and skips
-  reset on timeout
-- [Medium] crypto: ti: 10 ms sleep_us=3D0 busy-poll in
-  dthe_aead_read_tag() RT kthread
---
+On Tue, Dec 08, 2026 at 08:11:40PM +0100, Ørjan K. Albriktsen wrote:
+> On a Lenovo Yoga Pro 7 14IMH9 (83E2), running Fedora Kinoite 45 with
+> kernel 7.3.8-300.fc45.x86_64, the following messages appear during
+> boot:
+> 
+> integrity: Loading X.509 certificate: UEFI:db
+> integrity: Problem loading X.509 certificate -74
 
-commit 02c264f115d4d5f6b5dfacdf74fa6ea0c9e2b89c
-Author: T Pratham <t-pratham@ti.com>
+Thanks for the report.  Does the patch below resolve the issue?
 
-crypto: ti - Add support for SHA224/256/384/512 in DTHEv2 driver
+-- >8 --
 
-This commit adds SHA224, SHA256, SHA384, and SHA512 hashing support to
-the TI DTHEv2 crypto driver, splitting the AES and hash crypto engines
-and contexts.
+From: Lukas Wunner <lukas@wunner.de>
+Subject: [PATCH] X.509: Support Subject Key Identifier longer than 127 bytes
 
-> diff --git a/drivers/crypto/ti/dthev2-aes.c b/drivers/crypto/ti/dthev2-ae=
-s.c
-> index 3d494de552656..60a9b5e14dc80 100644
-> --- a/drivers/crypto/ti/dthev2-aes.c
-> +++ b/drivers/crypto/ti/dthev2-aes.c
+Ørjan reports that an X.509 certificate provided by the UEFI firmware on
+a Lenovo Yoga Pro 7 14IMH9 cannot be parsed by x509_process_extension()
+because it incorrectly assumes that the Subject Key Identifier never
+exceeds 127 bytes.  Larger sizes are encoded in ASN.1 "long form", which
+the function does not support.
 
-[ ... ]
+Overcome this limitation by introducing an asn1_decode_length() helper
+supporting both "short form" and "long form" length encoding and use it
+in x509_process_extension() to determine the length of the Subject Key
+Identifier.
 
-> @@ -741,7 +739,7 @@ static int dthe_aead_read_tag(struct dthe_aes_req_ctx=
- *rctx, u32 *tag)
-> =20
->  	ret =3D readl_relaxed_poll_timeout(aes_base_reg + DTHE_P_AES_CTRL, val,
->  					 (val & DTHE_AES_CTRL_SAVED_CTX_READY),
-> -					 0, POLL_TIMEOUT_INTERVAL);
-> +					 0, DTHE_POLL_TIMEOUT_INTERVAL);
->  	if (ret)
->  		return ret;
+Reported-by: "Ørjan K. Albriktsen" <orjan.albriktsen@gmail.com>
+Closes: https://lore.kernel.org/r/CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com/
+Signed-off-by: Lukas Wunner <lukas@wunner.de>
+---
+ crypto/asymmetric_keys/x509_cert_parser.c | 14 +++++---
+ include/linux/asn1_decoder.h              |  3 ++
+ lib/asn1_decoder.c                        | 39 +++++++++++++++++++++++
+ 3 files changed, 51 insertions(+), 5 deletions(-)
 
-[Severity: Medium]
-Can this busy-spin for up to 10 ms at real-time priority?
+diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
+index bfd10f0195e0..c14fbbffb4a4 100644
+--- a/crypto/asymmetric_keys/x509_cert_parser.c
++++ b/crypto/asymmetric_keys/x509_cert_parser.c
+@@ -574,6 +574,7 @@ int x509_process_extension(void *context, size_t hdrlen,
+ 	struct x509_parse_context *ctx = context;
+ 	struct asymmetric_key_id *kid;
+ 	const unsigned char *v = value;
++	size_t llen, _vlen;
+ 
+ 	pr_debug("Extension: %u\n", ctx->last_oid);
+ 
+@@ -581,14 +582,17 @@ int x509_process_extension(void *context, size_t hdrlen,
+ 		/* Get hold of the key fingerprint */
+ 		if (ctx->cert->skid || vlen < 3)
+ 			return -EBADMSG;
+-		if (v[0] != ASN1_OTS || v[1] != vlen - 2)
++		if (v[0] != ASN1_OTS)
+ 			return -EBADMSG;
+-		v += 2;
+-		vlen -= 2;
++		if (asn1_decode_length(v, vlen, &llen, &_vlen))
++			return -EBADMSG;
++		if (vlen != 1 + llen + _vlen)
++			return -EBADMSG;
++		v += 1 + llen;
+ 
+-		ctx->cert->raw_skid_size = vlen;
++		ctx->cert->raw_skid_size = _vlen;
+ 		ctx->cert->raw_skid = v;
+-		kid = asymmetric_key_generate_id(v, vlen, "", 0);
++		kid = asymmetric_key_generate_id(v, _vlen, "", 0);
+ 		if (IS_ERR(kid))
+ 			return PTR_ERR(kid);
+ 		ctx->cert->skid = kid;
+diff --git a/include/linux/asn1_decoder.h b/include/linux/asn1_decoder.h
+index b41bce82a191..e69934fb4cb1 100644
+--- a/include/linux/asn1_decoder.h
++++ b/include/linux/asn1_decoder.h
+@@ -18,4 +18,7 @@ extern int asn1_ber_decoder(const struct asn1_decoder *decoder,
+ 			    const unsigned char *data,
+ 			    size_t datalen);
+ 
++int asn1_decode_length(const unsigned char *data, size_t datalen, size_t *llen,
++		       size_t *vlen);
++
+ #endif /* _LINUX_ASN1_DECODER_H */
+diff --git a/lib/asn1_decoder.c b/lib/asn1_decoder.c
+index 5738ae286b41..530956994109 100644
+--- a/lib/asn1_decoder.c
++++ b/lib/asn1_decoder.c
+@@ -518,5 +518,44 @@ int asn1_ber_decoder(const struct asn1_decoder *decoder,
+ }
+ EXPORT_SYMBOL_GPL(asn1_ber_decoder);
+ 
++/**
++ * asn1_decode_length - Decode length of an ASN.1 TLV triplet
++ * @data: Pointer to the TLV triplet
++ * @datalen: Length of @data buffer
++ * @llen: Returns the length of the TLV's Length component
++ * @vlen: Returns the length of the TLV's Value component
++ *
++ * Decode the length of an ASN.1 Type/Length/Value triplet and return it in
++ * @llen and @vlen.  Supports short and long form encoding, but not indefinite
++ * length encoding for simplicity.  Supports only a @vlen up to 4 GBytes.
++ * Caller must ensure that @datalen is >= 2.
++ *
++ * Return 0 on success or -EBADMSG on insufficient @datalen or overflow.
++ */
++int asn1_decode_length(const unsigned char *data, size_t datalen, size_t *llen,
++		       size_t *vlen)
++{
++	u32 longform = 0;
++
++	if (data[1] < 128) {
++		*vlen = data[1];
++		*llen = 1;
++		return 0;
++	}
++
++	*llen = data[1] & 0x7f;
++	if (*llen + 2 > datalen)
++		return -EBADMSG;
++	if (*llen > sizeof(longform))
++		return -EBADMSG;
++
++	memcpy(&longform + sizeof(longform) - *llen, data + 2, *llen);
++	*vlen = be32_to_cpu(longform);
++	*llen += 1;
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(asn1_decode_length);
++
+ MODULE_DESCRIPTION("Decoder for ASN.1 BER/DER/CER encoded bytestream");
+ MODULE_LICENSE("GPL");
+-- 
+2.53.0
 
-DTHE_POLL_TIMEOUT_INTERVAL expands the timeout from HZ (250 to 1000 us)
-to 10 ms while sleep_us remains 0, and dthe_aead_read_tag() runs in the
-SCHED_FIFO aes_engine kthread.  On an AEAD DMA timeout, dthe_aead_run()
-still sets do_tag_ops and calls dthe_aead_read_tag(), which will spin
-without sleeping for the full 10 ms and starve other tasks on that CPU.
-Passing a small non-zero sleep_us (such as 10, as in dthe_hash_run_dma())
-avoids busy-spinning without adding latency when SAVED_CTX_READY is
-already set.
-
-> diff --git a/drivers/crypto/ti/dthev2-hash.c b/drivers/crypto/ti/dthev2-h=
-ash.c
-> new file mode 100644
-> index 0000000000000..55d01c9b96a6c
-> --- /dev/null
-> +++ b/drivers/crypto/ti/dthev2-hash.c
-
-[ ... ]
-
-> +	if (dthe_hash_has_flag(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL)) {
-> +		for (int i =3D 0; i < ctx->idigest_size / sizeof(u32); ++i)
-> +			writel_relaxed(rctx->idigest[i],
-> +				       sha_base_reg +
-> +				       DTHE_P_HASH512_IDIGEST_A +
-> +				       (DTHE_REG_SIZE * i));
-
-[Severity: Medium]
-Will these IDIGEST register accesses byte-swap digests on big-endian
-kernels?
-
-dthe_hash_state_to_sw() and dthe_hash_state_from_sw() treat rctx->idigest
-as a big-endian byte stream, but dthe_hash_run_dma() writes it directly
-via writel_relaxed() and reads registers back via
-put_unaligned(readl_relaxed(...), &dst[i]).  On a big-endian CPU,
-writel_relaxed() and readl_relaxed() swap each 32-bit word, corrupting
-final digests and exported/imported state.  Using get_unaligned_le32() on
-write and put_unaligned_le32() on readback preserves byte order on both
-endiannesses.
-
-[ ... ]
-
-> +	ret =3D wait_for_completion_timeout(&rctx->hash_compl,
-> +					  msecs_to_jiffies(DTHE_DMA_TIMEOUT_MS));
-> +	if (!ret) {
-> +		dmaengine_terminate_sync(dev_data->dma_sha_tx);
-> +		ret =3D -ETIMEDOUT;
-> +	} else {
-> +		ret =3D 0;
-> +	}
-> +
-> +	/* Poll output ready status register */
-> +	if (!ret)
-> +		ret =3D readl_relaxed_poll_timeout(sha_base_reg + DTHE_P_HASH_IRQSTATU=
-S, _status,
-> +						 (_status & DTHE_HASH_IRQSTATUS_OP_READY),
-> +						 10, DTHE_POLL_TIMEOUT_INTERVAL);
-> +
-> +	/*
-> +	 * We need to read the output registers when doing final operation even=
- in case of failure
-> +	 * (ret !=3D 0) to clear them properly for future operations. Read them=
- everytime regardless
-> +	 * to simplify logic here. But the function returning a non-zero value =
-should indicate that
-> +	 * something went wrong and the result value should not be used.
-> +	 */
-> +	if (dthe_hash_flag_is_op(rctx, DTHE_HASH_OP_UPDATE)) {
-> +		/* If coming from update, we need to read the idigest and store it for=
- future */
-> +		dst =3D rctx->idigest;
-> +		dst_len =3D ctx->idigest_size / sizeof(u32);
-> +	} else {
-> +		/* If coming from finup or final, we need to read the final digest */
-> +		dst =3D (u32 *)req->result;
-> +		dst_len =3D ds / sizeof(u32);
-> +	}
-> +
-> +	for (int i =3D 0; i < dst_len; ++i)
-> +		put_unaligned(readl_relaxed(sha_base_reg +
-> +					    DTHE_P_HASH512_IDIGEST_A +
-> +					    (DTHE_REG_SIZE * i)),
-> +			      &dst[i]);
-> +
-> +	/* Always need to read digestcnt to trigger completion */
-> +	rctx->digestcnt[0] =3D readl_relaxed(sha_base_reg + DTHE_P_HASH512_DIGE=
-ST_COUNT);
-> +	dthe_hash_flag_set(rctx, DTHE_HASH_FLAG_IDIGEST_AVAIL);
-
-[Severity: Medium]
-On a DMA or OP_READY timeout, should this avoid clobbering req->result
-and rctx state?
-
-When ret is non-zero, falling through writes unready or stale hardware
-registers into req->result or rctx->idigest, overwrites
-rctx->digestcnt[0], and sets DTHE_HASH_FLAG_IDIGEST_AVAIL; dummy reads
-needed to clear the hardware on error should be discarded instead.
-
-In addition, after dmaengine_terminate_sync() aborts a transfer
-mid-stream, the SHA engine is neither soft-reset nor polled for
-DTHE_HASH_IRQSTATUS_CTX_READY before subsequent requests, which can leave
-it wedged waiting for the remaining bytes of DTHE_P_HASH512_LENGTH.
-
-[ ... ]
-
-> +static int dthe_hash_import(struct ahash_request *req, const void *in)
-> +{
-> +	struct dthe_hash_req_ctx *rctx =3D ahash_request_ctx_dma(req);
-> +	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
-> +	struct dthe_hash_tfm_ctx *ctx =3D crypto_ahash_ctx(tfm);
-> +	unsigned int bs =3D crypto_ahash_blocksize(tfm);
-> +	union {
-> +		const u8 *u8;
-> +		const u64 *u64;
-> +	} p =3D { .u8 =3D in };
-> +
-> +	p.u8 +=3D ctx->idigest_size;
-> +	rctx->digestcnt[0] =3D get_unaligned(p.u64++);
-> +
-> +	if (ctx->idigest_size =3D=3D SHA512_DIGEST_SIZE)
-> +		rctx->digestcnt[1] =3D get_unaligned(p.u64);
-> +
-> +	if (rctx->digestcnt[0] % bs)
-> +		return -EINVAL;
-
-[Severity: Medium]
-Will rctx->digestcnt[0] % bs break 32-bit COMPILE_TEST builds?
-
-digestcnt[0] is u64 and bs is a runtime unsigned int, so the modulo emits
-a 64-bit division helper (__umoddi3 or __aeabi_uldivmod) that fails to
-link on 32-bit architectures.  Since SHA-2 block sizes are powers of two,
-!IS_ALIGNED(rctx->digestcnt[0], bs) avoids 64-bit division.
-
-[ ... ]
-
-> +int dthe_register_hash_algs(void)
-> +{
-> +	return crypto_engine_register_ahashes(hash_algs, ARRAY_SIZE(hash_algs));
-> +}
-> +
-> +void dthe_unregister_hash_algs(void)
-> +{
-> +	crypto_engine_unregister_ahashes(hash_algs, ARRAY_SIZE(hash_algs));
-> +}
-
-[Severity: High]
-Does re-registering the static hash_algs[] array inflate statesize and
-cra_reqsize?
-
-In ahash_prepare_alg(), CRYPTO_AHASH_ALG_BLOCK_ONLY adds
-cra_blocksize + 1 to both base->cra_reqsize and alg->halg.statesize in
-place on every registration, and crypto_unregister_ahash() never reverses
-it.  After a sysfs unbind/rebind (or probe retry after a failed
-dthe_register_aes_algs()), sha512-dthev2 statesize grows from 209 to 338,
-leaving a 129-byte uninitialized gap in the stack buffer state[] inside
-ahash_do_req_chain() when exporting to or importing from the software
-fallback.  That corrupts digests and hashes uninitialized kernel stack
-bytes (reachable by unprivileged users via AF_ALG hmac(sha512)), and a
-third bind pushes statesize past HASH_MAX_STATESIZE so virtual-buffer
-requests fail with -ENOSYS.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215100554.3865=
-990-1-t-pratham@ti.com?part=3D1
