@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297223;
-	b=YhIrpJPo9eRhS0o+X/smhJ0vAy7zeTv2RpIf1oS6+4xQNW8Pq8bbGGfwBZpRdwqaObJP
-	 aegGcsvpN0G9kXYKBNcVyxGJ3AMibSCAbvb1zTs6ZlMjAbRMQVBHXbyhEzHvof7KU9ZgZ
-	 DnEEYcsmOG8GHIdZubjeGX0sToaWrlrJOlskmUFCy2+FirFaz1NFRIKu4NI1MP3ooNcpQ
-	 FSgk8JmC9TycQT63qye3QVU22yqrHlyZmnLNKhFx4ru4bdJZR4SFox3//rBJzfZ4b8G5X
-	 Ix945Fua+H6NwtlQ3WwEI6v0S9Os0wbDxSIUhvHSLbd1YwnRUERbD+gubkE2VEFBepw==
+	t=1797297321;
+	b=GUFHZpv+16RCgUHUjb4UqVXHsnz6qSigO09yKNfhg0nAOtdPoE65HuQlFfTs8rViBbpb
+	 Oe1zxdtCwi/5Lw4Ta27oBwECq7k5T4AOMHVxnAWAiIgV3FZLHd1MwEBXhQGbiCef2M/kd
+	 HzKN6SpSwESHiLICAdwxHjHsOLna9Pg8Qa88j+INIHnQRMoKJOjVqlItNe1RJ+y65ymnP
+	 0X7Rqz08KpeyNW7Zl0z+wOzqaMgYUehTWqU9q75aDVzKKntwNLX9w2IICaD1jZjC8zCGc
+	 hBxJDripn9+jdAGZjor//SQHx4RLaGghFAKs0DaRlaPk5A12ag/G4HETLhNW/uMxeMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297321;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Mn04V5MreVP2zk8gzqnQkKeuXa3ffKAJmfqt5ja6gUg=;
-	b=BNjnZ0wrgaPE7NiXFRSlW2mmhxyXp9VhhinOhI/yGDVdck02pB8h1Lv0VYCNyNMxwTAC
-	 vCE3Numxx8lDMhKG0JVRrOpbDEK0Cd0d7P1t7HSx35M5tk0K6FocMkHA1zStyTP9QwGYX
-	 BFhZIeUz/kw+ZRws+M5WCvlEUgc4HbGwcqAr4ZPKYs3MeGoNekc4oh2Rn0mJHKOQZQRzX
-	 ihAHhGvb4UpAB1H6F1Fe/8lzyz3ZiVUjIM98+rNcLNB66YSsbFL0e9VU8cwo/MafUDr1z
-	 N/m10ac0FUMCI8K4MXT5lBb3qyuLzZvQEZmg6mg/1B2/KBGmTfcMIk3zPvQAqu6xtEw==
+	bh=LbYXOHGAdshBU4X4xYQehLDBtjowle5G68ZKQSOspvs=;
+	b=YULHIlbp8MLqib5EBQF/pUGVET4/T1LRLndNRux4SJ3dkQhPLhbEMP1pKpjn5OotLq7R
+	 8YeQLf0LPTl5ScKXOWHmclJ881UQDz4efNxIiaTKW+H+tIF+ICEWWvwIMs0xb9o/Mj9rn
+	 5RIIhkKY4coaq3xcDjPjjjTzFEaoJtIo1a3IsNOCE+9ojBogzyupwOeUu7lvjJvaoJkxf
+	 tEFbR124i4P7jrnf4Jc2iq9aEXx4hIwY68St4vicVLIb2R1CPHGK9BjGMsJXWmqWBwYHv
+	 fhOCRb3dkP7fTE7nsY/mdaecdwhEyMEASrNb3NJQsDbU8wNV/MjWr8A/6RJS1Z8hUUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7rY2SRn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=le4DPbIe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FFF606A327;
-	Tue, 15 Dec 2026 01:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C676606A31D;
+	Tue, 15 Dec 2026 01:15:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m7rY2SRn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722F61F00936;
-	Tue, 15 Dec 2026 01:13:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=le4DPbIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 924F21F00936;
+	Tue, 15 Dec 2026 01:15:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297223;
-	bh=Mn04V5MreVP2zk8gzqnQkKeuXa3ffKAJmfqt5ja6gUg=;
+	s=k20260515; t=1797297321;
+	bh=LbYXOHGAdshBU4X4xYQehLDBtjowle5G68ZKQSOspvs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m7rY2SRnZbFFMDo488e53A2CFv2Uai6stwyIO6X8ahdKbz7mTEhhRfNTMBrcjXNo+
-	 CS8edkaYGfOSnLN4OXNwk+EKbRw0JSN+/9y0WBpnGY5OALbmNZMP9KsK3obegHO99b
-	 ZwdFtNP5H5SdPj/LbqhURbzMvQknWPK6iPUPotx65IOz0mpu8ol3BAQUC7Ke90SIwZ
-	 INLvYpEXQ2xhfqOMRvmzZI+ZkQ4C7j8SOxdszR/4HNgZj9hRujE1AAzYbze3fDtF1P
-	 AbW/tV0xJGWfCbpG65+C5WkwLNh9vGEn8Ps28Cs9MU5RTAALa8lk3YGP833j5H0QZ7
-	 RbSxVKmp+Gbhw==
-Message-ID: <sashiko-outbox-269745@kernel.org>
+	b=le4DPbIeHM3mPqaGPYmA9yzLt0mdk4ttHguox0oQblZlA4yvHpEv04+494WJOLJSJ
+	 WIfGr8A6qwrZbdLevQxNBhH5s+OH8omh8Mnk8g5QsdVZE5STKfP6qO/jt2pqVcZoNh
+	 2DQuvX0Mw6K/JVd8JT/Zk2xTtsGfSdvWc6h/zbL1/Zq013yBKxjG9H4Y2sk0JPX7Ue
+	 9odFpVHHf17D6AaNiWpjonlv9FVClTGhQW1VzhFPvePhmUVoAMfeXhHrdqEJUnHSNH
+	 LQWRtLqRh/WKjz6+3QBXy+mXVirXseHlGVRZkw1M4H49C+ENm0rGZeYAadiqp3GlnF
+	 VYugN4J1tfyHg==
+Message-ID: <sashiko-outbox-269747@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 4/9] crypto: qce: Configure Crypto6 before issuing
- data DMA
+Subject: Re: [PATCH v3 6/9] crypto: qce: Isolate the CCM DMA result buffer
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Wenjia Zhang" <wenjia.zhang@oss.qualcomm.com>, "Bartosz Golaszewski" <brgl@kernel.org>, "Herbert
  Xu" <herbert@gondor.apana.org.au>
 Cc: "David S. Miller" <davem@davemloft.net>, "Vinod Koul" <vkoul@kernel.org>, "Frank
  Li" <Frank.Li@kernel.org>, "Stanimir Varbanov" <svarbanov@mm-sol.com>, "Thara
  Gopinath" <thara.gopinath@linaro.org>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org
-In-Reply-To: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-4-fba1486dbf2c@oss.qualcomm.com>
+In-Reply-To: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-6-fba1486dbf2c@oss.qualcomm.com>
 References: <20261215-codex-qce-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com>
- <20261215-codex-qce-dma-bounds-upstream-20261201-v3-4-fba1486dbf2c@oss.qualcomm.com>
+ <20261215-codex-qce-dma-bounds-upstream-20261201-v3-6-fba1486dbf2c@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -64,74 +63,57 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 01:13:41 +0000
+Date: Tue, 15 Dec 2026 01:15:20 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: qce: missing MMIO readback before DMA in
-  qce_start_dma()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] crypto: qce: commit message misstates CCM decrypt DMA result
+  length
+- [Low] crypto: qce: missing Fixes trailer for ccmresult_buf DMA
+  isolation fix
 --
 
-commit 837829f9cd4fed1893f1daacf86bc0226df967df
+commit c9a5983db2e4e148bbae378420cedb1b99c05923
 Author: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 
-crypto: qce: Configure Crypto6 before issuing data DMA
+> crypto: qce: Isolate the CCM DMA result buffer
+>
+> The CCM result buffer is embedded in the request context and can share
+> cache lines with CPU-written metadata. Updating those fields while the
+> device owns the DMA result can dirty a shared boundary cache line.
+> Unmapping the result on a non-coherent system can then write stale CPU
+> bytes over the authentication tag.
+>
+> Align the result buffer to CRYPTO_DMA_ALIGN and pad its storage so that
+> adjacent fields cannot share its cache lines. Keep the programmed DMA
+> length unchanged: a burst for encryption and authsize for decryption.
 
-This patch initializes idle BAM pipes during probe for Crypto6 devices and
-adds a shared qce_start_dma() helper that calls qce_start() before
-qce_dma_issue_pending() on Crypto6 while keeping the existing order on
-Crypto5.
+[Severity: Low]
+Is the commit message accurate about the CCM decryption DMA length?
 
-> diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
-> index 8bf11b306c981..60ec85d3f7785 100644
-> --- a/drivers/crypto/qce/core.c
-> +++ b/drivers/crypto/qce/core.c
-> @@ -72,6 +72,24 @@ static int devm_qce_register_algs(struct qce_device *q=
-ce)
->  	return devm_add_action_or_reset(qce->dev, qce_unregister_algs, qce);
->  }
-> =20
-> +int qce_start_dma(struct qce_device *qce, struct crypto_async_request *r=
-eq,
-> +		  unsigned int type)
-> +{
-> +	int ret;
-> +
-> +	if (!qce->config_before_dma)
-> +		qce_dma_issue_pending(&qce->dma);
-> +
-> +	ret =3D qce_start(req, type);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (qce->config_before_dma)
-> +		qce_dma_issue_pending(&qce->dma);
-> +
-> +	return 0;
-> +}
+At this commit, qce_aead_prepare_ccm_result_buf() always maps
+rctx->result_sg with QCE_BAM_BURST_SIZE for both encryption and
+out-of-place decryption, and in-place decryption does not map
+ccmresult_buf at all.  Sizing the CCM decryption result DMA to
+ctx->authsize is only introduced later in this series by commit
+"crypto: qce: Size CCM decrypt output DMA for the tag length".
 
-[Severity: Medium]
-Does qce_start_dma() need an MMIO readback from qce->base before calling
-qce_dma_issue_pending()?
+> The bounded-input candidate reproduced poisoned leading tag bytes on
+> QCS9100. This isolation change passed all eight full automatic selftests
+> on clean QCS9100 and Kaanapali builds. Place it before introducing the
+> new metadata updates after mapping the result.
+>
+> Link: https://lore.kernel.org/all/sashiko-outbox-259611@kernel.org/
+> Link: https://lore.kernel.org/all/sashiko-outbox-259665@kernel.org/
+>
+> Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 
-All three qce_start() setup paths end in qce_crypto_go(), which writes
-REG_GOPROC with writel() and does not read back from qce->base.
-qce_dma_issue_pending() then calls bam_start_dma(), which writes
-BAM_P_EVNT_REG on the separate cryptobam MMIO region.
+[Severity: Low]
+This fixes a pre-existing DMA cache-line sharing bug for ccmresult_buf
+in struct qce_aead_reqctx.  Should this include:
 
-On arm64, MMIO regions mapped by devm_ioremap_resource() use Device-nGnRE, =
-so
-neither writel() nor the wmb() in bam_start_dma() guarantees that posted QCE
-writes have reached the QCE peripheral before BAM advertises the descriptor=
-s.
-If BAM starts before QCE latches REG_GOPROC, the crypto request can stall.
-
-Commit "dmaengine: qcom: bam: Initialize idle pipes from slave config" in
-this series adds a readl() of BAM_P_CTRL in bam_chan_init_hw() for the
-reverse BAM-to-QCE ordering.  Reading back a QCE register on qce->base befo=
-re
-issuing BAM DMA would enforce the symmetric ordering here.
+  Fixes: 9363efb4181c ("crypto: qce - Add support for AEAD algorithms")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-codex-qce-=
-dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com?part=3D4
+dma-bounds-upstream-20261201-v3-0-fba1486dbf2c@oss.qualcomm.com?part=3D6
