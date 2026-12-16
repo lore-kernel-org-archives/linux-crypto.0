@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410617;
-	b=jSuNnZOHyWtM5WS2NWw/yLqCig0okKQm1q+1Kfk4vMFkXsRWkge8SDFND3eFdgAlWDcA
-	 qBAoleC54N8JuKPHqQT06DEPX7gm+/jmiBB9GZF/mb04cQDvOuw5z3NrIfuRv0MnE6Brn
-	 MIZvM2b4m4aZSEg9/dSxcJBJZlgOt5xocFvPFXU/55nh880VNc/Q9FP1TVdq3Xc0iqg2H
-	 E4r5gGqkDBG5sCuYrwv2Ii5RXg/dekVvERGJVOJmZRpUuJ2a1tIfLbGIj6lTGgdhTysln
-	 mkunRM6Yd6e/Hxz6IoZt32DxeE/XOPcR5Ltgc9x8XhF6nHb28vnKEQRusqLFwlEgdAA==
+	t=1797410618;
+	b=RtuFmOjVmgZ/cFtJH20ds28hzdl6MPOme+Ylsv/cpd/EEDAcjbzpWN5tSnnKMje7FafB
+	 QLxL0DxxHPaNq9pAaW294RKTEfcW44i6bNy0FBe8S9UxdQvZYnKd8SR7t4skcedtLTwUr
+	 g+7fi0f3krqrxrs7CSjHg6Q6lyR2jrh0jlzDlcLAt+7/AJLXF2ozCuy+dYL44MfHkF2Ay
+	 unz8iCvYSwpgmOtPwQWmvzbVd7zsXLnQu2YTJqYYb4lRgAQhyjOjQw7q4o0dcqfyibtPu
+	 iodM0z5Oq8bYjd6u3LDsV03UqmDiBASHQhvbZunwH6r1CdiCZ4hL5pak45C3LyF9KWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410618;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=C5KbccuQDqO+Cfq70OQpNYcjigdQfxGfOlN8NoqFXjg=;
-	b=UlQrGyMN7PDFZVU2RkC1RK6syFBXAP1ymVec8FKp5NK0U5pLz7QUCn0/3Bb3RlPIuznQ
-	 2zT+pO6LNzn6YZTbf4IBqebCbEx5Idd8oP8H8BFr9nVDW45LkqoCX+MUIp+y/+JN1l6dW
-	 rZdHqPYBcHs7IynFfMkDTpYwhzb8cjC48ibsUpu5FoMEaMcxQ1RFPTVJDNGLMcieOS5tX
-	 HNPuG5/1MUVrXGF/b1F3QrqnYZnhxGiYDZWvxizZImkcO4EEuY3XgkOlQlVS6aK+nmQNA
-	 Pru2Wkk9jj8EiaMgK1AGUiFh/aSNihGQrWO5v7oM+vVr7s3VMDsOF6vfwcfpw6W6f8w==
+	bh=svfbYpGp2AQSxbGa/GzRXm1IaxWFQoLhtDE2LaOdKts=;
+	b=twRnuJyhdF9jp3zAQE8kwRIJNewgVuhWovPclztAwiSURujISiV7WayCDd/yrMbgpoVa
+	 TBzpyr+DEjpk8v2P8LJzHIBozfSUy1vx2yArucKiNOMUVh+jaE+MrB3mhqodIRWVN/L6Q
+	 Fx5UnXi/HGG7/L1LNJarrEQsJa0+Dge3/rvYO9CodMnxp+XpJVbd73LV1YjOzJUqW42Ju
+	 ZiumFXYD1l3qz9hsW1StwUYFYprGQ3u1i/UV/Y+Bqn2jMkq1tPnC0DiTACXiT/LbJsE8L
+	 Z2pN9+cVqET4xvdfVIdMBcKS7XDjPKHnnRWlA4G0ifazExzZSQo8j1K01W/6IEdt8pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFswlznQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8eHr606;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04600606A31F
-	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 08:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9BB606A31F
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 08:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aFswlznQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47AA01F00936;
-	Wed, 16 Dec 2026 08:43:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8eHr606
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 539501F00936;
+	Wed, 16 Dec 2026 08:43:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410616;
-	bh=C5KbccuQDqO+Cfq70OQpNYcjigdQfxGfOlN8NoqFXjg=;
+	s=k20260515; t=1797410617;
+	bh=svfbYpGp2AQSxbGa/GzRXm1IaxWFQoLhtDE2LaOdKts=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aFswlznQ51n9HLkBjPy+ldE1Wpyh7JIB70ZBRm1pmbELzmrHG3FTF2FdN2sFclfDW
-	 /rm8hAzTozoN2dig3bf7wG/BmQjZ1odFP7lEhfoVYAhixWcAzy2zUvqeAHWS9fC7Dk
-	 qwjiyDAYHuDRYYCeHqjamOyOhfYEkaThrGWQPDJXna1/xH+Zj6XU1KqcT9+vI8r40g
-	 PDDRfZ9ktJ6FylZ6cKC6rGuOHXTF0ltDebu7t6h/gXKb7aGn2+dfjDehaJRnOUKFyH
-	 oHKTpPTqOFE1u667TiK7/9XiNnGhKqZWD3UciUbX/bdwsp6jmKfn8F5fZRUB/LlY1s
-	 FciolCwsFmrMQ==
-Message-ID: <sashiko-outbox-272550@kernel.org>
+	b=T8eHr606/dpDI/W3NJF1oLb/iSs76pD+5DOotytwXF30KhDxxKoBIUWNfIBCcIjZE
+	 tHAPpAgbQnIOoDb2iYcq6P9aP8kMc+S4QNjjc83NQyaYG7Qbtx4CQLfQ8awrTJNw5C
+	 xXvVvN+DIh2QqknFDqb60Tv6pw2VvWL5AXhcLZqs4oa/ikNIgF2T0hJ0ZTSV5vBQXL
+	 WT/HMaXBMlssQBrObHeMmyTBpM8YeXvXTuQZv1xv11em2poqdQ496HcltZLFhdFoPJ
+	 kgbuAIpFnUvuY9BMcK2g3KC6T4GPgMEcgJWX9L8U6B4U09EQCx0G7mTrCJibbCnF4b
+	 8Eeub0UNxaNvQ==
+Message-ID: <sashiko-outbox-272551@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 05/10] mm: zswap: Batched entry initialization and
- xarray stores
+Subject: Re: [PATCH v7 06/10] crypto: acomp - Define a unit_size in struct
+ acomp_req to enable batching mm: zswap: Set the unit size for zswap to
+ PAGE_SIZE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-In-Reply-To: <20261215084216.426-6-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261215084216.426-7-kanchanapsridhar2026@gmail.com>
 References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
- <20261215084216.426-6-kanchanapsridhar2026@gmail.com>
+ <20261215084216.426-7-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -61,79 +62,100 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 08:43:35 +0000
+Date: Wed, 16 Dec 2026 08:43:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm: zswap: undisclosed xa_store() error-unwinding change in
-  commit message
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: zswap: unaddressed maintainer objection to compression
+  batching
+- [Low] crypto: acomp - acomp_fbreq_on_stack_init() drops old->unit_size
+  on fallback
 --
 
-commit 4c91bf08e2764d5c340f120fa1dc24735b376d93
+commit 3fee7c0c43696b2bc58b4241a733277686c92b5d
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-> mm: zswap: Batched entry initialization and xarray stores
->
-> Two other phases of zswap_store_pages() are broken down into
-> routines that work on a batch of data when a large folio is being
-> processed:
->
->  zswap_init_entries()
->  zswap_tree_stores()
->
-> We thereby keep the working set for each of the core store
-> functionalities (alloc/initialize zswap entries, pool/objcg reference
-> increments, objcg charging) to be focused on a batch, thereby minimizing
-> cache evictions and benefiting from cache locality.
->
-> The struct zswap_store_context is used to pass constraints and data
-> among these batching components. The resulting code is highly simplified
-> and maintainable, where each of the batching sub-routines of
-> zswap_store() can be optimized modularly.
->
-> Performance validation with ZSTD on Intel Sapphire Rapids:
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> usemem30 with Silesia dataset at 100% over-commit:
->   usemem -w --read-silesia -O -b 5 -s 10 -n 30 6g
->   Cgroup memory.high: 90G
->   zswap max_pool_percent: 50%
->   zswap compressor: ZSTD
->   mTHP enabled: 2048kB
->
->                          before          after
->  ------------------------------------------------
->  Workload metrics (Average across 10 iterations):
->
->  Sys time (sec)      3,731.5372     3,710.4901
->  CoV Sys time             0.63%          0.69%
->  Throughput (KB/s)       63,260         63,705
->  CoV Throughput           0.71%          0.86%
->  ------------------------------------------------
->
->  CoV (Variance):
->    Coefficient of variation (relative standard deviation) measures
->    spread relative to the mean rather than statistical variance.
->
-> Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+crypto: acomp - Define a unit_size in struct acomp_req to enable batching m=
+m: zswap: Set the unit size for zswap to PAGE_SIZE
+
+This commit adds a unit_size field to struct acomp_req along with an
+acomp_request_set_unit_size() helper, zeroes unit_size in
+acomp_request_set_callback(), and sets the unit size to PAGE_SIZE in
+zswap_acomp_req_init().
+
+> diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
+> index 5d5358dfab734..6462fc46f4ec9 100644
+> --- a/include/crypto/acompress.h
+> +++ b/include/crypto/acompress.h
+
+[ ... ]
+
+> @@ -329,9 +331,56 @@ static inline void acomp_request_set_callback(struct=
+ acomp_req *req,
+>  {
+>  	flgs &=3D ~CRYPTO_ACOMP_REQ_PRIVATE;
+>  	flgs |=3D req->base.flags & CRYPTO_ACOMP_REQ_PRIVATE;
+> +	req->unit_size =3D 0;
+>  	crypto_request_set_callback(&req->base, flgs, cmpl, data);
+>  }
 
 [Severity: Low]
-Should this commit message mention the xa_store() error-unwinding change, or
-should that fix be folded into commit "mm: zswap: Batched objcg
-charging/referencing and pool referencing"?
+Does zeroing req->unit_size here cause acomp_fbreq_on_stack_init() to
+drop old->unit_size on fallback requests?
 
-The commit message describes this patch only as a refactoring, but
-zswap_tree_stores() now rolls back [0, store_fail_idx) from the xarray and
-LRU on xa_store() failure, and zswap_store_pages() frees all batch entries
-directly instead of leaving them for zswap_entry_free().
+acomp_fbreq_on_stack_init() in include/crypto/internal/acompress.h calls
+acomp_request_set_callback() and copies private flags, src, dst, slen,
+and dlen from old, but not old->unit_size.  Async decompression
+fallbacks such as deflate_generic_decompress() already lose unit_size.
 
-This fixes a bug in commit "mm: zswap: Batched objcg charging/referencing a=
-nd
-pool referencing", where zswap_entry_free() would drop pool/objcg references
-and uncharge counters that were never acquired.  Folding the fix into that
-earlier patch would also keep the series bisectable.
+Once a CRYPTO_ALG_REQ_SEG driver uses ACOMP_FBREQ_ON_STACK() for
+compression fallback, dropping unit_size will bypass the
+req->slen > req->unit_size -ENOSYS check in crypto_acomp_compress() and
+compress concatenated batch pages as a single stream.
+
+Copying req->unit_size =3D old->unit_size in acomp_fbreq_on_stack_init()
+would preserve it, matching acomp_request_clone().
+
+[ ... ]
+
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index c2320d72bacf4..b456ff12cecf4 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -857,6 +857,12 @@ static int zswap_acomp_req_init(struct zswap_acomp_r=
+eq *areq,
+>  	crypto_init_wait(&areq->wait);
+>  	zswap_set_acomp_req_callback(areq->req, &areq->wait);
+> =20
+> +	/*
+> +	 * This should be called after acomp_request_set_callback(),
+> +	 * which initializes req->unit_size to 0.
+> +	 */
+> +	acomp_request_set_unit_size(areq->req, PAGE_SIZE);
+> +
+>  	mutex_init(&areq->mutex);
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Should zswap opt into acomp compression batching here without an in-tree
+batching driver, a clear benchmark win, or zswap maintainer sign-off?
+
+Across the series, mm/zswap.c is the only caller of
+acomp_request_set_unit_size(), and no in-tree crypto driver sets
+CRYPTO_ALG_REQ_SEG or batch_size > 1, so crypto_acomp_batch_size()
+always returns 1.
+
+Commit "mm: zswap: Batched zswap_compress() for storing large folios in
+batches" still allocates four PAGE_SIZE per-CPU buffers for all
+compressors.  Its Silesia numbers show sys time (-0.33%) and throughput
+(+0.17%) within the 0.67-0.86% CoV, with +0.49% 4K folio latency.
+
+Splitting out the standalone zswap store patches and deferring
+compression batching until an in-tree batching driver demonstrates a
+real-world win and zswap maintainers ack it would avoid adding unused
+batching infrastructure to mm/zswap.c.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215084216.426-=
-1-kanchanapsridhar2026@gmail.com?part=3D5
+1-kanchanapsridhar2026@gmail.com?part=3D6
