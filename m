@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797458139;
-	b=Z7Hcc3VxEvzcxwpsItQWP9lP9aJj9upHMn2UfF5fOFPGDLFW6DNbEWR8Du1PhOQmmOnR
-	 bGsX91BrExDxUIbBIjWxUi7p6X4q92w8m69iTMwHgved+VuP+Syc54kkMEymHWEmafbNG
-	 hv6EHjuz1+Ci1IjU03U/MQJlx0Xfpot+F2Q7YCvRNuQZVhMUf6CJEioWBCdTK/pRjpQ1a
-	 CmwOoYTUD55No1oDPFhYuK2tuwwR5PwUnAayyFQXZk98ve3UfsrP7agvVrmuYpkYUCqEU
-	 rtzYIc9hguXtDHP+1d8ZMORSt/limm/J5IFqg5Ln04zIocQhcJq9TmMDbkW3Cr+FOMw==
+	t=1797458255;
+	b=ge2UHHcM4YYkp/eh980Oag4eR/ukedbSPSp52cHh2bPUvS+PwoI7k/UeBXlKf6BeDpt3
+	 4yXXCvqLHCrVPwrazxP0D6m4U7tNv9rlv6relNItGRM5v/YQ89b8fKq0ltqzXBM+VQ8uM
+	 KotY7Bea1zcm0r7+FVJeQJKcMhBfPEzLfIL9ztKPuxZaZ54r8S4YzzCJOLcqYpwwY9qBJ
+	 wWASXCWWfTaCT0tQW+nXv2vAUuRY3JG/tVx9RPcrudq8iU8ZOUcdhsGNc5HHNsfbQMMt9
+	 p1ULkKlBTN4eRYHJfKUrAZTov/h1bWAmzkx3x1BqSS2+X2t0FAdNMrYl1sehZVMbu/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458255;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l4dFs2hvV6n/5Fc+JoMmtkbjyUDTUd53n8cyZ6VE2FE=;
-	b=1lI3zD8eGdzni2EHVflQUzzBqtJqHWM+as7kGi2eCiuCPYY1vUcPl6r6/oKNI96Vsu5a
-	 eajure/j2Myn7y+VG0QlO8jFWe/5EFGQ6RrOxk+1uh7mTqFqUngAHzyVgp2MQQxcEDZCI
-	 Nnd9wfD0VhSXEw6CDWf1Su2y2x63s467BVSeKvvRjyMHk46ZweBnlhD4evgkjMPpO7J+H
-	 f5CoFJXYViqx+u6D4aqNnUE5NWPpBCMbV5rI439HTfw+FSX6LWCLxRx4zvtfOTq+WWq1s
-	 QIxfHWy92l6PBsZdD2epLR3Q7u3N2SEqgipczBMpt29nme0buqBAEP2waRrm+qymgKw==
+	bh=tTNEeObQXK1JaZGVoSFuCs8h/9BCbz0EvisRMLoNwWA=;
+	b=kHKu62RZL/gyE+VOCmL9n9hDsC5qXHQAV/rmtQKxpRiQDtzLnGIEZcnguuh2XSd6FKio
+	 U4E0/nzmYVMmoSGgX27taPtrfq8Y8TA/sapLTXX5CbHQMOTC9xF7VDJnwdR+xB+/ZAIXF
+	 D94wnTVnfeda6yzKZsAOJ+FCZuNJnfZiJvnUncLoVi5MCBJr7Dzx3o7eMTxwumBf+61KX
+	 jAEC6QpALLtQqdsEStbeTHCjfNzsvVSURt/KBPk7fozUBb1zBm/h4ei7fJDHNiwKXtO1h
+	 kMLnEr1y8/bnY6d7KQWL4TH0Rhrp8VgWAgP54iGlKCE9wAP4sva8SRmzkdSFH6MkPrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5kzahLr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiHqIlY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6046E606A338;
-	Wed, 16 Dec 2026 21:55:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6591606A339;
+	Wed, 16 Dec 2026 21:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P5kzahLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282A01F00936;
-	Wed, 16 Dec 2026 21:55:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfiHqIlY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 246AC1F00936;
+	Wed, 16 Dec 2026 21:57:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797458139;
-	bh=l4dFs2hvV6n/5Fc+JoMmtkbjyUDTUd53n8cyZ6VE2FE=;
+	s=k20260515; t=1797458254;
+	bh=tTNEeObQXK1JaZGVoSFuCs8h/9BCbz0EvisRMLoNwWA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=P5kzahLrGX3Gj012z4oBBKFrcJqh0aGUaXO9vk/1/J24hlBjyjErFhESGjwCcITu9
-	 0F1t628kiXUvy4Xs9tBV4Dp5De5s+g/g/lV3bqKBoAOwJeoRi1NgVnpsiHGMQeLLEF
-	 CpBfuYUE3wncqcfzyQmHEFvnRNfNrmL+HrXlIcCISQySDtIUg5GGDFfy90kkdEz/jy
-	 GilaMVJsAszSXsx9/sqXGGj97wbNwMP/zIQXc5RIDnLrWtiu7DerYBbWccJVEgKbeg
-	 0iNYEiVQn6sI1aGUwFDIgSfI790NMv5aUBOu2rS3L8aYM1qU1VgwPQSZ5KEDi5AeWe
-	 KhNJFB4UhmDSQ==
-Message-ID: <sashiko-outbox-274039@kernel.org>
+	b=OfiHqIlYL4psNx4C8vUeOb0YUw8vdo1CaZ0LLcbfxEwp86v2r3hH/JBOEAtGu+HJz
+	 2jlxT+W9c4yXoy87uEeAO+3g4B4xJ7OVd4mWeJ5VtMx/kcs3w2eL4KvRNMlz5Jzgfa
+	 ZXcGGmoAcbwyGP6+nOB/rKRkNUfXHnnvMq1zwaunBEWn9v3eXvG0v1smeOxXQ/T+8K
+	 DYc6YGWkmvB5M7u0QpUa/qj+05yNJFr4UbanxDrZ6yLwzlOQ7Wyl53RF0nBeEyIHAL
+	 VaRLpuRYq5JC/4X0xBg0x4lQ2MopIPonpgBplAva542szLlNQ+DFxaOwuwQjfiHwvy
+	 c+MjdGQnwGHlA==
+Message-ID: <sashiko-outbox-274067@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 26/37] KEYS: trusted: Recognize optional TPMKey
- fields
+Subject: Re: [PATCH v3 31/37] KEYS: trusted: Size payloads for larger TPMKey
+ policies
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
@@ -59,9 +59,9 @@ Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
  Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
  Khan" <skhan@linuxfoundation.org>, "sigma star Kernel Team" <upstream+dcp@sigma-star.at>, "Sumit
  Garg" <sumit.garg@kernel.org>
-In-Reply-To: <20261216210111.2704474-27-jarkko@kernel.org>
+In-Reply-To: <20261216210111.2704474-32-jarkko@kernel.org>
 References: <20261216210111.2704474-1-jarkko@kernel.org>
- <20261216210111.2704474-27-jarkko@kernel.org>
+ <20261216210111.2704474-32-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -73,72 +73,66 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:55:35 +0000
+Date: Wed, 16 Dec 2026 21:57:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] KEYS: trusted: bare SEQUENCE OF in tpm2key.asn1 rejects empty
-  sequences
+- [Low] KEYS: trusted: separate __free() declaration and allocation in
+  datablob_parse()
 --
 
-commit 59bc3fe36296f7bd8a922193d920ed55231717ec
+commit dc9df532d57bd80bf8ce29e013e82662fa95c2d3
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-KEYS: trusted: Recognize optional TPMKey fields
+KEYS: trusted: Size payloads for larger TPMKey policies
 
-This commit extends the TPMKey ASN.1 grammar to recognize optional fields,
-rejects unsupported authorization and import forms, validates the parent
-handle encoding, and stops falling back to the legacy blob format on
-ASN.1 decode errors.
+This commit dynamically sizes trusted key payloads to support larger
+TPMKey policies up to 2048 bytes and 24 commands, allocates policy state
+on demand, and shares payload setup between key creation and update.
 
-> diff --git a/security/keys/trusted-keys/tpm2key.asn1 b/security/keys/trus=
-ted-keys/tpm2key.asn1
-> index f57f869ad6006..d15dfcf593a5e 100644
-> --- a/security/keys/trusted-keys/tpm2key.asn1
-> +++ b/security/keys/trusted-keys/tpm2key.asn1
-> @@ -5,7 +5,26 @@
->  TPMKey ::=3D SEQUENCE {
->  	type		OBJECT IDENTIFIER ({tpm2_key_type}),
->  	emptyAuth	[0] EXPLICIT BOOLEAN OPTIONAL,
-> +	policy		[1] EXPLICIT TPMPolicySequence OPTIONAL,
-> +	secret		[2] EXPLICIT OCTET STRING OPTIONAL ({tpm2_key_secret}),
-> +	authPolicy	[3] EXPLICIT TPMAuthPolicySequence OPTIONAL,
-> +	description	[4] EXPLICIT UTF8String OPTIONAL,
-> +	rsaParent	[5] EXPLICIT BOOLEAN OPTIONAL ({tpm2_key_rsa_parent}),
->  	parent		INTEGER ({tpm2_key_parent}),
->  	pubkey		OCTET STRING ({tpm2_key_pub}),
->  	privkey		OCTET STRING ({tpm2_key_priv})
->  	}
-> +
-> +TPMPolicySequence ::=3D SEQUENCE OF TPMPolicy ({tpm2_key_policy})
-> +
-> +TPMPolicy ::=3D SEQUENCE {
-> +	commandCode	[0] EXPLICIT INTEGER,
-> +	commandPolicy	[1] EXPLICIT OCTET STRING
+> diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/tr=
+usted-keys/trusted_core.c
+> index 5603718526dbf..2e4c6fc3b1b27 100644
+> --- a/security/keys/trusted-keys/trusted_core.c
+> +++ b/security/keys/trusted-keys/trusted_core.c
+
+[ ... ]
+
+> -static int datablob_parse(char **datablob, struct trusted_key_payload *p)
+> +static int datablob_parse(char **datablob, struct key *key,
+> +			  const struct trusted_key_payload *old,
+> +			  struct trusted_key_payload **payload)
+>  {
+>  	substring_t args[MAX_OPT_ARGS];
+> -	long keylen;
+> -	int ret =3D -EINVAL;
+> -	int key_cmd;
+> +	struct trusted_key_payload *p __free(kfree_sensitive) =3D NULL;
+> +	unsigned int key_len =3D 0, blob_len =3D 0;
+> +	unsigned int blob_size;
+> +	int key_cmd, ret;
+>  	char *c;
+
+[ ... ]
+
+> +	blob_size =3D old ? old->blob_size : max(blob_len, MAX_BLOB_SIZE);
+> +	if (!old) {
+> +		ret =3D key_payload_reserve(key, struct_size(p, blob, blob_size));
+> +		if (ret)
+> +			return ret;
 > +	}
-> +
-> +TPMAuthPolicySequence ::=3D SEQUENCE OF TPMAuthPolicy ({tpm2_key_auth_po=
-licy})
-> +
-> +TPMAuthPolicy ::=3D SEQUENCE {
-> +	name		[0] EXPLICIT UTF8String OPTIONAL,
-> +	policy		[1] EXPLICIT TPMPolicySequence
-> +	}
+> +	p =3D kzalloc_flex(*p, blob, blob_size);
+>  	if (!p)
+> -		goto err;
+> +		return -ENOMEM;
 
 [Severity: Low]
-Do these bare SEQUENCE OF definitions reject valid DER blobs that encode
-an empty policy or authPolicy sequence?
-
-The ASN.1 compiler turns a bare SEQUENCE OF into a loop whose first child
-match is mandatory, so asn1_ber_decoder() returns -EBADMSG on an empty
-sequence (30 00).  Since tpm2_load_cmd() propagates -EBADMSG for ASN.1
-SEQUENCE blobs, add_key() fails instead of handling the empty sequence.
-
-Wrapping the element in a single-member CHOICE, as in commit de540915632c
-("crypto: asymmetric_keys/x509 - Accept a certificate with an empty
-subject"), allows empty sequences, with container-level actions placed on
-the enclosing field.
+This isn't a bug, but the Cleanup API convention is to define and initialize
+__free() variables in a single statement rather than declaring them as NULL
+at the top of the function.  Using struct_size_t(struct trusted_key_payload,
+blob, blob_size) in key_payload_reserve() allows declaring and allocating p
+together at the kzalloc_flex() call, matching data in trusted_set_payload().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210111.2704=
-474-1-jarkko@kernel.org?part=3D26
+474-1-jarkko@kernel.org?part=3D31
