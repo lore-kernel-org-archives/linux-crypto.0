@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461461;
-	b=ifbYO2rQ9aVU532AzJOADRVpxF3UQfImI9y4ecetfUGz3814VmzQwFKh4yxfync1SD5S
-	 T6pM0iJ+wDg9Rln4ixg/OKzCB7b1Zlm/WwbaeizRmbnldmuHXyw31iP9ITaUF18sF/XVp
-	 D2JGkGYQmZKsGVz0UDWGqU9zeDWhP2ZpR2zUtlOl/HqPwwma+tivqhHBoKAYDnNjZ346y
-	 usnzUIuIyhHQ1fJO0VD+gp8n/PEkxkkSYRsy0nuTQ2bZWR+OxWLHWKy4pVM3HRXGaJJ+o
-	 ErrZknPns00P0+sfsoPNT5TKDWAYHsc6oopiSin1pyHBVeBK1mTG27kWZy7AB4312Zg==
+	t=1797461506;
+	b=c9pRU0tZYDKxCXvs04bI+UWJ/RvbFre/X6UaqWBZPAXl/EuRHKdun+/QfCRG/MH2ukU5
+	 D9XX8nquUlh2BwOtK7MKkezLYIGKa6LzPMpno6ErIFrtuiaJeu2UIWMPWfaAlpfr/6B17
+	 KfpJIprmv1VGXebjmKYr8FLbAOWLnJZBrR+ffGF4Lqn6+tvZlnNLiWNZohB1NJtuvCR8C
+	 coku4l/tShuGWbR2bob5AdiWxSHzAGW4OMIdz7F6XXz+WjMJRbXZCnsAX3QQNFQpo6xEU
+	 a2RGmVBVUKs5tbTb5gDapWmstn/SwXtNxn1hpNbATQL2k+DwsS9CmLSSxIzQBTybk5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461506;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aPYV7lMvOgcNCvvcKpLczBeGKfpXUC9pKgDr19joHRw=;
-	b=kKbFL1h10VG8NMpdMqYkmtGcyUpykv4pJ+AI6eLKVZYJPrpxxkRSxRJ4iCVfldh2d1Ru
-	 nKeh/MgvP1WYu1jUbmr615g1ColhXigdCJDQZMQYOco3qY8hqt/L2jSpVZkE7p0SYQRLe
-	 eT1KlI2pWFPLvHJNDJckgcIHRYI0tPb0q7M2b2Kh3/IewGsJJl7TNYwkZ5cIoW1Aruo93
-	 JB0oW4YfukiPr5Ts+8wGnPaHeoLvbD3G7DsJa0an0M16+UTyhdembnRghfhDjJVS5RcXq
-	 oGG8nWy66i0L6zuCFM8FFnpCVyp1R/I/UDLNLsYhjBO1jNzj6MMbU5sUmItjEc22UYg==
+	bh=EC2GB1f106BfADBGx/xIrVKFfrOK4G7KxCymjWHQEkc=;
+	b=NlLC1rL3nQXxGz/vglgq8muD3oNC9ilHChb8cVOVn4AAI7cU+NgyMkfZMr90uDXMN961
+	 qE5hso3HVEEP5whwRHjzBc38CVCsX4JuaBYtLN0IFu8LL4sZKBsMn4T1kfROsWVkI3L40
+	 bzN/+w+VkLBtgyXtXKDq/K51/1r2lETJUI0W9QZ2HRUJMJxewvgnX9ruP7zqQxEhYwfDU
+	 mLIfjEzzIJfOswE81UR3jgKBdjE9IBFiBosy6oCLmnbJhUF1VtyqLJMuCaXj69VEeVQoF
+	 hWcYQYDe8FSPcpbBQXIoFMCZ9yg0NxYGucZsxWfGTJHLckk1vW4NRVgFlEEK77u2LHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwlSlhJ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYaJUwSA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22FEF606A31D;
-	Wed, 16 Dec 2026 22:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 78739606A321;
+	Wed, 16 Dec 2026 22:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwlSlhJ5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 796C31F01562;
-	Wed, 16 Dec 2026 22:51:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYaJUwSA
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8E4481F00936;
+	Wed, 16 Dec 2026 22:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797461461;
-	bh=aPYV7lMvOgcNCvvcKpLczBeGKfpXUC9pKgDr19joHRw=;
+	s=k20260515; t=1797461506;
+	bh=EC2GB1f106BfADBGx/xIrVKFfrOK4G7KxCymjWHQEkc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MwlSlhJ5DsTHrCnzNXLmk40DsUJlq9P6M+SDODN5D6fNUooxF0Fj3GOsnwfi1BhKv
-	 80ZEybxmHXYDud/v16vk/mHTCQBM6BzRMlcV8iU5EGdcSTCp1eyJEtA0KAVBgCEN1H
-	 xbQL8IB9GgquVmOcyyA6i46SUftCL77saU2lsFCh4EzJxxIsaIjV9IH7XjSoPMlYTM
-	 SPAzpUIYLJdLQh89t6ZLVwKjcELABwmtK/O9b3kjeJ5Jc/Ujo1P/q4PHzfCYA0pyBk
-	 swFewJd6Geg6Ig9RplEdrvntMzTzJU22BYi/nC9VWkX0v/Eef8TQWK0xMASlWp2ZOJ
-	 LT8SuGNgEU/9A==
-Date: Thu, 17 Dec 2026 00:50:57 +0200
+	b=eYaJUwSABZkNo75wjBZ3VZljpFRTyZXGb1RtxhtS70HK4s659beyoVK+iMP1tYxsx
+	 mQtnSwGIPBlT/yMOCgFUNMZy1ohK9oT1JJxHphCTlyI8r6Bi0D/96KzIle3ADru2Cy
+	 k6X/3YeSczlZSh5NWjRmhTI3etDQxuyTh8oP0UA3lxHKT7lFhYifzy9/lwvxkaP7Bv
+	 zIjkrUGEqIBMPfKcryYsq02nKZzzhuu3skZ6XTGC0CW76q6STJcdfU0VBHsC/45tZK
+	 gPhiGJYRlsyMYXFOuEUDVNRuhM9E/E7hMT6jJ1K5hZf0Gn/WmVp5y8H+VbOXjgdGLn
+	 kcjU0kTToUW7w==
+Date: Thu, 17 Dec 2026 00:51:42 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
+To: sashiko-reviews@lists.linux.dev
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	linux-security-module@vger.kernel.org,
 	Ahmad Fatoum <a.fatoum@pengutronix.de>,
@@ -65,11 +65,12 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v3 08/37] tpm: Reuse a per-chip command buffer
-Message-ID: <ayMV0Q6d3YnyF-dm@kernel.org>
+Subject: Re: [PATCH v3 15/37] tpm2-sessions: Reject mismatched response
+ session attributes
+Message-ID: <ayMV_gkD8ctYjSHF@kernel.org>
 References: <20261216210111.2704474-1-jarkko@kernel.org>
- <20261216210111.2704474-9-jarkko@kernel.org>
- <sashiko-outbox-273962@kernel.org>
+ <20261216210111.2704474-16-jarkko@kernel.org>
+ <sashiko-outbox-273978@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -81,55 +82,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-273962@kernel.org>
+In-Reply-To: <sashiko-outbox-273978@kernel.org>
 
-On Wed, Dec 16, 2026 at 09:35:56PM +0000, sashiko-bot@kernel.org wrote:
-> CPU0                              CPU1
-> st33zp24_pm_resume()
->   tpm_pm_resume(dev)
->     /* clears SUSPENDED flag */
->   tpm1_do_selftest(chip)          tpm_dev_async_work()
->     tpm1_continue_selftest()        tpm_try_get_ops(chip)
->       tpm_buf_init(...)             ...
->                                     tpm_put_ops(chip)
->                                       memzero_explicit(chip->buf, ...)
->       tpm_transmit_cmd(...)  <-- data race on chip->buf
+On Wed, Dec 16, 2026 at 09:40:36PM +0000, sashiko-bot@kernel.org wrote:
+>   Fixes: 1085b8276bb4 ("tpm: Add the rest of the session HMAC API")
 
-Both of the issues can be trivially addressed.
-
-diff --git a/drivers/char/tpm/st33zp24/st33zp24.c b/drivers/char/tpm/st33zp24/st33zp24.c
-index 91d1278fe95a..40b0557d1748 100644
---- a/drivers/char/tpm/st33zp24/st33zp24.c
-+++ b/drivers/char/tpm/st33zp24/st33zp24.c
-@@ -574,8 +574,11 @@ int st33zp24_pm_resume(struct device *dev)
-                                &tpm_dev->read_queue, false);
-        } else {
-                ret = tpm_pm_resume(dev);
--               if (!ret)
-+               /* Serialize chip->buf with other users once resumed. */
-+               if (!ret && !tpm_try_get_ops(chip)) {
-                        tpm1_do_selftest(chip);
-+                       tpm_put_ops(chip);
-+               }
-        }
-        return ret;
- }
-
-> [Severity: Medium]
-> Does this loop swallow positive TPM2_RC_* errors from
-> tpm2_init_bank_info()?
-
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index 2a8a9946fb10..8d55c5c46ea9 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -531,7 +531,7 @@ ssize_t tpm2_get_pcr_allocation(struct tpm_chip *chip)
-
-        for (i = 0; i < nr_alloc_banks; i++) {
-                rc = tpm2_init_bank_info(chip, i);
--               if (rc < 0)
-+               if (rc)
-                        return rc;
-        }
+Added.
 
 Br, Jarkko
