@@ -1,65 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441926;
-	b=WPP8Q6CEZrduyswOSmo3rkFP8JSf1Zh+Ykh3c839FJjgjGltw87MwDHzPYO94tBEG9RM
-	 PwQ0Sw9g1O2iBEM9vGGVlnHtr/XrM2OhcD8tN6scxXQrg+EC7ruYk4zeVdQKli8+D1w27
-	 A5sP5Lxte8uWpqAb7F2iKAzbayWE09Xwfxi4uUCSeArw6iNfhVXRYJaL/j7m8/R3Zkh4L
-	 ip8/3LrnYtuiu58KZtlCSKd8xnLafX92Lo9HPD1nuQvkwh0GGvBKEYHuYm9xA3kPJsovy
-	 9Q79ftDnZW6K6PtD2qbNFeKCG+O5V2b2WJwxgI7t7qTx3CMjEvkZ21l7mLAY//Zhy5w==
+	t=1797442067;
+	b=UUmca8MCExtAGxP2x92d2ngLQpt4dNtnbbxMGBZ/Tv7VzbR9P2mC0LBh4kCn3M1Ek5fn
+	 c+dScv0qjzjvWEg8YsArlaS2PdngEV1gtR5SKOm0eYvjxgXEzFgTxtgYwyEQZ6m6IIFDF
+	 Ki1fV9N5oNIyCnL0Cv5rwtIDPd3h53oRcVqSDNje8vrghNl49Ny6SpL1mK9gI1lhn7976
+	 Cnl+dA2xkP5naGZ1GGG486SUZobVxqOmlHG48BeoW0r4TRilRCO1KwPjGJLKb6tzgBdsJ
+	 Airf5p8xtAR7R8jwhwuO8tHr/Uh/Re37ervPyh1Bq4xf9TQ9HQHFFzJQdfa6IuNLMvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441926;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6ASxm+b0PVzBacUo0FJAAmVDvagnZTifdZaEuUg2Pno=;
-	b=iFfZFpNYoaedaku/C2PcGbfihYEdIHvpZ2DRkbmdk1OKQQLQqKleFVj5gIf/7yznlRx+
-	 8Y6Gw33N2Mpwz1DBdG5TrUJwoIr61qA8O/ZdWnaq0JP938KVYW6OqwbRRR0hsc296lh2F
-	 LYkkqBhncD63GWH+5U8ECmOrVdBmiP0Thod4inhDzbXDG47tOqxUKqphPCpVyaUEY6EVC
-	 AoBHs5MPvnB9a0IbLXGRCHEoxj/O91V3g044p8UQKz4InTHkjj9iJDn2t5HqZWboaHlVw
-	 xMYut7qShkKbZNTWf2uFGI6ypGWyBcsVAzxej/jVQ5qrNqSBV6RiT6Dc2leBdneyQCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442067;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=576b/ST/JAKpPUAyRsYuyoTyNb9AP7c2is7DYP91htI=;
+	b=vQXU2KitDpy7ymSaO63TtVN88Mx6f0AbPq2xSmC4Sl5WHsHFbpKirEoYfh92887Ypo2k
+	 nIaZx+iItAqM+qtXBhXnJV6pX/RgS5l58CgHoWEyEv3PAbb/384dou8Z7hOhzS7yIi7+k
+	 GDcYTiXLxTMIaMiE/ury266mLkJZV4EzvdvhjXDlovXQXgxWSsQJWn91nz9tzuVmc7Rz/
+	 ky2sTmxuIzdDM5cc1AAr7+BIZlKWfcxiM9Erzp+FyYIKiBawf/zShF3WaE2VyG7DO0EH7
+	 hvonQL408ItYEWpB+2NqnC58zDJk+E9tSLBmBYpUO/gRprP1neDCPstQFOEPrZr7knQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fuAEZw/t";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TE6ohOjH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFEC6606A320;
-	Wed, 16 Dec 2026 17:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A434606A31D
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 17:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fuAEZw/t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9CDD1F00936;
-	Wed, 16 Dec 2026 17:25:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TE6ohOjH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DFF11F00936;
+	Wed, 16 Dec 2026 17:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441926;
-	bh=6ASxm+b0PVzBacUo0FJAAmVDvagnZTifdZaEuUg2Pno=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fuAEZw/tnSkSYFIbnKg/4N+U40bzDF8U625L0E+Mk7C/wyxoDtCZFsi3IYEwdvTQf
-	 73ke/gx4njEXZv4jZ+ll/Oyyx7yUXL39gvy/1cA1SqyyM7P6geMUPJkB9CsquVaTZE
-	 NFy+fN2OFWArCJxryy5JV4Hu76zDEW2TDTv0yJCtRQ9TpYqQWKGc2DUYYySW9+yknR
-	 xfhHXgevl7nKe1CsQd5XzoYin6kJLaeuEeF9CTcfCS0GzHdB9XLbUYnLw0HarcikOT
-	 5OhpjOvWSMp5+fz5hAZONeToPWL0oa4p5kVPrbShD3zxqPPhECmWrWCNhZv6ridAQd
-	 8pn9mxDDQ0LDQ==
-Message-ID: <sashiko-outbox-273596@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/7] mmc: sdhci-msm: Unwind resources when ICE resume
- fails
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Harshal Dev" <harshal.dev@oss.qualcomm.com>, "Eric
- Biggers" <ebiggers@google.com>, "Martin K. Petersen" <mkp@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>, "Adrian
- Hunter" <adrian.hunter@intel.com>, "Satya Tangirala" <satyat@google.com>, "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Avri Altman" <avri.altman@sandisk.com>, "Anjana
- Hari" <anjana.hari@oss.qualcomm.com>, "Shazad Hussain" <shazad.hussain@oss.qualcomm.com>, "Ram
- Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
-Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261216-qcom_ice_pm_enable-v4-4-2c5ffbbcb1a0@oss.qualcomm.com>
-References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
- <20261216-qcom_ice_pm_enable-v4-4-2c5ffbbcb1a0@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797442067;
+	bh=576b/ST/JAKpPUAyRsYuyoTyNb9AP7c2is7DYP91htI=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=TE6ohOjHynvGTM/w70BEuOCdIIM1Lm+uyHG3MALWHr488ztgIdqOiMF36pC8Q9PGu
+	 3qvNCraxVw0uK1uA35sZw6nEdqsinN80nFDxUZvZxeOIignN/rNEbJDS1WZR7ZykK3
+	 R8f482A9leaquuFRJAJ/eVeFfKmdaLVl/n0mRB2i3wvzJvMh0uSibgjxvkzO3jYKVD
+	 esjZPsGgAMM1yNIfkihFtBTBRaFyeKKeaGDKPMoOef9li+2QIElgqAfOZ8bLni7F6f
+	 Q4m85GACYJ9jQ9XcyyXGFE2Ewbcq6cAtbmA1MnpZ3A9cZYM+t34yrdec4zPSDSjqyB
+	 ox5YcOX0DxNyQ==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 07BDDCE0B4D; Wed, 16 Dec 2026 09:27:47 -0800 (PST)
+Date: Wed, 16 Dec 2026 09:27:47 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: [v3 PATCH] rhashtable: Rip out unused null markers
+Message-ID: <abd82cc7-a53c-485a-8160-32505bc876be@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <axkYSTrGDgppjQvU@gondor.apana.org.au>
+ <axka6jsj0el_pMLF@gondor.apana.org.au>
+ <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+ <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <11445ea1-fa5a-4eab-ae52-0397b87c8471@paulmck-laptop>
+ <ayIOBJgh5OOBA-eS@gondor.apana.org.au>
+ <49690741-c828-4bec-a672-e1413fa2cc5e@paulmck-laptop>
+ <ayJO8jx0OAqs3HFq@gondor.apana.org.au>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,43 +83,96 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:25:25 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJO8jx0OAqs3HFq@gondor.apana.org.au>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mmc: sdhci-msm: commit message and Fixes tag omit DLL restore
-  unwind
---
+On Wed, Dec 16, 2026 at 04:42:26PM +0800, Herbert Xu wrote:
+> On Tue, Dec 15, 2026 at 09:58:14PM -0800, Paul E. McKenney wrote:
+> > 
+> > diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+> > index e498e21172da5..2d01b6bea079e 100644
+> > --- a/include/linux/rcupdate.h
+> > +++ b/include/linux/rcupdate.h
+> > @@ -575,6 +575,23 @@ context_unsafe(							      \
+> >  		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v)); \
+> >  )
+> >  
+> > +/**
+> > + * rcu_assign_pointer_release() - release-assign to RCU-protected pointer
+> > + * @p: pointer to assign to
+> > + * @v: value to assign (publish)
+> > + *
+> > + * This is like rcu_assign_pointer(), but without the optimization for
+> > + * NULL pointers, so that all pointers, including NULL pointers, are stored
+> > + * with release ordering.  For more details, please see rcu_assign_pointer().
+> > + */
+> > +#define rcu_assign_pointer_release(p, v)					\
+> > +context_unsafe(									\
+> > +	uintptr_t _r_a_p__v = (uintptr_t)(v);					\
+> > +	rcu_check_sparse(p, __rcu);						\
+> > +										\
+> > +	smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v));		\
+> > +)
+> 
+> Since the conditional is gone, the local variable for v is no longer needed:
+> 
+> 	context_unsafe( \
+> 		rcu_check_sparse(p, __rcu); \
+> 		smp_store_release(&p, RCU_INITIALIZER(v)); \
+> 	)
 
-commit dfbc7299af9448c105d6b52900da412adc45ab91
-Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Good eyes, thank you!  Updated patch below.
 
-> mmc: sdhci-msm: Unwind resources when ICE resume fails
->
-> sdhci-msm runtime resume enables the bulk clocks and increase clocks
-> performance vote before resuming ICE. If ICE resume fails, the callback
-> returns with both resources held while the controller remains runtime
-> suspended.
->
-> Drop the performance vote and disable the bulk clocks on this error path
-> so that a failed resume does not retain clocks or performance votes.
->
-> Fixes: c93767cf64eb ("mmc: sdhci-msm: add Inline Crypto Engine support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+If we follow the normal RCU processes, this would go into v7.6, that is,
+not the upcoming merge window but the one after that.  Does that suffice,
+or is more urgency required?  For that matter, would it work better for
+you to take this patch along with your use case for it?
 
-[Severity: Low]
-The diff in sdhci_msm_runtime_resume() also disables bulk_clks when
-sdhci_msm_restore_sdr_dll_config() fails, not only when ICE resume fails.
-That clock leak was introduced separately before ICE support, so stable
-backports tracking only the ICE Fixes tag could miss the scope of the fix.
+							Thanx, Paul
 
-Should the commit message mention the DLL restore error path and also
-include:
+------------------------------------------------------------------------
 
-  Fixes: 21f1e2d457ce ("mmc: sdhci-msm: Re-initialize DLL if MCLK is gated =
-dynamically")
+commit 41568136b42d7dcc8180b25076450bc0d3358604
+Author: Paul E. McKenney <paulmck@kernel.org>
+Date:   Tue Dec 15 22:01:40 2026 -0800
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-qcom_ice_p=
-m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D4
+    rcu: Add rcu_assign_pointer_release()
+    
+    This commit adds a rcu_assign_pointer_release() macro that is like
+    rcu_assign_pointer(), but which does a smp_store_release() even for
+    NULL pointers.  In contrast, rcu_assign_pointer() does WRITE_ONCE() for
+    NULL pointers and smp_store_release() only for pointers that it cannot
+    prove are NULL.
+    
+    [ paulmck: Apply feedback from Herbert Xu. ]
+    
+    Link: https://lore.kernel.org/all/20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu/
+    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+
+diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
+index e498e21172da5..f715f7d276c88 100644
+--- a/include/linux/rcupdate.h
++++ b/include/linux/rcupdate.h
+@@ -575,6 +575,21 @@ context_unsafe(							      \
+ 		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v)); \
+ )
+ 
++/**
++ * rcu_assign_pointer_release() - release-assign to RCU-protected pointer
++ * @p: pointer to assign to
++ * @v: value to assign (publish)
++ *
++ * This is like rcu_assign_pointer(), but without the optimization for
++ * NULL pointers, so that all pointers, including NULL pointers, are stored
++ * with release ordering.  For more details, please see rcu_assign_pointer().
++ */
++#define rcu_assign_pointer_release(p, v)				\
++context_unsafe(								\
++	rcu_check_sparse(p, __rcu);					\
++	smp_store_release(&p, RCU_INITIALIZER((typeof(p))v));		\
++)
++
+ /**
+  * rcu_replace_pointer() - replace an RCU pointer, returning its old value
+  * @rcu_ptr: RCU pointer, whose old value is returned
