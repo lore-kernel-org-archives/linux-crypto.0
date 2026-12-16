@@ -1,79 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442067;
-	b=UUmca8MCExtAGxP2x92d2ngLQpt4dNtnbbxMGBZ/Tv7VzbR9P2mC0LBh4kCn3M1Ek5fn
-	 c+dScv0qjzjvWEg8YsArlaS2PdngEV1gtR5SKOm0eYvjxgXEzFgTxtgYwyEQZ6m6IIFDF
-	 Ki1fV9N5oNIyCnL0Cv5rwtIDPd3h53oRcVqSDNje8vrghNl49Ny6SpL1mK9gI1lhn7976
-	 Cnl+dA2xkP5naGZ1GGG486SUZobVxqOmlHG48BeoW0r4TRilRCO1KwPjGJLKb6tzgBdsJ
-	 Airf5p8xtAR7R8jwhwuO8tHr/Uh/Re37ervPyh1Bq4xf9TQ9HQHFFzJQdfa6IuNLMvg==
+	t=1797442069;
+	b=GSD31fFGgKj+3Kj8TFzS3JYvYnLrIsV0FzPH1p732QCmokndgnXv7eGZzfPG2LlXqq1x
+	 /vX+9y0IN0POweD6fB85lij4vIdTM/4oujqqPN9RQtwMdDKHvwOmK8f8A8p/bhAnw82a/
+	 +5Q4G7uV5SWKYHTVIOX3ZopFfd+n+wEVQfadiDF62B2Gf6v8eHY3jqSm/l/TuaYNzhGKe
+	 g+FgLfL+Y/BrD12JJBnINkYExweMGtJkv+SMHECXs8aNvPZ/X5JgTiuZTBi8Ucky34Kb1
+	 eucBhdt/rTjiHRG4XVdETpBqfF1w6G78rpYbVdngdRhL1X/LeemxKSlHjxeVix3vZFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442067;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=576b/ST/JAKpPUAyRsYuyoTyNb9AP7c2is7DYP91htI=;
-	b=vQXU2KitDpy7ymSaO63TtVN88Mx6f0AbPq2xSmC4Sl5WHsHFbpKirEoYfh92887Ypo2k
-	 nIaZx+iItAqM+qtXBhXnJV6pX/RgS5l58CgHoWEyEv3PAbb/384dou8Z7hOhzS7yIi7+k
-	 GDcYTiXLxTMIaMiE/ury266mLkJZV4EzvdvhjXDlovXQXgxWSsQJWn91nz9tzuVmc7Rz/
-	 ky2sTmxuIzdDM5cc1AAr7+BIZlKWfcxiM9Erzp+FyYIKiBawf/zShF3WaE2VyG7DO0EH7
-	 hvonQL408ItYEWpB+2NqnC58zDJk+E9tSLBmBYpUO/gRprP1neDCPstQFOEPrZr7knQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442069;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9VqsQsRSdB5qKBDK9RERBLdOr7x6l1+autVUSuYcbe8=;
+	b=S/fE3MCEhqkpat7G42haOCBP4f/RjCEHM++Vl4AOAxrtkd/NREQJw0AVS8Ort6xikJTR
+	 hfS/nZ+MGYDi7h0PAMMaydlbiX3w3D3JFsiuJX1ygucX8bEQJEituYF8VbNnrK7n0DMD8
+	 gkAEjahkF0lC7KIDj1vt3luZgWtm9qZ1cNmW9aKAWubzIUFn/hq48SERf5G0qyk3sQMsJ
+	 YoofL6rRN2Wlx0q/xeQvY/O06nuvR0z4g8WHfdL2loeNLN673UVXaJ7+jjkxU0uMkP1Kj
+	 SZ7MGLyms2XYeKYCrd7modF0W9C+Q3nzPfkPhFvgfwP2U6opBOuHCbg9T5Sl9km0CUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TE6ohOjH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxZpy3jP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A434606A31D
-	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 17:27:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F28A606A31D;
+	Wed, 16 Dec 2026 17:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TE6ohOjH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DFF11F00936;
-	Wed, 16 Dec 2026 17:27:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxZpy3jP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8607F1F01562;
+	Wed, 16 Dec 2026 17:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797442067;
-	bh=576b/ST/JAKpPUAyRsYuyoTyNb9AP7c2is7DYP91htI=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=TE6ohOjHynvGTM/w70BEuOCdIIM1Lm+uyHG3MALWHr488ztgIdqOiMF36pC8Q9PGu
-	 3qvNCraxVw0uK1uA35sZw6nEdqsinN80nFDxUZvZxeOIignN/rNEbJDS1WZR7ZykK3
-	 R8f482A9leaquuFRJAJ/eVeFfKmdaLVl/n0mRB2i3wvzJvMh0uSibgjxvkzO3jYKVD
-	 esjZPsGgAMM1yNIfkihFtBTBRaFyeKKeaGDKPMoOef9li+2QIElgqAfOZ8bLni7F6f
-	 Q4m85GACYJ9jQ9XcyyXGFE2Ewbcq6cAtbmA1MnpZ3A9cZYM+t34yrdec4zPSDSjqyB
-	 ox5YcOX0DxNyQ==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 07BDDCE0B4D; Wed, 16 Dec 2026 09:27:47 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:27:47 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: NeilBrown <neil@brown.name>, mt4022@columbia.edu,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
-	"David S. Miller" <davem@davemloft.net>
-Subject: Re: [v3 PATCH] rhashtable: Rip out unused null markers
-Message-ID: <abd82cc7-a53c-485a-8160-32505bc876be@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <axkYSTrGDgppjQvU@gondor.apana.org.au>
- <axka6jsj0el_pMLF@gondor.apana.org.au>
- <179685458474.34864.12946282341720380272@noble.neil.brown.name>
- <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
- <ayDgAKDznx-wGogi@gondor.apana.org.au>
- <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
- <11445ea1-fa5a-4eab-ae52-0397b87c8471@paulmck-laptop>
- <ayIOBJgh5OOBA-eS@gondor.apana.org.au>
- <49690741-c828-4bec-a672-e1413fa2cc5e@paulmck-laptop>
- <ayJO8jx0OAqs3HFq@gondor.apana.org.au>
+	s=k20260515; t=1797442069;
+	bh=9VqsQsRSdB5qKBDK9RERBLdOr7x6l1+autVUSuYcbe8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VxZpy3jP2cX/d4Q1l7IEd6oBX+b52bRzl9IGwuvtTv3wlZVh7Wx5KiifCVl5kARGj
+	 AkyVg3XThSj+ti//9aIH6rpfHYQ+Fx4eIVQvPW7BoKGgeyUvEKV4sAwMjdB8nZ+UXy
+	 QqTzzQ7H85gCwfm0titbkYK6FryPJqpyQicZZQ/bsOoa303VfRNcUg5a2E9svzWvwq
+	 BmX/n3sQdyDNkD3PZpH5YrXJ9r+IcjZxr7U7NOl5Nu1qnmzOQphmAEC7p9NaT0pftF
+	 /FAuKOsZtTfwnwdYn0E+GGhtXZ4AN+hCLt1TuvfaY07xmg1MDgKak8lvc8gCLDri73
+	 bs4J+itotfArA==
+Message-ID: <sashiko-outbox-273599@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/7] scsi: ufs: qcom: Unwind resources when ICE
+ resume fails
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Harshal Dev" <harshal.dev@oss.qualcomm.com>, "Eric
+ Biggers" <ebiggers@google.com>, "Martin K. Petersen" <mkp@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>, "Adrian
+ Hunter" <adrian.hunter@intel.com>, "Satya Tangirala" <satyat@google.com>, "James
+ E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Avri Altman" <avri.altman@sandisk.com>, "Anjana
+ Hari" <anjana.hari@oss.qualcomm.com>, "Shazad Hussain" <shazad.hussain@oss.qualcomm.com>, "Ram
+ Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
+Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
+In-Reply-To: <20261216-qcom_ice_pm_enable-v4-5-2c5ffbbcb1a0@oss.qualcomm.com>
+References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
+ <20261216-qcom_ice_pm_enable-v4-5-2c5ffbbcb1a0@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,96 +69,53 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJO8jx0OAqs3HFq@gondor.apana.org.au>
+Date: Wed, 16 Dec 2026 17:27:48 +0000
 
-On Wed, Dec 16, 2026 at 04:42:26PM +0800, Herbert Xu wrote:
-> On Tue, Dec 15, 2026 at 09:58:14PM -0800, Paul E. McKenney wrote:
-> > 
-> > diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-> > index e498e21172da5..2d01b6bea079e 100644
-> > --- a/include/linux/rcupdate.h
-> > +++ b/include/linux/rcupdate.h
-> > @@ -575,6 +575,23 @@ context_unsafe(							      \
-> >  		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v)); \
-> >  )
-> >  
-> > +/**
-> > + * rcu_assign_pointer_release() - release-assign to RCU-protected pointer
-> > + * @p: pointer to assign to
-> > + * @v: value to assign (publish)
-> > + *
-> > + * This is like rcu_assign_pointer(), but without the optimization for
-> > + * NULL pointers, so that all pointers, including NULL pointers, are stored
-> > + * with release ordering.  For more details, please see rcu_assign_pointer().
-> > + */
-> > +#define rcu_assign_pointer_release(p, v)					\
-> > +context_unsafe(									\
-> > +	uintptr_t _r_a_p__v = (uintptr_t)(v);					\
-> > +	rcu_check_sparse(p, __rcu);						\
-> > +										\
-> > +	smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v));		\
-> > +)
-> 
-> Since the conditional is gone, the local variable for v is no longer needed:
-> 
-> 	context_unsafe( \
-> 		rcu_check_sparse(p, __rcu); \
-> 		smp_store_release(&p, RCU_INITIALIZER(v)); \
-> 	)
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] scsi: ufs: qcom: ufs_qcom_resume() disables lane clocks on
+  active link
+--
 
-Good eyes, thank you!  Updated patch below.
+commit aae2f2a6b6fb8c75eee5ba74debe3d621f28d89e
+Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 
-If we follow the normal RCU processes, this would go into v7.6, that is,
-not the upcoming merge window but the one after that.  Does that suffice,
-or is more urgency required?  For that matter, would it work better for
-you to take this patch along with your use case for it?
+scsi: ufs: qcom: Unwind resources when ICE resume fails
 
-							Thanx, Paul
+This commit disables lane clocks in ufs_qcom_resume() and releases the
+runtime PM reference in ufs_qcom_fw_managed_resume() when
+ufs_qcom_ice_resume() fails.
 
-------------------------------------------------------------------------
+> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+> index 6afb8498b8c26..67de6c06f135e 100644
+> --- a/drivers/ufs/host/ufs-qcom.c
+> +++ b/drivers/ufs/host/ufs-qcom.c
+> @@ -859,7 +859,11 @@ static int ufs_qcom_resume(struct ufs_hba *hba, enum=
+ ufs_pm_op pm_op)
+>  		ufshcd_readl(hba, UFS_MEM_ICE_CFG);
+>  	}
+> =20
+> -	return ufs_qcom_ice_resume(host);
+> +	err =3D ufs_qcom_ice_resume(host);
+> +	if (err)
+> +		ufs_qcom_disable_lane_clks(host);
+> +
+> +	return err;
+>  }
 
-commit 41568136b42d7dcc8180b25076450bc0d3358604
-Author: Paul E. McKenney <paulmck@kernel.org>
-Date:   Tue Dec 15 22:01:40 2026 -0800
+[Severity: Medium]
+Can this disable the lane sync clocks while the UniPro link is active?
 
-    rcu: Add rcu_assign_pointer_release()
-    
-    This commit adds a rcu_assign_pointer_release() macro that is like
-    rcu_assign_pointer(), but which does a smp_store_release() even for
-    NULL pointers.  In contrast, rcu_assign_pointer() does WRITE_ONCE() for
-    NULL pointers and smp_store_release() only for pointers that it cannot
-    prove are NULL.
-    
-    [ paulmck: Apply feedback from Herbert Xu. ]
-    
-    Link: https://lore.kernel.org/all/20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu/
-    Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+When suspending at UFS_PM_LVL_0 or UFS_PM_LVL_2, ufs_qcom_suspend() keeps
+lane clocks enabled, so ufs_qcom_enable_lane_clks() in ufs_qcom_resume()
+is a no-op.  If ufs_qcom_ice_resume() then fails, this turns off clocks
+that ufs_qcom_resume() did not acquire.
 
-diff --git a/include/linux/rcupdate.h b/include/linux/rcupdate.h
-index e498e21172da5..f715f7d276c88 100644
---- a/include/linux/rcupdate.h
-+++ b/include/linux/rcupdate.h
-@@ -575,6 +575,21 @@ context_unsafe(							      \
- 		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v)); \
- )
- 
-+/**
-+ * rcu_assign_pointer_release() - release-assign to RCU-protected pointer
-+ * @p: pointer to assign to
-+ * @v: value to assign (publish)
-+ *
-+ * This is like rcu_assign_pointer(), but without the optimization for
-+ * NULL pointers, so that all pointers, including NULL pointers, are stored
-+ * with release ordering.  For more details, please see rcu_assign_pointer().
-+ */
-+#define rcu_assign_pointer_release(p, v)				\
-+context_unsafe(								\
-+	rcu_check_sparse(p, __rcu);					\
-+	smp_store_release(&p, RCU_INITIALIZER((typeof(p))v));		\
-+)
-+
- /**
-  * rcu_replace_pointer() - replace an RCU pointer, returning its old value
-  * @rcu_ptr: RCU pointer, whose old value is returned
+Because ufs_qcom_setup_clocks() only re-enables lane clocks in Hibern8,
+those clocks are not restored for the active link, risking link loss or
+controller failure.  Only disabling them when host->is_lane_clks_enabled
+was false before ufs_qcom_enable_lane_clks() would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-qcom_ice_p=
+m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D5
