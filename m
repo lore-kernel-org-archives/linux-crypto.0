@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443101;
-	b=MTpod7eyJfrkGMJmXuf7HoEyBviEcZ5rYJ+suLFdbqyOd1uDhMNtjcV2Lvk4SIiWFNRj
-	 ID9SqU1QyQy23ql9O5O3GxU8Vv+otraIkcZEgIP43c5HJO5vvmwYZgPQON1u9IapG+rji
-	 +4g2qY+ncpRWGRZPEKgdoJyDeDa6m+AQOtu1We2T7TmDBl1sl8nCq4x59b7L2+6i5Y1vO
-	 qtLOo8cangNGUZR68U+8kkArX0g4b1pCWyz0lQPfUSGrGg3tpvHEa/fxuE06fBJojZCao
-	 fXDKwUh72E07TbCVt49iRNFPwXkAJz1DLr6vauHSpge2etnpWrop3/vTAqfWBY5chEA==
+	t=1797444970;
+	b=iJs9y+AER0LvM/98v1HeuewD4t0f2zeCNqWje1mb5q2BqmuqjdyRTfXAvZ8k7Uk5ILT8
+	 wvsgtXeNUbLzETQwL14t3x8SEH/9+99IYD4cxufwqUBHA8dd9qz80hqDkM1QXts0Vi8OI
+	 HfjUJ2Re8Ezyha1osUMruJuC2he1F7wo+AA2pLi5LDRMTeEg39Nl+X3KvYW3n84m+x36E
+	 R3eyXjjhKFiRvt+edvNbUUPOb78aHLQjSWP9I/6yJeqQBhqJSOsvP6dYxDkIO4WnEyCdq
+	 kXymdMBIfvbhU3GbCl2S8tM5CwU//Cosc+55gZQofQ9JYjR1TJ1wyBGQkNd2oPGSRTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443101;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XT+okRJyj7vaFu3eBwxw9/iREcVGvqMZ2D90bPN4u8o=;
-	b=hlxl7/VKI7VmBXIfScUU/QCcexywuQCKXMPYHWh8gx2wkOuA3OXY0lBHYnzJn1+zl6fA
-	 nrEXkxqBDs4eXxGmwqL7cr7qzu1XoWCNc7mngQTM+NHooZmGKDe1eNgAS/cR9IYHF21dB
-	 PEcHyq+R37Vzd++9MWUKb3r6RFR0OJz1lD3URDudqxcTbZij6dYRa8BSwQA2Sy0RebqZW
-	 SrY6v/7UuXfYOYD/dj0Gsc16x54qkYxqxUfuF9DzXT+RLUWE2W8JEAycO4mSAK5g/JY3G
-	 s0s+MAIKULLzUCY1FebL39xvzy+fzAjClz5BvqjePkVlDHqLkGZkQoFknLRHhqUeXyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444970;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=aplq8MCAxRhe9ZUuUc6fZawZrVZoxhvHTF5Dl60wX5U=;
+	b=NiqV3eigNUR7MBUXAoBSSSKK6fhMq1A8Lkn6HZDxymFURMzoDNHTNi9bd3OBCnXEC9ie
+	 hQnSmK/RmEsY3jDhFUvDQsECFoJwHH3ESUy2pgLPkyb8ExEjqNH9la5tBD8t+3nb8+kly
+	 oMHQ62LWnFCOuuxvoYKmWYXSw5biHaddHkHUhmdLSpUWmhSJofqbYJ6RcpyCcoxWr/yHR
+	 yLluof+PPUrg2OBmBsv8s6kw10PTLQhpfDFEiWu+6DfsrZDD9Y8VJYp3/tmMbJWF/ZTCI
+	 umMcZQ28V4PsLkxnyPOiJdK3l3cWh2WN0k/bm5pu98kaYpbkYUmI9UypGVChHaNaGBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeahpqiN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0cGpmIF;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2954606A31D;
-	Wed, 16 Dec 2026 17:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2471606A339;
+	Wed, 16 Dec 2026 18:16:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2471606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CeahpqiN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7F781F00936;
-	Wed, 16 Dec 2026 17:45:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443101;
-	bh=XT+okRJyj7vaFu3eBwxw9/iREcVGvqMZ2D90bPN4u8o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CeahpqiNbBHhl+trvIgxjIVqyWP10wyDlatTx/TYE6aBy7Y1NfJelQLe8up7P4m2k
-	 JLJaQtsYdoTar6oKij7QsUQpxrgSpckI6FrORk3hwWyDCgA2TR4RWRSojvVM1yfUH/
-	 8ewqwM6HYjfrVKaCLoj205W874BZMhD9cj2fBulgw2ZL5ZrFTFAsjUyTOaXaBzNbp/
-	 Sdk4bEMSYqLqlOdC+f1m5Hy4VjTRrMX64c88mY3lEc8p+XNN7MFK/QG1ebaVQAAHzl
-	 oAVI9XCwBOeCGxrcjjz2S1rmEyIv9JuxLTpSLbBSTJZJcw5UzawHTqaj1kg9IjJq8N
-	 /pk1OFirzJ/4w==
-Message-ID: <sashiko-outbox-273608@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 7/7] soc: qcom: ice: Add runtime PM support
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Abel Vesa" <abelvesa@kernel.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Harshal Dev" <harshal.dev@oss.qualcomm.com>, "Eric
- Biggers" <ebiggers@google.com>, "Martin K. Petersen" <mkp@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>, "Adrian
- Hunter" <adrian.hunter@intel.com>, "Satya Tangirala" <satyat@google.com>, "James
- E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, "Avri Altman" <avri.altman@sandisk.com>, "Anjana
- Hari" <anjana.hari@oss.qualcomm.com>, "Shazad Hussain" <shazad.hussain@oss.qualcomm.com>, "Ram
- Kumar Dwivedi" <ram.dwivedi@oss.qualcomm.com>
-Cc: "Konrad Dybcio" <konrad.dybcio@oss.qualcomm.com>, linux-crypto@vger.kernel.org, linux-scsi@vger.kernel.org
-In-Reply-To: <20261216-qcom_ice_pm_enable-v4-7-2c5ffbbcb1a0@oss.qualcomm.com>
-References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
- <20261216-qcom_ice_pm_enable-v4-7-2c5ffbbcb1a0@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Z0cGpmIF
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqMYK6RMDzKqW7;
+	Wed, 16 Dec 2026 19:16:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797444966;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aplq8MCAxRhe9ZUuUc6fZawZrVZoxhvHTF5Dl60wX5U=;
+	b=Z0cGpmIFL7u0XevLdiFhrhU2c1PFsENgxdN3FaQbwX/85JdKwjBWVZiOO+ZMPLPvGL+cw4
+	/YXjfFp5L3dbjhEeGiovc7ql8Pw6NYrXM+tuwFq3Re/EnNoq32or3HaQueAGUWkeWbs4wv
+	ObeGh2CGkh/83wTdlUJxHacCqPcjrnXEze9PQDEyvrXSsljfvCI9Qwgp/yVgGLL47ckg9Y
+	dT/pjkAqP62F+i+cdEC4VvPUkP97QI1K5n7LEfbfX7JgS3HLVkpqsHafi1tYSVTumTC7mM
+	dBSEAAoQJeuawz/bCJC32rq8rY8Lo1Hu8pz+Czn4JxDn2gtDoQd8nBKWPtACnw==
+Date: Wed, 16 Dec 2026 19:15:59 +0100
+From: Lukas Beckmann <lbckmnn@mailbox.org>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH] lib/crc: x86: Yield kernel-mode FPU section occasionally
+Message-ID: <ayLVXy4yWkw3-I8y@lukas-arch>
+References: <20261215064944.567323-1-ebiggers@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,146 +68,71 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 17:45:00 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215064944.567323-1-ebiggers@kernel.org>
+X-MBO-RS-ID: 6975c1e088e26102101
+X-MBO-RS-META: gsqhupagp55qksdk86pi8a8u8pm1mf9i
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] soc: qcom: ice: BIST timeout disables standalone clocks while
-  RPM_ACTIVE
-- [Medium] soc: qcom: ice: unbind race adds DL_FLAG_AUTOREMOVE_CONSUMER
-  link and UAFs
-- [Low] soc: qcom: ice: commit message contradicts standalone
-  resume/suspend code
---
+On Mon, Dec 14, 2026 at 10:49:44PM -0800, Eric Biggers wrote:
+> Since x86 kernel-mode FPU sections are non-preemptible (and also disable
+> softirqs), limit kernel-mode FPU sections in the CRC library to 32 KiB.
+> 
+> The choice of 32 KiB stays under 20 μs (the target requested at
+> https://lore.kernel.org/r/ax-nJgz1ks7sE82U@lukas-arch/) as long as
+> throughput is at least ~1.6 GB/s, which for CRCs is quite conservative.
+> 
+> Modern x86 CPUs achieve at least ~4 bytes per cycle, now reaching up to
+> ~15 bytes per cycle with 512-bit VPCLMULQDQ.  Based on published
+> instruction timings, the worst cases are old CPUs such as Intel
+> Silvermont, Westmere, Sandy Bridge, and Ivy Bridge, and AMD Bulldozer,
+> Piledriver, and Steamroller, which are limited to roughly 0.8-1.1 bytes
+> per cycle for PCLMULQDQ-based CRCs.  Even on those CPUs at low clock
+> speeds, 32 KiB should stay near or only modestly above the 20 μs target.
+> 
+> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 
-commit 26abf04976fb7fdacb96f88c56d6fa0a0a1449e9
-Author: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Hey Eric, 
 
-soc: qcom: ice: Add runtime PM support
+Just fyi, I ran the CRC tests and benchmarks similar to how I did for
+the SHA2 patches on the Atom x7425E (running at 2 GHz).
+There seems to be a bit more run-to-run noise.
 
-This commit adds runtime PM support to the Qualcomm ICE driver using a
-runtime PM device link to gate clocks for standalone ICE instances when
-their storage controller suspends, while keeping legacy ICE clock control
-storage-managed.
+Median of 9 runs, in MB/s
 
-> Use a runtime PM device link to manage the standalone ICE power state
-> along with its storage controller. This removes the need for explicit
-> ICE suspend and resume calls for standalone instances, while legacy ICE
-> continues to use storage-managed clock control.
+len = 256
+              before   after  change
+crc32_le        8687    8508   -2.1%
+crc32c          5320    5320   +0.0%
+crc_t10dif      8075    7873   -2.5%
+crc64_be        8171    7949   -2.7%
+crc64_nvme      8894    8730   -1.8%
 
-[Severity: Low]
-Does this accurately describe what runtime PM replaces for standalone
-instances?
+len = 4096
+              before   after  change
+crc32_le       15483   15447   -0.2%
+crc32c         14640   14559   -0.6%
+crc_t10dif     15182   15139   -0.3%
+crc64_be       15084   15181   +0.6%
+crc64_nvme     15461   15448   -0.1%
 
-qcom_ice_runtime_resume() only enables clocks, so standalone instances
-still require explicit qcom_ice_resume() calls from storage consumers to
-run qcom_ice_hwkm_init() and qcom_ice_wait_bist_status().
-qcom_ice_suspend() also still runs for standalone instances to clear
-ice->hwkm_init_complete, skipping only clock disabling.  Only clock gating
-moved to runtime PM, not the full suspend/resume sequence.
 
-> diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-> index b1c5bd4fb797e..54ee16e74190f 100644
-> --- a/drivers/soc/qcom/ice.c
-> +++ b/drivers/soc/qcom/ice.c
+len = 1048576
+              before   after  change
+crc32_le       15901   15750   -0.9%
+crc32c         14467   14221   -1.7%
+crc_t10dif     15860   15681   -1.1%
+crc64_be       15801   15656   -0.9%
+crc64_nvme     15877   15746   -0.8%
 
-[ ... ]
+FPU sections are all well under the 20 µs target.
 
-> @@ -334,29 +340,85 @@ int qcom_ice_resume(struct qcom_ice *ice)
->  		clk_disable_unprepare(ice->core_clk);
->  		return err;
->  	}
+Tested-by: Lukas Beckmann <lbckmnn@mailbox.org>
+Reviewed-by: Lukas Beckmann <lbckmnn@mailbox.org>
 
-[ ... ]
+if you want them :)
 
-> +static int qcom_ice_do_resume(struct qcom_ice *ice)
-> +{
-> +	int err;
-> +
-> +	err =3D qcom_ice_enable_clocks(ice);
-> +	if (err)
-> +		return err;
-> +
->  	qcom_ice_hwkm_init(ice);
-> =20
->  	err =3D qcom_ice_wait_bist_status(ice);
->  	if (err) {
->  		ice->hwkm_init_complete =3D false;
-> -		clk_disable_unprepare(ice->iface_clk);
-> -		clk_disable_unprepare(ice->core_clk);
-> +		qcom_ice_disable_clocks(ice);
->  	}
-> =20
->  	return err;
->  }
+Thanks 
+Lukas
 
-[Severity: Medium]
-Can a BIST timeout here leave a standalone ICE instance with its clocks
-disabled while runtime PM still considers it RPM_ACTIVE?
-
-For standalone instances (!ice->legacy), runtime PM owns the clocks and
-qcom_ice_suspend() guards qcom_ice_disable_clocks() with if (ice->legacy),
-but qcom_ice_do_resume() disables clocks unconditionally on error.  In
-ufs-qcom, ufshcd_err_handling_prepare() holds pm_runtime_get_sync(hba->dev),
-ignores the return value of ufshcd_vops_resume() -> ufs_qcom_resume() ->
-qcom_ice_resume(), and proceeds to host reset and qcom_ice_enable().
-
-Because qcom-ice remains RPM_ACTIVE, later pm_runtime_get_sync() calls will
-not run qcom_ice_runtime_resume(), so qcom_ice_enable() performs unclocked
-ICE MMIO register accesses, risking a bus hang or SError.  Should
-qcom_ice_disable_clocks() here be guarded with if (ice->legacy) to match
-qcom_ice_suspend()?
-
-[ ... ]
-
-> @@ -693,7 +764,9 @@ static struct qcom_ice *of_qcom_ice_get(struct device=
- *dev)
->  			return ice;
->  	}
-> =20
-> -	link =3D device_link_add(dev, &pdev->dev, DL_FLAG_AUTOREMOVE_SUPPLIER);
-> +	link =3D device_link_add(dev, &pdev->dev, DL_FLAG_PM_RUNTIME |
-> +			       DL_FLAG_RPM_ACTIVE |
-> +			       DL_FLAG_AUTOREMOVE_CONSUMER);
->  	if (!link) {
->  		dev_err(&pdev->dev,
->  			"Failed to create device link to consumer %s\n",
-
-[Severity: Medium]
-Can switching to DL_FLAG_AUTOREMOVE_CONSUMER trigger a WARN_ON and leave a
-stale device link if qcom-ice unbinds concurrently with a consumer probe?
-
-__device_release_driver() transitions pdev->dev.links.status to
-DL_DEV_UNBINDING in device_links_busy() before qcom_ice_remove() acquires
-ice_mutex and clears ice_handles:
-
-CPU0 (qcom-ice unbind)          CPU1 (consumer probe)
-__device_release_driver()
-  device_links_busy() -> false
-  links.status =3D DL_DEV_UNBINDING
-                                of_qcom_ice_get()
-                                  xa_load(&ice_handles, ...) -> ice
-                                  device_link_add(...,
-                                    DL_FLAG_AUTOREMOVE_CONSUMER | ...)
-                                    link->status =3D DL_STATE_SUPPLIER_UNBI=
-ND
-  qcom_ice_remove()
-    xa_store(..., NULL)
-  device_unbind_cleanup()
-    devres_release_all()
-      kfree(ice)
-  device_links_driver_cleanup()
-    WARN_ON(DL_FLAG_AUTOREMOVE_CONSUMER)  <-- stale link left behind
-                                qcom_ice_enable(ice)  <-- use-after-free
-
-In this window, device_link_add() also activates runtime PM on the
-unbinding supplier via DL_FLAG_RPM_ACTIVE and succeeds with
-DL_STATE_SUPPLIER_UNBIND.  device_links_driver_cleanup() then hits
-WARN_ON(device_link_test(link, DL_FLAG_AUTOREMOVE_CONSUMER)) and skips
-dropping the link, while the consumer continues probing with a freed
-struct qcom_ice pointer and hits WARN_ON(link->status !=3D
-DL_STATE_CONSUMER_PROBE) if probe completes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-qcom_ice_p=
-m_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com?part=3D7
