@@ -1,69 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457238;
-	b=ODXjDZD4xtDbKIY88PidQMCB1OKi2yFegO7BZ5KvqGnAv5AwtbXRZSZA4dEWrhU/5cuY
-	 raL54e4OEHhmmxNDmLZqz1esU8R6EZkYcpknEJwhhWEa8v7kiafs5y3rkH3MjlROzhdHL
-	 SfkM0cYaVStkpAfXVhu3o62UN6Gxo8GbrMhq+OLQ5OUrqf/ZZ3G739QL/0TlstbnVO3ZO
-	 fYwXmDIsfxhbKIYSE2Hzhve4gA5/fy3UDmov6hXAF8ZHwIXW82fipOchWjxO7+0dHO++s
-	 szvvMn2EWTqlLxFt0ZUmSM48G/NcmTIqEsUC6VkqjLl/z8TWenlUNiOqKTGRArs/qpw==
+	t=1797457853;
+	b=N5YzQvIfdKKxhC9uqx695KtYElp7G+gl3Ab6g7MRaZiRj+M5Uyb3d0KB0AnZwNhmdrqE
+	 TwmYzNOMirya5F5OeEr0sfvSgwpiwoLJmAT24DjrTO2gGxYq3LFmoBdzJ6kVMbfgbi8kL
+	 WOkojYyTOncz35s0GGNzl+pf6n/xzTVXJ8DAFUdhGr8xkZmcDGis7G5S9Je24Uqn2vLoq
+	 mmjwkpjPnsxY8Hsh8n34spN2jzq7k1OhcnBI/J7KMlZ28c+gEiX0NS5ED4XVfLbmti/d+
+	 aW3sCTBiJa1LKus7RXxhG+1538emAdUoa31k/doGY5LpRfwbm0jBxTZToJr0OzinF9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457238;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7pWv53ZId/g/+gTHterL5KhrsTLDC0UMhO/GSb4Mqk8=;
-	b=VpUMiaDcD0tR3Xexjho8rKcazXgdOPOQ8a/0qo5Kr0AeNXTsqd0llVSh/dghVWf04EsH
-	 ER6EREmgeSGTj/Rhq61/D9WVEQe6+MwYCwu5A2SI6/Ntn9RC4yycOMHLXLbMSjjwb6UP/
-	 pUlaWB6Xzq6CAQK23LKi6bkdrzIFO0UkTgsH8ImigNRLKNAhFiy6fOKP9NVg2QtXoMdbV
-	 GMArQXoPCxnBCzxrWX00mlIlqkg5zha3nxxPKDHI7cnv+ZFSHjXgqkRzdKc6YoXNCJEr0
-	 FJ/E/x0bJuyyEldvPngSNK7b8EdBOA4s7p7ZZIFwj8hoFff0aoRpUaRuFR+5/HZXCRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457853;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xLShS4D0Rrlsu8hWJ/M34EW+1Fw7+1QinUpxlEpLg/8=;
+	b=PbFTa7+VQB5hJU521vibX5yBsh9ZDZPL/no+ArH75AV0gMmkUZKpErER6axsMNChDEgR
+	 M4E2MECYuUXpBKyv/JqpMWcxsvsWsE+LL2jTWrPa2wMQs3SIKRKbcDyJD4C+pc1zSwJuu
+	 abz4wEdfz7QwEjMB8w34+jqxlCWaCj4v5mRklliKevlqLB9f6tv4auB80sZlJ0aKkwUDE
+	 LCwmcteReYQjWuO/F0Cxm0oj9x1quwlGlqsy32wnmgr7w3JmdYRZeyiDr97nqX2cFvH9Z
+	 j85wtyIZzRCpsfHwVGuiWZYdL0TTGzdIlFFfOzurpFrhDkEupwlc6xLtnQah/lGE7fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YO2wkmH6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ishGR9Jy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0551606A690;
-	Wed, 16 Dec 2026 21:40:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317E8606A339
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 21:50:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YO2wkmH6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A551F01562;
-	Wed, 16 Dec 2026 21:40:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ishGR9Jy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D23C1F00936;
+	Wed, 16 Dec 2026 21:50:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457237;
-	bh=7pWv53ZId/g/+gTHterL5KhrsTLDC0UMhO/GSb4Mqk8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=YO2wkmH6WenKUwrnuupKRb/Jtjl8xi0ZnCcSfAxkfEMdunU7P6uSckV7AelE8eZkN
-	 LpaPwod2mTdw6AbsV1qsEFGabcOjo4YlUA/zZRvOatAVBpA/tHbyRss7GPTqaAmEdg
-	 W6OK891Bhg2Uv1QgEGZ3JYyhMM5oNAcbpTSdRPMG76a8+yG/FZEmiGUx/teVERh52O
-	 4kauJKwnRfR6twtujrXosz3eDbzqEj+VZsz/jvm7lKEKLsiVRRih0rvOEeR8Gc1tvo
-	 Vu/xQqEnFO/4s0kEvzs1n5s9XbWVfLxjvt+9NiK9ZqHuy5m9V75UyvRDyGlmTgiIfQ
-	 HHYj6RvquZO9w==
-Message-ID: <sashiko-outbox-273978@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 15/37] tpm2-sessions: Reject mismatched response
- session attributes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
- Fatoum" <a.fatoum@pengutronix.de>, "Ard Biesheuvel" <ardb@kernel.org>, "David
- Gstir" <david@sigma-star.at>, "David Howells" <dhowells@redhat.com>, "Dmitry
- Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Biggers" <ebiggers@kernel.org>, "Eric
- Snowberg" <eric.snowberg@oracle.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "James
- Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
- A. Donenfeld" <Jason@zx2c4.com>, "Jason Gunthorpe" <jgg@ziepe.ca>, "Jonathan
- Corbet" <corbet@lwn.net>, "Kees Cook" <kees@kernel.org>, "Mimi Zohar" <zohar@linux.ibm.com>, "Paul
- Moore" <paul@paul-moore.com>, "Pengutronix Kernel Team" <kernel@pengutronix.de>, "Peter
- Huewe" <peterhuewe@gmx.de>, "Randy Dunlap" <rdunlap@infradead.org>, "Roberto
- Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "sigma star Kernel Team" <upstream+dcp@sigma-star.at>, "Sumit
- Garg" <sumit.garg@kernel.org>
-In-Reply-To: <20261216210111.2704474-16-jarkko@kernel.org>
-References: <20261216210111.2704474-1-jarkko@kernel.org>
- <20261216210111.2704474-16-jarkko@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797457852;
+	bh=xLShS4D0Rrlsu8hWJ/M34EW+1Fw7+1QinUpxlEpLg/8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ishGR9Jy6cupyWwJnRTILxcfYaZQ0yRZKO45Z0ZgfJILTd7JItnB63eueJf5G0uAC
+	 +1zxdYon1PVGKOJ/7DkYWXNAjSJ8pwzvRO3Czl92rZxhHa+2mPrU46cFTO04GNsTQY
+	 N/OSM7RMXvKVhSA73OB6CQKmg5Uk7iTrfMqHanzxYBp0OSyC/fMZ9I4XlBgEh0iD/x
+	 t25rFh6BVjmB0Cd5kCQglPDwPaanXWiV3B+hCocpfoWzh5fWh3QqUK0oRGkkOP+eQH
+	 4lVyjUuFpYJqkKBYEN4efo4g1YP6nZn6BdSnA8DI3oCr0ht3jnIyUN0twp4fsGlsC0
+	 /CIn7Fw/g1zUg==
+Date: Wed, 16 Dec 2026 13:50:50 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: "Andy Crichton (andcrich)" <andcrich@cisco.com>
+Cc: "linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>
+Subject: Re: HSS/LMS and XMSS verification in the kernel PKCS#7 path
+Message-ID: <20261216215050.GA17828@quark>
+References: <PH4PPFABB70E9EBC3BFC7322DB84BF8796DD85F2@PH4PPFABB70E9EB.namprd11.prod.outlook.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -73,33 +55,51 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 21:40:36 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <PH4PPFABB70E9EBC3BFC7322DB84BF8796DD85F2@PH4PPFABB70E9EB.namprd11.prod.outlook.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] tpm: missing Fixes trailer for commit 1085b8276bb4
---
+Hi Andy,
 
-commit 78b8fb361d46f5a9328da001869d1f749f223dba
-Author: Jarkko Sakkinen <jarkko@kernel.org>
+On Tue, Dec 15, 2026 at 11:31:07AM +0000, Andy Crichton (andcrich) wrote:
+> Hi,
+> 
+> I'm looking at verify-only support for HSS/LMS and XMSS in the kernel's
+> PKCS#7 path, including X.509 public-key parsing and software signature
+> verification. 
+> 
+> I saw the crypto: cmh series for hardware-backed LMS and XMSS. Is
+> anyone already working on X.509 or PKCS#7 integration? 
 
-> tpm2-sessions: Reject mismatched response session attributes
->
-> The response HMAC uses the command's session attributes without checking
-> the byte returned by the TPM. Reject mismatched attributes before computi=
-ng
-> the HMAC.
->
-> Link: https://lore.kernel.org/r/32a8d3f585f08d3f19a591c456fc6cf597627dd8.=
-camel@HansenPartnership.com
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+PKCS#7 has a lot of implementation hazards and isn't very suitable for
+use in security-critical applications.  PKCS#7 vulnerabilities regularly
+go by on the mailing list.  So this request isn't off to a great start.
 
-[Severity: Low]
-This fixes a missing check in tpm_buf_check_hmac_response() introduced
-when the session HMAC API was added.  Should this include:
+But in any case the first step would be actually implementing these
+algorithms.  There is nothing to "integrate" into PKCS#7 until they are
+implemented.  (And they cannot be supported in random hardware drivers
+unless there is a software implementation too.)
 
-  Fixes: 1085b8276bb4 ("tpm: Add the rest of the session HMAC API")
+However, just to put this in context, someone sends a request for a new
+crypto algorithm to the kernel community about once a week.  Just last
+week was SM2, as well as ML-KEM and several different ML-KEM hybrids;
+the week before was ARIA; last month was AEGIS-128X4.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216210111.2704=
-474-1-jarkko@kernel.org?part=3D15
+The kernel community is already drowning in technical debt from the huge
+number of random crypto algorithms supported and legacy drivers.  I'm
+having to spend time cleaning up obsolete code for ARC4, DES, Blowfish,
+FCrypt, PCBC, etc. and broken crypto drivers from the early 2000s.
+
+So I'm afraid the bar to add new crypto algorithms is quite high, and
+most requests need to be ignored/declined/deferred.  I already added
+ML-DSA support to serve the quantum-resistant signature case, so it's
+not like there isn't a solution offered already.  There are other higher
+priorities at the moment, like supporting ML-KEM hybrids (which multiple
+users need) and fixing some of the existing implementations and APIs.
+
+If more people would help with these things (including cleaning up what
+is already there rather than piling onto it and then disappearing), then
+adding new features could be more feasible.  Otherwise it makes sense to
+focus our efforts on the highest priority items.
+
+- Eric
