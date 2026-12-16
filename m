@@ -1,97 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440312;
-	b=wnoQAj2Me9ve4WP/ZftoEhm+UosWGI72CZEs3XNlTdk8PsKrW/ba5SU4KpyRmaXyqAjO
-	 xMcXMLs5+bt0u5qdAiVM1eNrvxWyxIPVGDRuwN9xL7qda8UpM8Zz5PqZL4/BDIQQV/8OA
-	 y0j8pfcGKN0BFHWGiAfSHcw6ZDlrApBsHFM1TQzMWdmAFZNvlX6cki7KV4J8FNsHix2c7
-	 /Zn3Gh5DSB4OCftF7lhH3r9e1VxNcYu13iz1cW+KkQc7Z5TjVLHlJwLoF2HGkAOijm0ra
-	 Nvq23rPjoX+vUMIsMqiJThIHg2cwZsIKYSqTmRMXryYLpoaJC0F9wBEkvrbweVRfYkQ==
+	t=1797440333;
+	b=cRcROmHaKgy5oSe1BStsV+CQuIC3v9bX2ewo149V+Z4F5t/XFiBdgmwqYX6HlS2ZH+Lw
+	 mtho2YsXd8aPdtrxpezboO6CdfLWdhGamif/2tZOQZI5Misvb5sdvrFf+nMcjfiTEokI8
+	 cH9TGUjZnX9FXfgl1nhr0kudY7BPaNWdUnionNTCzvjXqLOgRsyzm/Lu/4kZHAr997GrA
+	 mUbTraMoVaLe62z+vTrSUvUYy1HSOwfkI85UionnoIkYLbnHgLOOsZB+Djb3N1UbJg6qt
+	 6qRjCEzLg3SF0MDrzPvZnKEJFlpGY90liYJ2mYXh113Sq2rJt7DjqdOvyINUKMuhEJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440312;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AdEzq5z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=;
-	b=xbpa4ezH6xwUZpvxfQAGSntc9cAVgJ+FZmbwovTKOpnbGckiRiwQRYMjm4zKseYaUMG+
-	 VDeM0aNmUwSlQ5Sypw50ao3YxxW+dAFHcaUedJ1HazJz0B5FgpG5MPZA8Sf0Zxcbhnkdu
-	 Lmsm2IpVRluNEBnsem3TRCMiN2YdeT1tf9iIXJppu8duLohU1+60ddo8aqiY9w4pzoDCz
-	 t8h7c9F7zAFFs3uUNcDlyBvQBcteGzF4uzqELPjOjcWLce427+pU1s5sKRJl3YHLhquzm
-	 312vTzV8FaHYrKL8sQT7DE0AbaZDd6ICLhG7rqsQkNWKtt4uBI9aKX25f2KTVp7bo1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440333;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=iYdvDRdHaLiMDtWZMUfi9TmmC/z4JSOD4NnXSbTz16Q=;
+	b=XMLT35WdEZveivxVS3pK5B60+Jc2MkCXxXYfu478+mfjehso/q4AMhE/WI6ClTUk0pwi
+	 J5gUCVstKIkYmdTrYv+HYhWJpUCjXgRPi4AxnrW1cOUELjK09W3kFxsYT9+CIPVGV2NfV
+	 DrcHsSFhdkOpbtG8th5O2huVwTEeRrYNup9BO70yq391OSFnGj3A5TyxFoRoiyMM59VK6
+	 xDsWmhutjzlKQJc/vUfJ01q3e2PnOwFmcw1oary5BK8nOLcLBNSJRTlgqtMfk/2IKoNKi
+	 Z6voGu2R7D1BGW+PlpH07KC3MvpDxxVHIM2lK1aiihcSwwPheTv2193Vt+MT4xHqPDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=eduA+zD0;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yL7UJIy0;
+	arc=none smtp.remote-ip=103.168.172.139
+Received: from flow-a4-smtp.messagingengine.com (flow-a4-smtp.messagingengine.com [103.168.172.139])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF060606A327;
-	Wed, 16 Dec 2026 16:58:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF060606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F3C606A327
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 16:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F3C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0CfB2450430;
-	Wed, 16 Dec 2026 16:58:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=AdEzq5
-	z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=; b=JQtcUiLyF6wGM/RfTNkRGd
-	Al25Qzfkoh7RqY8+6znmAN/yh+oR8Ipmp2/jBsX4ZBnU4Im9TB3T/xrSuds/EY6v
-	3HahNLtqSqczCUV+ZMLAiURuHaqKgz0JKTBSkKsZVpzhkyDzP1MBGbzG9lo45ELK
-	PgWD4xnUNPbt4WteydXZoEvZ+ePYlVTsP1w7lHs7WF3JC7JslRDI5zAGGyyuH40E
-	nHtyBzH/i8WIj52icIrPzYyl9fCLcQA5kyItLeZLR+luIunctQaj3EczbbRz+k92
-	Z7dW9YgHW+HncpuOKMThON31/MoVqUyKcdBTlIzvwxfYSpVtpSAW/gRjQJyjkifg
-	==
-Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempuw9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 16:58:10 +0000 (GMT)
-Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnRUg1210229;
-	Wed, 16 Dec 2026 16:58:09 GMT
-Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h757b-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGvFQY20120146
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 16:57:15 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5ADA75803F;
-	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id DBA385804E;
-	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
-Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.182.28])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
-Message-ID: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-From: Mimi Zohar <zohar@linux.ibm.com>
-To: Jarkko Sakkinen <jarkko@kernel.org>, Eric Biggers <ebiggers@kernel.org>
-Cc: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
-        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-        "Serge
- E. Hallyn" <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
-        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
-        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <ayGvDIXL4yrTgF5U@kernel.org>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
-	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 11:58:07 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=eduA+zD0;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=yL7UJIy0
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailflow.phl.internal (Postfix) with ESMTP id 6A62313802B6
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 11:58:47 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 11:58:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1797440327; x=
+	1797447527; bh=iYdvDRdHaLiMDtWZMUfi9TmmC/z4JSOD4NnXSbTz16Q=; b=e
+	duA+zD0GkzDk36DPzuzlia+0yXIhH5FG1wS8dSAR7GCPO3mKB0nowkEK5pHzHxa2
+	7h++wwqd+O/IcuM3OvyAtZHRMDKM1i03Ov6RoqvcDB+zHxf/7U6uXvJ01Q83szSd
+	96kIHZYeuIFdu1plk4Q4gzbgOg6t+xAtiWeNhLwUlZjlMQO0ML2pWOvfuJlnSJyY
+	iuWUTu5XKkWSopT7lRdoEVrSfPT1H9A5qtofwNA+9P7K/8onZtFuaha9jyOVXctl
+	Hx0G9HoG+3kjPFGodTQ0OzyEUvTUKeeEoax7yDKvEe/0b6ouKEPwT64LkY9/+gyJ
+	j155ZtD7ueRfbVZjAmeIw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797440327; x=1797447527; bh=iYdvDRdHaLiMDtWZMUfi9TmmC/z4JSOD4Nn
+	XSbTz16Q=; b=yL7UJIy0cn3SJEIpebuIHBwNEL5TNa7xWG5prCDInBd56Y01jb0
+	wHaIncmpB8QukjZGsyX1Xs66WU7DFRPg+zG2EZvo1Bxd4/sl9HsOQrcI96csS5T3
+	P2McJVLQ8KYaykvx0O5DJIzBsyuoX5OEghKYrV9kDU54GHvc7/kqVH9ZhvN2pE2k
+	60IT07ESoSEbl2cCPCeFbKkaSxBfYOTUMSGV1OAdm0RqeND+USxmB2QDShmjqmQq
+	L+WY/KwyIOXPW4bVYNkm39duak4ZOq5Gwf4YZdd/mzNTxAzpXXQBjykQLxzxC1W4
+	POV8k2thot9kAkqQhWXr/EtMS8am+JVca/w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797440327; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWNyeXB0b0B2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:pXv4reCEVg/uOzQkiF7yYSFHLufcqTxwTBpnRi8XCh//SLL
+	9O4iM8dZjpCGDAkSypVPKjYVnDX379HK6aIV1k8xJHWqd5oQZ7/KN1Jjf8w45prQ
+	I2M+yilcR+fIMJRv1mL8aeYEizlR5OekRJsWH9/hj0zW2G7A8G9I3i2E522WSyUg
+	N0wdcn+M+98ZcRXx6I/VOKpUK/QPk+qx/CI54ZCc6nOzYWIa6uUbHoCkuruSY7k2
+	rgUNmJFILLYlktYe2UYkTFbrZGz29kucoxhZ+fmtPV3xDCClIfmgkatBxaQAQauK
+	X7RbKvj3GokdbuGuO/5hcDcDSE/SYRAiArmW9ug==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:1P2eA4+Ot1oamGwANlnrUoD8b3f1m293/T3eQ2m1z6U=:TMTjj5O18WuOj+X4CdmXE5h+HbkkKaw647EpvO5jFVA=;
+X-ME-Sender: <xms:RsMia0whsh3sDQqqXx6xmP-7tWS_d1vLsgXrAvNIN7sPLupCR8XOUA>
+    <xme:RsMia5UsgzA4H7ndqhTHnLZAeaAhnqkGYXVdZVzZ5IsPmkJZjl46SscjFu2uu0VvJ
+    5O3CDQrhLsgJuSnj7KSwkAoi3pM7r3xJzNHMGZoP_YkWZjjuSwjWmWQIg>
+X-ME-Received: <xmr:RsMia5SuyweR2fORvPJQf0O_zLnFecys5omkc3LtTNOI02VY6F2wvpPvbp0>
+X-ME-Proxy-Cause: dmFkZTGewZ3yq8A0auVyjEEFd6yoZun9lJh6jCCe2G5EZayoIVVvdw3hkW+I4tld6VUhhW
+    tHRQMOiDxK0L4iQU3eKw7cvED1epv+iXtHA3rtLDy0R5j05CMoTTXmk+x+kI5FSOF7hibq
+    XAi7YQY3P0fq+w7Ly4acwDeFSZCWuWhemHIj992y371KoE9yEyzVj0GdhuDXC0Sh2mnwYG
+    tDdf4u8Bseu76fnU/3O25GrGIoA8UjXJu80iyzyOsuYcw1v57f8r4LKZevQrvNQe4F+oOx
+    lzfEDsagp+TGdmbF79g+e8rQwC6k4mFnELr3MLYclC8KaY36JmTFzyf+qsHpZ4ZJjqVPcr
+    WFQj8mzCpReL8bR3GbNRYfnsV4QKGQPjakOniiSkchrEKWtnZd236c4Udxbr/T8gyAvXUs
+    fG5RDFv7rOjLCgjRcgkYn0hTP1FTgzhFaWCe8wpL3mKz6stATD/a51P3YapzhNJTEauHbm
+    76Hfge23QLEfJF++Lf7pr0oT6soBqBdogaDmC945t0KpWR/ZU4ZVknsCuoQiQ0umbcix7J
+    wV6qHvVJZj6qkvvURRZ8NeuREFbzwVJJhc/rlt9farSPxUpd/nAm44686IZKD4RY+EwRmD
+    1FOdjXm42PQ7RngCik9jZ8mdQEiPB/a9O3opMVgE2+RuoYJNcBTdJS+sZmyg
+X-ME-Proxy: <xmx:RsMiawOT3OuJi1MrWsTv-eBfHy0P_M9CX1HZ3_lVgKzK-WZG4fBRkA>
+    <xmx:RsMia-wFFNiHnDBbJaJ86EjNeyPTJMCTtCJs5JaBVK9M6zY91GPxLg>
+    <xmx:RsMiayomrYWcAyzoXOSzu8ojUpQALs4_vssRkUcGnBLH8lvJr9hiJg>
+    <xmx:RsMiayhUf0D3MDxPYqDbfDSf2TjB4eY-n8ZwJzAFXVNuG-1Ag68G1A>
+    <xmx:R8MiawMwpPB8RCLsML7poK_dQhXTsfac9-cFLndhbZ03pnKZoexG9D19>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 11:58:45 -0500 (EST)
+Date: Wed, 16 Dec 2026 17:58:43 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: martin.nvme.dev@gmail.com
+Cc: John Fastabend <john.fastabend@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>, Chuck Lever <cel@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Donald Hunter <donald.hunter@gmail.com>,
+	=?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph =?utf-8?Q?B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Alistair Francis <alistair.francis@wdc.com>, netdev@vger.kernel.org,
+	kernel-tls-handshake@lists.linux.dev,
+	linux-nvme@lists.infradead.org, drbd-dev@lists.linbit.com,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Martin Belanger <martin.belanger@dell.com>
+Subject: Re: [PATCH RFC net-next 0/4] tls, handshake: TLS 1.3 KeyUpdate for
+ kernel TLS consumers
+Message-ID: <ayLDQy1TI9W8IYS3@krikkit>
+References: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -101,105 +140,101 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9UZzo7LvUeim
- tXuC4G60GBPL3H9KDpuGzS9BHf0Kk+02n5EiumdFwLJJLF/FINOvZL0O6GUguFXi8pGU4y6BIzD
- 7/hV5O2sdTY3pMPuurXxaGQPF6GXB4o=
-X-Proofpoint-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22c322 cx=c_pps
- a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=u84Wb7T5AAAA:8 a=cQVfS0yGuP-iQ5OmpQAA:9 a=QEXdDO2ut3YA:10
- a=L62OA_sAz82ppCqywfiC:22
-X-Proofpoint-ORIG-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX3X17dZAZRkiO
- rj2xpYscP+3MhSU1t+YAOCS4I3pLjUYWrGnoFDYOR90/VzY1RakL42oO8rBVRDcy3hjzjsqkJwY
- NQCormGjx64FyDcH7Zvc9K3oTgGLYxz+D+OMw/i3qE0CNyTivZuvbG3CU/iiDi10PRby2AyLCWd
- XS8Cic/9ss03FYrfsUxngjgG9qVWfDpyOMlLZ97MxMvm4zwUXdPXsoEOymwqhrw+IOHs+mLPfAX
- OHWctfYMG+HfFf2eVivFzgjmfXRABVR8w0y3CH7MhjtWcRcbCI4VAVkjggbFCMeruF7Y665Pqfn
- TYJUaNsOe07J09EpiCGawUQcMtoRC22p4WuM0qpz5wGfIWUaGB2++HiC/CogKgXtGd7L6nbn11M
- sOyVyRDab7u1/Hb23p8uk8tkymWkBU3FiiAH4Xt1EgHgmQENsj1sCUtEUtRKHLNFDXQ/SoU1juF
- 5Fyg6EBD/jPdwNkfzKw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210-keyupdate-handshake-rfc-v1-0-42c927f5b26c@gmail.com>
 
-On Tue, 2026-12-15 at 23:20 +0200, Jarkko Sakkinen wrote:
-> On Tue, Dec 15, 2026 at 08:18:03PM +0000, Eric Biggers wrote:
-> > On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
-> > > init_encrypted() allocates "cbc(aes)" only to read its IV size and
-> > > block size, and fails the module init if the cipher cannot be
-> > > instantiated at that moment. That is the case where the modules
-> > > providing it are neither loaded nor loadable through request_module()=
-,
-> > > as in an initramfs or VM image whose module set was computed from
-> > > modules.dep: encrypted-keys has no symbol dependency on them.
-> > >=20
-> > >   (with CONFIG_CRYPTO_AES=3Dm on >=3D v7.3)
-> > >   (with CONFIG_CRYPTO_CBC=3Dm on < v7.3)
-> > >=20
-> > >   # echo /bin/false > /proc/sys/kernel/modprobe
-> > >   # modprobe encrypted-keys
-> > >=20
-> > >   trusted_key: encrypted_key: failed to alloc_cipher (-2)
-> > >=20
-> > > With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
-> > > cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
-> > > pmem device is then unusable although no encrypted key is involved:
-> > >=20
-> > >   libnvdimm: Unknown symbol key_type_encrypted (err -2)
-> > >=20
-> > > This was found on a 6.18 VM whose initramfs lacked cbc.ko.
-> > >=20
-> > > Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
-> > > relies on that for its IV buffers and padding. Use the constant and
-> > > drop the allocation, so that the module can always be loaded. The
-> > > cipher is still allocated whenever a key is encrypted or decrypted. I=
-f
-> > > it is unavailable then, only that operation fails, with:
-> > >=20
-> > >   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
-> > >=20
-> > > Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=3Dm =
-and
-> > > with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
-> > > configurations named above, the commands fail without this patch. Wit=
-h
-> > > it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
-> > > with insmod in modules.dep order and no modprobe. Key blobs written b=
-y
-> > > an unpatched kernel load on a patched one and the other way round.
-> > >=20
-> > > Not tested on real hardware or on other architectures.
-> > >=20
-> > > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
-> >=20
-> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
->=20
-> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+(I'll ignore RFCv2 for since I finally had time today to dig into this
+and I was writing this here, sorry. Anyway, I don't think at this time
+it makes sense to address sashiko's findings.)
 
-With this patch, encrypted-keys can load even when "cbc(aes)" isn't availab=
-le at
-init time, and cipher allocation happens later when encrypting or decryptin=
-g a
-key. However, if a system loads encrypted-keys and then enables
-kernel.modules_disabled=3D1 before those crypto modules are loaded (and the=
-y
-aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potentially=
- breaking
-existing setups when an encrypted key is actually used?
+2026-12-10, 14:11:27 -0500, Martin Belanger via B4 Relay wrote:
+> kTLS does not handle TLS 1.3 KeyUpdate.
 
-thanks,
+kind of a nit but it bothers me: kTLS handles just the right amount of
+KeyUpdate for its current model. It doesn't do in-kernel rekey
+triggered by the KeyUpdate.
 
-Mimi
+> - net/handshake keeps the secrets, parses and builds KeyUpdate
+>   messages, and derives the next keys with HKDF-Expand-Label.
+> - kTLS provides record-layer hooks (struct tls_handshake_ops).
+>   net/handshake registers them on the consumer's socket with
+>   tls_set_handshake_ops(). kTLS then hands received handshake records
+>   to the handler, sends the handler's KeyUpdate before the next data
+>   record, and installs the next key. Without a registered handler,
 
->=20
+This new approach is still entirely ktls-driven. The only bits that
+got moved to net/handshake are the UAPI, HKDF, and some (pretty
+trivial) parsing/assembling of the 5-byte record.
+
+>   kTLS works as today: the new code costs one test per new TX record
+>   and one per received handshake record.
+> 
+> Why some code stays in net/tls
+> ==============================
+> 
+> The KeyUpdate must go out between two records, before the next data
+> record, and the key must change right after it. That needs tx_lock,
+> the socket lock and static kTLS functions (tls_sw_sendmsg_locked(),
+> tls_encrypt_async_wait()). net/handshake is built in,
+
+But... why?
+
+> and TLS can be a module.
+
+Even if net/handshake really can't be a module, there are known ways
+to handle this kind of situation.
+
+I guess that's the only reason you need to keep that much stuff in
+net/tls? The ping-pong between net/handshake and net/tls in this
+version is kind of worse than the previous proposal... it's almost as
+invasive for net/tls, and it's more convoluted with the indirect calls
+and interaction between 2 components.
+
+I'd really like to see something where ktls only calls the rx_record
+op from tls_check_pending_rekey() (which would either abort, ignore,
+or fully handle the RX rekey), and the tx_record op from
+sendmsg_locked if the threshold has been reached (and that would also
+fully handle the rekey, send a KeyUpdate and install the new key
+together).
+
+
+> Device offload
+> ==============
+> 
+> Patch 1 moves the key install out of do_tls_setsockopt_conf(). A key
+> from an in-kernel KeyUpdate then takes the same path as a key update
+> set with TLS_TX or TLS_RX. When TLS 1.3 device offload with rekey [3]
+> lands, it covers both.
+
+Since you hook into tls_sw_sendmsg via _locked, tls_device_sendmsg
+will also need to get that type of modification.
+
+[...]
+> So kTLS keeps the code that sends the record and installs the
+> key, and asks the handler only what to send and which key to use. kTLS
+> checks the record limit inline, without a call per record.
+
+Uh? There's one tls_tx_maybe_update_key() per iteration of
+tls_sw_sendmsg_locked()'s loop.
+
+[...]
+> 2. Only the first message of a received handshake record is checked.
+>    A KeyUpdate that follows another handshake message in the same
+>    record is not detected. The next record from the peer then fails
+>    to decrypt, kTLS sets a socket error (EBADMSG), and the consumer
+>    ends the connection. NVMe/TCP then reconnects with a new
+>    handshake, as it does today for any KeyUpdate. With this series,
+>    kTLS sends a KeyUpdate in a record of its own. The only other
+>    message a peer normally sends after the handshake is a
+>    NewSessionTicket, right after the handshake, long before a
+>    KeyUpdate is due. Mainline kTLS has the same limit in
+>    tls_check_pending_rekey(). Walking the message headers to the last
+>    message would remove it. I left this out of the RFC.
+
+Yeah, I think that's ok. This seems like the kind of "bugfix" we're
+being flooded with, and that has basically 0 real-life impact but "omg
+LLM found this problem fix ASAP".
+
+-- 
+Sabrina
