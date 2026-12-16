@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454893;
-	b=C1xtEHaXcml9RADp4urW5lOiCBu6EtJb9HI2DwfCxoHwo1UV3Nlq2vrwtLls+JTBPTOx
-	 wIT7WUoMc0DSWhRdE6ZjLS2yWQuF1Fp4gohrBzxpiVE5AjpRC7XYcfCLd3AX4fR6UHmQ3
-	 agT5btvL5zENc4Pzq1POmRQjrXjbDvAJMDzy11NTQJBOJ3kC56y0kEhLP991KiL1iq1X2
-	 wR5vWEQdRdqlqKCsjguZi/6YVxDPeDNVY8jwgpmbshAix5h8qmeRuM2qDs7/HMOK+0C5R
-	 Id0inYXDsz4ebQtUyAbNp0vvskRfeWcq/wTxbSKUGFzU//GqhX8yYHijiZApRykansw==
+	t=1797454889;
+	b=zrH2Thd1UfZed7ioPsjtuHLbXIULPwyh85FqhBzArv9Rnc39e1r+1Nc7oyavDmb4Ojc2
+	 7nmKPDUSVcBhk2yPqGAnYwNOBI8bSH+k3mGXXBXHIa5H0XkB2Dy0o9zoFD80LW5VyRFpa
+	 GDc5aDgYn67szZI6x/6PRbaTgJv2ImZklFAOEcYoZC/9yjh+awP34GSwMkkB4BTeprWj3
+	 ucPKAhzS1073vxF4Rd5aZJTJ62u4tc8jTzH2W9DPGYwTUU4rAv/hiqXIe9T80AG6Y2rRy
+	 4gMJWZkWLAK8Thm4Pg9ri9kLILAYwg1urfLNMllqTojMsN+8NDzrtR3ewtCDoJzHiHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454889;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1sBwo+xiBY15o+uzUy/K7Klb5ZT84ui4+nVo0IfHFFM=;
-	b=bp2DmzxXp+1SYu9Si472DxcpJm2QZOYJHpXZYQGByUQ2gK7ftr+TW/YjDr0C9urH7UD+
-	 uLYy8noiy3Ex/ipvRDmG5fzpXLJJCpKs8byD45bz0i/zNrWkrezNIlMXsIjm3BY8dMzUh
-	 YK52tAYVjxDYacmZ5M862ZQQY/x9MD6NpysFUNJFoPgnYhYgfRai+TFOOkAsysRfqOTJH
-	 N+V+4ifsj8IaaeebgdctKg5hgdN+qzW5Z3+LqaJzmiEepADwvgMbhN4rdG6e2xEKtKqXz
-	 eMAYlarQCspt3lNZW7EDPen7hc9biFlieUN7egrm+nXcXbQbk9pnvKLdssoNDBl3ETg==
+	bh=Xn5wz7ky13gC4yeqLDjL4Lg/o1V0cgI8XSOht2Drnfc=;
+	b=KDt2m/R9ar+ZqnXj27Jhf0aeva1BWmV35LvAAuPNQFu/xcgsbgGPOpL5zrV2DxSWPCUi
+	 LkRBhGw13yiuJjCM80je6B9yRMrJYLUHTr8OcOXpISqkoE/43qpQX+GTmDkdpoS0DhFZM
+	 4cdnH7Dtk0VCbo1/Rhb10qv3SGNcdvx9Soh7XsBqbCMNiuj8CHxwtNewmHQo9DYPeq71H
+	 vBpODIGQnvSoRlvvhFRI9qNM1TotBN+3YyNQjVBqDcC3GZHl5hFegt2G/t2QwU0lFMmLe
+	 Tqts812sH9jGMBB/MaqUnfuxJFjSYvNYiCX0FIQPyYQjwa5kcWuaYJGsHEs0pPan6AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsZTAE+A;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8cFjFEy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E20E760A3824;
-	Wed, 16 Dec 2026 21:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6F9B4606A689;
+	Wed, 16 Dec 2026 21:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsZTAE+A
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0BF871F01806;
-	Wed, 16 Dec 2026 21:01:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8cFjFEy
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C41B1F0156D;
+	Wed, 16 Dec 2026 21:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454892;
-	bh=1sBwo+xiBY15o+uzUy/K7Klb5ZT84ui4+nVo0IfHFFM=;
+	s=k20260515; t=1797454888;
+	bh=Xn5wz7ky13gC4yeqLDjL4Lg/o1V0cgI8XSOht2Drnfc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CsZTAE+Ac+laXvcNdRakjUT0T45kR2yNvQJsbkB5nX+qcr8hGfFF7Byw6/fKkyqRm
-	 /SMgwWsAK6FylEyQh79D2CK98ZMOIUFerLYeboJuDkgm3w7vpSTE8bCwUS6QdE72Tj
-	 Bf22D6u4Vuc9f24q+P62+vMQ3VzWkd8OdtPyhbS8QZYg5CXK0+RlHzhclFNofBJ/1R
-	 WuT1yxYHv9yVCFHgW8INIjfXRLzk0H/1+zN4vQYwAFhMvOFJPhRbwpnweivwUylMp1
-	 WBKhXLzn4sHKPw411aPcNTlqeSwN+1eZEjLUto8GAPfXhI7FELuwO7AJy0RItq5aU1
-	 tWdrwrKM2Ft4A==
+	b=L8cFjFEym1t/Deo0cRfV3scl59EtD7zQBC6vIvG4L1LuhfkJSbQJ++nJJnD9kHOqC
+	 w5/JrzXUrFLYyEAWEQT87WbpYI3+N+3a8P9BYlnuwMJciPCF35/zDKk38mKnL1sghS
+	 4QunA9ljBF6CHTutXkARGARdrroZfneAT//ExhpYrGxw5HF2Mos/q91P7/pKzMRiu4
+	 7LXe1HDqfmX0Y+W4Sj2/puaurS61uZ9yLdX9OiXj85OtK1m95aHbBb5pclXZg8kYHG
+	 0Lmq+cGopLclZ2mzfRGGBc9ww82Fuv87n7VHBXygW76QG6opGGmkhUjJrcZ/yN87Wj
+	 O2893xXVJD3Mg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,11 +72,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH v3 03/37] KEYS: trusted: Always use TPM2_ST_SESSIONS for TPM2_Unseal
-Date: Wed, 16 Dec 2026 23:00:37 +0200
-Message-ID: <20261216210111.2704474-4-jarkko@kernel.org>
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: [PATCH v3 02/37] tpm: Validate the primary before returning its handle
+Date: Wed, 16 Dec 2026 23:00:36 +0200
+Message-ID: <20261216210111.2704474-3-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216210111.2704474-1-jarkko@kernel.org>
 References: <20261216210111.2704474-1-jarkko@kernel.org>
@@ -91,47 +90,244 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-TPM2_Unseal always needs an authorization session. Set TPM2_ST_SESSIONS
-unconditionally and drop the unreachable TPM2_ST_NO_SESSIONS branch.
+tpm2_parse_create_primary() publishes the handle and point coordinates
+before it has checked the complete reply. A later error can leave the
+transient primary loaded.
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
+Check the parameter and coordinate lengths, compute the name from the
+public area and compare it with the returned name. Publish the result
+only on success and flush the handle on failure.
+
+Fixes: d2add27cf2b8 ("tpm: Add NULL primary creation")
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- security/keys/trusted-keys/trusted_tpm2.c | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 113 +++++++++++++++++--------------
+ 1 file changed, 61 insertions(+), 52 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 621f8ffba17e..df56901cb13d 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -500,10 +500,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 			   u32 blob_handle)
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 9608e545602c..0ac7386e7d42 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -1110,17 +1110,20 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
  {
- 	struct trusted_key_tpm *private = options->private;
--	struct tpm_header *head;
- 	struct tpm_buf *buf __free(kfree) = NULL;
- 	u16 data_len;
--	int offset;
- 	u8 *data;
- 	int rc;
+ 	struct tpm_header *head = (struct tpm_header *)buf->data;
+ 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
+-	u16 len = TPM_HEADER_SIZE;
+ 	u32 total_len = be32_to_cpu(head->length);
++	u8 resp_name[TPM2_NULL_NAME_SIZE];
+ 	u32 val, param_len, keyhandle;
++	const u8 *ec_x, *ec_y;
++	u16 len;
  
-@@ -543,15 +541,9 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 		tpm2_buf_append_auth(buf, private->policyhandle,
- 				     NULL /* nonce */, 0, 0,
- 				     private->blobauth, private->blobauth_len);
--		if (tpm2_chip_auth(chip)) {
-+		if (tpm2_chip_auth(chip))
- 			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
- 						    NULL, 0);
--		} else  {
--			offset = buf->handles * 4 + TPM_HEADER_SIZE;
--			head = (struct tpm_header *)buf->data;
--			if (tpm_buf_length(buf) == offset)
--				head->tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
--		}
++	if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 4)
++		return -EIO;
+ 	keyhandle = tpm_buf_read_u32(buf, &offset_r);
+-	if (handle)
+-		*handle = keyhandle;
+-	else
+-		tpm2_flush_context(chip, keyhandle);
+-
++	if (total_len < TPM_HEADER_SIZE + 8 || total_len > tpm_buf_length(buf))
++		goto err_inval;
+ 	param_len = tpm_buf_read_u32(buf, &offset_r);
++	if (param_len > total_len - TPM_HEADER_SIZE - 8)
++		goto err_inval;
+ 	/*
+ 	 * param_len doesn't include the header, but all the other
+ 	 * lengths and offsets do, so add it to parm len to make
+@@ -1128,140 +1131,146 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	 */
+ 	param_len += TPM_HEADER_SIZE;
+ 
+-	if (param_len + 8 > total_len)
+-		return -EINVAL;
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_t = offset_r;
+-	if (offset_r + len > tpm_buf_length(buf))
+-		return -EINVAL;
+-	if (name) {
+-		/*
+-		 * now we have the public area, compute the name of
+-		 * the object
+-		 */
+-		put_unaligned_be16(TPM_ALG_SHA256, name);
+-		sha256(&buf->data[offset_r], len, name + 2);
+-	}
++	offset_r += len;
++	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
++		goto err_inval;
++
++	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
++	sha256(&buf->data[offset_t], len, resp_name + 2);
+ 
+ 	/* validate the public key */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 
+ 	/* key type (must be what we asked for) */
+ 	if (val != TPM_ALG_ECC)
+-		return -EINVAL;
++		goto err_inval;
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 
+ 	/* name algorithm */
+ 	if (val != TPM_ALG_SHA256)
+-		return -EINVAL;
++		goto err_inval;
+ 	val = tpm_buf_read_u32(buf, &offset_t);
+ 
+ 	/* object properties */
+ 	if (val != TPM2_OA_NULL_KEY)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* auth policy (empty) */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != 0)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric key parameters */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_AES)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric key length */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != AES_KEY_BITS)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* symmetric encryption scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_CFB)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* signing scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_NULL)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* ECC Curve */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM2_ECC_NIST_P256)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* KDF Scheme */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+ 	if (val != TPM_ALG_NULL)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* extract public key (x and y points) */
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+-	if (val != EC_PT_SZ)
+-		return -EINVAL;
+-	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
++	if (val != EC_PT_SZ || offset_t + val > offset_r)
++		goto err_inval;
++	ec_x = &buf->data[offset_t];
+ 	offset_t += val;
+ 	val = tpm_buf_read_u16(buf, &offset_t);
+-	if (val != EC_PT_SZ)
+-		return -EINVAL;
+-	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
++	if (val != EC_PT_SZ || offset_t + val > offset_r)
++		goto err_inval;
++	ec_y = &buf->data[offset_t];
+ 	offset_t += val;
+ 
+-	/* original length of the whole TPM2B */
+-	offset_r += len;
+-
+ 	/* should have exactly consumed the TPM2B public structure */
+ 	if (offset_t != offset_r)
+-		return -EINVAL;
+-	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* creation data (skip) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* creation digest (must be sha256) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* TPMT_TK_CREATION follows */
+ 	/* tag, must be TPM_ST_CREATION (0x8021) */
+ 	val = tpm_buf_read_u16(buf, &offset_r);
+ 	if (val != TPM2_ST_CREATION || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* hierarchy */
+ 	val = tpm_buf_read_u32(buf, &offset_r);
+ 	if (val != hierarchy || offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/* the ticket digest HMAC (might not be sha256) */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+ 	offset_r += len;
+ 	if (offset_r > param_len)
+-		return -EINVAL;
++		goto err_inval;
+ 
+ 	/*
+ 	 * finally we have the name, which is a sha256 digest plus a 2
+ 	 * byte algorithm type
+ 	 */
+ 	len = tpm_buf_read_u16(buf, &offset_r);
+-	if (offset_r + len != param_len + 8)
+-		return -EINVAL;
+-	if (len != SHA256_DIGEST_SIZE + 2)
+-		return -EINVAL;
++	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
++		goto err_inval;
+ 
+-	if (memcmp(chip->null_key_name, &buf->data[offset_r],
+-		   SHA256_DIGEST_SIZE + 2) != 0) {
++	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
++		dev_err(&chip->dev, "primary key name comparison failed\n");
++		goto err_inval;
++	}
++
++	if (name == chip->null_key_name) {
++		memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
++		memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
++	} else if (memcmp(chip->null_key_name, resp_name, sizeof(resp_name)) != 0) {
+ 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
+-		return -EINVAL;
++		goto err_inval;
  	}
  
- 	rc = tpm_buf_fill_hmac_session(chip, buf);
++	if (name)
++		memcpy(name, resp_name, sizeof(resp_name));
++
++	if (handle)
++		*handle = keyhandle;
++	else
++		tpm2_flush_context(chip, keyhandle);
++
+ 	return 0;
++
++err_inval:
++	tpm2_flush_context(chip, keyhandle);
++	return -EINVAL;
+ }
+ 
+ /**
 -- 
 2.47.3
 
