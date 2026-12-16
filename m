@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415533;
-	b=5HMVIdLyd3N6VK0pxbY0XXjrRsD2T4j64so1zevTIJipgjsHpe37g+2WHZFvDcPr+bDf
-	 51fc6RMwOjM83cbQiFqmPMQt0IWD+A47NVdBYOu8UayPOuk5R31HGTQHwK6+aG7cCO32E
-	 3xY7daL5rMjhDbmrChdCvznPjwRfhvmcrHxrjysO2FVt8K/eTg/4FYBlH35uJfkHmLPD4
-	 5CPVfVlqcP6Pt9nvot3S9Bn2TkLzfXcyBwqP4x20WKeexKiFChBG7zb5+7eoTJ5WyxdqP
-	 5EAqspAfZJt0EkVWBlPam/huqeWQQj6ZDvJQsXPvFyqv4arkYDOMsn4HJhFZw1sCIeQ==
+	t=1797415584;
+	b=1nGCZQvyoqKSQCRZBKQKH94+Q3S04DNYqToorfsIBleMDeqeH0afyYgwVY5hjJISI+SP
+	 8D/iXNidJqxsO0y26iRBC+Ao8OG2kYgt2B8f0/O8KCOz+wUpxtFUWWp8pEdVDBdbbUQ2e
+	 uH7DGr8tHU/LOpqPZEUGisFOw48DWvGQCWlYhyzWCzua9auqK/WBwaQfA9KKhT+fHB5Dc
+	 hMG0PkC2sIiaMYNWOncX9UpBQYJvhVqbnxYDq+w0PB8TpRrfUucCoTb15DzCT3mhaUiV7
+	 f+yqAysBjJ2AOCQTYmYPIHPSUzjEdycbLyVtqLvTsKJZqmhD3vg4wPsRzqat6bZFx4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415584;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
-	b=Da8q5niv/2coCz67HY7xQK+VOpilqPvPhvZOkNqnZkCK80k/lV31+iYmpsJ10NlgFPi7
-	 dIXAclZr3i9lCuYXDcmAzmFsozUOGGK2ZOennQIX3WzwNmr6LEhSXgfTf7OOahXAVsG8o
-	 8nN5jk3zmsRUEgNKS+Z/d2LuSiQvbsbCm7mwIxfG+LHcrQeYqyzK0/s0sVci1xZSahK59
-	 5D2ErXCGTULC8S0YEK4PGV4C/qTZQ9Zw9c981eYYU7zvjeX61GXWMZe7+2CCMTmKxcfNm
-	 OwzELYhbOCG8it2mtawFJHBefksNOmzM17jeBGQVyFXJkjUe0chUGStGoJM2bIquQ/A==
+	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
+	b=nff4cgSjg6MwiGI6aM8QK3MJUzLyNrzJULAWyz69lfOS/9+6tHqX356/q36RrwIO+IQx
+	 bU0N4DBcZzHBsi2V4kh6APPy5CWX4ug4J9LOXrd8gRwie8pZrhsdmhYdoxInd4Skozf45
+	 PZXHMMrx4u9hYAVgQP6R8igu8U7VSzStOxBeY9brcQz74dYxrrFNDFQ718Hb3XQa9Lch0
+	 UEeB1BLcF5t7gVKox3FC3Y9S5k+bdvtgWmY3zHJISwYYAiW9R442YujWou4djboS6W1Qd
+	 XhI18KFcoDH5H5JJJs53Z9GlBeMKwtR5kBiOq2K/Z23DcSvN+j4WasH7YFfU1AHkcfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54294606A321;
-	Wed, 16 Dec 2026 10:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF67606A31F;
+	Wed, 16 Dec 2026 10:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FAE1F00936;
-	Wed, 16 Dec 2026 10:05:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BbznmNcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446131F01566;
+	Wed, 16 Dec 2026 10:06:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415533;
-	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
+	s=k20260515; t=1797415584;
+	bh=DBETMPIy7TUimd5VzH9MUukjduLMofDqS0bZTiaZAp8=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=U7+YCVgN0XvXAixY4+wrHLpBVw5fbhbgHoULr4q5hh8N0DUJh3p37+kSYJ2uQeVzw
-	 7wDCbA1FmPCNtxUhTCab1Ab4f8sAIDEa+lY9MqlTmmIVwQmmfwMyWnf5vS6Cxx5tPb
-	 jop1atzdxOIn85YeY+I3PcoI0nH5Jm2xjCsOnVUIxB5bMTHKVznBXyzh+z5T/iz1gP
-	 Yz4Ie3kDZYWvBO15+MXZKKphNiNBC5wlwBEBjhwc261ph+mvlSNMlntmusdb9dgowF
-	 pobvflCUIjBJ04ydkwGmEX/yWfNxqoMdULp9SVc63pHXYBtKON9sbDkZccWcNV5GUE
-	 iMBFAHjQ29PtA==
+	b=BbznmNczLseBgybZ2+XrkaxOhcA985/qtWcXdSMjptrFYIJ4U1BL6/0kCca6qjmb7
+	 pcO3pp3MXEz1ll1YEJaJgzAzwowcUw23k7IzcI+WeOKE8GnBVLUEv+42ds4zYFSJr9
+	 cMk6lvt8U1+FGEOWEU6bjfsSWxiugHd+a8P+r20qod3t73p2AflV07kxl9EDOylDnu
+	 jMlSDSRz7IstcHi4jJs4VySTCoJaqFcVMDUThWWIivQ5eYRN7YNHw7SegzXBWsc5fQ
+	 +wUAHq+koJFiHvOwmoQ6IxrnScS1m3Ek9Lpy9gE9UN+AXgxb60djo6lgH8xhN4kg0a
+	 bm3XA27wpX/vA==
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -51,7 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 01/22] soc: qcom: socinfo: Add SoC ID for SM7550
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -81,23 +82,22 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
  iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
  linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
  dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
-Date: Wed, 16 Dec 2026 11:05:29 +0100
-Message-Id: <179741552966.18224.1257184164713787364.b4-reply@b4>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+Date: Wed, 16 Dec 2026 11:06:20 +0100
+Message-Id: <179741558089.18224.8584241042442924455.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
-> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
-> 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  drivers/soc/qcom/socinfo.c       | 1 +
->  include/linux/soc/qcom/socinfo.h | 1 +
->  2 files changed, 2 insertions(+)
+> Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Here "Nord CE 4" but compatible "benz". Please explain the naming
+reasons here.
+
+With this addressed:
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
