@@ -1,102 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797462093;
-	b=bKVmETMPw+J7siakFFrhTDYBEn8IOExetegVbf+SMStf9FizuwgGzSVCTliBhb1/B4tn
-	 /Rwrw8RGOuKXBRLMQOOlD2gphDDcJdY7QBwTSes9U0Yafdw3xFyeGvvgPVX8RbXdaZyqJ
-	 K9bf9Bsg979Dc/STSZ2jIPpOqFSwMGBYtKmaPOW5X+hNAVRqvoIrto3BdWZI64rokgdWd
-	 19/RojxrkPFhiZ06ubohcc5yyxC1+Y9VPqmBxKmPFcwih1R7IcCZOqsGWN8OiDVYHuPwM
-	 r1BQAZ+No2mKOfzE3tK/5Po/+V3K1PGMe0rJ5WLHDIeN7Fq5FkF6wNC7VitlVDnwuSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
-	b=g4+spFC+YVe1E8rCHc8BahRvyuEog1YckuaG9SruQvBZli8Uv1tbbRUf0XNRDJ9Sky7Y
-	 +yHGZgJvjyjUJYG0bo5UsdDrEmpAFWaiKDrSNQYlKUWrBVdMQBfwG1hkSgP0vzubf2lU5
-	 L0OEjZI3kvEkxc3gSDr/VM1ND2j7tHvhiVMQ1ZavuCkMFV0QkXIzqleCrH8kfG8cZ5bHs
-	 k5mH66AX9Dz/LEJtmHgo8fIvp7AiCJbjuG1MEC+aI8xFgoCEBEb/XmRL/wogib6MEEOj1
-	 1MK8oHylXsF3lZdQKlqNY9zsR80kVXct0+neLykdL9Q6X/lBhsoZf4dFI4jzVQ4BkWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azpvAr7i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797462257;
+	b=M20NmCSGOcqhuUFmDhmW3Ft8K2D5p/YfBASYOe7lp8ucO8BLWnsn3OkoQ6rXzkfbWey8
+	 +g1DGuMU+4X5AbLODcqwMy/lTKv2beJzHMNxX6yFpnntRwU8du0MvliW3LLW7LD/b/CKl
+	 yc06IlhK2uaZghum6PSv5+onoBxeqMkG5r01UDq3hIeiG23QqwW1GWmeWLuidegHku8sL
+	 lFD7cRu1wkQdQ7mAtaKF5OtnedQWNZZgnYw+B2zvM9icB18PhQ1pHVxv1BzpibGJh7NUp
+	 z1MA/6pgJekXUkEwR2XxpzWyEIjNGMbqV/0slY1U8wmX18MKs3blPVA/pik1xhaA1aQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462257;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s9ni2ZZ80TcxPrRtMeF4u4tG3aNkFPZKxuVqP2vXG98=;
+	b=SXqqYwQ90PzKszP3OGykoEW/p8Qy47ukV7OpT8t5kuyCnubJfHdaBE6Nj9bNvUC33e4w
+	 v7AmvgGp4EKQhdOYHSUwxrdV5KX5Ub5txK7bBztBHppjJlo1JaX/0/Y2A3FMAWeC+mucS
+	 9sU+g1/euw958lzdIZLEZpS4OPaULniRXUUfBRg9SYEVXoYvPTpETzsxM82qA8XU6cHe7
+	 jIZ+iJhBNXh26GzR9L4Ithm2eSnve75yIqzLw0DhhQxM6CcGG/RLTHtfWsaT8HMDTQe6o
+	 x0MDpLF1hLuNDNBv2/VzXAhzmFAN3eoewsprJ1XTNjBTMVPEq8GOJtbzINfU0F6il4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9tuTavz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B298606A320
-	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 23:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B298606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2065D606A31D;
+	Wed, 16 Dec 2026 23:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azpvAr7i
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f04cf66b67so24112e0c.3
-        for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 15:01:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797462092; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hkmRUmB1B8k398/hsz1sfy8oKLEz87GgYjs8SoUzNWTVm+byzDXlae47QQadpRl9h3
-         jVR/x4M5gXG3ka8maRcgDVH6QJaUR5oLXBmWa0tNB7/tjHq4VXICZDsm6NrcshWk9XOt
-         btp1Gyz0xmJrpmtZgvblD3q+Eam+hGch/7AhRwsjadLotlIyKstIlHNQ/6sCIp+F9j42
-         5fYgWRX/XcTYJqnYsUcQX8G0HQdmb2la9+fEZQNgGxO9hx2vhc7huFeOWd1yEFZh7eDd
-         r4FhaQi7oLTU1Kkkay9QYJVCwYBXicwNzRbZF4+QvndgDXSsskF1+jL6wTQLCN+w7CjM
-         LSWQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
-        fh=kaJGaZzTvoIejPY4sUypvJcA0XrEx5ddzGgMB5NZF6Y=;
-        b=TQoWyI8+zsUxsTn+R1LNsf8MhT93gQ5nVT25hmAGtsEkrOAN0Wsv9xGNVfSJS+PHcm
-         Pbift4wgI9j13I0355OBrSy7lfNDp1s/tJQYk7x8Afro2ifglASKPzC3yHr2N/w1A3z0
-         K+s781SCLMkK6FmMoFqwLvwP4RCNU/uivrUSPDzEyHBYzHfjncwgmDo9weK8YPJepXzp
-         QM/EgbBlnYaM0QaEklC9LukCBihLHNjzewOqECMCzdxaXMS7AHD99xFsYgZCcNBAkwzn
-         3UGC4obql6iHq4cPlucAwjvL7/PbqpbI2rC31Fk5YQO0DhQlJ6ZjUhzc2apVUlV8MRvZ
-         6tTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797462092; x=1798066892; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
-        b=azpvAr7iTngAa0E0+OtXW8dO7Bvoq7m2d//38+gXYyCjQMAgVC1Isj+AfuBa+x1bDe
-         JyUJe5tC1t6wdxecsZ+4inechEVPeidxAxmXZKJKEIra70heGaZgBr9bOWnvZZaPGMPz
-         jRkJa6I8BJQ4H97+c/0atkk4xUjUqVGc5kkOe+y7MltlsI8iL1Oa/diaSK07NGwP/7X9
-         v258j227wzgV0psxwzzxVWJ2WHLX2dS5PKfUXHrI0tdv0KG28o83MLvga3Y5Wx36JKlC
-         nwelh8IRnincumhPy34DTuOsL3BPILRd7pg1v5rHGaRZ8wyHHP6SEp1xTxK1m64HaBgj
-         dssw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797462092; x=1798066892;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
-        b=AKvAr2dR5/q0jxxaejYVD1dqa9h2s6iB1vpauu/LlO3HZLXDmHWUebuiTs6RaV3RZe
-         s4xSX/GUdny1QVQliNs5Hke1wfJjZnEMIVM2WkhGnVlY+llk3M7G80I67fcPJhVNr7Zk
-         zon5aYMmfgo0gZZKkJJFTl92ZpAw6Jh5f0AJmYVlKWFIBc4pOnEF4GpA2FSPLLZBuDzi
-         URHGxzxhXA7XmqM2yWBH50tZmxN/gsYTbrAy7zvdnbu90K/VzVK5h7jbeN88x8ul11C7
-         5lA0j+2XD+UggDd8jWr/B7Ag+HiYNbOSPEzL+YOBHFnpL39ncV20WgvP366PsmFZ4aY0
-         fEXA==
-X-Forwarded-Encrypted: i=1; AL+hErH56gBb/p+gmWp5Gm30o/KE7ygRSCKy6l5mox9IltCxSXhoh8v9zxAP0VsV6B6VmSeFoyU1M7wEJ65GoIE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENJf99WPvitCqZDUIhKHgKuVGdpy7qdBLl/WAWilB01mrd4kOH
-	BUq8xFgR0BcaQoKq9vWNW5Ml0MP/hTfVxHD070fEZLeHpfc2GTowZwsQGSCNTRtfg0L2Wf46KDl
-	3ByDMEuqx+MX+/KzyFdU0uc6FFkv5dk0=
-X-Gm-Gg: AZFdTZfGhIPJVDUfSvtqfEWLWDeQgSvzHd6oju0mp91YwMR6qYbbM+TfM/lQVPG00Mk
-	A57OO3AS61bWr7i1gf/U36t/9IhOFHvlpzRHTOxxivUc0W2m6bzf3N397x8AZhP7JxYm0F3gjQP
-	vRZh2BtFvqX/70iwpL6VB3enWFk3Kwf18Izep0n8+pxBtyNsxrb9w3F9Uv6DExHfck4uOW2KQVC
-	YmwxYiq0bxiIkJnG6yFpcsZLFc9M/Z1U3Jcsrje92EuFXclLEjXMl6g4E/mx57eeeSDwiBsXLsO
-	h1BUSmhrIZv/ICjgw11WLA7PBpaQoX8O4xvzwKRJqvu1tged81S31PYTFkZXD1iBvHHfNuRXzdH
-	GRPeEvMU9AnaXMP7UCKOBakQSPJacNe7JoqSpnSS/kjqaIhEPReNcnURu8UZzahtwOtgD5ByNpz
-	mTXGz8VhrEGjPy/rXW3vcpQ41CdpWvB73QEsU8EpgAVG5biLcE/lWt1buVGRV7t55Li2TXcU4Ka
-	yL0PYnAwXBQ1mKRNpmmuQg=
-X-Received: by 2002:a05:6122:d25:b0:5f0:3c86:b775 with SMTP id
- 71dfb90a1353d-5f1adcebf64mr1776487e0c.19.1797462091886; Wed, 16 Dec 2026
- 15:01:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9tuTavz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730BA1F01566;
+	Wed, 16 Dec 2026 23:04:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797462256;
+	bh=s9ni2ZZ80TcxPrRtMeF4u4tG3aNkFPZKxuVqP2vXG98=;
+	h=From:To:Cc:Subject:Date;
+	b=c9tuTavza2+WorVFHnvHnYjSs6WVwmrN5JBS7lscXsT5loig64MV7LfgTcGsA3tk+
+	 pO6BoO01/nHLaiKq6CnYAg0kJSDZk31XllKJMbqFmwcZ43utMoOM8D0X/q0ppchHgB
+	 T2tLUh2Rm7QaUgmupF4G9KNbp8Ig557LxR3FSIJVv5x2m9wc50RDbfgRaKCZvoKL6R
+	 1Jto7pAB6CuqJZSfTVQcm7ZLnWNKZALoMC1AHyT214Fg9gdDishUb+4rV8+LdpiruJ
+	 xglp0KtdWATA0/DAtrYKiA3gLiw8AeHwd8/qxkoVGMZI6xeYB0//LzRikP3oVqI2EK
+	 Tv8IfmRQvKRNA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: af_alg - Register af_alg_restrict at boot even if af_alg is modular
+Date: Wed, 16 Dec 2026 15:04:01 -0800
+Message-ID: <20261216230401.82707-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -106,75 +57,201 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
- <ayEVwgQM3XPN3Sjg@wunner.de> <CABz-JeGvsrr6Xc8jopGY7Y9SZMxOLCyEGV8_4em0fY=_BHt6DA@mail.gmail.com>
- <ayJeVmuwQG-tTAuy@wunner.de>
-In-Reply-To: <ayJeVmuwQG-tTAuy@wunner.de>
-From: =?UTF-8?Q?=C3=98rjan_K=2E_Albriktsen?= <orjan.albriktsen@gmail.com>
-Date: Thu, 17 Dec 2026 00:01:20 +0100
-X-Gm-Features: Aa3M54oCmeK1VbLy8XrfU5G7ehPKfsiqtkvEfTLUjdteZHFO73mMwBWkNry40yE
-Message-ID: <CABz-JeHj5eQYEpBxy7C=dc1MePBZyTbCz+DVSE_L0nGHTPQyvQ@mail.gmail.com>
-Subject: Re: [BUG] X.509: Subject Key Identifier parsing assumes short-form
- DER length
-To: Lukas Wunner <lukas@wunner.de>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	dhowells@redhat.com, ignat@linux.win
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Lukas,
+Currently, the /proc/sys/crypto/af_alg_restrict sysctl is registered by
+the af_alg module.
 
-I am happy to confirm that the corrected patch resolves the issue in
-the QEMU/KVM test environment, using the keyctl method you suggested.
+When CONFIG_CRYPTO_USER_API=m, this means that the sysctl doesn't exist
+until af_alg.ko is loaded.  In this case, if the system administrator
+chooses to completely disable AF_ALG by setting
+'crypto.af_alg_restrict = 2' in /etc/sysctl.d/, it has no effect if
+af_alg.ko isn't loaded yet.  Userspace programs using AF_ALG later (e.g.
+to exploit a security vulnerability) then cause af_alg.ko to be loaded
+with the default crypto.af_alg_restrict = 1.
 
-Both kernels were built from the same verified Fedora 7.3.8 source
-package, using the same base kernel configuration.
+That can be worked around by blacklisting af_alg.ko instead, which of
+course works only when it's actually a module, not built-in.  Needing
+two different solutions depending on the value of the tristate isn't
+ideal and is an unnecessary source of error.
 
-Unpatched kernel:
+Instead, move the af_alg_restrict variable and its sysctl registration
+into a new built-in file crypto/af_alg_sysctl.c, compiled whenever
+CONFIG_CRYPTO_USER_API is y or m and CONFIG_SYSCTL=y.
 
-7.3.8-feil006-baseline
-add_key: Bad message
-Exit status: 1
+Fixes: 2f204fe718f5 ("crypto: af_alg - Add af_alg_restrict sysctl, defaulting to 1")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ crypto/Makefile         |  3 +++
+ crypto/af_alg.c         | 28 +++-------------------------
+ crypto/af_alg_sysctl.c  | 34 ++++++++++++++++++++++++++++++++++
+ include/crypto/if_alg.h | 15 +++++++++++++++
+ 4 files changed, 55 insertions(+), 25 deletions(-)
+ create mode 100644 crypto/af_alg_sysctl.c
 
-Patched kernel, including your confirmed pointer arithmetic correction:
+diff --git a/crypto/Makefile b/crypto/Makefile
+index 968d862c65ae5..5db935ea2e9df 100644
+--- a/crypto/Makefile
++++ b/crypto/Makefile
+@@ -160,6 +160,9 @@ jitterentropy_rng-y := jitterentropy.o jitterentropy-kcapi.o
+ obj-$(CONFIG_CRYPTO_JITTERENTROPY_TESTINTERFACE) += jitterentropy-testing.o
+ obj-$(CONFIG_CRYPTO_BENCHMARK) += tcrypt.o
+ obj-$(CONFIG_CRYPTO_USER_API) += af_alg.o
++ifdef CONFIG_CRYPTO_USER_API
++obj-$(CONFIG_SYSCTL) += af_alg_sysctl.o
++endif
+ obj-$(CONFIG_CRYPTO_USER_API_HASH) += algif_hash.o
+ obj-$(CONFIG_CRYPTO_USER_API_SKCIPHER) += algif_skcipher.o
+ obj-$(CONFIG_CRYPTO_USER_API_RNG) += algif_rng.o
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index 097e20abc9871..2f3fdc70df35a 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -23,28 +23,11 @@
+ #include <linux/sched/signal.h>
+ #include <linux/security.h>
+ #include <linux/string.h>
+-#include <linux/sysctl.h>
+ #include <linux/user_namespace.h>
+ #include <keys/user-type.h>
+ #include <keys/trusted-type.h>
+ #include <keys/encrypted-type.h>
+ 
+-static int af_alg_restrict = 1;
+-
+-static const struct ctl_table af_alg_table[] = {
+-	{
+-		.procname       = "af_alg_restrict",
+-		.data           = &af_alg_restrict,
+-		.maxlen         = sizeof(int),
+-		.mode           = 0644,
+-		.proc_handler   = proc_dointvec_minmax,
+-		.extra1		= SYSCTL_ZERO,
+-		.extra2		= SYSCTL_TWO,
+-	},
+-};
+-
+-static struct ctl_table_header *af_alg_header;
+-
+ struct alg_type_list {
+ 	const struct af_alg_type *type;
+ 	struct list_head list;
+@@ -138,7 +121,7 @@ static bool af_alg_capable(void)
+ int af_alg_check_restriction(const char *name,
+ 			     const struct af_alg_allowlist_entry allowlist[])
+ {
+-	int level = READ_ONCE(af_alg_restrict);
++	int level = af_alg_get_restrict();
+ 
+ 	if (level == 0)
+ 		return 0;
+@@ -562,7 +545,7 @@ static int alg_create(struct net *net, struct socket *sock, int protocol,
+ 	struct sock *sk;
+ 	int err;
+ 
+-	if (READ_ONCE(af_alg_restrict) == 2)
++	if (af_alg_get_restrict() == 2)
+ 		return -EAFNOSUPPORT;
+ 
+ 	if (sock->type != SOCK_SEQPACKET)
+@@ -1284,11 +1267,9 @@ static int __init af_alg_init(void)
+ {
+ 	int err;
+ 
+-	af_alg_header = register_sysctl("crypto", af_alg_table);
+-
+ 	err = proto_register(&alg_proto, 0);
+ 	if (err)
+-		goto out_unregister_sysctl;
++		return err;
+ 
+ 	err = sock_register(&alg_family);
+ 	if (err)
+@@ -1298,8 +1279,6 @@ static int __init af_alg_init(void)
+ 
+ out_unregister_proto:
+ 	proto_unregister(&alg_proto);
+-out_unregister_sysctl:
+-	unregister_sysctl_table(af_alg_header);
+ 	return err;
+ }
+ 
+@@ -1307,7 +1286,6 @@ static void __exit af_alg_exit(void)
+ {
+ 	sock_unregister(PF_ALG);
+ 	proto_unregister(&alg_proto);
+-	unregister_sysctl_table(af_alg_header);
+ }
+ 
+ module_init(af_alg_init);
+diff --git a/crypto/af_alg_sysctl.c b/crypto/af_alg_sysctl.c
+new file mode 100644
+index 0000000000000..8289958af9e1a
+--- /dev/null
++++ b/crypto/af_alg_sysctl.c
+@@ -0,0 +1,34 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Sysctl for AF_ALG restriction level.  This is built-in rather than part of
++ * af_alg.ko so that it can be set before af_alg.ko is loaded.
++ *
++ * Copyright 2026 Google LLC
++ */
++
++#include <crypto/if_alg.h>
++#include <linux/export.h>
++#include <linux/init.h>
++#include <linux/sysctl.h>
++
++int af_alg_restrict = AF_ALG_RESTRICT_DEFAULT;
++EXPORT_SYMBOL_FOR_MODULES(af_alg_restrict, "af_alg");
++
++static const struct ctl_table af_alg_table[] = {
++	{
++		.procname	= "af_alg_restrict",
++		.data		= &af_alg_restrict,
++		.maxlen		= sizeof(int),
++		.mode		= 0644,
++		.proc_handler	= proc_dointvec_minmax,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= SYSCTL_TWO,
++	},
++};
++
++static int __init af_alg_sysctl_init(void)
++{
++	register_sysctl_init("crypto", af_alg_table);
++	return 0;
++}
++subsys_initcall(af_alg_sysctl_init);
+diff --git a/include/crypto/if_alg.h b/include/crypto/if_alg.h
+index ac2e3365f2e2d..3b8ca574006b7 100644
+--- a/include/crypto/if_alg.h
++++ b/include/crypto/if_alg.h
+@@ -283,5 +283,20 @@ int af_alg_get_rsgl(struct sock *sk, struct msghdr *msg, int flags,
+ 	(CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY | \
+ 	 CRYPTO_ALG_KERN_DRIVER_ONLY)
+ 
++#define AF_ALG_RESTRICT_DEFAULT 1
++
++#ifdef CONFIG_SYSCTL
++extern int af_alg_restrict;
++
++static inline int af_alg_get_restrict(void)
++{
++	return READ_ONCE(af_alg_restrict);
++}
++#else
++static inline int af_alg_get_restrict(void)
++{
++	return AF_ALG_RESTRICT_DEFAULT;
++}
++#endif
+ 
+ #endif	/* _CRYPTO_IF_ALG_H */
 
-7.3.8-feil006-patched
-464829890
-Exit status: 0
+base-commit: 33ef9b450225bf0e6d6578849a4491476db4c232
+-- 
+2.56.1
 
-The same original Lenovo Certificate_N9 DER file was used in both
-tests, with SHA-256:
-
-e5aad800ace45a7278b2497e0eeb354aeff190c27a579bac365a87d6094c29bc
-
-Both kernels booted successfully. No changes were made to the
-production kernel, Secure Boot, kernel lockdown or UEFI configuration.
-
-The corrected patch has therefore been successfully tested against the
-original certificate. Physical UEFI boot testing remains outstanding.
-
-Tested-by: =C3=98rjan K. Albriktsen orjan.albriktsen@gmail.com
-
-Thank you very much for your help and for preparing the fix!
-
-Kind regards,
-=C3=98rjan
-
-ons. 16. des. 2026 kl. 10:48 skrev Lukas Wunner <lukas@wunner.de>:
->
-> On Wed, Dec 16, 2026 at 10:31:37AM +0100, =C3=98rjan K. Albriktsen wrote:
-> > Before testing, I noticed the following line in asn1_decode_length():
-> >
-> >     memcpy(&longform + sizeof(longform) - *llen, data + 2, *llen);
-> >
-> > Since longform is a u32, would the pointer arithmetic here operate in
-> > units of sizeof(u32) rather than bytes?
->
-> You're absolutely right, this should rather be:
->
->         memcpy((u8 *)&longform + sizeof(longform) - *llen, data + 2, *lle=
-n);
->
-> Thanks,
->
-> Lukas
