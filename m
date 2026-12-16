@@ -1,76 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461775;
-	b=yUuagZhbPwXyltBWHNvyinuEserHsdvrzOQ3t6kfbqrQHh6P5e4CCusung3Rl6bsjUF+
-	 KUbH5226Is549oTvraEGGnMvGqrYINOv/ytq6umIwpJeCwoVSd06XvYjt862RatsXiQQf
-	 yslOUT+8/abAsEYgShjLc378p39cF50yDL/VBJmriwHokvqEiGyIPgqug0YGEETctUcih
-	 lHohgYrFd0Q+kapJJ+S1c0MFhlf7jPFHRBVrS1OoUHKYHJUU6MRu6KrB1ygp4QF4ezPGD
-	 c89vpj3CMsEKZsr3yHX2h+3hKkS5uO47h6opvdTTX9okWWlP3cXk1fcwSJqt5+JDJ+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461775;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q6Kr98cfW8N5g/pCeg5BZ4flcWv4cFeIphVe88jr/Mw=;
-	b=0QZ3utKlqJOux8SRt+AvhKLp4vvRxZzZ5yFhH0x2irk7DSI6JLWQ5g4PiIUql3cAc49U
-	 FhquujKCOU/WItdKczfWKYBNIXDbvb4NaSjo1oq3TLVXvWf9vex+RX4Ytl3ksghpXJ3R4
-	 Edr7Xvi3oV9dqG8bP2WpXJ/kuFc8+a3TNTCYBTM/syobM3s4UVbUalWMtEQqBNcMLTRxj
-	 XMa8w2xUMt/pzeRryu0wPt7MWItTNxgz2aljKWPDttMKA9WmSo29zAjgFxE3U1JRyOmSr
-	 mlqnU2DpV0aiRsW+Rg8TyrQuNq4sQlhGDvj3WP0QBvqaXNkoN5FeOL56l4HIr5FDTOg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVO26THr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797462093;
+	b=bKVmETMPw+J7siakFFrhTDYBEn8IOExetegVbf+SMStf9FizuwgGzSVCTliBhb1/B4tn
+	 /Rwrw8RGOuKXBRLMQOOlD2gphDDcJdY7QBwTSes9U0Yafdw3xFyeGvvgPVX8RbXdaZyqJ
+	 K9bf9Bsg979Dc/STSZ2jIPpOqFSwMGBYtKmaPOW5X+hNAVRqvoIrto3BdWZI64rokgdWd
+	 19/RojxrkPFhiZ06ubohcc5yyxC1+Y9VPqmBxKmPFcwih1R7IcCZOqsGWN8OiDVYHuPwM
+	 r1BQAZ+No2mKOfzE3tK/5Po/+V3K1PGMe0rJ5WLHDIeN7Fq5FkF6wNC7VitlVDnwuSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
+	b=g4+spFC+YVe1E8rCHc8BahRvyuEog1YckuaG9SruQvBZli8Uv1tbbRUf0XNRDJ9Sky7Y
+	 +yHGZgJvjyjUJYG0bo5UsdDrEmpAFWaiKDrSNQYlKUWrBVdMQBfwG1hkSgP0vzubf2lU5
+	 L0OEjZI3kvEkxc3gSDr/VM1ND2j7tHvhiVMQ1ZavuCkMFV0QkXIzqleCrH8kfG8cZ5bHs
+	 k5mH66AX9Dz/LEJtmHgo8fIvp7AiCJbjuG1MEC+aI8xFgoCEBEb/XmRL/wogib6MEEOj1
+	 1MK8oHylXsF3lZdQKlqNY9zsR80kVXct0+neLykdL9Q6X/lBhsoZf4dFI4jzVQ4BkWQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azpvAr7i;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
+Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0912A606A331;
-	Wed, 16 Dec 2026 22:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B298606A320
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 23:01:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B298606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVO26THr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2A7DB1F01566;
-	Wed, 16 Dec 2026 22:56:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797461774;
-	bh=q6Kr98cfW8N5g/pCeg5BZ4flcWv4cFeIphVe88jr/Mw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YVO26THr4Vbs9Cglvr8zy+/Tzqe59n8+RTzzCfKYiJ1YmdrRhVu/wKhoCj3jPOcnY
-	 SR11dCQU+RsQ98kevQICqCZ5exdx96jH5eFG6FmLNkHOK4mdh8fiLfH9pf5xa/eI/p
-	 TfogVgcoWnROI/+Y458DXGeBVo0nx4pEAusaHcay8glWH+b/+tymhVLNonpPkqys8Z
-	 4O6vl0eLLUg7EdHLXOEzgqaKk68ON+XCUBXQSy+HRGNjqSrFD0/FaTHZ16pN9nqEqU
-	 RlSqQjmdqd51rXnhJpBNJYCLxLB2kVby9MMe4biv6q9TR3Vov3BASfUh58/16dgZr6
-	 neMoj/AGjUsVw==
-Date: Thu, 17 Dec 2026 00:56:10 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v3 33/37] KEYS: trusted: Support signed TPMKey policies
- with PolicyAuthorize
-Message-ID: <ayMXCpwgzuy2Cv_E@kernel.org>
-References: <20261216210111.2704474-1-jarkko@kernel.org>
- <20261216210111.2704474-34-jarkko@kernel.org>
- <sashiko-outbox-274075@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=azpvAr7i
+Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f04cf66b67so24112e0c.3
+        for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 15:01:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797462092; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hkmRUmB1B8k398/hsz1sfy8oKLEz87GgYjs8SoUzNWTVm+byzDXlae47QQadpRl9h3
+         jVR/x4M5gXG3ka8maRcgDVH6QJaUR5oLXBmWa0tNB7/tjHq4VXICZDsm6NrcshWk9XOt
+         btp1Gyz0xmJrpmtZgvblD3q+Eam+hGch/7AhRwsjadLotlIyKstIlHNQ/6sCIp+F9j42
+         5fYgWRX/XcTYJqnYsUcQX8G0HQdmb2la9+fEZQNgGxO9hx2vhc7huFeOWd1yEFZh7eDd
+         r4FhaQi7oLTU1Kkkay9QYJVCwYBXicwNzRbZF4+QvndgDXSsskF1+jL6wTQLCN+w7CjM
+         LSWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
+        fh=kaJGaZzTvoIejPY4sUypvJcA0XrEx5ddzGgMB5NZF6Y=;
+        b=TQoWyI8+zsUxsTn+R1LNsf8MhT93gQ5nVT25hmAGtsEkrOAN0Wsv9xGNVfSJS+PHcm
+         Pbift4wgI9j13I0355OBrSy7lfNDp1s/tJQYk7x8Afro2ifglASKPzC3yHr2N/w1A3z0
+         K+s781SCLMkK6FmMoFqwLvwP4RCNU/uivrUSPDzEyHBYzHfjncwgmDo9weK8YPJepXzp
+         QM/EgbBlnYaM0QaEklC9LukCBihLHNjzewOqECMCzdxaXMS7AHD99xFsYgZCcNBAkwzn
+         3UGC4obql6iHq4cPlucAwjvL7/PbqpbI2rC31Fk5YQO0DhQlJ6ZjUhzc2apVUlV8MRvZ
+         6tTQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797462092; x=1798066892; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
+        b=azpvAr7iTngAa0E0+OtXW8dO7Bvoq7m2d//38+gXYyCjQMAgVC1Isj+AfuBa+x1bDe
+         JyUJe5tC1t6wdxecsZ+4inechEVPeidxAxmXZKJKEIra70heGaZgBr9bOWnvZZaPGMPz
+         jRkJa6I8BJQ4H97+c/0atkk4xUjUqVGc5kkOe+y7MltlsI8iL1Oa/diaSK07NGwP/7X9
+         v258j227wzgV0psxwzzxVWJ2WHLX2dS5PKfUXHrI0tdv0KG28o83MLvga3Y5Wx36JKlC
+         nwelh8IRnincumhPy34DTuOsL3BPILRd7pg1v5rHGaRZ8wyHHP6SEp1xTxK1m64HaBgj
+         dssw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797462092; x=1798066892;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xNo/JCZzPC3jfsnEQDuowk8JNgYvh/0G7Un10B83X/s=;
+        b=AKvAr2dR5/q0jxxaejYVD1dqa9h2s6iB1vpauu/LlO3HZLXDmHWUebuiTs6RaV3RZe
+         s4xSX/GUdny1QVQliNs5Hke1wfJjZnEMIVM2WkhGnVlY+llk3M7G80I67fcPJhVNr7Zk
+         zon5aYMmfgo0gZZKkJJFTl92ZpAw6Jh5f0AJmYVlKWFIBc4pOnEF4GpA2FSPLLZBuDzi
+         URHGxzxhXA7XmqM2yWBH50tZmxN/gsYTbrAy7zvdnbu90K/VzVK5h7jbeN88x8ul11C7
+         5lA0j+2XD+UggDd8jWr/B7Ag+HiYNbOSPEzL+YOBHFnpL39ncV20WgvP366PsmFZ4aY0
+         fEXA==
+X-Forwarded-Encrypted: i=1; AL+hErH56gBb/p+gmWp5Gm30o/KE7ygRSCKy6l5mox9IltCxSXhoh8v9zxAP0VsV6B6VmSeFoyU1M7wEJ65GoIE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENJf99WPvitCqZDUIhKHgKuVGdpy7qdBLl/WAWilB01mrd4kOH
+	BUq8xFgR0BcaQoKq9vWNW5Ml0MP/hTfVxHD070fEZLeHpfc2GTowZwsQGSCNTRtfg0L2Wf46KDl
+	3ByDMEuqx+MX+/KzyFdU0uc6FFkv5dk0=
+X-Gm-Gg: AZFdTZfGhIPJVDUfSvtqfEWLWDeQgSvzHd6oju0mp91YwMR6qYbbM+TfM/lQVPG00Mk
+	A57OO3AS61bWr7i1gf/U36t/9IhOFHvlpzRHTOxxivUc0W2m6bzf3N397x8AZhP7JxYm0F3gjQP
+	vRZh2BtFvqX/70iwpL6VB3enWFk3Kwf18Izep0n8+pxBtyNsxrb9w3F9Uv6DExHfck4uOW2KQVC
+	YmwxYiq0bxiIkJnG6yFpcsZLFc9M/Z1U3Jcsrje92EuFXclLEjXMl6g4E/mx57eeeSDwiBsXLsO
+	h1BUSmhrIZv/ICjgw11WLA7PBpaQoX8O4xvzwKRJqvu1tged81S31PYTFkZXD1iBvHHfNuRXzdH
+	GRPeEvMU9AnaXMP7UCKOBakQSPJacNe7JoqSpnSS/kjqaIhEPReNcnURu8UZzahtwOtgD5ByNpz
+	mTXGz8VhrEGjPy/rXW3vcpQ41CdpWvB73QEsU8EpgAVG5biLcE/lWt1buVGRV7t55Li2TXcU4Ka
+	yL0PYnAwXBQ1mKRNpmmuQg=
+X-Received: by 2002:a05:6122:d25:b0:5f0:3c86:b775 with SMTP id
+ 71dfb90a1353d-5f1adcebf64mr1776487e0c.19.1797462091886; Wed, 16 Dec 2026
+ 15:01:31 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -80,35 +106,75 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-274075@kernel.org>
+References: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
+ <ayEVwgQM3XPN3Sjg@wunner.de> <CABz-JeGvsrr6Xc8jopGY7Y9SZMxOLCyEGV8_4em0fY=_BHt6DA@mail.gmail.com>
+ <ayJeVmuwQG-tTAuy@wunner.de>
+In-Reply-To: <ayJeVmuwQG-tTAuy@wunner.de>
+From: =?UTF-8?Q?=C3=98rjan_K=2E_Albriktsen?= <orjan.albriktsen@gmail.com>
+Date: Thu, 17 Dec 2026 00:01:20 +0100
+X-Gm-Features: Aa3M54oCmeK1VbLy8XrfU5G7ehPKfsiqtkvEfTLUjdteZHFO73mMwBWkNry40yE
+Message-ID: <CABz-JeHj5eQYEpBxy7C=dc1MePBZyTbCz+DVSE_L0nGHTPQyvQ@mail.gmail.com>
+Subject: Re: [BUG] X.509: Subject Key Identifier parsing assumes short-form
+ DER length
+To: Lukas Wunner <lukas@wunner.de>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
+	dhowells@redhat.com, ignat@linux.win
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 09:59:14PM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] keys: tpm2_policy_try_paths() selects non-unseal
->   PolicyCommandCode branch
-> - [Medium] keys: PolicyAuthorize uses signer->alg instead of
->   policy->hash_alg for aHash
+Hi Lukas,
 
---- a/security/keys/trusted-keys/trusted_tpm2_policy.c
-+++ b/security/keys/trusted-keys/trusted_tpm2_policy.c
-@@ -538,6 +538,12 @@ static int tpm2_policy_try_paths(struct tpm_chip *chip,
-                for (i = policy->end[n]; i < end; i++) {
-                        const struct tpm2_policy_cmd *cmd = &policy->cmds[i];
+I am happy to confirm that the corrected patch resolves the issue in
+the QEMU/KVM test environment, using the keyctl method you suggested.
 
-+                       /* The TPM enforces PolicyCommandCode only at Unseal. */
-+                       if (cmd->code == TPM2_CC_POLICY_COMMAND_CODE &&
-+                           get_unaligned_be32(cmd->params) != TPM2_CC_UNSEAL) {
-+                               rc = -EPERM;
-+                               break;
-+                       }
-                        rc = tpm2_policy_assert(chip, policy, handle, cmd);
-                        if (tpm2_policy_mismatch(cmd->code, rc))
-                                break;
+Both kernels were built from the same verified Fedora 7.3.8 source
+package, using the same base kernel configuration.
 
-Also, kselftest reported issues have been fixed but I'll spare you
-from diff as it is much less important.
+Unpatched kernel:
 
-Br, Jarkko
+7.3.8-feil006-baseline
+add_key: Bad message
+Exit status: 1
+
+Patched kernel, including your confirmed pointer arithmetic correction:
+
+7.3.8-feil006-patched
+464829890
+Exit status: 0
+
+The same original Lenovo Certificate_N9 DER file was used in both
+tests, with SHA-256:
+
+e5aad800ace45a7278b2497e0eeb354aeff190c27a579bac365a87d6094c29bc
+
+Both kernels booted successfully. No changes were made to the
+production kernel, Secure Boot, kernel lockdown or UEFI configuration.
+
+The corrected patch has therefore been successfully tested against the
+original certificate. Physical UEFI boot testing remains outstanding.
+
+Tested-by: =C3=98rjan K. Albriktsen orjan.albriktsen@gmail.com
+
+Thank you very much for your help and for preparing the fix!
+
+Kind regards,
+=C3=98rjan
+
+ons. 16. des. 2026 kl. 10:48 skrev Lukas Wunner <lukas@wunner.de>:
+>
+> On Wed, Dec 16, 2026 at 10:31:37AM +0100, =C3=98rjan K. Albriktsen wrote:
+> > Before testing, I noticed the following line in asn1_decode_length():
+> >
+> >     memcpy(&longform + sizeof(longform) - *llen, data + 2, *llen);
+> >
+> > Since longform is a u32, would the pointer arithmetic here operate in
+> > units of sizeof(u32) rather than bytes?
+>
+> You're absolutely right, this should rather be:
+>
+>         memcpy((u8 *)&longform + sizeof(longform) - *llen, data + 2, *lle=
+n);
+>
+> Thanks,
+>
+> Lukas
