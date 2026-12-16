@@ -1,55 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414497;
-	b=SIsBNRH3IDm0khw27WoUWE+oKtwyV2VekUEg9Ac8nZHkhiZEL3WDeoVVwQveM7H+T46c
-	 g7Un+YGPDTXfMHSyxWc4VkErRpSFwsLVJPKPreEtB4wpKDIzQgZ9ik0CWzvGUZ7AzSbUY
-	 nVSIr6iN5WbY/xpwo3F5EM1BY2rPIXzfM5ST3azJFGZLXO8w+UaY+qUfPw4/RJSycV0I0
-	 fOGzYdseqEWvg++nwqicnpZtcS3teYFVAewJgs7ZkXY3x/KkCijz1SLLBkhUTxC5jjNIq
-	 cQLZKcgNpQE4WL9SO6+DrCqR6KC5d5eqBF7H3RP+PMOYrAldBWlJlq493dizH/N0rQw==
+	t=1797415533;
+	b=5HMVIdLyd3N6VK0pxbY0XXjrRsD2T4j64so1zevTIJipgjsHpe37g+2WHZFvDcPr+bDf
+	 51fc6RMwOjM83cbQiFqmPMQt0IWD+A47NVdBYOu8UayPOuk5R31HGTQHwK6+aG7cCO32E
+	 3xY7daL5rMjhDbmrChdCvznPjwRfhvmcrHxrjysO2FVt8K/eTg/4FYBlH35uJfkHmLPD4
+	 5CPVfVlqcP6Pt9nvot3S9Bn2TkLzfXcyBwqP4x20WKeexKiFChBG7zb5+7eoTJ5WyxdqP
+	 5EAqspAfZJt0EkVWBlPam/huqeWQQj6ZDvJQsXPvFyqv4arkYDOMsn4HJhFZw1sCIeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414497;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=R7TTYcumXLkFvSbPBZvnVs0CbDQacjtqmlyc9BXIs1E=;
-	b=Ivp/qcwmbryxCj7dAfqBRYLohcljSxoIrEUbNcxNyB2zsfjiUCI7BTd9+nceOBF40I6p
-	 zfxLHT7dSI7JvhlkE/w1ybHe8d4HZ5L292G5fymGrSq6NBXtqvBDxAZIqbslR+gWEanAW
-	 wtEXH6u6DV6BZuw25u483zxHJW+HSt3HoS6MBZ2tRyYgsLg1Ar7kLrtIPZpsa/z73/K0B
-	 1hgx4Ue252UB0oRinqAM/wIRsm0cr9VX0exe/AgCWbyD7pzrlHUptEaOreICt5APAeKQg
-	 7UE8m1J5+FMLaqVrjgy/IITrdZqCebFMhFzLxSYgMsyEJXzbuYlWYvlcxgOAhHrDxYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415533;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
+	b=Da8q5niv/2coCz67HY7xQK+VOpilqPvPhvZOkNqnZkCK80k/lV31+iYmpsJ10NlgFPi7
+	 dIXAclZr3i9lCuYXDcmAzmFsozUOGGK2ZOennQIX3WzwNmr6LEhSXgfTf7OOahXAVsG8o
+	 8nN5jk3zmsRUEgNKS+Z/d2LuSiQvbsbCm7mwIxfG+LHcrQeYqyzK0/s0sVci1xZSahK59
+	 5D2ErXCGTULC8S0YEK4PGV4C/qTZQ9Zw9c981eYYU7zvjeX61GXWMZe7+2CCMTmKxcfNm
+	 OwzELYhbOCG8it2mtawFJHBefksNOmzM17jeBGQVyFXJkjUe0chUGStGoJM2bIquQ/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.78.233
-Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED5A7606A31F;
-	Wed, 16 Dec 2026 09:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED5A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout2.hostsharing.net (Postfix) with ESMTPS id ED4F510DDC;
-	Wed, 16 Dec 2026 10:48:06 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id D43CB603E03F; Wed, 16 Dec 2026 10:48:06 +0100 (CET)
-Date: Wed, 16 Dec 2026 10:48:06 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: =?iso-8859-1?Q?=D8rjan_K=2E?= Albriktsen <orjan.albriktsen@gmail.com>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	dhowells@redhat.com, ignat@linux.win
-Subject: Re: [BUG] X.509: Subject Key Identifier parsing assumes short-form
- DER length
-Message-ID: <ayJeVmuwQG-tTAuy@wunner.de>
-References: <CABz-JeFfmjWqqdRMTc3wXFUYyqWh-A8VqzEAmrhYEc0Rc3ciPg@mail.gmail.com>
- <ayEVwgQM3XPN3Sjg@wunner.de>
- <CABz-JeGvsrr6Xc8jopGY7Y9SZMxOLCyEGV8_4em0fY=_BHt6DA@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54294606A321;
+	Wed, 16 Dec 2026 10:05:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U7+YCVgN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09FAE1F00936;
+	Wed, 16 Dec 2026 10:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797415533;
+	bh=416WjVNbRmkV7/Jr4Ib+7ckLi02cV8HBN7cu2ysC2Pw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=U7+YCVgN0XvXAixY4+wrHLpBVw5fbhbgHoULr4q5hh8N0DUJh3p37+kSYJ2uQeVzw
+	 7wDCbA1FmPCNtxUhTCab1Ab4f8sAIDEa+lY9MqlTmmIVwQmmfwMyWnf5vS6Cxx5tPb
+	 jop1atzdxOIn85YeY+I3PcoI0nH5Jm2xjCsOnVUIxB5bMTHKVznBXyzh+z5T/iz1gP
+	 Yz4Ie3kDZYWvBO15+MXZKKphNiNBC5wlwBEBjhwc261ph+mvlSNMlntmusdb9dgowF
+	 pobvflCUIjBJ04ydkwGmEX/yWfNxqoMdULp9SVc63pHXYBtKON9sbDkZccWcNV5GUE
+	 iMBFAHjQ29PtA==
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,23 +49,58 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CABz-JeGvsrr6Xc8jopGY7Y9SZMxOLCyEGV8_4em0fY=_BHt6DA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 01/22] soc: qcom: socinfo: Add SoC ID for SM7550
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Jassi Brar <jassisinghbrar@gmail.com>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+ Guru Das Srinagesh <linux@gurudas.dev>, 
+ Viresh Kumar <viresh.kumar@linaro.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+ Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, 
+ dmaengine@vger.kernel.org, linux-mmc@vger.kernel.org
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-1-05cf157bf454@inferno0230.in>
+Date: Wed, 16 Dec 2026 11:05:29 +0100
+Message-Id: <179741552966.18224.1257184164713787364.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 16, 2026 at 10:31:37AM +0100, Ørjan K. Albriktsen wrote:
-> Before testing, I noticed the following line in asn1_decode_length():
+On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
 > 
->     memcpy(&longform + sizeof(longform) - *llen, data + 2, *llen);
-> 
-> Since longform is a u32, would the pointer arithmetic here operate in
-> units of sizeof(u32) rather than bytes?
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  drivers/soc/qcom/socinfo.c       | 1 +
+>  include/linux/soc/qcom/socinfo.h | 1 +
+>  2 files changed, 2 insertions(+)
 
-You're absolutely right, this should rather be:
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-	memcpy((u8 *)&longform + sizeof(longform) - *llen, data + 2, *llen);
+Best regards,
+Krzysztof
 
-Thanks,
-
-Lukas
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
