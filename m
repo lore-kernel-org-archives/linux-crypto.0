@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429615;
-	b=T77RW8PmFXdPd1QAKvTo3GDC1v1iN7wHvr058AtDfnipGYja3JGxfVNpp6KkqPvrQDUw
-	 /obuA6KmEKmnjuAZGBag3tnNR3nQDWcqC6lRQ2uoMakvWGeES7R5hxoWsuK7QDhaFR5k2
-	 6y45UgJtgjuCAuEgN1BhyXKz7zBmPe+Mt0MCIXlFD6E93nQqhn//MEsCoxcbDDYc3Mjms
-	 hDdEtCZc+2WYja0XSvtyT64nd62ajcHJBCwewgJhk4yDOttm1lIDWZK0LaN2kQQ+pdR49
-	 BUtJPT3zUONpd/IrSYOr0Q3gq7NT8yE+B+oVcHljqzRIY0JQGUeKxKWQOhP1e7/BwLA==
+	t=1797439773;
+	b=VM0E8dFNY45FsST3RES4IQoMcRpo4ufaYUWX8S+ZhT3+fsI3idPPhb3PClaWEJylq7LP
+	 HqQjGIapqDvTMYhfsb0gVmw6jQXQ8ZcEFwQvXTOwPby63q3y56T8OkyBYqI5IvqheLbkS
+	 MCKjbdKGl7YQZ+7z35uHfa9ovH7Pu0x57E96JI92RHm6K/hMbqAvioEdAe+zBLszmNi8E
+	 hO2kgpL7Hi15NBgPnTJGpQBQuSX2O98eV+rF8tLz+Dk2lR0qol28pvHATgugu00a2XEEX
+	 W75dOzzDHFvzGYE+5c9NLOTnGTrk898nQ3PO++Qor3Kk3uN5nl9loWEVPDXh6zAYBhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429615;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=I1WV40t32LP/8bIoUsQNIKtjF4V+KvOo52F+Rqr5Rxk=;
-	b=wSLPJtonDUGcrvd+GrtUc+nlvQTzpQIe2oYeftXrFnV0IrVG4KSZ7+uyX2H5vbCL78hC
-	 zmB2nNTGyaJBy+sxkpVpF4vgpF+eun1aGpjT+OLBXexT4uAWvz9k5WkCpmjdjtY/Cfag3
-	 zbEjNQvxgxqFn7ilCOfNTiDwA8+aY8XIZxi/8HmF/FVG2W1UgiMC5EHniUGmQaL3oRQtQ
-	 X8ta4cILez/c4jd9JBTrulwEzjVhxg6loGw5fZe4B7HfjbzvNw6JLha5PaODLdjy0erre
-	 vGH5lyi5FmsnaG5eM27gCW27rTPOBDSawezu8MYo5DfGG7sNTpFU6v+hfdWZ0QvRs8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439773;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
+	b=KNjYNkIKZITKK8igYjQ4guQ6seoLjeLjcNUHEBMx0yf5nRmk7lV16TYsD9iGJ8y4xx6o
+	 r2ERWoLUA9kkELT2lPw+4Jq2AomDQkrXFD4H0OJ69PldsFTjKjAKGsckqyB6AIRhTb30C
+	 I1HzbLK70LHGAYx1Z98lB8DA4zglBQCb4CEI+7kpVN22MCrHzYSX3R/gtR7ha1O1lhMs4
+	 h2Jw4IEH/gvVOIdL3VpsbboBtjrOTexnxL4ODprKACOq3i8UFe7AgVaeAwEv3uCVye6Md
+	 5SnVE4pExH+XaXIlRub5PkvDK4nHSLlQ4yHO8Z28/Tg61eHkQjq4HYY6MVV8afirsUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MICZL5sN;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CD2606A31D
-	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 14:00:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95CD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCCE606A31D
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MICZL5sN
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so983968a91.1
-        for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 06:00:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429614; x=1798034414; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I1WV40t32LP/8bIoUsQNIKtjF4V+KvOo52F+Rqr5Rxk=;
-        b=MICZL5sNFcGxGblKZDN4Y55wepMDcKJMSCdBq8W1wR8mtgsOLD8Me1dyGkBRCnY8ZK
-         3xljWBkcx7Ick1wLF6pW8FIywjWBcZnYBK77Ks2TsqXb0B7CZbXUsfNDUlQUrcAJ0nvf
-         DKGVwXQfVWEAat8rZPxwRGiFGeqEwmvHRN4XivzHHaGY2ROVQdeKHF81r5V/pbQ58OAL
-         g0azcxqqsi9EbCoGEchr4kb/PHeoYg4BaVxBqx5HlVX8TsL16mMFr2pyyN60cmA1hGnJ
-         a62xkThmknOHNnRMRpdFtOiFtQ7IF5vHYtAOfFGUoXBvH44QACnkTrhtIpdxBH+Omv+f
-         6XQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429614; x=1798034414;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I1WV40t32LP/8bIoUsQNIKtjF4V+KvOo52F+Rqr5Rxk=;
-        b=0X+FFHw/RN1uQ4j1JJW9ZPQW2qRvhEIi0WlJzTpuE+JVrqLHbadOF0AlDJEmOba1W6
-         ppxu9yQZgunluc3geDB+xA8LjTsGQLAfqkc2tqxfJM+TUrLR/uVdExGuIJIAow/5p9Zg
-         X8Ru2CLTIBYK5QV45QcwJJQqk9FoTPDr2M+UFtdJwYD1bTKK1OtAj1+bW5XD50J/NNd7
-         GxhEpv8wgIP/XGmlF/HnIFix5yh2CBYWSHYbkC3MpWjnLWbFQsGJf7dZCSJTm8gl2Hme
-         STSJO2/gG4UDVi6YKvPbkCj3II8deVGU3Cx3iPZmY1V0PxtNVBHU7WCjoc1daeRK7zE8
-         l0fw==
-X-Forwarded-Encrypted: i=1; AL+hErEQ0twg0WEDiOpm1L8kIETWqRtIwn2y6w1t0BhKsTg1tLmrMn8CUoX4YrzlFMhzS/slCtPKQxJgchp8Jwo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQMVnbTHxw1blZZdwuHpj1gikdDTKWfvsstg0aAL8TfxCP37Ea
-	VNGNIqrZO5VNOSO0OAW15tYSr3ISammEehe3TRwySo6hRDhtWX2DnHQN
-X-Gm-Gg: AZFdTZfuMi9xr3sQI58s/Gp7llv0L/k1J2UgCoFLY9CCPoG+Xps9lstpUKhKtPQkC3S
-	Goi849kJyPmgQVnNTE1yjjFONuYNt+iA8Go1zLuC4Tbea1f5JUBbxmziWYvs7PrdkLxGdhiQauz
-	OUSUv8CrNVxF0rrXWdwjYBPIOCWCuhZSQT2+9jTR7jEw1bwhfqQXM98N/knrBzWj1SYBCJLDHn4
-	X065rd4jIGOMwyuBTWoH6xSxAFHEZ+2sP+UEuRTQoyRAm4NSpusmVO9mUoKUjLS/Ac+vwjZIpcR
-	nXLZVZyAUwFHc5cZ+W4u2EvMRo4htmchW7SikFrdCW8OPo7OCh/GKi5UXm3e9uUEbWevv8JAW/x
-	78ZvTWyRjkisCCsc9B25N0qDhTgqpflu16RI80A1Hf3jzPfPJtx1DcYt1RthbK8xbqXYjMqm8UD
-	8F7Z9UkDqWATut60HwcYlGRQKwHhR/w5R7Av02IaOIsMZ3ukuIYrP7evxy/lFE9TBCPXnCLH7XQ
-	7B10uT9VCKnflq7ksi4dIn1wEq9DYxhOkgDbAYlVw9vvm1y/mgmmpWMvznoZJfinsDlWS7rJKBj
-	/Hx6FS2Vg+maWs5h2w6vm6Ooe/X+gJUopaKlrRMAkNNBzUJThvJOBQ==
-X-Received: by 2002:a17:90b:2749:b0:3b7:e592:979a with SMTP id 98e67ed59e1d1-3b945e5732cmr2354411a91.8.1797429613742;
-        Wed, 16 Dec 2026 06:00:13 -0800 (PST)
-Received: from raiz ([103.219.206.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b951712b8esm3826861a91.1.2026.12.16.06.00.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:00:12 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:30:06 +0530
-From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
-To: Jianyue Wu <wujianyue000@gmail.com>
-Cc: terrelln@fb.com, dsterba@suse.de, herbert@gondor.apana.org.au,
-	davem@davemloft.net, linux-crypto@vger.kernel.org
-Subject: Re: [PATCH 2/2] crypto: zstd - Fail on incomplete compressed input
-Message-ID: <ayKZZmk_SDR3gIVJ@raiz>
-References: <20261215064546.17004-1-raizudeen.kerneldev@gmail.com>
- <20261215064546.17004-2-raizudeen.kerneldev@gmail.com>
- <20261216004354.11921-1-wujianyue000@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6070C1F01567
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439773;
+	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Un+f61T2Pl92k0evB/Tg1V4RtT1D4mDoWdIfUcJbZfxa2/q9RtPSj3HUjCN50rFvs
+	 xiU7ZEDVw7guAoCM0YW9mjA6Sri3Kc8irwejAC6vIZ1FDpkRF2k8vOKyl4YyREu2WC
+	 rMSLwU8/OATMqU1YKQl0nMJoJDEjV631/pfYmlvh6CfpWBLo4eXFrfLbpy3n+8g2eU
+	 QDGibTYbM+l2UkuO9HCZZ+WT+QPX1w1maaWeyamLNHym2Tq4b6yjLRcK+duXiKQG3w
+	 mpuAK/K2zS3qeGwq3MUP5wd2DCzTcj3pQ5nr07ilR/bwxPGY66gLnOvyEPtvuZGXrv
+	 vHT7k2KM/RRug==
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so3082375a12.3
+        for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 08:49:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEkDcuUUQNdbmQOXsRjY+oX/XI7LTE9X3F82Gnog61yJVZfKkMre+eT0j8kjzOOQHGY2CCypXX/JQZdwsM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE77OQlY8AdBBV2jayMyW+lG+giKHKpIxxEZjXgfgweK82Noyz3
+	hSe8SnKsLdHQf+shy1i5wu+f9X/tPSycepWfjOEsZaGxAUYcc/IDg/t681FKNj/5NlsUJ63On+z
+	Gn8vBRaHWexIZ/2qXvD5/DfRf3n2d5x8=
+X-Received: by 2002:a17:907:94c5:b0:c55:8652:d132 with SMTP id
+ a640c23a62f3a-c5675015584mr228416266b.28.1797439772315; Wed, 16 Dec 2026
+ 08:49:32 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -98,46 +59,97 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216004354.11921-1-wujianyue000@gmail.com>
+References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
+ <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
+ <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
+ <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com> <20261216025221.14837-1-lianux.mm@gmail.com>
+In-Reply-To: <20261216025221.14837-1-lianux.mm@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 08:49:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
+X-Gm-Features: Aa3M54obkeWE-qOLMX4umlt437pcJmhMFYjUwSMHM2EXUYp-r3HChL7C9vd5OK4
+Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
+To: Lian Wang <lianux.mm@gmail.com>
+Cc: Nhat Pham <nphamcs@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 08:43:54AM +0800, Jianyue Wu wrote:
-> Hi Mohamad,
-> 
-> A few notes on this patch and the surrounding streaming loop in
-> zstd_decompress():
-> 
-> 1. Unbalanced acomp_walk mappings on error exits in zstd_decompress():
->    Both error exits in the streaming loop skip releasing active walk
->    mappings (unlike the !ctx->dctx check right above them):
-> 
->    - On `if (!dcur)`, `acomp_walk_next_src()` has already mapped src,
->      so exiting directly to `out` leaks `acomp_walk_done_src(&walk, 0)`.
->    - On `if (ZSTD_isError(pending_bytes))`, both dst and src are mapped
->      and must be released in reverse map order (`acomp_walk_done_dst`
->      then `acomp_walk_done_src`) before `goto out`.
-> 
->    This violates kmap_local LIFO nesting on CONFIG_HIGHMEM.
-> 
-> 2. Spurious -ENOSPC on trailing frame bytes when dst is exact-sized:
->    If the last byte(s) of a valid frame (e.g. a trailing byte or frame
->    checksum) sit in a subsequent src scatterlist segment after dst is
->    already full (`dcur == 0`), checking `if (!dcur)` before calling
->    zstd_decompress_stream() returns -ENOSPC prematurely. Passing an
->    empty outbuf (dst = NULL, size = 0) when `dcur == 0` and returning
->    -ENOSPC only when zstd_decompress_stream() makes no input progress
->    avoids this, similar to commit 6d89f743e57c ("crypto: deflate - fix
->    spurious -ENOSPC").
-> 
-> Jianyue
+On Tue, Dec 15, 2026 at 6:52=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wro=
+te:
+>
+> Hi Yosry,
+>
+> On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
+> > It would be interesting to see how real data from production workloads
+> > is disturbed across classes.
+>
+> I suspect sandboxes running similar workloads often have anonymous
+> pages with similar data layouts. With zstd, those pages can compress
+> to similar sizes and put a lot of pressure on one class->lock.
+>
+> I'll work with our sandbox teams to test this on production workloads
+> and compare the distribution of objects with contention per class.
+>
+> > Do you mean collect the data statically, or dynamically shard classes
+> > at runtime?
+>
+> I initially thought picking one class to shard at pool creation would
+> be enough. That's what my prototype does today.
+>
+> What changed my mind was a test where four classes each held about a
+> quarter of the objects. The 1568-byte class accounted for 42% of the
+> sampled lock acquisition time during reclaim. During refaults, the
+> 816-byte class took the largest share at 50%.
+>
+> So yes, I'd like to explore adjusting the number of shards at runtime
+> based on sustained contention on each class.
 
-Hi Jianyue,
+That makes sense, it surely depends on the workload.
 
-Noted and I agree. I will fix the dst mapping cleanup in patch 1 in
-v2 and send a separate patch for the remaining error paths.
+>
+> > [...] However, sharding classes like that will often come
+> > with fragmentation so we need to take that into consideration.
+>
+> I did see extra fragmentation. For the 288-byte class I mentioned
+> earlier, four shards used 40 KiB more than the minimum needed to pack
+> the same objects into one unsharded class. That's just after the
+> initial fill.
+>
+> In a separate test with the 32-byte class, I started with 131,072
+> objects and repeatedly faulted half of them back in and swapped them
+> out again. On the 12th pass, with 65,536 objects still in zram, I got
+> these counts of 4 KiB pages (median of three runs).
+>
+>                              1 shard   4 shards   Difference
+> Before compaction                822        953     +524 KiB
+> After explicit compaction        512        514       +8 KiB
+>
+> The gap varied with the access pattern. Across all 12 passes, the
+> median at half occupancy was 1,024 pages in both cases. I haven't
+> measured the latency cost of compaction yet.
+>
+> > [...] I would honestly
+> > start by looking into the current locking schemes and if they can be
+> > changed or optimized to get similar results without sharding.
+>
+> That makes sense. I'll look at the critical sections in zs_store()
+> and zs_free() first and see how much we can gain without sharding.
+>
+> I'll share what I find as I go, including any early results from the
+> sandbox tests. I'd be happy to compare notes with you and Sergey
+> anytime.
 
-I will handle the exact sized destination case in a follow up patch.
+I have an RFC out that batches class->lock in zs_free(), maybe check
+it out, we are looking for extra data about how often a batch would
+have objects in the same class in production workloads:
+https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/
 
-Thanks,
-Mohamad Raizudeen.
+While looking into this I vaguely remember checking what operations we
+do under class->lock, and I think perhaps some things can be moved out
+of the lock, but I don't remember and I didn't look too closely.
