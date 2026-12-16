@@ -1,63 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449508;
-	b=n05rd1r8A7qoGsBFcLvPjMMMRbSGalmxACER1GhQluqdESyBbSaoxXos3P0D5dF+b1Pf
-	 9nqFzVlSPTXdrvHJA+BbGrleKX9OYdfI8ouZs2bXFeL7CYy4DCp+aDmTlz8Nq8XOaZH08
-	 uF97iwuuGciQ4/Mk3iS7NQfRO3q4tMViStK/ygF5LgvYFdRdY/Yb4HEugq3fIDxwq7KoM
-	 Jl17zVaPXbB7IWOeDuK4zZMv9DkCVrWDJZ4HuQ42lrOStBlYFdg6wF+zLTygXh3EMTNGe
-	 k8N04CjH6R/8fa/tqm9HW5UCvZ2do6kIlQ09P9MCpKMkayhTJZyJjYEvBci5Sz3eFnA==
+	t=1797450386;
+	b=O+xvLUQpkEH1+LnBDtUVkxyxwqI+ou1SeBWOlCiF4lNidFTI4PWvIWUnZ3zMRfUe1scW
+	 oTj7Fo8ktHRt5RRu+BHXrzXHSJA9WSHwq1lHUXbeL1xWoc6+PXjzuReL24J5rdbso8F3X
+	 1ifZwxgzTwIV7FmV/bM/Dvgjk6wiPWf1h5b3neCptIMYd7h68tkruqKQRvs/I78gay9rQ
+	 UGu2w83VQOEfsP+i2CcRW9/Rq4csmltRcUa1o5IRyGuihoUtbMuoVxWpLSbMeCFz3lL0v
+	 vW8YJYIFNF1azFdoJT79Hkn3BbegY4PERX91kpAAwrYJMcavN5Jlsv6pOi0mwU0oHIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450386;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=OHmsNET644ZXbpa+lU68gGXufmeCAtQqDsxPnfZdYrE=;
-	b=I+E6byB1LnFHInynkCdoXlsvLXyk9kwpu0of/Vnt6kIOpiUDOttxgddNgIBBNe933zZ1
-	 F9QUB1cLCB7IYsq/m2Fs/bTmaxbOFAscmUX6fGSQwy1X/P8fs+Mwj5lXSomBMEoMw0Pvi
-	 pH35Fa1td5HhyOoI7lur38KNn3xsWsWqv3PANinDtDgE+/eYQCyVXST23+RUGJp+fzUAr
-	 C53CJN4kr0VfPqmF72QRbjftb/vBft1uxqDDOiNMKx1/QB8BmRdWlqs1ZbmUBV6BtRDW1
-	 aIeOfO8trFTFVpEO/bmqlGu9OF8ndnKBQXnYuwPwJU3baNFc3zVy2uT9Mektoea9b8A==
+	bh=JoKX5L79dmyugmSz7BK+fefNkZuxVaXIvgvYzq+Ub5Y=;
+	b=qss2yZogSpjYx8GF4FTsiychj1sF0p/Tq6Fbb/GXxIpAOqJquxQcBZCvUVlpNOS+MSNB
+	 VN1BQpUQ7QdBixqHJKU2Cg+TDXoJ/oObiztkJ2qQz8ShaYKg//qP0vhxi0rYt24hZUw14
+	 XojY9IR+O4+0eJlk3jQK81cDETVbaPxxrlAdqcYRdyNGyp6T8pcTcxeZSx9vpKNOiRvt9
+	 0ZhmbPW27wifFB4xpVdiLxHuYDOGhBLH3vz10K7hWyFNopdlCylwpFDtBFK1UdQ/X6HC0
+	 GFPve+qhffsCsUwyq5ntychhJcE2n2YT2LlvbxG0uuon2Xh39RaiMyua93UoIHxMyXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goAAy4aJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu9kmCqD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458A9606A339;
-	Wed, 16 Dec 2026 19:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE09606A31D;
+	Wed, 16 Dec 2026 19:46:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goAAy4aJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B96551F00936;
-	Wed, 16 Dec 2026 19:31:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu9kmCqD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F2F11F01562;
+	Wed, 16 Dec 2026 19:46:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797449507;
-	bh=OHmsNET644ZXbpa+lU68gGXufmeCAtQqDsxPnfZdYrE=;
+	s=k20260515; t=1797450386;
+	bh=JoKX5L79dmyugmSz7BK+fefNkZuxVaXIvgvYzq+Ub5Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=goAAy4aJegit3j869Pyad4VNekcxwQ4Wdsx253EB8EIKHMOsTHG8vrZkXGzJ6zov6
-	 KaUzuaA/pUnYXDR50Ni02guhIXKA4v++PduXjdrFmCz4KgQG3rAFPHsMecB6xFwYls
-	 WaNGwjvwkEN3UyeHv3APL/07uf137w3Subbww7DaMupioigKhD0RxIx+KtUid5Gc5k
-	 gVZ9CdTZDhwqlq9svixH4r39UmizMNBxiOTulof+lgrTxMgoBwKBsuLwt8PT93IW/g
-	 iu+OuSCKMigBGq0vGhRiI4QKzAwVXZc92LKEs4zqnEUabtzG9h6BE/IkLUPbgrQf43
-	 PlHemves5yrfg==
-Date: Wed, 16 Dec 2026 11:31:44 -0800
+	b=lu9kmCqDbmF0aJ1TWuSEo/LhMla/CUrhn0TVWPDCOIPonh4qEKDjENujtzUpCCewg
+	 OkZ+5mEAHsU3xWO4ZXKROzRrfHp4YRA9OET8qtC8j6b6XwbCywM2zG/vvP5PvocZ9n
+	 rK7URuaXVee1x7T3jcbB2k57EHxk6NdfNe/9MlaQz6VvKB7we92ZDM8Ddrn4rmQhVg
+	 kQXS3HcPcp3kEmBLgowmjeOsgwsDL7slvlz8R/daUXo94JK+rSyKBPNGrEFBC2Z7TM
+	 XQ3+IT6g514niCzE4E0dt+gDFRz9j/FPsY8jANSgjcr8/JQJwGFh6AtqPZ96Ap3cSb
+	 gp2V27l2vEO1Q==
+Date: Wed, 16 Dec 2026 11:46:24 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Jarkko Sakkinen <jarkko@kernel.org>, Volker Diels-Grabsch <v@njh.eu>,
-	David Howells <dhowells@redhat.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-Message-ID: <20261216193144.GA2008@quark>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
- <20261215201803.GC3183571@google.com>
- <ayGvDIXL4yrTgF5U@kernel.org>
- <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+To: Lukas Beckmann <lbckmnn@mailbox.org>
+Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	x86@kernel.org
+Subject: Re: [PATCH] lib/crc: x86: Yield kernel-mode FPU section occasionally
+Message-ID: <20261216194624.GB2008@quark>
+References: <20261215064944.567323-1-ebiggers@kernel.org>
+ <ayLVXy4yWkw3-I8y@lukas-arch>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -70,45 +61,69 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+In-Reply-To: <ayLVXy4yWkw3-I8y@lukas-arch>
 
-On Wed, Dec 16, 2026 at 11:58:07AM -0500, Mimi Zohar wrote:
-> With this patch, encrypted-keys can load even when "cbc(aes)" isn't available at
-> init time, and cipher allocation happens later when encrypting or decrypting a
-> key. However, if a system loads encrypted-keys and then enables
-> kernel.modules_disabled=1 before those crypto modules are loaded (and they
-> aren't built in), wouldn't "cbc(aes)" remain unloaded — potentially breaking
-> existing setups when an encrypted key is actually used?
+On Wed, Dec 16, 2026 at 07:15:59PM +0100, Lukas Beckmann wrote:
+> On Mon, Dec 14, 2026 at 10:49:44PM -0800, Eric Biggers wrote:
+> > Since x86 kernel-mode FPU sections are non-preemptible (and also disable
+> > softirqs), limit kernel-mode FPU sections in the CRC library to 32 KiB.
+> > 
+> > The choice of 32 KiB stays under 20 μs (the target requested at
+> > https://lore.kernel.org/r/ax-nJgz1ks7sE82U@lukas-arch/) as long as
+> > throughput is at least ~1.6 GB/s, which for CRCs is quite conservative.
+> > 
+> > Modern x86 CPUs achieve at least ~4 bytes per cycle, now reaching up to
+> > ~15 bytes per cycle with 512-bit VPCLMULQDQ.  Based on published
+> > instruction timings, the worst cases are old CPUs such as Intel
+> > Silvermont, Westmere, Sandy Bridge, and Ivy Bridge, and AMD Bulldozer,
+> > Piledriver, and Steamroller, which are limited to roughly 0.8-1.1 bytes
+> > per cycle for PCLMULQDQ-based CRCs.  Even on those CPUs at low clock
+> > speeds, 32 KiB should stay near or only modestly above the 20 μs target.
+> > 
+> > Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+> 
+> Hey Eric, 
+> 
+> Just fyi, I ran the CRC tests and benchmarks similar to how I did for
+> the SHA2 patches on the Atom x7425E (running at 2 GHz).
+> There seems to be a bit more run-to-run noise.
+> 
+> Median of 9 runs, in MB/s
+> 
+> len = 256
+>               before   after  change
+> crc32_le        8687    8508   -2.1%
+> crc32c          5320    5320   +0.0%
+> crc_t10dif      8075    7873   -2.5%
+> crc64_be        8171    7949   -2.7%
+> crc64_nvme      8894    8730   -1.8%
+> 
+> len = 4096
+>               before   after  change
+> crc32_le       15483   15447   -0.2%
+> crc32c         14640   14559   -0.6%
+> crc_t10dif     15182   15139   -0.3%
+> crc64_be       15084   15181   +0.6%
+> crc64_nvme     15461   15448   -0.1%
+> 
+> 
+> len = 1048576
+>               before   after  change
+> crc32_le       15901   15750   -0.9%
+> crc32c         14467   14221   -1.7%
+> crc_t10dif     15860   15681   -1.1%
+> crc64_be       15801   15656   -0.9%
+> crc64_nvme     15877   15746   -0.8%
+> 
+> FPU sections are all well under the 20 µs target.
+> 
+> Tested-by: Lukas Beckmann <lbckmnn@mailbox.org>
+> Reviewed-by: Lukas Beckmann <lbckmnn@mailbox.org>
+> 
+> if you want them :)
 
-kernel.modules_disabled=1 is rarely used, and anyone using it is surely
-quite used to maintaining the list of modules that they explicitly load
-at boot.  So I would be surprised if this issue is blocking.  I don't
-recall people raising this with any of the other uses of the traditional
-crypto API, which is fundamentally based on dynamic loading.  There are
-many other examples where crypto allocations in initcalls have been
-removed, and this issue hasn't gotten raised.
+Thanks for testing it!
 
-If it's truly a real problem though, then this is just yet another
-example of why directly-linked library functions are better...
-
-Note that the AES-CBC library is available in 7.3 and later.  So we
-could go ahead and switch encrypted-keys to it on mainline, but with two
-caveats:
-
-* The change won't be backportable to earlier kernels, as the AES-CBC
-  library has a lot of dependencies.
-
-* The AES-CBC library is currently slower than crypto_skcipher on some
-  platforms, as not all the arch-optimized AES-CBC code has been
-  integrated yet.  (I am working on it; x86 for instance was done in
-  7.4.)  This might be acceptable for encrypted-keys, though.
-
-One option is two commits on mainline: one that adds module softdeps on
-"aes" and "cbc", and the next which switches to the AES-CBC library (and
-drops the module softdeps added by the previous commit).
-
-I wrote an experimental patch for the library conversion earlier:
-https://lore.kernel.org/linux-crypto/20260707053503.209874-20-ebiggers@kernel.org/
-(It may still need some work, and it would need to be resent.)
+I applied this patch to crc-next.
 
 - Eric
