@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455009;
-	b=lt6JMyfSk+kj38sf7+H6mN/qogJGQSzAl2EGWvAudXpoaClJfaCaoby3dooqNiNS31EJ
-	 IEdDTK1osbcoiPWn6rIRMf1fCtcdyB3XpoOfgV/ZeAYwdVpiY0JOQAxdHC+I4J58pJ82l
-	 vT+vXGNl5dhLPNVW0zuSbES82anDGQJCgFCGPTTFjrBEd+6w6W0FfrLVjiUk5LmB9embu
-	 X0DEtWkySxRsur2Y6XqPT+wXY2XyslY+CBeeoT88ZgHvYRXJx9MpTr9W+fA7j3lTrz/jq
-	 VyT0c1lJRWxAzHnfgmjAkCQSsDCbeDS9IFGzigTzokcAXpRjoTv/K/y+HvpE8pcJ5dg==
+	t=1797455016;
+	b=0ORsefsO+MZ1rxVM/x8tTWBUcVj597W92DN05kUpH9Ln9/39eVU0JHhEw16zMMc1bFqL
+	 Pk70IcdV/+OQmXx8w2Jah7tl3FGTK4huGahneBsLsnujP4dBV95aZPkgPjUu+Au1jQdFo
+	 LO92+pvHa8eFMmLYRNhBGABQd5noVKicm14gRTpf4VEd2s3fHsW46H9PZA03EbgwnPDR3
+	 dXgikBZHi9g5fpZEs/wkUc5lCSv8URgjnz9dLESpFWxzun5srIOoFlHX3OhJeyjKDUW7x
+	 vg2pZqTdhYutEO2DqpP8GYzin5msLYCwVho2yhRFEGgHlqJ1myc6hV2q2Xf7PB8pBMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455016;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nmqu4/avtLAOKqckDHvtMzIXyutNjPX+lCqevB12Xyc=;
-	b=ksYrZwUxP8D4QTtF8wL6ijU4EeuvOJ17umsBKg/BGkjWQLWry+wPqX1s9SAgJ6tM7L8w
-	 B8ym2D50QecYvGECF57RxwF1Zb/hYZouCxLZKTbNDD+okHlxytMmIj4yNxqYvYaD36PIX
-	 cVKD4Oicyi3gKBwe8/Bni3g1+Kdx2fNgNHYUfE49IbsBPaMdL0AoGZBkKBCVQrYav13uW
-	 3n5qy9iiY7JGEZTzaM7zeZVZJc2FOlbGd5WmD5vMg/UcC8IjxRBB3Jz5kb0ubMkW9P7Sa
-	 jCD4En9SuMd7oRuGK+5fHbR2sZBiaSnQc38RGtlv3lIcnR2a/maRN4qI6S6fZ94rqRA==
+	bh=i9wHibJbp/42P7PFVUpu3GdURxiw2VTXlj1JUCBCmdA=;
+	b=Bv3C6sAfjbf82+Y2yAuYPwBCySs1F9eP1Rshxj6+V/L5ivaUKe2e5RRvxlhfgCvjLC1U
+	 WWZSxrPV90YWpMFqUzeBCPdj8h9tdbhRl9ef6UmcY7ulS3U1ftvPg7qC8NxAX/t/mr4TN
+	 acihNZ5bco12Ly5yAI8ryfV/t1E/mf8vnBikfPM2YdndyZDSlaSvyCAO5erJsbS274Cxt
+	 NVYY/nIlWR1/LoQw/7qu664Ss7P3pRU3DxX3Rep9n9kOVPNlisW8ZBK60JjH/nncYiIT/
+	 gziEAQlfSUwRTFVWKGC/FbD3xks+Ar1u2/cam/wxuwm9A3moZjTI8Zn27Ei0ePMHUqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCK1FJYk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFrb3xDi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0EA1C606BD5D;
-	Wed, 16 Dec 2026 21:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DCD97606A32E;
+	Wed, 16 Dec 2026 21:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iCK1FJYk
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 537581F00936;
-	Wed, 16 Dec 2026 21:03:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFrb3xDi
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 907D01F00936;
+	Wed, 16 Dec 2026 21:03:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455008;
-	bh=nmqu4/avtLAOKqckDHvtMzIXyutNjPX+lCqevB12Xyc=;
+	s=k20260515; t=1797455016;
+	bh=i9wHibJbp/42P7PFVUpu3GdURxiw2VTXlj1JUCBCmdA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iCK1FJYkgzOzPMlVkS5kHBwsNXVnO+EIwRwoibW+B8/ytM6O4kvYwW1t8t16maD3e
-	 cv2ymQehvwsrq+YSbJzOXOkNd93t6pbtrMAJN4bZUQNUQsyQATHRq6EF2Nrfr9k8lm
-	 xthOx8+SF/3nwPt0NP9v1OF0km8Ok1PcwT9T/2uMqs1gr5gdbdBVTmiSJyBC4jNJWQ
-	 x7O3akQmKSIDpWvfmo2ml1tPo6CekCH2d+dKzxjv2wcwdiyZK77X5mWS8pPwjgngtj
-	 qh+i3MKJ+obIvTVfcHBa5yzMmH4v32brK5ACB/fkZfDDKhGfyV4CI9QEyQDQEApc+A
-	 OONlvvKNb7aHw==
+	b=gFrb3xDiy8rYKuh//GAQDm9vfTJSFyM9GaJB8unlqx+VfkoYhkBefovieCO/mLb7G
+	 5LXFAF1LCwNOdgKqyPN1ol2FK6uKrrY+Ao2Uh4VNAeaTc1zTRA/607cD9+d0ScabHg
+	 6secLDb+vTsS04vt61jBWPSzkx2wSeTNCw8JGQX53txR6XsP7VheWfFa47CH+QEa8j
+	 Ls4dGnJ9yrw2c9CTTe6J6AaaYcgsH1ICqWIfL/2cf9YxDCqJUaIz6+KbaYaqNBUocg
+	 JtOhFLpFEX4mlOtNDVO2J3VxxmnVGoGlUYKcr+qUNpzYqDQG0zNV18PvaA3SOFMimc
+	 pBqZL9XfnEp9g==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -73,9 +73,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v3 34/37] docs: trusted-encrypted: Correct the TPMKey field descriptions
-Date: Wed, 16 Dec 2026 23:01:08 +0200
-Message-ID: <20261216210111.2704474-35-jarkko@kernel.org>
+Subject: [PATCH v3 36/37] docs: trusted-encrypted: Describe embedded TPMKey policies
+Date: Wed, 16 Dec 2026 23:01:10 +0200
+Message-ID: <20261216210111.2704474-37-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216210111.2704474-1-jarkko@kernel.org>
 References: <20261216210111.2704474-1-jarkko@kernel.org>
@@ -90,138 +90,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TPMKey field descriptions swap the public and private areas and omit
-their size fields. Describe the complete TPM2B values, the plaintext limits
-for new and loaded keys and how emptyAuth and blobauth= work.
+Show the command encodings and replay order for embedded policies. Contrast
+fixed PolicyOR branches with signed PolicyAuthorize entries and explain the
+restrictions on external sessions and key updates.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- .../security/keys/trusted-encrypted.rst       | 69 +++++++------------
- 1 file changed, 23 insertions(+), 46 deletions(-)
+ .../security/keys/trusted-encrypted.rst       | 75 +++++++++++++++++++
+ 1 file changed, 75 insertions(+)
 
 diff --git a/Documentation/security/keys/trusted-encrypted.rst b/Documentation/security/keys/trusted-encrypted.rst
-index ddff7c7c2582..26b78e6c4679 100644
+index 2dc278c4c988..fdf6c89b6c49 100644
 --- a/Documentation/security/keys/trusted-encrypted.rst
 +++ b/Documentation/security/keys/trusted-encrypted.rst
-@@ -266,18 +266,21 @@ Or with the Intel TSS 2 stack::
- Usage::
+@@ -595,6 +595,81 @@ RSA primaries (``rsaParent``) or import keys (``secret``).
+ ``pubkey`` and ``privkey`` contain the complete marshalled ``TPM2B_PUBLIC``
+ and ``TPM2B_PRIVATE``, respectively, including each two-byte size field.
  
-     keyctl add trusted name "new keylen [options]" ring
--    keyctl add trusted name "load hex_blob [pcrlock=pcrnum]" ring
-+    keyctl add trusted name "load hex_blob [options]" ring
-     keyctl update key "update [options]"
-     keyctl print keyid
- 
-     options:
-        keyhandle=    ascii hex value of sealing key
-                        TPM 1.2: default 0x40000000 (SRK)
--                       TPM 2.0: no default; must be passed every time
--       keyauth=	     ascii hex auth for sealing key default 0x00...i
--                     (40 ascii zeros)
--       blobauth=     ascii hex auth for sealed data default 0x00...
--                     (40 ascii zeros)
-+                       TPM 2.0: required for new, update and legacy blobs;
-+                                TPMKey blobs carry their own parent handle
-+       keyauth=      sealing key authorization (40 hex digits, default all zeros)
-+       blobauth=     sealed data authorization (TPM 1.2: 20 zero bytes by
-+                     default; TPM 2.0: empty by default)
-+                     A 40-byte value must be hexadecimal on both versions.
-+                     TPM 2.0 also accepts a password without whitespace up
-+                     to the object's name digest size (at most 64 bytes).
-        pcrinfo=	     ascii hex of PCR_INFO or PCR_INFO_LONG (no default)
-        pcrlock=	     pcr number to be extended to "lock" blob
-        migratable=   0|1 indicating permission to reseal to new PCR values,
-@@ -292,10 +295,9 @@ Usage::
-                      same policy and with the same hash algorithm as was used to
-                      seal the key.
- 
--"keyctl print" returns an ascii hex copy of the sealed key, which is in standard
--TPM_STORED_DATA format.  The key length for new keys are always in bytes.
--Trusted Keys can be 32 - 128 bytes (256 - 1024 bits), the upper limit is to fit
--within the 2048 bit SRK (RSA) keylength, with all necessary structure/padding.
-+``keyctl print`` returns the sealed blob in hexadecimal. Specify the new
-+key length in bytes (32 to 128). A TPM 2.0 key loaded from a TPMKey blob
-+can contain as little as one byte.
- 
- Trusted Keys usage: TEE
- -----------------------
-@@ -397,9 +399,8 @@ Examples of trusted and encrypted key usage
- 
- Create and save a trusted key named "kmk" of length 32 bytes.
- 
--Note: When using a TPM 2.0 with a persistent key with handle 0x81000001,
--append 'keyhandle=0x81000001' to statements between quotes, such as
--"new 32 keyhandle=0x81000001".
-+For a persistent TPM 2.0 parent, use ``new 32 keyhandle=0x81000001``.
-+The resulting TPMKey blob includes the parent handle for ``load``.
- 
- ::
- 
-@@ -553,10 +554,7 @@ but may expand to other usages that require 32 bytes payload.
- TPM 2.0 ASN.1 Key Format
- ------------------------
- 
--The TPM 2.0 ASN.1 key format is designed to be easily recognisable,
--even in binary form (fixing a problem we had with the TPM 1.2 ASN.1
--format) and to be extensible for additions like importable keys and
--policy::
-+The TPM 2.0 trusted key backend stores sealed data in a TPMKey structure::
- 
-     TPMKey ::= SEQUENCE {
-         type		OBJECT IDENTIFIER
-@@ -566,30 +564,14 @@ policy::
-         privkey		OCTET STRING
-     }
- 
--type is what distinguishes the key even in binary form since the OID
--is provided by the TCG to be unique and thus forms a recognizable
--binary pattern at offset 3 in the key.  The OIDs currently made
--available are::
--
--    2.23.133.10.1.3 TPM Loadable key.  This is an asymmetric key (Usually
--                    RSA2048 or Elliptic Curve) which can be imported by a
--                    TPM2_Load() operation.
--
--    2.23.133.10.1.4 TPM Importable Key.  This is an asymmetric key (Usually
--                    RSA2048 or Elliptic Curve) which can be imported by a
--                    TPM2_Import() operation.
-+The ``type`` OID identifies the object::
- 
--    2.23.133.10.1.5 TPM Sealed Data.  This is a set of data (up to 128
--                    bytes) which is sealed by the TPM.  It usually
--                    represents a symmetric key and must be unsealed before
--                    use.
-+    2.23.133.10.1.3    Loadable asymmetric key (TPM2_Load)
-+    2.23.133.10.1.4    Importable asymmetric key (TPM2_Import)
-+    2.23.133.10.1.5    Sealed data (1 to 128 bytes)
- 
--The trusted key code only uses the TPM Sealed Data OID.
--
--emptyAuth is true if the key has well known authorization "".  If it
--is false or not present, the key requires an explicit authorization
--phrase.  This is used by most user space consumers to decide whether
--to prompt for a password.
-+Trusted keys accept only sealed data. ``emptyAuth`` tells userspace whether
-+it should prompt for a password. The kernel ignores this hint.
- 
- parent represents the parent key handle, either in the 0x81 MSO space,
- like 0x81000001 for the RSA primary storage key.  Userspace programmes
-@@ -599,13 +581,8 @@ TCG defined template will be generated on the fly into a volatile
- object and used as the parent.  The current kernel code only supports
- the 0x81 MSO form.
- 
--pubkey is the binary representation of TPM2B_PRIVATE excluding the
--initial TPM2B header, which can be reconstructed from the ASN.1 octet
--string length.
--
--privkey is the binary representation of TPM2B_PUBLIC excluding the
--initial TPM2B header which can be reconstructed from the ASN.1 octed
--string length.
-+``pubkey`` and ``privkey`` contain the complete marshalled ``TPM2B_PUBLIC``
-+and ``TPM2B_PRIVATE``, respectively, including each two-byte size field.
- 
++Embedded policies
++~~~~~~~~~~~~~~~~~
++
++A TPMKey with a ``policy`` needs no userspace session. The kernel checks
++the policy digest against the public area before contacting the TPM. It
++uses the object's name algorithm (SHA-1, SHA-256, SHA-384 or SHA-512),
++independently of the PCR banks.
++
++The blob may contain up to 2048 bytes and 24 commands across ``policy``
++and all ``authPolicy`` entries. Do not pass ``policyhandle=`` or use
++``keyctl update`` with an embedded policy.
++
++Each command in ``policy`` has this form::
++
++    TPMPolicy ::= SEQUENCE {
++        commandCode	[0] EXPLICIT INTEGER
++        commandPolicy	[1] EXPLICIT OCTET STRING
++    }
++
++``commandPolicy`` omits the TPM header and session handle. The following
++examples use ``||`` for concatenation::
++
++    PolicyPCR           PCR selection || digest without size
++    PolicyAuthValue     no parameters
++    PolicyCommandCode   command code (4 bytes)
++    PolicyLocality      locality (1 byte)
++    PolicyCounterTimer  operand without size || offset (2 bytes) || op (2 bytes)
++    PolicyOR            TPML_DIGEST (2 to 8 digests)
++    PolicyAuthorize     TPM2B_PUBLIC || TPM2B_DIGEST || TPMT_SIGNATURE
++
++``PolicyPCR`` also accepts TPM wire order: a sized digest followed by the
++PCR selection. For ``PolicyAuthValue``, pass the object's authorization
++with ``blobauth=``. The kernel always uses HMAC authorization in this case.
++Bus protection also encrypts the unseal response. ``PolicyPassword`` requires
++an external session supplied with ``policyhandle=``.
++
++Alternative boot states
++~~~~~~~~~~~~~~~~~~~~~~~
++
++To allow alternative paths, start ``policy`` with ``PolicyOR`` or
++``PolicyAuthorize``. Put the common commands after this first command
++and the alternatives in ``authPolicy`` as a sequence of entries::
++
++    TPMAuthPolicy ::= SEQUENCE {
++        name    [0] EXPLICIT UTF8String OPTIONAL
++        policy  [1] EXPLICIT SEQUENCE OF TPMPolicy
++    }
++
++Use ``PolicyOR`` for states known at sealing time. For example, allow
++either of two PCR assertions, then require the same authorization value::
++
++    policy:        PolicyOR (digest 0, digest 1), PolicyAuthValue
++    authPolicy[0]: PolicyPCR (SHA-256 PCR 7)
++    authPolicy[1]: PolicyPCR (SHA-256 PCR 5)
++
++Each digest must match one nonempty entry in list order. Entries may use
++``PolicyPCR`` and ``PolicyCounterTimer``. After a match the kernel sends
++``PolicyOR`` and runs the common suffix (here, ``PolicyAuthValue``).
++
++Use ``PolicyAuthorize`` to approve a new image without resealing the key::
++
++    policy:        PolicyAuthorize (key, ref, TPM_ALG_NULL)
++    authPolicy[0]: PolicyPCR (image A), PolicyAuthorize (key, ref, sigA)
++    authPolicy[1]: PolicyPCR (image B), PolicyAuthorize (key, ref, sigB)
++
++Each entry must end with the same signing key and ``policyRef`` as the
++main policy. Before that, it may use ``PolicyPCR``, ``PolicyCounterTimer``
++and ``PolicyCommandCode``. Sign ``policyDigest || policyRef`` without the
++size fields, using RSASSA, RSA-PSS or ECDSA and the signing key's name
++algorithm. Removing an entry does not revoke a signed policy.
++
++For both forms, the kernel tries entries in file order. It restarts the
++session on a PCR, counter/timer or signature mismatch and runs the common
++suffix only after the TPM authorizes an entry.
++
  DCP Blob Format
  ---------------
+ 
 -- 
 2.47.3
 
