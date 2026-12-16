@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439773;
-	b=VM0E8dFNY45FsST3RES4IQoMcRpo4ufaYUWX8S+ZhT3+fsI3idPPhb3PClaWEJylq7LP
-	 HqQjGIapqDvTMYhfsb0gVmw6jQXQ8ZcEFwQvXTOwPby63q3y56T8OkyBYqI5IvqheLbkS
-	 MCKjbdKGl7YQZ+7z35uHfa9ovH7Pu0x57E96JI92RHm6K/hMbqAvioEdAe+zBLszmNi8E
-	 hO2kgpL7Hi15NBgPnTJGpQBQuSX2O98eV+rF8tLz+Dk2lR0qol28pvHATgugu00a2XEEX
-	 W75dOzzDHFvzGYE+5c9NLOTnGTrk898nQ3PO++Qor3Kk3uN5nl9loWEVPDXh6zAYBhA==
+	t=1797440312;
+	b=wnoQAj2Me9ve4WP/ZftoEhm+UosWGI72CZEs3XNlTdk8PsKrW/ba5SU4KpyRmaXyqAjO
+	 xMcXMLs5+bt0u5qdAiVM1eNrvxWyxIPVGDRuwN9xL7qda8UpM8Zz5PqZL4/BDIQQV/8OA
+	 y0j8pfcGKN0BFHWGiAfSHcw6ZDlrApBsHFM1TQzMWdmAFZNvlX6cki7KV4J8FNsHix2c7
+	 /Zn3Gh5DSB4OCftF7lhH3r9e1VxNcYu13iz1cW+KkQc7Z5TjVLHlJwLoF2HGkAOijm0ra
+	 Nvq23rPjoX+vUMIsMqiJThIHg2cwZsIKYSqTmRMXryYLpoaJC0F9wBEkvrbweVRfYkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439773;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
-	b=KNjYNkIKZITKK8igYjQ4guQ6seoLjeLjcNUHEBMx0yf5nRmk7lV16TYsD9iGJ8y4xx6o
-	 r2ERWoLUA9kkELT2lPw+4Jq2AomDQkrXFD4H0OJ69PldsFTjKjAKGsckqyB6AIRhTb30C
-	 I1HzbLK70LHGAYx1Z98lB8DA4zglBQCb4CEI+7kpVN22MCrHzYSX3R/gtR7ha1O1lhMs4
-	 h2Jw4IEH/gvVOIdL3VpsbboBtjrOTexnxL4ODprKACOq3i8UFe7AgVaeAwEv3uCVye6Md
-	 5SnVE4pExH+XaXIlRub5PkvDK4nHSLlQ4yHO8Z28/Tg61eHkQjq4HYY6MVV8afirsUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440312;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AdEzq5z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=;
+	b=xbpa4ezH6xwUZpvxfQAGSntc9cAVgJ+FZmbwovTKOpnbGckiRiwQRYMjm4zKseYaUMG+
+	 VDeM0aNmUwSlQ5Sypw50ao3YxxW+dAFHcaUedJ1HazJz0B5FgpG5MPZA8Sf0Zxcbhnkdu
+	 Lmsm2IpVRluNEBnsem3TRCMiN2YdeT1tf9iIXJppu8duLohU1+60ddo8aqiY9w4pzoDCz
+	 t8h7c9F7zAFFs3uUNcDlyBvQBcteGzF4uzqELPjOjcWLce427+pU1s5sKRJl3YHLhquzm
+	 312vTzV8FaHYrKL8sQT7DE0AbaZDd6ICLhG7rqsQkNWKtt4uBI9aKX25f2KTVp7bo1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCCE606A31D
-	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF060606A327;
+	Wed, 16 Dec 2026 16:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF060606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Un+f61T2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6070C1F01567
-	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 16:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439773;
-	bh=gZj4L1384Qp4EeQIMWnw3zqAdsvZq2FYbZ5V0W6y0co=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Un+f61T2Pl92k0evB/Tg1V4RtT1D4mDoWdIfUcJbZfxa2/q9RtPSj3HUjCN50rFvs
-	 xiU7ZEDVw7guAoCM0YW9mjA6Sri3Kc8irwejAC6vIZ1FDpkRF2k8vOKyl4YyREu2WC
-	 rMSLwU8/OATMqU1YKQl0nMJoJDEjV631/pfYmlvh6CfpWBLo4eXFrfLbpy3n+8g2eU
-	 QDGibTYbM+l2UkuO9HCZZ+WT+QPX1w1maaWeyamLNHym2Tq4b6yjLRcK+duXiKQG3w
-	 mpuAK/K2zS3qeGwq3MUP5wd2DCzTcj3pQ5nr07ilR/bwxPGY66gLnOvyEPtvuZGXrv
-	 vHT7k2KM/RRug==
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c507d540a1so3082375a12.3
-        for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 08:49:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEkDcuUUQNdbmQOXsRjY+oX/XI7LTE9X3F82Gnog61yJVZfKkMre+eT0j8kjzOOQHGY2CCypXX/JQZdwsM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE77OQlY8AdBBV2jayMyW+lG+giKHKpIxxEZjXgfgweK82Noyz3
-	hSe8SnKsLdHQf+shy1i5wu+f9X/tPSycepWfjOEsZaGxAUYcc/IDg/t681FKNj/5NlsUJ63On+z
-	Gn8vBRaHWexIZ/2qXvD5/DfRf3n2d5x8=
-X-Received: by 2002:a17:907:94c5:b0:c55:8652:d132 with SMTP id
- a640c23a62f3a-c5675015584mr228416266b.28.1797439772315; Wed, 16 Dec 2026
- 08:49:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=JQtcUiLy
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGG0CfB2450430;
+	Wed, 16 Dec 2026 16:58:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AdEzq5
+	z8DcwRZCkgqTOFZLQHLDExG8iQu0HZjffWPiI=; b=JQtcUiLyF6wGM/RfTNkRGd
+	Al25Qzfkoh7RqY8+6znmAN/yh+oR8Ipmp2/jBsX4ZBnU4Im9TB3T/xrSuds/EY6v
+	3HahNLtqSqczCUV+ZMLAiURuHaqKgz0JKTBSkKsZVpzhkyDzP1MBGbzG9lo45ELK
+	PgWD4xnUNPbt4WteydXZoEvZ+ePYlVTsP1w7lHs7WF3JC7JslRDI5zAGGyyuH40E
+	nHtyBzH/i8WIj52icIrPzYyl9fCLcQA5kyItLeZLR+luIunctQaj3EczbbRz+k92
+	Z7dW9YgHW+HncpuOKMThON31/MoVqUyKcdBTlIzvwxfYSpVtpSAW/gRjQJyjkifg
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyempuw9-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:10 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFnRUg1210229;
+	Wed, 16 Dec 2026 16:58:09 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h757b-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGGvFQY20120146
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 16:57:15 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5ADA75803F;
+	Wed, 16 Dec 2026 16:58:09 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id DBA385804E;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.182.28])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 16:58:07 +0000 (GMT)
+Message-ID: <7e091cac789b1d580e0eb938eb534be8334f77f4.camel@linux.ibm.com>
+Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
+ is unavailable
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Jarkko Sakkinen <jarkko@kernel.org>, Eric Biggers <ebiggers@kernel.org>
+Cc: Volker Diels-Grabsch <v@njh.eu>, David Howells <dhowells@redhat.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge
+ E. Hallyn" <serge@hallyn.com>, Dan Williams <djbw@kernel.org>,
+        keyrings@vger.kernel.org, linux-integrity@vger.kernel.org,
+        linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
+        nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <ayGvDIXL4yrTgF5U@kernel.org>
+References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	 <20261215201803.GC3183571@google.com> <ayGvDIXL4yrTgF5U@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 16 Dec 2026 11:58:07 -0500
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,97 +101,105 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
- <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
- <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
- <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com> <20261216025221.14837-1-lianux.mm@gmail.com>
-In-Reply-To: <20261216025221.14837-1-lianux.mm@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 08:49:19 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
-X-Gm-Features: Aa3M54obkeWE-qOLMX4umlt437pcJmhMFYjUwSMHM2EXUYp-r3HChL7C9vd5OK4
-Message-ID: <CAO9r8zP7eMZVELAKiywPchMApeUocZoDgNRy=d8XY=gHBEVUUg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Nhat Pham <nphamcs@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
-	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
-	herbert@gondor.apana.org.au, davem@davemloft.net, 
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX9UZzo7LvUeim
+ tXuC4G60GBPL3H9KDpuGzS9BHf0Kk+02n5EiumdFwLJJLF/FINOvZL0O6GUguFXi8pGU4y6BIzD
+ 7/hV5O2sdTY3pMPuurXxaGQPF6GXB4o=
+X-Proofpoint-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b22c322 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
+ a=u84Wb7T5AAAA:8 a=cQVfS0yGuP-iQ5OmpQAA:9 a=QEXdDO2ut3YA:10
+ a=L62OA_sAz82ppCqywfiC:22
+X-Proofpoint-ORIG-GUID: aamsIzR2spzHEFbCW4H0_uyCsavwMSW2
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NSBTYWx0ZWRfX3X17dZAZRkiO
+ rj2xpYscP+3MhSU1t+YAOCS4I3pLjUYWrGnoFDYOR90/VzY1RakL42oO8rBVRDcy3hjzjsqkJwY
+ NQCormGjx64FyDcH7Zvc9K3oTgGLYxz+D+OMw/i3qE0CNyTivZuvbG3CU/iiDi10PRby2AyLCWd
+ XS8Cic/9ss03FYrfsUxngjgG9qVWfDpyOMlLZ97MxMvm4zwUXdPXsoEOymwqhrw+IOHs+mLPfAX
+ OHWctfYMG+HfFf2eVivFzgjmfXRABVR8w0y3CH7MhjtWcRcbCI4VAVkjggbFCMeruF7Y665Pqfn
+ TYJUaNsOe07J09EpiCGawUQcMtoRC22p4WuM0qpz5wGfIWUaGB2++HiC/CogKgXtGd7L6nbn11M
+ sOyVyRDab7u1/Hb23p8uk8tkymWkBU3FiiAH4Xt1EgHgmQENsj1sCUtEUtRKHLNFDXQ/SoU1juF
+ 5Fyg6EBD/jPdwNkfzKw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160065
 
-On Tue, Dec 15, 2026 at 6:52=E2=80=AFPM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> Hi Yosry,
->
-> On Tue, Dec 15, 2026 at 11:24:29AM -0800, Yosry Ahmed wrote:
-> > It would be interesting to see how real data from production workloads
-> > is disturbed across classes.
->
-> I suspect sandboxes running similar workloads often have anonymous
-> pages with similar data layouts. With zstd, those pages can compress
-> to similar sizes and put a lot of pressure on one class->lock.
->
-> I'll work with our sandbox teams to test this on production workloads
-> and compare the distribution of objects with contention per class.
->
-> > Do you mean collect the data statically, or dynamically shard classes
-> > at runtime?
->
-> I initially thought picking one class to shard at pool creation would
-> be enough. That's what my prototype does today.
->
-> What changed my mind was a test where four classes each held about a
-> quarter of the objects. The 1568-byte class accounted for 42% of the
-> sampled lock acquisition time during reclaim. During refaults, the
-> 816-byte class took the largest share at 50%.
->
-> So yes, I'd like to explore adjusting the number of shards at runtime
-> based on sustained contention on each class.
+On Tue, 2026-12-15 at 23:20 +0200, Jarkko Sakkinen wrote:
+> On Tue, Dec 15, 2026 at 08:18:03PM +0000, Eric Biggers wrote:
+> > On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
+> > > init_encrypted() allocates "cbc(aes)" only to read its IV size and
+> > > block size, and fails the module init if the cipher cannot be
+> > > instantiated at that moment. That is the case where the modules
+> > > providing it are neither loaded nor loadable through request_module()=
+,
+> > > as in an initramfs or VM image whose module set was computed from
+> > > modules.dep: encrypted-keys has no symbol dependency on them.
+> > >=20
+> > >   (with CONFIG_CRYPTO_AES=3Dm on >=3D v7.3)
+> > >   (with CONFIG_CRYPTO_CBC=3Dm on < v7.3)
+> > >=20
+> > >   # echo /bin/false > /proc/sys/kernel/modprobe
+> > >   # modprobe encrypted-keys
+> > >=20
+> > >   trusted_key: encrypted_key: failed to alloc_cipher (-2)
+> > >=20
+> > > With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
+> > > cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
+> > > pmem device is then unusable although no encrypted key is involved:
+> > >=20
+> > >   libnvdimm: Unknown symbol key_type_encrypted (err -2)
+> > >=20
+> > > This was found on a 6.18 VM whose initramfs lacked cbc.ko.
+> > >=20
+> > > Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
+> > > relies on that for its IV buffers and padding. Use the constant and
+> > > drop the allocation, so that the module can always be loaded. The
+> > > cipher is still allocated whenever a key is encrypted or decrypted. I=
+f
+> > > it is unavailable then, only that operation fails, with:
+> > >=20
+> > >   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
+> > >=20
+> > > Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=3Dm =
+and
+> > > with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
+> > > configurations named above, the commands fail without this patch. Wit=
+h
+> > > it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
+> > > with insmod in modules.dep order and no modprobe. Key blobs written b=
+y
+> > > an unpatched kernel load on a patched one and the other way round.
+> > >=20
+> > > Not tested on real hardware or on other architectures.
+> > >=20
+> > > Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
+> >=20
+> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+>=20
+> Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
 
-That makes sense, it surely depends on the workload.
+With this patch, encrypted-keys can load even when "cbc(aes)" isn't availab=
+le at
+init time, and cipher allocation happens later when encrypting or decryptin=
+g a
+key. However, if a system loads encrypted-keys and then enables
+kernel.modules_disabled=3D1 before those crypto modules are loaded (and the=
+y
+aren't built in), wouldn't "cbc(aes)" remain unloaded =E2=80=94 potentially=
+ breaking
+existing setups when an encrypted key is actually used?
 
->
-> > [...] However, sharding classes like that will often come
-> > with fragmentation so we need to take that into consideration.
->
-> I did see extra fragmentation. For the 288-byte class I mentioned
-> earlier, four shards used 40 KiB more than the minimum needed to pack
-> the same objects into one unsharded class. That's just after the
-> initial fill.
->
-> In a separate test with the 32-byte class, I started with 131,072
-> objects and repeatedly faulted half of them back in and swapped them
-> out again. On the 12th pass, with 65,536 objects still in zram, I got
-> these counts of 4 KiB pages (median of three runs).
->
->                              1 shard   4 shards   Difference
-> Before compaction                822        953     +524 KiB
-> After explicit compaction        512        514       +8 KiB
->
-> The gap varied with the access pattern. Across all 12 passes, the
-> median at half occupancy was 1,024 pages in both cases. I haven't
-> measured the latency cost of compaction yet.
->
-> > [...] I would honestly
-> > start by looking into the current locking schemes and if they can be
-> > changed or optimized to get similar results without sharding.
->
-> That makes sense. I'll look at the critical sections in zs_store()
-> and zs_free() first and see how much we can gain without sharding.
->
-> I'll share what I find as I go, including any early results from the
-> sandbox tests. I'd be happy to compare notes with you and Sergey
-> anytime.
+thanks,
 
-I have an RFC out that batches class->lock in zs_free(), maybe check
-it out, we are looking for extra data about how often a batch would
-have objects in the same class in production workloads:
-https://lore.kernel.org/linux-mm/20261211163954.2782889-1-yosry@kernel.org/
+Mimi
 
-While looking into this I vaguely remember checking what operations we
-do under class->lock, and I think perhaps some things can be moved out
-of the lock, but I don't remember and I didn't look too closely.
+>=20
