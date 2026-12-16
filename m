@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.194.224.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421637;
-	b=A2qXX/83/6tiPhpmTAcAopMVbXXTci2KvKkH6V5daJk8WwoGHfZtqANCdtbaHWNT6Fqm
-	 u8O8TONUf7YxyjwjEWOPr1ZMAixVeYLxrpZi2MHKWGimmZt6RjYdLirHBj16lCY1VC8aG
-	 oNkwTI/xXI671obJ1rBqLRn54Sq5FCMmHRYSTALxnpdFfdItgBAcbJdffeBqazPGpguyZ
-	 Z5dKs77EEjE3VlUiVOewD43nq1KM+3aYRpHIL33OXmpseDRUY5XnflBlQXczeV98kTqtX
-	 WHCTB9/KWdSRnb+svZTdFvs0uJ4JRP9a7onOagPUb363iWGrl3kf/dhIq+qcizvCY4g==
+	t=1797426917;
+	b=HRovp4SqaNiQ2JUu1soq6MGDCpyMQgeYkjPu/7OuB66fDTva3nYZAYFb6bifuydNnIBZ
+	 8UgYDqG96V/pM60K2XcN2MfgqFeC4FhwBBthz/G8KUAM+k6P0W8jt4UhIH/7gp3TSdkVJ
+	 bADjkqhm5EpEjp9X4tLBRay4ScIp4YRbli2MaLFOOKOylIJP/JAPb2A8UPjd5adDm4B5c
+	 2PGUauFXrH+dRX2CT8WYeiTvqYajzs3J53Q4mjJLtq0yBzyjcQa4tTVsdKGUWNUhra8Nh
+	 b8zGpUGXj6e7bW+KU3JScbFgWkZSG8Tu61sRNHl1WNU4akk9hNaNNKEsd8dkdQcPJZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421637;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=GV+1pztcGBlAEiz6WcYrHjfWFSGto3kogXjb+E4BYpQ=;
-	b=YALLC+70toqc8SMhSFqMYoWCeDxwingEDZIKwvtduENnnEblyE2edVD7gU0luxqaVRtx
-	 eZnPXZavgOxIffRuUSD39RkDBbJVDVecqitTuO6gXf567WQkOT0wHAZ3L6+t1JMx4Dk2S
-	 BwqEL0FvRluLwnr4oWnhvJsJKWMkQmgTCHXrE31+GNHJDyLISCDYfoW43OZ9DktWRgpi4
-	 +aqEzNbqqvQyya/thyS8M0380nAD5iDua5Zs2FKcBXyX4x413QRFxncRzDudw8X8XeZ/D
-	 JmCd8YEw42bdZ2b2MyiNn2RBMKVETHOb84wO99iQ32mGz4ZVaOLRYUHPIGTAEb9zrdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426917;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=f2TWV9PZ43nfz3SGEbKS+OfiYkBlgFHOQMrNrU+kuw8=;
+	b=4IXYysCsaGiyPcvBpLqEdwCrzTFU92kBiT8e/ehicM8c2DluPX+CxgNfykXVVYWHPGll
+	 GfJqRsVVV+cgzn26hSayiTNYVLwfgaEUAJR9uhBS/2mfo4KF/cjEPfnNvqCaDsScjcDWI
+	 VPC/P/5xGHxfDl6jijkrJHmE3JubMn+lcWbMGn2kdBnEHuUlhRol7l9A1gk/Bb6Ii5ESO
+	 6sJVSzjpLqIxPzhKmqm8I8vu0RyFMJSmvoSSAGF+3d96C6DvxVdwXLZa8cYUlKm5dul0x
+	 MQEViELn6/uEpNHWZdy9E8w4564mF05GiD3qM19l7vaOIYtjFzEg2hL3EwceKad9Bdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1omhS5D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=osso.nl;
+	spf=pass smtp.mailfrom=osso.nl;
+	dkim=pass header.d=osso.nl header.i=@osso.nl header.a=rsa-sha256 header.s=mail2019 header.b="i6mx/NYc";
+	arc=none smtp.remote-ip=91.194.224.40
+Received: from mail.osso.nl (mail.osso.nl [91.194.224.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7E47606A31D;
-	Wed, 16 Dec 2026 11:47:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF56E606A339
+	for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 13:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF56E606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=osso.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=osso.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1omhS5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16431F00936;
-	Wed, 16 Dec 2026 11:47:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797421637;
-	bh=GV+1pztcGBlAEiz6WcYrHjfWFSGto3kogXjb+E4BYpQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1omhS5D1LzqcDCbDn7jC4B0DcjNJ3WJQZMG1OcKoUa7fX66xN3RbpgdAfl3OtCVa
-	 hlLnEulytkXyMj4TKwcdAxOntZRPbWLyQ4i4ovfp2YqfodVd0YDtNdTkVnnLD2roPj
-	 Uw2NAe9wj3yLqoOLZkwKBLK+RtXmkR/7BPxBqX3R5cY5vJyalV8KIicOJy8P2Nvqjb
-	 DnI6QIiw0wLabJsGSB3BxHSVj+AfuXjSyYQAubUIs8jHE3XocazET5e/GOveFrlKbJ
-	 mkU59wNYzbnGN0jB7QuMA/BuY2ibGcui6QhEB7LjNKe1lBcqI9gnOjqLYkKxeBf3R6
-	 +Hq8v/rpew9oQ==
-Message-ID: <sashiko-outbox-272922@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Woradorn Laodhanadhaworn" <woradorn.laon@gmail.com>, "Corentin Labbe" <clabbe.montjoie@gmail.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Chen-Yu
- Tsai" <wens@kernel.org>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Samuel
- Holland" <samuel@sholland.org>
-Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261216-hmac-v1-4-c8228105579b@gmail.com>
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216-hmac-v1-4-c8228105579b@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=osso.nl header.i=@osso.nl header.a=rsa-sha256 header.s=mail2019 header.b=i6mx/NYc
+Received: from mail.osso.nl (localhost [127.0.0.1])
+	by relay.mail.osso.nl (Postfix) with ESMTP id 326121600CA;
+	Wed, 16 Dec 2026 14:15:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=osso.nl; s=mail2019;
+	t=1797426907; bh=RHzD5jwv4I0uRIwE9hM+Uz0Py6XeOWTfwc/pf3ddE5I=;
+	h=From:To:Cc:Subject:Date:From;
+	b=i6mx/NYc78wl4CTco0KDRSPX9vNs0g+DY4WUTLPEILzyKvYz+ht0RZJkpx/0Xw8JH
+	 TyEMjZNrTOmLj7SKSIJDR57ZZpQNuFyBb/wojPL4aEP0A7XxksQ80wBhy/KzLkXxZS
+	 7lSFs3CAp1Z/tntAoA61yq5vMkIZ4ky5mVR0Y+u/ARpuEeyaP6G+g1aKPw/s77qaer
+	 oxOMWIFSTtfhJw6W8tOZmTtKec28SbCuYML8MDG4C9vsOtzKKCbzONhOLzmliGkuOt
+	 Utb3aD3nxi9Jg/+dmKsAbOuoihA9iZcZOxnqYlp7s+E7PBlyDVn5p47B1VDJFELJxE
+	 xxvBTRLOq16ig==
+Received: from walter-tux.osso.lan (vpn.mc.osso.nl [91.194.225.4])
+	(Authenticated sender: wjdoekes@osso.nl)
+	by mail.osso.nl (Postfix) with ESMTPSA id C55F5140650;
+	Wed, 16 Dec 2026 14:15:07 +0100 (CET)
+From: Walter Doekes <wjdoekes+linux@osso.nl>
+To: herbert@gondor.apana.org.au,
+	dhowells@redhat.com
+Cc: linux-crypto@vger.kernel.org,
+	Walter Doekes <wjdoekes+linux@osso.nl>
+Subject: [PATCH] crypto: krb5 - Report the real error code on selftest failure
+Date: Wed, 16 Dec 2026 14:14:30 +0100
+Message-ID: <20261216131429.2124774-2-wjdoekes+linux@osso.nl>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -63,143 +66,115 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 11:47:16 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] crypto: sun8i-ce: hmac(sha256) priority 300 shadows SIMD
-  hmac-sha256-lib
-- [Low] crypto: sun8i-ce: commit message compares HMAC-SHA256 to itself
-- [Low] crypto: sun8i-ce: missing HMAC_SHA256 case in
-  sun8i_ce_hash_prepare()
-- [Low] crypto: sun8i-ce: unzeroed HMAC key on DMA error in
-  sun8i_ce_hash_prepare()
---
+The CHECK() macro used by the selftests sets ret to -EBADMSG.  In the
+paths that handle a failing crypto call, CHECK(1) is invoked before the
+pr_warn() that prints ret, so the error returned by the call is lost
+and -EBADMSG (-74) is always reported instead.  For example, when the
+camellia cipher cannot be loaded and crypto_alloc_shash() for
+"cmac(camellia)" fails, the log shows:
 
-commit 463861702cec7e7fd1e0b851062a952ff53f44f6
-Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+  krb5: Running camellia128-cts-cmac key
+  krb5: !!! TESTFAIL crypto/krb5/selftest.c:193
+  krb5: Key derivation failed -74
+  krb5: Selftests failed
 
-crypto: sun8i-ce - enable hmac(sha256) on H6/H616
+This makes it look as if the key derivation produced a bad result,
+rather than the algorithm being unavailable (-ENOPKG).
 
-This commit enables hardware-accelerated hmac(sha256) support for the
-Allwinner H6 and H616 Crypto Engine variants.
+The same happens for the PRF, encryption, decryption, get_mic and
+verify_mic failures.  The "Encrypted message wrong size" message
+prints a garbage length for the same reason.
 
-> The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
-> HMAC-SHA256.
+Print the message before calling CHECK(1) so that the original value
+of ret is reported.  The value returned by the selftest is unchanged.
 
-[Severity: Low]
-This sentence compares HMAC-SHA256 to itself; should the second
-occurrence be HMAC-SHA1?
+Fixes: fc0cf10c04f4 ("crypto/krb5: Implement crypto self-testing")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Walter Doekes <wjdoekes+linux@osso.nl>
+---
+Tested in QEMU (x86_64, krb5 and camellia_generic as modules) by
+"modprobe krb5" with kernel.modprobe pointing at a helper that refuses
+camellia.  Before: "Key derivation failed -74".  After: "Key derivation
+failed -65".  With camellia autoload allowed, the selftests pass both
+before and after.
 
-> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/=
-crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> index 41d58982e03f2..380a6a2deb344 100644
-> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+ crypto/krb5/selftest.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-[ ... ]
+diff --git a/crypto/krb5/selftest.c b/crypto/krb5/selftest.c
+index 67c4accd8cbd..dce344df0e71 100644
+--- a/crypto/krb5/selftest.c
++++ b/crypto/krb5/selftest.c
+@@ -138,8 +138,8 @@ static int krb5_test_one_prf(const struct krb5_prf_test *test)
+ 
+ 	ret = krb5->profile->calc_PRF(krb5, &key, &octet, &result, GFP_KERNEL);
+ 	if (ret < 0) {
+-		CHECK(1);
+ 		pr_warn("PRF calculation failed %d\n", ret);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 
+@@ -190,8 +190,8 @@ static int krb5_test_key(const struct krb5_enctype *krb5,
+ 	}
+ 
+ 	if (ret < 0) {
+-		CHECK(1);
+ 		pr_warn("Key derivation failed %d\n", ret);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 
+@@ -307,13 +307,13 @@ static int krb5_test_one_enc(const struct krb5_enc_test *test, void *buf)
+ 	ret = crypto_krb5_encrypt(krb5, ci, sg, 1, message_len,
+ 				  data_offset, data_len, true);
+ 	if (ret < 0) {
+-		CHECK(1);
+ 		pr_warn("Encryption failed %d\n", ret);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 	if (ret != message_len) {
+-		CHECK(1);
+ 		pr_warn("Encrypted message wrong size %x != %zx\n", ret, message_len);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 
+@@ -332,8 +332,8 @@ static int krb5_test_one_enc(const struct krb5_enc_test *test, void *buf)
+ 	data_len = message_len;
+ 	ret = crypto_krb5_decrypt(krb5, ci, sg, 1, &data_offset, &data_len);
+ 	if (ret < 0) {
+-		CHECK(1);
+ 		pr_warn("Decryption failed %d\n", ret);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 
+@@ -433,8 +433,8 @@ static int krb5_test_one_mic(const struct krb5_mic_test *test, void *buf)
+ 	ret = crypto_krb5_get_mic(krb5, ci, NULL, sg, 1, 1024,
+ 				  krb5->cksum_len, plain.len);
+ 	if (ret < 0) {
+-		CHECK(1);
+ 		pr_warn("Get MIC failed %d\n", ret);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 	len = ret;
+@@ -457,8 +457,8 @@ static int krb5_test_one_mic(const struct krb5_mic_test *test, void *buf)
+ 	offset = 0;
+ 	ret = crypto_krb5_verify_mic(krb5, ci, NULL, sg, 1, &offset, &len);
+ 	if (ret < 0) {
+-		CHECK(1);
+ 		pr_warn("Verify MIC failed %d\n", ret);
++		CHECK(1);
+ 		goto out;
+ 	}
+ 
 
-> @@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] =3D {
->  		.do_one_request =3D sun8i_ce_hash_run,
->  	},
->  },
-> +{	.type =3D CRYPTO_ALG_TYPE_AHASH,
-> +	.ce_algo_id =3D CE_ID_HASH_HMAC_SHA256,
-> +	.alg.hash.base =3D {
-> +		.init =3D sun8i_ce_hash_init,
-> +		.update =3D sun8i_ce_hash_update,
-> +		.final =3D sun8i_ce_hash_final,
-> +		.finup =3D sun8i_ce_hash_finup,
-> +		.digest =3D sun8i_ce_hash_digest,
-> +		.export =3D sun8i_ce_hash_export,
-> +		.import =3D sun8i_ce_hash_import,
-> +		.init_tfm =3D sun8i_ce_hash_init_tfm,
-> +		.exit_tfm =3D sun8i_ce_hash_exit_tfm,
-> +		.setkey =3D sun8i_ce_hmac_setkey,
-> +		.halg =3D {
-> +			.digestsize =3D SHA256_DIGEST_SIZE,
-> +			.statesize =3D sizeof(struct sha256_state),
-> +			.base =3D {
-> +				.cra_name =3D "hmac(sha256)",
-> +				.cra_driver_name =3D "hmac-sha256-sun8i-ce",
-> +				.cra_priority =3D 300,
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+-- 
+2.43.0
 
-[Severity: Medium]
-Does setting cra_priority to 300 shadow the arch-accelerated
-hmac-sha256-lib implementation from crypto/sha256.c?
-
-Because CONFIG_CRYPTO_DEV_SUN8I_CE_HASH selects CRYPTO_SHA256,
-hmac-sha256-lib (also priority 300) registers first.
-__crypto_register_alg() prepends newer entries and __crypto_alg_lookup()
-requires a strictly higher priority, so hmac-sha256-sun8i-ce wins the tie.
-
-On H6/H616 this demotes ahash hmac(sha256) callers such as IPsec from
-inline ARM64 SIMD.  Incremental callers fall back to hmac-sha256-lib
-while paying a full memset() per init and holding CE runtime PM active,
-and digest() calls incur kthread wakeup, ce->mlock, DMA mapping, and IRQ.
-
-[ ... ]
-
-> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypt=
-o/allwinner/sun8i-ce/sun8i-ce.h
-> index c438cdb6af71b..b8311f24744bc 100644
-> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-
-[ ... ]
-
-> @@ -76,7 +77,8 @@
->  #define CE_ID_HASH_SHA384	4
->  #define CE_ID_HASH_SHA512	5
->  #define CE_ID_HASH_HMAC_SHA1	6
-> -#define CE_ID_HASH_MAX		7
-> +#define CE_ID_HASH_HMAC_SHA256	7
-> +#define CE_ID_HASH_MAX		8
-
-[Severity: Low]
-Should CE_ID_HASH_HMAC_SHA256 also be handled in the software-padding
-switch in sun8i_ce_hash_prepare()?
-
-drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c:sun8i_ce_hash_prepare() {
-	...
-		case CE_ID_HASH_SHA256:
-		case CE_ID_HASH_HMAC_SHA1:
-			j =3D hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-			break;
-	...
-}
-
-Current H6 and H616 variants set hash_hardware_padding, so this path is
-not hit today, but sun8i_ce_register_algs() only rejects software-padded
-HMAC on ESR_H6.  Any other variant without hardware padding enabling
-CE_ALG_HMAC_SHA256 would leave j at 0 and fail every request with -EINVAL.
-
-[ ... ]
-
-> @@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_=
-id)
->  {
->  	switch (ce_algo_id) {
->  	case CE_ID_HASH_HMAC_SHA1:
-> +	case CE_ID_HASH_HMAC_SHA256:
->  		return true;
->  	default:
->  		return false;
-
-[Severity: Low]
-Can sun8i_ce_hash_prepare() leave HMAC key material unzeroed in rctx on
-DMA mapping failure?
-
-When sun8i_ce_hash_is_hmac() is true, sun8i_ce_hash_prepare() copies
-tfmctx->ipad and tfmctx->key into rctx before dma_map_single().  If
-mapping ipad fails it jumps to err_unmap_result, skipping memzero_explicit()
-on both; if mapping key fails it jumps to err_unmap_ipad, skipping key.
-
-Callers such as algif_hash free the request via sock_kfree_s() without
-zeroing it, leaving up to 64 bytes of copied key material in freed slab
-memory.  Zeroing rctx->key and rctx->ipad unconditionally on the error
-path would close this gap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-hmac-v1-0-=
-c8228105579b@gmail.com?part=3D4
