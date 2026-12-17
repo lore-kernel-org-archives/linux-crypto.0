@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797483708;
-	b=bOHAJlaQNS0iz7i6RrmhjtAo/cUHGfhvG7+9iwIkkLU7ERAJWmkl5/NGOQKKUCy9ERFD
-	 JVe1revtStjzFXGnrJEPrN37PhJyo61ZWU6I16RP7AShN76M96GepmSn1x3/CvtK9RJx2
-	 fjYX9QEIoBTjCG6GXkHd/77D/Le+FcJMtHZ+oHhc2ksiNT6B04ISnmUzJnIPvayg1qcpP
-	 gkv9v1JoruSZFIWYw62fv0DWGpgVLYJwkOCVBIkrEXdKh3adFirnbJv/FVvaUm9nRU3x4
-	 RdHS88WJ8A9YPdM+lSP+jDf+NwtPqUUWGaYFkUBT/3e1OrBrs1IxpvKktvN894QlP1A==
+	t=1797487052;
+	b=y6qEpbGuDv+WsGxik6GQM9qZ/740NZOuES7Ux0VAr4evRJtl7Xl87PtldOYUPKDw2ird
+	 UMHXbbzRKItpA26ZidIwcDdFeorugvGx+gq7OJYhHMOduPXYS+RZth/BNLAN8jPDLNIdQ
+	 K4oKTaKLpzHDuLZhJPDyJDlwGNIt8OU3HhApX6qDZ4WztyCOXNtj238dh7aD6XKsbdRk5
+	 PGVTaEjgVzZmK6LENDWg/IqiIn1uTOSPV7nlQtGNQIhd57i4KjHwy1noOVyKNMYxamGxV
+	 BQTaVGD4ykjXB26F1eCObpsV+SOuMKYMNOdj3c/BDPwXfP1uvLtQQ2Jr6jjRdyJ2Peg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483708;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BDFWA8XvhsayVpJAyl7gy2gl1TS1l6CYh9jLvkdrzJA=;
-	b=jQ4yV66m623YTUSKEerGMEeKIYGtub9IXSOPJ/NVL9HsXcaOpJdFIB5x71fcmuITihqF
-	 Mq7eZ8KuETcXZTDodrV2+TluFWYzTEki2CkdWcpj4/8yql8qMTSr9PB9FBzbjAeHvXr6d
-	 YRziAoRyKlM12UUWA1QsH0GH6Hy5/ZzBMXArnmj1JYLy5wxqr6r+Jlb3KsdnCBsjBSeDt
-	 EvhQcyM80QjNZzWdSVmwq5vAR+GAxO7cZYcW2OwZioEizex7IRxvwbG9I0h3xIOZlaGsx
-	 n5slrZXYMO1p/fk4w353MR3N4tLFfgDh5Fat0qw7i5LNMYv6pY7FndC2ERTYtDm71iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487052;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7Q5MSVkffw4yxSF00z8pAnCZ0FEuLUywwVPNZk6TGI0=;
+	b=uFDZEcJFHi0sfsf+vix6DCem0YG4tGQsGtgCw8qfm1vsx1tqSk0OYq6nRbRmsaMtdHh9
+	 GjTYOFA6IAmOMSIm4ck536fY2+TkadS2iO/2h++S0YJnIzhAlW2Tty+yFcXAumwYAXn1a
+	 mE1ipwd4K6rOpaU7D3oSgr8xjUNw+g47ItedjxjCAiQ+BZ7VyvFfgWN9Uo3HM9aHU3z3W
+	 qj9JbCRzozrkaRAH1xZH3QWBAH4BaVqquByrpCtugv3oG4drKKtoWKezG9fBMcOUR0ebJ
+	 yu+LAu4B+TmcpXJ8G5ZvVmKaMC0kKTHtTbgmjsyZVsLhtZsQtfekT5bhVg74ko3HSfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjW1ymyB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUPwacMe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A95606A31D
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 05:01:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 524F2606A31D;
+	Thu, 17 Dec 2026 05:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjW1ymyB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ECB71F00936;
-	Thu, 17 Dec 2026 05:01:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUPwacMe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 816CA1F00936;
+	Thu, 17 Dec 2026 05:57:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797483707;
-	bh=BDFWA8XvhsayVpJAyl7gy2gl1TS1l6CYh9jLvkdrzJA=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=kjW1ymyBatr9DF9FNQ0AJLABCTo2d7JfWFt3ZsDg6GcPiCAKbsAa7MHEptGbBT5/1
-	 VzT5XAkRKCP82+Uwwd2LntWIyFlMOkSGxeWjHUMeL5OX1AKNi09HfO0AbJY2c19KW/
-	 Qt5Z8AYamJ8bAtDqhkhXC3q81xtFdLywsoqTC0H1UhGBbyzG1vFDR460rFqZ5wydUB
-	 cBcvyE/yadlXE1/LE+/RylGLb4eRzPMPK9Be9PXYvBLxA9JlRQkHlZ6Qjd76DjpSTI
-	 OfE5wk7x16V5c5q39C7DN+Y/drEzzgNOvBsT42B3CVF3OV9e/ZoBl5R8d32isSyPzg
-	 knStAeD+xRWwQ==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 52150CE10D6; Wed, 16 Dec 2026 21:01:47 -0800 (PST)
-Date: Wed, 16 Dec 2026 21:01:47 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: NeilBrown <neil@brown.name>, mt4022@columbia.edu,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
-	"David S. Miller" <davem@davemloft.net>
-Subject: Re: [v3 PATCH] rhashtable: Rip out unused null markers
-Message-ID: <bdc135f9-90a5-43e0-9758-bc653bbb0f85@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <179685458474.34864.12946282341720380272@noble.neil.brown.name>
- <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
- <ayDgAKDznx-wGogi@gondor.apana.org.au>
- <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
- <11445ea1-fa5a-4eab-ae52-0397b87c8471@paulmck-laptop>
- <ayIOBJgh5OOBA-eS@gondor.apana.org.au>
- <49690741-c828-4bec-a672-e1413fa2cc5e@paulmck-laptop>
- <ayJO8jx0OAqs3HFq@gondor.apana.org.au>
- <abd82cc7-a53c-485a-8160-32505bc876be@paulmck-laptop>
- <ayNRxD3FjH2twXrW@gondor.apana.org.au>
+	s=k20260515; t=1797487052;
+	bh=7Q5MSVkffw4yxSF00z8pAnCZ0FEuLUywwVPNZk6TGI0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YUPwacMe9v1E0WTqxUrI03lhY6DslOyemCJ0Y9e1N57xCoVuaXu4cwB5NIJaFVuB5
+	 fDgqVB7Rz+/IeWldn7CltuYTFIi/5nIkoiD4TUcNakFi+ja4Rdd4e4AvOmYE5o+nV/
+	 FzAuAO9+pvoBMJYyijfk5YKsjoIV5V/7amZR+SRnGZeZ8CNzAEMgRjC17h+tPzewSw
+	 ihqKTaRc3/3V6hOXkgIoDmG59ZUCXh3YzOSq5IjPritVjQFo3tNMiVSxv1JslTlF4z
+	 Mwnx83WwerUUbt49BWdY799pdszeYvkG9fA+W0vaPLcN7RBPYsN9orgWYcoKtFjswY
+	 NOoCElRM/MLrw==
+Date: Thu, 17 Dec 2026 07:57:28 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayN5yBOdiMQcgh_x@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-38-jarkko@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -85,39 +85,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayNRxD3FjH2twXrW@gondor.apana.org.au>
+In-Reply-To: <20261217000802.3450604-38-jarkko@kernel.org>
 
-On Thu, Dec 17, 2026 at 11:06:44AM +0800, Herbert Xu wrote:
-> On Wed, Dec 16, 2026 at 09:27:47AM -0800, Paul E. McKenney wrote:
-> > 
-> > If we follow the normal RCU processes, this would go into v7.6, that is,
-> > not the upcoming merge window but the one after that.  Does that suffice,
-> > or is more urgency required?  For that matter, would it work better for
-> > you to take this patch along with your use case for it?
+On Thu, Dec 17, 2026 at 02:08:02AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> That schedule works for me.  I have wait for the two existing buggy
-> rhltable users to be fixed first, so I don't expect my patch to land
-> until after the next merge window is complete.
+> The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
 > 
-> > commit 41568136b42d7dcc8180b25076450bc0d3358604
-> > Author: Paul E. McKenney <paulmck@kernel.org>
-> > Date:   Tue Dec 15 22:01:40 2026 -0800
-> > 
-> >     rcu: Add rcu_assign_pointer_release()
-> >     
-> >     This commit adds a rcu_assign_pointer_release() macro that is like
-> >     rcu_assign_pointer(), but which does a smp_store_release() even for
-> >     NULL pointers.  In contrast, rcu_assign_pointer() does WRITE_ONCE() for
-> >     NULL pointers and smp_store_release() only for pointers that it cannot
-> >     prove are NULL.
-> >     
-> >     [ paulmck: Apply feedback from Herbert Xu. ]
-> >     
-> >     Link: https://lore.kernel.org/all/20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu/
-> >     Signed-off-by: Paul E. McKenney <paulmck@kernel.org>
+> For modular trusted keys, also test recovery after reloading trusted.ko
+> and rebinding the TPM driver.
 > 
-> Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
+> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Very good, thank you, and we will push it along.
+OK, so this could be whole a lot simpler if written in bash. I was just
+in mindset that I could not use tpm2sh command in it, and this is why
+the somewhat large C based kselftest.
 
-							Thanx, Paul
+If that is fine, I could do that, and this would become much more useful
+for review purposes. It would of course have `command -v tpm2sh` as the
+skip-gate.
+
+This is something I wanted to do but somehow ended up into this odd
+conclusion that I now regret.
+
+I mean this is whole a lot more digestable and easier to cross-check:
+
+	id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+	trap 'keyctl unlink "$id" @u' EXIT
+	sectors=$(blockdev --getsz /dev/vdc)
+	dmsetup create data --table \
+	        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc"
+
+	# ...
+
+Br, Jarkko
