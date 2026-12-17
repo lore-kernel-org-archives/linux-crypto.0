@@ -1,64 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509481;
-	b=yxEt8glkEL9usN8vctKBbIKhMhJg5gMmk5LnbC7tSXTIOjxs3AsR+hTIgklRz7L+sLxC
-	 N9Ls+JPvDD/I1FYjNv0kUtohOQ5hGwCUWtOb6DOmFAqoD82C0zNbKXs+vvG2N6BV9n5nl
-	 wOpyOqAn7CGayPWc7/66FCpfPopd7J29tyt4SLEn0D+kYtjqDc+itYeIUKIX/Y55vIwxq
-	 2jhD8ziS1PrUfDiYrSLuek3viQB7YnZL0yfkyMNF6zLAutaKEZYt6ujq/6/i6rbmpXsB9
-	 kKrDZhlfNY6OI+Hfabw9+1xApv4qPxCog5ZwhbvIRR9s1P0A6tw7wyS+NwoIbZ0MSfA==
+	t=1797509508;
+	b=rmv3jKJNWIZeOam6mGlDfNUO0/T5SLR1EeY0sT50d1axqGgKCzfKQBusj7AiBYuW3fTs
+	 5JaBwpPSNFsUjLaPeyP0yknwmSli1NReU0MvzYSwsIkvA6tjTj2e/UruFAPgIwzVyGWBq
+	 LlFk3j8XSpnL9CbDleDi014jkShp4v4//b5O9oyJOHISx+aAPbFoNFfMnMJJSOObViGxN
+	 qcQ5vOhVaGPocJcT455bL86BYEvJVhtliM46SLmyxxVYuci6P3WQx7N1Eds0YIK3cUPhc
+	 tadVZQh3j8ItgOgg7POeITqGKBzdyLBe9n3D5jrIBL/x1lNvSvxXqldYQDS6+tKZf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509508;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=KH9kM4VJTWJfaI3zb5s/i3sXPhDziaVloRszzmuJses=;
-	b=AlIfrjAetBPn2Tt2+2gUwNvX6GbVCWeU0weiBmwbwOEBybqtgS4X1ih6r43lOXE05krh
-	 SKWaGMqhkJIS546OB7awENxtamjs0Pf7u7S9vZlfP8ThSC/D1WlSiu3Rh7AYyVxbwdR9d
-	 ldY/7uxJa3FI2ypMfnvcsVv7uvCXGK3srlujE6e2BX/hHDJC98fty9ul3PfoHrp4Zg0yN
-	 5CwAT/zXdmU4TXpViajpkoy6lNLWPz0ghVuSXqVAXXMcl+HjHaQYDTUfM1uY7Adcy7ge4
-	 b6w640WGx0Yc+bIft64ikLqRIS6ey7sZC9TL3TSWFdzxN3BTZpzkT+EKUGPx2VXFePQ==
+	bh=IHR0LISTBfwBX+x8+F8Fmn26Q/4kUHDf7fnurQledTg=;
+	b=MselLUnnztUv4hrH4aFYQRngfSOrv0zckcmbMFChjRnpXcqskYGlcWU9zo/ZYkEwoxTe
+	 f0acqeNLa5Y78wLAb3L/RQayTnucC5IsFORtmZsBbn+I+Ns/N9vU1xKtbWp6R6LS+IE6q
+	 gO1zD6d5vG/Lfvpl1EYIGd+rqSsn8FYTCJrMYLbaPSft8aXKz6MOmEevYOJXIzNFtwXFf
+	 wRMsc4wdaAB1W6rlrnOPVRB3lJWwCjQouGqfe9clh+ClAwwkFyZKcGhR63R5EboE/fhnm
+	 fd4TJPLTkyxYsbadJcUV+BhZn0INjp8iad0Utd2OZkZltFBKI4B6jv40YOXumdsSelg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gondor.apana.org.au;
 	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=quAwyLNB;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=qK3nojOn;
 	arc=none smtp.remote-ip=180.181.231.80
 Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9C9606A31D;
-	Thu, 17 Dec 2026 12:11:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F9C9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C0A606A31D;
+	Thu, 17 Dec 2026 12:11:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C0A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=quAwyLNB
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=qK3nojOn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=KH9kM4VJTWJfaI3zb5s/i3sXPhDziaVloRszzmuJses=; 
-	b=quAwyLNBGOjvOPsdKO6FfpJdIrwVZZDsZ/Oo3Iy2VQl0qKold4nfurqBxohg1IgcZR5cDivMDi/
-	IzheN3bg3Genm1OA+4m9gbPLun7FsUoH4hONhKaDOV75NCaUHwLZaoB28ZGdX4tBPUPdrs8tCN+jv
-	qKtmUsJ0YmonRSEcelJtsOqPXhtV/tMWgLZWVgeNZnqr3F72GjN+haZ7xscfxv0hH2IZExsy/G3Dq
-	szv9f9AqI/I7lNmJjgWRTs8OAC5rjFjDsszvBSu5b4RcdBeP8Vh+pArYmj2VSMIyz6xb6Qco+eeIl
-	siaLdlDMKHm/F4vnAwbfB8ipoImZ40o4UmSw==;
+	from:content-type:reply-to; bh=IHR0LISTBfwBX+x8+F8Fmn26Q/4kUHDf7fnurQledTg=; 
+	b=qK3nojOnxzenszO96Zr9I+Vw7j4GqcQT9UGqe1LhgJTfrTRvM2ir3Hot7nWsPhCd6IT0C8wmfVa
+	INljWGmFVpjsL8T5z4PXT4V2bELXFcsAolWwnwHDEy6zpgG7Tqy1BSfxXaWmY7mLmCBPabuSchXgH
+	wdeDSOi0ENhM68wvzlEwcLwDi7gQVUTGnfWfx6MPhNTonR3pJdtdZ254yUnMl7005UZdZUmkRbSrO
+	xzcTKZkX3lNQNbeU+Vjo4rMkm8SADsyapT8CSfP9OLrl343TdiMfxq3j0cqabkgwKlu98fmeRQwdc
+	7haropohK0S8z0q/cRu5x14F+VcAOnWUhhDQ==;
 Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
 	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAKK-0000000AK0b-45Ji;
-	Thu, 17 Dec 2026 20:11:18 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:11:16 +0800
-Date: Thu, 17 Dec 2026 20:11:16 +0800
+	id 1xeAKh-0000000AK18-0ZEG;
+	Thu, 17 Dec 2026 20:11:40 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:11:39 +0800
+Date: Thu, 17 Dec 2026 20:11:39 +0800
 From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
+To: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+Cc: Gonglei <arei.gonglei@huawei.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
 	"David S. Miller" <davem@davemloft.net>,
-	LABBE Corentin <clabbe.montjoie@gmail.com>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	linux-crypto@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: qce: Preserve negative destination SG errors
-Message-ID: <ayPRZJQIeVbwuNyx@gondor.apana.org.au>
-References: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
+	lei he <helei.sig11@bytedance.com>,
+	zhenwei pi <pizhenwei@bytedance.com>,
+	virtualization@lists.linux.dev, linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: virtio - restore the IV of a request the
+ virtqueue refused
+Message-ID: <ayPRe1DzS0ilKhrb@gondor.apana.org.au>
+References: <20261209163359.601162-2-jmhautbois@baylibre.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -70,54 +75,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210-qce-sg-errno-v1-1-5e3118ec410d@oss.qualcomm.com>
+In-Reply-To: <20261209163359.601162-2-jmhautbois@baylibre.com>
 
-On Thu, Dec 10, 2026 at 12:23:39AM +0800, Wenjia Zhang wrote:
-> sg_nents_for_len() returns -EINVAL when the destination scatterlist
-> cannot cover req->cryptlen. The skcipher request handler negates this
-> negative value and returns +EINVAL to its asynchronous caller instead
-> of reporting a failed request.
+On Wed, Dec 09, 2026 at 05:34:00PM +0100, Jean-Michel Hautbois wrote:
+> __virtio_crypto_skcipher_do_req() replaces req->iv with the output IV of
+> a decryption, its last ciphertext block, before queueing the request.
+> When the virtqueue is full, crypto_engine retries the request (-ENOSPC),
+> and the retry decrypts the first block with that wrong IV.
 > 
-> Return the negative error unchanged, as the source-list check already
-> does. This fixes the internal completion status for a short destination;
-> normal selftest vectors do not exercise this error path.
+> Restore the input IV when the request is not queued. Updating req->iv
+> only once queued would race with the device on an in-place request.
 > 
-> Prepared with assistance from OpenAI Codex.
+> With a virtio-crypto device throttled by QEMU, 4432 to 6522 of 8192
+> concurrent cbc(aes) decryptions came out wrong, none with this patch.
 > 
-> Fixes: 4fa9948ca5bf ("crypto: qce - check return value of sg_nents_for_len")
-> Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
-> Cc: stable@vger.kernel.org # v4.5+
-> Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+> Fixes: 4e0d352af04c ("virtio-crypto: enable retry for virtio-crypto-dev")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
 > ---
-> This fixes a pre-existing error path noticed by Sashiko while reviewing
-> the QCE skcipher DMA-bound patch. When the destination scatterlist does
-> not cover req->cryptlen, sg_nents_for_len() returns -EINVAL. Negating
-> that value in the request handler changes the failure into +EINVAL.
-> Return the error unchanged, as the source coverage check already does.
-> 
-> The error was introduced by 4fa9948ca5bf, first released in v4.5. The
-> patch includes the corresponding Fixes tag and a stable Cc. It applies
-> directly to next-20261208, 9506959bd8b3.
-> 
-> Testing:
-> - Tested on Kaanapali MTP (SM8850 revision 2.0). Probe observed internal
->   completion statuses of -22 with the fix and +22 without it. The public
->   entry returned -22 in both experiments.
-> - The standalone patch builds with W=1 on next-20261208 without
->   compiler warnings or errors. Checkpatch --strict passes.
-> - The normal full-selftest vectors passed with and without this error
->   path correction, so it is submitted independently of those fixes.
-> 
-> Review report:
-> https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
-> 
-> OpenAI Codex assisted with the history check, source/error-path review
-> and message preparation. The prompts requested a standalone correction
-> of the reviewed errno defect with accurate provenance and testing
-> claims. Hardware testing was performed by the submitter.
-> ---
->  drivers/crypto/qce/skcipher.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/crypto/virtio/virtio_crypto_skcipher_algs.c | 2 ++
+>  1 file changed, 2 insertions(+)
 
 Patch applied.  Thanks.
 -- 
