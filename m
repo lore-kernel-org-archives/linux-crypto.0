@@ -1,81 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797514261;
-	b=4EFygkK1jjki2S1gK5U77uP1jujpanTNDWy8zFOjc2kao/aZvjcN0RaEeLGWLcHyLa/Y
-	 DCiCbGzV80IZYED/pxnbt93srgM4hhYfDJ7k5JHKGUOga6/roZXtgg+xztI8XPxTd+ggK
-	 DNTw8jjfHCAEHcNYBlwRR0+na9YoQQImfikY7rRyCJkjRsrmktEU8zykSS0FjDGtCHcRt
-	 OmpLFzq2umFN7/pv+sA7BFev2uK/ekGTdACUDop/g56ZwC77R43qttNUqsHLWiuHIbKnT
-	 FN+JOKTVOvt4dcxU0en40tlbx0mS5w3f/dT6kTr3neRVBfUapBQJ1F0ukCiFIb5ogFA==
+	t=1797515269;
+	b=vB9s+Ltso5WmhVSjaxYM62t3icbsLzCgNY91LwIiCFyjrCStJP7dEFg3YbgPzMg/7y42
+	 2KbNVXmMBBe5yKm21+/9jQzEGtJAivVqmpv530flAtDhhRM3HDHk4ePZt5KGO/izkR38x
+	 pYdPIlMsKxVSrEdBT/FNBDn4Sa7sQOrQsMN4lGsiPQXD2LXHThniSHZBCJrQW4wW/IP0w
+	 1t6LqGq98eIUMQE9QR1ZbJ5NytJJR3do73lv56z0/c89DIBPxlFYLcCvdgJDk4nJsWC0C
+	 tqKkO8UXes2YKGOwKsdi7Zf6047F1FKRa8WVporL7yr0VxIVqtmNTUY6D5/kZDxxp+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797514261;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=st/X0Tn+m0qBWoWScxccBSVEHiUbKBbgTCGVoapvYeQ=;
-	b=SV/ruNSQLK7mSP/gzyW3/+59KD7oEQ9KNHmpfoJU+THXp9FceM7POtfE3JUtKiAMXh0u
-	 Ds51RGAmnvDcstHW6x6085dsiM2hlTFibTsNZbIZIMz6juqH4Tp7fY1WB+zrmiKUc1pYU
-	 jDOAgcGBiIK5+S/XDvOQ63E9dWeDprDe3UAUHaqFSsobM9BK8SNNK4RNro946/ZF/r1n7
-	 /VSTHuoUjz+tKwrIHGcFzsCl7VSzJ4CdJzznLDys7Lx0lYmfDv9UeQNt74K5GBUsPGX3L
-	 iGKdetIyd3e0Uq96JaF5MLcchTTUEWqF0TpYiK2tjns2B3l/m5cOzpytXUhssW0DKFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515269;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SD1x0JdZ4Ve8eq7ZyzSbbfl4yStiIongJ7tiJlitLNs=;
+	b=duY6z47pgt6WBiZmDGm9gjGD09O9CyMCR8bQBit2AuHbpdJZWNrzcRFrY8HsstvTUkP9
+	 W3XbSbXvTHMMHrNsShdcVDomVeVivmHgjxDnag09CuYd7F8K4aXMOjFHsQg88MYTxTMxT
+	 XBy6+G6Y0z1kM+8HB1S+NE5ujSi3I+UVGlbBrIhulSEejYNktkYRGrIndp9dWgyf140u8
+	 OCnAcHUE83ImDyQJ52zTdollwX55Up8PJkPvjHjR3ikGDVjXRkFhI56v19CaCB7DthwCB
+	 V1VviZQxxFcdt2jlfdv/i+hbTZ4BvyhCe8I57XeTbqOaWF4BGcJ3ReOmymuTON6KyAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=strlen.de;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB27606A688;
-	Thu, 17 Dec 2026 13:30:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB27606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 0f7623befa1e11f19a56ed5b684f684d-20261217
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NAME, IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR
-	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
-	DKIM_NOPASS, DMARC_NOPASS, UD_TRUSTED, CIE_BAD, CIE_GOOD_SPF
-	CIE_UNKNOWN, GTI_FG_BS, GTI_FG_IT, GTI_RG_INFO, GTI_C_BU
-	AMN_T1, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:afd4d228-caf9-4012-aa7a-0304f885318c,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:afd4d228-caf9-4012-aa7a-0304f885318c,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:f5b28145d1d99ce6302c2cd206a000b5,BulkI
-	D:261217213046E7HZ3CHS,BulkQuantity:0,SF:17|19|38|66|78|81|82|102|127|153|
-	850|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:99|1,File:nil,RT:ni
-	l,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,
-	BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_ULS,TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0f7623befa1e11f19a56ed5b684f684d-20261217
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(106.47.123.78)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 388727971; Thu, 17 Dec 2026 21:30:44 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Guicai Ma <maguicai@kylinos.cn>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] crypto: af_alg - set ctx->more on partial copies in af_alg_sendmsg()
-Date: Thu, 17 Dec 2026 08:30:39 -0500
-Message-ID: <20261217133040.2983234-2-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217133040.2983234-1-maguicai@kylinos.cn>
-References: <20261217133040.2983234-1-maguicai@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF50606A323
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 13:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF50606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id CEE5260344; Thu, 17 Dec 2026 14:47:39 +0100 (CET)
+Date: Thu, 17 Dec 2026 14:47:39 +0100
+From: Florian Westphal <fw@strlen.de>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "Paul E. McKenney" <paulmck@kernel.org>,
+	sashiko-reviews@lists.linux.dev,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
+	"David S. Miller" <davem@davemloft.net>
+Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
+ RCU grace period
+Message-ID: <ayPn-1yuQsbZpXAl@strlen.de>
+References: <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+ <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
+ <ayDgAKDznx-wGogi@gondor.apana.org.au>
+ <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
+ <sashiko-outbox-270234@kernel.org>
+ <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
+ <ayFT6yHcVClppNif@strlen.de>
+ <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
+ <ayGAasH-MOW2J7Oq@strlen.de>
+ <ayINQS9Q65DTLA0G@gondor.apana.org.au>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -85,55 +75,47 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayINQS9Q65DTLA0G@gondor.apana.org.au>
 
-af_alg_sendmsg() sets ctx->init before the copy loop but only updates
-ctx->more after all bytes are copied.  If it sleeps in
-af_alg_wait_for_wmem() or returns a short write (copied > 0, size > 0),
-ctx->more remains false even though more bytes are expected.  A
-follow-up sendmsg() then fails with -EINVAL, AEAD can process a
-truncated message, and a concurrent skcipher recvmsg() drops
-CRYPTO_SKCIPHER_REQ_NOTFINAL and clears ctx->init.
+Herbert Xu <herbert@gondor.apana.org.au> wrote:
+> On Tue, Dec 15, 2026 at 07:01:14PM +0100, Florian Westphal wrote:
+> >
+> > I see, so it narrows the problem down (can't find C_rename while it
+> > hasn't been re-added yet, while as-is we could also miss a lookup for
+> > 'foo' when 'bar' is relinked to the 'baz' location.
+> 
+> So in general rhashtable has never supported SLAB_TYPESAFE_BY_RCU.
+>
+> IOW we have always required the users of rhashtable to ensure that
+> there is at least one RCU grace period between removing an entry
+> from an rhashtable and re-inserting that same pointer address (it
+> could be a totally different entry) into the *same* rhashtable.
+> 
+> We did have some support for re-inserting the same pointer into
+> a *different* rhashtable but that apparently was never used.
+> 
+> Also, even if SLAB_TYPESAFE_BY_RCU worked for rhashtable, for
+> rhltable it simply does not work due to the embedded inner list.
+> 
+> Since this rhashtable feature was unused, I was trying to remove
+> all the complexity for it (nulls lists), which led Sashiko to
+> find these two existing users that were using rhltable in this way.
 
-Set ctx->more = true before waiting for write memory and on early exit
-once copied is non-zero.  Errors before any bytes are copied leave
-ctx->more unchanged.
+I will remove this code, the delete and re-insert after swap
+will happen on a DEFINE_HASHTABLE(), not on an rhltable in
+the near future.
 
-Fixes: 2d97591ef43d ("crypto: af_alg - consolidation of duplicate code")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
----
-v2:
-- Only set ctx->more = true when copied > 0 (before af_alg_wait_for_wmem()
-  and on early exit with size > 0), leaving ctx->more unchanged on
-  errors before any bytes are copied, as pointed out by Herbert Xu.
-- v1: https://lore.kernel.org/r/20261207133609.1453470-2-maguicai@kylinos.cn
+I will take a bit because LLM reviews pointed out older,
+unrelated issues that need to be resolved first.
 
- crypto/af_alg.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> To re-iterate, you must not remove an entry from rhltable and
+> then reinsert the same pointer address into the same rhltable
+> without waiting for an RCU grace period.  The inner list used
+> by rhltable simply cannot support this because it does not have
+> a nulls marker.
 
-diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-index 097e20abc9871..a5be6b79148d3 100644
---- a/crypto/af_alg.c
-+++ b/crypto/af_alg.c
-@@ -1061,6 +1061,8 @@ int af_alg_sendmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 		ctx->merge = 0;
- 
- 		if (!af_alg_writable(sk)) {
-+			if (copied)
-+				ctx->more = true;
- 			err = af_alg_wait_for_wmem(sk, msg->msg_flags);
- 			if (err)
- 				goto unlock;
-@@ -1120,6 +1122,8 @@ int af_alg_sendmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 	ctx->more = msg->msg_flags & MSG_MORE;
- 
- unlock:
-+	if (copied && size)
-+		ctx->more = true;
- 	af_alg_data_wakeup(sk, min);
- 	ctx->write = false;
- 	release_sock(sk);
--- 
-2.47.3
-
+This only used an rhltable because of automatic sizing, this
+never needed paralell insertions or even async grow/shrink, all
+adds/deletes happen under the same mutex.
