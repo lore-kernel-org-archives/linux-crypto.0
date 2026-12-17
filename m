@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466094;
-	b=TlmHyyVf/ne/zp03o6bdyNtabimsU8D6IR5IoO63DI5PjMzLWArTPcboa4ZK/pGwan4I
-	 aF9ZNLIUOIwdBBZOhW9EkXF2A3Y2O/SL3gVFVl2MyWopgYj6QzNVutT+cHeSKVaEhznf7
-	 40IOdJ+GX4DD4k5Lh3Eb9PsKYmIgOBsN+glmzQlYdXKLj5/PppoqK2dfpvsWm5RUHixkQ
-	 VVJXNi8DMfuI/0cJKV9tP4BscOLN68QtA8E91BUQxUHkfp1GZisnumL8Hdi6qoZIPB085
-	 75DkbFHP99Lzxg3csF28yqsFPUHJHvJhCgbT2KJ8DKzn3fCEoGRMRhIudpZ63dNdBKQ==
+	t=1797466101;
+	b=Ate7co2lbbZKlKo7S1WkP9Lq+FSzdXqnYSsYSAfbMYTcH0ktd+vxJ0NYGAivFn5ERBMG
+	 iLHQ6ZGw6wPjruajonzoq1OeSf1UWPpg2/pxh/EWnce8mNm7XNlTqj51mzcuLrbPX0cRT
+	 Mz9Qi5jdf+QWkmymbZC6Fp7DblbxXysVRzRncvY0TgFW+4V0paN1JPmL8NEefIomgQOK8
+	 CTDbgLUE7ebV8KqUgPztWXbn9rXzbRx9RRp3Pn+UJlqJt9Ifpjq5IwwtxCLZ0xWAAV5FV
+	 zBnlwxbbx1afiNGFudOU7NFXMc+vZKl22r3Bp7zuv2gO4kq7u2g+oRXwRkzg7NCTq0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466094;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466101;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vVIeNzbb5AXsJBJD7EdmWGRsV+erJWZem1aA8l4VQH4=;
-	b=MBin4tFgrX1GUju0omCDOdYuQcir61sHf1XIoByODfHFgD4+OZG6BcVGNzsfzFfIhJHM
-	 NU49NayJ5cuZTiIV10D+GvUBnuzfTAaqatuTrst3cAphDhC5DgXMulWHGOql/MNlgjqWD
-	 YhINaofRWQ4uRHtVG1+T9pkxAAXeII/TBNdBw0yoKne4UIJWSuivsplcqZf+Lw5VDbg+E
-	 5LQdHbuuVlfGNr4XuEQC3G6u8DR3oswY9YGGdyrh2ciPeQDxAc4dBX1s3wcqUOJXeFFoh
-	 Ki+HFTVW8FNcmP85uEZ7lTQnd6Ib9S7BavvYR8T/CB10TmBpULH9WZjL6T2oZaKK4Pw==
+	bh=XqcqKTuHEALOX+1lk9TiFnFHpGlqJPdtx8Acc8qaSFI=;
+	b=nXVIlMLyQSiSY+e469Mh8LHSPWIWd7i05xwnLCynAjBbAVTfOttEgNCql+SAtNi372lC
+	 Bz5vpAejeG32huJeN6FJ5WbE3uAg2LfGT6zKdZSODrS/xwDk8UP7YGGMEOl4kSnctQq5c
+	 kvvOBraebJ9sRJsQS2VZZJ642U0XVN5q50QzGcQkygKqAlA99QXHEGDR3KM0zv6Mtg1yR
+	 0lhxi8U6jujXGLnGf+Iu9xFTLLYv2HWImASzK6+p5Q192yunWl+POxgDih2bxqZoiElgn
+	 7x0E2IZYwbmo3XWw1mJezjtHHkl8nt36lYbxSGIDjdn0qo9m5HNK/EyBraBrxqLmJ+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ayi1sV/P";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8cs41Oo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0CE36606A321;
-	Thu, 17 Dec 2026 00:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A487C606A326;
+	Thu, 17 Dec 2026 00:08:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayi1sV/P
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2E70D1F00936;
-	Thu, 17 Dec 2026 00:08:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8cs41Oo
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D43DD1F01567;
+	Thu, 17 Dec 2026 00:08:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466093;
-	bh=vVIeNzbb5AXsJBJD7EdmWGRsV+erJWZem1aA8l4VQH4=;
+	s=k20260515; t=1797466101;
+	bh=XqcqKTuHEALOX+1lk9TiFnFHpGlqJPdtx8Acc8qaSFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ayi1sV/P3EfwgbsKmlEVHF5gSaYDJfDnE5PwQRiX19tK4WHlAWxZ3yRWDWboRqQWH
-	 bSp8XLMGSyBy9oR816jnve55zap/somqWmsU8rrFBCISHglYUoDeXUT1JAt0Xqb+Xo
-	 hzUhLew0H8AmlOs4ldv8VIbrLZig0nO4kgVTgx+CCmssGXWlTBCK+ehTCSPX7VZENe
-	 SbVBapBEzaoTkM3fOp81qbVeJMfcMizENOxO7sUOSXp+3/psO1cqAe8BTos16Y72sn
-	 eAeOA3z1zypyRpMmHJt5I7/pSh28XHCVkjbYHF4pkhJZFj1SGffFKAIu8yXIpLYms2
-	 uTArJrdz9FRtg==
+	b=N8cs41OoWhJiwQcTKGunTqYcim4mcR3n915JP0UlI1b87I7V1NYkFr3mv28cwpEVC
+	 K3kvUUTlrKk+OH7uK4SEi47pSuRFDyg91hHmVQYz5JvcBwGzmh5IVnzgoEFOkjG0ul
+	 KxizqaVPvWc+15NUvu4LRXPbWZLngofYm8beGs0ilfGNxpVSmVu52UAU+uhbqLAA6s
+	 g+85/bzDMJZQvlXMILIrr+w2xOdcJL4XewRO4CJcmK0iK3ufzSeIJaxUH2KLgSm9vF
+	 4TcGXK2Kpzs3oSLsxuezyieIqF3QdKxNkAhN3JAtJlGVANrRd7CZBO1Fo9Nxf3Eli0
+	 r0kN88Eo6II/A==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
@@ -75,10 +75,10 @@ Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v4 01/37] KEYS: trusted: Validate public_len before reading key attributes
-Date: Thu, 17 Dec 2026 02:07:26 +0200
-Message-ID: <20261217000802.3450604-2-jarkko@kernel.org>
+	Jonathan McDowell <noodles@meta.com>
+Subject: [PATCH v4 03/37] KEYS: trusted: Always use TPM2_ST_SESSIONS for TPM2_Unseal
+Date: Thu, 17 Dec 2026 02:07:28 +0200
+Message-ID: <20261217000802.3450604-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
 References: <20261217000802.3450604-1-jarkko@kernel.org>
@@ -95,31 +95,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm2_load_cmd() reads the 32-bit objectAttributes field at pub + 4
-without checking that public_len is at least 8 bytes. Reject blobs with
-public_len < 8 before dereferencing pub + 4.
+TPM2_Unseal always needs an authorization session. Set TPM2_ST_SESSIONS
+unconditionally and drop the unreachable TPM2_ST_NO_SESSIONS branch.
 
-Cc: stable@vger.kernel.org
-Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- security/keys/trusted-keys/trusted_tpm2.c | 3 +++
- 1 file changed, 3 insertions(+)
+ security/keys/trusted-keys/trusted_tpm2.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
 diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 30188a0ec676..621f8ffba17e 100644
+index 621f8ffba17e..df56901cb13d 100644
 --- a/security/keys/trusted-keys/trusted_tpm2.c
 +++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 	if (private_len + 2 + public_len + 2 > blob_len)
- 		return -E2BIG;
+@@ -500,10 +500,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 			   u32 blob_handle)
+ {
+ 	struct trusted_key_tpm *private = options->private;
+-	struct tpm_header *head;
+ 	struct tpm_buf *buf __free(kfree) = NULL;
+ 	u16 data_len;
+-	int offset;
+ 	u8 *data;
+ 	int rc;
  
-+	if (public_len < 8)
-+		return -EINVAL;
-+
- 	pub = blob + 2 + private_len + 2;
- 	/* key attributes are always at offset 4 */
- 	attrs = get_unaligned_be32(pub + 4);
+@@ -543,15 +541,9 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
+ 		tpm2_buf_append_auth(buf, private->policyhandle,
+ 				     NULL /* nonce */, 0, 0,
+ 				     private->blobauth, private->blobauth_len);
+-		if (tpm2_chip_auth(chip)) {
++		if (tpm2_chip_auth(chip))
+ 			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
+ 						    NULL, 0);
+-		} else  {
+-			offset = buf->handles * 4 + TPM_HEADER_SIZE;
+-			head = (struct tpm_header *)buf->data;
+-			if (tpm_buf_length(buf) == offset)
+-				head->tag = cpu_to_be16(TPM2_ST_NO_SESSIONS);
+-		}
+ 	}
+ 
+ 	rc = tpm_buf_fill_hmac_session(chip, buf);
 -- 
 2.47.3
 
