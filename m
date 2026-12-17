@@ -1,87 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516644;
-	b=18/5ZB7jEtN5pdLM+DxbpUiq0628FfMIesnUwzdmKHwNkHUJngqjulAt0/J19x/sReUC
-	 uO+6NIalfpJwABAcN90wx55WQdW2/M3/28VnayYfH2mOn475qiMWYnDGxGxDl0go/6CAm
-	 S64Ap/St+K0xt1qfLx8Y4IqHxaGsh7xWKUY3vpA4HhUwXhDeT960mJ/fXB+xvzl3FMqip
-	 PfD9pUxcFCIm1CCbH8zB9BareIqFqgOk3SGY1CTUc1ckvUGJ6LRmw6rUNh9ufjsslVg5R
-	 mp6+rXDqrwlq0+O6kOKmErG2ke09uEzznBHFDy3GP1Mc+XnWVYEseO+FtvF4pVo9BQQ==
+	t=1797516654;
+	b=5AaCeVwu6sq6muaLubEZtKNakLS6UYV71KaW8W6jKo62+2fE1YvXuzVOIsil0jnLs6lS
+	 jr/R1pcmtlO+7iKKMSCMk1KczSqpMe+oTatrqO0DpOfLvF2Knv/VluBLy5CmWxb2VqJ65
+	 VjLlSpneBRCzYlqydMVSNI6LRWdCENCVmP13hTORXuj+ASlZyMSsAR/wF/dFT0DgGg5Fa
+	 FAIUbMyb2HUcRW4MaBKhrGQcZ1VABz7QXgnb/1uf8Zhk0Wo4Hx1JfpBy4sCoIZd20MbXZ
+	 TMCCm0h7QkvzImz2ddkwBXkBbrIxx64Oi7AyV5UHGZ5Hum4L6GB+G4Ifjj3cnFJAX9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516644;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oheUwSB/CTvRbMShpwKTGjceF/RoJ4ZQmRCFqlVPBr8=;
-	b=iUbNOBNrv0ntEZS3GmJFMhFwqQUTXK6acyAa5fwnkdR3v2ZNIOCzuPxtB7ef1QDfS/EU
-	 YllCBpqQJEexsIMNYOF7y69Le0WDrxPW4mRFiTEEC3KlJavO95+tHt2vMn2U0tIFrl76G
-	 TWzs7PyLgPIYbwoHOCSqleAFwCrAQPveHS+Rm2DltJFtGOAyPBrI/8MfRwCpq66PxZ+zY
-	 Wwwsh+LiGuZL1tFY8PoOy040sPYRWUv5GHeMIQBxvUvWZ9ZWhrXiq4MGjkA6IzdU5XLAh
-	 yNpup25EMVB3xQGpDBsabOwb+28VBGYqzQTrnUKWzY1RhdbYA2mHtYhDPT+g73Y+sBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516654;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UenvK6BOQ0bNAv2BHbtBtDsZg6tp7B1f0EKBk5muBa4=;
+	b=UONIiDIqFmE+Tj+R4ByUJpzX8hKr87yJCIEaNAnrRhsgzgXS/V6maQXkMTErjbdnKl07
+	 dnAK0u00zfCFHaFpcwlGPzxIPtJ+6ulnsVmkm4vce8PMiy9DXI/yGx6Na0XbHnz5dyGnI
+	 w2dRylRH9uymFqhezCBNE/VuesWzMtc4h4XSWPgqNGrKm6wmwOrd4ADY92tJsQLqfcbTR
+	 Pb4KEDTPoi7OV68lyaQ0KrS/KqUT+10aFCVvms9BRjBxotB4pPfHYWlzQYuXVBee0gpQR
+	 ni7aRY6LsY5wmVVorAPnFmg68SAk331kzpNJKN5fihLp/JzHU9qrjuqwemMrmkLSbsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=NM2OrEB3;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z;
+	arc=none smtp.remote-ip=91.218.175.219
+Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80952606A31D;
-	Thu, 17 Dec 2026 14:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80952606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E51606A323
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 14:10:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E51606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=NM2OrEB3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=oheUwSB/CTvRbMShpwKTGjceF/RoJ4ZQmRCFqlVPBr8=; 
-	b=NM2OrEB3PK+E5+8voevG3nzEpUM7iHGIJWQ5I763x2HAF6ErbBvEnQv0QUKmFGDxKULCFtk9+Py
-	ObQiNNOZTX7VB/xf7lCGpvTZbNQA98wMP+b+QuAPDNqul9jOAgWFK/93YAMRlWTiygZtaBhn4kHkc
-	IXA9GFy0h2kVUATmgrYD1q9BkSLaW5lAyFqhDlzltER48gFtEpY9YWPUAiWfrEMe0mztr/66GuLrw
-	TscbOs7Ta4BaA7welj1AkhDe0eDcSVpTkZzvjsIey+uIjRj3yFWj6dzjPUqidFKASRc2il8roWZl+
-	RAbIg0nyv58fjnmJ4vdB6cVvaDN0Wtc8/6QQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeCBl-0000000AMPa-1LTH;
-	Thu, 17 Dec 2026 22:10:34 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 22:10:33 +0800
-Date: Thu, 17 Dec 2026 22:10:33 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Florian Westphal <fw@strlen.de>
-Cc: "Paul E. McKenney" <paulmck@kernel.org>,
-	sashiko-reviews@lists.linux.dev,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	NeilBrown <neil@brown.name>, mt4022@columbia.edu,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	linux-crypto@vger.kernel.org, tz2294@columbia.edu,
-	"David S. Miller" <davem@davemloft.net>
-Subject: Re: netfilter: nf_tables: Illegal reinsertion into hashtable without
- RCU grace period
-Message-ID: <ayPtWfZQ14hGuCpL@gondor.apana.org.au>
-References: <ayDa6MPH1bHBJ05h@gondor.apana.org.au>
- <ayDgAKDznx-wGogi@gondor.apana.org.au>
- <ayD6e6pN6vv1jyGS@gondor.apana.org.au>
- <sashiko-outbox-270234@kernel.org>
- <ayEDZ35tX7MUB-3q@gondor.apana.org.au>
- <ayFT6yHcVClppNif@strlen.de>
- <8a824877-1e18-4995-80ea-5a9ee602eafd@paulmck-laptop>
- <ayGAasH-MOW2J7Oq@strlen.de>
- <ayINQS9Q65DTLA0G@gondor.apana.org.au>
- <ayPn-1yuQsbZpXAl@strlen.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z
+X-Envelope-To: linux-crypto@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xqABpg4C2BcZABxz7KWCOu9YXFJOwoR1ZJJ6dVOKpO0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797516650; v=1; x=1798121450;
+ b=P1PmCi1zbo9ioUoIKEUzjqHqbfANs/PmO3wpTVHp5388PPm5ys911X+2WN39Um0K5U5ugJpl
+ /adXtqX9YA98I8HaZY4/QPIPRgNphspqSBma94hj2wyyVImk9LO3/CkNWfeAL0xCBTM0CCK1jqX
+ cilW+R3S14Xs/pmw1HUHRU8A=
+X-Envelope-To: linux-crypto@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 2163cee4e1bdcc2d;
+	Thu, 17 Dec 2026 14:10:50 +0000
+X-Mizu-Trace-ID: 2163cee4e1bdcc2d
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: davem@davemloft.net,
+	terrelln@fb.com,
+	dsterba@suse.com,
+	hannes@cmpxchg.org,
+	yosry@kernel.org,
+	nphamcs@gmail.com,
+	chengming.zhou@linux.dev,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH] crypto: zstd - Reuse the compression context for one-shot requests
+Date: Thu, 17 Dec 2026 06:10:46 -0800
+Message-ID: <20261217141046.3875611-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -91,24 +72,88 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayPn-1yuQsbZpXAl@strlen.de>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 02:47:39PM +0100, Florian Westphal wrote:
->
-> I will remove this code, the delete and re-insert after swap
-> will happen on a DEFINE_HASHTABLE(), not on an rhltable in
-> the near future.
-> 
-> I will take a bit because LLM reviews pointed out older,
-> unrelated issues that need to be resolved first.
+zswap compresses one page per request, and every one-shot request sets
+up a new static CCtx in the per-CPU workspace. That is not free: a new
+context has no valid match finder tables, so the first compression has
+to zero them, 48 KiB for a 4 KiB page at the default level.
 
-Perfect.  Please add a cc to me for this patch, so I can repost
-my patch when this (and the other user) hits mainline.
+The next request does not need that. zstd_compress_cctx() resets the
+session and the parameters, and every new frame invalidates the
+previous frame's table entries and entropy state, so a reused context
+produces the same output as a fresh one. zram reuses its CCtx the same
+way, and this driver did too before
+commit f5ad93ffb541 ("crypto: zstd - convert to acomp").
 
-Thanks,
+So let's keep the CCtx after a successful one-shot request.
+Decompression builds its DCtx in the same workspace and drops it;
+streaming compression and failed requests drop it as well, to keep
+things simple. The cached pointer is only accessed under the per-CPU
+stream lock.
+
+On a Xeon Platinum 8321HC, which lacks fast short REP STOSB and
+therefore zeroes with a store loop, paging out a 128 MiB memfd of text
+that compresses about 2.5:1 to zswap with MADV_PAGEOUT took 7% less
+CPU time: 2571 ms vs 2763 ms.
+
+Where REP STOSB is fast, the tables are cheap to zero. In a KVM guest
+on an EPYC 9D85, compression gets only about 1.5% faster.
+
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+ crypto/zstd.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/crypto/zstd.c b/crypto/zstd.c
+index 76bdaca3273305..58d208208761b4 100644
+--- a/crypto/zstd.c
++++ b/crypto/zstd.c
+@@ -48,6 +48,7 @@ static void *zstd_alloc_stream(void)
+ 	if (!ctx)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	ctx->cctx = NULL;
+ 	ctx->params = params;
+ 	ctx->wksp_size = wksp_size;
+ 
+@@ -80,9 +81,12 @@ static int zstd_compress_one(struct acomp_req *req, struct zstd_ctx *ctx,
+ {
+ 	size_t out_len;
+ 
+-	ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
+-	if (!ctx->cctx)
+-		return -EINVAL;
++	/* zstd_compress_cctx() resets the session and parameters per frame. */
++	if (!ctx->cctx) {
++		ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
++		if (!ctx->cctx)
++			return -EINVAL;
++	}
+ 
+ 	out_len = zstd_compress_cctx(ctx->cctx, dst, req->dlen, src, req->slen,
+ 				     &ctx->params);
+@@ -185,6 +189,10 @@ static int zstd_compress(struct acomp_req *req)
+ 		total_out += (outbuf.pos - pos);
+ 
+ out:
++	/* Reuse only a successful one-shot context under the stream lock. */
++	if (ret || stream_initialized)
++		ctx->cctx = NULL;
++
+ 	if (ret)
+ 		req->dlen = 0;
+ 	else
+@@ -229,6 +237,9 @@ static int zstd_decompress(struct acomp_req *req)
+ 	s = crypto_acomp_lock_stream_bh(&zstd_streams);
+ 	ctx = s->ctx;
+ 
++	/* Both decompression paths overwrite the compression workspace. */
++	ctx->cctx = NULL;
++
+ 	ret = acomp_walk_virt(&walk, req, true);
+ 	if (ret)
+ 		goto out;
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.53.1-Meta
+
