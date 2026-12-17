@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466140;
-	b=AWR2VQcz5UlCo23uerBnKXondMDyfPZAP1CYYKcmriCYp1+soj9kwyHaOCQkkvEfHIDd
-	 pZVO5QDpzFLKcDcA6T0CMQBrY/+oH38SH7eZekvogCxGE208f9cwdQmOHdslq8Mf9rwEU
-	 cRJg1VoMfrHUrp5R0xqIcGWUtl4J/qgHapMwpMOIGhT3ZgmT81paBXuclClIvQBUZirWQ
-	 SpvPUR6vvNXtlBIosx7VxkMxMPbRjwQzorUE8fSNZ8yazkRsXgNPFDzh9KFg0+3Gs1p7T
-	 biHpXwSJDTp+C7lpUN+3eRw9ScO8fh3iZ6byoWll8SvB3KsZtIdWtpvw9cwAufPK6DA==
+	t=1797466148;
+	b=43uSAmQntBGaWr0oQv09puFVXYWnMHGEXa9c/P1Gqe90YX7n9ta+Q876ukhK5OSlkrFC
+	 XI3j5LW64eM3A9lzq3M+YOHkNHe08iOqhAsKx82pWy5JLcdyOvi2vw5Y0n8cPJ4wC4nWp
+	 x+/zEw+gkomTGUotdjVfcrz57OG5uY5FXpnMK/XEJ7apE5fs2POpcsFDTpA4wh0r0eWlC
+	 NsQvIN25kjMrIlLrjv1QY9Wbcb/4XifnO6mhKFSwXYWwCrxWZALkL5LrzqM+dAknIbItY
+	 Q2tTsFBDY6f9nB7jYYJc1OughKKZCGrOISAZv4TMLO8quUUZt1A6EsJVjqFtgoNW2kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466148;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0be3iuHpHmlq1ztSsi73le9C7w+F8mzplFe42VAm00k=;
-	b=TsrIZNg5KgClZ02w3IPdqrNoj4Y58037EE/3WynaLm6ooWcX40igi1Yc7wzJQUwy0V3E
-	 b72Q8xWh6FM4/goO6U7gdtnQUKGY8+B1sP3EcnJdSgUZat7XTH23sjYFDICxQZxPWXxYi
-	 +OszAqm7eKl1QHzChh70ZahkEfKVSIQULYvct0BZJvp+5kOHhIyPITbyJbIoEe7JJRO5X
-	 LAn7I043IV1whRUbvbQ8q5qeo8ar+p/ffy9P+S1BpliGgvTRW+HC4emrQBxiv1dlRNdCE
-	 RBm6BjPyfU10XJfWrE2TEWO44V4eCfSGQpBxbDm0Xpp8ZndCY5b3yuwpUaG8vQqhIVw==
+	bh=Mr8hZF5DIfGCeyEkF5vPFIbyBqBHIVNzKy2kO3O165E=;
+	b=J6C7yj5ALUHdZRTqwBteVASpdzkBAKZFhUQfFkcU/AthQr1kJi5CAG1a5yAe7DRE2CC/
+	 EIZk3U8QpQ/uvZoVJksQyNoZ3LPQY8QbU8atwx7Qc+l2coE/9JvHE1C79tF03fIivWrVP
+	 aI1wEsZ4T7GRj4LSSenxNB/uHleLV2wm1EctHEEJt6H9YK7laaluIPYgiemcSNZK4RTed
+	 uYON0498m1QN3NM7tyMjmsRFr9ZkXHouyR6FXW9/Ser7w4BT+hOeBW6BpScn6U7IwoS6c
+	 /u3edfen6aHN/gokHOiG6tSlM2jdaK5IHi0rH2AZ5C9xlGlUUsQSYBA0T9pCcQj//jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrdocF4+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwJKjZD4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 463A1606A681;
-	Thu, 17 Dec 2026 00:09:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 18FF7606A321;
+	Thu, 17 Dec 2026 00:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LrdocF4+
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 64C631F0156B;
-	Thu, 17 Dec 2026 00:08:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RwJKjZD4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 14ED01F01566;
+	Thu, 17 Dec 2026 00:09:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466140;
-	bh=0be3iuHpHmlq1ztSsi73le9C7w+F8mzplFe42VAm00k=;
+	s=k20260515; t=1797466147;
+	bh=Mr8hZF5DIfGCeyEkF5vPFIbyBqBHIVNzKy2kO3O165E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LrdocF4+s8BabYGqIeVNalI878usg/d/N/XAsIt2QSOv4CiVWNTSfvBr4IY3yxL7o
-	 B0EXO+ZgEBucUoWCkshGAEOAx36W9G//SgYXM7I3oCXLmlF+2FxFf1NRbvMNKr+cwv
-	 z4hrzeCUWCV8yzF2XgKUSF9hdQvhXhnR2FJ11xBYenqLdwjXo3ysby2hy3vC45cE6q
-	 BJ9z8QLFXcj+sibz3Ig082vYGKvWaaNK8CFlIl0uP0mKwQx7mclRiS9IRwnSgViRZ9
-	 EyOrFKj0JauhCc+WdMDCz/OSE6iJWY8//DpJm5ctPud7wSyU/HPALzN5y1KTm/GBCA
-	 gA86FjDiMA4mg==
+	b=RwJKjZD4byS0mWSVW3ECK+ME4VbGskenkF1R8tM5XYZcwHz893K3r62eXp4aupUkH
+	 +6Nu+LtlCc3h8jWxbJ+gbXikV9SWA/ADHDBR9zwemI5tDIKU5/M3MNBVUJYejQb8J4
+	 RyKFQDvzZ1XvjMV4UnAlCjr/jWxCvxAotg6kcN3qP+Snh9fHfw40ObLvUwuelS7zsC
+	 sZTyejUqTOAUPW8YC0nktJ5jWQ7IcFC4kO9bDDXhY9wZPsNtm1hm2v/BGclBiJJCUi
+	 1KDBswRedBqTJ9jHwB+N3vW1SqevtyIBQmRfl5fXCoFFoI1t0Obae2JI4X6QiY+c5b
+	 3f3IedN3FeLVQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
@@ -75,9 +75,9 @@ Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v4 13/37] KEYS: trusted: Allow TPM2 blobauth up to the largest name digest
-Date: Thu, 17 Dec 2026 02:07:38 +0200
-Message-ID: <20261217000802.3450604-14-jarkko@kernel.org>
+Subject: [PATCH v4 15/37] tpm2-sessions: Reject mismatched response session attributes
+Date: Thu, 17 Dec 2026 02:07:40 +0200
+Message-ID: <20261217000802.3450604-16-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
 References: <20261217000802.3450604-1-jarkko@kernel.org>
@@ -94,64 +94,31 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-The TPM 1.2 authorization buffer limits TPM 2.0 passwords to 20 bytes.
-In particular, loading a key with a 32-byte SHA-256 authorization fails
-with -EINVAL before the TPM sees the request.
+The response HMAC uses the command's session attributes without checking
+the byte returned by the TPM. Reject mismatched attributes before computing
+the HMAC.
 
-Size both the trusted key buffer and the HMAC session passphrase for
-TPM2_MAX_DIGEST_SIZE. Keep the existing 40-character hex encoding and
-the TPM 1.2 authorization size unchanged.
-
+Fixes: 1085b8276bb4 ("tpm: Add the rest of the session HMAC API")
+Link: https://lore.kernel.org/r/32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm2-sessions.c | 8 +++-----
- include/keys/trusted_tpm.h       | 3 ++-
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 554fbce88bf5..67554d027da0 100644
+index 67554d027da0..0debed43a97b 100644
 --- a/drivers/char/tpm/tpm2-sessions.c
 +++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -105,17 +105,15 @@ struct tpm2_auth {
- 	struct aes_enckey aes_key;
- #endif
- 	/*
--	 * the session key and passphrase are the same size as the
--	 * name digest (sha256 again).  The session key is constant
--	 * for the use of the session and the passphrase can change
--	 * with every invocation.
-+	 * The session key uses SHA-256. The passphrase can be as long
-+	 * as the name digest of the object being authorized.
- 	 *
- 	 * Note: these fields must be adjacent and in this order
- 	 * because several HMAC/KDF schemes use the combination of the
- 	 * session_key and passphrase.
- 	 */
- 	u8 session_key[SHA256_DIGEST_SIZE];
--	u8 passphrase[SHA256_DIGEST_SIZE];
-+	u8 passphrase[TPM2_MAX_DIGEST_SIZE];
- 	int passphrase_len;
- 	/* saved session attributes: */
- 	u8 attrs;
-diff --git a/include/keys/trusted_tpm.h b/include/keys/trusted_tpm.h
-index 9a83269821e5..e099cec33afb 100644
---- a/include/keys/trusted_tpm.h
-+++ b/include/keys/trusted_tpm.h
-@@ -1,4 +1,5 @@
- /* SPDX-License-Identifier: GPL-2.0 */
-+
- #ifndef __TRUSTED_TPM_H
- #define __TRUSTED_TPM_H
+@@ -679,7 +679,8 @@ static int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *bu
+ 		goto out;
+ 	memcpy(auth->tpm_nonce, &buf->data[offset_s], len);
+ 	offset_s += len;
+-	if (!tpm_buf_read_u8(buf, &offset_s, &session_attrs))
++	if (!tpm_buf_read_u8(buf, &offset_s, &session_attrs) ||
++	    session_attrs != auth->attrs)
+ 		goto out;
  
-@@ -10,7 +11,7 @@ struct trusted_key_tpm {
- 	u32 keyhandle;
- 	unsigned char keyauth[TPM_DIGEST_SIZE];
- 	u32 blobauth_len;
--	unsigned char blobauth[TPM_DIGEST_SIZE];
-+	unsigned char blobauth[TPM2_MAX_DIGEST_SIZE];
- 	u32 pcrinfo_len;
- 	unsigned char pcrinfo[MAX_PCRINFO_SIZE];
- 	int pcrlock;
+ 	if (!tpm_buf_read_u16(buf, &offset_s, &len))
 -- 
 2.47.3
 
