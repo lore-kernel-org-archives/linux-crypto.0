@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493422;
-	b=iP9P3oOwI+el9e0Z5gAzdCYWYpdAEw54TcJ9xjEVKu16NVrQLyLH34yGsE7+D1CdH/oJ
-	 /iYsaa5rhSXfZLjRzAzq02465t2rt02QamqgGswwMLO0i9wD8b+HwO6MMPN56JU0pW2+l
-	 LLnY4SFdHuWiaZ9a4XFWl8In+nPPAmUVmU6N1PC3Fy1P/DUyqho0MkKxH34Q/kEuAS+Uv
-	 BXhklflgUry+9trLCWBJGQNrh/5wGv9EvaOCme/9qbDhIjy7zzMVAG3vBqR3WwkSZJrFq
-	 47FuYTGnElj0eTe8hRWS7KiFNl9WUZIxEzn8K7eyg1TLtNrAf/MCxY1P1rfGI1B2tSg==
+	t=1797493433;
+	b=zPZHOhHOk0vRtv7Zljb7WYMnDgnzbBJrDcy/1jxTACTRCzIVEU9UEMxzs8yU/kW4Mzsk
+	 +7WXRiaaqp03Kmcp0W3/iTYrOu0uWT2l3YFOHbP26pr+1PMvcsiHQwPrBNR+b8csYz/7w
+	 2UeRFqcpVlnhF5kFeBw1IfVdQK48tgu2GLzyrcqgm76uFJRbqXvnbXmhtmNbz8LxcUX2Q
+	 zFcuIW/GZqdGos0hxGrG8QPoQO9DCh9DLsIZmNLnNPx7hy663uIe5lVKDfj/sT3j6BioI
+	 j8sge4UXmOf3YVuZKbyf0y75ckYawP5XT8ptNbSQvf0PysAnbnPg7cY+jk7qal/K6oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b5RbK+BHcyED1GjUc3h3M3uedSsrPu743qjNH8ti59c=;
-	b=0Of13DvBWcXm61EgWV4K/cWMtKejvfqH5l+eU1TxlicOhahLYswU4UsGsAuGLstJX7U8
-	 yTtjmk6jUbRB2J9E9QBam48R4la3JJyGY3DWtAIGPfYHwzJZFYfyyHsIP6vtT0m/zXgc3
-	 L2D/O86+RWM6FN+hKtMZCU/8kjmKyH7L7uafQGYfzhslFAXnbkZR0jalCz6fWFFfv8ntA
-	 5uxrEuIOOnxEaI2fhxXbumyItM9HQU0iTDR0JbWbQxw1AM6+5wj/bZmgy0GTndyd8uNH4
-	 QrOo3mGvaiRccKfWn1YNqqqqndKvP3Glyvr14awIm6s3ekPjmPNKvGrVia7z+rUwVvA==
+	bh=GBRx2fjjf2Lu8KkRHoRZ7Rdk1GQJ/iV2gme818MkDxY=;
+	b=TaDqf1Dn2ajDwzy50DMN/PbinX8FTgaxH8w90bwis18IKF/S2H5kRn5vol2pJe1auUSk
+	 wpzsRLXFLJhYKEYuMcJK5E2o+eK5txM3iGrIGdTUxI/wfdJ2Oa2ZNBlJuaeiUPSFsMLs0
+	 filQkW/IVue4jof9sZfdJ5j5jE5nVojHQE4w27nUXOhpt3svXHBpB+jQkv4b+o4QlTxIo
+	 xm8MQZWnk53c5RCCtYM9f2R7Y6TRp5A2wisBElFC1MLOHzzS5n2yCOCUyFJ9HRBz0gPxs
+	 PpSL2sR92O68YNFnqV2+167+Kvo8jss4YBZFH9KuAEQvETPkzldtCIACJtZR+NQfvCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmU8ILHW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2ccT4Jx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C3C6D606A31D;
-	Thu, 17 Dec 2026 07:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BA0D5606A31D;
+	Thu, 17 Dec 2026 07:43:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AmU8ILHW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 8FB711F00936;
-	Thu, 17 Dec 2026 07:43:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G2ccT4Jx
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 586C41F01566;
+	Thu, 17 Dec 2026 07:43:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797493422;
-	bh=b5RbK+BHcyED1GjUc3h3M3uedSsrPu743qjNH8ti59c=;
+	s=k20260515; t=1797493433;
+	bh=GBRx2fjjf2Lu8KkRHoRZ7Rdk1GQJ/iV2gme818MkDxY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AmU8ILHWfa3y05ftGKqSY6wxWEYJENGH420VHanDwvALGSUU1jCSxXTZ5iwJVbknC
-	 bOD9tZVU3dHxbqtH2f/iB+87sd7/BNWmbXeDYfYV1zAm6FguJjVEzWsLnV4y3U+VY2
-	 Aj6Cv1U/QVwzS47+M+tYxu03S7Ef3HzhaGKFlVgRhk0fdgvah/oltRredqFO19Qlu2
-	 ZydG73hUSYKxdQM3phc1MEmt4T7cUuXqZM/ebz/v45wykgx4HKyq2oLoorzDzwoQsA
-	 VEhA52nMdMtjnhEPVFL/8/+tTECb0KctHTs6fSsklxfBOWp3tAVT+o+K3XmmcqXVQt
-	 LG71Ymq+5oeNw==
+	b=G2ccT4Jx+mWwZBOowYv55zr3o/Dk4+OxAmcxhBKJ79GgsZK4A8TTYBSJp+umy9atV
+	 2VZ7vjc3PNRHbNkDNuWbti3PFM5ne6B2FQm5KSW9sP52mpEwOQnx2Hx5GhW7Z0GPCr
+	 KJLCPFH5/JG48e1CCyiXHloJ2lugiieMAQyNOIclWKK8fiAXizmLxnmvgJst5Trpsh
+	 lu2KL/wD7oqavXK7SyXtMrDdgbWHF3bajkgY+QHDYUYoJTqi5eykfGsBCehaRBy7Fy
+	 0XR8JZQe6wf/1w4CvTJ4MzouhA8ETX+QeYbEtTBTDZ0KGU9+0g5yxvOIrfPhlMeGtU
+	 bzt0bgJ5F4iJg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: jarkko.sakkinen@opinsys.fi,
@@ -75,12 +75,12 @@ Cc: jarkko.sakkinen@opinsys.fi,
 	skhan@linuxfoundation.org,
 	upstream+dcp@sigma-star.at,
 	sumit.garg@kernel.org
-Subject: [PATCH v5 11/37] tpm: Handle session HMACs in tpm_transmit_cmd()
-Date: Thu, 17 Dec 2026 09:43:32 +0200
-Message-ID: <20261217074332.237938-1-jarkko@kernel.org>
+Subject: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey policies and key recovery
+Date: Thu, 17 Dec 2026 09:43:42 +0200
+Message-ID: <20261217074342.237968-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217000802.3450604-12-jarkko@kernel.org>
-References: <20261217000802.3450604-12-jarkko@kernel.org>
+In-Reply-To: <20261217000802.3450604-38-jarkko@kernel.org>
+References: <20261217000802.3450604-38-jarkko@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -94,659 +94,698 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Five callers compute an HMAC before sending a command and verify the
-response afterwards. A cached session does not tell tpm_transmit_cmd()
-whether the current command uses it.
+The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
 
-Mark the buffer when appending an HMAC session. Handle both HMACs in
-tpm_transmit_cmd(), following TpmDevice::transmit_authorized_with() in
-tpm2-device. Save the response handle bit to avoid a second command table
-lookup.
+Use tpm2sh from Bash to build the policies and load the keys. Skip the
+tests if tpm2sh 1.4.6 or newer is unavailable.
 
-Keep the HMAC helpers private to the TPM driver. Use
-tpm_buf_append_empty_auth() for TPM2_PCR_Extend without PCR integrity
-protection so the password helper can be static.
-Let the name and session helpers use the same per-chip buffer directly.
+For modular trusted keys, also test recovery after reloading trusted.ko
+and rebinding the TPM driver. Run these tests before dm-crypt pins
+trusted.ko and look up the default TPM again after a rebind.
 
-Link: https://github.com/puavo-org/tpm2-library/tree/main/crates/device
+Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-interface.c          |  50 +++++---
- drivers/char/tpm/tpm.h                    |  13 ++
- drivers/char/tpm/tpm2-cmd.c               |  26 +---
- drivers/char/tpm/tpm2-sessions.c          | 139 ++++++----------------
- include/linux/tpm.h                       |  28 +----
- include/linux/tpm_buf.h                   |   1 +
- security/keys/trusted-keys/trusted_tpm2.c |  41 ++-----
- 7 files changed, 105 insertions(+), 193 deletions(-)
+ MAINTAINERS                                   |   1 +
+ tools/testing/selftests/Makefile              |   1 +
+ tools/testing/selftests/trusted-keys/Makefile |   8 +
+ tools/testing/selftests/trusted-keys/config   |  12 +
+ tools/testing/selftests/trusted-keys/keys.sh  | 366 ++++++++++++++++++
+ .../testing/selftests/trusted-keys/policy.sh  | 135 +++++++
+ .../selftests/trusted-keys/validate.sh        |  88 +++++
+ 7 files changed, 611 insertions(+)
+ create mode 100644 tools/testing/selftests/trusted-keys/Makefile
+ create mode 100644 tools/testing/selftests/trusted-keys/config
+ create mode 100644 tools/testing/selftests/trusted-keys/keys.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/policy.sh
+ create mode 100755 tools/testing/selftests/trusted-keys/validate.sh
 
-diff --git a/drivers/char/tpm/tpm-interface.c b/drivers/char/tpm/tpm-interface.c
-index 436d0aa702f1..9fa1f46a269c 100644
---- a/drivers/char/tpm/tpm-interface.c
-+++ b/drivers/char/tpm/tpm-interface.c
-@@ -292,11 +292,14 @@ ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz)
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e0acbdfc9ae1..198aad1137e2 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15034,6 +15034,7 @@ F:	Documentation/security/keys/trusted-encrypted.rst
+ F:	include/keys/trusted-type.h
+ F:	include/keys/trusted_tpm.h
+ F:	security/keys/trusted-keys/
++F:	tools/testing/selftests/trusted-keys/
+ K:	\bTPMKey\b
  
- /**
-- * tpm_transmit_cmd - send a TPM command to the device
-+ * tpm_transmit_cmd - send a TPM command and verify its response
-  * @chip:			a TPM chip to use
-  * @min_rsp_body_length:	minimum expected length of response body
-  * @desc:			command description used in the error message
-  *
-+ * If tpm_buf_append_hmac_session() added an HMAC session, finalize the
-+ * command HMAC before transmission and verify the response before returning.
-+ *
-  * Return:
-  * * 0		- OK
-  * * -errno	- A system error
-@@ -305,27 +308,46 @@ ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz)
- ssize_t tpm_transmit_cmd(struct tpm_chip *chip, size_t min_rsp_body_length, const char *desc)
- {
- 	struct tpm_buf *buf = tpm_chip_buf(chip);
-+	bool hmac = buf->flags & TPM_BUF_HMAC;
- 	const struct tpm_header *header;
- 	ssize_t len;
--	int err;
-+	int rc;
+ KEYS-TRUSTED-CAAM
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index 841edc9ff3fd..da1803735843 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -144,6 +144,7 @@ TARGETS += timers
+ endif
+ TARGETS += tmpfs
+ TARGETS += tpm2
++TARGETS += trusted-keys
+ TARGETS += tty
+ TARGETS += ublk
+ TARGETS += uevent
+diff --git a/tools/testing/selftests/trusted-keys/Makefile b/tools/testing/selftests/trusted-keys/Makefile
+new file mode 100644
+index 000000000000..3202dc0594a0
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/Makefile
+@@ -0,0 +1,8 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
 +
-+	if (buf->flags & TPM_BUF_INVALID) {
-+		if (hmac)
-+			tpm2_end_auth_session(chip);
-+		return -E2BIG;
-+	}
++TEST_PROGS := validate.sh
++TEST_FILES := keys.sh policy.sh
++TEST_INCLUDES := ../kselftest/ktap_helpers.sh
 +
-+	if (hmac) {
-+		rc = tpm_buf_fill_hmac_session(chip, buf);
-+		if (rc)
-+			return rc;
-+	}
- 
- 	len = tpm_transmit(chip, buf->data, buf->capacity);
--	if (len < 0)
--		return len;
-+	if (len < 0) {
-+		rc = len;
-+		goto out;
-+	}
- 
- 	header = (const struct tpm_header *)buf->data;
--	err = be32_to_cpu(header->return_code);
--	if (err != 0 && err != TPM_ERR_DISABLED && err != TPM_ERR_DEACTIVATED
--	    && err != TPM2_RC_TESTING && desc)
--		dev_err(&chip->dev, "%s: TPM error %d\n", desc, err);
--	if (err)
--		return err;
-+	rc = be32_to_cpu(header->return_code);
-+	if (rc) {
-+		if (desc && rc != TPM_ERR_DISABLED && rc != TPM_ERR_DEACTIVATED &&
-+		    rc != TPM2_RC_TESTING)
-+			dev_err(&chip->dev, "%s: TPM error %d\n", desc, rc);
-+		goto out;
-+	}
- 
- 	if (len < min_rsp_body_length + TPM_HEADER_SIZE)
--		return -EFAULT;
--
--	buf->length = len;
--	return 0;
-+		rc = -EFAULT;
-+	else
-+		buf->length = len;
-+out:
-+	if (hmac)
-+		return tpm_buf_check_hmac_response(chip, buf, rc);
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(tpm_transmit_cmd);
- 
-diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
-index f23de52d65cc..31d8018dbd49 100644
---- a/drivers/char/tpm/tpm.h
-+++ b/drivers/char/tpm/tpm.h
-@@ -63,6 +63,15 @@ void tpm_buf_init_sized(struct tpm_buf *buf, u16 buf_size);
- int tpm_get_timeouts(struct tpm_chip *);
- int tpm_auto_startup(struct tpm_chip *chip);
- 
-+static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
++include ../lib.mk
+diff --git a/tools/testing/selftests/trusted-keys/config b/tools/testing/selftests/trusted-keys/config
+new file mode 100644
+index 000000000000..27c784d42c64
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/config
+@@ -0,0 +1,12 @@
++CONFIG_BLK_DEV_DM=y
++CONFIG_BLK_DEV_LOOP=y
++CONFIG_CRYPTO_AES=y
++CONFIG_CRYPTO_XTS=y
++CONFIG_DM_CRYPT=y
++CONFIG_ENCRYPTED_KEYS=y
++CONFIG_KEYS=y
++CONFIG_MD=y
++CONFIG_TCG_TPM=y
++CONFIG_TCG_TPM2_HMAC=y
++CONFIG_TRUSTED_KEYS=y
++CONFIG_TRUSTED_KEYS_TPM=y
+diff --git a/tools/testing/selftests/trusted-keys/keys.sh b/tools/testing/selftests/trusted-keys/keys.sh
+new file mode 100644
+index 000000000000..305fb2820c52
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/keys.sh
+@@ -0,0 +1,366 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++set -Eeo pipefail
++source ./policy.sh
++
++skip()
 +{
-+	tpm_buf_append_u32(buf, 9);		/* total length of auth */
-+	tpm_buf_append_u32(buf, handle);
-+	tpm_buf_append_u16(buf, 0);		/* nonce len */
-+	tpm_buf_append_u8(buf, 0);		/* attributes */
-+	tpm_buf_append_u16(buf, 0);		/* hmac len */
++	echo "$*"
++	exit 4
 +}
 +
- int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr);
- int tpm1_auto_startup(struct tpm_chip *chip);
- int tpm1_do_selftest(struct tpm_chip *chip);
-@@ -142,6 +151,10 @@ void tpm_bios_log_teardown(struct tpm_chip *chip);
- int tpm_dev_common_init(void);
- void tpm_dev_common_exit(void);
- 
-+int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
-+int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
-+				int rc);
++need()
++{
++	local tool
 +
- #ifdef CONFIG_TCG_TPM2_HMAC
- int tpm2_sessions_init(struct tpm_chip *chip);
- #else
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index d9af8c373985..7f583acb75ed 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -185,13 +185,13 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
- 	if (!disable_pcr_integrity) {
- 		__be32 pcr_idx_be = cpu_to_be32(pcr_idx);
- 
--		rc = tpm_buf_append_name(chip, buf, pcr_idx, (u8 *)&pcr_idx_be, sizeof(pcr_idx_be));
-+		rc = tpm_buf_append_name(chip, pcr_idx, &pcr_idx_be, sizeof(pcr_idx_be));
- 		if (rc)
- 			return rc;
--		tpm_buf_append_hmac_session(chip, buf, 0, NULL, 0);
-+		tpm_buf_append_hmac_session(chip, 0, NULL, 0);
- 	} else {
- 		tpm_buf_append_handle(buf, pcr_idx);
--		tpm_buf_append_auth(chip, buf, NULL, 0);
-+		tpm_buf_append_empty_auth(buf, TPM2_RS_PW);
- 	}
- 
- 	tpm_buf_append_u32(buf, chip->nr_allocated_banks);
-@@ -202,17 +202,7 @@ int tpm2_pcr_extend(struct tpm_chip *chip, u32 pcr_idx,
- 			       chip->allocated_banks[i].digest_size);
- 	}
- 
--	if (!disable_pcr_integrity) {
--		rc = tpm_buf_fill_hmac_session(chip, buf);
--		if (rc)
--			return rc;
--	}
--
--	rc = tpm_transmit_cmd(chip, 0, "TPM2_PCR_Extend");
--	if (!disable_pcr_integrity)
--		rc = tpm_buf_check_hmac_response(chip, buf, rc);
--
--	return rc;
-+	return tpm_transmit_cmd(chip, 0, "TPM2_PCR_Extend");
- }
- 
- /**
-@@ -252,20 +242,14 @@ int tpm2_get_random(struct tpm_chip *chip, u8 *dest, size_t max)
- 
- 	for (;;) {
- 		if (tag == TPM2_ST_SESSIONS)
--			tpm_buf_append_hmac_session(chip, buf,
-+			tpm_buf_append_hmac_session(chip,
- 						    TPM2_SA_ENCRYPT |
- 						    TPM2_SA_CONTINUE_SESSION,
- 						    NULL, 0);
- 		tpm_buf_append_u16(buf, num_bytes);
--		err = tpm_buf_fill_hmac_session(chip, buf);
--		if (err) {
--			tpm2_end_auth_session(chip);
--			return err;
--		}
- 
- 		err = tpm_transmit_cmd(chip, offsetof(struct tpm2_get_random_out, buffer),
- 				       "TPM2_GetRandom");
--		err = tpm_buf_check_hmac_response(chip, buf, err);
- 		if (err) {
- 			if (err > 0)
- 				err = -EIO;
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index c82c6ef52ae7..7173efeae0b8 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -40,27 +40,15 @@
-  *
-  * These are the usage functions:
-  *
-- * tpm2_end_auth_session() kills the session and frees the resources.
-- *	Under normal operation this function is done by
-- *	tpm_buf_check_hmac_response(), so this is only to be used on
-- *	error legs where the latter is not executed.
-+ * tpm2_start_auth_session() starts or reuses a cached HMAC session.
-+ * tpm2_end_auth_session() flushes the session and frees its resources.
-  * tpm_buf_append_name() to add a handle to the buffer.  This must be
-  *	used in place of the usual tpm_buf_append_u32() for adding
-  *	handles because handles have to be processed specially when
-  *	calculating the HMAC.  In particular, for NV, volatile and
-  *	permanent objects you now need to provide the name.
-- * tpm_buf_append_hmac_session() which appends the hmac session to the
-- *	buf in the same way tpm_buf_append_auth does().
-- * tpm_buf_fill_hmac_session() This calculates the correct hash and
-- *	places it in the buffer.  It must be called after the complete
-- *	command buffer is finalized so it can fill in the correct HMAC
-- *	based on the parameters.
-- * tpm_buf_check_hmac_response() which checks the session response in
-- *	the buffer and calculates what it should be.  If there's a
-- *	mismatch it will log a warning and return an error.  If
-- *	tpm_buf_append_hmac_session() did not specify
-- *	TPM_SA_CONTINUE_SESSION then the session will be closed (if it
-- *	hasn't been consumed) and the auth structure freed.
-+ * tpm_buf_append_hmac_session() adds the session to the command buffer.
-+ * tpm_transmit_cmd() computes the command HMAC and verifies the response.
-  */
- 
- #include "tpm.h"
-@@ -131,6 +119,7 @@ struct tpm2_auth {
- 	int passphrase_len;
- 	/* saved session attributes: */
- 	u8 attrs;
-+	bool has_rhandle;
- 	__be32 ordinal;
- 	bool salted;
- 
-@@ -146,7 +135,6 @@ struct tpm2_auth {
- /**
-  * tpm_buf_append_name() - Append a handle and store TPM name
-  * @chip:	TPM chip to use.
-- * @buf:	TPM buffer containing the TPM command in-transit.
-  * @handle:	TPM handle to be appended.
-  * @name:	TPM name of the handle.
-  * @name_size:	Size of the TPM name.
-@@ -159,9 +147,10 @@ struct tpm2_auth {
-  * Return: 0 on success or -EIO for an invalid name or authorization area.
-  * On failure the authorization session is ended.
-  */
--int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
--			u32 handle, u8 *name, u16 name_size)
-+int tpm_buf_append_name(struct tpm_chip *chip, u32 handle,
-+			const void *name, u16 name_size)
- {
-+	struct tpm_buf *buf = tpm_chip_buf(chip);
- 	struct tpm2_auth *auth;
- 	int slot;
- 	int ret;
-@@ -200,8 +189,7 @@ int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
- }
- EXPORT_SYMBOL_GPL(tpm_buf_append_name);
- 
--void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
--			 u8 *passphrase, int passphrase_len)
-+static void tpm_buf_append_auth(struct tpm_buf *buf, const u8 *passphrase, int passphrase_len)
- {
- 	/* offset tells us where the sessions area begins */
- 	int offset = buf->handles * 4 + TPM_HEADER_SIZE;
-@@ -228,42 +216,33 @@ void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
- /**
-  * tpm_buf_append_hmac_session() - Append a TPM session element
-  * @chip: the TPM chip structure
-- * @buf: The buffer to be appended
-  * @attributes: The session attributes
-  * @passphrase: The session authority (NULL if none)
-  * @passphrase_len: The length of the session authority (0 if none)
-  *
-- * This fills in a session structure in the TPM command buffer, except
-- * for the HMAC which cannot be computed until the command buffer is
-- * complete.  The type of session is controlled by the @attributes,
-- * the main ones of which are TPM2_SA_CONTINUE_SESSION which means the
-- * session won't terminate after tpm_buf_check_hmac_response(),
-- * TPM2_SA_DECRYPT which means this buffers first parameter should be
-- * encrypted with a session key and TPM2_SA_ENCRYPT, which means the
-- * response buffer's first parameter needs to be decrypted (confusing,
-- * but the defines are written from the point of view of the TPM).
-- *
-- * Any session appended by this command must be finalized by calling
-- * tpm_buf_fill_hmac_session() otherwise the HMAC will be incorrect
-- * and the TPM will reject the command.
-- *
-- * As with most tpm_buf operations, success is assumed because failure
-- * will be caused by an incorrect programming model and indicated by a
-- * kernel message.
-+ * Reserve space for the HMAC. tpm_transmit_cmd() computes it after all
-+ * command parameters have been appended and verifies the response HMAC.
-+ * TPM2_SA_DECRYPT encrypts the first command parameter and TPM2_SA_ENCRYPT
-+ * decrypts the first response parameter.
-  */
--void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
--				 u8 attributes, u8 *passphrase,
--				 int passphrase_len)
-+void tpm_buf_append_hmac_session(struct tpm_chip *chip, u8 attributes,
-+				 const u8 *passphrase, int passphrase_len)
- {
-+	struct tpm_buf *buf = tpm_chip_buf(chip);
- 	u8 nonce[SHA256_DIGEST_SIZE];
- 	struct tpm2_auth *auth;
- 	u32 len;
- 
--	if (!tpm2_chip_auth(chip)) {
--		tpm_buf_append_auth(chip, buf, passphrase, passphrase_len);
-+	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) && !tpm2_chip_auth(chip)) {
-+		tpm_buf_append_auth(buf, passphrase, passphrase_len);
- 		return;
- 	}
- 
-+	buf->flags |= TPM_BUF_HMAC;
-+	auth = chip->auth;
-+	if (!auth)
-+		return;
++	for tool; do
++		command -v "$tool" >/dev/null || skip "$tool required"
++	done
++}
 +
- 	/* The first write to /dev/tpm{rm0} will flush the session. */
- 	attributes |= TPM2_SA_CONTINUE_SESSION;
- 
-@@ -274,7 +253,6 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 	while (passphrase && passphrase_len > 0 && passphrase[passphrase_len - 1] == '\0')
- 		passphrase_len--;
- 
--	auth = chip->auth;
- 	auth->attrs = attributes;
- 	auth->passphrase_len = passphrase_len;
- 	if (passphrase_len)
-@@ -285,6 +263,7 @@ void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
- 		len = get_unaligned_be32(&buf->data[auth->session]);
- 		if (4 + len + auth->session != tpm_buf_length(buf)) {
- 			WARN(1, "session length mismatch, cannot append");
-+			buf->flags |= TPM_BUF_INVALID;
- 			return;
- 		}
- 
-@@ -510,7 +489,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	int ret;
- 
- 	if (!auth)
--		return IS_ENABLED(CONFIG_TCG_TPM2_HMAC) ? -EIO : 0;
-+		return -EIO;
- 
- 	/* save the command code in BE format */
- 	auth->ordinal = head->ordinal;
-@@ -525,6 +504,7 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	}
- 
- 	attrs = chip->cc_attrs_tbl[i];
-+	auth->has_rhandle = attrs & BIT(TPM2_CC_ATTR_RHANDLE);
- 
- 	handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
- 	if (handles > AUTH_MAX_NAMES) {
-@@ -615,76 +595,39 @@ int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf)
- 	tpm2_end_auth_session(chip);
- 	return ret;
- }
--EXPORT_SYMBOL(tpm_buf_fill_hmac_session);
- 
- /**
-  * tpm_buf_check_hmac_response() - check the TPM return HMAC for correctness
-  * @chip: the TPM chip structure
-  * @buf: the original command buffer (which now contains the response)
-- * @rc: the return code from tpm_transmit_cmd
-- *
-- * If @rc is non zero, @buf may not contain an actual return, so @rc
-- * is passed through as the return and the session cleaned up and
-- * de-allocated if required (this is required if
-- * TPM2_SA_CONTINUE_SESSION was not specified as a session flag).
-- *
-- * If @rc is zero, the response HMAC is computed against the returned
-- * @buf and matched to the TPM one in the session area.  If there is a
-- * mismatch, an error is logged and -EINVAL returned.
-+ * @rc: transport or TPM status
-  *
-- * The reason for this is that the command issue and HMAC check
-- * sequence should look like:
-- *
-- *	rc = tpm_transmit_cmd(...);
-- *	rc = tpm_buf_check_hmac_response(&buf, auth, rc);
-- *	if (rc)
-- *		...
-- *
-- * Which is easily layered into the current contrl flow.
-- *
-- * Returns: 0 on success or an error.
-+ * Return: The original error, or the result of verifying the response.
-  */
- int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 				int rc)
- {
- 	struct tpm_header *head = (struct tpm_header *)buf->data;
- 	struct tpm2_auth *auth = chip->auth;
--	off_t offset_s, offset_p;
-+	u16 tag = be16_to_cpu(head->tag);
- 	u8 rphash[SHA256_DIGEST_SIZE];
--	u32 attrs, cc;
--	struct sha256_ctx sctx;
- 	struct hmac_sha256_ctx hctx;
--	u16 tag = be16_to_cpu(head->tag);
--	int parm_len, len, i, handles;
--
--	if (!auth)
--		return rc;
--
--	cc = be32_to_cpu(auth->ordinal);
--
--	if (auth->session >= TPM_HEADER_SIZE) {
--		WARN(1, "tpm session not filled correctly\n");
--		goto out;
--	}
-+	off_t offset_s, offset_p;
-+	struct sha256_ctx sctx;
-+	int parm_len, len, i;
- 
--	if (rc != 0)
--		/* pass non success rc through and close the session */
-+	if (rc)
- 		goto out;
- 
- 	rc = -EINVAL;
-+	if (WARN_ON_ONCE(auth->session >= TPM_HEADER_SIZE))
-+		goto out;
- 	if (tag != TPM2_ST_SESSIONS) {
- 		dev_err(&chip->dev, "TPM: HMAC response check has no sessions tag\n");
- 		goto out;
- 	}
- 
--	i = tpm2_find_cc(chip, cc);
--	if (i < 0)
--		goto out;
--	attrs = chip->cc_attrs_tbl[i];
--	handles = (attrs >> TPM2_CC_ATTR_RHANDLE) & 1;
--
--	/* point to area beyond handles */
--	offset_s = TPM_HEADER_SIZE + handles * 4;
-+	offset_s = TPM_HEADER_SIZE + (auth->has_rhandle ? sizeof(u32) : 0);
- 	parm_len = tpm_buf_read_u32(buf, &offset_s);
- 	offset_p = offset_s;
- 	offset_s += parm_len;
-@@ -703,7 +646,7 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 		goto out;
- 	memcpy(auth->tpm_nonce, &buf->data[offset_s], len);
- 	offset_s += len;
--	attrs = tpm_buf_read_u8(buf, &offset_s);
-+	tpm_buf_read_u8(buf, &offset_s);
- 	len = tpm_buf_read_u16(buf, &offset_s);
- 	if (offset_s + len != tpm_buf_length(buf))
- 		goto out;
-@@ -772,17 +715,13 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	return rc;
- }
--EXPORT_SYMBOL(tpm_buf_check_hmac_response);
- 
- /**
-  * tpm2_end_auth_session() - kill the allocated auth session
-  * @chip: the TPM chip structure
-  *
-- * ends the session started by tpm2_start_auth_session and frees all
-- * the resources.  Under normal conditions,
-- * tpm_buf_check_hmac_response() will correctly end the session if
-- * required, so this function is only for use in error legs that will
-- * bypass the normal invocation of tpm_buf_check_hmac_response().
-+ * Flush the session started by tpm2_start_auth_session() and free its
-+ * resources. Do nothing if there is no active session.
-  */
- void tpm2_end_auth_session(struct tpm_chip *chip)
- {
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 59f197a46de4..c5982e12ced8 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -256,16 +256,6 @@ extern int tpm_get_random(struct tpm_chip *chip, u8 *data, size_t max);
- extern struct tpm_chip *tpm_default_chip(void);
- void tpm2_flush_context(struct tpm_chip *chip, u32 handle);
- int tpm2_find_hash_alg(unsigned int crypto_id);
--
--static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
--{
--	/* simple authorization for empty auth */
--	tpm_buf_append_u32(buf, 9);		/* total length of auth */
--	tpm_buf_append_u32(buf, handle);
--	tpm_buf_append_u16(buf, 0);		/* nonce len */
--	tpm_buf_append_u8(buf, 0);		/* attributes */
--	tpm_buf_append_u16(buf, 0);		/* hmac len */
--}
- #else
- static inline int tpm_is_tpm2(struct tpm_chip *chip)
- {
-@@ -292,10 +282,6 @@ static inline struct tpm_chip *tpm_default_chip(void)
- {
- 	return NULL;
- }
--
--static inline void tpm_buf_append_empty_auth(struct tpm_buf *buf, u32 handle)
--{
--}
- #endif
- 
- static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
-@@ -303,13 +289,10 @@ static inline struct tpm2_auth *tpm2_chip_auth(struct tpm_chip *chip)
- 	return chip->auth;
- }
- 
--int tpm_buf_append_name(struct tpm_chip *chip, struct tpm_buf *buf,
--			u32 handle, u8 *name, u16 name_size);
--void tpm_buf_append_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf,
--				 u8 attributes, u8 *passphrase,
--				 int passphraselen);
--void tpm_buf_append_auth(struct tpm_chip *chip, struct tpm_buf *buf,
--			 u8 *passphrase, int passphraselen);
-+int tpm_buf_append_name(struct tpm_chip *chip, u32 handle,
-+			const void *name, u16 name_size);
-+void tpm_buf_append_hmac_session(struct tpm_chip *chip, u8 attributes,
-+				 const u8 *passphrase, int passphrase_len);
- 
- #ifdef CONFIG_TCG_TPM2_HMAC
- int tpm2_start_auth_session(struct tpm_chip *chip);
-@@ -320,10 +303,7 @@ static inline int tpm2_start_auth_session(struct tpm_chip *chip)
- }
- #endif
- 
--int tpm_buf_fill_hmac_session(struct tpm_chip *chip, struct tpm_buf *buf);
--int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf, int rc);
- void tpm2_end_auth_session(struct tpm_chip *chip);
--
- int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
- 
- #endif
-diff --git a/include/linux/tpm_buf.h b/include/linux/tpm_buf.h
-index 17a773ea395d..28b92515db72 100644
---- a/include/linux/tpm_buf.h
-+++ b/include/linux/tpm_buf.h
-@@ -29,6 +29,7 @@ enum tpm_buf_flags {
- 	TPM_BUF_TPM2B		= BIT(0),
- 	/* The buffer is in invalid and unusable state: */
- 	TPM_BUF_INVALID		= BIT(1),
-+	TPM_BUF_HMAC		= BIT(2),
- };
- 
- /*
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 51eb3b438283..e996cd0b4273 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -245,11 +245,11 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 
- 	tpm_buf_init(buf, TPM_BUFSIZE, TPM2_ST_SESSIONS, TPM2_CC_CREATE);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
-+	rc = tpm_buf_append_name(chip, private->keyhandle, parent_name, parent_name_size);
- 	if (rc)
- 		goto out;
- 
--	tpm_buf_append_hmac_session(chip, buf, TPM2_SA_DECRYPT,
-+	tpm_buf_append_hmac_session(chip, TPM2_SA_DECRYPT,
- 				    private->keyauth, TPM_DIGEST_SIZE);
- 
- 	/* sensitive */
-@@ -284,18 +284,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	/* creation PCR */
- 	tpm_buf_append_u32(buf, 0);
- 
--	if (buf->flags & TPM_BUF_INVALID) {
--		rc = -E2BIG;
--		tpm2_end_auth_session(chip);
--		goto out;
--	}
--
--	rc = tpm_buf_fill_hmac_session(chip, buf);
--	if (rc)
--		goto out;
--
- 	rc = tpm_transmit_cmd(chip, 4, "TPM2_Create");
--	rc = tpm_buf_check_hmac_response(chip, buf, rc);
- 	if (rc)
- 		goto out;
- 
-@@ -412,26 +401,16 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 
- 	tpm_buf_init(buf, TPM_BUFSIZE, TPM2_ST_SESSIONS, TPM2_CC_LOAD);
- 
--	rc = tpm_buf_append_name(chip, buf, private->keyhandle, parent_name, parent_name_size);
-+	rc = tpm_buf_append_name(chip, private->keyhandle, parent_name, parent_name_size);
- 	if (rc)
- 		return rc;
- 
--	tpm_buf_append_hmac_session(chip, buf, 0, private->keyauth,
-+	tpm_buf_append_hmac_session(chip, 0, private->keyauth,
- 				    TPM_DIGEST_SIZE);
- 
- 	tpm_buf_append(buf, blob, blob_len);
- 
--	if (buf->flags & TPM_BUF_INVALID) {
--		tpm2_end_auth_session(chip);
--		return -E2BIG;
--	}
--
--	rc = tpm_buf_fill_hmac_session(chip, buf);
--	if (rc)
--		return rc;
--
- 	rc = tpm_transmit_cmd(chip, 4, "TPM2_Load");
--	rc = tpm_buf_check_hmac_response(chip, buf, rc);
- 	if (!rc)
- 		*blob_handle = be32_to_cpup(
- 			(__be32 *)&buf->data[TPM_HEADER_SIZE]);
-@@ -477,12 +456,12 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 
- 	tpm_buf_init(buf, TPM_BUFSIZE, TPM2_ST_SESSIONS, TPM2_CC_UNSEAL);
- 
--	rc = tpm_buf_append_name(chip, buf, blob_handle, blob_name, blob_name_size);
-+	rc = tpm_buf_append_name(chip, blob_handle, blob_name, blob_name_size);
- 	if (rc)
- 		return rc;
- 
- 	if (!private->policyhandle) {
--		tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
-+		tpm_buf_append_hmac_session(chip, TPM2_SA_ENCRYPT,
- 					    private->blobauth,
- 					    private->blobauth_len);
- 	} else {
-@@ -505,17 +484,11 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 		tpm_buf_append(buf, private->blobauth, private->blobauth_len);
- 
- 		if (tpm2_chip_auth(chip))
--			tpm_buf_append_hmac_session(chip, buf, TPM2_SA_ENCRYPT,
-+			tpm_buf_append_hmac_session(chip, TPM2_SA_ENCRYPT,
- 						    NULL, 0);
- 	}
- 
--	rc = tpm_buf_fill_hmac_session(chip, buf);
--	if (rc)
--		return rc;
--
- 	rc = tpm_transmit_cmd(chip, 6, "TPM2_Unseal");
--	rc = tpm_buf_check_hmac_response(chip, buf, rc);
--
- 	if (!rc) {
- 		data_len = be16_to_cpup(
- 			(__be16 *)&buf->data[TPM_HEADER_SIZE + 4]);
++add()
++{
++	keyctl add trusted "$1" "$2" @s
++}
++
++# tpm2sh loads into the user keyring. Move the recovered key into the
++# test's anonymous session before the consumer looks it up by name.
++load_policy()
++{
++	local id
++
++	# KEYCTL_MOVE needs possession of the source key.
++	keyctl link @u @s || return 1
++	id=$(printf '%s' "$2" | xxd -r -p | tpm2sh load "$owner" --kernel "$1") || return 1
++	if ! keyctl move "$id" @u @s; then
++		keyctl unlink "$id" @u
++		return 1
++	fi
++	keyctl unlink @u @s || return 1
++	printf '%s\n' "$id"
++}
++
++unlink()
++{
++	keyctl unlink "$1" @s
++}
++
++ring_contains()
++{
++	local list
++
++	list=$(keyctl rlist @s)
++	[[ $list == "$1" ]]
++}
++
++reject()
++{
++	local expected=$1 payload=$2 result
++	shift 2
++
++	if result=$("$@" keyctl add trusted rejected "$payload" @s 2>&1) ||
++	   [[ $result != "add_key: $expected" ]]; then
++		printf 'Expected add_key: %s; got: %s\n' "$expected" "$result"
++		return 1
++	fi
++	ring_contains ''
++}
++
++recover()
++{
++	local key blob loaded
++
++	key=$(add sealed "$seal")
++	blob=$(keyctl pipe "$key")
++	unlink "$key"
++	blob=$(with_policy "$blob" "$policy")
++	if (($# == 2)); then
++		reject "$2" "load $blob$1"
++	else
++		loaded=$(add recovered "load $blob$1")
++		ring_contains "$loaded"
++		unlink "$loaded"
++	fi
++}
++
++find_tpm()
++{
++	local path index lowest=
++
++	for path in /sys/class/tpm/tpm*; do
++		index=${path##*tpm}
++		[[ $index =~ ^[0-9]+$ ]] || continue
++		if [[ -z $lowest ]] || ((index < lowest)); then
++			lowest=$index
++			tpm=$path
++		fi
++	done
++	[[ -n $lowest && -c /dev/tpmrm$lowest ]] || skip 'TPM 2.0 required'
++}
++
++has_cap()
++{
++	local field value
++
++	while read -r field value; do
++		if [[ $field == CapEff: ]]; then
++			value=0x$value
++			(( (value & (1 << $1)) != 0 ))
++			return
++		fi
++	done </proc/self/status
++	return 1
++}
++
++require_tpm_keys()
++{
++	local probe
++
++	# Only the TPM 2.0 backend requires an explicit parent on "new".
++	if probe=$(add probe 'new 32' 2>&1); then
++		unlink "$probe"
++		skip 'TPM 2.0 trusted-key backend required'
++	fi
++	case $probe in
++	'add_key: Invalid argument') ;;
++	'add_key: No such device'|'add_key: Required key not available')
++		skip 'TPM trusted keys required' ;;
++	*) echo "$probe"; return 1 ;;
++	esac
++}
++
++reload_module()
++{
++	local blob module plan action path
++	local root=/sys/module/trusted
++
++	# The EXIT handler needs this state after a failed command unwinds locals.
++	device='' driver='' name='' restore='' key=''
++	modules=()
++	[[ ${TRUSTED_KEYS_TEST_VM:-0} == 1 ]] ||
++		skip 'Set TRUSTED_KEYS_TEST_VM=1 in a disposable VM with a vTPM'
++	has_cap 16 || skip 'CAP_SYS_MODULE required'
++	need modprobe rmmod
++	[[ $(</proc/sys/kernel/modules_disabled) == 0 ]] || skip 'Module changes disabled'
++	if [[ $1 == rebind ]]; then
++		[[ -r /sys/class/dmi/id/sys_vendor && $(</sys/class/dmi/id/sys_vendor) == QEMU ]] ||
++			skip 'QEMU guest required for TPM rebind'
++		need realpath
++		device=$(realpath "$tpm/device")
++		driver=$(realpath "$device/driver")
++		name=${device##*/}
++		[[ -w $driver/bind && -w $driver/unbind ]] || skip 'TPM driver controls required'
++	fi
++	if [[ -d $root ]]; then
++		[[ -r $root/refcnt && $(<"$root/refcnt") == 0 ]] ||
++			skip 'An unloadable, unused trusted.ko is required'
++		modprobe --show-depends trusted >/dev/null || skip 'trusted.ko required'
++		require_tpm_keys
++		restore=1
++	else
++		plan=$(modprobe -n -v --first-time trusted source=tpm) || skip 'trusted.ko required'
++		while read -r action path _; do
++			[[ $action == insmod && $path == /*.ko* ]] ||
++				skip 'Cannot track trusted.ko dependencies'
++			module=${path##*/}
++			module=${module%%.ko*}
++			modules=("${module//-/_}" "${modules[@]}")
++		done <<<"$plan"
++		[[ ${modules[0]} == trusted ]] || skip 'trusted.ko required'
++	fi
++
++	trap 'cleanup_modules "$?"' EXIT
++	if [[ ! $restore ]]; then
++		modprobe --first-time trusted source=tpm
++	fi
++	key=$(add sealed "$seal")
++	blob=$(keyctl pipe "$key")
++	[[ ${blob,,} == 30*"$sealed_data"* ]]
++	unlink "$key"
++	key=''
++	rmmod trusted
++	if [[ $1 == rebind ]]; then
++		printf '%s' "$name" >"$driver/unbind"
++		[[ ! -e $tpm ]]
++		printf '%s' "$name" >"$driver/bind"
++		[[ -d $device/driver ]]
++	fi
++	modprobe --first-time trusted source=tpm
++	key=$(add recovered "load $blob")
++	ring_contains "$key"
++	unlink "$key"
++	key=''
++	ring_contains ''
++	exit 0
++}
++
++cleanup_modules()
++{
++	local rc=$1 module
++
++	if [[ $key ]]; then
++		unlink "$key" || rc=1
++	fi
++	if [[ $driver && ! -d $device/driver ]]; then
++		printf '%s' "$name" >"$driver/bind" || rc=1
++	fi
++	if [[ $restore && ! -d /sys/module/trusted ]]; then
++		modprobe --first-time trusted source=tpm || rc=1
++	fi
++	for module in "${modules[@]}"; do
++		if [[ -d /sys/module/$module ]]; then
++			rmmod "$module" || rc=1
++		fi
++	done
++	exit "$rc"
++}
++
++open_volume()
++{
++	dmsetup create "$map" --table "$table"
++	mapped=1
++	# The test VM may have devtmpfs but no udev daemon.
++	dmsetup mknodes "$map"
++	[[ -b /dev/mapper/$map ]]
++}
++
++crypt_roundtrip()
++{
++	local key blob table rc=0 targets
++
++	loop='' mapped=''
++	need dmsetup losetup truncate dd cmp mktemp
++	[[ -c /dev/mapper/control && -c /dev/loop-control ]] || skip 'dm and loop devices required'
++	targets=$(dmsetup targets)
++	if [[ ! $targets =~ (^|$'\n')crypt[[:space:]] ]]; then
++		need modprobe
++		modprobe dm_crypt || skip 'dm-crypt required'
++	fi
++	work=$(mktemp -d)
++	map=trusted-keys-${work##*.}
++	trap 'cleanup_crypt "$?"' EXIT
++	truncate -s 1M "$work/disk"
++	dd if=/dev/urandom of="$work/plain" bs=512 count=1 iflag=fullblock status=none
++	loop=$(losetup -f --show "$work/disk")
++	table="0 2048 crypt aes-xts-plain64 :64:trusted:$map 0 $loop 0"
++
++	key=$(add "$map" "$seal")
++	open_volume
++	dd if="$work/plain" of="/dev/mapper/$map" conv=nocreat,fsync status=none
++	blob=$(keyctl pipe "$key")
++	blob=$(with_policy "$blob" "$policy")
++	unlink "$key"
++	dmsetup remove "$map"
++	mapped=
++	dmsetup mknodes "$map"
++
++	dd if="$work/disk" of="$work/cipher" bs=512 count=1 iflag=fullblock status=none
++	cmp -s "$work/plain" "$work/cipher" || rc=$?
++	[[ $rc == 1 ]]
++	key=$(load_policy "$map" "$blob")
++	open_volume
++	unlink "$key"
++	dd if="/dev/mapper/$map" of="$work/read" bs=512 count=1 iflag=fullblock status=none
++	cmp "$work/plain" "$work/read"
++	ring_contains ''
++	exit 0
++}
++
++cleanup_crypt()
++{
++	local rc=$1
++
++	if [[ $mapped ]]; then
++		dmsetup remove "$map" || rc=1
++		dmsetup mknodes "$map" || rc=1
++	fi
++	if [[ $loop ]]; then
++		losetup -d "$loop" || rc=1
++	fi
++	rm -rf -- "$work" || rc=1
++	exit "$rc"
++}
++
++evm_roundtrip()
++{
++	local master evm blob restored policy_blob name="master-$$-$RANDOM"
++
++	master=$(add "$name" "$seal")
++	if ! evm=$(keyctl add encrypted evm-key "new trusted:$name 32" @s 2>&1); then
++		[[ $evm == 'add_key: No such device' ]] && skip 'Encrypted keys required'
++		echo "$evm"
++		return 1
++	fi
++	blob=$(keyctl pipe "$evm")
++	unlink "$evm"
++	policy_blob=$(keyctl pipe "$master")
++	policy_blob=$(with_policy "$policy_blob" "$policy")
++	unlink "$master"
++
++	master=$(load_policy "$name" "$policy_blob")
++	evm=$(keyctl add encrypted evm-key "load $blob" @s)
++	restored=$(keyctl pipe "$evm")
++	[[ $restored == "$blob" ]]
++	unlink "$evm"
++	unlink "$master"
++}
++
++# Keep the operation visible even when all it returned was an exit status.
++trap 'echo "Failed: $BASH_COMMAND" >&2' ERR
++find_tpm
++case $1 in
++negative_parent|padded_parent) ;;
++*) [[ ${TRUSTED_KEYS_EMPTY_OWNER:-0} == 1 ]] ||
++	   skip 'Set TRUSTED_KEYS_EMPTY_OWNER=1 for empty TPM owner auth' ;;
++esac
++case $1 in
++negative_parent|padded_parent|unprivileged) ;;
++*) has_cap 21 || skip 'CAP_SYS_ADMIN required to seal under the owner hierarchy' ;;
++esac
++case $1 in
++reload|rebind) reload_module "$1" ;;
++*) require_tpm_keys ;;
++esac
++case $1 in
++negative_parent)
++	reject 'Bad message' "load 3012${sealed_data}02048100000104000400" ;;
++padded_parent)
++	reject 'Bad message' "load 3010${sealed_data}0202000104000400" ;;
++unprivileged)
++	if has_cap 21; then
++		need setpriv
++		reject 'Operation not permitted' "$seal" setpriv --bounding-set=-sys_admin
++	else
++		reject 'Operation not permitted' "$seal"
++	fi ;;
++keyauth)
++	reject 'Invalid argument' "$seal keyauth=0100000000000000000000000000000000000000" ;;
++password|authvalue)
++	digest=$(tpm2sh policy sha256 'authvalue()')
++	seal+=" blobauth=test policydigest=$digest"
++	if [[ $1 == password ]]; then
++		policy=a10e300c300aa0040202018ca1020400
++		recover ' blobauth=test' 'Operation not supported'
++	else
++		policy=a10e300c300aa0040202016ba1020400
++		recover ' blobauth=test'
++	fi ;;
++authorize|alternatives)
++	signed_policy "$1"
++	recover '' ;;
++empty_policy)
++	policy=a1023000a3023000
++	recover '' ;;
++mismatch)
++	pcr_policy "$tpm" mismatch 64
++	recover '' 'Invalid argument' ;;
++direct|recovery)
++	pcr_policy "$tpm" "$1" 64
++	crypt_roundtrip ;;
++evm)
++	pcr_policy "$tpm" direct 32
++	evm_roundtrip ;;
++*) exit 1 ;;
++esac
++ring_contains ''
+diff --git a/tools/testing/selftests/trusted-keys/policy.sh b/tools/testing/selftests/trusted-keys/policy.sh
+new file mode 100644
+index 000000000000..3274591a97b2
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/policy.sh
+@@ -0,0 +1,135 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++owner=40000001
++seal="new 32 keyhandle=$owner"
++sealed_data=06066781050a0105
++
++# Insert optional fields into the TPMKey emitted by the kernel. Leave its
++# parent and TPM2B_PUBLIC/TPM2B_PRIVATE untouched.
++with_policy()
++{
++	local blob=${1,,} fields=$2 body prefix
++
++	[[ $blob =~ ^30(8[12])?[[:xdigit:]]+$ ]] || return 1
++	case ${blob:2:2} in
++	81) body=${blob:6} ;;
++	82) body=${blob:8} ;;
++	*) body=${blob:4} ;;
++	esac
++	[[ $body == "$sealed_data"* ]] || return 1
++	prefix=$sealed_data
++	case ${body#"$prefix"} in
++	a0030101??*) prefix+=${body:${#prefix}:10} ;;
++	esac
++	tlv 30 "$prefix$fields${body#"$prefix"}"
++}
++
++# Wrap the small, known TPMKey fixtures below (lengths fit in two bytes).
++tlv()
++{
++	local tag=$1 value=$2 len=$((${#2} / 2))
++
++	printf '%s' "$tag"
++	if ((len < 128)); then
++		printf '%02x' "$len"
++	elif ((len < 256)); then
++		printf '81%02x' "$len"
++	else
++		printf '82%04x' "$len"
++	fi
++	printf '%s' "$value"
++}
++
++policy_command()
++{
++	tlv 30 "a0040202$1$(tlv a1 "$(tlv 04 "$2")")"
++}
++
++pcr_command()
++{
++	# TPMKey stores the PCR selection before the digest (policy hash order).
++	policy_command 017f "00000001000b03800800$1"
++}
++
++auth_branch()
++{
++	tlv 30 "$(tlv a1 "$(tlv 30 "$1")")"
++}
++
++pcr_policy()
++{
++	local bank=$1/pcr-sha256 mode=$2 size=$3 hash=sha256 pcr7 pcr11 pcr other
++	local live branch offline first last params
++	[[ -r $bank/7 && -r $bank/11 ]] || skip 'SHA-256 PCR bank required'
++	read -r pcr7 <"$bank/7"
++	read -r pcr11 <"$bank/11"
++	[[ $pcr7 =~ ^[[:xdigit:]]{64}$ && $pcr11 =~ ^[[:xdigit:]]{64}$ ]]
++	if [[ $mode != direct ]]; then
++		hash=sha384
++	fi
++	need xxd "${hash}sum"
++	pcr=$(printf '%s' "$pcr7$pcr11" | xxd -r -p | "${hash}sum")
++	pcr=${pcr%% *}
++	live="pcr(sha256:7,11:$pcr)"
++	last=$(pcr_command "$pcr")
++	if [[ $mode == direct ]]; then
++		digest=$(tpm2sh policy "$hash" "$live")
++		policy=$(tlv a1 "$(tlv 30 "$last")")
++	else
++		# Change one bit of the expected digest without extending the TPM PCRs.
++		printf -v other '%02x%s' "$((16#${pcr:0:2} ^ 1))" "${pcr:2}"
++		offline="pcr(sha256:7,11:$other)"
++		digest=$(tpm2sh policy "$hash" "$offline or $live")
++		branch=$(tpm2sh policy "$hash" "$offline")
++		params="000000020030$branch"
++		branch=$(tpm2sh policy "$hash" "$live")
++		params+="0030$branch"
++		first=$(pcr_command "$other")
++		if [[ $mode == mismatch ]]; then
++			first=$last
++		fi
++		policy=$(tlv a1 "$(tlv 30 "$(policy_command 0171 "$params")")")
++		policy+=$(tlv a3 "$(tlv 30 "$(auth_branch "$first")$(auth_branch "$last")")")
++	fi
++	seal="new $size keyhandle=$owner hash=$hash policydigest=$digest"
++}
++
++# TPM2B_PUBLIC of the P-256 signer followed by an empty policyRef.
++signer=00560023000b00040040000000100010000300100020
++signer+=eb9b75c3ebaf5b01a4ae674b728216623caf89183b9e5de4cf7d83cf7b9c9846
++signer+=0020ee6bb1a3452878ab388a57a48bbb380d762795729dc0dc39cff1f0d8a0eda33f0000
++authorize=a16a30683066a0040202016aa15e045c${signer}0010
++
++signed_branch()
++{
++	# PolicyCommandCode followed by PolicyAuthorize. The signature uses
++	# SHA-256 (the signer's nameAlg) even in the SHA-384 policy session.
++	printf '%s' "3081c7a181c43081c1300ea0040202016ca1060404$1"
++	printf '%s' "3081aea0040202016aa181a50481a2${signer}0018000b0020${2}0020$3"
++}
++
++signed_policy()
++{
++	local digest branch
++
++	if [[ $1 == authorize ]]; then
++		digest=47e2b161cb9e509ae3131c116c2fbdc8190bf40fed44e0532a1b89547c6c3531
++		seal+=" policydigest=$digest"
++		branch=$(signed_branch 0000015e \
++			c68de4a41636abacdbfe5257de93b9f9600eda4c0b307c96af834910d1378a0e \
++			c5e5d7ed625c9090a3d7af591b6437fe51ab09edc940bed7985a08e621a967db)
++		policy=${authorize}a381cd3081ca$branch
++	else
++		digest=d1d43db5256983b205550fffd3123217d18106d59b74512a7f5bf83847e9ff5e
++		digest+=5983d8f91dfcdead5c083db102f46c2d
++		seal+=" hash=sha384 policydigest=$digest"
++		policy=${authorize}a382019830820194
++		policy+=$(signed_branch 0000014b \
++			10dd15140719c3963732b46f2614d09a40fc225e805aee760b5a44d23bb7b857 \
++			1c6d5b1306608788233fbfc2f981b66639fc926b93bbfb340c11ffe9a86b48da)
++		policy+=$(signed_branch 0000015e \
++			7389716dfc0e74f23ad879c15da6ead2046ddf4d1e224c8a3d4dacd326335d89 \
++			dcfe4e1d28763998361ae60f4d9403ce48cbcb1294ff15cd680cf9eb7f644b4f)
++	fi
++}
+diff --git a/tools/testing/selftests/trusted-keys/validate.sh b/tools/testing/selftests/trusted-keys/validate.sh
+new file mode 100755
+index 000000000000..d3dbbb37b6f6
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/validate.sh
+@@ -0,0 +1,88 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++# Set TRUSTED_KEYS_EMPTY_OWNER=1 only for a TPM with empty owner auth.
++# Set TRUSTED_KEYS_TEST_VM=1 only in a disposable VM with a vTPM.
++
++export LC_ALL=C
++cd "$(dirname "$0")" || exit 1
++source ../kselftest/ktap_helpers.sh || exit 1
++
++# Loading dm-crypt can pin trusted.ko. Run both lifecycle tests first.
++mapfile -t tests <<'EOF'
++0x01 negative_parent Reject a negative ASN.1 parent handle
++0x02 padded_parent Reject a redundant leading zero in the parent handle
++0x03 unprivileged Require CAP_SYS_ADMIN for a hierarchy parent
++0x04 keyauth Reject nonzero keyauth for a hierarchy parent
++0x05 password Reject PolicyPassword in a TPMKey file
++0x06 authvalue Unseal with PolicyAuthValue and blobauth
++0x07 authorize Unseal with a signed PolicyAuthorize branch
++0x0b mismatch Reject a branch with the wrong PolicyOR digest
++0x0c reload Recover a sealed key after reloading trusted.ko
++0x0d rebind Recover a sealed key after rebinding the TPM driver
++0x0e empty_policy Unseal with empty policy and authPolicy sequences
++0x0f alternatives Skip a signed Duplicate branch in a SHA-384 policy
++0x08 direct Unlock a dm-crypt volume with PCRs 7 and 11
++0x09 recovery Unlock a dm-crypt volume via SHA-384 PolicyOR recovery
++0x0a evm Restore an encrypted EVM key under a trusted master
++EOF
++
++case "${1:-}" in
++-l)
++	[[ $# == 1 ]] || exit 1
++	printf '%s\n' "${tests[@]}"
++	exit 0 ;;
++-t)
++	[[ $# == 2 ]] || { echo 'Missing test ID' >&2; exit 1; }
++	for test in "${tests[@]}"; do
++		if [[ ${test%% *} == "$2" ]]; then
++			tests=("$test")
++			break
++		fi
++	done
++	((${#tests[@]} == 1)) || { echo "Unknown test: $2" >&2; exit 1; } ;;
++'') [[ $# == 0 ]] || exit 1 ;;
++*) echo "Usage: $0 [-l | -t ID]" >&2; exit 1 ;;
++esac
++
++skip_all()
++{
++	ktap_skip_all "$@"
++	exit "$KSFT_SKIP"
++}
++
++ktap_print_header
++for tool in tpm2sh keyctl sort; do
++	command -v "$tool" >/dev/null || skip_all "$tool required"
++done
++version=$(tpm2sh --version) || skip_all 'Cannot determine tpm2sh version'
++if [[ ! $version =~ ^tpm2sh\ ([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] ||
++   ! printf '1.4.6\n%s\n' "${version#tpm2sh }" | sort -VC; then
++	skip_all "tpm2sh 1.4.6 or newer required, found $version"
++fi
++[[ -d /sys/class/tpm ]] || skip_all 'TPM 2.0 required'
++keyctl session - true >/dev/null 2>&1 || skip_all 'Session keyrings required'
++
++ktap_set_plan "${#tests[@]}"
++for test in "${tests[@]}"; do
++	read -r id name title <<<"$test"
++	# Give each test an anonymous session keyring, including on failure.
++	log=$(keyctl session - bash keys.sh "$name" 2>&1)
++	rc=$?
++	if ((rc)); then
++		while read -r line; do
++			ktap_print_msg "$line"
++		done <<<"$log"
++	fi
++	case $rc in
++	0) ktap_test_pass "$id $title" ;;
++	4) ktap_test_skip "$id $title" ;;
++	*) ktap_test_fail "$id $title" ;;
++	esac
++done
++if ((KTAP_CNT_SKIP == KSFT_NUM_TESTS)); then
++	ktap_print_totals
++	exit "$KSFT_SKIP"
++fi
++ktap_finished
 -- 
 2.47.3
 
