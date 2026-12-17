@@ -1,89 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500722;
-	b=oO0oUZOigWl0LdNK8tzKFJC4A0nHRKeCSrEj0ggJBmMfJCBSMhT0pbIvIU/XCT/N7g1S
-	 esCot8XaAIoYjUcaXq+izO3E939lmbjvnJaydMhfBh2S9R7w/PjkTslXqpZWKz1y1lH1V
-	 1s9eUn7tHpvr+WObw9Ir6I2xvCKvYb1ot9aRmmuyFjPD5bcD3zJoh2Ra2cOgz8URxSPiN
-	 8K1TK/PJNA6jPZGcr8AvD3TE+QgmZm8wjWp3wwvB6E6FKvFAQTZauOoBJTwFBHAkGU5DH
-	 OnOIGyEP+vR2nfzcKecBGjD+0cYoMTC6By4K+g+Q/9RIdRNq47fMeEGJSoc8p607aIw==
+	t=1797501930;
+	b=epIIwzgAwb5hPoGktKIwdgHqeQDIQzXaDXnHt/OwBMecVt8aBckAZOXm8B0VJg/GhiIK
+	 MG48iniZHZvnjNoauJwhTN+LCePN5puLx8tkkow/AsXZDEMUr54Rh2PbmaYRQ+cFsW6L+
+	 fF73ugLo0U5hOJHt3tSafuYr8xWqfXHcFiEHKxNLKRjPT2UEjMIyDY6Os94/F8XgRbp/0
+	 fyhEzRIkZOfG2kU/eX9Ho1FFTaAKQgUlVaC0+IKFYa/xmaONWIjvU4wrgT+rf31SvUT91
+	 Pp9g0a2Ykh22j+Ti+3+gdWAXbfZ82NnrBuF0MMiBnrxLY2TQTWhg7efdamoQwOY4sMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501930;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
-	b=1KWUEpvWTVXyoCcFxBcSJw2PK40aOAagpuJ5No5WIAczO/kruRA+NgOfNxYnQ0ye7Awr
-	 ZaOvjKVIswkHG9qPt1waCd+NsS0iWjusbDYgwZIDXbX1rmOT37qx79b7CSA0THUOc83wS
-	 AhdJM1AxrUx6AZhN7ST919Pu/0orDIeKKMQZMvKPEejB7H3fNXNAOA3JrgkWgS+y+19rV
-	 CTOc+3Q8uHDRl3kWvqU2EYuPSoIErRjS6xy9gM3OmYD9DQmsvTCs+SJwSufZ01nGvT1IR
-	 czUOpo1jrbCMSo/MltwCuYnNZzLcO9e0eeHZEAUwUx+/oaFyJOiSBFxVsxWsg2GE7EA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
+	b=AaQtjXdgiYI3VOcK/vzbfcU/OpJ/4PYa4/zKYc0i4hdrqSzg9zeVYnDPPgnhdrtrKTlD
+	 qL0ssV1CMfcQDKnGEChFWMQu5szOgsVRzE7PKEz6SdbKr22ow8tbjTP0wfnFSQ94bWbJQ
+	 RthEQJQOHTSm1GvJxNDus3UoPhuFhXrtZhIzZunWeOX4WjOZDpEt1jZx70jVq1ZfHF1EJ
+	 gTf38neJuzp+g/RNi6DJ06m3PC18+b1UcI9xeXl6+ZYv+HcMIsH+WviyhUmnYVVxWOhUp
+	 HnYfv4fuKR7221nJJclvmie0rK2Np3QE51uuXG2oXMk2Nm4oC/LY0k7k2jr8+pxbmZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StQ7jB38;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVpxd4i3;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4539C606A32E
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 09:45:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4539C606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954F7606A336
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 10:05:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 954F7606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StQ7jB38
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b586179dso325302a12.1
-        for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 01:45:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVpxd4i3
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso312133f8f.2
+        for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 02:05:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500721; x=1798105521; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
-        b=StQ7jB38fB/pf6GJHO8vXpPw4zJR6WwbI0o43B0Lq7wSSuIitTI0CpIPaER+qkQ16y
-         8q2DY98lrMFUD4LdwoaJ1x9xG4SvKkpjtrh4rFrdNWzYR2JtZeohrHraK29G/sUGbW38
-         GzkscnfHuieBaglvbzB0xrMf9XH8FkkHawbHzY6dGKN8YPh0wV8hKv+fj5fi+AqvP+9A
-         KjLrJ0zG36RLPVjbNZSxqkYCp0mfHBwb1QN8qraf0tGxV2nXAJxiOwmKc4BYTpznKPLk
-         cwCCsDlERkF4lbLVJXvGQaIz5g3h1fuEwkkxq0/kke1775VtIsENKlTuLRzaMzl6Zdx9
-         Dlog==
+        d=gmail.com; s=20260707; t=1797501928; x=1798106728; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
+        b=GVpxd4i3Zw9cf0XZeS15TCYj5ETymDSUlNXgmGbBbBaVwr9ccAqwk3jp7dn+RVtMOf
+         F/c8p1o9vOXtUJ/2bLTXXqAaiI3ibCkB1bs3qY1pSlthXidfSjBrwaNuaFo/axRs8snI
+         XWabtWwhN4/3YkoRhn2xw4s/IAD4ZbNdt/8f7oD+WQ4pQ0MZXvAbkQVo7HfTA0AUYI6L
+         ibU2mMgOmpDOoQ3q8VDjJDNrW84AwPire/dDGx+hctehrwPfHY267KevSzl04Ay6t8vN
+         VANKkryFFNxleRvTZJ2ZIyrogCBGZxmq94Pdn0bqgeBFiCf8Sn0Rck4bcoe+XTbt8Ihp
+         yhHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500721; x=1798105521;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
-        b=AZRhACq5SFApbWwkp0mRc4xJsdOlNykl4I+jR+mXFqQd9mOP7hQUgF9SkAeINdUMCN
-         EFHqEyWR5fFiXFlfyX3Kt/c8zZeAYCuT/7z0G0Alff/h8XstKx8aUOQkUw7i9j169PJq
-         Y/6YKT61JVQO7ht4fpIAbH8z8qrC3851206L4dCWCB2X19AYuvGHgC8YwHXVL/WZnWGd
-         s1ckO6ekPg1+1z9fgKj+qCTtG6M7wfR6gRiqnbBiKFbtq8zSnteuxc+iVQ9xjRP+XHvW
-         mV9xYZ5IQdTTnrqx+GFWRCWegwW59CmU1yMf+Xa+Gi0BT27mQ3avOeVYjpQzPzVVZjWU
-         uFSg==
-X-Forwarded-Encrypted: i=1; AL+hErGuXylf+2vOcIQJcnBgUXlg75+o2triTdsvvbN1svfJ8UhhexWW+vks7OlkYlIEQAdY10xb9kot56w4qzY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaSe+ayjoFNmKFj/lFmWKfHa8aNnKbx9VoOP7eFDf835B77Mh0
-	0iHqB8NQsaCMBGQlfuJcyIJXlAL4Z5EcCawvjoTUmHnZuiKBP2K/jIFv
-X-Gm-Gg: AZFdTZdY0GTZYjm1d7P3/nGEyiPKc823IVueYm4UJ90mhxPPoiXosyzWk20w1FZNcb7
-	WyjLFLueYZTj76E7ZAoAbSRnH/F/91RPc+GD6kObpaBhi09gUDm4+Czd9gpEgZ3rH9nvRK0grPP
-	o56NmS3cKKY0/FQJzAyhF7yd5OKjjNlciY4+KYcd2oRrzeevSzvaG7HZVzM47RQsexE4/5XMIYV
-	EdWzR8Zx81PzqfqfSLlHEYRNaOl8oSe67YMwVRoPxGSCMLdwgvhvBaGF7IMHxoCwRycorEBSM1G
-	8S3ondsssbgCWalKmhefk4jP9Ruk4JoLIilGP1deVCvI/+CDhq84R/JtB7kRShIREePSZx+9+gh
-	dJgM0YGzLxrUh/YNciPPnaBJTNyTd5jPS3X5C+zHlhExRZqlmay9LRmb4ZAhvJD1QbyLKBSxBbw
-	zs3elq8D0M/DaRDdsYRzv0/Wpmhl9YjTn60kQ1p9rJaqHGzWKxOtWZNZoZeT8ViYQzh+ekARFXx
-	SQ9rEKF/Nwl9mGWa7NMis28XnCfwzN/TV/Ot3LjqSp7axAdthn/lHqAAaRESkvU0O/8/tja8+Fd
-	u3Hthj9Q/sGivhE6CEOUyLRxq965lPqywrq/FiwSoWK7sXpjzKNOkqbiVt82PEOQrnzs0P2CIF8
-	kaxkkPzhdNy3l/8XxI75UiJn1MkfJjPgllh/UlxSM7h4i5w==
-X-Received: by 2002:a17:90b:4a87:b0:3b9:5105:634c with SMTP id 98e67ed59e1d1-3b970179edbmr699396a91.28.1797500721371;
-        Thu, 17 Dec 2026 01:45:21 -0800 (PST)
-Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm15499506a91.13.2026.12.17.01.45.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:45:20 -0800 (PST)
-Message-ID: <f625f0f1-2d3c-4340-b4e4-4ca9dbefe860@gmail.com>
-Date: Thu, 17 Dec 2026 16:45:15 +0700
+        d=1e100.net; s=20260707; t=1797501928; x=1798106728;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iai9SbgY8yWxux37/x2K9VPQOuPR67DcJFZH84qTWYk=;
+        b=HhHb3obMRaDo58OvlGM2yfLkZc9DEchqEVHaNl8G6d87K/2a/IEx/kjGqaXT9aahtH
+         yRTYC8CK4D9xhYCh8mABihLoWvJMGM2YCcGnkzrzSYYAkZkeED2GPr1B2ZPSr6vwRJbL
+         F1n/3pocBh/QESf+EMPia+s+OSUXH5PpksFboViX7MuS3vspwGqLvw+kguolYrxeHmY5
+         cjD+k/JrilROpZliRZOu5iKafiEFxZrNtpoZUIRqaqU/lIgIj4yjXJIumMP/cLGCMm/I
+         BbNWt45W97UCv5flrM8qsRBJCvIQqltOTkvLF3s3ClQuCalvAWSgCgqMUesiv0XAeW/H
+         XzGg==
+X-Forwarded-Encrypted: i=1; AL+hErHees7p9e7PaE4A2OM/ix/mCutGsmvnUjLSRhAoq7pLlhdB+beYX005WuIPRv3EYsHQ+sLnrxs6YoluVYY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxRgT6Q7kapWbz/YnaDlppLWrrvx+lOqWbMkmSGZENXj0WPzFr
+	kTRTqKRlikhCk73DZCrwRk8z9ho4UrqHM/ejukbpeD7iVtudiugs5Rtu
+X-Gm-Gg: AZFdTZd0d1/A1c/68Ldgu7Oys38lvfc/bJbCctanqp+DrPYk2+Na8829BgU+8du1BS9
+	cVTJK+c9qeHymindtyyXcZTgzs8+YPlIssWEzYrus/WPzHPu+7ozTiVSC8n8QzAJKzwsN5kI0H+
+	wT7Lf41f3I0G/WdmIBhce6IKi8Z9hywCE1ZzH8svYjpY23aiGUUdZD7WJt+U9ZoIBj8j2cKxWwn
+	i0BP3+9UByoEUu3amFizanqbxPCe0Ft092iQGJ/cQ8DcqyWQw5eHawavcArmy95J8xaNFgnwZkX
+	wsx6Q7y2JNsXDUGNIUStlNQKbCUX8TnWNu0X2cDwVjcC6qlzxnRyTEzSXxQXbjZgu8h58n6G5Nj
+	TdnHiyjjqwA+3IuvT5rUVDrIi12hYCOggtx6ou3vAzRJH8d5ahsQhGBGfRzQ8RTqbqvWkaOFIlA
+	d4iQpq/1Lph4zEi8PH58vVNgByYK0/MYg9h3PM6jzlafBcB02IiCbHXVJ/mtig+XMj7tk7qj3pt
+	iKvh24Zui55BIkQqzrK3+MTJZoebiEPHdpRY0neuT6PBs70Gq78vdNmeXOKgIyl8Hst0Ly0ccQc
+	i0yp9w3fyBtJSE23pWHbq6bghkUnfxYTYj2SxTpE21xKJ05EvOkW0EMpqhGhAGIxxdQ01+W5cSs
+	BDdZxG4kpTAt5LAGVEeo1HZ0IsR0p9pqv9GpGT3QoIGAV2LUQv7XcZQnXTcXa+dS5KObDsXg1dO
+	nTJhiZfC2x/KImag==
+X-Received: by 2002:a05:6000:1445:b0:4eb:65e7:b4b6 with SMTP id ffacd0b85a97d-4ec1d987fd0mr2318245f8f.44.1797501927657;
+        Thu, 17 Dec 2026 02:05:27 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c32805bsm11514839f8f.41.2026.12.17.02.05.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 02:05:27 -0800 (PST)
+Date: Thu, 17 Dec 2026 13:05:23 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: Richard Cheng <icheng@nvidia.com>
+Cc: bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org,
+	dave.jiang@intel.com, alison.schofield@intel.com,
+	vishal.l.verma@intel.com, djbw@kernel.org,
+	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org, yangxingui@huawei.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com, iweiny@kernel.org, ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+	qat-linux@intel.com, dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com,
+	kobak@nvidia.com
+Subject: Re: [PATCH v4 1/7] PCI: Report inaccessible devices during state
+ restoration
+Message-ID: <ayOz44xa6bs0y2mW@stanley.mountain>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-2-icheng@nvidia.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -93,111 +117,31 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
- support on H6/H616
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216195526.GD2008@quark>
- <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
- <20261217090627.GA166480@sol>
-Content-Language: en-US
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-In-Reply-To: <20261217090627.GA166480@sol>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217091617.24097-2-icheng@nvidia.com>
 
-On 17/12/2569 BE 16:06, Eric Biggers wrote:
-> On Thu, Dec 17, 2026 at 03:15:25PM +0700, Woradorn Laodhanadhaworn wrote:
->> On 17/12/2569 BE 02:55, Eric Biggers wrote:
->>> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
->>>> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
->>>> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
->>>
->>> Has this been tested with any specific kernel feature, with benchmark
->>> results showing that it actually improves performance over the existing
->>> optimized CPU-based code?  In almost every case this style of offload
->>> driver has actually turned out to be slower, sometimes by a lot.
->>>
->>> Also note that SHA-1 is very outdated and rarely used anymore.
->>>
->>> - Eric
->>
->> Thank you for the review and feedback.
->>
->> I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
->> hmac-sha1-sun8i-ce against hmac-sha1-lib and 
->> hmac-sha256-sun8i-ce against hmac-sha256-lib,
->> and as you expected, the hardware offload driver is slower across all
->> tested sizes.
->>
->> I also ran tcrypt (mode=400) to compare hashes offload driver that already 
->> exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
->> and as expected, the offload driver can't outperform CPU-based.
->>
->> Given that, I'm curious about the longer term direction. Are we actively
->> trying to phase out this style of offload driver when it can't outperform
->> CPU-based code, and how should contributors think about existing hardware
->> crypto engine like sun8i-ce going forward?
+On Thu, Dec 17, 2026 at 05:16:11PM +0800, Richard Cheng wrote:
+> In pci_restore_state(), the origin assumption is that the device is
+> accessible throughout restoration process and the caller doesn't know
+> whether it fails or not.
 > 
-> Most of them are actively harmful if used (slow, buggy, etc.) and should
-> just be deleted.  A lot of in-kernel code already opt outs of using
-> them.  Some of them are never used anyway, even if enabled, due to their
-> low cra_priority values, incompatible flags, or other reasons.
-> 
-> It's always been a bit of a mystery why so many drivers/crypto/ patches
-> get sent (and then accepted) without a technical justification showing a
-> benefit to an in-kernel user.
-> 
-> Perhaps you could elaborate on what led you to send these patches,
-> including with a false claim that the new algorithms are "accelerated",
-> despite them actually being slower than the pre-existing library code?
-> Was it just the lack of benchmarking, or some other reason?
+> A device can become inaccessible at anytime. Continu restoration can
+> trigger additional errors in such case. Plus reset and state restoration
+> can fail independently, they do not guarantee the success or fail of each
+> other.
 > 
 
-Thank you for the reply and for pointing back to submitting-patches.rst.
+What does this look like to the user?  This sounds like a bug fix but
+there isn't a Fixes tag...
 
-My intent was that I saw HMAC-SHA1 and HMAC-SHA256 support in the hardware
-user manual, noticed it wasn't implemented in sun8i-ce yet, and wanted to
-fill that gap. I didn't benchmark against CPU *-lib upfront. I just 
-assumed hardware support would be worth enabling, so I shouldn't have 
-called it accelerated.
+> Check config space accessibility before and after the restoration.
+> Return -EIO if the check fails so the callers can decide how to handle
+> restoration failure.
+> 
+> Signed-off-by: Richard Cheng <icheng@nvidia.com>
 
-Best regards,
-Woradorn
+regards,
+dan carpenter
 
-
-> It's probably time to add something to Documentation/ to steer people in
-> the right direction regarding drivers/crypto/.
-> 
-> It should not even be necessary though.  I mean, "Describe your changes"
-> in submitting-patches.rst already covers it:
-> 
->     "... there must be an underlying problem that motivated you to do
->     this work.  Convince the reviewer that there is a problem worth
->     fixing and that it makes sense for them to read past the first
->     paragraph."
-> 
->     "Describe user-visible impact."
-> 
->     "Quantify optimizations and trade-offs.  If you claim improvements
->     in performance, memory consumption, stack footprint, or binary size,
->     include numbers that back them up.  But also describe non-obvious
->     costs."
-> 
->     "When you submit or resubmit a patch or patch series, include the
->     complete patch description and justification for it."
-> 
-> Anything without that should not be accepted in the first place.
-> 
-> But clearly some extra explicit guidance/policy is needed here.
-> 
-> - Eric
 
