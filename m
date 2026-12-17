@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797551618;
-	b=JHc3DKhVLPa/NE20G8AKe68jg0S9LT1zS1oiDZBnGOGOvRg45ozdTvTM9xfmXQ8dqafY
-	 +L+7seIfWwpbsaU0TmXzdNYzUOhSUzYs423Y/IVvFjzMhRvCSTcadnV7yElPGho1WzQ9q
-	 lIzsmMxUoLhXdVgjUlMGZscgtEuqfsP6R3vgGarrOe5H4gN6UVGi/dsVmGRx05mK4E4QZ
-	 9hOMuAoZgMAu1MM6+F287wfTytdS8FAywiH64hELQ8t+kxhJp6nkeFndS/alF4Z8Mkrx6
-	 AK29eFnHSbjU1Iqp6Be5doIkMYYNSkCqbBjZJhIDkfdAHS5+9DcMzGfRx0t9Gnalb9Q==
+	t=1797551621;
+	b=UYvlbX39LI2qLTw3R1msNDjmMp1vNyyJ1D0vcChBFu9pJ2qGJHsWTOMaBST/xVnjrzzd
+	 lfm+Si5jPpOkWiaFnY01I53GreSExOvMYgI1vz1aEeW2JidK3/bpaz5MUCcOXPSzcYyew
+	 BkEJYPTmGZiUUGdciFkzpEprAnq39S6yHWTNbHTyXJErZAOS2MmHyiTc3ViM6x+NwlTrV
+	 ApJpi7Qc24H/eO2riBPHa2agKbKeYBivlyVKNqOrd8j2CkhhRw7Il0e3BJ1XXF140QbEH
+	 o4Q2DfKbKaWxXMfgGGr4KERh0aSdsG8HHxl+DRiUzdOTzELpMoXnVdRpA5axsfKg5gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797551618;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797551621;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DTjkJL43V17FIXNL47NjSI33HiISYU+y1poqc3m928E=;
-	b=yVBoKtpI6BmOL9XxNnx0UQjhcCNXJR4sKhOW0m64WNF9xe3EkikVRG/FD52WgVmPWBMj
-	 u/yZ49enrEnK0adAYXz7flYWHIhJ6wTF9Q6HHcDhMlxilZWK/QEffLAegjfmVRfVW1MxO
-	 FHPDCYIx8ZEAMctz1ljQSvSUAllEP3cjmCT8XgzBpW7zYBtCkvHMEOIds7eadJQH/GqpF
-	 kh3Y4lNrw/1U4GEcAuZvFRCEXqvkAMCd7vo233OhPImjrFMLNb/7tlNt61+YM9pBzIGik
-	 1r8IODtZHmvlEnMMCNz4vYr9jSW1f3QJcQmq2/GW7S5jBhI39A5egcv64we9C5k6uJA==
+	bh=WxBuIVHCX7lEeUsaO9qlohudSqJNYtjtw/3kdOY0eWU=;
+	b=IaU5opxR28tR3eh93u9qsAbcPkYJ1LB7RP9Vdn1Kw/+HeX9kC23SKYQ980HJlrUZMjeI
+	 lIvgzbYmEVU7nsEzkPqMEXjtO0dz07oXWDSxqSsPhLNQxzA36DvKg16Zp+G8CVbHTVOLh
+	 pM6760tSvz4D9tMfaN5sKoL9Xsvwl/0SkuLmom14nIvZF0OFKSntjepJUW0N7scPPVgLn
+	 XIlmlsfTb9m1uqbggMy4j+V1eMBZwJXxqLA5dO2OY9LA80MZk9ugeYD1uGVNeYjGDRBUi
+	 JSZctsszna2SAc6tIXtKR4FhS5pYQBm0SaK2erBOyD2rFUXn7uNlghEn87KhPv5xYbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPDFi+oV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UanFrJI1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3063F606A33B;
-	Thu, 17 Dec 2026 23:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D696C606A6AD;
+	Thu, 17 Dec 2026 23:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPDFi+oV
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AB0A1F000DE;
-	Thu, 17 Dec 2026 23:53:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UanFrJI1
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DCD0F1F000DA;
+	Thu, 17 Dec 2026 23:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797551617;
-	bh=DTjkJL43V17FIXNL47NjSI33HiISYU+y1poqc3m928E=;
+	s=k20260515; t=1797551621;
+	bh=WxBuIVHCX7lEeUsaO9qlohudSqJNYtjtw/3kdOY0eWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KPDFi+oVKDTudFKitCa+5sGzpD3i4DWIt7IwjOTIVCf0hNczy6nK8hyvJ1Uu8TJwt
-	 xDYuHRHuz0E8IlY6ExgN4WrYPAo/v6CegMt5DI9kY35Rhfn6bL/XpLHteBBPRe2Vrb
-	 2pr6v+UK3c47lfXLn5aTyrdkHVScUSNxmoV9CRB4GqvDLgQhsM4pd02Z2P3vtJTMrn
-	 l2W/CdjuYoaICdZI8g/tplaXPcThKstw7W6HgPnrIs8YMTwlw2saKEehfngRNPSn5u
-	 LyXaSz8EOi/8RHb9oEWpr12rdvgM1yxCkYRM2pId/YeqG2Rf02YxsGORk5kDcpTMcU
-	 uSt5957gjfa8A==
+	b=UanFrJI1nHjYBpDb3vdQG7qHTAGgpRBxaBMiaaPccE6q5+5eEiouCfatnLE/2zNVI
+	 rt+VvXwfranO2CZzboX9F+aXYMamSSMgT0D/6bV+Rm5SfJIBZ8bEkKrzDSdQBCOIkb
+	 u8EJxOgrNluZvX02bbyarlV286QYQp6inrtKSXQInZmFsU031ij2l82qSVe/Uotdvr
+	 9MyvZKMaHUqOt2s44pvHajsO8zlgP7jbJ23Rc91Tczgr2ZDsg5D4NyQdriB8PhVn2z
+	 57fC3hyJekYvX72mE5pENc0KTW6eFIta5SqAVQXRjf5UT9FvwUK6VHRi5ffciaVpvs
+	 1sP2Le9DAjqWw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -74,9 +74,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	Sumit Garg <sumit.garg@kernel.org>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v5 37/38] docs: trusted-encrypted: Describe embedded TPMKey policies
-Date: Fri, 18 Dec 2026 01:51:05 +0200
-Message-ID: <20261217235106.2732079-38-jarkko@kernel.org>
+Subject: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey policies and key recovery
+Date: Fri, 18 Dec 2026 01:51:06 +0200
+Message-ID: <20261217235106.2732079-39-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217235106.2732079-1-jarkko@kernel.org>
 References: <20261217235106.2732079-1-jarkko@kernel.org>
@@ -93,118 +93,801 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Show the command encodings and replay order for embedded policies. Contrast
-fixed PolicyOR branches with signed PolicyAuthorize entries and explain the
-restrictions on external sessions and key updates.
+The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
+OpenSSL to create TPMKey files and load them through keyctl. Check that
+the recovered key decrypts a dm-crypt volume. For example, run the
+SHA-384 PolicyOR recovery case with an empty owner authorization:
 
+  TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
+
+Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- .../security/keys/trusted-encrypted.rst       | 92 +++++++++++++++++++
- 1 file changed, 92 insertions(+)
+ MAINTAINERS                                   |   1 +
+ tools/testing/selftests/Makefile              |   1 +
+ tools/testing/selftests/trusted-keys/Makefile |   9 +
+ .../testing/selftests/trusted-keys/common.sh  |  58 ++++++
+ tools/testing/selftests/trusted-keys/config   |  12 ++
+ tools/testing/selftests/trusted-keys/crypt.sh |  54 +++++
+ tools/testing/selftests/trusted-keys/evm.sh   |  42 ++++
+ .../selftests/trusted-keys/fixtures.sh        |  43 ++++
+ tools/testing/selftests/trusted-keys/keys.sh  |  40 ++++
+ .../selftests/trusted-keys/lifecycle.sh       | 103 +++++++++
+ .../testing/selftests/trusted-keys/policy.sh  |  22 ++
+ tools/testing/selftests/trusted-keys/tests.sh | 197 ++++++++++++++++++
+ .../selftests/trusted-keys/validate.sh        |  88 ++++++++
+ 13 files changed, 670 insertions(+)
+ create mode 100644 tools/testing/selftests/trusted-keys/Makefile
+ create mode 100644 tools/testing/selftests/trusted-keys/common.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/config
+ create mode 100644 tools/testing/selftests/trusted-keys/crypt.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/evm.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/fixtures.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/keys.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/lifecycle.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/policy.sh
+ create mode 100644 tools/testing/selftests/trusted-keys/tests.sh
+ create mode 100755 tools/testing/selftests/trusted-keys/validate.sh
 
-diff --git a/Documentation/security/keys/trusted-encrypted.rst b/Documentation/security/keys/trusted-encrypted.rst
-index e54a57f5ad09..05a08d64ee77 100644
---- a/Documentation/security/keys/trusted-encrypted.rst
-+++ b/Documentation/security/keys/trusted-encrypted.rst
-@@ -599,6 +599,98 @@ not create RSA primaries (``rsaParent``) or import keys (``secret``).
- ``pubkey`` and ``privkey`` contain the complete marshalled ``TPM2B_PUBLIC``
- and ``TPM2B_PRIVATE``, respectively, including each two-byte size field.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e0acbdfc9ae1..198aad1137e2 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15034,6 +15034,7 @@ F:	Documentation/security/keys/trusted-encrypted.rst
+ F:	include/keys/trusted-type.h
+ F:	include/keys/trusted_tpm.h
+ F:	security/keys/trusted-keys/
++F:	tools/testing/selftests/trusted-keys/
+ K:	\bTPMKey\b
  
-+Embedded policies
-+~~~~~~~~~~~~~~~~~
+ KEYS-TRUSTED-CAAM
+diff --git a/tools/testing/selftests/Makefile b/tools/testing/selftests/Makefile
+index 841edc9ff3fd..da1803735843 100644
+--- a/tools/testing/selftests/Makefile
++++ b/tools/testing/selftests/Makefile
+@@ -144,6 +144,7 @@ TARGETS += timers
+ endif
+ TARGETS += tmpfs
+ TARGETS += tpm2
++TARGETS += trusted-keys
+ TARGETS += tty
+ TARGETS += ublk
+ TARGETS += uevent
+diff --git a/tools/testing/selftests/trusted-keys/Makefile b/tools/testing/selftests/trusted-keys/Makefile
+new file mode 100644
+index 000000000000..ce4a5012326a
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/Makefile
+@@ -0,0 +1,9 @@
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
 +
-+The kernel replays a nonempty ``policy`` without a userspace session.
-+It treats empty top-level ``policy`` and ``authPolicy`` sequences as absent.
-+Before contacting the TPM, it checks the policy digest against the public
-+area using the object's name algorithm (SHA-1, SHA-256, SHA-384 or SHA-512),
-+independently of the PCR banks.
++TEST_PROGS := validate.sh
++TEST_FILES := keys.sh policy.sh crypt.sh evm.sh
++TEST_FILES += common.sh fixtures.sh lifecycle.sh tests.sh
++TEST_INCLUDES := ../kselftest/ktap_helpers.sh
 +
-+The blob may contain up to 2048 bytes and 24 commands across ``policy``
-+and all ``authPolicy`` entries. If ``policy`` is nonempty, do not pass
-+``policyhandle=`` or use ``keyctl update``.
++include ../lib.mk
+diff --git a/tools/testing/selftests/trusted-keys/common.sh b/tools/testing/selftests/trusted-keys/common.sh
+new file mode 100644
+index 000000000000..f44316e63e38
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/common.sh
+@@ -0,0 +1,58 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
 +
-+Each command in ``policy`` has this form::
++source "$(dirname "${BASH_SOURCE[0]}")/keys.sh" || return
 +
-+    TPMPolicy ::= SEQUENCE {
-+        commandCode	[0] EXPLICIT INTEGER
-+        commandPolicy	[1] EXPLICIT OCTET STRING
-+    }
++skip()
++{
++	echo "$*"
++	exit 4
++}
 +
-+``commandPolicy`` omits the TPM header and session handle. The following
-+examples use ``||`` for concatenation::
++need()
++{
++	local tool
 +
-+    PolicyPCR           PCR selection || digest without size
-+    PolicyAuthValue     no parameters
-+    PolicyCommandCode   command code (4 bytes)
-+    PolicyLocality      locality (1 byte)
-+    PolicyCounterTimer  operand without size || offset (2 bytes) || op (2 bytes)
-+    PolicyOR            TPML_DIGEST (2 to 8 digests)
-+    PolicyAuthorize     TPM2B_PUBLIC || TPM2B_DIGEST || TPMT_SIGNATURE
++	for tool; do
++		command -v "$tool" >/dev/null || skip "$tool required"
++	done
++}
 +
-+For ``PolicyAuthValue``, pass the object's authorization with ``blobauth=``.
-+The kernel always uses HMAC authorization in this case. The policy session
-+uses the object's Name algorithm, independently of ``tpm.integrity_hash``.
-+When ``tpm.integrity_hierarchy`` enables bus protection, the kernel encrypts
-+the unseal response even if the policy does not require an authorization
-+value. ``PolicyPassword`` requires an external session supplied with
-+``policyhandle=``.
++has_cap()
++{
++	local field value
 +
-+Alternative boot states
-+~~~~~~~~~~~~~~~~~~~~~~~
++	while read -r field value; do
++		if [[ $field == CapEff: ]]; then
++			value=0x$value
++			(( (value & (1 << $1)) != 0 ))
++			return
++		fi
++	done </proc/self/status
++	return 1
++}
 +
-+To allow alternative paths, start ``policy`` with ``PolicyOR`` or
-+``PolicyAuthorize``. Put the common commands after this first command
-+and the alternatives in ``authPolicy`` as a sequence of entries::
++require_tpm_keys()
++{
++	local probe
 +
-+    TPMAuthPolicy ::= SEQUENCE {
-+        name    [0] EXPLICIT UTF8String OPTIONAL
-+        policy  [1] EXPLICIT SEQUENCE OF TPMPolicy
-+    }
++	if probe=$(keyctl add trusted probe 'new 32' @s 2>&1); then
++		trusted_unlink "$probe"
++		skip 'TPM 2.0 trusted-key backend required'
++	fi
++	case $probe in
++	'add_key: Invalid argument') ;;
++	'add_key: No such device'|'add_key: Required key not available')
++		skip 'TPM trusted keys required' ;;
++	*) echo "$probe"; return 1 ;;
++	esac
++}
 +
-+Use ``PolicyOR`` for states known at sealing time. For example, allow
-+either of two PCR assertions, then require the same authorization value::
++ring_contains()
++{
++	local list
 +
-+    policy:        PolicyOR (digest 0, digest 1), PolicyAuthValue
-+    authPolicy[0]: PolicyPCR (SHA-256 PCR 7)
-+    authPolicy[1]: PolicyPCR (SHA-256 PCR 5)
++	list=$(keyctl rlist @s) || return
++	[[ $list == "$1" ]]
++}
+diff --git a/tools/testing/selftests/trusted-keys/config b/tools/testing/selftests/trusted-keys/config
+new file mode 100644
+index 000000000000..27c784d42c64
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/config
+@@ -0,0 +1,12 @@
++CONFIG_BLK_DEV_DM=y
++CONFIG_BLK_DEV_LOOP=y
++CONFIG_CRYPTO_AES=y
++CONFIG_CRYPTO_XTS=y
++CONFIG_DM_CRYPT=y
++CONFIG_ENCRYPTED_KEYS=y
++CONFIG_KEYS=y
++CONFIG_MD=y
++CONFIG_TCG_TPM=y
++CONFIG_TCG_TPM2_HMAC=y
++CONFIG_TRUSTED_KEYS=y
++CONFIG_TRUSTED_KEYS_TPM=y
+diff --git a/tools/testing/selftests/trusted-keys/crypt.sh b/tools/testing/selftests/trusted-keys/crypt.sh
+new file mode 100644
+index 000000000000..c416033ceb95
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/crypt.sh
+@@ -0,0 +1,54 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
 +
-+Each digest must match one nonempty entry in list order. Entries may use
-+``PolicyPCR`` and ``PolicyCounterTimer``. After a match the kernel sends
-+``PolicyOR`` and runs the common suffix (here, ``PolicyAuthValue``).
++source "$(dirname "${BASH_SOURCE[0]}")/keys.sh" || return
 +
-+Use ``PolicyAuthorize`` to approve a new image without resealing the key::
++crypt_close()
++{
++	dmsetup remove "$1" || return
++	dmsetup mknodes "$1"
++}
 +
-+    policy:        PolicyAuthorize (key, ref, TPM_ALG_NULL)
-+    authPolicy[0]: PolicyPCR (image A), PolicyAuthorize (key, ref, sigA)
-+    authPolicy[1]: PolicyPCR (image B), PolicyAuthorize (key, ref, sigB)
++crypt_map()
++{
++	local map=$1 device=$2 sectors=$3 serial=$4 rc=0
 +
-+Each entry must end with the same signing key and ``policyRef`` as the
-+main policy. Before that, it may use ``PolicyPCR``, ``PolicyCounterTimer``
-+and ``PolicyCommandCode``. The kernel skips a signed entry if its
-+``PolicyCommandCode`` restricts it to a command other than ``TPM2_Unseal``.
++	if [[ $map =~ ^[[:alnum:]_][[:alnum:]_.-]*$ && -b $device &&
++	      $device != *[[:space:]]* && $sectors =~ ^[1-9][0-9]*$ ]]; then
++		dmsetup create "$map" --table \
++			"0 $sectors crypt aes-xts-plain64 :64:trusted:$map 0 $device 0" || rc=$?
++	else
++		rc=1
++	fi
++	if ! trusted_unlink "$serial"; then
++		((rc)) || crypt_close "$map"
++		return 1
++	fi
++	((rc == 0)) || return "$rc"
++	if ! dmsetup mknodes "$map" || [[ ! -b /dev/mapper/$map ]]; then
++		dmsetup remove "$map"
++		return 1
++	fi
++}
 +
-+Sign ``policyDigest || policyRef`` without the size fields, using RSASSA,
-+RSA-PSS or ECDSA and the signing key's name algorithm. Removing an entry
-+does not revoke a signed policy.
++crypt_create()
++{
++	local serial blob
 +
-+For both forms, the kernel tries entries in file order. It restarts the
-+session on a PCR, counter/timer or signature mismatch and runs the common
-+suffix only after the TPM authorizes an entry.
++	serial=$(trusted_new_policy "$1" 64 "${@:4}") || return
++	if ! blob=$(trusted_export "$serial"); then
++		trusted_unlink "$serial"
++		return 1
++	fi
++	crypt_map "$1" "$2" "$3" "$serial" || return
++	printf '%s\n' "$blob"
++}
 +
-+For example, with tpm2sh 1.5.1 and an EC private key in ``signer.pem``,
-+seal a key under the owner hierarchy and load it into the kernel keyring::
++crypt_unlock()
++{
++	local serial
 +
-+    tpm2sh seal 40000001 sha384 -I volume.key -O signed.pem \
-+        --policy 'sha256:signer.pem:pcr(sha256:7,11)' --policy 'cc(unseal)'
-+    tpm2sh load 40000001 --kernel volume -I signed.pem
++	serial=$(trusted_load "$1" "$4") || return
++	crypt_map "$1" "$2" "$3" "$serial"
++}
+diff --git a/tools/testing/selftests/trusted-keys/evm.sh b/tools/testing/selftests/trusted-keys/evm.sh
+new file mode 100644
+index 000000000000..00e9a6810577
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/evm.sh
+@@ -0,0 +1,42 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
 +
-+The signed branch binds PCRs 7 and 11 in the SHA-256 bank. SHA-256 also
-+identifies the signer, while SHA-384 hashes the policy. The common suffix
-+restricts all approved branches to ``TPM2_Unseal``.
++source "$(dirname "${BASH_SOURCE[0]}")/keys.sh" || return
 +
- DCP Blob Format
- ---------------
- 
++evm_close()
++{
++	local rc=0
++
++	keyctl unlink "$2" @s || rc=$?
++	trusted_unlink "$1" || return
++	return "$rc"
++}
++
++evm_create()
++{
++	local master key sealed encrypted rc=0
++
++	master=$(trusted_new_policy "$1" 32 "${@:2}") || return
++	if ! key=$(keyctl add encrypted evm-key "new trusted:$1 32" @s); then
++		trusted_unlink "$master"
++		return 1
++	fi
++	sealed=$(trusted_export "$master") && encrypted=$(keyctl pipe "$key") || rc=$?
++	evm_close "$master" "$key" || return
++	((rc == 0)) || return "$rc"
++	printf '%s\n' "$sealed" "$encrypted"
++}
++
++evm_restore()
++{
++	local -n _keys=$1
++	local master key
++
++	master=$(trusted_load "$2" "$3") || return
++	if ! key=$(keyctl add encrypted evm-key "load $4" @s); then
++		trusted_unlink "$master"
++		return 1
++	fi
++	_keys=("$master" "$key")
++}
+diff --git a/tools/testing/selftests/trusted-keys/fixtures.sh b/tools/testing/selftests/trusted-keys/fixtures.sh
+new file mode 100644
+index 000000000000..8838f96b0f31
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/fixtures.sh
+@@ -0,0 +1,43 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || return
++
++signed_policy()
++(
++	local signer hash=sha256
++	local -a branches=()
++
++	signer=$(mktemp) || return
++	trap 'rm -f -- "$signer"' EXIT
++	openssl ecparam -name prime256v1 -genkey -noout -out "$signer" || return
++	if [[ $1 == alternatives ]]; then
++		hash=sha384
++		branches+=(--policy "sha256:$signer:cc(duplicate)")
++	fi
++	branches+=(--policy "sha256:$signer:cc(unseal)")
++	trusted_seal 32 40000001 "$hash" "${branches[@]}"
++)
++
++measured_policy()
++{
++	local -n measured=$1
++	local bank=/sys/class/tpm/tpm0/pcr-sha256 live='pcr(sha256:7,11)' other
++
++	[[ -r $bank/7 && -r $bank/11 ]] || skip 'SHA-256 PCR bank required'
++	if [[ $2 == direct ]]; then
++		measured=(sha256 --policy "$live")
++	else
++		printf -v other '%096d' 1
++		measured=(sha384 --policy "pcr(sha256:7,11:$other) or $live")
++	fi
++}
++
++replace_field()
++{
++	local -n _blob=$1
++
++	[[ ${#2} == "${#3}" && $_blob == *"$2"* ]] || return 1
++	_blob=${_blob/"$2"/"$3"}
++}
+diff --git a/tools/testing/selftests/trusted-keys/keys.sh b/tools/testing/selftests/trusted-keys/keys.sh
+new file mode 100644
+index 000000000000..ef1158e36a6c
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/keys.sh
+@@ -0,0 +1,40 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++source "$(dirname "${BASH_SOURCE[0]}")/policy.sh" || return
++
++trusted_new()
++{
++	local name=$1 size=$2 parent=$3 IFS=' '
++
++	shift 3 || return
++	keyctl add trusted "$name" "new $size keyhandle=$parent${*:+ $*}" @s
++}
++
++trusted_new_policy()
++{
++	local blob
++
++	blob=$(trusted_seal "$2" "${@:3}") || return
++	trusted_load "$1" "$blob"
++}
++
++trusted_export()
++{
++	keyctl pipe "$1"
++}
++
++trusted_load()
++{
++	local name=$1 blob=$2 IFS=' '
++
++	shift 2 || return
++	[[ $blob =~ ^([[:xdigit:]]{2})+$ ]] || return 1
++	keyctl add trusted "$name" "load $blob${*:+ $*}" @s
++}
++
++trusted_unlink()
++{
++	keyctl unlink "$1" @s
++}
+diff --git a/tools/testing/selftests/trusted-keys/lifecycle.sh b/tools/testing/selftests/trusted-keys/lifecycle.sh
+new file mode 100644
+index 000000000000..fa596a861fac
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/lifecycle.sh
+@@ -0,0 +1,103 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++source "$(dirname "${BASH_SOURCE[0]}")/common.sh" || return
++
++remove_consumer()
++{
++	local refcnt=/sys/module/$1/refcnt
++
++	if [[ $2 == 0 && -r $refcnt && $(<"$refcnt") == 0 ]]; then
++		rmmod "$1"
++	fi
++}
++
++reload_module()
++(
++	set -eo pipefail
++	local blob module plan action path
++	local root=/sys/module/trusted tpm=/sys/class/tpm/tpm0
++	local device='' driver='' name='' restore='' key=''
++	local -a modules=()
++
++	[[ ${TRUSTED_KEYS_TEST_VM:-0} == 1 ]] ||
++		skip 'Set TRUSTED_KEYS_TEST_VM=1 in a disposable VM with a vTPM'
++	has_cap 16 || skip 'CAP_SYS_MODULE required'
++	need modprobe rmmod
++	[[ $(</proc/sys/kernel/modules_disabled) == 0 ]] || skip 'Module changes disabled'
++	if [[ $1 == rebind ]]; then
++		[[ -r /sys/class/dmi/id/sys_vendor && $(</sys/class/dmi/id/sys_vendor) == QEMU ]] ||
++			skip 'QEMU guest required for TPM rebind'
++		need realpath
++		device=$(realpath "$tpm/device")
++		driver=$(realpath "$device/driver")
++		name=${device##*/}
++		[[ -w $driver/bind && -w $driver/unbind ]] || skip 'TPM driver controls required'
++
++		remove_consumer dm_crypt "$2"
++		remove_consumer encrypted_keys "$3"
++	fi
++	if [[ -d $root ]]; then
++		[[ -r $root/refcnt && $(<"$root/refcnt") == 0 ]] ||
++			skip 'An unloadable, unused trusted.ko is required'
++		modprobe --show-depends trusted >/dev/null || skip 'trusted.ko required'
++		require_tpm_keys
++		restore=1
++	else
++		plan=$(modprobe -n -v --first-time trusted source=tpm) || skip 'trusted.ko required'
++		while read -r action path _; do
++			[[ $action == insmod && $path == /*.ko* ]] ||
++				skip 'Cannot track trusted.ko dependencies'
++			module=${path##*/}
++			module=${module%%.ko*}
++			modules=("${module//-/_}" "${modules[@]}")
++		done <<<"$plan"
++		[[ ${modules[0]:-} == trusted ]] || skip 'trusted.ko required'
++	fi
++
++	trap 'cleanup_modules "$?" "$key" "$driver" "$device" "$restore" "${modules[@]}"' EXIT
++	if [[ ! $restore ]]; then
++		modprobe --first-time trusted source=tpm
++	fi
++	key=$(trusted_new sealed 32 40000001)
++	blob=$(trusted_export "$key")
++	[[ ${blob,,} == 30*06066781050a0105* ]]
++	trusted_unlink "$key"
++	key=''
++	rmmod trusted
++	if [[ $1 == rebind ]]; then
++		printf '%s' "$name" >"$driver/unbind"
++		[[ ! -e $tpm ]]
++		printf '%s' "$name" >"$driver/bind"
++		[[ -d $device/driver ]]
++	fi
++	modprobe --first-time trusted source=tpm
++	key=$(trusted_load recovered "$blob")
++	ring_contains "$key"
++	trusted_unlink "$key"
++	key=''
++	ring_contains ''
++)
++
++cleanup_modules()
++{
++	local rc=$1 key=$2 driver=$3 device=$4 restore=$5 module
++	shift 5
++
++	if [[ $key ]]; then
++		trusted_unlink "$key" || rc=1
++	fi
++	if [[ $driver && ! -d $device/driver ]]; then
++		printf '%s' "${device##*/}" >"$driver/bind" || rc=1
++	fi
++	if [[ $restore && ! -d /sys/module/trusted ]]; then
++		modprobe --first-time trusted source=tpm || rc=1
++	fi
++	for module; do
++		if [[ -d /sys/module/$module ]]; then
++			rmmod "$module" || rc=1
++		fi
++	done
++	exit "$rc"
++}
+diff --git a/tools/testing/selftests/trusted-keys/policy.sh b/tools/testing/selftests/trusted-keys/policy.sh
+new file mode 100644
+index 000000000000..e085821a36e5
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/policy.sh
+@@ -0,0 +1,22 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++trusted_seal()
++(
++	set -o pipefail
++	local size=$1
++
++	shift || return
++	openssl rand "$size" |
++		tpm2sh -d /dev/tpm0 seal "$@" -I /dev/stdin |
++		openssl asn1parse -noout -out /dev/stdout |
++		xxd -p | tr -d '\n'
++)
++
++trusted_load_user()
++(
++	set -o pipefail
++	printf '%s' "$3" | xxd -r -p |
++		tpm2sh -d /dev/tpm0 load "$2" --kernel "$1"
++)
+diff --git a/tools/testing/selftests/trusted-keys/tests.sh b/tools/testing/selftests/trusted-keys/tests.sh
+new file mode 100644
+index 000000000000..d4e080aa014d
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/tests.sh
+@@ -0,0 +1,197 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++set -Eeo pipefail
++cd "$(dirname "$0")"
++case $1 in
++reload|rebind) source ./lifecycle.sh ;;
++*) source ./fixtures.sh ;;
++esac
++
++reject()
++{
++	local expected=$1 payload=$2 result
++	shift 2
++
++	if result=$("$@" keyctl add trusted rejected "$payload" @s 2>&1) ||
++	   [[ $result != "add_key: $expected" ]]; then
++		printf 'Expected add_key: %s; got: %s\n' "$expected" "$result"
++		return 1
++	fi
++	ring_contains ''
++}
++
++policy_roundtrip()
++{
++	local -a policy
++	local key blob other expected='' auth=''
++
++	case $1 in
++	password|authvalue)
++		auth=blobauth=test
++		blob=$(trusted_seal 32 40000001 sha256 --policy 'authvalue()' \
++			--password 74657374)
++		if [[ $1 == password ]]; then
++			replace_field blob 0202016b 0202018c
++			expected='Operation not supported'
++		fi ;;
++	authorize|alternatives)
++		need mktemp
++		blob=$(signed_policy "$1") ;;
++	mismatch)
++		measured_policy policy recovery
++		blob=$(trusted_seal 32 40000001 "${policy[@]}")
++		printf -v other '%096d' 1
++		replace_field blob "$other" "01${other:2}"
++		expected='Invalid argument' ;;
++	empty_policy)
++		blob=$(trusted_seal 32 40000001 sha256 --description test)
++		replace_field blob a4060c0474657374 a1023000a3023000 ;;
++	esac
++	if [[ $expected ]]; then
++		reject "$expected" "load $blob${auth:+ $auth}"
++	else
++		key=$(trusted_load recovered "$blob" ${auth:+"$auth"})
++		ring_contains "$key"
++		trusted_unlink "$key"
++	fi
++}
++
++crypt_roundtrip()
++(
++	local -a policy
++	local blob rc=0 targets loop='' mapped='' work map
++
++	measured_policy policy "$1"
++	need dmsetup losetup truncate dd cmp mktemp
++	[[ -c /dev/mapper/control && -c /dev/loop-control ]] || skip 'dm and loop devices required'
++	targets=$(dmsetup targets)
++	if [[ ! $targets =~ (^|$'\n')crypt[[:space:]] ]]; then
++		need modprobe
++		modprobe dm_crypt || skip 'dm-crypt required'
++	fi
++	work=$(mktemp -d)
++	map=trusted-keys-${work##*.}
++	trap 'cleanup_crypt "$?" "$mapped" "$map" "$loop" "$work"' EXIT
++	truncate -s 1M "$work/disk"
++	dd if=/dev/urandom of="$work/plain" bs=512 count=1 iflag=fullblock status=none
++	loop=$(losetup -f --show "$work/disk")
++
++	blob=$(crypt_create "$map" "$loop" 2048 40000001 "${policy[@]}")
++	mapped=1
++	dd if="$work/plain" of="/dev/mapper/$map" conv=nocreat,fsync status=none
++	crypt_close "$map"
++	mapped=''
++
++	dd if="$work/disk" of="$work/cipher" bs=512 count=1 iflag=fullblock status=none
++	cmp -s "$work/plain" "$work/cipher" || rc=$?
++	[[ $rc == 1 ]]
++	crypt_unlock "$map" "$loop" 2048 "$blob"
++	mapped=1
++	dd if="/dev/mapper/$map" of="$work/read" bs=512 count=1 iflag=fullblock status=none
++	cmp "$work/plain" "$work/read"
++)
++
++cleanup_crypt()
++{
++	local rc=$1 mapped=$2 map=$3 loop=$4 work=$5
++
++	if [[ $mapped ]]; then
++		crypt_close "$map" || rc=1
++	fi
++	if [[ $loop ]]; then
++		losetup -d "$loop" || rc=1
++	fi
++	rm -rf -- "$work" || rc=1
++	exit "$rc"
++}
++
++serial_lookup()
++{
++	local -a policy
++	local key blob result
++
++	measured_policy policy direct
++	blob=$(trusted_seal 64 40000001 "${policy[@]}")
++	ring_contains ''
++
++	keyctl link @u @s
++	key=$(trusted_load_user "serial-$$-$RANDOM" 40000001 "$blob")
++	if ! keyctl move "$key" @u @s; then
++		keyctl unlink "$key" @u
++		return 1
++	fi
++	keyctl unlink @u @s
++	ring_contains "$key"
++	keyctl setperm "$key" 0x0a000000
++	result=$(keyctl pipe "$key")
++	[[ $result == "$blob" ]]
++	if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
++	   [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
++		echo 'Expected the other session to be denied access'
++		return 1
++	fi
++	trusted_unlink "$key"
++}
++
++evm_roundtrip()
++{
++	local -a policy blobs serials
++	local name="master-$$-$RANDOM" record restored
++
++	measured_policy policy direct
++	if ! record=$(evm_create "$name" 40000001 "${policy[@]}" 2>&1); then
++		[[ $record == 'add_key: No such device' ]] && skip 'Encrypted keys required'
++		echo "$record"
++		return 1
++	fi
++	ring_contains ''
++	mapfile -t blobs <<<"$record"
++	evm_restore serials "$name" "${blobs[@]}"
++	restored=$(keyctl pipe "${serials[1]}")
++	[[ $restored == "${blobs[1]}" ]]
++	evm_close "${serials[@]}"
++}
++
++trap '(( $? == 4 )) || echo "Failed at ${BASH_SOURCE[0]}:$LINENO" >&2' ERR
++case $1 in
++negative_parent|padded_parent) ;;
++*) [[ ${TRUSTED_KEYS_EMPTY_OWNER:-0} == 1 ]] ||
++	   skip 'Set TRUSTED_KEYS_EMPTY_OWNER=1 for empty TPM owner auth' ;;
++esac
++case $1 in
++negative_parent|padded_parent|unprivileged) ;;
++*) has_cap 21 || skip 'CAP_SYS_ADMIN required to seal under the owner hierarchy' ;;
++esac
++case $1 in
++reload|rebind) reload_module "$@"; exit ;;
++negative_parent|padded_parent|unprivileged|keyauth) ;;
++*) need openssl xxd tr ;;
++esac
++require_tpm_keys
++case $1 in
++negative_parent) reject 'Bad message' 'load 301206066781050a010502048100000104000400' ;;
++padded_parent) reject 'Bad message' 'load 301006066781050a01050202000104000400' ;;
++unprivileged)
++	if has_cap 21; then
++		need setpriv
++		reject 'Operation not permitted' 'new 32 keyhandle=40000001' \
++			setpriv --bounding-set=-sys_admin
++	else
++		reject 'Operation not permitted' 'new 32 keyhandle=40000001'
++	fi ;;
++keyauth)
++	reject 'Invalid argument' \
++		'new 32 keyhandle=40000001 keyauth=0100000000000000000000000000000000000000' ;;
++password|authvalue|authorize|alternatives|empty_policy|mismatch) policy_roundtrip "$1" ;;
++direct|recovery)
++	source ./crypt.sh
++	crypt_roundtrip "$1" ;;
++serial) serial_lookup ;;
++evm)
++	source ./evm.sh
++	evm_roundtrip ;;
++*) exit 1 ;;
++esac
++ring_contains ''
+diff --git a/tools/testing/selftests/trusted-keys/validate.sh b/tools/testing/selftests/trusted-keys/validate.sh
+new file mode 100755
+index 000000000000..b61622fd4b90
+--- /dev/null
++++ b/tools/testing/selftests/trusted-keys/validate.sh
+@@ -0,0 +1,88 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0-only
++# Copyright (C) 2026 Opinsys Oy
++
++export LC_ALL=C
++cd "$(dirname "$0")" || exit 1
++source ../kselftest/ktap_helpers.sh || exit 1
++
++mapfile -t tests <<'EOF'
++0x01 negative_parent Reject a negative ASN.1 parent handle
++0x02 padded_parent Reject a redundant leading zero in the parent handle
++0x03 unprivileged Require CAP_SYS_ADMIN for a hierarchy parent
++0x04 keyauth Reject nonzero keyauth for a hierarchy parent
++0x05 password Reject PolicyPassword in a TPMKey file
++0x06 authvalue Unseal with PolicyAuthValue and blobauth
++0x07 authorize Unseal with a signed PolicyAuthorize branch
++0x0b mismatch Reject a branch with the wrong PolicyOR digest
++0x0c reload Recover a sealed key after reloading trusted.ko
++0x0e empty_policy Unseal with empty policy and authPolicy sequences
++0x0f alternatives Skip a signed Duplicate branch in a SHA-384 policy
++0x10 serial Look up a recovered trusted key by serial in the session keyring
++0x08 direct Unlock a dm-crypt volume with PCRs 7 and 11
++0x09 recovery Unlock a dm-crypt volume via SHA-384 PolicyOR recovery
++0x0a evm Restore an encrypted EVM key under a trusted master
++0x0d rebind Recover a sealed key after rebinding the TPM driver
++EOF
++
++case "${1:-}" in
++-l)
++	[[ $# == 1 ]] || exit 1
++	printf '%s\n' "${tests[@]}"
++	exit 0 ;;
++-t)
++	[[ $# == 2 ]] || { echo 'Missing test ID' >&2; exit 1; }
++	for test in "${tests[@]}"; do
++		if [[ ${test%% *} == "$2" ]]; then
++			tests=("$test")
++			break
++		fi
++	done
++	((${#tests[@]} == 1)) || { echo "Unknown test: $2" >&2; exit 1; } ;;
++'') [[ $# == 0 ]] || exit 1 ;;
++*) echo "Usage: $0 [-l | -t ID]" >&2; exit 1 ;;
++esac
++
++skip_all()
++{
++	ktap_skip_all "$@"
++	exit "$KSFT_SKIP"
++}
++
++ktap_print_header
++for tool in tpm2sh keyctl sort; do
++	command -v "$tool" >/dev/null || skip_all "$tool required"
++done
++version=$(tpm2sh --version) || skip_all 'Cannot determine tpm2sh version'
++if [[ ! $version =~ ^tpm2sh\ ([0-9]+)\.([0-9]+)\.([0-9]+)$ ]] ||
++   ! printf '1.5.1\n%s\n' "${version#tpm2sh }" | sort -VC; then
++	skip_all "tpm2sh 1.5.1 or newer required, found $version"
++fi
++[[ -c /dev/tpm0 ]] || skip_all 'TPM 2.0 required'
++keyctl session - true >/dev/null 2>&1 || skip_all 'Session keyrings required'
++
++dm_crypt=0
++encrypted_keys=0
++[[ ! -d /sys/module/dm_crypt ]] || dm_crypt=1
++[[ ! -d /sys/module/encrypted_keys ]] || encrypted_keys=1
++ktap_set_plan "${#tests[@]}"
++for test in "${tests[@]}"; do
++	read -r id name title <<<"$test"
++	log=$(keyctl session - bash tests.sh "$name" "$dm_crypt" "$encrypted_keys" 2>&1)
++	rc=$?
++	if ((rc)); then
++		while read -r line; do
++			ktap_print_msg "$line"
++		done <<<"$log"
++	fi
++	case $rc in
++	0) ktap_test_pass "$id $title" ;;
++	4) ktap_test_skip "$id $title" ;;
++	*) ktap_test_fail "$id $title" ;;
++	esac
++done
++if ((KTAP_CNT_SKIP == KSFT_NUM_TESTS)); then
++	ktap_print_totals
++	exit "$KSFT_SKIP"
++fi
++ktap_finished
 -- 
 2.47.3
 
