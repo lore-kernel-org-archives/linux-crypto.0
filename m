@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499524;
-	b=TzHE11HZsiZoPp5Y1J94KjtRdZPHcJBOnWiFkjHRy6F2VqWXw53Zzr28zOXBr2i/Njtj
-	 gg4XjIQ0HgtETMIIQkiZa7qn4fJHjleSUiplnqsZR1/yDY+FpJdAyzgin9JIzUSOuOEqZ
-	 Gr7N8cPTM7mGK1lk7LXWayaDU7ioJAwSWUyvpEhzMZ75VI39y4X4mXFcSTtPHl1g7FfM2
-	 8gjM9lH++hdrv4oNA3jqOcUu4qIRfMea1Uu9s/JPdtZjPL+jMR/ExRA7FWSZNc/Cv/Qhw
-	 YN7RJs0aVUuOgznboVx/YxZSPG5r2uVxlbZO/t8Ewrqt1JD6zyDKmd8TNF461MhCAEg==
+	t=1797500722;
+	b=oO0oUZOigWl0LdNK8tzKFJC4A0nHRKeCSrEj0ggJBmMfJCBSMhT0pbIvIU/XCT/N7g1S
+	 esCot8XaAIoYjUcaXq+izO3E939lmbjvnJaydMhfBh2S9R7w/PjkTslXqpZWKz1y1lH1V
+	 1s9eUn7tHpvr+WObw9Ir6I2xvCKvYb1ot9aRmmuyFjPD5bcD3zJoh2Ra2cOgz8URxSPiN
+	 8K1TK/PJNA6jPZGcr8AvD3TE+QgmZm8wjWp3wwvB6E6FKvFAQTZauOoBJTwFBHAkGU5DH
+	 OnOIGyEP+vR2nfzcKecBGjD+0cYoMTC6By4K+g+Q/9RIdRNq47fMeEGJSoc8p607aIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499524;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pSWKWP9eS4NESntiDWH7LTyFtksmZJ6w1DpZvQiocu4=;
-	b=Dne3TEctxMy9iytU1fWjHYFsk3dc/0LGQg9YoVvO2eIRRH/GdJR3xgMTOl0QHdm6IirG
-	 akJswxaTfiJI6VbEcGCRP1bEV0mBsbpYXHqHUteDLttPF5YccNT2ImFYIjDoQzFfpzDcv
-	 auWZdtwVecRclpZny/1zeJE0FEkHkwXteICF87WfO0AbX7JXTphzXp+vkCwoSTMXbMz2i
-	 yM2xDDo+8u+EVbU8pOOfLnqxC/keKzt4FQuU544HOM4/rY+tfNhIzOeDlWetD6DMYK1Na
-	 Z6M0pRWqhTy8yDRGM0ybCINX+3UCs2RWGT+QaJmjDAnmoZF5ZC8y8zY6XfUTWJnaK+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500722;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
+	b=1KWUEpvWTVXyoCcFxBcSJw2PK40aOAagpuJ5No5WIAczO/kruRA+NgOfNxYnQ0ye7Awr
+	 ZaOvjKVIswkHG9qPt1waCd+NsS0iWjusbDYgwZIDXbX1rmOT37qx79b7CSA0THUOc83wS
+	 AhdJM1AxrUx6AZhN7ST919Pu/0orDIeKKMQZMvKPEejB7H3fNXNAOA3JrgkWgS+y+19rV
+	 CTOc+3Q8uHDRl3kWvqU2EYuPSoIErRjS6xy9gM3OmYD9DQmsvTCs+SJwSufZ01nGvT1IR
+	 czUOpo1jrbCMSo/MltwCuYnNZzLcO9e0eeHZEAUwUx+/oaFyJOiSBFxVsxWsg2GE7EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHRmpT4l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StQ7jB38;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8F23606A332
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 09:25:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4539C606A32E
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 09:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4539C606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HHRmpT4l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9953E1F01566;
-	Thu, 17 Dec 2026 09:25:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499523;
-	bh=pSWKWP9eS4NESntiDWH7LTyFtksmZJ6w1DpZvQiocu4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HHRmpT4lXD8aMewOI+gffPhKS6yuGw4kXyak7MZJdkLX/4z+NgaZ+hVN3ryZXqyfx
-	 RuOiRDOtfuyDeQOs+/vBo08B95I8V6othFG6nxR3mEAPG3Zqy9T+O/1+EUOzfgrID6
-	 HUM7cz9AYY6JR4oR+X56I97/Gd0qpPJiS6or1Jyn0FEs0oQHWbPm+FkIIXXEgW6X8w
-	 E6rTILoth5GkZtGdZbrjUSuE9e6bfox6OIvp8umWZvQlkbRPw4dQ5oh7HiKZnIAGbi
-	 EKP+GUKHWZgRkNxDkhzY+tKrMLcHPGWKkG5KfqPIa5RDLZ5TC1KgwqOT/hS0W/+2om
-	 PAWehNOhJ5pjg==
-From: Eric Biggers <ebiggers@kernel.org>
-To: linux-crypto@vger.kernel.org
-Cc: Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 2/3] lib/crypto: x86/aes-gcm: Clean up comments and names in VAES+AVX2 code
-Date: Thu, 17 Dec 2026 01:24:52 -0800
-Message-ID: <20261217092453.208122-3-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217092453.208122-1-ebiggers@kernel.org>
-References: <20261217092453.208122-1-ebiggers@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StQ7jB38
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b586179dso325302a12.1
+        for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 01:45:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797500721; x=1798105521; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
+        b=StQ7jB38fB/pf6GJHO8vXpPw4zJR6WwbI0o43B0Lq7wSSuIitTI0CpIPaER+qkQ16y
+         8q2DY98lrMFUD4LdwoaJ1x9xG4SvKkpjtrh4rFrdNWzYR2JtZeohrHraK29G/sUGbW38
+         GzkscnfHuieBaglvbzB0xrMf9XH8FkkHawbHzY6dGKN8YPh0wV8hKv+fj5fi+AqvP+9A
+         KjLrJ0zG36RLPVjbNZSxqkYCp0mfHBwb1QN8qraf0tGxV2nXAJxiOwmKc4BYTpznKPLk
+         cwCCsDlERkF4lbLVJXvGQaIz5g3h1fuEwkkxq0/kke1775VtIsENKlTuLRzaMzl6Zdx9
+         Dlog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797500721; x=1798105521;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
+        b=AZRhACq5SFApbWwkp0mRc4xJsdOlNykl4I+jR+mXFqQd9mOP7hQUgF9SkAeINdUMCN
+         EFHqEyWR5fFiXFlfyX3Kt/c8zZeAYCuT/7z0G0Alff/h8XstKx8aUOQkUw7i9j169PJq
+         Y/6YKT61JVQO7ht4fpIAbH8z8qrC3851206L4dCWCB2X19AYuvGHgC8YwHXVL/WZnWGd
+         s1ckO6ekPg1+1z9fgKj+qCTtG6M7wfR6gRiqnbBiKFbtq8zSnteuxc+iVQ9xjRP+XHvW
+         mV9xYZ5IQdTTnrqx+GFWRCWegwW59CmU1yMf+Xa+Gi0BT27mQ3avOeVYjpQzPzVVZjWU
+         uFSg==
+X-Forwarded-Encrypted: i=1; AL+hErGuXylf+2vOcIQJcnBgUXlg75+o2triTdsvvbN1svfJ8UhhexWW+vks7OlkYlIEQAdY10xb9kot56w4qzY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaSe+ayjoFNmKFj/lFmWKfHa8aNnKbx9VoOP7eFDf835B77Mh0
+	0iHqB8NQsaCMBGQlfuJcyIJXlAL4Z5EcCawvjoTUmHnZuiKBP2K/jIFv
+X-Gm-Gg: AZFdTZdY0GTZYjm1d7P3/nGEyiPKc823IVueYm4UJ90mhxPPoiXosyzWk20w1FZNcb7
+	WyjLFLueYZTj76E7ZAoAbSRnH/F/91RPc+GD6kObpaBhi09gUDm4+Czd9gpEgZ3rH9nvRK0grPP
+	o56NmS3cKKY0/FQJzAyhF7yd5OKjjNlciY4+KYcd2oRrzeevSzvaG7HZVzM47RQsexE4/5XMIYV
+	EdWzR8Zx81PzqfqfSLlHEYRNaOl8oSe67YMwVRoPxGSCMLdwgvhvBaGF7IMHxoCwRycorEBSM1G
+	8S3ondsssbgCWalKmhefk4jP9Ruk4JoLIilGP1deVCvI/+CDhq84R/JtB7kRShIREePSZx+9+gh
+	dJgM0YGzLxrUh/YNciPPnaBJTNyTd5jPS3X5C+zHlhExRZqlmay9LRmb4ZAhvJD1QbyLKBSxBbw
+	zs3elq8D0M/DaRDdsYRzv0/Wpmhl9YjTn60kQ1p9rJaqHGzWKxOtWZNZoZeT8ViYQzh+ekARFXx
+	SQ9rEKF/Nwl9mGWa7NMis28XnCfwzN/TV/Ot3LjqSp7axAdthn/lHqAAaRESkvU0O/8/tja8+Fd
+	u3Hthj9Q/sGivhE6CEOUyLRxq965lPqywrq/FiwSoWK7sXpjzKNOkqbiVt82PEOQrnzs0P2CIF8
+	kaxkkPzhdNy3l/8XxI75UiJn1MkfJjPgllh/UlxSM7h4i5w==
+X-Received: by 2002:a17:90b:4a87:b0:3b9:5105:634c with SMTP id 98e67ed59e1d1-3b970179edbmr699396a91.28.1797500721371;
+        Thu, 17 Dec 2026 01:45:21 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm15499506a91.13.2026.12.17.01.45.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:45:20 -0800 (PST)
+Message-ID: <f625f0f1-2d3c-4340-b4e4-4ca9dbefe860@gmail.com>
+Date: Thu, 17 Dec 2026 16:45:15 +0700
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,577 +93,111 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
+ support on H6/H616
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
+ <20261216195526.GD2008@quark>
+ <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
+ <20261217090627.GA166480@sol>
+Content-Language: en-US
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <20261217090627.GA166480@sol>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The AES-GCM assembly files were written at slightly different times and
-a while before their integration into lib/crypto/ and the addition of a
-new gf128hash file paired with each one.  As a result there are some
-minor inconsistencies in the code, naming, and comments (between
-aes-gcm-*.S and gf128hash-*.S, and also within aes-gcm-*.S themselves).
+On 17/12/2569 BE 16:06, Eric Biggers wrote:
+> On Thu, Dec 17, 2026 at 03:15:25PM +0700, Woradorn Laodhanadhaworn wrote:
+>> On 17/12/2569 BE 02:55, Eric Biggers wrote:
+>>> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
+>>>> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
+>>>> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
+>>>
+>>> Has this been tested with any specific kernel feature, with benchmark
+>>> results showing that it actually improves performance over the existing
+>>> optimized CPU-based code?  In almost every case this style of offload
+>>> driver has actually turned out to be slower, sometimes by a lot.
+>>>
+>>> Also note that SHA-1 is very outdated and rarely used anymore.
+>>>
+>>> - Eric
+>>
+>> Thank you for the review and feedback.
+>>
+>> I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
+>> hmac-sha1-sun8i-ce against hmac-sha1-lib and 
+>> hmac-sha256-sun8i-ce against hmac-sha256-lib,
+>> and as you expected, the hardware offload driver is slower across all
+>> tested sizes.
+>>
+>> I also ran tcrypt (mode=400) to compare hashes offload driver that already 
+>> exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
+>> and as expected, the offload driver can't outperform CPU-based.
+>>
+>> Given that, I'm curious about the longer term direction. Are we actively
+>> trying to phase out this style of offload driver when it can't outperform
+>> CPU-based code, and how should contributors think about existing hardware
+>> crypto engine like sun8i-ce going forward?
+> 
+> Most of them are actively harmful if used (slow, buggy, etc.) and should
+> just be deleted.  A lot of in-kernel code already opt outs of using
+> them.  Some of them are never used anyway, even if enabled, due to their
+> low cra_priority values, incompatible flags, or other reasons.
+> 
+> It's always been a bit of a mystery why so many drivers/crypto/ patches
+> get sent (and then accepted) without a technical justification showing a
+> benefit to an in-kernel user.
+> 
+> Perhaps you could elaborate on what led you to send these patches,
+> including with a false claim that the new algorithms are "accelerated",
+> despite them actually being slower than the pre-existing library code?
+> Was it just the lack of benchmarking, or some other reason?
+> 
 
-Without making any change to the generated object code, do a pass to
-correct inaccurate, outdated, or inconsistent comments and names in
-aes-gcm-vaes-avx2.S and its declarations in aes.h:
+Thank you for the reply and for pointing back to submitting-patches.rst.
 
-- Replace broken references to _ghash_mul_step with references to
-  gf128hash-pclmul.S and gf128hash-vpclmul-avx2.S, and adopt their
-  POLYVAL notation and terminology (dot(), .Lgfpoly, 2-step reduction,
-  and MI_a/MI_b).
+My intent was that I saw HMAC-SHA1 and HMAC-SHA256 support in the hardware
+user manual, noticed it wasn't implemented in sun8i-ce yet, and wanted to
+fill that gap. I didn't benchmark against CPU *-lib upfront. I just 
+assumed hardware support would be worth enabling, so I shouldn't have 
+called it accelerated.
 
-- Document operand requirements and clobbers for the GHASH macros, and
-  clarify the _ghash_4x and _aesenclast_and_xor comments.
+Best regards,
+Woradorn
 
-- Rename H_POW{2,1}_XORED to H_POW{43,21}_XORED to match
-  gf128hash-vpclmul-avx2.S, document their permuted layout and the
-  struct gf128hash_key_x86 layout, and simplify OFFSETOFEND_H_POWERS.
 
-- Update the file comment's memory-usage note to reflect that AVX2 and
-  AVX512 now share struct gf128hash_key_x86.
-
-- Standardize parameter names (len, ad_len, data_len, including in
-  aes.h), terminology, and formatting (including .p2align 4), and fix a
-  typo.
-
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
----
- lib/crypto/x86/aes-gcm-vaes-avx2.S | 219 ++++++++++++++++-------------
- lib/crypto/x86/aes.h               |   6 +-
- 2 files changed, 123 insertions(+), 102 deletions(-)
-
-diff --git a/lib/crypto/x86/aes-gcm-vaes-avx2.S b/lib/crypto/x86/aes-gcm-vaes-avx2.S
-index 2adcb36c08e37..62e2e31e9dd9d 100644
---- a/lib/crypto/x86/aes-gcm-vaes-avx2.S
-+++ b/lib/crypto/x86/aes-gcm-vaes-avx2.S
-@@ -47,7 +47,7 @@
- // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
- // POSSIBILITY OF SUCH DAMAGE.
- //
--// -----------------------------------------------------------------------------
-+//------------------------------------------------------------------------------
- //
- // This is similar to aes-gcm-vaes-avx512.S, but it uses AVX2 instead of AVX512.
- // This means it can only use 16 vector registers instead of 32, the maximum
-@@ -61,9 +61,10 @@
- // but it improves performance by ~5% on AMD Zen 3.  Other factors weighing
- // slightly in favor of Karatsuba multiplication in this implementation are the
- // lower maximum vector length (which means there are fewer key powers, so we
--// can cache the halves of each key power XOR'd together and still use less
--// memory than the AVX512 implementation), and the unavailability of the
--// vpternlogd instruction (which helped schoolbook a bit more than Karatsuba).
-+// can store the halves of each key power XOR'd together while still fitting
-+// within struct gf128hash_key_x86, which is sized for AVX512's 16 key powers),
-+// and the unavailability of the vpternlogd instruction (which helped schoolbook
-+// a bit more than Karatsuba).
- 
- #include <linux/linkage.h>
- 
-@@ -76,15 +77,15 @@
- 	// - The first 32-byte table begins at .Lselect_high_bytes_table.
- 	//   For 0 <= len <= 16, the 16-byte value at
- 	//   '.Lselect_high_bytes_table + len' selects the high 'len' bytes of
--	//   another 16-byte value when AND'ed with it.
-+	//   another 16-byte value when AND'd with it.
- 	//
- 	// - The second 32-byte table begins at .Lrshift_and_bswap_table.
- 	//   For 0 <= len <= 16, the 16-byte value at
- 	//   '.Lrshift_and_bswap_table + len' is a vpshufb mask that does the
- 	//   following operation: right-shift by '16 - len' bytes (shifting in
--	//   zeroes), then reflect all 16 bytes.
-+	//   zeroes), then reverse all 16 bytes.
- 	//
--	// - The 16-byte value at .Lbswap_mask is a vpshufb mask that reflects
-+	// - The 16-byte value at .Lbswap_mask is a vpshufb mask that reverses
- 	//   all 16 bytes.
- .Lselect_high_bytes_table:
- 	.octa	0
-@@ -98,13 +99,9 @@
- .Lfifteens:
- 	.octa	0x0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f
- 
--	// This is the GHASH reducing polynomial without its constant term, i.e.
--	// x^128 + x^7 + x^2 + x, represented using the backwards mapping
--	// between bits and polynomial coefficients.
--	//
--	// Alternatively, it can be interpreted as the naturally-ordered
--	// representation of the polynomial x^127 + x^126 + x^121 + 1, i.e. the
--	// "reversed" GHASH reducing polynomial without its x^128 term.
-+	// G(x) - x^128 = x^127 + x^126 + x^121 + 1 in POLYVAL format.  Only the
-+	// high qword ((G(x) - x^128 - 1) / x^64 = x^63 + x^62 + x^57) is used,
-+	// via vpclmulqdq $0x01, to multiply by x^-64 mod G(x).
- .Lgfpoly:
- 	.octa	0xc2000000000000000000000000000001
- 
-@@ -117,52 +114,64 @@
- .Linc_2blocks:
- 	.octa	2
- 
-+	// Big-endian 1, for constructing J_0 = nonce || be32(1).
- .Lbe_one:
- 	.long	0x01000000
- 
--// Offsets in struct aes_gcm_key
-+// Offsets in struct aes_gcm_key, using the 8-power permuted layout of
-+// key->ghash.k: h_powers[0..7] holds H^8..H^1, and h_powers_xored[0..7] holds
-+// the XORs of the two 64-bit halves of H^8, H^6, H^7, H^5, H^4, H^2, H^3, H^1
-+// (in that order).
- #define OFFSETOF_AESKEYLEN	0
- #define OFFSETOF_AESROUNDKEYS	16
- #define OFFSETOF_H_POWERS_XORED	(256 + 0)
- #define OFFSETOF_H_POWERS	(256 + 128)
--#define NUM_H_POWERS		8
--#define OFFSETOFEND_H_POWERS    (OFFSETOF_H_POWERS + (NUM_H_POWERS * 16))
-+#define OFFSETOFEND_H_POWERS	(256 + 256)
- #define OFFSETOF_AUTHTAG_LEN	(256 + 320)
- 
- .text
- 
--// Do one step of GHASH-multiplying the 128-bit lanes of \a by the 128-bit lanes
--// of \b and storing the reduced products in \dst.  Uses schoolbook
--// multiplication.
-+// Do one step of setting each 128-bit lane of \dst to dot(lane of \a, lane of
-+// \b), where dot(a, b) = a * b * x^-128 mod G(x) is POLYVAL multiplication (see
-+// gf128hash-pclmul.S for how it is used to compute GHASH).  This uses
-+// schoolbook multiplication and the 2-step reduction: fold LO into MI, then MI
-+// into HI.  \dst may alias \a or \b.  \gfpoly must contain .Lgfpoly in each
-+// lane, and \t0, \t1, and \t2 are temporary registers of the same size as \a
-+// and \b; \gfpoly and \t0-\t2 must be distinct from each other and from the
-+// other operands.  To complete all steps, this must be invoked with \i=0
-+// through \i=9.  The division into steps allows users of this macro to
-+// optionally interleave the computation with other instructions.  Users of this
-+// macro must preserve the parameter registers across steps.
- .macro	_ghash_mul_step	i, a, b, dst, gfpoly, t0, t1, t2
- .if \i == 0
- 	vpclmulqdq	$0x00, \a, \b, \t0	  // LO = a_L * b_L
--	vpclmulqdq	$0x01, \a, \b, \t1	  // MI_0 = a_L * b_H
-+	vpclmulqdq	$0x01, \a, \b, \t1	  // MI_a = a_L * b_H
- .elseif \i == 1
--	vpclmulqdq	$0x10, \a, \b, \t2	  // MI_1 = a_H * b_L
-+	vpclmulqdq	$0x10, \a, \b, \t2	  // MI_b = a_H * b_L
- .elseif \i == 2
--	vpxor		\t2, \t1, \t1		  // MI = MI_0 + MI_1
-+	vpxor		\t2, \t1, \t1		  // MI = MI_a + MI_b
- .elseif \i == 3
- 	vpclmulqdq	$0x01, \t0, \gfpoly, \t2  // LO_L*(x^63 + x^62 + x^57)
- .elseif \i == 4
--	vpshufd		$0x4e, \t0, \t0		  // Swap halves of LO
-+	vpshufd		$0x4e, \t0, \t0		  // LO_H + LO_L * x^64
- .elseif \i == 5
--	vpxor		\t0, \t1, \t1		  // Fold LO into MI (part 1)
--	vpxor		\t2, \t1, \t1		  // Fold LO into MI (part 2)
-+	vpxor		\t0, \t1, \t1		  // Fold LO into MI (1)
-+	vpxor		\t2, \t1, \t1		  // Fold LO into MI (2)
- .elseif \i == 6
- 	vpclmulqdq	$0x11, \a, \b, \dst	  // HI = a_H * b_H
- .elseif \i == 7
- 	vpclmulqdq	$0x01, \t1, \gfpoly, \t0  // MI_L*(x^63 + x^62 + x^57)
- .elseif \i == 8
--	vpshufd		$0x4e, \t1, \t1		  // Swap halves of MI
-+	vpshufd		$0x4e, \t1, \t1		  // MI_H + MI_L * x^64
- .elseif \i == 9
--	vpxor		\t1, \dst, \dst		  // Fold MI into HI (part 1)
--	vpxor		\t0, \dst, \dst		  // Fold MI into HI (part 2)
-+	vpxor		\t1, \dst, \dst		  // Fold MI into HI (1)
-+	vpxor		\t0, \dst, \dst		  // Fold MI into HI (2)
- .endif
- .endm
- 
--// GHASH-multiply the 128-bit lanes of \a by the 128-bit lanes of \b and add the
--// *unreduced* products to \lo, \mi, and \hi.
-+// Carryless-multiply the 128-bit lanes of \a by the 128-bit lanes of \b and add
-+// the *unreduced* products to \lo, \mi, and \hi.  Clobbers \t0.  All operands
-+// must be distinct registers.
- .macro	_ghash_mul_noreduce	a, b, lo, mi, hi, t0
- 	vpclmulqdq	$0x00, \a, \b, \t0	// a_L * b_L
- 	vpxor		\t0, \lo, \lo
-@@ -175,7 +184,9 @@
- .endm
- 
- // Reduce the unreduced products from \lo, \mi, and \hi and store the 128-bit
--// reduced products in \hi.  See _ghash_mul_step for explanation of reduction.
-+// reduced products in \hi.  \gfpoly must contain .Lgfpoly in each lane.
-+// Clobbers \lo, \mi, and \t0.  All operands must be distinct registers.  See
-+// gf128hash-pclmul.S for the explanation of the reduction.
- .macro	_ghash_reduce	lo, mi, hi, gfpoly, t0
- 	vpclmulqdq	$0x01, \lo, \gfpoly, \t0
- 	vpshufd		$0x4e, \lo, \lo
-@@ -187,17 +198,19 @@
- 	vpxor		\t0, \hi, \hi
- .endm
- 
--// Do one step of the GHASH update of four vectors of data blocks.
-+// Do one step of the GHASH update of four vectors (8 blocks) of data, using
-+// aggregated Karatsuba multiplication and 2-step reduction (see
-+// gf128hash-vpclmul-avx2.S and gf128hash-pclmul.S for details):
- //   \i: the step to do, 0 through 9
- //   \ghashdata_ptr: pointer to the data blocks (ciphertext)
- //   KEY: pointer to struct aes_gcm_key
--//   BSWAP_MASK: mask for reflecting the bytes of blocks
--//   H_POW[2-1]_XORED: cached values from KEY->ghash.k.h_powers_xored
-+//   BSWAP_MASK: mask for reversing the bytes of blocks
-+//   H_POW{43,21}_XORED: cached values from KEY->ghash.k.h_powers_xored
- //   TMP[0-2]: temporary registers.  TMP[1-2] must be preserved across steps.
- //   LO, MI: working state for this macro that must be preserved across steps
- //   GHASH_ACC: the GHASH accumulator (input/output)
- .macro	_ghash_step_4x	i, ghashdata_ptr
--	.set		HI, GHASH_ACC # alias
-+	.set		HI, GHASH_ACC // alias
- 	.set		HI_XMM, GHASH_ACC_XMM
- .if \i == 0
- 	// First vector
-@@ -209,7 +222,7 @@
- 	vpclmulqdq	$0x11, TMP2, TMP1, HI
- 	vpunpckhqdq	TMP1, TMP1, TMP0
- 	vpxor		TMP1, TMP0, TMP0
--	vpclmulqdq	$0x00, H_POW2_XORED, TMP0, MI
-+	vpclmulqdq	$0x00, H_POW43_XORED, TMP0, MI
- .elseif \i == 1
- .elseif \i == 2
- 	// Second vector
-@@ -222,7 +235,7 @@
- 	vpxor		TMP0, HI, HI
- 	vpunpckhqdq	TMP1, TMP1, TMP0
- 	vpxor		TMP1, TMP0, TMP0
--	vpclmulqdq	$0x10, H_POW2_XORED, TMP0, TMP0
-+	vpclmulqdq	$0x10, H_POW43_XORED, TMP0, TMP0
- 	vpxor		TMP0, MI, MI
- .elseif \i == 3
- 	// Third vector
-@@ -237,7 +250,7 @@
- .elseif \i == 5
- 	vpunpckhqdq	TMP1, TMP1, TMP0
- 	vpxor		TMP1, TMP0, TMP0
--	vpclmulqdq	$0x00, H_POW1_XORED, TMP0, TMP0
-+	vpclmulqdq	$0x00, H_POW21_XORED, TMP0, TMP0
- 	vpxor		TMP0, MI, MI
- 
- 	// Fourth vector
-@@ -251,21 +264,21 @@
- 	vpxor		TMP0, HI, HI
- 	vpunpckhqdq	TMP1, TMP1, TMP0
- 	vpxor		TMP1, TMP0, TMP0
--	vpclmulqdq	$0x10, H_POW1_XORED, TMP0, TMP0
-+	vpclmulqdq	$0x10, H_POW21_XORED, TMP0, TMP0
- 	vpxor		TMP0, MI, MI
- .elseif \i == 7
--	// Finalize 'mi' following Karatsuba multiplication.
-+	// Finalize MI following Karatsuba multiplication.
- 	vpxor		LO, MI, MI
- 	vpxor		HI, MI, MI
- 
--	// Fold lo into mi.
-+	// Fold LO into MI.
- 	vbroadcasti128	.Lgfpoly(%rip), TMP2
- 	vpclmulqdq	$0x01, LO, TMP2, TMP0
- 	vpshufd		$0x4e, LO, LO
- 	vpxor		LO, MI, MI
- 	vpxor		TMP0, MI, MI
- .elseif \i == 8
--	// Fold mi into hi.
-+	// Fold MI into HI.
- 	vpclmulqdq	$0x01, MI, TMP2, TMP0
- 	vpshufd		$0x4e, MI, MI
- 	vpxor		MI, HI, HI
-@@ -276,8 +289,7 @@
- .endif
- .endm
- 
--// Update GHASH with four vectors of data blocks.  See _ghash_step_4x for full
--// explanation.
-+// Update GHASH with four vectors of data blocks.  See _ghash_step_4x.
- .macro	_ghash_4x	ghashdata_ptr
- .irp i, 0,1,2,3,4,5,6,7,8,9
- 	_ghash_step_4x	\i, \ghashdata_ptr
-@@ -398,9 +410,10 @@
- .endm
- 
- // Finalize the keystream blocks in the given AESDATA vectors by doing the last
--// AES round, then XOR those keystream blocks with the corresponding data.
--// Reduce latency by doing the XOR before the vaesenclast, utilizing the
--// property vaesenclast(key, a) ^ b == vaesenclast(key ^ b, a).  Clobbers TMP0.
-+// AES round, XOR those keystream blocks with the corresponding data from SRC,
-+// and write the result to DST.  Reduce latency by doing the XOR before the
-+// vaesenclast, utilizing the property vaesenclast(key, a) ^ b ==
-+// vaesenclast(key ^ b, a).  Clobbers TMP0.
- .macro	_aesenclast_and_xor	vecs:vararg
- .irp i, \vecs
- 	vpxor		\i*32(SRC), RNDKEYLAST, TMP0
-@@ -411,27 +424,25 @@
- .endr
- .endm
- 
--// void aes_gcm_{enc,dec}_update_vaes_avx2(u8 *dst, const u8 *src,
--//					   size_t datalen,
-+// void aes_gcm_{enc,dec}_update_vaes_avx2(u8 *dst, const u8 *src, size_t len,
- //					   struct polyval_elem *ghash_acc,
- //					   const __be32 ctr32[4],
- //					   const struct aes_gcm_key *key);
- //
- // This macro generates a GCM encryption or decryption update function with the
- // above prototype (with \enc selecting which one).  The function computes the
--// next portion of the CTR keystream, XOR's it with |datalen| bytes from |src|,
--// and writes the resulting encrypted or decrypted data to |dst|.  It also
--// updates the GHASH accumulator |ghash_acc| using the next |datalen| ciphertext
--// bytes.
-+// next portion of the CTR keystream, XORs it with @len bytes from @src, and
-+// writes the resulting encrypted or decrypted data to @dst.  It also updates
-+// the GHASH accumulator @ghash_acc using the next @len ciphertext bytes.
- //
--// |datalen| must be a multiple of 16, except on the last call where it can be
--// any length.  The caller must do any buffering needed to ensure this.  Both
-+// @len must be a multiple of 16, except on the last call where it can be any
-+// length.  The caller must do any buffering needed to ensure this.  Both
- // in-place and out-of-place en/decryption are supported.
- //
--// |ctr32| must give the current counter in big-endian format.  This function
--// loads the counter from |ctr32| and increments the loaded counter as needed,
--// but it does *not* store the updated counter back to |ctr32|.  The caller must
--// update |ctr32| if any more data segments follow.  Internally, only the low
-+// @ctr32 must give the current counter in big-endian format.  This function
-+// loads the counter from @ctr32 and increments the loaded counter as needed,
-+// but it does *not* store the updated counter back to @ctr32.  The caller must
-+// update @ctr32 if any more data segments follow.  Internally, only the low
- // 32-bit word of the counter is incremented, following the GCM standard.
- .macro	_aes_gcm_update	enc
- 
-@@ -446,6 +457,8 @@
- 	.set	BE_CTR_PTR32,	%r8d
- 	.set	KEY,		%r9
- 
-+	// Additional local variables
-+
- 	// %rax is used as a temporary register.  BE_CTR_PTR is also available
- 	// as a temporary register after the counter is loaded.
- 
-@@ -456,7 +469,7 @@
- 	// Pointer to the last AES round key for the chosen AES variant
- 	.set	RNDKEYLAST_PTR,	%r11
- 
--	// BSWAP_MASK is the shuffle mask for byte-reflecting 128-bit values
-+	// BSWAP_MASK is the shuffle mask for byte-reversing 128-bit values
- 	// using vpshufb, copied to all 128-bit lanes.
- 	.set	BSWAP_MASK,	%ymm0
- 	.set	BSWAP_MASK_XMM,	%xmm0
-@@ -481,11 +494,21 @@
- 	.set	MI,		%ymm6
- 	.set	MI_XMM,		%xmm6
- 
--	// H_POW[2-1]_XORED contain cached values from KEY->ghash.k.h_powers_xored.
--	// The descending numbering reflects the order of the key powers.
--	.set	H_POW2_XORED,	%ymm7
--	.set	H_POW2_XORED_XMM, %xmm7
--	.set	H_POW1_XORED,	%ymm8
-+	// H_POW43_XORED and H_POW21_XORED contain cached values from
-+	// KEY->ghash.k.h_powers_xored:
-+	//
-+	//	H_POW43_XORED = [(H^8)_x, (H^6)_x | (H^7)_x, (H^5)_x]
-+	//	H_POW21_XORED = [(H^4)_x, (H^2)_x | (H^3)_x, (H^1)_x]
-+	//
-+	// where (H^k)_x = (H^k)_L + (H^k)_H, qwords are written low-to-high,
-+	// and '|' separates lanes 0 and 1.  The names follow
-+	// gf128hash-vpclmul-avx2.S, where H_POW4 = [H^8, H^7], H_POW3 =
-+	// [H^6, H^5], H_POW2 = [H^4, H^3], and H_POW1 = [H^2, H^1] are the key
-+	// power vectors.  The low qwords of each lane go with H_POW4 or H_POW2,
-+	// and the high qwords with H_POW3 or H_POW1.
-+	.set	H_POW43_XORED,	%ymm7
-+	.set	H_POW43_XORED_XMM, %xmm7
-+	.set	H_POW21_XORED,	%ymm8
- 
- 	// RNDKEY0 caches the zero-th round key, and RNDKEYLAST the last one.
- 	.set	RNDKEY0,	%ymm9
-@@ -533,8 +556,8 @@
- 	add		$-128, DATALEN	// 128 is 4 bytes, -128 is 1 byte
- 	jl		.Lcrypt_loop_4x_done\@
- 
--	vmovdqu		OFFSETOF_H_POWERS_XORED(KEY), H_POW2_XORED
--	vmovdqu		OFFSETOF_H_POWERS_XORED+32(KEY), H_POW1_XORED
-+	vmovdqu		OFFSETOF_H_POWERS_XORED+0*32(KEY), H_POW43_XORED
-+	vmovdqu		OFFSETOF_H_POWERS_XORED+1*32(KEY), H_POW21_XORED
- 
- 	// Main loop: en/decrypt and hash 4 vectors (128 bytes) at a time.
- 
-@@ -547,7 +570,7 @@
- 	jl		.Lghash_last_ciphertext_4x\@
- .endif
- 
--.align 16
-+.p2align 4
- .Lcrypt_loop_4x\@:
- 
- 	// Start the AES encryption of the counter blocks.
-@@ -570,7 +593,7 @@
- 	// Finish the AES encryption of the counter blocks in AESDATA[0-3],
- 	// interleaved with the GHASH update of the ciphertext blocks.
- .irp i, 9,8,7,6,5,4,3,2,1
--	_ghash_step_4x  (9 - \i), GHASHDATA_PTR
-+	_ghash_step_4x	(9 - \i), GHASHDATA_PTR
- 	vbroadcasti128	-\i*16(RNDKEYLAST_PTR), TMP0
- 	_vaesenc	TMP0, 0,1,2,3
- .endr
-@@ -607,7 +630,7 @@
- 	// Instead, multiply each remaining block by its own key power, and only
- 	// do a GHASH reduction at the very end.
- 
--	// Make POWERS_PTR point to the key powers [H^N, H^(N-1), ...] where N
-+	// Make POWERS_PTR point to the key powers [H^n, H^(n-1), ...] where n
- 	// is the number of blocks that remain.
- 	.set		POWERS_PTR, BE_CTR_PTR	// BE_CTR_PTR is free to be reused.
- 	.set		POWERS_PTR32, BE_CTR_PTR32
-@@ -617,8 +640,8 @@
- 	lea		OFFSETOFEND_H_POWERS(KEY,%rax), POWERS_PTR
- 
- 	// Start collecting the unreduced GHASH intermediate value LO, MI, HI.
--	.set		HI, H_POW2_XORED	// H_POW2_XORED is free to be reused.
--	.set		HI_XMM, H_POW2_XORED_XMM
-+	.set		HI, H_POW43_XORED	// H_POW43_XORED is free to be reused.
-+	.set		HI_XMM, H_POW43_XORED_XMM
- 	vpxor		LO_XMM, LO_XMM, LO_XMM
- 	vpxor		MI_XMM, MI_XMM, MI_XMM
- 	vpxor		HI_XMM, HI_XMM, HI_XMM
-@@ -674,7 +697,7 @@
- 	// Handle 17 <= DATALEN < 32.
- 
- 	// Load a vpshufb mask that will right-shift by '32 - DATALEN' bytes
--	// (shifting in zeroes), then reflect all 16 bytes.
-+	// (shifting in zeroes), then reverse all 16 bytes.
- 	lea		.Lrshift_and_bswap_table(%rip), %rax
- 	vmovdqu		-16(%rax, DATALEN), TMP2_XMM
- 
-@@ -686,7 +709,7 @@
- 	// Using overlapping loads and stores, XOR the source data with the
- 	// keystream and write the destination data.  Then prepare the GHASH
- 	// input data: the full ciphertext block and the zero-padded partial
--	// ciphertext block, both byte-reflected, in AESDATA0.
-+	// ciphertext block, both byte-reversed, in AESDATA0.
- .if \enc
- 	vpxor		-16(SRC, DATALEN), AESDATA1_XMM, AESDATA1_XMM
- 	vpxor		(SRC), AESDATA0_XMM, AESDATA0_XMM
-@@ -755,33 +778,32 @@
- // void aes_gcm_enc_final_vaes_avx2(const struct aes_gcm_key *key,
- //				    const u8 nonce[12],
- //				    const struct polyval_elem *ghash_acc,
--//				    u64 total_aadlen, u64 total_datalen,
--//				    u8 *authtag);
-+//				    u64 ad_len, u64 data_len, u8 *authtag);
- // bool aes_gcm_dec_final_vaes_avx2(const struct aes_gcm_key *key,
- //				    const u8 nonce[12],
- //				    const struct polyval_elem *ghash_acc,
--//				    u64 total_aadlen, u64 total_datalen,
-+//				    u64 ad_len, u64 data_len,
- //				    const u8 *authtag);
- //
- // This macro generates one of the above two functions (with \enc selecting
- // which one).  Both functions finish computing the GCM authentication tag by
- // updating GHASH with the lengths block and encrypting the GHASH accumulator.
--// |total_aadlen| and |total_datalen| must be the total length of the additional
--// authenticated data and the en/decrypted data in bytes, respectively.
-+// @ad_len and @data_len must be the total length of the associated data and the
-+// en/decrypted data in bytes, respectively.
- //
- // The encryption function then stores the computed authentication tag to
--// |authtag|.  The decryption function instead loads the expected authentication
--// tag (the one that was transmitted) from |authtag|, compares it to the
--// computed tag in constant time, and returns true if and only if they match.
--// In both cases the length of the tag is |key->authtag_len| bytes.
-+// @authtag.  The decryption function instead loads the expected authentication
-+// tag (the one that was transmitted) from @authtag, compares it to the computed
-+// tag in constant time, and returns true if and only if they match.  In both
-+// cases the length of the tag is @key->authtag_len bytes.
- .macro	_aes_gcm_final	enc
- 
- 	// Function arguments
- 	.set	KEY,		%rdi
- 	.set	NONCE_PTR,	%rsi
- 	.set	GHASH_ACC_PTR,	%rdx
--	.set	TOTAL_AADLEN,	%rcx
--	.set	TOTAL_DATALEN,	%r8
-+	.set	AD_LEN,		%rcx
-+	.set	DATA_LEN,	%r8
- 	.set	TAG,		%r9
- 
- 	// Additional local variables.
-@@ -805,17 +827,18 @@
- 	movl		OFFSETOF_AUTHTAG_LEN(KEY), TAGLEN
- 
- 	// Build the lengths block and XOR it with the GHASH accumulator.
--	// Although the lengths block is defined as the AAD length followed by
--	// the en/decrypted data length, both in big-endian byte order, a byte
--	// reflection of the full block is needed because of the way we compute
--	// GHASH (see _ghash_mul_step).  By using little-endian values in the
--	// opposite order, we avoid having to reflect any bytes here.
--	vmovq		TOTAL_DATALEN, %xmm0
--	vpinsrq		$1, TOTAL_AADLEN, %xmm0, %xmm0
-+	// Although the lengths block is defined as the associated data length
-+	// followed by the en/decrypted data length, both in big-endian byte
-+	// order, a byte reversal of the full block is needed because of the way
-+	// we compute GHASH (see gf128hash-pclmul.S).  By using little-endian
-+	// values in the opposite order, we avoid having to reverse any bytes
-+	// here.
-+	vmovq		DATA_LEN, %xmm0
-+	vpinsrq		$1, AD_LEN, %xmm0, %xmm0
- 	vpsllq		$3, %xmm0, %xmm0	// Bytes to bits
- 	vpxor		(GHASH_ACC_PTR), %xmm0, GHASH_ACC
- 
--	// Load the first hash key power (H^1), which is stored last.
-+	// Load the lowest key power, H^1, which is stored last.
- 	vmovdqu		OFFSETOFEND_H_POWERS-16(KEY), H_POW1
- 
- 	// Make %rax point to the last AES round key for the chosen AES variant.
-@@ -848,7 +871,7 @@
- 	_ghash_mul_step	9, H_POW1, GHASH_ACC, GHASH_ACC, GFPOLY, \
- 			%xmm1, %xmm2, %xmm3
- 
--	// Undo the byte reflection of the GHASH accumulator.
-+	// Convert the GHASH accumulator from POLYVAL format to GHASH format.
- 	vpshufb		BSWAP_MASK, GHASH_ACC, GHASH_ACC
- 
- 	// Do the last AES round and XOR the resulting keystream block with the
-@@ -873,7 +896,7 @@
- 	RET
- .Lstore_short_tag\@:
- 	mov		TAGLEN, %ecx
--	_store_partial_block GHASH_ACC, TAG, %r8, %r8d
-+	_store_partial_block	GHASH_ACC, TAG, %r8, %r8d
- .else
- 	cmp		$16, TAGLEN
- 	jne		.Lverify_short_tag\@
-@@ -887,7 +910,7 @@
- .Lverify_short_tag\@:
- 	vpxor		(%rax), GHASH_ACC, GHASH_ACC
- 	mov		TAGLEN, %ecx
--	_load_partial_block TAG, %xmm1, %r8, %r8d
-+	_load_partial_block	TAG, %xmm1, %r8, %r8d
- 	vpxor		%xmm1, GHASH_ACC, GHASH_ACC
- 	vaesenclast	GHASH_ACC, %xmm0, %xmm0
- 	lea		.Lselect_high_bytes_table(%rip), %rax
-@@ -897,7 +920,7 @@
- 	vptest		%xmm1, %xmm0
- 	sete		%al
- .endif
--	// No need for vzeroupper here, since only used xmm registers were used.
-+	// No need for vzeroupper here, since only xmm registers were used.
- 	RET
- .endm
- 
-diff --git a/lib/crypto/x86/aes.h b/lib/crypto/x86/aes.h
-index 02fc39fe2822b..7fe9cb2b07e42 100644
---- a/lib/crypto/x86/aes.h
-+++ b/lib/crypto/x86/aes.h
-@@ -477,13 +477,11 @@ bool aes_gcm_dec_final_aesni_avx(const struct aes_gcm_key *key,
- void aes_gcm_enc_final_vaes_avx2(const struct aes_gcm_key *key,
- 				 const u8 nonce[12],
- 				 const struct polyval_elem *ghash_acc,
--				 u64 total_aadlen, u64 total_datalen,
--				 u8 *authtag);
-+				 u64 ad_len, u64 data_len, u8 *authtag);
- bool aes_gcm_dec_final_vaes_avx2(const struct aes_gcm_key *key,
- 				 const u8 nonce[12],
- 				 const struct polyval_elem *ghash_acc,
--				 u64 total_aadlen, u64 total_datalen,
--				 const u8 *authtag);
-+				 u64 ad_len, u64 data_len, const u8 *authtag);
- void aes_gcm_enc_final_vaes_avx512(const struct aes_gcm_key *key,
- 				   const u8 nonce[12],
- 				   const struct polyval_elem *ghash_acc,
--- 
-2.56.1
+> It's probably time to add something to Documentation/ to steer people in
+> the right direction regarding drivers/crypto/.
+> 
+> It should not even be necessary though.  I mean, "Describe your changes"
+> in submitting-patches.rst already covers it:
+> 
+>     "... there must be an underlying problem that motivated you to do
+>     this work.  Convince the reviewer that there is a problem worth
+>     fixing and that it makes sense for them to read past the first
+>     paragraph."
+> 
+>     "Describe user-visible impact."
+> 
+>     "Quantify optimizations and trade-offs.  If you claim improvements
+>     in performance, memory consumption, stack footprint, or binary size,
+>     include numbers that back them up.  But also describe non-obvious
+>     costs."
+> 
+>     "When you submit or resubmit a patch or patch series, include the
+>     complete patch description and justification for it."
+> 
+> Anything without that should not be accepted in the first place.
+> 
+> But clearly some extra explicit guidance/policy is needed here.
+> 
+> - Eric
 
