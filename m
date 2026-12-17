@@ -1,87 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498776;
-	b=XR5w6wp20Gt5+dp4k6c70mu8dXmXP16jOpWF+UC5iPHuA3qx21FVMdgmTISlBcjH3rjj
-	 iCf46r3nOkelGRqRmywFB2EHOzgdt3QemC6BLKHVZ9LGyyX21SB3E42N+DcO1+UGI6ZDa
-	 zsXXJjft77KEzzKlKYoiYxqiL4z9fdn2C6JD4DTsMShi5wXLGRSdXmAZWOUGrE7dKvGUn
-	 WGHiG5LFLR0srFvLVZdptBhsb+uReBmg0FP5+e6po+c35HFMPBq7K/jYUc2ZShgy65+xz
-	 T3qzN3s4nLHYgyXEbjW8GYAsdTqZTeirHMOfWRFCnywJHh/CP3LrmNU7Sq84w6vw24w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
-	b=F0AQ3zGTza/lbLtGoZhn1iuEWdIMBUYVnTtA/dlwpJEoLQhLnUYYWC848MFQD2Mbbp0E
-	 9VUvncl9QyeK+Wey8sMMcrosAZmlX0Gnt6bODZEva1Rohb5OplWWA8fHwf8Nod8tu0ylE
-	 HdY8Du7EE5E/g/Ko/SJ0dhQgDCQONEIbYuw5LzyhSk+PTNoeAECCF1RwVZMLNgXESwNGg
-	 6DuqFwxcAwG6+M/evj8aEbBnQp42nJ6yHHNeQdoAOq9KgKmrybyS4P+piaJY+lgyrC7qV
-	 1sR+AnKLRQCwfFvMOtiGJrPoINru2MACFkK0DDoZ4ZufQNuChDwVZUpzxd6ENW4awtQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RHY+8kNy;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797498990;
+	b=CP1MqGZVACq2pAavDXWtonFpVfM8peyWIQLqWE0XB2Ts1yc17t1c0pE9RD7L1yT05sf/
+	 QwAXxjn3Z7RcTZ9NWHiBFj5g9lz3LcNSvD6JHH8muBxvNiC9vz+y8QYK1oACA+H8HSr7P
+	 DnksR1hfXeRsJzVZ+NMYMgSWc8A0rrf0LzulNaUluPT4YjhW3AWNtORHh96vLhedE5rP6
+	 jrI8FbNC/AIcU4kU9bbr/kdYWonND6hK5Y5qysyvxV4PxsLqJkZkx6EXxmqDus7msNqpm
+	 sqSLUxGFcM19DaJkjfzw0dxSdKU/jimZu3EYsSUP00N5mR59dY6y7FDDyjXj/xwdk9Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498990;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
+	b=BAwxav2TvKCLDw8mG+Emu9tqYQiDYx49Th1Zg5zG6pY6UzF+vnc3/+0bWxlYw7M665lV
+	 4ZopmGMLWJ/2y8o8YkxUT+OJ995oTOYyZ9HxQkkxJH/cxGBAUdhH/I2zkysyIp9qsXfKx
+	 gHMW2Tn1e7N9+/igsRr/OsqiF17KVBbLTtWYuTjlJVqwG4fDdc/m8BRY1WHdv2fFhpu8I
+	 u7NlY8ZdK3HApBVHqZgwZsqQetb+xbWJpvuPrnBXvrDYZoTFsOqkzzqCnBygJcppCpnCj
+	 zb5dJYTBtgpALUvdg9at6LaONaMOU2UMcmbH95WeFh5ObjNw5SfJewehm2BGmsK0xfA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="PGPwUP/k";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.35
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012035.outbound.protection.outlook.com [52.101.43.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A359606A32C
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 09:12:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A359606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F4A606A31D;
+	Thu, 17 Dec 2026 09:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F4A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RHY+8kNy
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so253037a91.0
-        for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 01:12:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797498775; x=1798103575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
-        b=RHY+8kNyaA0i+Dcip/bnQtF9dMYipOw2Ui4LdZs7LSPp4xfMDJQslgkjT9xBoVixmt
-         SdkntU33jJuQcOhMPeXRv3Rzv40R4ysqyI8rauDf0b0cC1ur37UEgpY06+YQgfqpo218
-         hVbcayUtvbLEEt/enehoAHM6YegmzKTXDQT9TcqF1mqucwMu1KE+51qEVtWJ+qPU62pl
-         Rb5T75Oy2OC98qqxUi+bWpeNSE/pyEhF8TKzW/Ut/ycyAV//qErCD9OHkVye/Qy64M8l
-         boePvi4xnVF+Tf1ytM27IirnxTfkS/UZs+5AcjtAjxWKs4IGyPtrecPLRuimu9FyQy0P
-         xKnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797498775; x=1798103575;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
-        b=enVwKrsTPx2GrKFOYbTOcWJgwUJh6jdCmgSHhWsfJ3OmdDpjq5Nr211gdqgruQ2yf8
-         14LhbAVCkAk16yVgjJQVSasKPGggD2haQi62aOIoIJyvtiLDlG2unCdTMXjv/D1uxlNE
-         2/EcXG43A8CvUyTYDVcMco3gqIoTyD1Z2hlkO6z/m6hBoZgvosdcJ9+wGv4o7z4Z2Irf
-         nC9p8wPaPCAR0qGiI84rY2AZYwL/FMNs38fXjwdYJS00kCF592HESkXB+j2WpEdpBH6d
-         wGKNGYzsfl/rC9RMeVNwR54k/e3b1z3ZiVGaLk6AZxYfmpPfzc7fh/hhayV1lxCfGvXK
-         vTUw==
-X-Gm-Message-State: AB4q+uE0TDUZ3yGfe+oCjSg2RiMxa8+dUVr/sGONcBNrMvcmEkg4ApX9
-	i3TkybUoXEeoA9L9Vx9wqeoWGCIKiG15ruquOKH9TQUEoJybTi0OBLnw
-X-Gm-Gg: AZFdTZd7exZgBBqLU5pS9zkzMO/2jYQt38Pwkte0MhfzEviFMn2NVrMY/3dy5p0+pNv
-	LmFi3ziH7Ia2E2pQ0Ioy+G8u4YVzUOmJaXB1Qao5Ur02TyUnR5XLx3usxVLl722Gba1Vlcm0IhA
-	+hIzfJ7QWAxzSvah5Hu8wOiG41Ie4uyjct/qjWtBzoC4Ce2zXvvXn4mCFhmyKMqw1jA76lhK4TS
-	IzGBPPkYSS/aiSl6c7UfGo0GYZqAczX3pSaUxt1fyELcjqCdfLkCCb0GNSkdgUXf7WC9IeB2ZWp
-	kVgCE51QXktLPXyyKnHtVCmNAng4wocgMSfnHzb97btYmoXAnyaakXT7UsMnMt83MsE1ovn+XSy
-	4V2hrtRefGPN0w1G3S1TxyAGU/OhuXwc/zzRkUTaehqNRWxVvcXIJDYx/tJwOfU+y2xlN46UgE8
-	OX222wyq6B6UN+0wmdFQsF04+zUHyjmKx6C8sTEViG1xm9Y9/qW50T2jq4BeT/K+SuT/9TS7eNR
-	ZtkJvQZatXoRSkxUO+50Tiu735SYGdLh8Esw+BuL5MY7qvgn1MMVrL0Xq2NzcsPHgNHJn8YqCdB
-	3W4+C1tTMNWgPi2F2ds6vogaAvBXIkM16D0S/tPXLlIWowtjlFJjrh0Fqzn2M0KvHwn+Vy89W1D
-	iR1n9BKbjzKmH2nWrRE90WTl9W1ZL71nXZrVwRtFMwq0=
-X-Received: by 2002:a17:90a:e7cc:b0:3b3:cb3b:1965 with SMTP id 98e67ed59e1d1-3b9701f85fbmr861994a91.16.1797498775343;
-        Thu, 17 Dec 2026 01:12:55 -0800 (PST)
-Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm15203840a91.4.2026.12.17.01.12.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:12:54 -0800 (PST)
-Message-ID: <5bca3fb8-d1da-44d5-a895-fa9fc2660cc9@gmail.com>
-Date: Thu, 17 Dec 2026 16:12:50 +0700
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PGPwUP/k
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZelO3A2to/0qItTNiW+t1xCFhraZBgxLqUW+MZzKDErlo0QEFmefswp4E6HmgYVIzoFhJgW7+lBGbbJZLY9K+eZSDjmHmwXvxkfouWOkMdkzXdACun2rT3ONoejvFPwAlZLrnbn7S7THDK2ZYATJ33R2+6VqYROtXz43xMokhFgyNiioDmXRkdZgK9SfYg1i5alkvUO842+SPfzSnpyYtGuy7TtYxgiUtjT4IllYXn6pXvBTnKClZ8Zm1HrUwSBgUj/rEA4ujfeOljpkozrY2uK+F4SN3o8nu6TrqAoVq0Sz1mjn5mXBsKLKJkR2I1VVDpYCyMqtSDSRPPxVQZhCCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
+ b=OyiCGdmFR+cFYQcEWAO3iF+o9hv7oHoCinypheQwYvKddpXfzifwDqnmLSxuhtJc0JILucqCljlURn2TxV/2CqDICPkVxl2dKN833XzOthQUoTjNeEdePA6Kdldx1S5dGVC6JEYyzRDGOZt8njs5setXoGWEyeFBzqJNImK3bk72b77ptXPoKm3PFjJtqiPsK9EYyxKXW+t0s1Y3g8m1YaUKOqcEIeZ8OvK6/sWnKrJx4XfLE4X9zXTIYc83iWHLUiilZXDyHlxI7LNCzVHgpdEnY3vKSnqhuPUEIRPRAqDL+1ydYnvkt9w1PhesoEGBpwqSCV7uDRLE44uR0viPnQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HmxcLDVerNKGI0HeYjPJO1ZVkSJICthpI2iaY8/YsA0=;
+ b=PGPwUP/k8FLWO0RVQt8j2+6vCQQyiy/q1jVOxsGjOdYtAQOgzjWS/QGhI/Jd5NG7lp5/1FhJhnFCWqrfXdrS3HqNXLJjMwSe2jlQM8Neb6h1JaYEw8EojAIDDQZlV2gG39Ul7zpSpbzg0G3zQqFu+Mq0LxbK9k09YBML/D2EQMgrt8ZYEzW0fqM08sZJKlbsVBH04MJVWhMsXGLmn4JjmT9EbJoCcYtUUY3HcOWQNrnCfuIJqbat0Afiv8MpbCEGKUBDTk5JRM+ycZtHbi/bMT4cOGffPJLazx4wEEFTVWrzBsMpLs8jdV53hHCEjibXgzHwas3gzM6MlA+EV7K4cQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22) by BY5PR12MB4099.namprd12.prod.outlook.com
+ (2603:10b6:a03:20f::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 09:16:26 +0000
+Received: from LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1]) by LV2PR12MB903269.namprd12.prod.outlook.com
+ ([fe80::29c8:652e:e2b0:4dd1%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 09:16:26 +0000
+From: Richard Cheng <icheng@nvidia.com>
+To: bhelgaas@google.com,
+	dave@stgolabs.net,
+	jic23@kernel.org,
+	dave.jiang@intel.com,
+	alison.schofield@intel.com,
+	vishal.l.verma@intel.com,
+	djbw@kernel.org,
+	karol.wachowski@linux.intel.com,
+	andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org,
+	yangxingui@huawei.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org,
+	ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	qat-linux@intel.com,
+	dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-wireless@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	linux-scsi@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	intel-xe@lists.freedesktop.org,
+	newtonl@nvidia.com,
+	kristinc@nvidia.com,
+	kaihengf@nvidia.com,
+	kobak@nvidia.com,
+	Richard Cheng <icheng@nvidia.com>
+Subject: [PATCH v4 0/7] PCI: Guard device accesses during reset recovery
+Date: Thu, 17 Dec 2026 17:16:10 +0800
+Message-ID: <20261217091617.24097-1-icheng@nvidia.com>
+X-Mailer: git-send-email 2.50.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SI2PR04CA0010.apcprd04.prod.outlook.com
+ (2603:1096:4:197::11) To LV2PR12MB903269.namprd12.prod.outlook.com
+ (2603:10b6:408:40f::22)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -91,173 +132,154 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
-To: sashiko-reviews@lists.linux.dev,
- Corentin Labbe <clabbe.montjoie@gmail.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216-hmac-v1-4-c8228105579b@gmail.com>
- <sashiko-outbox-272922@kernel.org>
-Content-Language: en-US
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-In-Reply-To: <sashiko-outbox-272922@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV2PR12MB903269:EE_|BY5PR12MB4099:EE_
+X-MS-Office365-Filtering-Correlation-Id: e361c40a-391e-4ca5-5cad-08df5c1e6d03
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|18002099003|921020|10067099003|56012099006|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021123027099003|261021135927099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	yxxOF+/bTM7qkEovq6+zTRltKnNJl13Muqm4tk8acV0ZR1ySt970At+Wh+Mq7hvTxm5N3q9JFJDvvaoQ5u1EJRz4OzkwR0JocfwEHfemW2vxA86Z5WGyI7Y9wQE+laH0cAbBUncxb1CpJKmyvkFzsyoC7HeAd9NhtrCzZJW9Yi5jeOrjjtPSvaJjFWg4850kFrpvky5qfA7CmUR1u/aeToR/Q51p5C6CzVZTQijYNvCLwWVnlrio3MyOQp1xxGtWKR7S3PQgSVTFHsp02NX00AOKr9awBN7ySECyCXWtWNIEqJZQaFCVo4DmIbdAL3wCng8etVcf+bjIP2XcVG0W2+Ln4TA0zwkYL3Ha/GW5MON3ejI9rGRqH+OcFoiv0S3UJjFcaTOMBjok+NSoRcBsljaiJQOyD2fOJD2/T3i1XzoZlTQUptIQvqnDrsUfQtE0isn2TLkHXPupr8eE3Zs8gJ+HrmmF161QELtO2A3lnxmaT+7+UADczuECJlpoHvGerCOzA6doNMVuRMo4ur5OpZ7Eo0uUDlhwGNvOMTYG8LFr9yQchSTfRDoL2/959yykywhvwxCdnIaCWdyVJtGNsbviB8tn8FfSagFGNBcc2z0v2MmLeaG/J4Z/sQ+jl25m38eKl8sHNb5whQAYdfC7sFbt3ZMFqPgpkGky8v1arhwfGYu8Pvs3uuRnYmTAuph+8An1tH5hK3j/x9F+43cMfw==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV2PR12MB903269.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(18002099003)(921020)(10067099003)(56012099006)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021135927099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?sOOYECAxFoNcWFVyjDENtEVmrTSifkwh+9h/t9p69bRTiM+cIyxM4g2QYOzz?=
+ =?us-ascii?Q?LcniJLGrqQdISrq4LphATA6NRlr+7vhWxIuf4XfDZpSqsx9pFLgiJM4n+9ae?=
+ =?us-ascii?Q?NahZrTtjMVnF/FgFxo91vXKuqBQ18noesGU22fr3+jlOjp1q63OnUD2T0DNf?=
+ =?us-ascii?Q?KGzQE24YIcCgcIxx2UBhaKV9er+kVIdkeAjoRSfH14QNOkukS1ArP6/+Lqp0?=
+ =?us-ascii?Q?ZFhdzutc431RdiEze9XwQpBQTY5+z7bIe9/lj2nVKiGo3hI0uhv1K0omNrMq?=
+ =?us-ascii?Q?sjloRAUO4kSiT05K/yMjK56GPFQt/mUFMpmlSF+6V0x38Pes5RjKrFR89YZL?=
+ =?us-ascii?Q?h9lHGxruYmix0qEDYPunBcIQlaMp4hv5nGoKvnSvYXfIeN+a/W2v3Z3q7CuO?=
+ =?us-ascii?Q?/ofUQizsGLh1Nr/yxdYTJN9npyriO+vk4FnHc/XrHopq2rqD+2Ir9mcS1TDS?=
+ =?us-ascii?Q?DXrMOoVkRQzcQQH0Hzw4R6VAYmcrWGPjAIVFQtIso0tkKGo3A+i9B1E4LbA2?=
+ =?us-ascii?Q?a8eV3JUE040jNR6jEpa+1IiVH9qPQkBdpAEFJn77xvf3ulSL46zkIWr6C70F?=
+ =?us-ascii?Q?nFJilr5xJ6zQVkCfCql8dqGhf4cfeDhlCp6o+h46uRM6uJNooRmgYAtvpJL2?=
+ =?us-ascii?Q?l8kyC6ToCw0Nx6y5dZNZ1VLkmzOT+V3JztIUGSOz5kQrxIfpMXLzEOQRW6FH?=
+ =?us-ascii?Q?2FuSqX9APq/iXbdn5NY0yZKw1lfIqwyu/ultqx+OHnkFox6DPFb49nF7ul6d?=
+ =?us-ascii?Q?BogBv6+byns0wbxeSXCO7/yfn9vgnl/eIc+uhhvWmrW9Irl/ZAK8zxu7HGFL?=
+ =?us-ascii?Q?sb9SXGslFwbczpT5abKhq5syZnn8vM04Cglfr9G6LH4Qk/5mAZfFZgv3KhEc?=
+ =?us-ascii?Q?PWkXUjhHyHx91NrOXkiceDwbgdxKCIsTc+cBnqzJ+99EH5JrRhjNnCdPOFqB?=
+ =?us-ascii?Q?UkewPIOU9v4CJII1/PdHdL1xBT88EewzmommYpiSansmg9U4Qtgu5zIlhpUo?=
+ =?us-ascii?Q?MdncJi4RDK0L9DUP6Zw47Jx36gHjp+WH6ch3uAtEPrlH0hDJeJoRPTykebbP?=
+ =?us-ascii?Q?cCn1/T55IL1Xt2icFu8EQtsel+bQOSX8dj4Vw/9SAQPgPNxO4YvX7Gislflq?=
+ =?us-ascii?Q?RP6bMhLjHc23nqmqE5SfCifKF0f8eNJwV28SpGjQd7TJCZD03aDS+GG6wO3z?=
+ =?us-ascii?Q?1Z4dYR5xib8+aYmQay1Yj2ZsNSxBBjb0lvawLpkSk19Jg4Wv/n4COs1ytzx6?=
+ =?us-ascii?Q?9Tv1lU3q01Ya1J3ZfW4Mla+LoX6WBBMkZ6uN5vlS4P6c7C/3lJNPTk/zJ1c7?=
+ =?us-ascii?Q?3yGPQ35FsD8g1d8b6uk618/G76hKpkwYXNwrkBgy2YmQU+MaruwZm8fZswga?=
+ =?us-ascii?Q?/6vm3JOgQzPcXn7hGa8QPRnXh+Ms8Uv+oYRUy3S9x96COg3wSSBNx+6XFF+i?=
+ =?us-ascii?Q?ASNzOXi9upZ209SpbTRftUlceK28XVTEryTz/oNV+xYU2dS6uejMxmCaQ8f6?=
+ =?us-ascii?Q?NBaP/F9OT8N9ohYpSz7SdHZXzXwaxdQCRHEEa/AbNvLhGcSkqD8bVvOUf66Q?=
+ =?us-ascii?Q?zzy5mzbAcUhF68qAM/yzSjaQ/O5pWnbu1pZnSWF3Jp3JI81RIglLYk5et8ka?=
+ =?us-ascii?Q?cRPkwNiBdVQAqaJQ0p7b1WnhgtKOs0a8dmrjG9l1mNYujx5tMI87XWvcynxA?=
+ =?us-ascii?Q?HGO9lnEk/0tQXmi1PZ4AqAC2YVMfJTcnRAje5AEwTtZPRRwn8lsJxz6Txb7c?=
+ =?us-ascii?Q?ctVIipPF9w=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e361c40a-391e-4ca5-5cad-08df5c1e6d03
+X-MS-Exchange-CrossTenant-AuthSource: LV2PR12MB903269.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:16:26.0447
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Y0XZF+YOfkuRc/cSATyg9eOfIiIDbS6tsNi9AruUHX3kPWrZ7p7ynxpUH+6DC5DtozBoL2cV3PrVYnvCWDSazg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4099
 
-On 16/12/2569 BE 18:47, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issues to consider:
-> - [Medium] crypto: sun8i-ce: hmac(sha256) priority 300 shadows SIMD
->   hmac-sha256-lib
-> - [Low] crypto: sun8i-ce: commit message compares HMAC-SHA256 to itself
-> - [Low] crypto: sun8i-ce: missing HMAC_SHA256 case in
->   sun8i_ce_hash_prepare()
-> - [Low] crypto: sun8i-ce: unzeroed HMAC key on DMA error in
->   sun8i_ce_hash_prepare()
-> --
-> 
-> commit 463861702cec7e7fd1e0b851062a952ff53f44f6
-> Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-> 
-> crypto: sun8i-ce - enable hmac(sha256) on H6/H616
-> 
-> This commit enables hardware-accelerated hmac(sha256) support for the
-> Allwinner H6 and H616 Crypto Engine variants.
-> 
->> The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
->> HMAC-SHA256.
-> 
-> [Severity: Low]
-> This sentence compares HMAC-SHA256 to itself; should the second
-> occurrence be HMAC-SHA1?
+PCI state restoration may proceed even when a device is inaccessible.
+Accessing the device in that state can cause additional errors,
+including Downstream Port Containment (DPC), as observed during
+MSI-X table restoration.
 
-> 
->> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
->> index 41d58982e03f2..380a6a2deb344 100644
->> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
->> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-> 
-> [ ... ]
-> 
->> @@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] = {
->>  		.do_one_request = sun8i_ce_hash_run,
->>  	},
->>  },
->> +{	.type = CRYPTO_ALG_TYPE_AHASH,
->> +	.ce_algo_id = CE_ID_HASH_HMAC_SHA256,
->> +	.alg.hash.base = {
->> +		.init = sun8i_ce_hash_init,
->> +		.update = sun8i_ce_hash_update,
->> +		.final = sun8i_ce_hash_final,
->> +		.finup = sun8i_ce_hash_finup,
->> +		.digest = sun8i_ce_hash_digest,
->> +		.export = sun8i_ce_hash_export,
->> +		.import = sun8i_ce_hash_import,
->> +		.init_tfm = sun8i_ce_hash_init_tfm,
->> +		.exit_tfm = sun8i_ce_hash_exit_tfm,
->> +		.setkey = sun8i_ce_hmac_setkey,
->> +		.halg = {
->> +			.digestsize = SHA256_DIGEST_SIZE,
->> +			.statesize = sizeof(struct sha256_state),
->> +			.base = {
->> +				.cra_name = "hmac(sha256)",
->> +				.cra_driver_name = "hmac-sha256-sun8i-ce",
->> +				.cra_priority = 300,
-> 
-> [Severity: Medium]
-> Does setting cra_priority to 300 shadow the arch-accelerated
-> hmac-sha256-lib implementation from crypto/sha256.c?
-> 
-> Because CONFIG_CRYPTO_DEV_SUN8I_CE_HASH selects CRYPTO_SHA256,
-> hmac-sha256-lib (also priority 300) registers first.
-> __crypto_register_alg() prepends newer entries and __crypto_alg_lookup()
-> requires a strictly higher priority, so hmac-sha256-sun8i-ce wins the tie.
-> 
+A PCI device may become inaccessible at any time for various reasons,
+including surprise removal, power failure or DPC. Therefore, checking
+device accessibility is inherently racy and can only be done on a
+best-effort basis.
 
-Yes, /proc/crypto reports that both hmac-sha256-lib and hmac-sha256-sun8i-ce 
-have the same priority (300), and since hmac-sha256-sun8i-ce register later
-it would shadow hmac-sha256-lib for ahash callers. I tested it by running
-tcrypt (mode=400 alg="hmac(sha256)" klen=64). The result showed that sun8i-ce 
-was selected.
+Reset and state restoration can fail independently. This series handles
+the case for restoration failure, while leaving the reset part unchanged.
 
-Given that benchmark results showing hmac-sha256-sun8i-ce is slower than
-hmac-sha256-lib, I plan to drop this.
+This patch series guards the restoration of PCI device state with
+accessibility check and propagate the result so callers can decide
+how to handle the situtiation by themselves.
 
-Just curious, do the algorithm already supports by sun8i-ce (such as md5, sha1, 
-sha256, etc) face the same priority shadowing issue against the *-lib 
-implementations? If so, would it make sense to look to adjust its cra_priority 
-in a separate patch?
-> On H6/H616 this demotes ahash hmac(sha256) callers such as IPsec from
-> inline ARM64 SIMD.  Incremental callers fall back to hmac-sha256-lib
-> while paying a full memset() per init and holding CE runtime PM active,
-> and digest() calls incur kthread wakeup, ce->mlock, DMA mapping, and IRQ.
-> 
-> [ ... ]
-> 
->> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
->> index c438cdb6af71b..b8311f24744bc 100644
->> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
->> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-> 
-> [ ... ]
-> 
->> @@ -76,7 +77,8 @@
->>  #define CE_ID_HASH_SHA384	4
->>  #define CE_ID_HASH_SHA512	5
->>  #define CE_ID_HASH_HMAC_SHA1	6
->> -#define CE_ID_HASH_MAX		7
->> +#define CE_ID_HASH_HMAC_SHA256	7
->> +#define CE_ID_HASH_MAX		8
-> 
-> [Severity: Low]
-> Should CE_ID_HASH_HMAC_SHA256 also be handled in the software-padding
-> switch in sun8i_ce_hash_prepare()?
-> 
-> drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c:sun8i_ce_hash_prepare() {
-> 	...
-> 		case CE_ID_HASH_SHA256:
-> 		case CE_ID_HASH_HMAC_SHA1:
-> 			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
-> 			break;
-> 	...
-> }
-> 
-> Current H6 and H616 variants set hash_hardware_padding, so this path is
-> not hit today, but sun8i_ce_register_algs() only rejects software-padded
-> HMAC on ESR_H6.  Any other variant without hardware padding enabling
-> CE_ALG_HMAC_SHA256 would leave j at 0 and fail every request with -EINVAL.
-> 
-> [ ... ]
-> 
->> @@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_id)
->>  {
->>  	switch (ce_algo_id) {
->>  	case CE_ID_HASH_HMAC_SHA1:
->> +	case CE_ID_HASH_HMAC_SHA256:
->>  		return true;
->>  	default:
->>  		return false;
-> 
-> [Severity: Low]
-> Can sun8i_ce_hash_prepare() leave HMAC key material unzeroed in rctx on
-> DMA mapping failure?
-> 
-> When sun8i_ce_hash_is_hmac() is true, sun8i_ce_hash_prepare() copies
-> tfmctx->ipad and tfmctx->key into rctx before dma_map_single().  If
-> mapping ipad fails it jumps to err_unmap_result, skipping memzero_explicit()
-> on both; if mapping key fails it jumps to err_unmap_ipad, skipping key.
->
+The series is categorized in the following way:
 
-I think it is the same as https://sashiko.dev/#/patchset/20261216-hmac-v1-0-c8228105579b@gmail.com?part=3.
+Patch 1~2: Report inaccessible device and propagate the result
+           to the caller of restoration operation.
+Patch 3: Pass restoration result to reset_done() and modify
+         the drivers without changing their behavior.
+Patch 4~7: Modify the driver that will affect their original behavior
+           due to inaccessible device.
 
-> Callers such as algif_hash free the request via sock_kfree_s() without
-> zeroing it, leaving up to 64 bytes of copied key material in freed slab
-> memory.  Zeroing rctx->key and rctx->ipad unconditionally on the error
-> path would close this gap.
-> 
+Changelog:
+
+v3 -> v4:
+- Add checks at the beginning and end of pci_restore_state() to cover
+  PCI state restoration to the best effort.
+- Make pci_restore_state() return an integer to indicate the result of
+  state restoration.
+- Pass the restoration result to .reset_done() so driver can avoid
+  accessing an inaccessible device, at the same time preserve the
+  ability to perform cleanup required by .reset_prepare().
+- Update all the drivers to pass the restoration result to .reset_done()
+  and handle the inaccessible device situation by themselves if required.
+
+v3:
+https://lore.kernel.org/all/20261116065229.38194-1-icheng@nvidia.com/
+
+Best regards,
+Richard Cheng.
+
+
+Richard Cheng (7):
+  PCI: Report inaccessible devices during state restoration
+  PCI: Propagate state restoration failures through function reset
+  PCI: Pass state restoration result to reset_done() callbacks
+  cxl/pci: Skip HDM decoder checks on PCI state restoration failure
+  accel/ivpu: Skip hardware resume on PCI state restoration failure
+  scsi: hisi_sas: Handle PCI state restoration failure after reset
+  accel/qaic: Skip MHI restart on PCI state restoration failure
+
+ .../accel/habanalabs/common/habanalabs_drv.c  |  2 +-
+ drivers/accel/ivpu/ivpu_pm.c                  | 13 +++--
+ drivers/accel/ivpu/ivpu_pm.h                  |  2 +-
+ drivers/accel/qaic/qaic_drv.c                 | 11 ++--
+ drivers/bus/mhi/host/pci_generic.c            |  2 +-
+ drivers/crypto/hisilicon/qm.c                 |  2 +-
+ drivers/crypto/intel/qat/qat_common/adf_aer.c |  2 +-
+ drivers/cxl/pci.c                             |  5 +-
+ drivers/dma/idxd/init.c                       |  2 +-
+ drivers/media/pci/intel/ipu6/ipu6.c           |  2 +-
+ drivers/net/ethernet/amd/pds_core/main.c      |  2 +-
+ .../net/ethernet/chelsio/cxgb4/cxgb4_main.c   |  2 +-
+ .../net/ethernet/hisilicon/hibmcge/hbg_err.c  |  2 +-
+ .../net/ethernet/hisilicon/hns3/hns3_enet.c   |  2 +-
+ drivers/net/ethernet/intel/fm10k/fm10k_pci.c  |  3 +-
+ drivers/net/ethernet/intel/i40e/i40e_main.c   |  3 +-
+ drivers/net/ethernet/intel/ice/ice_main.c     |  3 +-
+ drivers/net/ethernet/intel/igbvf/netdev.c     |  3 +-
+ drivers/net/ethernet/mellanox/mlxsw/pci.c     |  2 +-
+ .../ethernet/pensando/ionic/ionic_bus_pci.c   |  2 +-
+ drivers/net/wireless/marvell/mwifiex/pcie.c   |  2 +-
+ drivers/nvme/host/pci.c                       |  2 +-
+ drivers/pci/pci.c                             | 53 +++++++++++++------
+ drivers/scsi/hisi_sas/hisi_sas_v3_hw.c        | 11 ++--
+ drivers/scsi/qla2xxx/qla_os.c                 |  2 +-
+ drivers/staging/media/ipu7/ipu7.c             |  2 +-
+ .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    |  2 +-
+ drivers/vfio/pci/mlx5/main.c                  |  2 +-
+ drivers/vfio/pci/nvgrace-gpu/main.c           |  2 +-
+ drivers/vfio/pci/pds/pci_drv.c                |  2 +-
+ drivers/vfio/pci/qat/main.c                   |  2 +-
+ drivers/vfio/pci/virtio/main.c                |  2 +-
+ drivers/vfio/pci/xe/main.c                    |  2 +-
+ drivers/virtio/virtio_pci_common.c            |  2 +-
+ include/linux/hisi_acc_qm.h                   |  2 +-
+ include/linux/pci.h                           |  6 +--
+ 36 files changed, 96 insertions(+), 67 deletions(-)
+
+-- 
+2.43.0
 
