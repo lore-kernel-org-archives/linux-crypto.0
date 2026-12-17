@@ -1,60 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=135.181.196.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525565;
-	b=4qWvP5TXL66dEJR3yu83KslkT4z+EEe3V9bseS3gH5zpW2l5tp0epY20HIHg1Ftmqctk
-	 Kh7dkn3qSCTNLqO90unaC5RU0X2VrLKdhGtAvCYU62x586ArCQKDjxdatYA2wcUxFGTyr
-	 fTxpJqj5E/3nviL7bg15C0A/lUMCCxkzTCNPt2dD583CmLjDbQCXLUuhuahtW72UKovUR
-	 MhXQG1d5Xpjbsyr9lsMwwtiMVE0exw6LxhX04PsdZjF6EmlikmGiPfSUenOOD4zs7+iCP
-	 WpNoZQfr9pOUa9LWU8SFhHcWNOZrG3l6rjR+T5jVATatsKKzLBmA/SYIy+s5nP5riJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525565;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=Op4j1Q+DRVhKvYCpXW9q35valNfBe87D9lwZsVy2F60=;
-	b=fntaY5ONNKojSf9UHADNQaQPcFfXP8S75zKi2xc8USG2bNVTiCZZjXNWEETBdl4L64Ys
-	 8DNoh53CVEZUsUhnyI4eF7/nUbdMkouFen2SxSqAvgM7ko1xsKpH0ZfJJzOn9LXl5iVqJ
-	 4eZyLGaUj/+RZtWRcIaFjLif+sh/XTNi5lV5WI7MatwAX+Oo2U0E2UrihivHhGcUJBq8N
-	 6IANhxdlp4QS6BnODU1HRjREASyvYe4S67if63X30T3/g7rkXHIf7KcpX3X0SIDLqwJr/
-	 yljg6CsYmUahP3V/oIzSQKoKpBbpbtnQO481jo9vWYZqqTMTqhV255+III/7DpYaoxg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=puri.sm;
-	spf=pass smtp.mailfrom=puri.sm;
-	dkim=pass header.d=puri.sm header.i=@puri.sm header.a=rsa-sha256 header.s=smtp2 header.b=iiKkh3DA;
-	arc=none smtp.remote-ip=135.181.196.210
-Received: from ms.puri.sm (ms.puri.sm [135.181.196.210])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.36
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797525905;
+	b=ebqg7Z6CTBYRbPsx7DIMhb+ky9dqn1YPl3F69Gg/Q6c+7zrii0hmxb9A2WdhCkfaHqof
+	 oTSDWyN5j5/l2RqJlutuwbM2FmMZYwU2FLg7tuNHQOGlJ//D7VEqz9m3e5DgAWNe2tLud
+	 DWpBbm6bdpzcNH5WJk1d2MPomXBoyXsIUBoxEXttvdAx/Up0N5OQWI2YgXzvbul9IngY/
+	 vfe8G1D9LxFtJT9TVT5Wp+/VN77LBvtPNL7CwKBA7/kQEAyNJXVLUDLvX3q4y/a9f6KLE
+	 HnugoRwEs4na+53aTtgqNyeimVzgxJ509CQq4TvAjf/oSVnJKx0vOuMK1cHwh7qjoJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525905;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Bd+SPdZZAJE+8v/mN9rqM2plGIeuN1thXIev3vvuOi0=;
+	b=UVTJs1ca/gDPvKx17k2/xngRqKhgkHSyeRSkfVkT8RTBbllsUM5lME7vj5Ob+tiUDXMw
+	 e/ZfZJ/mHNr1eZQG0UnvR+TwOdw3AkTeXsn/iwIX4tJjcph0Iiz7j766Q80CKVYicFeSY
+	 CHD6vaCjvOJibS6bb2MwBGyDa3lOxUwNAKSZwY2cUA39lNOPhgoAjEKDePyeye1UTcVe/
+	 +TiK2oqUtsMjp/otF3R+oSRwV75ln1JXoJSHTCWoRWf5z5z74/nj2Pm/s6ox3wv7i+psu
+	 8L/DJJY7YvlbXiUtSugrwUgfzLtSGBsdvB1JYaFQLYxAK396AplkAEwYSwMLHCjPOvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Bd9G37IT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.36
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011036.outbound.protection.outlook.com [40.93.194.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91F6606A31D
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 16:39:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A91F6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=puri.sm
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=puri.sm
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D32606A329;
+	Thu, 17 Dec 2026 16:45:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D32606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=puri.sm header.i=@puri.sm header.a=rsa-sha256 header.s=smtp2 header.b=iiKkh3DA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=puri.sm; s=smtp2;
-	t=1797525557; bh=Gxj3TOpQPeDLe/Idflxtadfmtp99FnZ/Elogg/kAPOk=;
-	h=From:To:Cc:Subject:Date;
-	b=iiKkh3DABRFK1WdI8oybCSZrv/7IG5uPJnlGgyo5YG8eaSGBA9jezT3BOfAIxoNuI
-	 iyPlN6MnOLmRDJM9vEq7wQ4WxbxI1yN4OFObuo70Irhdnfjnom2YbeLvWbslIhcOJR
-	 BmfJTEhGVQbu2UvKPbB86oDN/B4SSv5PnLtHNGJshVX8R/+MRRBDl9gOZ1vwk02nqA
-	 0wTXm67AXw9upZFbWzYVODgh5EhrXzPP8n7jv6XJQLebVKa/nIIkXIZBLTPO0g8iuD
-	 9UhW2u4jOdCMffx2+ONMWS5VGt9lfGuIIn+Sd/jq+Ov9s8+mihxBbHG0YkUtW//Z88
-	 8ozv7HLVhvfzg==
-Received: from pliszka.localnet (83.24.13.117.ipv4.supernova.orange.pl [83.24.13.117])
-	by ms.puri.sm (Postfix) with ESMTPSA id DBD8F1FDA4;
-	Thu, 17 Dec 2026 08:39:16 -0800 (PST)
-From: Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>
-To: linux-crypto@vger.kernel.org,
- Horia =?UTF-8?B?R2VhbnTEgw==?= <horia.geanta@nxp.com>,
- Pankaj Gupta <pankaj.gupta@nxp.com>, Sahil Malhotra <sahil.malhotra@nxp.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>
-Cc: Purism Kernel Team <kernel@puri.sm>, Jarrah Gosbell <kernel@undef.tools>
-Subject:
- [BUG] caam: "sign test failed: invalid output" on loading X.509 certificates
-Date: Thu, 17 Dec 2026 17:39:04 +0100
-Message-ID: <fnKOCC34RxiZFHyXplzCKg@puri.sm>
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Bd9G37IT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CVkBcFp0bWCF2i2fAxZgCudGstdGbgdcadXZoAPDZbKj4bvIYoJT8qV6C8dMfZaIav88h/sLszg8dYXzXeYgTn7RalBg+Wo8zxyV9nArnCxjRwlfuZRgqoxqOnEMjJrN5EFOYIQGfe7nVFr+fFLtW+WrOYHTYOqvslRLzNJJE6ROdsW1kIKHMDGNGmI5ejYGMlXVMQiy8K2w9T6gPNqRaTWagg8PXJfQxWWS6CFg2R6skrmOrcPmB0Jp1t8zza8YNODMI4W3zZrufRn6vaV/K9RH7P8bbH2LVivGNkzbcTCdMAeuxXmj+APJFY1yNeotmDtZGMAeU2FoRYdXxsmEEQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Bd+SPdZZAJE+8v/mN9rqM2plGIeuN1thXIev3vvuOi0=;
+ b=SN42Hk+1NdubpXdGCXN9JRUNMpEY3F+h1v7i4U834Co33NOg+EIA08NZY6F4nTs0ZwUTnvICBvNeOIwaJgBSjdXv0bjCGvCR1TCpiluI4zUY1NA53i6D8VMgQ/dbB/JW/qM9pGEBaqKfOXb1VhO34W0zUz0c1TrCu0xTupr5sEH5s8YFQfwL4n4UAktaXAa+L5ZRfTH4u8XXuxKLu6UtSXJj/2ENxAzCzpTaZYqFgdUriSe97JPNkNxnUAkuUbWPuAqOAtNhZk3sfPZVU3vuxLHnen/mFvFazo4BwEe905nJWMmUKVhsYaQJ4Fd+kSdN3hTlZzlmOiMtf1y/6CCLxA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Bd+SPdZZAJE+8v/mN9rqM2plGIeuN1thXIev3vvuOi0=;
+ b=Bd9G37ITugs/ld7dVco2/WLbzmsgN6/xnn+MIdQjCTbI4czzQnvobKLaz4uVvvRvHCnyjcESWu5rLzkSC3SzjeOX8US/S3ceL6rg4R7mVbwHP5vZQpeN4t7CyWo22ysn24KCjQtG8jolYms3VzltQrqdL+pvhDuWh0XjiUDOygMG0dVqDIpxHAW40bMO0LY2wMcuN7v2G1WUsWh0V3f1sJ+mdUDejbem7VCQ1D2dDDsY+zgr19LFACbbEZ7bv6dbz+QMzQYpOBLnE3wgoeWQuQOjc7ftjSNOxugmbRkH0xSZdnimEW4anBAwWCoZKoYD/8Km0yn3joNRKkq4K0bcug==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from DS3PR03MB097838.namprd03.prod.outlook.com (2603:10b6:8:546::7)
+ by DS4PR03MB670511.namprd03.prod.outlook.com (2603:10b6:8:506::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Thu, 17 Dec
+ 2026 16:45:00 +0000
+Received: from DS3PR03MB097838.namprd03.prod.outlook.com
+ ([fe80::fa39:2c18:c265:1d59]) by DS3PR03MB097838.namprd03.prod.outlook.com
+ ([fe80::fa39:2c18:c265:1d59%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 16:45:00 +0000
+Message-ID: <b43d216a-3925-48d1-82e3-4524848ff46c@altera.com>
+Date: Fri, 18 Dec 2026 00:44:45 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/2] firmware: socfpga-fcs: add FCS random number
+ ioctl.
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Dinh Nguyen <dinguyen@kernel.org>, linux-kernel@vger.kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Sean Rhodes <sean@starlabs.systems>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Tzung-Bi Shih
+ <tzungbi@kernel.org>, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+ Steven Price <steven.price@arm.com>, Kiryl Shutsemau <kas@kernel.org>,
+ "Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, linux-doc@vger.kernel.org,
+ Herbert Xu <herbert@gondor.apana.org.au>, Olivia Mackall
+ <olivia@selenic.com>, linux-crypto@vger.kernel.org,
+ linux-api@vger.kernel.org, muhammad.nazim.amirul.nazle.asmade@altera.com,
+ tze.yee.ng@altera.com, chee.nouk.phoon@altera.com,
+ genevieve.chan@altera.com, adrian.ho.yin.ng@altera.com
+References: <20261216083254.417890-1-hang.suan.wang@altera.com>
+ <20261216211546.GB11875@quark>
+Content-Language: en-US
+From: "Wang, Hang Suan" <hang.suan.wang@altera.com>
+In-Reply-To: <20261216211546.GB11875@quark>
+Content-Type: text/plain; charset=UTF-8
+X-ClientProxiedBy: SJ0PR03CA0089.namprd03.prod.outlook.com
+ (2603:10b6:a03:331::34) To DS3PR03MB097838.namprd03.prod.outlook.com
+ (2603:10b6:8:546::7)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,108 +110,142 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS3PR03MB097838:EE_|DS4PR03MB670511:EE_
+X-MS-Office365-Filtering-Correlation-Id: cf0b6075-9ba8-47ee-f102-08df5c5d1731
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|11063799006|4143699003|56012099006|6133799003|4133799003|3023799007|261009223027099003|18002099003|22082099003|55112099003|261022075727099003|261026140227099003|261022105027099003|261022113327099003|261028144727099003|261102123227099003|261021121427099003|261022115727099003|261021130227099003|261021123027099003|261026135527099003|261021135927099003|261026121527099003|261026130827099003|261021133027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	qvEvz08hlSsbq/Y64HVMXDALnCVCo6aVRk6zPGdzHmz+fzRUsAACwItL/qCu+3UtZkfE85+/6hin/zbkcwRm4oq7OXq8RWn305Mv1b/KDCesLkientsOsybmNEpvp3Bj0cSpWpLUZJYzeI7rLMQ07UXybaqXRaEH2KVb270o3Rzy6SgGPqNiBAylOB9zYWrxS7nxkOJNpQ29o1rDbf9tcjKs0bOr7Gv31UGh/smXqoGUobiBaJoM9v5zLEAMGPDkqFFU0q8Bj4L2wqiFN75SBFkrkZ4/YltVkLl39Mbg5IDLGX/dQrAcL4x8ZAZ12N9AYoU8GqbPIY/qmEWP11U62RXOcy4WX5OFxqLxty+oQhhS25dNUXRAwBcxJg/7AJVfcgrmqH7PjaGJscRJa29RwKYHWV7Tcj+VjJ9JDvzxmbH44nm8nhUeY94rdeLFvCl7ceWlG3mRRA6E85qsMnYrB8wa/lwF3LP3ZZp5woBIzaolRIm8DshUGo2RrEpQvcbLjvb64bucj2U8IRtuUcPM5kB1ND2PFLGtX2XVmqkxA0MOHWDEgO4qEzCWEN2DfF1qw2LVAIwaeSIRi+/otKteSTG9m0cfCR3idKadqCXRG71SsRH554GJlWNFjeqXEr6h
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS3PR03MB097838.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(11063799006)(4143699003)(56012099006)(6133799003)(4133799003)(3023799007)(261009223027099003)(18002099003)(22082099003)(55112099003)(261022075727099003)(261026140227099003)(261022105027099003)(261022113327099003)(261028144727099003)(261102123227099003)(261021121427099003)(261022115727099003)(261021130227099003)(261021123027099003)(261026135527099003)(261021135927099003)(261026121527099003)(261026130827099003)(261021133027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MC92Nmg3UVN5TG16eU9FdjBQeTJjUnp6WHlUMkZROEl2aTZrSDVPbmNUQ3Ey?=
+ =?utf-8?B?em5kbzdLYy9Gc003S0xYSWljRWZ4ZlVtejdJQVdseUF1ME9kd2t5WHVRNUVi?=
+ =?utf-8?B?d0E3SUdDaVoxK21teVNkYytDMjcxUVY4K1lnSzBQOU90MDZPRm5xaytJcDFw?=
+ =?utf-8?B?T0ZNb2xYV0dDQk5MMjYzdWkwU2xXQWg3V3huSzNBY0xBWGI4elA0dEgzekZF?=
+ =?utf-8?B?Q3BwVGZKdSsvWjBpV3l6d2FaUFFweFhjWlBETFJoZFZSTHBGcXplSklucitV?=
+ =?utf-8?B?MjNXTXNEd2s5cE82TmUzRG5acnhhdFhaandxUVk2NVFuaHJ5NDFUMU9HQWRt?=
+ =?utf-8?B?akEyMmZja1NpZkY3enJqTVdtR2RiaDJMYXcxSXlZMUZBbjcxU01RenNoMVBm?=
+ =?utf-8?B?R1ZsL09xS281UVNFdE15ay9hRmg0STBCVjVHT2FabUp6TGJkZnpyWUIralV5?=
+ =?utf-8?B?YS9WS01VZVdrYStUTDViWjVhZVJUSnpYSGMyOUdIVllCTE9IT1FjSnA0YkZU?=
+ =?utf-8?B?QlNuMHQ3Y3ZNMVNLRWplZldsV2k3bno2YTI2Z3BQbkF2OE45QlM5bXdKelNa?=
+ =?utf-8?B?dVY3SjFGUFdjd3pBOUp0a3ZCTWNvUW5qckNIUDJaRXlOelJ0MnJvcWwxNWpB?=
+ =?utf-8?B?T3FNbzZOSUNrMG1EaHEwWEtiWlljL0RWdnU4SkloL2k5amlTNnI4RUFiZjdu?=
+ =?utf-8?B?bFVyUTVTN0pyNlhMOUNDVEFwbExYZEFVR25DSHhLY2RDZlVOMHIzei9nd3pV?=
+ =?utf-8?B?Tk43SzVMc1h4b2w2dnBVcndkSDNvRnE4czZ1dVFJZlBLaUR0NmhZNG1TRWJv?=
+ =?utf-8?B?a0hQekpEdXZoT0VmMW5jTGRNaFJkb2NiYXQvUjRiQmNuWmNLeWhPb3c4THRk?=
+ =?utf-8?B?VWU1VU1SMk1YaEk4TjZ3UjJhdlNHa1FiOFUxOE12bTQ5ZFFxc3hzWk15eTJS?=
+ =?utf-8?B?Y0tQOENETnpiSUVTclhLcXJyR1FqVUNoeTAzenNRdHpuZ0E2WFZzSUVRa3ht?=
+ =?utf-8?B?emV0NzVsVHc1VHNFTkhEMVI2OEVEOU5xYUlVYlpCUm9VVm9LZlVGMjkzVU9U?=
+ =?utf-8?B?dGhkWlJJZk9udlZEN253ZnRuUFp3Z3AvdDlKd05yamV3a2FHcG96VGV2WHRX?=
+ =?utf-8?B?ZmFBczBHMjNlNFBwM3A5czh5WFhJcHl1Q1cyWStoWXE2WktQYzlNenVPbU1a?=
+ =?utf-8?B?L3JLOW0zWXN4ZjIzMVRiQitucXpac0VZSnNRRys4MjM5ck9hOXNrVi9uNmxF?=
+ =?utf-8?B?VnRyVjNhMzQyRE14bmkxL0dOM0tOOHVHOGRNTEtLcmV3WWNjaFFjdkhmYnFG?=
+ =?utf-8?B?YWZKdkM3Vjk5MWo5RVRVOUZQT2tyT2VWRzZ4NG1OeW5NRnRrRnpjdlRFNU9F?=
+ =?utf-8?B?TTZhcXZtQmxiOVZycHZXOWovYUo5WHNPT3FBWU4yZEdCdGxINWF5ZDRzSGdi?=
+ =?utf-8?B?UmhUMnFnU3JOY0U1eStDUWNYQXMvQS9oMG0vVWFXQW1DYmVCeEFKUVd3WnVi?=
+ =?utf-8?B?NHRUSDkwUzZhOXMvZTFMMmZSMDVrMSt6ZXVHc2tFOEZIQ2U1bTZub3piRUFE?=
+ =?utf-8?B?ZkJUK1hPNmtQeDE1V0IyUDJCSlZ3OFBQL0g3a016WENuMUI1UEFmZjY3VTg1?=
+ =?utf-8?B?NlRjdUdrdGtxN2RQd3ZjNE40d1FpMXMvZTRLM05iOEN1Yzl6c0pTQ01maG5O?=
+ =?utf-8?B?QXJwNlZneERZWUR1SUJJT0ZweU9CNGNLdk9wZ05wL0VlYzVtQzVPVHI0TWhW?=
+ =?utf-8?B?cFNBNS9YV1FEaVZaMUU3VVh6bWphaEpvVU54SUtPdEtGYU9ESUg1Q3kvTmpH?=
+ =?utf-8?B?em54U2dPQnpjZ291RUlxdXpEWHBGTEdVSEI2R3VCSVhhUk1VYUJ0NFpYcHU1?=
+ =?utf-8?B?ZWxUN0VGLzlESk02NmFUTjR0eEhxaWxTYk96cVZrY1RsRGxRbnhUaFNISWRs?=
+ =?utf-8?B?RHlvZFNYTkNJaTZYa2p6RE1jR25vOVJjbCs1NkdzOWtON0tLWFF1YUdHblFS?=
+ =?utf-8?B?REJGSUJWTVpqcUJscnpkOU1XbmtsUkpmV0dibmllRmcrU1ZQMGpqeXBGb09E?=
+ =?utf-8?B?WDJYTmlMLzY3clNCY2J4NnhDWDNvRTU2T2VxSnN1eDVqKzZKS0VsSHNLQ1hn?=
+ =?utf-8?B?cFM3R0F2WlNINU5mb2FhVStFdHhnQzZnbEpKdTl4dVRTdmovemxtTVhTTzg5?=
+ =?utf-8?B?d1A1MXRtdjQzRXgrMHVzTzVtY1JMcDQ4bFgzU1lRVjJ2alFmNk1JMit4Tzgw?=
+ =?utf-8?B?WTYvODc4VkNMK2J0UlZsZDZRTGZXRkpSc3M0VmY4UXlVTmc2bFNtTFFuVHJt?=
+ =?utf-8?B?UVJibW4wSWQyb0RvOTYwc3FUcytET2ZUU2pkN2NQVG5wdGNNa0pBQT09?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cf0b6075-9ba8-47ee-f102-08df5c5d1731
+X-MS-Exchange-CrossTenant-AuthSource: DS3PR03MB097838.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 16:45:00.2118
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: HPnF8BLN1vvrGXtps7AL9hbj0WRxbm1ycGEPOC9U3Qr6Twh1ZlgpYcg/d0CI5vv1t9uClSEOoaIFiHLAWneP+EZMCuE+W/6SoyviXlmZ9N4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR03MB670511
 
-Hello,
+Thanks for the feedback.
 
-As of Linux 7.3.9, it seems like caam on imx8mq is fairly broken. Enabling 
-CONFIG_CRYPTO_SELFTESTS makes dmesg scream about several failures, and various 
-features like module signature verification can end up not working properly 
-afterwards.
+You are right on both points, so I will drop FCS_IOC_RANDOM and go back
+to the hwrng approach in v5.
+There is no userspace need for a vendor RNG ioctl beyond what
+getrandom() already provides.
 
-Fortunately, most of the issues are already fixed in cryptodev-2.6's master 
-branch. For anyone interested, these three commits in particular make the 
-actual difference:
+On the session problem from v3, a helper in the FCS core will hold the
+FCS lock throughout:
 
-277d9ab1a457 ("crypto: caam - Fix wrong unmap operations")
-69d1a4c1ff1d ("crypto: caam - Use bounce buffer for unaligned RSA destination 
-buffers")
-fca4d41f5686 ("crypto: algapi - add REQ_VIRT to shash/scomp type check")
+1) if a session is already open, it issues the RNG request on that
+session and leaves it open (closing it would erase other crypto keys and
+parameters)
 
-However, one issue still remains unsolved, and I haven't found any patch on 
-the mailing list that would fix it yet:
+2) if none is open, it opens a temporary kernel session, generates, and
+closes it before releasing the lock.
 
-[   37.760471] cfg80211: Loading compiled-in X.509 certificates for regulatory 
-database
-[   37.765028] 07: operation
-[   37.766312] sec4_sg_ptr@: 00000000f6a77a17: 00000000 4292ba00 00000001 
-00000000  .......B........
-[   37.766332] sec4_sg_ptr@: 0000000093959d00: 00000000 431890d8 000000ff 
-00000000  .......C........
-[   37.766343] caampkc sec4_sg@463: 00000000f6a77a17: 00000000 4292ba00 
-00000001 00000000  .......B........
-[   37.766351] caampkc sec4_sg@463: 0000000093959d00: 00000000 431890d8 
-400000ff 00000000  .......C...@....
-[   37.766358] caampkc sec4_sg@463: 00000000e5767916: 00000000 00000000 
-00000000 00000000  ................
-[   37.766366] caampkc sec4_sg@463: 00000000e18e54bd: 00000000 00000000 
-00000000 00000000  ................
-[   37.766376] 12: operation
-[   37.801152] alg: sig: sign test failed: invalid output
-[   37.801239] 00000000: 68 e4 b7 d5 2e 12 d4 9b ca a5 a7 fc 50 2f d2 f6
-[   37.801356] 00000010: 6b 01 58 1e b7 72 2c 0f 66 a4 c9 1e b9 49 21 a7
-[   37.801480] 00000020: 53 62 26 6d bb 69 62 a2 7e 3b 8d 80 6f 2d 21 9d
-[   37.801581] 00000030: cd 6f 92 e5 a9 03 e4 b3 b0 fc e7 4f ec a7 23 5c
-[   37.801636] 00000040: 1d dc 08 13 c3 2e 8b d9 fa ab e0 6f 2b a0 9d 2b
-[   37.801736] 00000050: 32 47 d5 ad ec 65 5a ce b3 13 35 95 37 0e f1 b0
-[   37.801792] 00000060: c3 8e 22 0d c9 a2 b3 31 58 ea 74 18 18 d2 9f 7e
-[   37.801889] 00000070: 04 fe 3b f1 5e 40 6c 39 3f 38 a2 71 58 fa da 1a
-[   37.802002] 00000080: ed 02 70 7c 9e 72 93 a3 66 25 f2 35 e9 82 00 49
-[   37.802060] 00000090: 8e 09 b9 f0 52 76 b2 9e b4 06 b0 60 f2 15 a1 78
-[   37.804050] 000000a0: 74 3c 9b 87 17 f6 e8 ff ca fe 41 ed 73 c8 28 70
-[   37.804125] 000000b0: 33 cc a2 de d6 04 7a b5 85 81 a3 46 16 46 66 af
-[   37.804226] 000000c0: 26 84 bc 9e 70 68 7c b3 68 44 73 4c c2 a4 70 45
-[   37.804283] 000000d0: a5 af a3 b3 9c cb b5 c8 bf 7d 8a 17 97 f6 33 0c
-[   37.804385] 000000e0: 94 cc d3 fd ee e7 ba 8b dc 6f c7 3b 3b 67 14 ae
-[   37.804485] 000000f0: 6a 00 33 90 df c5 f9 a2 6c b8 93 f7 cf 6b 0d 0d
-[   37.804544] alg: sig: test 1 failed for pkcs1(rsa-caam,sha256): err -22
-[   37.804656] alg: self-tests for pkcs1(rsa,sha256) using pkcs1(rsa-
-caam,sha256) failed (rc=-22)
-[   37.804663] ------------[ cut here ]------------
-[   37.804813] alg: self-tests for pkcs1(rsa,sha256) using pkcs1(rsa-
-caam,sha256) failed (rc=-22)
-[   37.804881] WARNING: crypto/testmgr.c:5571 at alg_test+0x4ec/0x5f8, CPU#0: 
-cryptomgr_test/790
-[   37.956625] Modules linked in: cfg80211(+) rfkill libcomposite 
-ledtrig_timer fuse zram lz4hc_compress lz4_compress ip_tables x_tables autofs4 
-mtdblock mtd_blkdevs overlay uas usb_storage xhci_plat_hcd xhci_hcd aes_ce_blk 
-ghash_ce edt_ft5x06 bq25890_charger clk_bd718x7 ofpart tps6598x spi_nor mtd 
-dwc3 ulpi udc_core roles snvs_pwrkey usbcore phy_fsl_imx8mq_usb usb_common 
-typec cdns_mhdp_imx imx_dcss cdns_mhdp_drmcore xcbc
-[   37.994201] CPU: 0 UID: 0 PID: 790 Comm: cryptomgr_test Not tainted 7.4-
-librem5 #53 PREEMPT(full) 
-[   38.003271] Hardware name: Purism Librem 5r4 (DT)
-[   38.008036] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-[   38.015104] pc : alg_test+0x4ec/0x5f8
-[   38.018836] lr : alg_test+0x4ec/0x5f8
-[   38.022562] sp : ffff8000823a3d50
-[   38.025933] x29: ffff8000823a3d50 x28: 000000000000009c x27: 0000000000000007
-[   38.033141] x26: 0000000000000000 x25: ffffa800567b5318 x24: 000000000000009c
-[   38.040387] x23: 0000000000000807 x22: ffff000003189480 x21: ffff000003189400
-[   38.047590] x20: 0000000000000096 x19: 000000000000009b x18: 00000000fffffffe
-[   38.054834] x17: 35326168732c6d61 x16: 61632d6173722831 x15: ffff8000823a3950
-[   38.062080] x14: 0000000000000000 x13: ffffa80057d2b08f x12: 0000000000c17498
-[   38.069287] x11: ffffa80057b011e0 x10: ffffa80057a51000 x9 : ffffa80055759ee0
-[   38.076532] x8 : ffffa80057a511e0 x7 : 0000000000c15499 x6 : ffffa80057b011e0
-[   38.083777] x5 : ffffa80057a50fa8 x4 : 0000000000000000 x3 : 0000000000000027
-[   38.090982] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffff000002e12000
-[   38.106671] Call trace:
-[   38.109181]  alg_test+0x4ec/0x5f8 (P)
-[   38.112912]  cryptomgr_test+0x2c/0x50
-[   38.116644]  kthread+0x130/0x150
-[   38.119980]  ret_from_fork+0x10/0x20
-[   38.123622] ---[ end trace 0000000000000000 ]---
-[   38.128536] Problem loading in-kernel X.509 certificate (-ELIBBAD)
-[   38.128723] Problem loading in-kernel X.509 certificate (-ELIBBAD)
-[   38.128845] Problem loading in-kernel X.509 certificate (-ELIBBAD)
-[   38.128924] Problem loading in-kernel X.509 certificate (-ELIBBAD)
-[   38.183728] cfg80211: loaded regulatory.db is malformed or signature is 
-missing/invalid
+On the circular dependency: the context ID will no longer come from
+get_random_u32_above().
+It is only a transaction tag sent to the SDM, so a monotonic counter
+(atomic_inc_return(), skipping 0) is sufficient.
 
-In case that's relevant, this build uses Debian's config for its certificates. 
 
-Thanks in advance for taking a look,
-Sebastian
+Let me know if you are not agree, thanks.
 
+
+On 17-Dec-26 5:15 AM, Eric Biggers wrote:
+> [Some people who received this message don't often get email from ebiggers@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+> 
+> On Wed, Dec 16, 2026 at 12:32:52AM -0800, hang.suan.wang@altera.com wrote:
+>> From: Hang Suan Wang <hang.suan.wang@altera.com>
+>>
+>> In v3 of this series, the RNG was a hw_random driver ("Add FCS Random
+>> Number Generator (RNG) driver"). Following the v3 review, v4 drops that
+>> driver and exposes the random number service as an ioctl on
+>> /dev/socfpga-fcs instead. The SDM RNG works only while a crypto session
+>> is open, and that session belongs to the file that opened it, which
+>> does not fit the hw_random subsystem.
+>>
+>> The SDM is the hardware security controller in Altera SoCFPGA devices. Host
+>> software reaches it through the existing stratix10-svc mailbox, which uses
+>> Arm Trusted Firmware SIP SMC calls.
+>>
+>> The Agilex FPGA series generator is an SP 800-90A compliant DRNG hardware
+>> block in the SDM, in particular, Agilex 7 is SP 800-90A compliant DRBG
+>> generation flow and is seeded with the TRNG hardware block.
+>>
+>> FCS_IOC_RANDOM runs on that session, next to FCS_IOC_SDOS. The same file
+>> must have opened it with FCS_IOC_OPEN_SESSION: the call fails with
+>> ENOTCONN if no session is open and EPERM if another file owns it. The
+>> open and close session ioctls were added in the previous series:
+>> https://lore.kernel.org/all/179492434088.3111216.6016447945055810112.b4-ty@kernel.org/
+>>
+>> The ATF accepts only a non-zero, 4-byte-aligned length, from 4 bytes up
+>> to 4080 bytes per request. The SDM writes a 12-byte header in front of
+>> the random data, inside that length. The kernel checks it and returns
+>> only the bytes after it.
+> 
+> This is missing any mention of a use case.
+> 
+> Linux userspace uses getrandom(), /dev/urandom, /dev/random, etc.
+> 
+> Userspace is unlikely to be updated to use a vendor ioctl
+> FCS_IOC_RANDOM.  It doesn't make sense for userspace to pull bytes from
+> a closed-source firmware RNG using a vendor-specific ioctl instead of
+> just pulling bytes from Linux's RNG using the standard APIs.
+> 
+> If you cannot find a way to correctly implement hwrng which would make
+> this act as an entropy source to Linux's RNG (without circularly
+> depending on Linux's RNG as your current code does!), then it seems
+> quite unlikely that there is a use case for this.
+> 
+> - Eric
 
