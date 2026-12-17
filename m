@@ -1,77 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468016;
-	b=qsMRoEPQ6bFYgK8yMAmHSDbuhWdxyvOQHM+p9CpGxAQuBFq9ABRk+aRnWiE8QEHrnTmK
-	 q3TALx5loIEPpvcgX0OEPG7HqeMGAWfchPasWOgqwLb70VNfgCBXvumh5mZJWgrqHHD4z
-	 M70c3cKiYf/j1ns70Xo9AqA7V3pukCTjvIKQRdwY76WdG52hhI5OhLdNjAbCK7n/Mb2LB
-	 /IVY7t5S+0X4zheABOKoAKLxLkWTiwwDsAFodKT1B6q1FyFMUd1AZavvfD+EvH1aC89PJ
-	 2OWWiT/JYJsG1EGBZW/N2SJvPkDMPmY0psJgCUNWqYIu/WAYjRCznXfwpT/mRkknaRw==
+	t=1797468048;
+	b=GAoGZQKQh3GHXSaTKVM3ZBWAUVBwqIdgyxpNGPINqx730mBpLn9x5YVL4pVvx1sffAjY
+	 J1ReI0XUSpEIcTxZs28WO5z2dQxav6EsgFSIyZ11kYtzNNcC0WIK6lvPe+qB2YRqBoV3Y
+	 DhmmXOJIEMH/QdE4b4fnNhEQnZKVOe6tBPDNaavoPodZhpuwErxi9vfEs/xoeIZomJO3l
+	 l0AX6MzjPeb/9yCa0hebb1rHYv2vDKoBmK/2faIrQlHP0RFcvZsx0tLXCrNb4cpTTZc4s
+	 ubCsSBLRfV1a8gWfDjHxq53gyCfZU//SUyyh3u4TsrYy1qz7s4QHWzLvuZLmLacPnhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468016;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=S8CiqjPvWNiNR+e059PNBCanB/C9t4g29h9a5c3Xkg8=;
-	b=OYpRoCQ+pz15Efuf6H9zBsvoUQPKr75MxYKUKma0ETACAqFz02tS5HHWvji7ncGyXAmM
-	 HvvemuUpyVDK31l+6i5TMyRUyaRA0ZD2CTxDlCJ2PCayNV1q/PBMBogXUmc4BNhpxwNbM
-	 AlmojL0LVbd1zcLAXlFpx42BIkx6YraXKMsDkWKLl7XOiui2R+oWR2yDmmkRgkAQ5mf+6
-	 RLU7kJyTaMBpPhrJp4NQHxUT5LQIv/3Ok5ddlPiimBv3qm+tqltd71i4t9/t8gLrLVvOT
-	 mNlBq7QB+M6UzOyOs93Nd3bspsYO/Xs31/rcn/cNYoW0Hr1Aacci0j0CymiXONISrUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797468048;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=4YkGxrUnTYBsSVRbfNV3JkugK+sFPQFeJEsal2TBxCc=;
+	b=PM0Scxr0kfaeXYuLOr6aNpPEfG94MA2GGu1rGW35yyaZsPBj8vFntkx6JBqM+SQ4o6Mb
+	 UREglPBWYEPrbnqnFYTeSsSoG6TQCOJ8tOfDo0oNKA4FCjR+f6gO9vN9iMIQhQ8qXzrT8
+	 4l2SJ49wM4+0enyEtHajhefZa6dYU4JDzRfGVYm3ZRWuqR8W8Sf8yRcAF8VCt5yitLPI5
+	 /rCo+iLn5KRt2zlF3GaVIJ64+UN5N9yLVKeHdo+nKrGSZicUqXIaC5GyjL/mG+8JkWa8Y
+	 ouiVUdL9WcIMgDVHYpKR2PuJ3iWYzOdch38faEOkLofcnFaQgxx0Den1/2Hpt7SAQXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YgU14O/J";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Mi7iI4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D26DF606A31D;
-	Thu, 17 Dec 2026 00:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB90606A32A
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 00:40:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YgU14O/J
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C2EDA1F01565;
-	Thu, 17 Dec 2026 00:40:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2Mi7iI4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF541F01567
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 00:40:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797468016;
-	bh=S8CiqjPvWNiNR+e059PNBCanB/C9t4g29h9a5c3Xkg8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YgU14O/JZ7thVPifRBP3MKhjz6SD+Fn+JHaEdCpbZDlH3SzE0rpiyIESUk13cuxLZ
-	 aY9YgfhxtG+J3qJABCSWSvFzZSWnaT5jIKh2666x5iypbC/v80Ae24v5kv4qrAJeR9
-	 Sh1fycPFBdwe67YR66nN69m/jZ4lscO6jzHAbOVE7ss1TYCSQ+vtrWVWXLp6NR5xPd
-	 enihtBF36i954rMJoECzVojL2V/8GeTcBFkkk4lI4s3y0rK7WKtSLjR4HGHQjOF7X+
-	 IqmHt5Ls4U5lozXQamf7yJWe1IOXq0gKO2H7sgjxemBbkxs3uxbwalvalkFJxE7FQE
-	 G9sPZXpEKsaXA==
-Date: Thu, 17 Dec 2026 02:40:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v4 00/37] KEYS: trusted: Embedded TPMKey policy
-Message-ID: <ayMvbE7SJDrROwfy@kernel.org>
-References: <20261217000802.3450604-1-jarkko@kernel.org>
+	s=k20260515; t=1797468048;
+	bh=4YkGxrUnTYBsSVRbfNV3JkugK+sFPQFeJEsal2TBxCc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=X2Mi7iI45l0z3zt6tIZ+5imVX/lPKEZGisilZQHqKeQDG2J+SJv8t6Bybs32eHtme
+	 qYApgnLm4ClBgFMbYqUIxFtk34vjrq+t/lusG31V3yClnLUhbabLE0s4jlw9QRZAzO
+	 dkycyfttEIPLIfQ+MkWbybuM9aM1uaScd0MEge8HGM3iriPSZV1bywgcuLlgJnLdNK
+	 OKlJzeSp7bBe7gJtxQIGxkrEdz2zFIfnhVbfHF10ACtaAoY0sAG8SZPtRdQ5cVoVF6
+	 HMqWlZz7Dieb2u51z9X2uis5DpHg3aqb2jPR1VuNyLqKPSu2TRRRQqH+8z5HFvKJWO
+	 CcKGaMBU0Cp5Q==
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94de109e147so28099485a.1
+        for <linux-crypto@vger.kernel.org>; Wed, 16 Dec 2026 16:40:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF4WXVeFkvudt49pWIsjr713AKA3KOje8ayTrmen6q9+ud3zECf4TlCEsZt6qhqh0RtS6DTPwHWeDZ8jes=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJpl7N1NexaHgfgmiRqnEcoiwE8RaeagUIWjgipOCio/KlQec3
+	y6HwhbiOXDGfKcP1AI3X4SWyvzVfg6Y0VzDBNuHQcayE3QehbozWO/vY1TzKcdRErpdoRFmAtc0
+	OVF6e2/7prN3kOvo8pG4IEKAloBNt4lw=
+X-Received: by 2002:a05:620a:29d3:b0:94c:a370:37e7 with SMTP id
+ af79cd13be357-94e6d544992mr346177085a.23.1797468047262; Wed, 16 Dec 2026
+ 16:40:47 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -81,414 +59,47 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Thu, 17 Dec 2026 08:40:36 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4wZ5mp7Uy=00QfymsYPei46CBYhk_owtDVBsECGzA5LpA@mail.gmail.com>
+X-Gm-Features: Aa3M54oM7QlfI69jQJHVb9QMEezIFuS9eoLZzWn1YMIwDCUtInpOAKFhZbynjRo
+Message-ID: <CAGsJ_4wZ5mp7Uy=00QfymsYPei46CBYhk_owtDVBsECGzA5LpA@mail.gmail.com>
+Subject: Re: [PATCH v7 00/10] Batched zswap_store() framework with compression batching
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
+	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
+	herbert@gondor.apana.org.au, davem@davemloft.net, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 02:07:25AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> OVERVIEW
-> ========
-> 
-> To unlock a disk with a PCR-bound trusted key, the initramfs currently
-> sets up a TPM policy session and passes its handle to the kernel with
-> policyhandle=. This series lets the initramfs load a TPMKey file [1]
-> containing both the sealed disk key and the policy commands. The kernel
-> checks the policy digest against authPolicy in the object's public
-> area and replays the commands in its own session.
-> 
-> My goal is to help standardize TPMKey. I deliberately implemented a
-> broad subset of the draft, including hierarchy parents, four hash
-> algorithms and both fixed and signed policies. Loading files produced by
-> independent implementations gives us a way to find ambiguities in the
-> draft before we commit to a common format.
-> 
-> POLICY ENCODING
-> ===============
-> 
-> Section 4.1.2 of the draft [1] defines commandPolicy as a "fully
-> marshalled, TPM ordered, command body". For PolicyPCR the order on the
-> wire differs from the order used to calculate the policy digest:
-> 
->     TPM command:    size || pcrDigest || pcrs
->     Policy hash:    pcrs || pcrDigest
-> 
-> I chose policy hash order for commandPolicy to match Ken Goldman's
-> tsspolicymaker in ibmtss [2] and files written by openssl_tpm2_engine
-> [3]. This lets the kernel hash the PCR selection and digest as stored.
-> 
-> For PolicyCounterTimer, tsspolicymaker hashes operandB || offset ||
-> operation and uses that hash to extend the policy digest. The kernel
-> reads those three fields from commandPolicy and adds the size prefix
-> for operandB when it sends the command to the TPM.
-> 
-> I propose documenting these two exceptions in section 4.2 of the draft.
-> 
-> EXAMPLES
-> ========
-> 
-> The examples use tpm2sh 1.4.6 [4] and an empty owner authorization. The
-> parent handle 40000001 tells tpm2sh and the kernel to create the same
-> TCG H-2 storage primary under the owner hierarchy. The kernel requires
-> CAP_SYS_ADMIN for this.
-> 
-> 1. Unlock a disk from the initramfs
-> 
-> Take a plain dm-crypt volume on /dev/vdc with a 64-byte AES-XTS key
-> backed up offline as volume.key. On a system using systemd-stub, PCR 7
-> measures the Secure Boot policy and PCR 11 covers the unified kernel
-> image and boot phases. Seal the key at the point in the initramfs
-> where the disk will be unlocked:
-> 
->     tpm2sh seal 40000001 sha256 -I volume.key \
->         --policy 'pcr(sha256:7,11)' -O volume.pem
-> 
-> On subsequent boots, load volume.pem and refer to the trusted key by
-> name in the dm-crypt table:
-> 
->     id=$(tpm2sh load --kernel volume -I volume.pem 40000001)
->     sectors=$(blockdev --getsz /dev/vdc)
->     dmsetup create data --table \
->         "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc 0"
->     keyctl unlink "$id" @u
-> 
-> dm-crypt copies the key when it loads the table, so /dev/mapper/data
-> remains usable after the initramfs unlinks the key.
-> 
-> 2. Allow a recovery image to unlock the same disk
-> 
-> Boot the recovery image and save the digest of PCRs 7 and 11 at the
-> disk unlock step. Carry recovery.sum back to the normal image on
-> trusted media:
-> 
->     bank=/sys/class/tpm/tpm0/pcr-sha256
->     cat "$bank/7" "$bank/11" | xxd -r -p | sha384sum > recovery.sum
-> 
-> Back in the normal image, seal the same volume key once for both boot
-> paths. The first branch uses the current PCR values. The second uses
-> the SHA-384 digest of the two saved SHA-256 PCR values:
-> 
->     recovery=$(cut -d ' ' -f1 recovery.sum)
->     tpm2sh seal 40000001 sha384 -I volume.key \
->         --policy "pcr(sha256:7,11) or pcr(sha256:7,11:$recovery)" \
->         -O dual.pem
-> 
-> In both images, load dual.pem instead of volume.pem in example 1:
-> 
->     id=$(tpm2sh load --kernel volume -I dual.pem 40000001)
-> 
-> On a recovery boot PCR 11 differs, so the first PolicyPCR fails. The
-> kernel issues PolicyRestart and checks the recovery measurements. Both
-> images use the same volume key and dm-crypt table.
-> 
-> 3. Protect the EVM key across boots
-> 
-> EVM needs the same HMAC key on each boot to verify file metadata.
-> Seal a master key to the boot measurements and use it to wrap the
-> kernel-generated EVM key:
-> 
->     head -c 32 /dev/urandom | tpm2sh seal 40000001 sha256 \
->         --policy 'pcr(sha256:7,11)' -O master.pem
->     tpm2sh load --kernel master -I master.pem 40000001
->     evm=$(keyctl add encrypted evm-key 'new trusted:master 32' @u)
->     keyctl pipe "$evm" > evm.blob
-> 
-> On subsequent boots, restore the two keys before enabling EVM:
-> 
->     tpm2sh load --kernel master -I master.pem 40000001
->     keyctl add encrypted evm-key "load $(cat evm.blob)" @u
-> 
-> 4. Approve a new OS image without resealing the disk keys
-> 
-> A school issues laptops before it knows the PCR values for next term's
-> OS image. Unlike the recovery image in example 2, the new image cannot
-> be included in a PolicyOR at provisioning time.
-> 
-> Seal each laptop's volume key to the school's signing key and a common
-> policyRef. For each new image, sign the PCR policy digest followed by
-> policyRef. Laptops with the same measurements can use the same signature
-> although they have different volume keys.
-> 
-> During the rollout, keep both approvals in each laptop's TPMKey file:
-> 
->     policy:        PolicyAuthorize (key, ref, TPM_ALG_NULL)
->     authPolicy[0]: PolicyPCR (image A), PolicyAuthorize (key, ref, sigA)
->     authPolicy[1]: PolicyPCR (image B), PolicyAuthorize (key, ref, sigB)
-> 
-> Only the list of approvals changes. Both images unlock the same sealed
-> key with the tpm2sh load command from example 2 and the dmsetup table from
-> example 1. Removing the old entry does not revoke its signature.
-> 
-> THE FIRST REVIEW
-> ================
-> 
-> James Bottomley included policy support in his 2019 ASN.1 work and
-> posted a sealed key series in 2024 [5]. I started from James Prestwood's
-> asymmetric TPM key series [6] and used tpm2-tpmkey and
-> tpm2-policy-language [4] as references for the decoder and compiler.
-> 
-> James Bottomley pointed out that the policy session must use the
-> object's name algorithm. In the recovery example v1 would have used
-> SHA-256 where the TPM expects SHA-384. James contributed the hash and
-> HMAC helpers and the changes to KDFa and policy sessions. Following
-> review by Eric Biggers and Jason Gunthorpe, the helpers use the crypto
-> library in a shared TCG header to avoid a dependency on tpm.ko.
-> 
-> BREAKDOWN
-> =========
-> 
-> The trusted-keys selftest accounts for just over a third of the added
-> lines. The TPM driver changes also benefit callers that do not use
-> policies. Reusing an 8 KiB command buffer per chip saves an allocation
-> per command. In particular, TPM2_Shutdown and TPM2_FlushContext no
-> longer depend on a fresh allocation.
-> 
->   01-03  Validate key attributes and primaries. Fix the unseal session tag.
->   04-08  Reduce TPM space copies and reuse the per-chip command buffer.
->   09-16  Separate HMACs from bus encryption and validate TPM responses.
->   17-19  Share TCG algorithm identifiers and hash helpers.
->   20-25  Create hierarchy primaries. Use the object's name algorithm for
->          policy sessions.
->   26-31  Decode, verify and replay embedded policies. Size key payloads
->          and quota charges to the blob.
->   32-33  Support PolicyOR and PolicyAuthorize alternatives.
->   34-36  Document the TPMKey format and policy commands.
->   37     Exercise key provisioning and recovery through trusted keys.
-> 
-> REFERENCES
-> ==========
-> 
-> [1] ASN.1 Specification for TPM 2.0 Key Files, sections 3.1.8, 4.1.2 and 5
->     https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-4.1.2
-> [2] IBM TSS policy maker
->     https://github.com/kgoldman/ibmtss/blob/master/utils/policymaker.c
-> [3] James Bottomley on policy hash order
->     https://lore.kernel.org/all/c63f807675e92ee291b9b4eff7f47658b24db654.camel@HansenPartnership.com/
-> [4] tpm2-library and tpm2sh
->     https://github.com/puavo-org/tpm2-library
-> [5] James Bottomley's sealed key series
->     https://lore.kernel.org/all/20240524130459.21510-1-James.Bottomley@HansenPartnership.com/
-> [6] James Prestwood's asymmetric key series
->     https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> 
-> CHANGES
-> =======
-> 
-> v4:
-> - Accept only policy hash order for PolicyPCR: the PCR selection followed
->   by the digest without a size prefix. Use TPM wire order only on replay.
-> - Accept empty policy and authPolicy sequences in TPMKey files.
-> - Skip signed branches whose PolicyCommandCode rules out TPM2_Unseal so
->   that a later branch can authorize the operation.
-> - Serialize the ST33ZP24 resume self-test with other users of the per-chip
->   buffer. Propagate TPM errors from tpm2_init_bank_info().
-> - Add the missing Fixes tag for the response session attribute check.
->   Use struct_size_t() for trusted key quota accounting.
-> - Add regression tests for empty policy sequences and a signed
->   TPM2_Duplicate branch preceding TPM2_Unseal in a SHA-384 policy.
-> - Probe module support at run time, handle TPM renumbering on rebind and
->   retry removal of busy dm-crypt mappings. Check for OpenSSL 3 using the
->   target headers and skip tests with missing prerequisites.
-> 
-> v3:
-> - Adapt PolicyAuthorize from James Bottomley's sealed key series [5].
->   Compute approved digests before taking the TPM and load the signer once
->   across retries. Allocate signer state only for signed policies.
-> - Put PolicyOR or PolicyAuthorize first and run the common commands after
->   a branch succeeds. Drop nested PolicyOR and reject PolicyPassword in
->   embedded policies. External sessions still work with policyhandle=.
-> - Reuse the TPM command buffer and copy only modified TPM space data.
->   Size trusted key payloads to avoid charging every key for a 2 KiB blob.
-> - Add a trusted-keys selftest covering policy replay, dm-crypt and EVM
->   recovery, module reload and TPM driver rebinding.
-> 
-> v2:
-> - Use the object's name algorithm for policy verification and replay
->   (SHA-1, SHA-256, SHA-384 or SHA-512). Handle partial KDFa blocks.
-> - Split the HMAC changes out of the policy session patch. Keep salting
->   and parameter encryption conditional on CONFIG_TCG_TPM2_HMAC.
-> - Follow the policy digest order for PolicyPCR and PolicyCounterTimer.
-> - Support nested PolicyOR branches with PolicyRestart. Raise the limits
->   to 24 commands and 2048 bytes to fit eight SHA-512 PCR branches.
-> - Decode and verify the blob before acquiring the TPM. Check the primary
->   name, response session attributes and unseal parameter size.
-> - Split up the preparatory changes and expand the TPMKey documentation.
-> 
-> VERSIONS
-> ========
-> 
-> [v1] https://lore.kernel.org/r/20261207163555.1045690-1-jarkko@kernel.org
-> [v2] https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org
-> [v3] https://lore.kernel.org/r/20261216210111.2704474-1-jarkko@kernel.org
-> 
-> Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-hardening@vger.kernel.org
-> Cc: linux-integrity@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-kselftest@vger.kernel.org
-> Cc: linux-security-module@vger.kernel.org
-> Cc: Ahmad Fatoum <a.fatoum@pengutronix.de>
-> Cc: Ard Biesheuvel <ardb@kernel.org>
-> Cc: David Gstir <david@sigma-star.at>
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-> Cc: Eric Biggers <ebiggers@kernel.org>
-> Cc: Eric Snowberg <eric.snowberg@oracle.com>
-> Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
-> Cc: Hannes Reinecke <hare@kernel.org>
-> Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Jonathan Corbet <corbet@lwn.net>
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: Mimi Zohar <zohar@linux.ibm.com>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
-> Cc: Peter Huewe <peterhuewe@gmx.de>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: Roberto Sassu <roberto.sassu@huawei.com>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: sigma star Kernel Team <upstream+dcp@sigma-star.at>
-> Cc: Sumit Garg <sumit.garg@kernel.org>
-> 
-> James Bottomley (3):
->   tcg: Add hash and HMAC helpers for TCG algorithm identifiers
->   tpm2-sessions: Handle partial output blocks in tpm2_kdfa()
->   tpm2-sessions: Use the session hash for command and response HMACs
-> 
-> Jarkko Sakkinen (34):
->   KEYS: trusted: Validate public_len before reading key attributes
->   tpm: Validate the primary before returning its handle
->   KEYS: trusted: Always use TPM2_ST_SESSIONS for TPM2_Unseal
->   tpm: Look up command attributes once per TPM space command
->   tpm: Copy only modified data in tpm2_save_space()
->   KEYS: trusted: Inline tpm2_buf_append_auth()
->   tpm2-sessions: Resolve handle names before building commands
->   tpm: Reuse a per-chip command buffer
->   tpm2-sessions: Drop TPM2_NAME_SIZE
->   tpm2-sessions: Decouple session HMACs from bus encryption
->   tpm: Handle session HMACs in tpm_transmit_cmd()
->   tpm-buf: Make tpm_buf_read*() fallible
->   KEYS: trusted: Allow TPM2 blobauth up to the largest name digest
->   KEYS: trusted: Accept short TPMKey unseal payloads
->   tpm2-sessions: Reject mismatched response session attributes
->   KEYS: trusted: Validate the TPM2_Unseal response parameter area
->   tcg: Move algorithm identifiers to linux/tcg.h
->   MAINTAINERS: Add an entry for the TCG headers
->   tpm: Use a static parameter body in tpm2_create_primary()
->   tpm: Export tpm2_create_primary()
->   tpm: Allow persistent hierarchies in tpm2_create_primary()
->   tpm2-sessions: Add policy sessions using the object name algorithm
->   KEYS: trusted: Recognize optional TPMKey fields
->   KEYS: trusted: Resolve TPMKey hierarchy parents
->   KEYS: trusted: Verify embedded TPMKey policies
->   KEYS: trusted: Decode TPMKey blobs before taking TPM operations
->   KEYS: trusted: Replay embedded TPMKey policies on unseal
->   KEYS: trusted: Size payloads for larger TPMKey policies
->   KEYS: trusted: Support TPMKey PolicyOR branches
->   KEYS: trusted: Support signed TPMKey policies with PolicyAuthorize
->   docs: trusted-encrypted: Correct the TPMKey field descriptions
->   docs: trusted-encrypted: Document TPMKey fields and hierarchy parents
->   docs: trusted-encrypted: Describe embedded TPMKey policies
->   selftests: trusted-keys: Exercise TPMKey policies and key recovery
-> 
->  .../security/keys/trusted-encrypted.rst       |  180 ++-
->  MAINTAINERS                                   |   12 +
->  drivers/char/tpm/Kconfig                      |    4 +-
->  drivers/char/tpm/st33zp24/st33zp24.c          |    5 +-
->  drivers/char/tpm/tpm-buf.c                    |  153 +-
->  drivers/char/tpm/tpm-chip.c                   |    6 +-
->  drivers/char/tpm/tpm-interface.c              |   42 +-
->  drivers/char/tpm/tpm-sysfs.c                  |   71 +-
->  drivers/char/tpm/tpm.h                        |   50 +-
->  drivers/char/tpm/tpm1-cmd.c                   |   90 +-
->  drivers/char/tpm/tpm2-cmd.c                   |  683 ++++++---
->  drivers/char/tpm/tpm2-sessions.c              | 1274 ++++++-----------
->  drivers/char/tpm/tpm2-space.c                 |  107 +-
->  drivers/char/tpm/tpm_tis_core.c               |   10 +-
->  drivers/char/tpm/tpm_vtpm_proxy.c             |   17 +-
->  include/keys/trusted-type.h                   |    7 +-
->  include/keys/trusted_tpm.h                    |    6 +-
->  include/linux/tcg.h                           |   24 +
->  include/linux/tcg_hash.h                      |  157 ++
->  include/linux/tpm.h                           |   84 +-
->  include/linux/tpm_buf.h                       |   25 +-
->  include/linux/tpm_command.h                   |   38 +-
->  lib/crypto/Kconfig                            |    9 +
->  security/integrity/ima/ima_crypto.c           |    4 +-
->  security/keys/trusted-keys/Makefile           |    3 +-
->  security/keys/trusted-keys/tpm2key.asn1       |   24 +
->  security/keys/trusted-keys/trusted_caam.c     |    2 +-
->  security/keys/trusted-keys/trusted_core.c     |  236 ++-
->  security/keys/trusted-keys/trusted_dcp.c      |    2 +-
->  security/keys/trusted-keys/trusted_tee.c      |    8 +-
->  security/keys/trusted-keys/trusted_tpm1.c     |  112 +-
->  security/keys/trusted-keys/trusted_tpm2.c     |  648 ++++-----
->  .../keys/trusted-keys/trusted_tpm2_policy.c   |  571 ++++++++
->  .../keys/trusted-keys/trusted_tpm2_policy.h   |   80 ++
->  tools/testing/selftests/Makefile              |    1 +
->  .../testing/selftests/trusted-keys/.gitignore |    2 +
->  tools/testing/selftests/trusted-keys/Makefile |   17 +
->  tools/testing/selftests/trusted-keys/config   |   11 +
->  .../testing/selftests/trusted-keys/dm-crypt.c |  292 ++++
->  .../testing/selftests/trusted-keys/dm-crypt.h |   11 +
->  tools/testing/selftests/trusted-keys/evm.c    |   59 +
->  tools/testing/selftests/trusted-keys/evm.h    |   11 +
->  tools/testing/selftests/trusted-keys/keys.c   |   40 +
->  tools/testing/selftests/trusted-keys/keys.h   |   47 +
->  .../selftests/trusted-keys/lifecycle.c        |  259 ++++
->  .../selftests/trusted-keys/lifecycle.h        |   11 +
->  tools/testing/selftests/trusted-keys/policy.c |  314 ++++
->  tools/testing/selftests/trusted-keys/policy.h |   34 +
->  .../testing/selftests/trusted-keys/validate.c |  320 +++++
->  49 files changed, 4076 insertions(+), 2097 deletions(-)
->  create mode 100644 include/linux/tcg.h
->  create mode 100644 include/linux/tcg_hash.h
->  create mode 100644 security/keys/trusted-keys/trusted_tpm2_policy.c
->  create mode 100644 security/keys/trusted-keys/trusted_tpm2_policy.h
->  create mode 100644 tools/testing/selftests/trusted-keys/.gitignore
->  create mode 100644 tools/testing/selftests/trusted-keys/Makefile
->  create mode 100644 tools/testing/selftests/trusted-keys/config
->  create mode 100644 tools/testing/selftests/trusted-keys/dm-crypt.c
->  create mode 100644 tools/testing/selftests/trusted-keys/dm-crypt.h
->  create mode 100644 tools/testing/selftests/trusted-keys/evm.c
->  create mode 100644 tools/testing/selftests/trusted-keys/evm.h
->  create mode 100644 tools/testing/selftests/trusted-keys/keys.c
->  create mode 100644 tools/testing/selftests/trusted-keys/keys.h
->  create mode 100644 tools/testing/selftests/trusted-keys/lifecycle.c
->  create mode 100644 tools/testing/selftests/trusted-keys/lifecycle.h
->  create mode 100644 tools/testing/selftests/trusted-keys/policy.c
->  create mode 100644 tools/testing/selftests/trusted-keys/policy.h
->  create mode 100644 tools/testing/selftests/trusted-keys/validate.c
-> 
-> 
-> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
-> -- 
-> 2.47.3
-> 
+On Tue, Dec 15, 2026 at 4:42=E2=80=AFPM Kanchana P. Sridhar
+<kanchanapsridhar2026@gmail.com> wrote:
+[...]
+>
+>  The batching framework established in this series allows us to make lock=
+ing and
+>  bulk-processing improvements in each stage of zswap_store(). One of the =
+ideas
+>  that has shown very promising results is to replace zsmalloc with SLUB
+>  compressed caches and an RFC will be submitted separately for this idea,=
+ that
+>  directly optimizes zswap_update_entries(), where compressed buffers can =
+be
+>  binned based on size and bulk allocated from SLUB.
+>
 
-This is a good milestone version for further discussion, as it is
-unambiguous as per policy parsing and references are correct and point
-to the correct version of the user space (tpm2sh v1.4.6).
+I think a major drawback of using SLUB might be the loss of the
+compaction capability provided by zs_compact(), which allows us to
+relocate compressed objects to reduce fragmentation.
 
-Sashiko issue are so minor that they are no worth of additional remarks.
+So there are two dimensions to consider here: performance and memory
+efficiency. It would be interesting to see how SLUB compares with
+zsmalloc in terms of fragmentation under long-running workloads with
+frequent swap-ins and swap-outs.
 
-The patch set might seem first a bit heavy but the first 20 patches
-are mainly just improvements to the TPM driver and other infrastructural
-improvements to guarantee a steady and stable data flow.
-
-Secondly, a lot of weight comes from the extensive validation suite
-that tests against the previous review remarks:
-
-	$ git diff --stat next/master..tpm2-policy tools|tail -1
-	 15 files changed, 1429 insertions(+)
-
-So this patch set will grow over time but the growth is centered on
-validation. Other than that, it's pretty much feature complete.
-
-Br, Jarkko
+Thanks,
+Barry
