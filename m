@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515328;
-	b=NfyRkl6bMlAlMptsOnvWcAX9Wo9EeF9X6fDvJo7GAT39HqPwWnDhDi1kK0dU4EBPjNk/
-	 xPynHKrr/V2Y9c8LsGqILZFcS8/FtrqVvsiZqjmm6Lg0IqGiTVk98Y1f0CQnWitegbfar
-	 eFX/FHriD4Jpq1/Qzcdarubxp+Wn8HNrwl9rVxtiIHh5NJly5yfDp10ONRu6LEDb5d8Jl
-	 IcJfBv29n9GGDUOpgFz1BT/uuql0TAswsE+KaCFzhO2XetsbrVeNSJIMS6pFHQc0XrerE
-	 A4AAuv5WSkUB9RG9TvnLIMKNZ58QocdnSdHOBmTzWDgrzJS2tzesn8tb05KXmo6bWbA==
+	t=1797516619;
+	b=PaEAJ1G/E6SNKd5HEJfz7f68BPalEo7LZi8ScIyjJbQlcmKwYaT/Q0cW7IZIp6v+76Vp
+	 iQpGxV9JFqWaWj5LsFEdXdWmUYL2r8VH+SNVOqNyWhDiEf+uvmsoGzgVKPRc7waabMHgD
+	 88jRA/1BiAcdetekq8YQqDgm1Nomhhski5wedoVLNvZ5qN8UX5Ie3+Co/c+Y4UyaJRyL2
+	 qjJ5tG+KQDLnhuTh1AUoe3NJ/cVRiTE4IFxqmX9W60MrEUJs5gwqOqQqAmbfx7L5IwOgk
+	 0b3pFIWlonYfRU3gH8TNExQ/QabDUIajRu4SfVukU5QuGiDfuvbFOvpeiG32ChyQxBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515328;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CafbCt2dvwFUlRAshrVr/NDWF0Ki3rTjwXl6FWBVpPs=;
-	b=IIo6We5KT6DcqrpulKxbN28uh+u3www7snj+46dRlGHDAN4gaVqjcEA/ji4SRluITnWz
-	 rdsJDb6DEwyMWIrZ+QFiLQi2YDH9J7bFFYrY4K5EQINl3LsX5TFs1ypBJLdkzqpU/1mT/
-	 6adKIGAmWKds1OTw/dxhRdcHFVO12oOcQ42C8cD3UzgU+JL7+CUqJoOnA9631LbN94hdb
-	 g5ME5LUzOUyWDG8xnLvubuQvy9bGEVgvoLLRUImrvPoV4nc2U5LbkY8CdwHZBK/KMjqOa
-	 aBhNnGB/3g1/tD4iRYBHyOl4uuyd7uBqa6WUhw5JCftHCJcPwbDBZr402FrHRRIfx9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516619;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
+	b=1Wm/hb7xYoKEcrj+uA4j72hHCY/rgCEZVsadhOsdmZMYp+mhx5d2fCZ4svQRiSq4Jx3S
+	 31IHJehjZqSpSUGyntm0mUzvFx/djpjFmeYvb8FOnS3s6S5SnKkyYbHGnxjq3v7htEG+T
+	 n2pazK2zaLOGk3V4++Fjnja3fs2ch2DfQOLm+BR27CIm7BTt8/wErlRK6RZotxK0dTqpk
+	 7ssYSOYPE9+3Ih5ZV9OImnS0Ml4LdSWD7xONMs3QbhNGTvrVc2evk5Cqi62UvSH7oZmka
+	 6qeLFe1fFmdtn5p5wrENCWKb0Ah0mHihrsJeBInLv1xN/MNrK/kDVI9vo7NQCe+kOyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFT7j1eQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="1Oe5V/Yd";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=decv7jgO;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF93606A31D
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 13:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C11606A323
+	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 14:10:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20C11606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFT7j1eQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1371F00936;
-	Thu, 17 Dec 2026 13:48:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515327;
-	bh=CafbCt2dvwFUlRAshrVr/NDWF0Ki3rTjwXl6FWBVpPs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VFT7j1eQRZ1t9vFFMbRbmrKIL65ELsFJ9g//n+l6DN+zvAQU7DbpHFdjvSR+DFqPg
-	 +Vt5UuW40gfeJysIkevQFv70Yqgo6HXSq9rSy6mH5s31IcAZavMWqVsb6MHuulrRPR
-	 5E3Jf9SkcRYEwzXeTxtFWouxCEPepyD4fJRDQehjZGtUNlalX7BOk1N5V961cIAmVv
-	 rcMHp5dEJYwRbOu+lvLxTa/3fVZxETeooxb9iht5IVd1Agluce9sLP+POE6bdzb16W
-	 i5PF/xrdAFEwbDdEuzvA865on9Bp1227lx+7gagCTUd+UouCQs8e9DlnUz9zLI2uCn
-	 XeLI2cTB8QK7g==
-Message-ID: <sashiko-outbox-275409@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/2] crypto: af_alg - wake peer before sleeping in
- sendmsg and recvmsg
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Guicai Ma" <maguicai@kylinos.cn>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S . Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org
-In-Reply-To: <20261217133040.2983234-3-maguicai@kylinos.cn>
-References: <20261217133040.2983234-1-maguicai@kylinos.cn>
- <20261217133040.2983234-3-maguicai@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1Oe5V/Yd;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=decv7jgO
+Date: Thu, 17 Dec 2026 15:10:14 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797516616;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
+	b=1Oe5V/YdHTwx7nKN+GId+3SpWdIyoW+oJHM6Dj3qaESbM6Ap1x2uUW6gU92dYl38qi4lq6
+	1sRlWn3/uh1sAc9al9HiEtoaFuq2BM+dOBWtz+QaiWgEbNu4v7QU87w2fU/jy4sNQRSBOZ
+	PDJshjZfiiuYKFy0b6RT5k8A0Dw8vijuyoKLI3Mhy/GGdUYJCXKzweaWiaZ16ksZFEnBJf
+	JItHtuBffgcwE/e2x3HI6nBbPpq5CfgSQkW7ValoB6O8ZV6tGOvyhsDJHfHlFDgtFAxdky
+	xgwzauhFPhgkeRtgkLzFowRpqJ5rDrGY2H+2KKS4VNjXU74YuA+a2TvNJ16RRQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797516616;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FO7K/St2xfPden3HYulJspCETaqnWX2AniRZeTbyV34=;
+	b=decv7jgOtj/PlyjFTZ74VBj2Z5l/fhZcK/HkvomvVQvYxxfryJuLBjcmNQG89KKG023g7n
+	HlTztklftP7PI8Bg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Lukas Beckmann <lbckmnn@mailbox.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
+Message-ID: <20261217141014.yUYAtdbC@linutronix.de>
+References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
+ <20261213184619.GA2106@sol>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,57 +76,35 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 13:48:46 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261213184619.GA2106@sol>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: af_alg: Fixes tag cites consolidation commit
-  2d97591ef43d
---
+On 2026-12-13 10:46:19 [-0800], Eric Biggers wrote:
+> Thanks.  It's annoying that x86 kernel-mode FPU is non-preemptible
+> (compared to arm64 where it's preemptible), even on PREEMPT_RT.  And of
+> course the vast majority of users of hashing in the kernel don't pass
+> lengths that run into this.  But sure, I guess we do need to limit
+> these, due to the use cases you mentioned.  It's been done for some of
+> the algorithms already, but others including SHA-* have never had it.
 
-commit 0c20d0185c02e59087c3b705c5041d193bb71d52
-Author: Guicai Ma <maguicai@kylinos.cn>
+This could be made preemptible but it has not been because there was no
+need so far. What we have is "just" to delay the restore until the
+return to userland.
 
-> crypto: af_alg - wake peer before sleeping in sendmsg and recvmsg
->
-> af_alg_sendmsg() only calls af_alg_data_wakeup() on exit, and
-> skcipher_recvmsg() and aead_recvmsg() only call af_alg_wmem_wakeup()
-> after exiting their receive loops.  When either side blocks mid-loop,
-> the peer is not woken:
->
-> 1. If a reader is already sleeping in af_alg_wait_for_data() and a
->    blocking sendmsg() larger than sk_sndbuf fills the send buffer and
->    sleeps in af_alg_wait_for_wmem(), the reader is never woken.
-> 2. If sendmsg() is sleeping in af_alg_wait_for_wmem() and a blocking
->    recvmsg() drains ctx->tsgl_list while msg_data_left(msg) is still
->    non-zero, the receive loop enters af_alg_wait_for_data() without
->    reaching af_alg_wmem_wakeup(), leaving the sender asleep.
->
-> Wake the peer in both wait functions, after the MSG_DONTWAIT check:
-> af_alg_wait_for_wmem() calls af_alg_data_wakeup(), and
-> af_alg_wait_for_data() calls af_alg_wmem_wakeup().
-> af_alg_wait_for_wmem() takes min for the data wakeup, and
-> af_alg_data_wakeup() moves above it to avoid a forward declaration.
-> Both wakeups run with the socket lock held, before the task is added to
-> the wait queue, so a task cannot wake itself.
->
-> Fixes: 2d97591ef43d ("crypto: af_alg - consolidation of duplicate code")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+> Do you think 4 KiB is the right number (3.1 =CE=BCs at 1235 MB/s SHA-256,=
+ or
+> 11.0 =CE=BCs at 370 MB/s SHA-256)?  Some of the existing code uses 4 KiB,=
+ but
+> I think it was fairly arbitrary, and it doesn't really account for how
+> fast these algorithms actually are when acceleration is available.
 
-[Severity: Low]
-Should the Fixes tag point to the original commit rather than the
-consolidation in 2d97591ef43d ("crypto: af_alg - consolidation of
-duplicate code")?
+4KiB is usually chosen because the crypto code does also scatter/ gather
+page walk which bounded by page size. During the page walk we need to be
+able to sleep (on PREEMPT_RT) so we ended up dropping the FPU between
+each page.
 
-That commit only moved the existing wait and sendmsg paths into
-crypto/af_alg.c; both missing mid-loop wakeups were already present in
-skcipher_wait_for_wmem() and skcipher_wait_for_data() when they were
-introduced:
+> - Eric
 
-  Fixes: 8ff590903d5f ("crypto: algif_skcipher - User-space interface for s=
-kcipher operations")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217133040.2983=
-234-1-maguicai@kylinos.cn?part=3D2
+Sebastian
