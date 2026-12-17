@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516654;
-	b=5AaCeVwu6sq6muaLubEZtKNakLS6UYV71KaW8W6jKo62+2fE1YvXuzVOIsil0jnLs6lS
-	 jr/R1pcmtlO+7iKKMSCMk1KczSqpMe+oTatrqO0DpOfLvF2Knv/VluBLy5CmWxb2VqJ65
-	 VjLlSpneBRCzYlqydMVSNI6LRWdCENCVmP13hTORXuj+ASlZyMSsAR/wF/dFT0DgGg5Fa
-	 FAIUbMyb2HUcRW4MaBKhrGQcZ1VABz7QXgnb/1uf8Zhk0Wo4Hx1JfpBy4sCoIZd20MbXZ
-	 TMCCm0h7QkvzImz2ddkwBXkBbrIxx64Oi7AyV5UHGZ5Hum4L6GB+G4Ifjj3cnFJAX9g==
+	t=1797518693;
+	b=cndtNtBf7aFSvV1spZM6Htt3FVxk3FIHXOdXfv0ebRScmVb+2rqSpm+W8VpYzdcRvCBs
+	 ieX4V4efGZfm9YqJ9UbNjh7XTsLWboJHOR+yPCYas9Q9oxHqe0ytex1mHWJgENAdNJuW2
+	 SgfD78NOBeIO+NsqQU//qOZn3afdmmifZSKSSTRKEtr9LdEaJsIKkwUABtGL2K9Z6d4C3
+	 Hh90YHpX+dldZoJPgox1xdpvLLlk7sfk0BhQHfNA21DUESqh6fIvJsM/nFDX2piIJ+YQ2
+	 6Zvc7K+qRVlYyWmx+QkgFIUYG5n0IHTxeMzeKqUQF8fSpPiv5cCo7++fDJZyqMS1V0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516654;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=UenvK6BOQ0bNAv2BHbtBtDsZg6tp7B1f0EKBk5muBa4=;
-	b=UONIiDIqFmE+Tj+R4ByUJpzX8hKr87yJCIEaNAnrRhsgzgXS/V6maQXkMTErjbdnKl07
-	 dnAK0u00zfCFHaFpcwlGPzxIPtJ+6ulnsVmkm4vce8PMiy9DXI/yGx6Na0XbHnz5dyGnI
-	 w2dRylRH9uymFqhezCBNE/VuesWzMtc4h4XSWPgqNGrKm6wmwOrd4ADY92tJsQLqfcbTR
-	 Pb4KEDTPoi7OV68lyaQ0KrS/KqUT+10aFCVvms9BRjBxotB4pPfHYWlzQYuXVBee0gpQR
-	 ni7aRY6LsY5wmVVorAPnFmg68SAk331kzpNJKN5fihLp/JzHU9qrjuqwemMrmkLSbsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518693;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=v2RKmj668DH6rFQkW1NWxs+1W1BkRiF8gtPFOPBUVU8=;
+	b=uFX+mr3OP3bTOpriTznlrpscE+hwkEjfQzY4tWCUeT687YtdoJ2ixSog1aZJct5Jlwjl
+	 JnVqhf/zJ6gmoFpEv6QLwi6tZ9HvPPbNrot2bW9+ZC1zvoAGgeHN9I90FxZKcEixZ2vvt
+	 wlU/4wKfoOgPlDeXbbPEBkWuFI1UCAFN17uYKtzPF7x2aZ+eiquwwEfppXRgEIxsGxDu5
+	 1ncH/Kyz4m24jWxh3rPElxjIcKO/S1lVQFquEcxsZumvakK8v/h+6DPIWea7UdtWdgWHU
+	 2TCzLl6M7iOPunka99C3mvu1ZoctX8pG76oZYW/4lesqBIDfRR+ylTTe7TpbCqHAe7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z;
-	arc=none smtp.remote-ip=91.218.175.219
-Received: from mta0.migadu.com (out-219.mta0.migadu.com [91.218.175.219])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ge2MsgF8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E51606A323
-	for <linux-crypto@vger.kernel.org>; Thu, 17 Dec 2026 14:10:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E51606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2784606A323;
+	Thu, 17 Dec 2026 14:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=P1PmCi1z
-X-Envelope-To: linux-crypto@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xqABpg4C2BcZABxz7KWCOu9YXFJOwoR1ZJJ6dVOKpO0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797516650; v=1; x=1798121450;
- b=P1PmCi1zbo9ioUoIKEUzjqHqbfANs/PmO3wpTVHp5388PPm5ys911X+2WN39Um0K5U5ugJpl
- /adXtqX9YA98I8HaZY4/QPIPRgNphspqSBma94hj2wyyVImk9LO3/CkNWfeAL0xCBTM0CCK1jqX
- cilW+R3S14Xs/pmw1HUHRU8A=
-X-Envelope-To: linux-crypto@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 2163cee4e1bdcc2d;
-	Thu, 17 Dec 2026 14:10:50 +0000
-X-Mizu-Trace-ID: 2163cee4e1bdcc2d
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ge2MsgF8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90FF1F00936;
+	Thu, 17 Dec 2026 14:44:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797518693;
+	bh=v2RKmj668DH6rFQkW1NWxs+1W1BkRiF8gtPFOPBUVU8=;
+	h=Date:From:To:Cc:Subject;
+	b=ge2MsgF81ULasVsUCGPboLmEUAbVBAULIZzrWux1o3Xi4sBYA3sqr0/Qd0+NA+E8T
+	 pnhSpT/B2ioCR4amPoLppZTYGUel1bcJx+DBPZ1uuVX0TxrFgX6c12S7vAxEnRrFAo
+	 X/zuKs8FSs8RaNuXhCYPb7Xz8W0Y53tjx2d43WRcIs/5vCh4ktZfJnXezGyuEotAZk
+	 0rROc2kfKK6oCev6kY1CFHemf2d+DlZzID3avVkWuBBXg3wmJAZZyeKcKCaeRFgO+7
+	 jG0qUQGGXyk7JXb1Tb+z9kd+pa+pURDrD6kLX23RdjuzEhwokNQv0Hp7DE2fMKrEyI
+	 6WPgoG953LxbA==
+Date: Thu, 17 Dec 2026 14:44:49 +0000
+From: Mark Brown <broonie@kernel.org>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: davem@davemloft.net,
-	terrelln@fb.com,
-	dsterba@suse.com,
-	hannes@cmpxchg.org,
-	yosry@kernel.org,
-	nphamcs@gmail.com,
-	chengming.zhou@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>
-Subject: [PATCH] crypto: zstd - Reuse the compression context for one-shot requests
-Date: Thu, 17 Dec 2026 06:10:46 -0800
-Message-ID: <20261217141046.3875611-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	Linux Crypto List <linux-crypto@vger.kernel.org>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the crypto tree with the origin tree
+Message-ID: <ayP1YW6A65qnhFjm@sirena.org.uk>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -72,88 +58,97 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="e/aa1sKv0FdYNx5m"
+Content-Disposition: inline
 
-zswap compresses one page per request, and every one-shot request sets
-up a new static CCtx in the per-CPU workspace. That is not free: a new
-context has no valid match finder tables, so the first compression has
-to zero them, 48 KiB for a 4 KiB page at the default level.
 
-The next request does not need that. zstd_compress_cctx() resets the
-session and the parameters, and every new frame invalidates the
-previous frame's table entries and entropy state, so a reused context
-produces the same output as a fresh one. zram reuses its CCtx the same
-way, and this driver did too before
-commit f5ad93ffb541 ("crypto: zstd - convert to acomp").
+--e/aa1sKv0FdYNx5m
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-So let's keep the CCtx after a successful one-shot request.
-Decompression builds its DCtx in the same workspace and drops it;
-streaming compression and failed requests drop it as well, to keep
-things simple. The cached pointer is only accessed under the per-CPU
-stream lock.
+Hi all,
 
-On a Xeon Platinum 8321HC, which lacks fast short REP STOSB and
-therefore zeroes with a store loop, paging out a 128 MiB memfd of text
-that compresses about 2.5:1 to zswap with MADV_PAGEOUT took 7% less
-CPU time: 2571 ms vs 2763 ms.
+Today's linux-next merge of the crypto tree got a conflict in:
 
-Where REP STOSB is fast, the tables are cheap to zero. In a KVM guest
-on an EPYC 9D85, compression gets only about 1.5% faster.
+  drivers/crypto/qce/core.c
 
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- crypto/zstd.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+between commit:
 
-diff --git a/crypto/zstd.c b/crypto/zstd.c
-index 76bdaca3273305..58d208208761b4 100644
---- a/crypto/zstd.c
-+++ b/crypto/zstd.c
-@@ -48,6 +48,7 @@ static void *zstd_alloc_stream(void)
- 	if (!ctx)
- 		return ERR_PTR(-ENOMEM);
- 
-+	ctx->cctx = NULL;
- 	ctx->params = params;
- 	ctx->wksp_size = wksp_size;
- 
-@@ -80,9 +81,12 @@ static int zstd_compress_one(struct acomp_req *req, struct zstd_ctx *ctx,
- {
- 	size_t out_len;
- 
--	ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
--	if (!ctx->cctx)
--		return -EINVAL;
-+	/* zstd_compress_cctx() resets the session and parameters per frame. */
-+	if (!ctx->cctx) {
-+		ctx->cctx = zstd_init_cctx(ctx->wksp, ctx->wksp_size);
-+		if (!ctx->cctx)
-+			return -EINVAL;
-+	}
- 
- 	out_len = zstd_compress_cctx(ctx->cctx, dst, req->dlen, src, req->slen,
- 				     &ctx->params);
-@@ -185,6 +189,10 @@ static int zstd_compress(struct acomp_req *req)
- 		total_out += (outbuf.pos - pos);
- 
- out:
-+	/* Reuse only a successful one-shot context under the stream lock. */
-+	if (ret || stream_initialized)
-+		ctx->cctx = NULL;
-+
- 	if (ret)
- 		req->dlen = 0;
- 	else
-@@ -229,6 +237,9 @@ static int zstd_decompress(struct acomp_req *req)
- 	s = crypto_acomp_lock_stream_bh(&zstd_streams);
- 	ctx = s->ctx;
- 
-+	/* Both decompression paths overwrite the compression workspace. */
-+	ctx->cctx = NULL;
-+
- 	ret = acomp_walk_virt(&walk, req, true);
- 	if (ret)
- 		goto out;
--- 
-2.53.1-Meta
+  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
+oc_obj() family")
 
+=66rom the origin tree and commit:
+
+  1cfae84514ceb ("crypto: qce - split the crypto driver into core and crypt=
+o parts")
+
+=66rom the crypto tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc drivers/crypto/qce/core.c
+index a009c791417b7,82ddb940f774f..0000000000000
+--- a/drivers/crypto/qce/core.c
++++ b/drivers/crypto/qce/core.c
+@@@ -190,13 -203,34 +203,34 @@@ static int qce_check_version(struct qce
+  	return 0;
+  }
+ =20
+- static int qce_crypto_probe(struct platform_device *pdev)
++ static void qce_put_parent_module(void *data)
+  {
+- 	struct device *dev =3D &pdev->dev;
++ 	module_put(data);
++ }
++=20
++ static int qce_crypto_probe(struct auxiliary_device *auxdev,
++ 			    const struct auxiliary_device_id *id)
++ {
++ 	struct device *dev =3D &auxdev->dev;
++ 	struct module *parent;
+  	struct qce_device *qce;
++ 	struct resource res;
+  	int ret;
+ =20
++ 	/*
++ 	 * Registered algorithms only pin this module. Pin the parent driver's
++ 	 * module too, so that it can't be unloaded - taking this device and
++ 	 * the algorithms with it - while transforms are still in use.
++ 	 */
++ 	parent =3D dev->parent->driver->owner;
++ 	if (!try_module_get(parent))
++ 		return -ENODEV;
++=20
++ 	ret =3D devm_add_action_or_reset(dev, qce_put_parent_module, parent);
++ 	if (ret)
++ 		return ret;
++=20
+ -	qce =3D devm_kzalloc(dev, sizeof(*qce), GFP_KERNEL);
+ +	qce =3D devm_kzalloc_obj(dev, *qce);
+  	if (!qce)
+  		return -ENOMEM;
+ =20
+
+--e/aa1sKv0FdYNx5m
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsj9WAACgkQJNaLcl1U
+h9Aj9Qf/frd6lIZjZBo27axD58Er+ZL2Gbat+a3nDh4KXe4bfcJ18GSMpkQrtGJB
+jPQ5R/8TkyU1i4f5FBRIlLhVZMREUV+2OoT1RPJ6hEL19bhbJCpys+0FxPQF/e9w
+TFGTHsFvyqtQuYIuxNY1eounX7P7LPOdFiaeElTIi2rm+JGFA8u3GphmdXAVl6IM
+d8l4VWJxv9JN7oJwYg2sP3t4xdX0Sxwy7M6s7DEeKVv/H7aBzZ8K7UhhU8sVoHoD
+hyVPqUCukw+dqbV/vdQ7UK67Re1F1Sl5AQUjIDH9DNAqQQBfZ/sN/4AyEnZjAjC6
+iKGPouyvyU8kFvmd7yNS0jX3TO0qUw==
+=XoVM
+-----END PGP SIGNATURE-----
+
+--e/aa1sKv0FdYNx5m--
