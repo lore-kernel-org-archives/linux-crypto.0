@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599166;
-	b=VELVvNKpOnwnwzgCdqFxDKgKAJDUBUCP1l4LOaWUhPF4f/nj2cWk0ujBidrohBHx0RR4
-	 fKKrTvHje2StySFmeK5jxLqLc08EYnugYfGGNVrbTJjvElHn4xSr8rwUDWbw+alyyB2Vt
-	 KMYQn85pV2CyJBBx+DNXruJgU0MiUwtjKYuhRHZCYusb01VUrr14SuxaFUWw5UYAm92hk
-	 CRCNjsl4n5X9LZYdeHFr0d2id3ufo8k771z/RPmUy1FYKbkh9RDFMKPwVVqoSyfdgZXVs
-	 X8n7tnWmMdrbAIPRKEfBFKDuupHqf3JF6KRJrB2So6SCwtq8vQFUI3WJSpmf89l8MKQ==
+	t=1797599194;
+	b=sKVixWyO7C5HM2LoSkvsNmNvyie6EKM0v2tsUsJWLb9aDs7USPh3CLryrnZV5FoVpIL1
+	 GX3swVodaGuf3q9Rt5ADVGIE/xyDEzzivS7tL33qmOv6AnI8IYZHy3qwYo5QPyeebOprF
+	 CZCPjJ2MWI/ihCPiaD0JfdeawApwGx7yse0oLOK4Y0jSlxciVD/6W/W9si4xDhg4382s0
+	 8FJYXXE4eemsMay5okh17/VVzE/P8y6sluJUqn6iAwZTvMWE/ijHrZ8cnSrvVBIEvW18b
+	 rppnlq9VEDIu4vogsULs5qclANO2jHydNeM/Y9Vtufoe3kkkbDNBUR27Zyae7+jXlWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599194;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TMBBw6EDWLIkCkAdNIBV2bLkiVAySOCD7KEf56PfwXc=;
-	b=uw03aqRpiFp/4BnMaSiwYl4H/VYc/lVxJpuDr8CDXilGRHBU51mibmXnsWdmfB5ZWw/L
-	 fgxRYfbTbdE7gvPhf38CSM3NCmhbXw/UHGTDRqvICiB6a5KsKYuJ2xS1PReer7lv/mH3P
-	 T8TLZjJURsJPu7+YA53+HwCyApPU1nNfmA5gVOpg/UVYUOI3X5Ntrkrdc4mu5CJCaZExV
-	 JxL/mhe/xamRGRTKTyqR2plg+bINdP4nFsiLhOnZwcCCoFpPZIm+x2et2sJvQapZr96cC
-	 Enwezaqs4Sf1Ofi2ySnX0MfRLDxKyH5I1ezJBzqsneEkNiJfaq+sUso5aY0x32q0Tew==
+	bh=ROJOtrqae2L+H0tWdKilCyjWbHYMxGDSl70JDw6S4I4=;
+	b=hg9kSZvzlL9SFMkCKNPKi49a00zb7xgsrALBOsM0w2kdivbv52uOiqd7w6xr+YVHkwou
+	 H47roqKuzcYsErJlZO4OFUxzVdWSLVcHWTxqSUWcuf/6NRvjIhnu9Y4lEQoxmADWxE8Vo
+	 c7R+fFz/ecSabRgOxHHF4EsW05nUFmgAXCePStgXrejjgtU2h4AtHBOe8pDtLG6HYhGkt
+	 ZHtLeZXKKV+yy/EGCYxHgYucrt4vQkfXSqHzGdXF+hJQ0nU+RKrSDVRSBg3m3IKqHDF+g
+	 CkdArcV27SkCU+IIIPTVfSCxCgGBNvwP2AdDmftt2kM8pqyo5EmZCIj3pgbPRoulqfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bslp5nQY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/xS1TU4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 55689606A334;
-	Fri, 18 Dec 2026 13:06:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DD2A0606A684;
+	Fri, 18 Dec 2026 13:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bslp5nQY
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1EADE1F000D9;
-	Fri, 18 Dec 2026 13:06:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/xS1TU4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F83B1F000E8;
+	Fri, 18 Dec 2026 13:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599166;
-	bh=TMBBw6EDWLIkCkAdNIBV2bLkiVAySOCD7KEf56PfwXc=;
+	s=k20260515; t=1797599194;
+	bh=ROJOtrqae2L+H0tWdKilCyjWbHYMxGDSl70JDw6S4I4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Bslp5nQYsKFN6cew6l5aOx/FhfpVpWO5+Jwr0gl+smvJ1zN83HqI/WMjJu779ccpz
-	 z94VGehcvcM8WDweks8JjI3S4nhXasIswRKcmJY6YLS4sQyPpRSTovc9kT7k61QHsF
-	 OKnNv5m3C75IE8xUq9aknHsva35b7QRVz/3ewCHo9VI7+nz5D5fSb4Rcl9JzRzGWur
-	 +pEq09wENAF8jEFfKgYeVLrpQP2udE+StQf3uLlbPvCwjTQfPtlhDKKLB06Mt1OSU8
-	 WWb13zDet82DMfTpbqC1Kws1YN57psiToezUlGji60tP5duJM01N3g0qpd7qiCsa0D
-	 sFfommqTy3c4A==
-Date: Fri, 18 Dec 2026 14:06:02 +0100
+	b=N/xS1TU4pWUBLU4EbYqdHwgjs353H2EGAitHLOaZoFse/qL2z3Jp/XC1jw60unlnr
+	 GgtgQhDe5VNO0eXrOvlw0BVcOKJ/j+rIRsgD614k0PKEPO5UwT6Is+n2ofKshU5+J0
+	 dFTjJNTMCeozvSRIs55ftLP2G4baRGR2Wjo+9yPjiaRedyjt6Kv7cIH2vO2GYnB+X9
+	 SbZCit30eLmZTqupBGXluK4zCdPRWsoZqsz8ZGXbXVHpqfzijBrnPp9icQB0rfy3Hl
+	 NO9zc2t4a2KpDxq5uSajbmrsDUDzyzNek0LLpVJVQsFrooTdbcndl//DxYyiE6xWWX
+	 cJx4yr/jZ3B2w==
+Date: Fri, 18 Dec 2026 14:06:31 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -62,11 +62,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
 	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v3 04/23] dt-bindings: phy: qcom,snps-eusb2-phy: Document
- the Camano eUSB2 PHY
-Message-ID: <g5rm4gkpuheg7fghawzp5qotlggp3yuuxxxfwpmcoewdh5shyu@ic3bzsrwi6pt>
+Subject: Re: [PATCH v3 06/23] dt-bindings: arm-smmu: document the support on
+ Camano
+Message-ID: <psuo2wrskpnjizpmmcwcs3ksocfpxjteh5obi4e52jzd76hylw@2gumsjbk4ubi>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-4-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,12 +78,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-4-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
 
-On Fri, Dec 18, 2026 at 12:25:01PM +0000, Aditya Choudhury wrote:
-> Document the Synopsys eUSB2 PHY on the Camano SoC. It is fully
-> compatible with the one on SM8550: it takes the same clock, supplies and
-> reset, so use the SM8550 compatible as fallback, as Milos and Eliza do.
+On Fri, Dec 18, 2026 at 12:25:03PM +0000, Aditya Choudhury wrote:
+> Add the compatible string for the APPS SMMU (MMU-500) present on the
+> Qualcomm Camano SoC.
 > 
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
