@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597908;
-	b=iysDLTgyJNCoKDwLlge20P1735pbAJQXy65BWZ09+2txjUDue3TJhxA4JQT7ald/Oi/o
-	 6LVa26a88b5lZGCMFzJgzK6ZCXwGqzRkhEos4DYKph6WPeJhSkj5WOghVAP+K+msexDs2
-	 59jvxEa6TLAR9VcVL5whKrnuriGPn7wxcsc2eck6IhM74A/8FixH5WljskRJFoJ07X8z8
-	 80UIitXJe5ZB82ktRlOs8ixzEgfKkAV4aNB4gekWEkoAK5cLe7SiKxc//8TzFXK3s1tU7
-	 MTGJwGbccK249mrtplggV4J8/W6+vFHQD9rZcVKvyZ8BGyxdMebko2V9Vi9aTUHihMw==
+	t=1797598070;
+	b=CR0eP89ULPF6zhZmd/AKIiB1JXsTvTTIjb9ViDfBpgtpsnGZXVwyW+S6+FZ6ilWwpfwu
+	 s94QyxB6vbIdv2x/g7PuWLrUglZWiJzekfuX6JAZOMLzKYcwTr9TLlXh5N1XnjtRBXQu9
+	 plxX3WOb6fxAZRne/kwNxtXBFGQlv30VICPEvPf9UdWb6TIxQeCR7+iqcITdOd7MzlUqP
+	 pzZuGeJpwj4i5zRr0Mk/XeBNDsfv3fbyGrSOBEqJiKI+4O6K4cb7gap9jQ8ELivM4sztG
+	 7zrDGP6HRzzmP95gSJZw2EUdTOECi5WrGk1Otugwodn5HuN3QFQR3D7IoQ1dYR3lwYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598070;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tE6qQi1qOKozt/8/5R6ifIn99NWrWHsfvytI65TiKCY=;
-	b=ik+POUlJaLOhABa7ZPPIF42k9zN4Ly2q395gTJmBNdoAm7kSFH4DpHSkmwkBWJA9+3Ib
-	 QcZw7z7BdKE4piyctDXFDfuWolRBjWkOLc0TGRdkAPcsljjjId0p4aN/IKXoZLkiMsd+q
-	 SUMBTpl7F/ocWDFk1PYpufhd39QUvr2W+6lcEbPhrgaaHfEW/fim/g5hG9KjbdCv3t6FK
-	 ed36GkXwhOaenLqQyyvuPBM6QGyp5unl2bQp0gPKK9gtFrZxmYIe53cO1eZhzA93k9MQ3
-	 ZqsmPKJW/0IgH/P5xiRkhmmZZ8KRm+3iCIlfE5FWwaUgX6av0f15CnjolGaOBCg8Qjg==
+	bh=qCftkFlYCK09D84ewOKWa/8sl0l4ECW+ZPUBR2QEW9s=;
+	b=xnG69QW/jEj9kSLSRocUjV3Q/H0HjI+8j/SnPhC02N0PyC+uuwVmh4/iXtXbO2IHP/hn
+	 La20pkEG7uGDg3sQU7Qd5v/5BKz/0km7ZcEiWefgL+Z2oiI7fXhmIV/iyvaLonwVfyroy
+	 DjKSZ4yopkNb7XRNlqGuGgPBusTdhYXKvvECFqGxQQxL+i7u8Y4sjtrvcZB+rvPoFMlcC
+	 Z+SG/Nr53CyGs4EvrrA4zH49sWLho2M6MZ0qT8crc7DBeoeQzBTpvOa5Ui/mQlOvr8a4p
+	 fhBwZ9oVJfHeypoR88o/vBTt6+X3TZjqjfMzvaMOoei4ac4ln7KRj/YUsOUrTa9Slpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAemPaEw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l28t5oaL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067F5606A33E;
-	Fri, 18 Dec 2026 12:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5028606A6A2;
+	Fri, 18 Dec 2026 12:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAemPaEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C7C1F000D9;
-	Fri, 18 Dec 2026 12:45:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l28t5oaL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0AB61F000D9;
+	Fri, 18 Dec 2026 12:47:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597907;
-	bh=tE6qQi1qOKozt/8/5R6ifIn99NWrWHsfvytI65TiKCY=;
+	s=k20260515; t=1797598070;
+	bh=qCftkFlYCK09D84ewOKWa/8sl0l4ECW+ZPUBR2QEW9s=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gAemPaEwJDA/RzFiMY0b/W1wuIy/iyhltGAwqt5Bhf9f6Uhm9SY62F7Go1UkIrcIr
-	 xOEjnnW+wuBJBOH9/iqXqmmyhfM20TjzGg4vpuC0nx3USW2rSMUjcYBcKz0Z+fjCTP
-	 ozKG5P2ezXED57DJAVMOlx7SN8lZmg1/sGW7f2mCtZyTQXxmvwuBA8ML4ZH5nGTUb5
-	 2r/J3W3zqlMQ+9tq0zI+Owh9XjzXPMSUrae+j2rjVo681cJpLmWd8HKeoz3scTKViW
-	 abv8sX8IXW1/sv/KuBIEI77NjKbFlYzx93BEXSd4A/iPcJwy/zJfwZot4n3x31LQ4P
-	 7iylFWwRpzvRg==
-Message-ID: <sashiko-outbox-277651@kernel.org>
+	b=l28t5oaLmG9CosSUrihqy5f2H1KkMibYhnFzcODOlzG8uaGAIzVKjeh5Dre1Y0sc8
+	 wDBfQZazs81kfTnjLqRJxDKbMfrMGQuZQCO2nhxFyGo6pDBxPjzMbFVIukB8PFQ0Gm
+	 NHVjlo47yxv9aNt97d2Bu5rOw5XlRgvVfoHMCZxP6PqKcFgY6Epg9vqhkOkEe8YvSg
+	 IYVftm/2UZ4kpv83cr3y/HiZmKUuOSeEq57gQbMST+fd1iAyvmUYC344NkRlMj/epW
+	 zYsLQuANo9IsJ7P3DxL+LSMhjlYjx/hX9TTEzsOCmgoLCjZcAC6K9lamJue2IyFnFH
+	 NqnT6BWrtUfQQ==
+Message-ID: <sashiko-outbox-277665@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 22/23] arm64: dts: qcom: Add initial Camano dtsi
+Subject: Re: [PATCH v3 23/23] arm64: dts: qcom: Add OnePlus Nord CE 4
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
  Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
@@ -62,9 +62,9 @@ To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kerne
  Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
  Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-22-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -76,180 +76,123 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:45:04 +0000
+Date: Fri, 18 Dec 2026 12:47:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] arm64: dts: qcom: camano: missing rpmhpd binding and driver
-  support
-- [High] arm64: dts: qcom: camano: missing tlmm binding and pinctrl
-  driver
-- [High] arm64: dts: qcom: camano: remoteproc_cdsp lacks driver match
-  and binding
-- [Medium] arm64: dts: qcom: camano: remoteproc PAS nodes violate DT
-  bindings
-- [Medium] arm64: dts: qcom: camano: tsens uplow IRQs bypass PDC wakeup
-  controller
-- [Low] arm64: dts: qcom: camano: invalid ufs_mem_hc compatible breaks
-  dtbs_check
+- [Medium] arm64: dts: qcom: PM8010 vdd-l5-supply below vreg_l5m_2p8
+  output
+- [Medium] arm64: dts: qcom: PM7550 vdd-l1-supply max below vreg_l1b max
+- [Medium] arm64: dts: qcom: PM8550VS NLDO supplies wired to vph_pwr
 --
 
-commit 9c26a6266159b4d05133fddca3479d00f7f5e0f2
+commit 4ecd9f9cead312049d63f87e5a95a0945314466f
 Author: Aditya Choudhury <mail@inferno0230.in>
 
-arm64: dts: qcom: Add initial Camano dtsi
+arm64: dts: qcom: Add OnePlus Nord CE 4
 
-This commit adds the initial devicetree description for the Qualcomm
-Camano SoC in arch/arm64/boot/dts/qcom/camano.dtsi.
+This commit adds initial devicetree support for the OnePlus Nord CE 4
+smartphone based on the Qualcomm Camano (SM7550) SoC.
 
-> diff --git a/arch/arm64/boot/dts/qcom/camano.dtsi b/arch/arm64/boot/dts/q=
-com/camano.dtsi
+> diff --git a/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts b/arch/arm6=
+4/boot/dts/qcom/camano-oneplus-benz.dts
 > new file mode 100644
-> index 0000000000000..5e5810d0b3fcf
+> index 0000000000000..5ba788967bf8a
 > --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts
 
 [ ... ]
 
-> +		ufs_mem_hc: ufshc@1d84000 {
-> +			compatible =3D "qcom,camano-ufshc", "qcom,milos-ufshc",
-> +				     "qcom,ufshc";
-
-[Severity: Low]
-Will ufs_mem_hc fail dtbs_check with this compatible list?
-
-Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml selects the
-node via qcom,milos-ufshc, but does not document qcom,camano-ufshc, does
-not allow prepending a SoC compatible before qcom,milos-ufshc, and
-requires jedec,ufs-2.0 as the final fallback.
+> +&apps_rsc {
+> +	regulators-0 {
+> +		compatible =3D "qcom,pm7550-rpmh-regulators";
 
 [ ... ]
 
-> +		remoteproc_adsp: remoteproc@3000000 {
-> +			compatible =3D "qcom,camano-adsp-pas", "qcom,sm8550-adsp-pas";
+> +		vdd-l1-supply =3D <&vreg_s3b_0p88>;
 
 [ ... ]
 
-> +		remoteproc_mpss: remoteproc@4080000 {
-> +			compatible =3D "qcom,camano-mpss-pas", "qcom,milos-mpss-pas";
-
-[ ... ]
-
-> +		remoteproc_wpss: remoteproc@8a00000 {
-> +			compatible =3D "qcom,camano-wpss-pas", "qcom,milos-wpss-pas";
-
-[Severity: Medium]
-Do these three remoteproc PAS nodes violate the DT bindings and fail
-dtbs_check?
-
-qcom,camano-adsp-pas is not listed in
-Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml (either
-in the compatible list or in the 6-interrupt rule for shutdown-ack).
-
-Similarly,
-Documentation/devicetree/bindings/remoteproc/qcom,milos-pas.yaml defines
-compatible as a single-string enum without qcom,camano-mpss-pas or
-qcom,camano-wpss-pas, so it rejects both two-element fallback lists.
-
-[ ... ]
-
-> +		pdc: interrupt-controller@b220000 {
-> +			compatible =3D "qcom,camano-pdc", "qcom,pdc";
-> +			reg =3D <0 0x0b220000 0 0x10000>, <0 0x174000f0 0 0x64>;
-> +			#interrupt-cells =3D <2>;
-> +			interrupt-parent =3D <&intc>;
-> +			interrupt-controller;
-> +			qcom,pdc-ranges =3D <0 480 94>,
-> +					  <94 609 31>,
-> +					  <125 63 1>,
-> +					  <126 716 12>,
-> +					  <138 470 5>;
-> +		};
-> +
-> +		tsens0: thermal-sensor@c271000 {
-> +			compatible =3D "qcom,camano-tsens", "qcom,tsens-v2";
-> +			reg =3D <0 0x0c271000 0 0x1000>,
-> +			      <0 0x0c222000 0 0x1000>;
-> +			interrupts =3D <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 640 IRQ_TYPE_LEVEL_HIGH 0>;
-> +			interrupt-names =3D "uplow", "critical";
-> +			#thermal-sensor-cells =3D <1>;
-> +			#qcom,sensors =3D <16>;
-> +		};
-> +
-> +		tsens1: thermal-sensor@c272000 {
-> +			compatible =3D "qcom,camano-tsens", "qcom,tsens-v2";
-> +			reg =3D <0 0x0c272000 0 0x1000>,
-> +			      <0 0x0c223000 0 0x1000>;
-> +			interrupts =3D <GIC_SPI 507 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 641 IRQ_TYPE_LEVEL_HIGH 0>;
-> +			interrupt-names =3D "uplow", "critical";
-> +			#thermal-sensor-cells =3D <1>;
-> +			#qcom,sensors =3D <11>;
+> +		vreg_l1b: ldo1 {
+> +			regulator-name =3D "vreg_l1b";
+> +			regulator-min-microvolt =3D <880000>;
+> +			regulator-max-microvolt =3D <1200000>;
+> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
 > +		};
 
 [Severity: Medium]
-Should the tsens0 and tsens1 uplow interrupts route through &pdc via
-interrupts-extended instead of going directly to &intc?
+Should vdd-l1-supply point to a higher-voltage rail, or is vreg_l1b's
+1.20V upper bound too high?
 
-GIC SPIs 506 and 507 fall inside the first qcom,pdc-ranges entry
-<0 480 94> (PDC pins 26 and 27).  pdc_setup_pin_mapping() disables every
-mapped PDC pin at probe, so bypassing &pdc means enable_irq_wake() in
-tsens_suspend_common() never arms those PDC pins, breaking thermal
-threshold wakeup from suspend and APSS power collapse.
-
-[ ... ]
-
-> +		tlmm: pinctrl@f100000 {
-> +			compatible =3D "qcom,camano-tlmm";
-> +			reg =3D <0 0x0f100000 0 0x300000>;
-
-[Severity: High]
-Is there a binding and pinctrl driver for qcom,camano-tlmm?
-
-No binding documents qcom,camano-tlmm and no driver in
-drivers/pinctrl/qcom/ matches it.  With no fallback compatible, this
-breaks dtbs_check and leaves tlmm unbound at runtime, causing consumers
-like the uart5 console and QUPv3 engines to defer probe indefinitely.
+vreg_s3b_0p88 is capped at 1.04V, and PM7550 ldo1 is a pmic5_nldo515
+linear step-down regulator that cannot output 1.20V from it.  If ldo1 is
+physically fed by vreg_s2b_1p25 or vreg_s1b_1p8, enabling vreg_l1b will
+vote on the wrong parent rail and risk brownout.
 
 [ ... ]
 
-> +			rpmhpd: power-controller {
-> +				compatible =3D "qcom,camano-rpmhpd";
-> +				#power-domain-cells =3D <1>;
-> +				operating-points-v2 =3D <&rpmhpd_opp_table>;
-
-[Severity: High]
-Is qcom,camano-rpmhpd missing both its DT binding and rpmhpd driver
-support?
-
-qcom,camano-rpmhpd is absent from
-Documentation/devicetree/bindings/power/qcom,rpmpd.yaml and from
-rpmhpd_match_table in drivers/pmdomain/qcom/rpmhpd.c, with no fallback
-compatible.
-
-This fails dtbs_check and leaves rpmhpd unbound at runtime, blocking gcc
-(which depends on &rpmhpd RPMHPD_CX) and cascading indefinite probe
-deferral across downstream SoC peripherals.
+> +	regulators-1 {
+> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
+> +		vdd-s1-supply =3D <&vph_pwr>;
+> +
+> +		vdd-s3-supply =3D <&vph_pwr>;
+> +		vdd-s4-supply =3D <&vph_pwr>;
+> +		vdd-s6-supply =3D <&vph_pwr>;
+> +		vdd-l1-supply =3D <&vph_pwr>;
+> +		qcom,pmic-id =3D "c";
 
 [ ... ]
 
-> +		remoteproc_cdsp: remoteproc@32300000 {
-> +			compatible =3D "qcom,camano-cdsp-pas";
-> +			reg =3D <0x0 0x32300000 0x0 0x10000>;
+> +	regulators-2 {
+> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
+> +		vdd-s1-supply =3D <&vph_pwr>;
+> +
+> +		vdd-s3-supply =3D <&vph_pwr>;
+> +		vdd-s6-supply =3D <&vph_pwr>;
+> +		vdd-l1-supply =3D <&vph_pwr>;
+> +		vdd-l2-supply =3D <&vph_pwr>;
+> +		vdd-l3-supply =3D <&vph_pwr>;
+> +		qcom,pmic-id =3D "d";
 
-[Severity: High]
-Can remoteproc_cdsp bind to a driver or pass dtbs_check with only
-compatible =3D "qcom,camano-cdsp-pas"?
+[Severity: Medium]
+Are PM8550VS ldo1, ldo2, and ldo3 really supplied directly by vph_pwr
+rather than low-voltage SMPS rails?
 
-No binding under Documentation/devicetree/bindings/remoteproc/ documents
-qcom,camano-cdsp-pas, and qcom_pas_of_match[] in
-drivers/remoteproc/qcom_q6v5_pas.c has no entry for it.
+PM8550VS ldo1-ldo3 are low-voltage pmic5_nldo515 NMOS LDOs, supplied by
+SMPS rails on other PM8550VS boards.  Because ufs_mem_hc actively uses
+vreg_l2d as vccq-supply, pointing vdd-l2-supply to always-on vph_pwr
+skips enable votes on the real upstream SMPS and risks UFS VCCQ brownout.
 
-Because this node has no fallback compatible and uses cx and mxc power
-domains (unlike milos_cdsp_resource, which expects cx and mx), CDSP fails
-dtbs_check and never probes at runtime.
+[ ... ]
+
+> +	regulators-4 {
+> +		compatible =3D "qcom,pm8010-rpmh-regulators";
+> +		vdd-l1-l2-supply =3D <&vreg_s1b_1p8>;
+> +
+> +		vdd-l3-l4-supply =3D <&vreg_bob1>;
+> +		vdd-l5-supply =3D <&vreg_s1b_1p8>;
+> +		vdd-l6-supply =3D <&vreg_bob1>;
+> +		vdd-l7-supply =3D <&vreg_bob1>;
+> +		qcom,pmic-id =3D "m";
+
+[ ... ]
+
+> +		vreg_l5m_2p8: ldo5 {
+> +			regulator-name =3D "vreg_l5m_2p8";
+> +			regulator-min-microvolt =3D <2700000>;
+> +			regulator-max-microvolt =3D <2900000>;
+> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +		};
+
+[Severity: Medium]
+Should vdd-l5-supply reference a higher rail such as vreg_bob1, or does
+vreg_l5m_2p8 have an incorrect voltage range?
+
+vreg_s1b_1p8 is capped at 2.04V, while vreg_l5m_2p8 requests 2.70V-2.90V.
+PM8010 ldo5 is a pmic5_pldo502 linear step-down regulator that cannot
+boost a 1.80V-2.04V input, and voting on the wrong parent risks brownout
+if the real parent rail has no other active consumers.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sm7550-soc=
--id-v1-v3-0-33971f121835@inferno0230.in?part=3D22
+-id-v1-v3-0-33971f121835@inferno0230.in?part=3D23
