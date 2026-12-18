@@ -1,112 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600062;
-	b=Wfdap+wrRMSrUpaS1XfGll0aehBK6G/0uAx8vaDBl6gxA+SW2kpVfM8oJqNsMmb15Bgr
-	 zjJZb6vjOE9CjoxGG+iB5G/HhupRptwNHOzMmnAG0aHBCv53Zqy1bABze1HrpfkPUQbRO
-	 3ejjxQa8QaoTIEfGoulMecNbGgY0zfPD/tuEtyNl+D9idSdgvioLARzwQ7Bfss2Q+7alE
-	 1a4kD8EZyW/5bDrdNvLqkaZ6jWmh+rSZBvP6XCqTVGBBhur3/JUdLX3MtKPZ/rk4IZxTF
-	 eqnCvtQwVoX9IsdFYU7F+54uRJW6VHesPSndOmrv1jdzHY8bW+KQU/eL2YajXVLgvWA==
+	t=1797600552;
+	b=elYPgKD4Ueb18ZtRyayolB5++ZuixELNGHCWC8kg1DMpVGK48/4x6lxIUv5dbvalnZOK
+	 8Jyuw/kdH+15C2JngNVUn/6CU8IOR0oKX63n/Q6z9DzVSkHMoFURMR1RoJ0GEqL4eBaIA
+	 zD36rYUnC4tFtA6Y2ew/jktgZX/aAkJyf3t1DYZxc9loo1VddUl0I5uqRCgNkA+oZ+tDC
+	 VZK9jSyC9r8/uzEAMftU8AIsgALGTZi8gitU7PvAHu5Fi2hGZzL1PC+aUNfrTM5JJ1RoG
+	 soz92Xau7tN8spiQKYvhAvmdLTek6/ebBQY71KXnT6GwtcuiltEkHOhOT3JhKSRpcKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600062;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-	b=rp6DqgDunkhn6DHRQ2nw0bLDBGJE13qcOxz5RbuciTs0a6EeXvKAFmimVN4/FpzTI7fR
-	 /VBmxyNh8gXqUl4rBVABIdC2I0rdlnZ1DZrP2QNBue0RskXUgIfYc87j5YOmxAdKfK8WA
-	 QWXwMiVvC7+CC+Q2StKTOkoIX9yEGcKuA0Zy1ah4QQayqFQnRrKZMs23zVanoEIrDGb6J
-	 tErAH8MsLOL1GLNRFZWMt6orSOUkEm6zxyfBcZM/QWsXVKoK4OX7Jtveq3VuR6iuEabFF
-	 uue5hvLIf0OTFv/dxd1Xac63/erlP8SRC8eM+FZsYpgMiiqVJSA8VC7gjaYIvNOL9sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600552;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=H9l2Al/6M3a/q4QkFblWpH1xr4LVBUSstKrkIO6OigM=;
+	b=rBTleHD1wdDxNumzfoFeN3xxPLleObamFPYtk2+0PgWIwr5OKvxi/OBG+Z9zVtZlixWq
+	 jdkgqW9GXOKN+7bIs5hNCdZV3x2u7z4o7ivs/B5DQjgGsScEzihMoCgvO1cVJZ/i/1yAO
+	 ZeahW36mW7JDgb+Iu65PWAptpDEIuFR4UNPCxMLeHwNCHOSxF7M7B5H+SpxemgBaTkwxE
+	 t2OJM+l6e6QW0+LlhyI1nhSVraviDPgGtq8wnemDgmsVvEmBzrsprJRDBZ7XtkcxtTEcL
+	 kTJqek18zGfT4sLerLpCNxupImV+Q07d7eJk0+qDo37DmJ5RA9+4Z7Xc3IWq8lP1lAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2PlX+Ve;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cARHhT+x;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeWFuCqs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF079606A33F
-	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 13:21:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF079606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58E75606A32D
+	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 13:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2PlX+Ve;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cARHhT+x
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBg3gu2620333
-	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 13:21:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=; b=p2PlX+VeIaqGn4YX
-	/6QsyPCMX7Sj4LmJJawSLvUImVC49CJ3NyFV7nuLJEINBUjWqj14Q33ZdyDX/RBF
-	Ak3yu4N7PzcM+71jYB6GwN8D8EjD6SsKZ8I5JNcqLKHahp3o659mt61XTKcdvwk+
-	APfpy4TTIXcEUfKndLFSOJlU4rDdJvuvL7Ae28ZHowG0FYIGCbVfzDCXdxUWrGFV
-	bK5fXJPLq2C1YUJ7PZtGSqtdN2zk0KU+QX7ezVQhawwhPboA9xj+0UoMfgjAfusV
-	cZoZsS/3O7D13xHT0CHXSFkO+v5qDBGkVNWYZ4w+xcKVT8vlcvHylRrjMCf3mmQY
-	J/kJ+w==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7abutk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 13:21:00 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f1a4053a0eso84873e0c.1
-        for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 05:21:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797600060; x=1798204860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-        b=cARHhT+xblkLHG0slkR+eSkHnHbVND84n7WcLBo+Jcte7GJiCBupmxXek92kYVPCx8
-         96/K6T53Y5nxtrNFkfIsPHW/KnX7vGi1f/hrjH6Suo47Wlyt4t5XRf0wrNISEZIDc4SZ
-         xwTuUSJoB0bipoBD3gvQHH+F0+v/yAKQfFsVclsRQFyz1yAjJWyop7XNFKHqlel+1qh+
-         IcnN89kO0SBbHSMA4EpYdzInCZbnOOa+vxReskLV590J8jTASNOwh599snMW8usLYO+q
-         CcKUIu73iJl4O5a1qZlDxUkMGeYlzcVQDedH9Hq0KDFHXZn0rtPjlgqdhFb0lQ+f79L8
-         1/XQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600060; x=1798204860;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-        b=H1/xb3r0AuPNa5p9OmqijmItcyCfC7ANp25ZtkJArYkariWHkF8BwkcvCL4XZps75l
-         PutMQq/K7faix5TgLiNygrS6fB/BLHaJv7g4+KQxAxr2Uerj1vCuP3H+zdDQzs7gc19C
-         f0cZrC5WPbDDf/zf3r0c8BWscPPSwoPORJcf2Sxc0i4pNyGNBGDB1pw6eWA7ZnwXBd+u
-         2xln5WjNJD1Yl/MfXsbTkdGWQLja0rTOcdIybxy3ZoYC+Te9USNDecOG4qwT+rSzUY3G
-         /Mbu6y+DBAWE+9U6j7yH083yxV10EhbrM2TNWnGiGcfaFtRDYKlwrFlawW8KTkjhFxLS
-         kPQA==
-X-Forwarded-Encrypted: i=1; AL+hErEUaHOspCvfTeWphIWW+swNcucpqr1zDCPe0FWuMKvMC08g2hXqX5Z9moSfiD+63c51U9bkNItCb0eYc58=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvqLqibSIzmabTDYixWMbFre2J98dVYmDu3zgV9osR2UgCjtlZ
-	FaoExwrGYL5w4BoE9JSakn8VwKssRv0bVcePrkinaqsxT5OfV4H7y1nrdDNj0brrkB+y06LUinj
-	7Dbr6LDy4zU5WR7lahxwnowVphAFnDIOjs+GuAmCjMUl/MsVN2DxS/bu4gh+5aDXK9rc=
-X-Gm-Gg: AZFdTZf4KTY/mGNn2bq6vsqEtPlEbkHpSuBZn9/fHXzSBu6jXJfL7qcVSLIw6fSmnMj
-	ikFskWHqDdAfknP14Gp3Bgm7pCFNEELd1fE6v1inHfa/3pjGQzX2/ztIp8TQP/YpcQDPXpBKcnr
-	qnfbxeiHVktxwvlkwzET1Zo9jx3rAS4hOtf3ZPDusC7xoKOnVkThdfOQ8nsCuBfiDqG4TM/dRgi
-	L1KunuFr6xP83UvJDqMOs+KSWtn5UMmk4+MKfXnKu/si0d0o4nwk1SYNqp4Jsf77dZBDo+/HubA
-	Zy1HmYcukZ4s2OgeOJGvkAIX8CT1zs1gm7JC/mQpc9uarox//lC4t9Zrjg57UnjcV0bUiiz1sDk
-	ppu3ey8pwSoDa3dvWEbyW7Rp7ZpRIrv6oNoJFd4eI10fq7v8tZjdTTN56Ua08Kxf3Lki7p+GIJm
-	+Ayd6Z4A==
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2786907e0c.5.1797600060239;
-        Fri, 18 Dec 2026 05:21:00 -0800 (PST)
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2786860e0c.5.1797600059679;
-        Fri, 18 Dec 2026 05:20:59 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cadeb9sm267971466b.7.2026.12.18.05.20.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:20:58 -0800 (PST)
-Message-ID: <b44270da-035a-4ac3-b589-ffc420f2c682@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:20:53 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QeWFuCqs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA1F21F000E7;
+	Fri, 18 Dec 2026 13:29:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797600552;
+	bh=H9l2Al/6M3a/q4QkFblWpH1xr4LVBUSstKrkIO6OigM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QeWFuCqsU/POk5wSB+iwxb9skBe/tRa975v6Ph3X4IBE5lP0p0wZLvQLBAWL+Si/z
+	 w7ZNsPU+Ex3mCFfkX7D1TFuCNCNiO4l6W8NGNYTT4002VZM0Zy1kvemVKPS2OpI2/g
+	 zvuRx7hrC//7u1+g1p9ABLiM/PcgUbkIdJj1lBxjnjfry5F4k2Z9w5R1wCt5AL3B36
+	 9u5o4V1vJjaZSnYGQcqPeL95H4hQxdsbxGctgZLgQ7xCbrE85bmpdhzbENHgLWZG/y
+	 iYS/XxzETuh1/pm6aWKIC0yqyIB90+HVBOWpwhHT6jVBsCz8MuauaeCT95g97aIwVB
+	 xklPun1KjULOA==
+Message-ID: <sashiko-outbox-277784@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC net-next v3 2/4] tls: let an in-kernel handler
+ perform KeyUpdate
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Martin Belanger" <martin.nvme.dev@gmail.com>, "Sabrina Dubroca" <sd@queasysnail.net>, "John
+ Fastabend" <john.fastabend@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>, "Chuck
+ Lever" <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
+ Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
+ Horman" <horms@kernel.org>
+Cc: "Willem de Bruijn" <willemb@google.com>, "Donald Hunter" <donald.hunter@gmail.com>,
+ =?utf-8?b?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>, "Hannes
+ Reinecke" <hare@kernel.org>, =?utf-8?b?Q2hyaXN0b3BoIELDtmhtd2FsZGVy?= <christoph.boehmwalder@linbit.com>, "Eric
+ Biggers" <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, "Ard
+ Biesheuvel" <ardb@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Alistair
+ Francis" <alistair.francis@wdc.com>, "David Laight" <david.laight.linux@gmail.com>, linux-nvme@lists.infradead.org, linux-crypto@vger.kernel.org, "Martin
+ Belanger" <martin.belanger@dell.com>
+In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-2-e45efc101fde@gmail.com>
+References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
+ <20261217-keyupdate-handshake-rfc-v3-2-e45efc101fde@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -116,85 +71,288 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 23/23] arm64: dts: qcom: Add OnePlus Nord CE 4
-To: Aditya Choudhury <mail@inferno0230.in>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Srinivas Kandagatla
- <srini@kernel.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Krzysztof Kozlowski
- <krzk@kernel.org>,
-        Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-        linux-mmc@vger.kernel.org
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b25333c cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=nBubgT0UH4RciWPBCZAA:9 a=QEXdDO2ut3YA:10
- a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX17nxz+b6uD30
- YPzSzBqO9444btqmBYhMfLAf/wYMeGUsggCH1GKIknsxB96UpiLTdo4rMizea6Knu9siIgr6lJN
- ZGlLFaLkO5YUczpNhcL/vSEFMFFafeg=
-X-Proofpoint-GUID: 2YfDMA-10t3x0aUKnCZZSqocBS9klQQl
-X-Proofpoint-ORIG-GUID: 2YfDMA-10t3x0aUKnCZZSqocBS9klQQl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX7JQjO40+8mq7
- qyvXZkwLYGcDeVp1logKzbO1Wu/XXmCPPDMWj0k+x6UTyVXAlG6Y8fLp315v3L1zLJ+LwH3qiWB
- mvtaFPpN9yBAKj5Y2WNwHlmTXuYy5Uj30kAlYQPY2/taXt3HSPeIT4AkBvi6cM9NsV78PtajJUt
- TmZO3cX8/pDm1FImR5RVKv7TBKRlxKzFhOZf87JbuD69aUSUM0X9YXin+I6Me1cTx+T3uLw1CIa
- d6gdcs7oN/mNB4jGNLTolT19NiBwEmKJfeWtUrlUGkFfQNcezU1wWpYWrIEKOY9t/OKAW0PZzJw
- cwGwZGc6MrJYemNbYCGyhMD6C1kPIKe07SymtlsaeMFow+F69M6giO7k12elCKmfYoxj25/g6nx
- LQNBnuGoMeDVNpoEHd0yvh5g59Hb6iSDRoMEkYb0tvuHJNLYf3DaWzYWRlUSASpNQrtqusLOTiB
- fbFplYEjUzJfCirLuMQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180053
+Date: Fri, 18 Dec 2026 13:29:10 +0000
 
-On 12/18/26 1:25 PM, Aditya Choudhury wrote:
-> Add a devicetree for the OnePlus Nord CE 4 (CPH2613, codename benz)
-> smartphone, which is based on the Camano/SM7550 SoC.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [High] tls: consumed handshake records reset empty_run and bypass RX
+  burst limit
+- [Medium] tls: cold cacheline reads of handshake fields on every SW TX
+  record
+- [Medium] tls: sk_stream_error() clears sk_err and drops aborts in
+  KeyUpdate send
+- [Medium] tls: rx_record() error leaves strp msg_ready set after
+  rec_seq advance
+- [Medium] tls: unlocked double-read of sk_err races with SO_ERROR in
+  KeyUpdate
+- [Low] tls: undocumented socket lock drop in tls_rekey_ops
+  send_key_update()
+--
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+commit 72114480d8fda190974938439989bdc3c2e01b04
+Author: Martin Belanger <martin.belanger@dell.com>
 
-Konrad
+tls: let an in-kernel handler perform KeyUpdate
+
+This commit adds struct tls_handshake_ops and struct tls_rekey_ops so an
+in-kernel handshake handler can process received TLS 1.3 KeyUpdate records
+and trigger TX key updates from kTLS without user space involvement.
+
+> diff --git a/include/net/tls.h b/include/net/tls.h
+> index 0b001b8ab1c3b..cf95602b20961 100644
+> --- a/include/net/tls.h
+> +++ b/include/net/tls.h
+> @@ -225,6 +225,58 @@ struct tls_prot_info {
+>  	u16 tail_size;
+>  };
+> =20
+> +/**
+> + * struct tls_rekey_ops - what kTLS does for a handshake handler
+> + * @send_key_update: send @msg, a KeyUpdate record, with the current TX =
+key
+> + *	and then install @next. If the record could not be encrypted, e.g.
+> + *	-EAGAIN, the current key stays in use and the handler can try again
+> + *	at the next tx_record() call. Any later error ends the connection.
+> + *	Only for use in tx_record().
+> + * @install_rx_key: install @next for the records after the current one.
+> + *	Only for use in rx_record().
+> + */
+> +struct tls_rekey_ops {
+> +	int (*send_key_update)(struct sock *sk, struct msghdr *msg,
+> +			       size_t size, struct tls_crypto_info *next);
+> +	int (*install_rx_key)(struct sock *sk, struct tls_crypto_info *next);
+> +};
+> +
+> +/**
+> + * struct tls_handshake_ops - in-kernel handler of post-handshake messag=
+es
+> + * @rx_record: handle a received handshake record. Return 1 if the handl=
+er
+> + *	consumed it, 0 to pass it to the reader, or a negative errno to end
+> + *	the connection.
+> + * @tx_record: the TX key reached the @tx_limit of the handler: send a
+> + *	KeyUpdate and install the next key. @flags are the flags of the
+> + *	current send. Return 0 to go on with the data, or a negative errno.
+> + * @release: free @priv, when the socket is closed.
+> + *
+> + * All calls are made with the socket locked, tx_record() also with
+> + * tx_lock held.
+> + */
+
+[Severity: Low]
+Should the kernel-doc for send_key_update() and struct tls_handshake_ops no=
+te
+that send_key_update() can sleep and temporarily drop the socket lock?
+
+tls_sw_send_key_update() calls tls_sw_sendmsg_locked(), which can block in
+sk_stream_wait_memory() and release lock_sock(sk) while keeping only
+tx_lock.  Because rx_record() only requires lock_sock(sk), a concurrent
+reader can invoke rx_record() on the same priv and ctx->handshake while
+tx_record() is suspended inside send_key_update().
+
+[ ... ]
+
+> @@ -267,6 +319,8 @@ struct tls_context {
+>  	union tls_crypto_context crypto_send;
+>  	union tls_crypto_context crypto_recv;
+> =20
+> +	struct tls_handshake_handler handshake;
+> +
+>  	struct list_head list;
+>  	refcount_t refcount;
+>  	struct rcu_head rcu;
+
+[Severity: Medium]
+Does placing handshake at the cache-cold tail of struct tls_context pull co=
+ld
+cache lines on every SW kTLS transmit?
+
+tls_sw_sendmsg_locked() unconditionally reads tls_ctx->handshake.ops on eve=
+ry
+transmitted record for all SW kTLS sockets, and also reads
+tls_ctx->handshake.tx_limit on every data record when a handler is attached.
+After crypto_send and crypto_recv, handshake.ops and handshake.tx_limit
+straddle two cold 64-byte cache lines.  Keeping the hot TX rekey limit or a
+gating flag in struct tls_sw_context_tx (or in the existing hole in the
+read-only cache line of struct tls_context) would avoid those cold loads.
+
+[ ... ]
+
+> diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+> index a1c31398d763d..26fcce32b17f6 100644
+> --- a/net/tls/tls_sw.c
+> +++ b/net/tls/tls_sw.c
+
+[ ... ]
+
+> @@ -1027,6 +1050,47 @@ static int tls_sw_sendmsg_locked(struct sock *sk, =
+struct msghdr *msg,
+>  	return copied > 0 ? copied : ret;
+>  }
+> =20
+> +static int tls_sw_send_key_update(struct sock *sk, struct msghdr *msg,
+> +				  size_t size, struct tls_crypto_info *next)
+> +{
+> +	struct tls_sw_context_tx *ctx =3D tls_sw_ctx_tx(tls_get_ctx(sk));
+> +	int ret;
+> +
+> +	/* A control record closes the open record first, so all data
+> +	 * written so far goes out with the current key, ahead of it.
+> +	 */
+> +	ret =3D tls_sw_sendmsg_locked(sk, msg, size);
+> +	if (ret < 0)
+> +		return ret;
+> +
+> +	/* The length counts the bytes taken from @msg. It does not tell
+> +	 * that the record was encrypted, or that TCP accepted it.
+> +	 */
+> +	if (ret !=3D size || ctx->open_rec || sk->sk_err ||
+> +	    sk->sk_shutdown & SEND_SHUTDOWN)
+> +		ret =3D sk->sk_err ? -sk->sk_err : -EPIPE;
+> +	else
+> +		ret =3D tls_encrypt_async_wait(ctx);
+> +	if (!ret)
+> +		ret =3D tls_install_crypto_info(sk, 1, next);
+
+[Severity: Medium]
+Can a concurrent getsockopt(SO_ERROR) clear sk->sk_err between the two loads
+in the ternary, causing ret to become 0?
+
+sk_getsockopt(SO_ERROR) clears sk->sk_err via sock_error(sk) without holding
+lock_sock(sk):
+
+CPU0                                 CPU1
+tls_sw_send_key_update()
+  if (... || sk->sk_err || ...)
+    if (sk->sk_err)  /* non-zero */
+                                     sk_getsockopt(SO_ERROR)
+                                       sock_error(sk)
+                                         xchg(&sk->sk_err, 0)
+      ret =3D -sk->sk_err;  <-- reads 0
+  if (!ret)
+    tls_install_crypto_info(...)  <-- skips wait, installs key
+
+Reading int err =3D READ_ONCE(sk->sk_err) once into a local variable avoids
+both the TOCTOU window and the plain-load data race.
+
+> +	if (ret) {
+> +		TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSTXREKEYERROR);
+> +		tls_err_abort(sk, ret);
+> +	}
+> +
+> +	return ret;
+> +}
+
+[Severity: Medium]
+Can sk_stream_error() in tls_sw_sendmsg_locked() clear sk->sk_err and hide
+KeyUpdate send failures?
+
+tls_sw_sendmsg_locked() calls sk_stream_error() before returning
+copied > 0 ? copied : ret, and sk_stream_error() zeroes sk->sk_err via
+sock_error(sk) whenever err =3D=3D -EPIPE.  If tls_tx_records() fails with
+-ENOMEM after the KeyUpdate record is encrypted (copied =3D=3D size,
+ctx->open_rec =3D=3D NULL), tls_sw_sendmsg_locked() jumps to wait_for_memor=
+y,
+where sk_stream_wait_memory() sees sk->sk_err !=3D 0 and returns -EPIPE.
+sk_stream_error() then clears sk->sk_err back to 0 and returns copied =3D=3D
+size, so tls_sw_send_key_update() installs the next TX key on an aborted
+connection.
+
+The same clearing happens on the outer path: when tls_sw_send_key_update()
+aborts with tls_err_abort(sk, -EPIPE) and returns -EPIPE, the outer
+tls_sw_sendmsg_locked() passes -EPIPE to sk_stream_error(), wiping sk->sk_e=
+rr
+back to 0 and hiding the abort if outer copied > 0.  Likewise, if an inner
+sk_stream_wait_memory() observes a concurrent fatal sk->sk_err, inner
+sk_stream_error() clears sk->sk_err and an outer send with copied > 0 drops
+the error.
+
+[ ... ]
+
+> @@ -1565,6 +1632,24 @@ static int tls_check_pending_rekey(struct sock *sk=
+, struct tls_context *ctx,
+>  	if (likely(tlm->control !=3D TLS_RECORD_TYPE_HANDSHAKE))
+>  		return 0;
+> =20
+> +	/* With an in-kernel handler, the KeyUpdate is handled here: the
+> +	 * handler installs the next RX key, and the record is not passed
+> +	 * to the reader. Without one, user space has to set the new key.
+> +	 */
+> +	if (ctx->handshake.ops) {
+> +		err =3D ctx->handshake.ops->rx_record(sk, ctx->handshake.priv,
+> +						    skb, &tls_sw_rekey_ops);
+> +		if (err > 0)
+> +			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYRECEIVED);
+> +		if (err < 0) {
+> +			TLS_INC_STATS(sock_net(sk), LINUX_MIB_TLSRXREKEYERROR);
+> +			tls_err_abort(sk, err);
+> +			/* callers free the record only on success */
+> +			consume_skb(skb);
+> +		}
+> +		return err;
+> +	}
+
+[Severity: Medium]
+When rx_record() returns a negative error, does leaving ctx->strp.msg_ready
+set cause the next read to re-decrypt the already-processed record?
+
+tls_rx_one_record() already incremented tls_ctx->rx.rec_seq before calling
+tls_check_pending_rekey(), and all three callers skip tls_rx_rec_done(ctx) =
+on
+err < 0 without stopping ctx->strp.  If earlier data was copied in the same
+recvmsg() or read_sock() call, that call returns copied,
+tls_rx_reader_release() fires a spurious saved_data_ready() wakeup, and
+tls_sk_poll() keeps reporting EPOLLIN.
+
+On the next read, tls_rx_rec_wait() bypasses its sk->sk_err check while
+tls_strp_msg_ready(ctx) is true, so tls_rx_one_record() re-decrypts the same
+ciphertext with the incremented rx.rec_seq, falsely increments
+LINUX_MIB_TLSDECRYPTERROR, and overwrites sk->sk_err with EBADMSG.
+
+[ ... ]
+
+> @@ -1926,6 +2012,11 @@ int tls_sw_recvmsg(struct sock *sk,
+>  		err =3D tls_rx_one_record(sk, msg, &darg);
+>  		if (err < 0)
+>  			goto recv_end;
+> +		if (err > 0) {
+> +			tls_rx_rec_done(ctx);
+> +			consume_skb(darg.skb);
+> +			continue;
+> +		}
+
+[Severity: High]
+Can a remote peer bypass the 128-record ctx->empty_run burst limit by
+interleaving KeyUpdate records with empty data records?
+
+tls_rx_one_record() resets ctx->empty_run to 0 for every non-data record
+before tls_check_pending_rekey() runs:
+
+net/tls/tls_sw.c:tls_rx_one_record() {
+    ...
+	if (rxm->full_len ||
+	    tls_msg(darg->skb)->control !=3D TLS_RECORD_TYPE_DATA)
+		ctx->empty_run =3D 0;
+	else if (unlikely(++ctx->empty_run > 128))
+		tls_strp_abort_strp(&ctx->strp, -EBADMSG);
+
+	return tls_check_pending_rekey(sk, tls_ctx, darg->skb);
+}
+
+Previously, non-data records always exited the receive loop, so resetting
+empty_run could not extend a single burst.  Now, when rx_record() consumes a
+KeyUpdate (err > 0), tls_sw_recvmsg(), tls_sw_splice_read(), and
+tls_sw_read_sock() discard the skb and continue looping without sleeping,
+checking signal_pending(), flushing backlog, or returning control.
+
+Interleaving 128 zero-padded empty TLS 1.3 data records (each scanned
+byte-by-byte in tls_padding_length()) with one KeyUpdate resets
+ctx->empty_run each round.  Eight rounds easily exceed one second, resetting
+the handler's per-second KeyUpdate limit as well and pinning the reader
+indefinitely under lock_sock(sk).  Counting consumed handshake records
+(err > 0) toward ctx->empty_run instead of resetting it would preserve the
+128-record burst bound.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-keyupdate-=
+handshake-rfc-v3-0-e45efc101fde@gmail.com?part=3D2
