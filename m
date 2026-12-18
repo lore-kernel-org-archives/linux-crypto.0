@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599290;
-	b=EMFdJbd0ta7tPHkxQFPD21h03Tu5oyvs+627frTwpGJbYn+nx77+0/4jxdYwtRWKY7+p
-	 CL6oAPe4dGhFyOSmh30kLubNH7guigEfLsKJGXDBdlQvpxdnJcVV+miftvE68t3JQaK+K
-	 xHfdgx+2BZyV9OK+M9tqx/w+UHTpyXjAvYTaXfN/Lv8B8OLpImbQBVC7BUAKw5G73AEil
-	 Nck5WjCSuDD5xh0svksgXh/gOajDd9TXONWQK/blrhWnV1a3apHv/cgdixh/PT1w0EjX7
-	 BN1saUi3DEeWt21/ygVWdVG676TNWP5Dw+OJNqNcaFNE7VrANpRGwgm4QX72zhBgGOg==
+	t=1797599310;
+	b=JzEboRjfl++OL6LVCBYqHZ4or8DAe3MUNiLpFbpDitMYHr37n6xwXImn1Om1zxU1hN75
+	 z1kZT4F/gr6Bkv49N0ANcK07M3QnHvZr159JxbitWoUxz4Bkurj/3fVyJtA8jDaPRU3TS
+	 eam5QsWGPGYhrtDwHi6pSukRO2Dk0ZbincMvVFyTx6uIzK3aIDoEFK7icJMlZlntoIDve
+	 YVGsUOePSIJGaIigZSRC2+IbiSV3qSPaSEUIGDj+pj7rAZeYBCVbScmwIhPxU2lkLqzdM
+	 uH23fx4N/RxsekLsoGfM99lTCslMLJk0uXNOEkK4e/pvuzLorKMpRDZG1UqwtChEjsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599310;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DDp0hOXIkjJHnk2RuyiROooEYvcd/BG6ImiJkdaCeQw=;
-	b=Chwsf7Pc559aMAo+bHVB27YAYahygHP82qMaGDdQW5jXbGMnqZx/97DgKHgsqwI3Nb3D
-	 +QGUsyMJHm9YouSYxvsc1LueTrrWFuH/3BFYaQASZcATw0J+7JGNItP7oQ7oMPgtlUA2H
-	 38z4XSSsqr8anDl0EJmROAfFovxNWIawNjRw0snS0VqEVDCm9VLtuD6DkRyob+LFyuMe/
-	 EbGB36jCRmXdCpIwZaOHPzlTNhN62q9aFt9D3x1Yr9DKlS75q/fSgoPbDr5MB29joC1en
-	 GsdJA57Euru49jammDum51qDZFoDN+LMwavtQaz4NEVZcBlZtfCBDMPmGE7zr9aShTA==
+	bh=m8AcFCqU8+kQWI//gkndSCJNvqeNd3+694CpqACMKnw=;
+	b=lyuU+OFl0ILEDmRK5Memccr/BlB/b8yntO+GH3pzAAanHGDCodDffSTEI3X3pXwYZ+Tz
+	 8MPWbbAtegjc00/6XldYU9dMoBHdAr23A9NxR5nr+ZQLTaUra7voViStg1y4gyXoEbo/q
+	 iJACFkWsVwUa2/F9II2Vlgrlw+TebWPF2w3Wxil99T0xAMXkIulm5mowNezELm258Yfsv
+	 EpaRaG8upxNZUtChy18zuKltu+ZT390VKib2JhGz4y1TW4OO3vYkK7CxKLwHNuwEqiKQR
+	 nlkz3asBpVpEMsAmat/R5XIxFxgpf0V/Vzf4d1aRQ/AfLbl4WE2ZRNq7sly2Fehb9bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVBPYBGv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqonELP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 357DE606A691;
-	Fri, 18 Dec 2026 13:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4C8C9606A693;
+	Fri, 18 Dec 2026 13:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nVBPYBGv
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B8E481F000DB;
-	Fri, 18 Dec 2026 13:08:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gqonELP2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 24D241F000DB;
+	Fri, 18 Dec 2026 13:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599290;
-	bh=DDp0hOXIkjJHnk2RuyiROooEYvcd/BG6ImiJkdaCeQw=;
+	s=k20260515; t=1797599310;
+	bh=m8AcFCqU8+kQWI//gkndSCJNvqeNd3+694CpqACMKnw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nVBPYBGv6gxJVMQna+jkm0FtWEoxLBx09+/f4v0Yos1PoEkcoHGezwb4U1kN3iMkw
-	 69GtTA77T7hH+52SnaLhW6QbkMCRJGeEmZk0cLhxiFV3CSVXJrzU4zx2GNfDmpHe5N
-	 uY5B6fxt5eE807P8DRAKCpFyWTdFJ+w6bOJhi6WIFQB063+9DSob5fBekRbN3bF/KV
-	 /mz3xshSevotKm9XhbpWzuGq0pHnT0VJUd3gv+ah5b9s4RpKznX0MIw3Rjw6z77fpU
-	 gbWrpeQj8SR38O3GPHNbaGuNmeGlC6ai7jdy08vO/09UBnp6XHSE/DWYhKz2B4eHpb
-	 kc8yU/kG78JJA==
-Date: Fri, 18 Dec 2026 14:08:06 +0100
+	b=gqonELP2lGVbbmoSJekFRvB951CU8nTaOvFhKVi4csPUnMaWzt2Q7Gt2pv3Z9C7ay
+	 C2M/StZloThR3UH9sZ3E9dNs5NwWQGHbu3EaMHP3tP1qB4hn+Do35+EeL9fx9AmKI2
+	 uT0IR+ubNH5aW7zTQswDV10S1ZmOU406sqnkyFvwg8BK3PPa85gXJ0U5dnTqfG1ciC
+	 I6UODVh1ffV4s24NCtTRb15+UV6N66dV3KkFwsuVXnEnByxPHlChCqFVERvwf5hcR3
+	 5A6xvU9gCrw/TErvRPOwOGOZLtoB8gLqBYeBYvcSHAxjqRJPrMMvPpS5IpvbvHXamR
+	 IICcf20Ng5+iQ==
+Date: Fri, 18 Dec 2026 14:08:26 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -62,11 +62,11 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
 	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 12/23] dt-bindings: soc: qcom,aoss-qmp: document the
- Camano Always-On Subsystem side channel
-Message-ID: <krq5327u47czomaoyn5qcfzvx44qke6pntqnbgxodppvxcmvqc@bdab6apgkpuw>
+Subject: Re: [PATCH v3 13/23] dt-bindings: soc: qcom: qcom,pmic-glink:
+ document Camano compatible
+Message-ID: <jvmxv4dsvmplsgtxpyadrey4ku53e7dcztnzhcnpsfj4egcdwa@qowcjwfhogfp>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-12-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-13-33971f121835@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,10 +78,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-12-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-13-33971f121835@inferno0230.in>
 
-On Fri, Dec 18, 2026 at 12:25:09PM +0000, Aditya Choudhury wrote:
-> Document the Always-On Subsystem side channel on the Camano SoC.
+On Fri, Dec 18, 2026 at 12:25:10PM +0000, Aditya Choudhury wrote:
+> Document the Camano compatible used to describe the pmic glink on this
+> SoC.
 > 
 > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
