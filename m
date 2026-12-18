@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599227;
-	b=uWUvAQ+TpxvpQEuBIeI7iJAWTU06OTbXrlQAbVgF8e57aBw1pbV1KTPciGWPVH4gbTWx
-	 1RN+k6QWbu5zCwwqmFAGA8fg6J4FtZ+Ppxzy1+V117pznS4N8mj7MdcXyhJgbWB4WzYxz
-	 Ts9L4cCJH44jjuqP3AJavwsUwi3rqYU+Qep0EGVTd+KvgyliD+UDMEAoP66EqVn0EqwIu
-	 bfuwHc17ynZ1BF/EG0NiCUeMAILjta2Svs9C25pfNRBmAFkq79rfR5vCe9uihP8kBmRhq
-	 lMPf17ptdW7ZrQw2YX2zpVy3AgJA92kbOyRZ+QNeh8yP00st5hFMFd0SGStGfAZVi9g==
+	t=1797599273;
+	b=zMwAGRURbwIWqNPp18ZgGrEsoyL+b+mzbkgFaU5z8s8lceWk1XHpbli3oLoUmnTN4ihV
+	 ghK13yVWKC85Yx4zgs1E8o0kYN3SMDwGjlucFHzbW36o8dS08SXqpJIQsNeUJ9eH7oAem
+	 9Kq7mVqK3zZz0RVyu0sir7fTBYJoeMsQb/SdgUEYk+fQxLNBXKcHSUbB5znmpS3/UiDp0
+	 OuHca+Dfwo1xMYRSllRyPolRuTWoUZEojULQ9qjMsCPKNn/aJqwQY1opfanJso2J52ixj
+	 60g/2Z483yErFc91yFKv78QhxPuIheW60eBKsN/gXRYeMzSIWxj/UyAgjzMm1Y4ZOsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599273;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N1gycd3AqrZbt827wOWr/DuJjILhIX9OzvQ5mYpfgm8=;
-	b=VyJlr30rGVqPpTB3D/qWLd1PW7QNfSjCII1WFU5L3AEQA+x/SQeJm3Cx+T60AdFf7RXS
-	 5Xkqhq6bT7cCrIBiWTWzYEigOtKjNlxAlpUe5G0xWfE8AQmso22+nHznzanJ6JxsF+2MC
-	 G8lrqGakIhu4+ld9ItAtAAKn4cqPzKDed9z8nrerxnMwCgVM4O8xMseyVqlTxpWyiE8pt
-	 BznJLVuCnP0D7BSKxW2E4Y6U0lum1zGSes4vyV4mW3E28CBjDRLllpLOouM1OrfwLgl6c
-	 q96SK0acMaCen6Ry5npmAE5Ck5lmYqu57Ol20quuVK22ro3wCGqNd0bzTpSQsC/YoyA==
+	bh=ZZNZDgadXawPVSvxh6+8LedJdDexm7CFDr6UUTdf3bs=;
+	b=WMxT3kTFw21keZ419WdZN+oxkCbMpZ1aUnC8dOZVJ0+USSbwJZLSc/4eyN0PqgFEtwQQ
+	 lZ5lsaANwTJ2HTacns+R1arboUxjbBVLIbPnwK/a9eExznY3qNVczOGtXSFCvJzpzW3jr
+	 bjo71FVadVmV96JwFUl6TyvAHi2IvHbYyNbAMSEOIh8EhnGW51h5CqZao59jmmyFv4N1i
+	 ChoQwRgJTe1fhV6S84Nq50ITwTcwevM+WHUUvPcRDNWrG8OmfYxBpzW50XDqMnj1sCt3B
+	 LsNomY8ofTSuPS5R/OlacECJZCiZJ+xFSVAOj5b/lNfZo0warnrcNtx1fOKJq5I/Oew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvwSSPuw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0M1gz0Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CF4DA606A692;
-	Fri, 18 Dec 2026 13:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1667606A68E;
+	Fri, 18 Dec 2026 13:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvwSSPuw
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7DE2B1F000DD;
-	Fri, 18 Dec 2026 13:07:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0M1gz0Y
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 58D5E1F000DB;
+	Fri, 18 Dec 2026 13:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599227;
-	bh=N1gycd3AqrZbt827wOWr/DuJjILhIX9OzvQ5mYpfgm8=;
+	s=k20260515; t=1797599272;
+	bh=ZZNZDgadXawPVSvxh6+8LedJdDexm7CFDr6UUTdf3bs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IvwSSPuw3bgLP06I+fuxvXhTzlXlI1WGISkSeRBFKmNmh+QtPdQLEOWHOqDQEh56K
-	 /BbgwCqzmxskiVl4KKMWD8uDIoEfG8x+xeWw9C4KMRrG5uU6GC+YREknyqg5iwC3ka
-	 1UebvfV0kx/8smOmLOpkCsQEHwSW88DxeBWEzNKfO4Uz5FK/fS9qjI9nN1WHEaQnrj
-	 de+7+MqpFS2NlB8nQqO078Sj1bD68zHlQoumVPjk/9qOpxeCm6nW+yo5SAY+JSVaqI
-	 XmXEhxeeqRCqiVdwR26zyn/n/7fh3YAtPtEgAWT7A340GplGKd1fvn7qZPuQ/j90/M
-	 MGF4RM20QJXpA==
-Date: Fri, 18 Dec 2026 14:07:03 +0100
+	b=U0M1gz0Ys+uCPLAKcsLEPPDFsSth3Maa52XLNxfBlsohv+4Bx4H53LBvPVjVu0sIc
+	 eUMt2mPyZK+TCDdOwKFURd5mM7DZiEQp5uQzJRqdAW+XZi+7TGTYc5yxuIN4fcS45p
+	 w64MNdokXO256LZlx5cFIisWXb5C7dX0Z46cxuuQO+jTfZD3MGy2nALwmlCWse3aH5
+	 bndQOo2my9cPsgJBXQsUQlMOOta/ElW61D9dAoP0r1x0Hpr4YKzFqGWsuuSvHkrouz
+	 JxYfJj3WLvXaNgWmRCu3XVN6UOWufbXSjTxBNn82V4NakAG5pAGxqau7jyXX4LJAF+
+	 gzB/3sPWXmNUg==
+Date: Fri, 18 Dec 2026 14:07:48 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -61,12 +61,12 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 09/23] dt-bindings: thermal: qcom-tsens: document the
- Camano Temperature Sensor
-Message-ID: <dheg76nhoq732drucbdgirf7zppkywyiwsjy3mgkujmiyx6akd@j5vn2rvpxemq>
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v3 11/23] dt-bindings: firmware: qcom,scm: document
+ Camano SCM Firmware Interface
+Message-ID: <nztgz7fdi7iijzni7w5srqueibcx2nawjuxk2hh5rp4jranvcl@qqoantga63np>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-9-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-11-33971f121835@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,12 +78,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-9-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-11-33971f121835@inferno0230.in>
 
-On Fri, Dec 18, 2026 at 12:25:06PM +0000, Aditya Choudhury wrote:
-> Document the Temperature Sensor (TSENS) on the Camano SoC.
+On Fri, Dec 18, 2026 at 12:25:08PM +0000, Aditya Choudhury wrote:
+> Document the SCM Firmware Interface on the Camano SoC.
 > 
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
 
