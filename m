@@ -1,87 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595051;
-	b=mdJQ+xDBmNrPPg4W6HaIDDdhdRJyWeBNAj/OJ4HfhNH4dK5ni7Ea9en/O032f0f2caqW
-	 eW4VKmfOJrZwrT0/WQ4ZgwhJixhIKkhTEHA/2ucRCCIFjU3f//oX5F3SwSq/op+Kr6Fob
-	 Y1mdiYvoK55ICJL994UrNXuAPoxQvS2FK8MOPOirNvthcGsnRiYfECorjioMpfljNoWvP
-	 CfCJGhK+itZXT001+fW64ViHGxBuzAmNV3lTy9/tX+HMIk6KgOY4LRDx5lbG2ez2328fC
-	 vaLbZ7eF7p/luLpzMpqRBe8/ss7X1B69XzySOh6XaO1x0pAy2wFTlvaMZWPHMj00UMA==
+	t=1797596599;
+	b=oQ1EnJBaSmIP3gKVrVKEQmrOv5Ee6MSLI8uo0sXssTHHAUl56FLfhfGIQ1fToZ2Ty5br
+	 QvpdXmOoFqwJLSZhNwkXqMeNj2/Fq7ida3WRrtqXuUke4gQJ6k25yNPs6Bf/xU85YVyKe
+	 CbTqKTUYeJFa6pc690EEM9dxnqkZnheajq3fmlso882/GCUh4pf0bbDBAuN47VYCrSfzD
+	 hXf5W9AdyyifOAnTQsgXDN14DuLd8H5vNV/Kf0FSe0fOp+syNeNSX3OuBRUmbLHS2FFvT
+	 3TG1oOT7UKz25ZgTWfIUt97tbFf6FAQa9yX6geAjKIeWwF60tywH3RvAdLQCNEgPJVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595051;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=;
-	b=FEfi0h9E2hYk6CK7HmHsaQBiRvmjWQ5wYb+qF2BK3xZxtDJzxKRCia6kk9fJI3qn6aif
-	 J3S9AUJgqRVX7PuYDeLi4c1c4Gc6XW3qOVYv5ugZXecBg4eDbelT4HnWapT3ftH4qXwJw
-	 sarn9GCH1foqVX7Ovs7KB+uS3/3MNp+Z2znXNaL6gq6FAc6SJRipA+lRjmleHot/wmL36
-	 I0+DsibJ1Q0l8nJq2KS38vRV2qqUFBznIvfk5j6jJbV0Za9RdQQkUitk6rjTpWn4wl1M1
-	 05CaZ7wJgjsAZSPCyiIVldUDhqha4rXHQTEb14cQas9G/twxht76UOj3Nof/Yil6jAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596599;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ZAfWR0osVVe4RXcYFOe8SHCiAUc/Jw8tjSkQo0sJWoY=;
+	b=J5KSkCfCwbDIg3skU8Obe9VGPoXbd19NLEOefP7AiKJBa0KsXc2gOXCHjVeAeu9EUQzl
+	 2DnhXzvpqqqKWscBaFM4jJJiLAVu/agImZEpb0Vp2jkesIDRdHTUQ3qDJQyQhLjtrrdN5
+	 G6jd34JpWV+F7wkwAD5cpFJvPaOJMEMfV/6HaLHgudypnsb6GZeDfpTad461tppSvyIHd
+	 zAHzN/FQfnNlL5TixF+dep+NAsRy6xL3CBnG0pVcHsZpDoyiRuz2af2ZfMfJfK/x/hkau
+	 rIu0h7VLPxZy+deEVFlvyUSMkza8JcsFba1Swg/zFNNJ4L2uGFgFj2avU2HjHBEmzkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=earth.li;
-	spf=pass smtp.mailfrom=earth.li;
-	dkim=pass header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX;
-	arc=none smtp.remote-ip=93.93.131.124
-Received: from the.earth.li (the.earth.li [93.93.131.124])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KnSzF1+V;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j2fcRfOQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C996606A32D;
-	Fri, 18 Dec 2026 11:57:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C996606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=earth.li
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=earth.li
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E376606A332
+	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 12:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E376606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=earth.li;
-	s=the; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:
-	Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=; b=QQzglBAXY1faj8rgGMJcXKXEQj
-	QP8NO6YODpm7sNCZBnCJBNDF/pv4E3ZYbxDqHVFyVE6VXSJl8SeseztH2dc9FwW0Um/rm6rGfzXzj
-	RgUvTZilc0f2+6fbv+cdfLcwhpU7FcV1v6b2W46HrSf8i2cc46BJNwcXXV1OUHcoMwZYiAxNXp3He
-	qUz+QkWGIyImS0BTpY3310UWEbAs9pzdxcK31h145W9sAi0N+DRls4IgcXxj0TRx2yR8GQk6ZFr/W
-	KNFEGZraDMiL3uBkGkkGBSApai2ORd1YFlMmddjKimLOOTDhHlBxZFZLRfq1xuacZkbAgNUT6nnNi
-	UqODC1Rg==;
-Received: from noodles by the.earth.li with local (Exim 4.98.2)
-	(envelope-from <noodles@earth.li>)
-	id 1xeWaU-0000000CQ5Q-3YxF;
-	Fri, 18 Dec 2026 11:57:26 +0000
-Date: Fri, 18 Dec 2026 11:57:26 +0000
-From: Jonathan McDowell <noodles@earth.li>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 17/38] tcg: Move algorithm identifiers to linux/tcg.h
-Message-ID: <ayUfpiqQm16wyVbC@earth.li>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-18-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KnSzF1+V;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=j2fcRfOQ
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfsoX2454446
+	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 12:23:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ZAfWR0osVVe4RXcYFOe8SHCiAUc/Jw8tjSkQo0sJWoY=; b=KnSzF1+VFDDBirMd
+	pl7yfDQfEYOQwaoZfDelZvt3vIopBuTGlkfpeHFJfSciJtpwz1zB+jbNwYiPLAu2
+	qWIZbP15WuZ20eXoxs5EG/oeLr7Peu4oVHnGOfxqzzEU1N7Ruh1PjbzqLH5SQT0w
+	GKcwIw3ESa89g7Mqqw+FLb1BvbLq81VsAeaVFHHrydscOOaOmNJ6w4+1+fSdNuxX
+	e2zAF8FlgHnSTxuPfC18r+4jjKlcF8310wK7UQHhWZSEK0P/9VQBY8eQCW32DmCy
+	Qq0E3LZJp5/6x34jEw+0piXwybcVcyW8ROTllpLvK8Xv6GwbgLgnxdR8HBpYfMsB
+	sB5nig==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp1f4n-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 12:23:18 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0651873abso20709455ad.2
+        for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 04:23:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797596597; x=1798201397; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZAfWR0osVVe4RXcYFOe8SHCiAUc/Jw8tjSkQo0sJWoY=;
+        b=j2fcRfOQrxluMTzhq2jtBpche1Gk3zCJMzuvYFMJMZYT+oxRKEwLvQeyIOPcLyMzwr
+         7Vl8tSum4iSPngw5k08QInVRji11iH2BpmgEtvx9nVBAVYF7qsNCfqEWdprOtQNCIUvt
+         wxng9MH7aURegaNni1rX77mRB2O2DTr7yCoMurUAfm6fgVPsIXVJ3U8FQcGCHuy+TP1S
+         ZqTudGXxugj0kLm53OUiWJ0h1ctlKhb419ief0ZhacX1PZlFEUV5AEDcFTZNXD8rMox1
+         nl8VW36G0ZoXEB9tOnxlxjbS1mLEtihZRUVf7Y+kW9VttDbfbipsNAhk7WcHCwfywFjH
+         nKUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797596597; x=1798201397;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZAfWR0osVVe4RXcYFOe8SHCiAUc/Jw8tjSkQo0sJWoY=;
+        b=fdZKY47WJ5+NQPs8h1Pg0vaCIqMzuldDPbBjFxlRKWFDxiCbkoQEfh7lmSlcKARSZc
+         JJD4nsxL9EOHEbK3RAQfXnltAGbVinyMBubTOZSPS/jcOsrrV1ulycMKXv5N5pnfm5w9
+         GKvL3nfDabmbVe4CqPFW/KXIKIqY2p8DgRzLMcAAWsyjG8WSUH0bLTzlT6Ez9zGuXDFM
+         h2DvPXj4m/+AODZZkywqEhfZIvTi3Hitry3HXFu6cthOJymwTn0ZlH9Z9YKRVrTWxgTr
+         tjfKuywPey8uZbcfFDlMhmUHPo0DaKaacNudRwgtSPSX/86wjiX4zCCqAgwzoirVhlAY
+         KyUA==
+X-Forwarded-Encrypted: i=1; AL+hErFHv3pmFBF6Nm0KwOjSv9vwy9bafd4KSMWCevJs/NTxLoME4rta/DwrA++foH8bjOIDROcDTuABU1YdiN4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFs3UD3OPml6MxEpO9+Wv9jfKsvlqP8AAqFxJXUrC2P8c5N7bfC
+	LaYVHucvsTHno8BoyhbOvjm2YJfX0d7ai/P+Qm9wL4eirIG2FmJKA2cogljoIts//aMpy/V9ZUK
+	Oiu45kSZv3juhlcu5MRk62njB8p3Yf13O1/5zV26iQdllENVQS58Af8XQfgyZWnZNUFo=
+X-Gm-Gg: AZFdTZfALuKe8WUZ0sZISrFV47C61yEvp9jT9M86w4u2CSnqKBoG15WsfnyXGrCEdzh
+	j6PS2YVU9vX79VXMlYI3gNIcRJ0nd8HCMlUEYSCaUzrfw08K5stWzx9PUsVGr8bnuTroOjZH7l6
+	XyYwC7VTrICrLSg6r0I/sbp2G/HxzQxhhp3Di0/T4b8h1KYd0LoGS6qTV/dxlgsBRWl9IohJopT
+	q7NUnZnShx6xONz3+IPE84gWAc9dfKyAxsVRP2ReFpRABOQAyJbM87R46Ts86J1RVDPTtJ04LXD
+	fWCDfuNQhPmMAQwmpJrg9ssE0j6wTWSH0zkoAtVGlH2Rs2paQKR5/2B+Dsg7/x8HVbsd7+vqIzj
+	6N+Vppq2yrBHK3dPjfM5FHZzGh2vzbEOwbiKxOnzxoih489G/P1+8SWS+dE0cjyxyB5fDrVaTkF
+	61Qi5NFKhGjg==
+X-Received: by 2002:a17:902:ea10:b0:2f4:2c5b:81bb with SMTP id d9443c01a7336-2f56b65f59emr16804815ad.30.1797596597105;
+        Fri, 18 Dec 2026 04:23:17 -0800 (PST)
+X-Received: by 2002:a17:902:ea10:b0:2f4:2c5b:81bb with SMTP id d9443c01a7336-2f56b65f59emr16804545ad.30.1797596596510;
+        Fri, 18 Dec 2026 04:23:16 -0800 (PST)
+Received: from [10.218.26.96] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f53583882dsm55444715ad.2.2026.12.18.04.23.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 04:23:15 -0800 (PST)
+Message-ID: <9ea2421b-5a94-4fb3-ac72-34b31f586ab2@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 17:53:10 +0530
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -91,412 +116,326 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-18-jarkko@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/6] firmware: qcom: Add a TEE bus based ICE back-end
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: Eric Biggers <ebiggers@kernel.org>,
+        Bjorn Andersson
+ <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>,
+        Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+        Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+        Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Selvam Sathappan Periakaruppan <selvam.periakaruppan@oss.qualcomm.com>,
+        Basant Kumar <basantk@qti.qualcomm.com>, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org
+References: <20261111-ice-migrate-tee-svc-v2-0-29d19f6c92ab@oss.qualcomm.com>
+ <20261111-ice-migrate-tee-svc-v2-3-29d19f6c92ab@oss.qualcomm.com>
+ <179757968833.13118.13801989760418265425.b4-review@b4>
+Content-Language: en-US
+From: Harshal Dev <harshal.dev@oss.qualcomm.com>
+Organization: Qualcomm
+In-Reply-To: <179757968833.13118.13801989760418265425.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: q1CB4QiBNkCo_rQyctOvuveUEUx73wHW
+X-Proofpoint-ORIG-GUID: q1CB4QiBNkCo_rQyctOvuveUEUx73wHW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfXzIuYDI2jN5to
+ w+JZBRgvRk0SS5j1W29icF5TpOPQQKiKOeZ7iH6d/NRT24he0k8JpnUdiDEWX+xjAu+ZYqzSGlu
+ IMqcoQ+m8fOV7Bj0Sbxh/I8l6516zfhECrABeygvXG+6M6Csr8D+rfkm+u2UDq4ZRY/bJ3ZiTJX
+ wFurlccplSigAHPjcg35/w0cJSJjznz+pWYH0oUWJme7Btxr4/3t7iVWhn7YTA34XQUZVc40Etz
+ 7UMq2UR4tQBHo5oPtp8PAe4ampWFSwaZ8lfJlVxhG3VEE3LB5QyQpfJGV1uu2pPRrJpN2kNeN7n
+ 69NKQ9hnbS6kDqBXKwW9cPqkdSXZoV1do+aQ/yj9zx4cF5gNLfzlMFG104kmPCqCEKTDAaeYoHy
+ WTDn/ZET0QpBrWvMN4U9uXg7b8oTnVp7KQ39a9d8+5EDXO/gVMdJV+lfZ3OI0H7M+HEd1CBgf8k
+ R3vYFtYnspt1kK85mjQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0OSBTYWx0ZWRfX1wf1vOckLN0J
+ TxaQV3wolrnoweoQyc85z1+s5Nzf/jOEFmen5hldiq3zKXUEkwR17VF5UC3ekCR+6ZCq6rbc+jZ
+ +lq+0E2Qh3ZWW09pHTewinipHCOjIqo=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b2525b6 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=pEMZHuED1BQ7wfAE7g8A:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180049
 
-On Fri, Dec 18, 2026 at 01:50:45AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TCG Algorithm Registry assigns identifiers used by both TPM commands
-> and measured boot. Users of these identifiers should not have to include
-> the TPM command definitions.
-> 
-> Move the assigned values to a standalone header and use the TCG_ALG_
-> prefix from Table 2 of the registry. Keep the TPM-specific error value
-> and PCR bank limit in <linux/tpm_command.h>.
-> 
-> Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-> Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Hi Sumit,
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
-
-> ---
->  MAINTAINERS                               |  1 +
->  drivers/char/tpm/tpm-sysfs.c              | 24 ++++++++---------
->  drivers/char/tpm/tpm1-cmd.c               |  2 +-
->  drivers/char/tpm/tpm2-cmd.c               | 18 ++++++-------
->  drivers/char/tpm/tpm2-sessions.c          | 32 +++++++++++------------
->  include/linux/tcg.h                       | 21 +++++++++++++++
->  include/linux/tpm_command.h               | 22 +++-------------
->  security/integrity/ima/ima_crypto.c       |  4 +--
->  security/keys/trusted-keys/trusted_tpm2.c |  4 +--
->  9 files changed, 67 insertions(+), 61 deletions(-)
->  create mode 100644 include/linux/tcg.h
+On 18-12-2026 01:11 pm, Sumit Garg wrote:
+>> Add support for a TEE client driver which forwards calls from the Inline
+>> Crypto Engine (ICE) driver to the OPTEE ICE Pseudo-TA.
+>>
+>> The ICE PTA supports both ICE Legacy and Standard modes. In Standard mode
+>> Hardware Key Manager v1 is supported.
+>>
+>> Signed-off-by: Harshal Dev <harshal.dev@oss.qualcomm.com>
+>>
+>> diff --git a/MAINTAINERS b/MAINTAINERS
+>> index 93abbb315065..1d0896c4bc8f 100644
+>> --- a/MAINTAINERS
+>> +++ b/MAINTAINERS
+>> @@ -23011,6 +23011,13 @@ F:	Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml
+>>  F:	drivers/soc/qcom/ice.c
+>>  F:	include/soc/qcom/ice.h
+>>  
+>> +QUALCOMM INLINE CRYPTO ENGINE TEE SERVICE
+>> +M:	Harshal Dev <harshal.dev@oss.qualcomm.com>
+>> +L:	linux-arm-msm@vger.kernel.org
+>> +L:	linux-crypto@vger.kernel.org
+>> +S:	Maintained
+>> +F:	drivers/firmware/qcom/qcom_ice_tee.c
+>> +
+>>  QUALCOMM INTERCONNECT BWMON DRIVER
+>>  M:	Krzysztof Kozlowski <krzk@kernel.org>
+>>  L:	linux-arm-msm@vger.kernel.org
+>> diff --git a/drivers/firmware/qcom/Kconfig b/drivers/firmware/qcom/Kconfig
+>> index 3ad22f8fc3e5..189ada7fdcd6 100644
+>> --- a/drivers/firmware/qcom/Kconfig
+>> +++ b/drivers/firmware/qcom/Kconfig
+>> @@ -25,6 +25,15 @@ config QCOM_PAS_TEE
+>>  	  Enable the generic Peripheral Authentication Service (PAS) provided
+>>  	  by the firmware TEE implementation as the backend.
+>>  
+>> +config QCOM_ICE_TEE
+>> +	tristate
+>> +	depends on TEE
+>> +	depends on !CPU_BIG_ENDIAN
+>> +	default m if ARCH_QCOM
+>> +	help
+>> +	  Enable the generic Inline Crypto Engine (ICE) firmware service TEE
+>> +	  implementation as a backend.
+>> +
+>>  config QCOM_SCM
+>>  	tristate "Qualcomm PAS SCM interface driver" if ARCH_QCOM || COMPILE_TEST
+>>  	select QCOM_PAS
+>> diff --git a/drivers/firmware/qcom/Makefile b/drivers/firmware/qcom/Makefile
+>> index 88ce74d74c3e..5ef64f17e6e5 100644
+>> --- a/drivers/firmware/qcom/Makefile
+>> +++ b/drivers/firmware/qcom/Makefile
+>> @@ -11,3 +11,4 @@ obj-$(CONFIG_QCOM_QSEECOM)	+= qcom_qseecom.o
+>>  obj-$(CONFIG_QCOM_QSEECOM_UEFISECAPP) += qcom_qseecom_uefisecapp.o
+>>  obj-$(CONFIG_QCOM_PAS)		+= qcom_pas.o
+>>  obj-$(CONFIG_QCOM_PAS_TEE)	+= qcom_pas_tee.o
+>> +obj-$(CONFIG_QCOM_ICE_TEE)     += qcom_ice_tee.o
+>> diff --git a/drivers/firmware/qcom/qcom_ice_tee.c b/drivers/firmware/qcom/qcom_ice_tee.c
+>> new file mode 100644
+>> index 000000000000..694aa05847f0
+>> --- /dev/null
+>> +++ b/drivers/firmware/qcom/qcom_ice_tee.c
+>> @@ -0,0 +1,402 @@
+>> +// SPDX-License-Identifier: GPL-2.0
+>> +/*
+>> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+>> + */
+>> +
+>> +#include <linux/kernel.h>
+>> +#include <linux/module.h>
+>> +#include <linux/slab.h>
+>> +#include <linux/tee_drv.h>
+>> +#include <linux/uuid.h>
+>> +#include <linux/firmware/qcom/qcom_ice_tee.h>
+>> +
+>> +#include <soc/qcom/ice.h>
+>> +
+>> +#define PTA_QCOM_ICE_INVALIDATE_KEY		0
+>> +#define PTA_QCOM_ICE_SET_CONFIG_KEY		1
+>> +#define PTA_QCOM_ICE_GENERATE_KEY		2
+>> +#define PTA_QCOM_ICE_IMPORT_KEY			3
+>> +#define PTA_QCOM_ICE_EXPORT_KEY			4
+>> +#define PTA_QCOM_ICE_GET_RAW_SECRET		5
+>> +#define PTA_QCOM_ICE_HAS_WRAPPED_KEY_SUPPORT	6
+>> +
+>> +#define TEE_NUM_PARAMS				4
+>> +
+>> +struct qcom_ice_tee_private {
+>> +	struct device *dev;
 > 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 8eaabe2747c5..acd228dcfb60 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -28941,6 +28941,7 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
->  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
->  F:	Documentation/devicetree/bindings/tpm/
->  F:	drivers/char/tpm/
-> +F:	include/linux/tcg.h
->  F:	include/linux/tpm*.h
->  F:	include/uapi/linux/vtpm_proxy.h
->  F:	tools/testing/selftests/tpm2/
-> diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
-> index 533b0ae63541..4917b3390869 100644
-> --- a/drivers/char/tpm/tpm-sysfs.c
-> +++ b/drivers/char/tpm/tpm-sysfs.c
-> @@ -476,11 +476,11 @@ static ssize_t pcr_value_show(struct device *dev,
->   * pcr-<hash>, so it must not clash with any other names already
->   * in the sysfs directory.
->   */
-> -PCR_ATTR_BUILD(TPM_ALG_SHA1, sha1);
-> -PCR_ATTR_BUILD(TPM_ALG_SHA256, sha256);
-> -PCR_ATTR_BUILD(TPM_ALG_SHA384, sha384);
-> -PCR_ATTR_BUILD(TPM_ALG_SHA512, sha512);
-> -PCR_ATTR_BUILD(TPM_ALG_SM3_256, sm3);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA1, sha1);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA256, sha256);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA384, sha384);
-> +PCR_ATTR_BUILD(TCG_ALG_SHA512, sha512);
-> +PCR_ATTR_BUILD(TCG_ALG_SM3_256, sm3);
->  
->  
->  void tpm_sysfs_add_device(struct tpm_chip *chip)
-> @@ -500,19 +500,19 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
->  	/* add one group for each bank hash */
->  	for (i = 0; i < chip->nr_allocated_banks; i++) {
->  		switch (chip->allocated_banks[i].alg_id) {
-> -		case TPM_ALG_SHA1:
-> +		case TCG_ALG_SHA1:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha1;
->  			break;
-> -		case TPM_ALG_SHA256:
-> +		case TCG_ALG_SHA256:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha256;
->  			break;
-> -		case TPM_ALG_SHA384:
-> +		case TCG_ALG_SHA384:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha384;
->  			break;
-> -		case TPM_ALG_SHA512:
-> +		case TCG_ALG_SHA512:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sha512;
->  			break;
-> -		case TPM_ALG_SM3_256:
-> +		case TCG_ALG_SM3_256:
->  			chip->groups[chip->groups_cnt++] = &pcr_group_sm3;
->  			break;
->  		default:
-> @@ -530,9 +530,7 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
->  	}
->  
->  	/*
-> -	 * This will only trigger if someone has added an additional
-> -	 * hash to the tpm_algorithms enum without incrementing
-> -	 * TPM_MAX_HASHES.
-> +	 * Adding a new PCR hash algorithm here requires updating TPM_MAX_HASHES.
->  	 */
->  	WARN_ON(chip->groups_cnt > TPM_MAX_HASHES + 1);
->  }
-> diff --git a/drivers/char/tpm/tpm1-cmd.c b/drivers/char/tpm/tpm1-cmd.c
-> index 1f4e42db0cfa..7633c13e4933 100644
-> --- a/drivers/char/tpm/tpm1-cmd.c
-> +++ b/drivers/char/tpm/tpm1-cmd.c
-> @@ -740,7 +740,7 @@ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr)
->   */
->  int tpm1_get_pcr_allocation(struct tpm_chip *chip)
->  {
-> -	chip->allocated_banks[0].alg_id = TPM_ALG_SHA1;
-> +	chip->allocated_banks[0].alg_id = TCG_ALG_SHA1;
->  	chip->allocated_banks[0].digest_size = hash_digest_size[HASH_ALGO_SHA1];
->  	chip->allocated_banks[0].crypto_id = HASH_ALGO_SHA1;
->  	chip->nr_allocated_banks = 1;
-> diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-> index 0a5830b26177..f044a8115559 100644
-> --- a/drivers/char/tpm/tpm2-cmd.c
-> +++ b/drivers/char/tpm/tpm2-cmd.c
-> @@ -25,11 +25,11 @@ module_param(disable_pcr_integrity, bool, 0444);
->  MODULE_PARM_DESC(disable_pcr_integrity, "Disable integrity protection of TPM2_PCR_Extend");
->  
->  static const struct tpm2_hash tpm2_hash_map[] = {
-> -	{HASH_ALGO_SHA1, TPM_ALG_SHA1},
-> -	{HASH_ALGO_SHA256, TPM_ALG_SHA256},
-> -	{HASH_ALGO_SHA384, TPM_ALG_SHA384},
-> -	{HASH_ALGO_SHA512, TPM_ALG_SHA512},
-> -	{HASH_ALGO_SM3_256, TPM_ALG_SM3_256},
-> +	{HASH_ALGO_SHA1, TCG_ALG_SHA1},
-> +	{HASH_ALGO_SHA256, TCG_ALG_SHA256},
-> +	{HASH_ALGO_SHA384, TCG_ALG_SHA384},
-> +	{HASH_ALGO_SHA512, TCG_ALG_SHA512},
-> +	{HASH_ALGO_SM3_256, TCG_ALG_SM3_256},
->  };
->  
->  int tpm2_find_hash_alg(unsigned int crypto_id)
-> @@ -679,13 +679,13 @@ static int name_size(const u8 *name)
->  	u16 hash_alg = get_unaligned_be16(name);
->  
->  	switch (hash_alg) {
-> -	case TPM_ALG_SHA1:
-> +	case TCG_ALG_SHA1:
->  		return SHA1_DIGEST_SIZE + 2;
-> -	case TPM_ALG_SHA256:
-> +	case TCG_ALG_SHA256:
->  		return SHA256_DIGEST_SIZE + 2;
-> -	case TPM_ALG_SHA384:
-> +	case TCG_ALG_SHA384:
->  		return SHA384_DIGEST_SIZE + 2;
-> -	case TPM_ALG_SHA512:
-> +	case TCG_ALG_SHA512:
->  		return SHA512_DIGEST_SIZE + 2;
->  	default:
->  		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
-> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-> index dd2d2c89612f..06cc6d1bba25 100644
-> --- a/drivers/char/tpm/tpm2-sessions.c
-> +++ b/drivers/char/tpm/tpm2-sessions.c
-> @@ -878,13 +878,13 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
->  
->  	/* symmetric encryption parameters */
->  	/* symmetric algorithm */
-> -	tpm_buf_append_u16(buf, TPM_ALG_AES);
-> +	tpm_buf_append_u16(buf, TCG_ALG_AES);
->  	/* bits for symmetric algorithm */
->  	tpm_buf_append_u16(buf, AES_KEY_BITS);
->  	/* symmetric algorithm mode (must be CFB) */
-> -	tpm_buf_append_u16(buf, TPM_ALG_CFB);
-> +	tpm_buf_append_u16(buf, TCG_ALG_CFB);
->  	/* hash algorithm for session */
-> -	tpm_buf_append_u16(buf, TPM_ALG_SHA256);
-> +	tpm_buf_append_u16(buf, TCG_ALG_SHA256);
->  
->  	rc = tpm_ret_to_err(tpm_transmit_cmd(chip, 0, "TPM2_StartAuthSession"));
->  	if (!rc)
-> @@ -967,7 +967,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/*
->  	 * Now we have the public area, compute the name of the object.
->  	 */
-> -	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
-> +	put_unaligned_be16(TCG_ALG_SHA256, resp_name);
->  	sha256(&buf->data[offset_t], len, resp_name + 2);
->  
->  	/* validate the public key */
-> @@ -975,14 +975,14 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  		goto err;
->  
->  	/* key type (must be what we asked for) */
-> -	if (val != TPM_ALG_ECC)
-> +	if (val != TCG_ALG_ECC)
->  		goto err_inval;
->  
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
->  
->  	/* name algorithm */
-> -	if (val != TPM_ALG_SHA256)
-> +	if (val != TCG_ALG_SHA256)
->  		goto err_inval;
->  
->  	if (!tpm_buf_read_u32(buf, &offset_t, &val32))
-> @@ -1001,7 +1001,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/* symmetric key parameters */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_AES)
-> +	if (val != TCG_ALG_AES)
->  		goto err_inval;
->  
->  	/* symmetric key length */
-> @@ -1013,13 +1013,13 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/* symmetric encryption scheme */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_CFB)
-> +	if (val != TCG_ALG_CFB)
->  		goto err_inval;
->  
->  	/* signing scheme */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_NULL)
-> +	if (val != TCG_ALG_NULL)
->  		goto err_inval;
->  
->  	/* ECC Curve */
-> @@ -1031,7 +1031,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  	/* KDF Scheme */
->  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
->  		goto err;
-> -	if (val != TPM_ALG_NULL)
-> +	if (val != TCG_ALG_NULL)
->  		goto err_inval;
->  
->  	/* extract public key (x and y points) */
-> @@ -1172,10 +1172,10 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
->  	 */
->  
->  	/* key type */
-> -	tpm_buf_append_u16(template, TPM_ALG_ECC);
-> +	tpm_buf_append_u16(template, TCG_ALG_ECC);
->  
->  	/* name algorithm */
-> -	tpm_buf_append_u16(template, TPM_ALG_SHA256);
-> +	tpm_buf_append_u16(template, TCG_ALG_SHA256);
->  
->  	/* object properties */
->  	tpm_buf_append_u32(template, TPM2_OA_NULL_KEY);
-> @@ -1186,22 +1186,22 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
->  	/* BEGIN parameters: key specific; for ECC*/
->  
->  	/* symmetric algorithm */
-> -	tpm_buf_append_u16(template, TPM_ALG_AES);
-> +	tpm_buf_append_u16(template, TCG_ALG_AES);
->  
->  	/* bits for symmetric algorithm */
->  	tpm_buf_append_u16(template, AES_KEY_BITS);
->  
->  	/* algorithm mode (must be CFB) */
-> -	tpm_buf_append_u16(template, TPM_ALG_CFB);
-> +	tpm_buf_append_u16(template, TCG_ALG_CFB);
->  
->  	/* scheme (NULL means any scheme) */
-> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
-> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
->  
->  	/* ECC Curve ID */
->  	tpm_buf_append_u16(template, TPM2_ECC_NIST_P256);
->  
->  	/* KDF Scheme */
-> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
-> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
->  
->  	/* unique: key specific; for ECC it is two zero size points */
->  	tpm_buf_append_u16(template, 0);
-> diff --git a/include/linux/tcg.h b/include/linux/tcg.h
-> new file mode 100644
-> index 000000000000..e85ec46d9aa3
-> --- /dev/null
-> +++ b/include/linux/tcg.h
-> @@ -0,0 +1,21 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/* Copyright (C) 2026 Opinsys Oy */
-> +
-> +#ifndef _LINUX_TCG_H
-> +#define _LINUX_TCG_H
-> +
-> +/* TCG Algorithm Registry, version 2.0, Table 2: TCG_ALG_ID */
-
-Nit: Is it perhaps worth expanding TCG to "Trusted Computing Group 
-(TCG)" here, to help those who aren't as familiar with it?
-
-> +enum tcg_algorithm {
-> +	TCG_ALG_SHA1		= 0x0004,
-> +	TCG_ALG_AES		= 0x0006,
-> +	TCG_ALG_KEYEDHASH	= 0x0008,
-> +	TCG_ALG_SHA256		= 0x000B,
-> +	TCG_ALG_SHA384		= 0x000C,
-> +	TCG_ALG_SHA512		= 0x000D,
-> +	TCG_ALG_NULL		= 0x0010,
-> +	TCG_ALG_SM3_256		= 0x0012,
-> +	TCG_ALG_ECC		= 0x0023,
-> +	TCG_ALG_CFB		= 0x0043,
-> +};
-> +
-> +#endif /* _LINUX_TCG_H */
-> diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-> index ccdea1ef43bc..ba6fc24d16df 100644
-> --- a/include/linux/tpm_command.h
-> +++ b/include/linux/tpm_command.h
-> @@ -1,8 +1,10 @@
->  /* SPDX-License-Identifier: GPL-2.0 */
-> +
->  #ifndef __LINUX_TPM_COMMAND_H__
->  #define __LINUX_TPM_COMMAND_H__
->  
->  #include <crypto/sha2.h>
-> +#include <linux/tcg.h>
->  
->  /*
->   * == TPM 1 Family Chips ==
-> @@ -454,20 +456,7 @@ struct tpm2_context {
->   */
->  #define TPM2_MAX_PCR_BANKS	8
->  
-> -/* If you add a new hash to this, increment TPM_MAX_HASHES below */
-> -enum tpm_algorithms {
-> -	TPM_ALG_ERROR		= 0x0000,
-> -	TPM_ALG_SHA1		= 0x0004,
-> -	TPM_ALG_AES		= 0x0006,
-> -	TPM_ALG_KEYEDHASH	= 0x0008,
-> -	TPM_ALG_SHA256		= 0x000B,
-> -	TPM_ALG_SHA384		= 0x000C,
-> -	TPM_ALG_SHA512		= 0x000D,
-> -	TPM_ALG_NULL		= 0x0010,
-> -	TPM_ALG_SM3_256		= 0x0012,
-> -	TPM_ALG_ECC		= 0x0023,
-> -	TPM_ALG_CFB		= 0x0043,
-> -};
-> +#define TPM_ALG_ERROR		0x0000
->  
->  /*
->   * The locality (0 - 4) for a TPM, as defined in section 3.2 of the
-> @@ -492,10 +481,7 @@ struct tpm_bank_info {
->  	u16 crypto_id;
->  };
->  
-> -/*
-> - * Maximum number of hashing algorithms a TPM can have.  This is
-> - * basically a count of every hash in tpm_algorithms above
-> - */
-> +/* Number of hash algorithms supported by the TPM PCR bank code. */
->  #define TPM_MAX_HASHES		5
->  
->  struct tpm_digest {
-> diff --git a/security/integrity/ima/ima_crypto.c b/security/integrity/ima/ima_crypto.c
-> index 0d72b48249ee..bd8d40a9d711 100644
-> --- a/security/integrity/ima/ima_crypto.c
-> +++ b/security/integrity/ima/ima_crypto.c
-> @@ -342,7 +342,7 @@ int ima_calc_field_array_hash(struct ima_field_data *field_data,
->  	if (rc)
->  		return rc;
->  
-> -	entry->digests[ima_sha1_idx].alg_id = TPM_ALG_SHA1;
-> +	entry->digests[ima_sha1_idx].alg_id = TCG_ALG_SHA1;
->  
->  	for (i = 0; i < NR_BANKS(ima_tpm_chip) + ima_extra_slots; i++) {
->  		if (i == ima_sha1_idx)
-> @@ -466,7 +466,7 @@ static int ima_calc_boot_aggregate_tfm(char *digest, u16 alg_id,
->  	 * in a typical PCR allocation. Registers 8-9 are only included in
->  	 * non-SHA1 boot_aggregate digests to avoid ambiguity.
->  	 */
-> -	if (alg_id != TPM_ALG_SHA1) {
-> +	if (alg_id != TCG_ALG_SHA1) {
->  		for (i = TPM_PCR8; i < TPM_PCR10; i++) {
->  			ima_pcrread(i, &d);
->  			rc = crypto_shash_update(shash, d.digest,
-> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-> index 3d7a23a7584e..7974b99f9cf2 100644
-> --- a/security/keys/trusted-keys/trusted_tpm2.c
-> +++ b/security/keys/trusted-keys/trusted_tpm2.c
-> @@ -263,7 +263,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
->  
->  	/* public */
->  	tpm_buf_append_u16(buf, 5 * sizeof(u16) + sizeof(u32) + private->policydigest_len);
-> -	tpm_buf_append_u16(buf, TPM_ALG_KEYEDHASH);
-> +	tpm_buf_append_u16(buf, TCG_ALG_KEYEDHASH);
->  	tpm_buf_append_u16(buf, hash);
->  
->  	/* key properties */
-> @@ -277,7 +277,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
->  	tpm_buf_append(buf, private->policydigest, private->policydigest_len);
->  
->  	/* public parameters */
-> -	tpm_buf_append_u16(buf, TPM_ALG_NULL);
-> +	tpm_buf_append_u16(buf, TCG_ALG_NULL);
->  	tpm_buf_append_u16(buf, 0);
->  
->  	/* outside info */
-> -- 
-> 2.47.3
+> This isn't used anywhere, drop it.
 > 
+>> +	struct tee_context *ctx;
+>> +	u32 session_id;
+>> +};
+>> +
+>> +static int qcom_ice_tee_invalidate_key(struct device *dev, u32 index)
+>> +{
+>> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+>> +	struct tee_ioctl_invoke_arg inv_arg = {
+>> +		.func = PTA_QCOM_ICE_INVALIDATE_KEY,
+>> +		.session = data->session_id,
+>> +		.num_params = TEE_NUM_PARAMS,
+>> +	};
+>> +	struct tee_param param[TEE_NUM_PARAMS] = {
+>> +		[0] = {
+>> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+>> +			.u.value.a = index,
+>> +			.u.value.b = 0,
+>> +		}
+>> +	};
+>> +	int ret;
+>> +
+>> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
+>> +	if (ret < 0 || inv_arg.ret != 0)
+>> +		ret = ret ?: -EINVAL;
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +static int qcom_ice_tee_set_key(struct device *dev, u32 index,
+>> +				const u8 *key, u32 key_size,
+>> +				enum qcom_ice_cipher cipher,
+>> +				u32 data_unit_size)
+>> +{
+>> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+>> +	struct tee_ioctl_invoke_arg inv_arg = {
+>> +		.func = PTA_QCOM_ICE_SET_CONFIG_KEY,
+>> +		.session = data->session_id,
+>> +		.num_params = TEE_NUM_PARAMS,
+>> +	};
+>> +	struct tee_param param[TEE_NUM_PARAMS] = {
+>> +		[0] = {
+>> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+>> +			.u.value.a = index,
+>> +			.u.value.b = cipher,
+>> +		},
+>> +		[1] = {
+>> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_VALUE_INPUT,
+>> +			.u.value.a = data_unit_size,
+>> +		},
+>> +		[2] = {
+>> +			.attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT,
+>> +		}
+>> +	};
+>> +	struct tee_shm *key_shm;
+>> +	u8 *key_buf;
+>> +	int ret;
+>> +
+>> +	key_shm = tee_shm_alloc_kernel_buf(data->ctx, key_size);
+>> +	if (IS_ERR(key_shm))
+>> +		return PTR_ERR(key_shm);
+>> +
+>> +	key_buf = tee_shm_get_va(key_shm, 0);
+>> +	if (IS_ERR(key_buf)) {
+>> +		ret = PTR_ERR(key_buf);
+>> +		goto exit;
+>> +	}
+>> +
+>> +	memcpy(key_buf, key, key_size);
+>> +	param[2].u.memref.shm = key_shm;
+>> +	param[2].u.memref.size = key_size;
+>> +
+>> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
+>> +	memzero_explicit(key_buf, key_size);
+>> +	if (ret < 0 || inv_arg.ret != 0) {
+>> +		dev_err(dev,
+>> +			"ICE set_key failed, idx=%u, ret=%d, err=0x%x\n",
+>> +			index, ret, inv_arg.ret);
+>> +		ret = ret ?: -EINVAL;
+>> +	}
+>> +exit:
+>> +	tee_shm_free(key_shm);
+>> +	return ret;
+>> +}
+>> +
+>> +static int qcom_ice_tee_wrapped_key_call(struct device *dev, u32 cmd,
+>> +					 const u8 *in, size_t in_size,
+>> +					 u8 *out, size_t out_size)
+>> +{
+>> +	struct qcom_ice_tee_private *data = dev_get_drvdata(dev);
+>> +	struct tee_ioctl_invoke_arg inv_arg = {
+>> +		.func = cmd,
+>> +		.session = data->session_id,
+>> +		.num_params = TEE_NUM_PARAMS,
+>> +	};
+>> +	struct tee_param param[TEE_NUM_PARAMS] = { };
+>> +	struct tee_shm *in_shm = NULL;
+>> +	struct tee_shm *out_shm = NULL;
+>> +	size_t out_buf_size;
+>> +	u8 *buf;
+>> +	int ret;
+>> +
+>> +	if (in && in_size) {
+>> +		in_shm = tee_shm_alloc_kernel_buf(data->ctx, in_size);
+>> +		if (IS_ERR(in_shm))
+>> +			return PTR_ERR(in_shm);
+>> +
+>> +		buf = tee_shm_get_va(in_shm, 0);
+>> +		if (IS_ERR(buf)) {
+>> +			ret = PTR_ERR(buf);
+>> +			goto exit;
+>> +		}
+>> +		memcpy(buf, in, in_size);
+>> +
+>> +		param[0].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_INPUT;
+>> +		param[0].u.memref.shm = in_shm;
+>> +		param[0].u.memref.size = in_size;
+>> +	}
+>> +
+>> +	if (out && out_size) {
+>> +		out_shm = tee_shm_alloc_kernel_buf(data->ctx, out_size);
+>> +		if (IS_ERR(out_shm)) {
+>> +			ret = PTR_ERR(out_shm);
+>> +			goto exit;
+>> +		}
+>> +
+>> +		param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
+>> +		param[1].u.memref.shm = out_shm;
+>> +		param[1].u.memref.size = out_size;
+>> +	}
+>> +
+>> +	ret = tee_client_invoke_func(data->ctx, &inv_arg, param);
+>> +	if (ret < 0 || inv_arg.ret != 0) {
+>> +		dev_err(dev,
+>> +			"ICE cmd %u failed, ret=%d, err=0x%x\n",
+>> +			cmd, ret, inv_arg.ret);
+>> +		ret = ret ?: -EINVAL;
+>> +		goto exit;
+>> +	}
+>> +
+>> +	if (out && out_size) {
+>> +		out_buf_size = param[1].u.memref.size;
+>> +		if (out_size != out_buf_size) {
+>> +			ret = -EINVAL;
+>> +			goto exit;
+>> +		}
+>> +
+>> +		buf = tee_shm_get_va(out_shm, 0);
+>> +		if (IS_ERR(buf)) {
+>> +			ret = PTR_ERR(buf);
+>> +			goto exit;
+>> +		}
+>> +		memcpy(out, buf, out_buf_size);
+>> +		memzero_explicit(buf, out_buf_size);
+>> +	}
+>> +exit:
+>> +	if (in_shm && !IS_ERR(in_shm)) {
+> 
+> tee_shm_get_va() can't fail at offset 0 for a buffer allocated via
+> tee_shm_alloc_kernel_buf(). Rather get the VA once right after each
+> allocation and reuse it here, instead of looking it up again just for
+> clearing.
+
+Ack, will introduce separate in_buf and out_buf for storing VA once to
+to avoid calling the tee_shm_get_va() again.
+
+> Also, the output buffer is already cleared above on success,
+> so it gets cleared twice.
+
+Ack, will clean it only once on the exit path.
+
+Regards,
+Harshal
+
+> 
+> -Sumit
 > 
 
-J.
-
--- 
-May you live in interesting times.
