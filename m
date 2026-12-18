@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797599194;
-	b=sKVixWyO7C5HM2LoSkvsNmNvyie6EKM0v2tsUsJWLb9aDs7USPh3CLryrnZV5FoVpIL1
-	 GX3swVodaGuf3q9Rt5ADVGIE/xyDEzzivS7tL33qmOv6AnI8IYZHy3qwYo5QPyeebOprF
-	 CZCPjJ2MWI/ihCPiaD0JfdeawApwGx7yse0oLOK4Y0jSlxciVD/6W/W9si4xDhg4382s0
-	 8FJYXXE4eemsMay5okh17/VVzE/P8y6sluJUqn6iAwZTvMWE/ijHrZ8cnSrvVBIEvW18b
-	 rppnlq9VEDIu4vogsULs5qclANO2jHydNeM/Y9Vtufoe3kkkbDNBUR27Zyae7+jXlWw==
+	t=1797599209;
+	b=bFRok26L6rrIVK018PrDbYGDy9Idj7mcWjTh3Rxv+gJRjgNbxXr5neSPsGdLwfBln8ok
+	 aO9UU1Uvset6fw5i1HO58nJ3CX1BJVLUwjT0W6WxehZU0L+BG96GkYZw7Y26uv3U3mFhN
+	 DHkdkrFb2SMhtzfAeus5IpVOUBaMmi21F5l/r8D9eGelSYVgHSe34ZY+QcN8nyUeOrUfI
+	 CtxrwqLf65HQ5d6jC4HVNWN9EL6NyWdvuKMqwOPysjixtJLt7l8ID5OeiKsnvEXk5xNf2
+	 INBjtx/siSvtTpDLKxuYIb5FjPigoGPgl9kL9VxAC6yc8RcvpjUtzi16lwZJFvUWS4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797599194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797599209;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ROJOtrqae2L+H0tWdKilCyjWbHYMxGDSl70JDw6S4I4=;
-	b=hg9kSZvzlL9SFMkCKNPKi49a00zb7xgsrALBOsM0w2kdivbv52uOiqd7w6xr+YVHkwou
-	 H47roqKuzcYsErJlZO4OFUxzVdWSLVcHWTxqSUWcuf/6NRvjIhnu9Y4lEQoxmADWxE8Vo
-	 c7R+fFz/ecSabRgOxHHF4EsW05nUFmgAXCePStgXrejjgtU2h4AtHBOe8pDtLG6HYhGkt
-	 ZHtLeZXKKV+yy/EGCYxHgYucrt4vQkfXSqHzGdXF+hJQ0nU+RKrSDVRSBg3m3IKqHDF+g
-	 CkdArcV27SkCU+IIIPTVfSCxCgGBNvwP2AdDmftt2kM8pqyo5EmZCIj3pgbPRoulqfw==
+	bh=kw7nJFSbsx0T3vTeQ8wALtPsKDppxLg4Q4fVRNvR+fQ=;
+	b=awwlXJyIX1Wy4yHm6BKYU+jwyl3yUWpd8zGA0hLHnU3/nPjbmOTbDEzW/rJamHA3viA/
+	 jjX9DYx+wyJDZp3Q5GylIBaufAImkmiEfygWhXOWqdHQWnwpvEc65JkRiIgbKGDUv7hbD
+	 0l0j92hooz9nGHt6Zgk04Egd+jVdg8oYBPF1LPSaOKYTYiL0wS/SZuXKDnRl8p/VqSeyn
+	 wnnK111ep4+VCPulaNvZATBF39arr1DMja9zU7LKOEXNu75NzU4BcbPk/O+RKchtpfxHb
+	 PyJOn3+pemTvRWRsANW564nqpUGmXLQzMP0wRKneqp+7zj9h+7R+sPPYlsr0LO8BsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="N/xS1TU4";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LqkX/wkp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DD2A0606A684;
-	Fri, 18 Dec 2026 13:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AF7ED606A697;
+	Fri, 18 Dec 2026 13:06:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N/xS1TU4
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7F83B1F000E8;
-	Fri, 18 Dec 2026 13:06:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqkX/wkp
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 13F6A1F000DE;
+	Fri, 18 Dec 2026 13:06:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599194;
-	bh=ROJOtrqae2L+H0tWdKilCyjWbHYMxGDSl70JDw6S4I4=;
+	s=k20260515; t=1797599209;
+	bh=kw7nJFSbsx0T3vTeQ8wALtPsKDppxLg4Q4fVRNvR+fQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N/xS1TU4pWUBLU4EbYqdHwgjs353H2EGAitHLOaZoFse/qL2z3Jp/XC1jw60unlnr
-	 GgtgQhDe5VNO0eXrOvlw0BVcOKJ/j+rIRsgD614k0PKEPO5UwT6Is+n2ofKshU5+J0
-	 dFTjJNTMCeozvSRIs55ftLP2G4baRGR2Wjo+9yPjiaRedyjt6Kv7cIH2vO2GYnB+X9
-	 SbZCit30eLmZTqupBGXluK4zCdPRWsoZqsz8ZGXbXVHpqfzijBrnPp9icQB0rfy3Hl
-	 NO9zc2t4a2KpDxq5uSajbmrsDUDzyzNek0LLpVJVQsFrooTdbcndl//DxYyiE6xWWX
-	 cJx4yr/jZ3B2w==
-Date: Fri, 18 Dec 2026 14:06:31 +0100
+	b=LqkX/wkpZ/W3Tdc2QGs8cESSi8jVDq4VlzZndwVyCjZvrnUITdQRgkDDRRbPT60vp
+	 MQDYLUVTPWBaBgxVzZPGgHZ5sJgFUM0/mXH/bdAM8afNUmcVbPDoTAMIWg2qNSgcZ4
+	 /h1Fg/wzc+wTNaaljSMtkhWtkKGvW6+khvap84hy82/P3wcMs4Vh2i4qVHhPJh0P20
+	 XRM+ekuJ5UWc//jbVj+hQkYvUyNxqyw9m4uY+WwcNrWqrbrEbgVhncxTAt1FGpAD6E
+	 vTMU4TABoztFZkh0b+gJgS4Uk2l81QVDcQne7fWfNejw3BgjNnIOBVxx/K/qDWiO4O
+	 jfLNM5Isq++IQ==
+Date: Fri, 18 Dec 2026 14:06:45 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -61,12 +61,12 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v3 06/23] dt-bindings: arm-smmu: document the support on
- Camano
-Message-ID: <psuo2wrskpnjizpmmcwcs3ksocfpxjteh5obi4e52jzd76hylw@2gumsjbk4ubi>
+	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 07/23] dt-bindings: mailbox: qcom-ipcc: document the
+ Camano Inter-Processor Communication Controller
+Message-ID: <fr6bl7jtnpgrpevfbovt6ueptruu5crbgp5pmy52lfvtrlxmeb@fa4y4bh3dizg>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-7-33971f121835@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -78,12 +78,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-6-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-7-33971f121835@inferno0230.in>
 
-On Fri, Dec 18, 2026 at 12:25:03PM +0000, Aditya Choudhury wrote:
-> Add the compatible string for the APPS SMMU (MMU-500) present on the
-> Qualcomm Camano SoC.
+On Fri, Dec 18, 2026 at 12:25:04PM +0000, Aditya Choudhury wrote:
+> Document the Inter-Processor Communication Controller on the Camano SoC.
 > 
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
 
