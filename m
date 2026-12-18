@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581509;
-	b=e21hQ3GgvvgVI4HfrriPsnO9Hf4AK6dg4ZK0nVYTjo7ZD3mSZDLUp5K5+QACxhs/VFaZ
-	 WHfJh1pq7w7CsQtVYvqR+QK6Cw2wWsV+qUZjcRkhD7HLYuDT3sfdXTTcjNoSJr/RYzkKC
-	 nEYjrckG9HC8lPqoCzlVGwr2nptY3ouXOYLWjzVsJE4/VUIXknBYlPL7emV3zchW3kAEv
-	 ZlPMTbpiNyqV8q4n14WqAp63avvpvvt2JHNOjEzByjqyqOUD73bWs8VrJTLb82pCgod+2
-	 k9hbGqXQeLY5tqhTgGnFaBmAApmFqCO95exIjUy997h0wgqaeCZsG5xM1ECCPtLPXIQ==
+	t=1797583436;
+	b=fwmGWigG3Qf7O+XcRmEQ5eKKS9ta3+EKLncUqeGFjHhA4kE3twGjPTnl2jIkdNYZ+W/S
+	 HwQInWhVLt0he/sagv0Hcyfi8ugVl8JOLV0LyfOR0zxSutNq+F7XH+9LcpUYEU+zyp/uR
+	 1skwYc8KnEWbUFDy+0VcldLSCEI8dg4363Fm1htpanciRfA61+JnTeiELQM5VGReb/Hif
+	 pgua1cQme4H1FNyaRfp4Oam/V0GJiAqp0WrLVAjVC1aY11QXJrwFqa/rGNazJXbBtrduL
+	 vruSDn6AmetH9k1mSdf7yMtCIIB8shf6i1e+57of/3MOGzkXgrN8/iM3XHHjbMzg2fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581509;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=FOpkiuYE2gxZwdaZZVc2UZDQVlIb+yhFkfdA18NIAA4=;
-	b=bpU4TiCgKMzDJOLR4KwyGIpniVw86/8g5TR65MV/xuhntICT1YmkDSUPB588YW4dxtlA
-	 bkHuvSS4U/BXtbaHCOY6AchZLoN9jEDrPlXxF910nKvR/PTpoxXBOF1MS34rAGkBxO71+
-	 k0UB1cRBUT0xB+MR2t0ChEnm4iFYo78mKmbPHJP9QUXsx2bfIIpFNPHulZ+HcUe34mbfj
-	 a2EgFWDluw65AUmQuV1APJ7BIxcTiGnD1PanXF/QnkkOAuWxeMHmzdMq50EW7ZJyWPXND
-	 0rwiLU/PImLGA7lcTNDwD3ax0J5q+8PBSGk35NQhNl1mpjWhSg2Ke9hQR2LB7ZVjkFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=SgpgkXriJQjFUVJvFC0E7qH0wMlLfzqPh81mIA+rtnM=;
+	b=XKqh1MJ/gF3ATTjddMmKG/3WnOhukW9BIX4c6FoKX+IjHKUq3lR6LfqN9cpoChwVJceV
+	 dS3X2lsdvfwMUQMKmMC6X3xb0CTyl7mBkj0KjAe9Z3EDr5zhS7UZJM77IS2xaQ+7OweDx
+	 5WHKpA/DK6Ov88ozfyXr8rj2XPfyqjASPLSqpDi2gUGE+hlLO8HO3UAt0SEugOtBbgeSZ
+	 6Arz9jqKtlfWIshFSCT4bhdW/Sit0syYAK3MIEwAMMjAt6LjIIGt6g48ViBkZlSgICU1j
+	 yPPi7P5cgkTHPAZrYKINMZCfJMaYlbClKh4sqpYzx5kq+VOzd7INfq3KNVYKgrTngdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=YQeVewq5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mxDR4QH5;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BY0wbFZv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173E9606A32D
-	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 08:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 173E9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53387606A33D;
+	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=YQeVewq5;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=mxDR4QH5
-Date: Fri, 18 Dec 2026 09:11:45 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797581507;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FOpkiuYE2gxZwdaZZVc2UZDQVlIb+yhFkfdA18NIAA4=;
-	b=YQeVewq5awPrfHLehzXRMAZjDBtdTzMVjheh8yOAEmldpNDkc7BUbLdJl8orXuZRLYTaMf
-	cMQ+7FG8ibWSFQDQSVCFnSYLEFBJu/bRU3zo/AjIBC9Hf2ngLI9mtfXPafgwLiEtx7SE40
-	cOr4Cl/f5ifvlzyPlQpOXSyeBFDdVFdtSwQ8O494qhsrUuCEcfzCKpvA58rJn4vrsSyV4I
-	aCMCdr77MMoL2aVTPEG3741guDrBPmU9vu3IG9FG6OkaLJdsL7NrQUyCk5DfYFabNjPAOY
-	uWZcbxjl/zjPj6CBB7DwAvXMkv4YotQRHi/iFeAlou/qSJ4mF5rLHuWG7nfSuQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797581507;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FOpkiuYE2gxZwdaZZVc2UZDQVlIb+yhFkfdA18NIAA4=;
-	b=mxDR4QH57TOwboCQLpNp00R5txSyaYcdFjrpHyf+pD1okl5X+uLZEBTzp+pQFlBHFLUscG
-	4EqUrw1s7Xd7WiBw==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Lukas Beckmann <lbckmnn@mailbox.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH 0/2] lib/crypto: x86/sha2: Limit FPU sections to 4 KiB
-Message-ID: <20261218081145.Tp1nRCpt@linutronix.de>
-References: <20261213-b4-x86-sha-fpu-chunking-v1-0-2e5de73b7e92@mailbox.org>
- <20261213184619.GA2106@sol>
- <20261217141014.yUYAtdbC@linutronix.de>
- <20261217233844.GC1493153@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BY0wbFZv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BFB61F000DC;
+	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797583436;
+	bh=SgpgkXriJQjFUVJvFC0E7qH0wMlLfzqPh81mIA+rtnM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BY0wbFZvcKnjyho2nuQEf1PI0wBwkLGKbjFQJcGKF199lGWrYZtBZu8vmn/XtcXcD
+	 5It2ddNxukTG4VFdS4vLtib0brGavI99MerIDQvIfIfw+eY/UqD0Zq6n8sd5FJJbsQ
+	 zd9D78u2DTOFl9dbHZ6o41V96AHWyaHtooW9nbTd83BeYPdvioF6v0NvCIenQa8p5W
+	 dP82YBw5mxCmuDVpcd6dNEPvT/fqSXAvZsyvuSmfbrYzlrzgHTEGZxCJfFrB4BPlI4
+	 wEFBWcX75zDmGULLJLonGDmY3Mdjnn8irnQSzK9E8hw4pNzQA6WKSnoiuzC0vzgoVq
+	 fRrQN8W/ywlCA==
+Date: Fri, 18 Dec 2026 09:43:53 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	"David S. Miller" <davem@davemloft.net>, Radu Rendec <radu@rendec.net>, Georgi Djakov <djakov@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Srinivas Kandagatla <srini@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Zhang Rui <rui.zhang@intel.com>, linux-crypto@vger.kernel.org, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, Robin Murphy <robin.murphy@arm.com>, 
+	Rob Herring <robh@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Will Deacon <will@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Robert Marko <robimarko@gmail.com>, Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lukasz Luba <lukasz.luba@arm.com>, linux-usb@vger.kernel.org, 
+	Jassi Brar <jassisinghbrar@gmail.com>, linux-arm-kernel@lists.infradead.org, linux-mmc@vger.kernel.org, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amit Kucheria <amitk@kernel.org>, linux-phy@lists.infradead.org, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Manivannan Sadhasivam <mani@kernel.org>, Frank Li <Frank.Li@kernel.org>, iommu@lists.linux.dev
+Subject: Re: [PATCH v2 11/22] dt-bindings: soc: qcom,aoss-qmp: document the
+ Camano Always-On Subsystem side channel
+Message-ID: <20261218-noisy-invincible-pelican-cedcbb@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-11-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -80,46 +76,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261217233844.GC1493153@google.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-11-05cf157bf454@inferno0230.in>
 
-On 2026-12-17 23:38:44 [+0000], Eric Biggers wrote:
-> On Thu, Dec 17, 2026 at 03:10:14PM +0100, Sebastian Andrzej Siewior wrote:
-> > > Do you think 4 KiB is the right number (3.1 =CE=BCs at 1235 MB/s SHA-=
-256, or
-> > > 11.0 =CE=BCs at 370 MB/s SHA-256)?  Some of the existing code uses 4 =
-KiB, but
-> > > I think it was fairly arbitrary, and it doesn't really account for how
-> > > fast these algorithms actually are when acceleration is available.
-> >=20
-> > 4KiB is usually chosen because the crypto code does also scatter/ gather
-> > page walk which bounded by page size. During the page walk we need to be
-> > able to sleep (on PREEMPT_RT) so we ended up dropping the FPU between
-> > each page.
->=20
-> Historically yes, but in !CONFIG_HIGHMEM configurations there's no
-> longer any other reason the steps of the scatterlist walks have to be
-> limited to PAGE_SIZE.  I left in the clamping to PAGE_SIZE anyway (see
-> scatterwalk_clamp()) to preserve the old limit for now, but it's now an
-> artificial limit retained purely for the FPU/SIMD issue.  And of course
-> PAGE_SIZE varies by architecture, so it's an odd limit to use.
 
-Yes. It was a reasonable limit at the time :) For lower sizes the
-performance gets often worse if you have to leave the assembly and
-reload all registers. The 4KiB looked a like a good compromise. Yes
-there are larger pages but no yelling so far.
-Even for !RT it is probably not ideal to have long preempt-off phases
-here.
-If you intend not to have a limit here I would suggest to introduce
-ARCH_HAS_PREEMPTIBLE_FPU and lift this restriction there. X86 could
-follow arm64's example.
+On Mon, 14 Dec 2026 11:06:29 +0000, Aditya Choudhury wrote:
+> Document the Always-On Subsystem side channel on the Camano SoC.
+> 
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/soc/qcom/qcom,aoss-qmp.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-> (Also, the sleeping you refer to is caused by skcipher_walk's dynamic
-> memory allocations.  That's being fixed in new code such as crypto/aes.c
-> which does the scatterlist walk with no dynamic memory allocations.)
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-I see.
+Best regards,
+Krzysztof
 
-> - Eric
 
-Sebastian
+
+
