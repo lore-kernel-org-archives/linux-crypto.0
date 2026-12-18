@@ -1,77 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600930;
-	b=2wm2QGApO3VMWw65afswjwfvDlz/KuqKuu9wMpK+WXYg/8tWprMF/OxQ5RzeFjj8aFyX
-	 ubk4sDxIPUmrNMF0at2uKdmOMxTZJd2ouigRwHI5+/RCgYGD3IUXrXu0t58Vh/0iQlyaR
-	 0+n15Ml7XdWDtOzwZpNiCq4ipqqb7cow5nXpbxMFhhgQ8SHG5kkKH8KSnMarDXl0mJ58T
-	 JKocKoES6W1JltmeOXe+vmmnJfUqrcXW+SBMrnmyaSfe0xiOV5Iy7YWzKWdPqYIbx7I9G
-	 a5LHJl77b0k+9DjPFeMsiik7D771uOT/nPAHb8g83kSysBibPD1+GlM+d0hzKTuKTXA==
+	t=1797601328;
+	b=CaRB6prj+VtxvZYOcRvSMfq+6eGER/7CPElN274PmJoM/I63wP00n7KO5nMEgHksWl2j
+	 YWaDt2+zU9lOa/sv1yIbEQ90UHYgyAu5nr+TRYKAtWejwKHxtGkEj56MLePDOS2FWSzs3
+	 OmkZ/wQDwb6Vh7F+zonnUFeXbZTI/ZZFigqn1e5b0gailkSBytwXL9q6Z6AH8aFyH2iv0
+	 DeguO8+13WpnE71MmtpXYf4o0kfYD1nWpockoqpj7ZJMyCWSjgd3ccu0QNrircqghO9GX
+	 TLG2qwMx+7Gegk66LVynhCx3wSsMaoB2mPQFkq5sl+BNj0aciRMTJQLTLBhuSQT3tew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600930;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bxsyIWx711yrElUR3uSXkwDRGJi+u6bq4snf82L1/Co=;
-	b=leVzV2J3tqaEYlBK6k6XSIvDIA3L+H6b4zF/hnXMin2JRHyLTMaYiI0X4zyjWgqQGG1o
-	 Ykk9kUDi7YauVvS/3PeQ/UczAhcOaZh3mA5jRw3/8zeO4uKmpwL2GVaQ0WhsRA7/v/YEP
-	 M56kB+QZSX3IPfb+jDJvKRnTuAmv0AOVc4S38l6VfzQhHivSkVdS2E+W7cfP4ZxYSSwKL
-	 WyT9uIZ5ODIN5mCEZ49D7rQSbdsI9vcpSbJgzdOXlkRlEbJu3DcQXAzaLxVNlwkOBeq+f
-	 V7n/soVUz4OBqs6dHxesmnZj17gylXYlqsxo4Rc7GGgCx5d2aDbBgYsh/EJGGSqvU3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601328;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+	b=kjZ8GXfSQ5RUwgaH3yFFPszey+I1ZfyyLv/8CAY8AZxkjvGkm5ogrjcxs26/6GkHDw07
+	 gXdCjQHqYfgSN8lu7OW24GQ/aJl0NZdxXk1B7qL3SQqD5MfU+00KFTW5v7j1JB4ohKdOw
+	 /SEblh/L3IYghiou4MBnmOgqlb0UQ6USLimPd/D15OMhv2sLI/04ydp7eMUPj9XpyEygF
+	 BG+2jcl2L/W2dgAuKtLy3/Jmw551Ve56tT3VrnsvBxdbG0JuqZdacIUoIestl/PJ7iGgu
+	 8DOkWD9zyICFmJ/v+S1DzWD/BKZ1IpeAYiWe02/tKRyKGdXHO4aIdP4NdMo2JF2iOag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kfN/EvpH";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DW7fcTCo;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 23625606A32E;
-	Fri, 18 Dec 2026 13:35:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC35606A339;
+	Fri, 18 Dec 2026 13:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC35606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfN/EvpH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 306881F000DB;
-	Fri, 18 Dec 2026 13:35:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600929;
-	bh=bxsyIWx711yrElUR3uSXkwDRGJi+u6bq4snf82L1/Co=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kfN/EvpHP5eqy3BANV/EPmWXqyOJ5Tf/mLB4OTX88YsjLT7fEjmpDS7mQiRcF/FzN
-	 Vix7N7NoXt+jCy0vi5WHATagHL1rTVZPp/3zEe8oyUGR8VFCrTBeFa3xN8CQ1nA/Y8
-	 VMxPWfdgJWIrOySNP/Gbag2cRZF3ccMvJJcFbqDB+LlJnp4b2jkB0TxgmS6Or8ZIGM
-	 9Lmsyc9QUESZYMRwjlx8OU9lrQaH3t7gwhH7yeQDp2fCYE7fcUspFqxOtw8RALCYaF
-	 z9CKhCVMhkvvKZo+UA/O7cQ9JDYPRc/tFbFy1ZKki3jH/K0/CdCnpFQ/kE7363IlW9
-	 J5EckOml1Uscw==
-Date: Fri, 18 Dec 2026 15:35:26 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayU2nrbXkE-ekUjh@kernel.org>
-References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-39-jarkko@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DW7fcTCo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797601328; x=1829137328;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BbgPYjKBTpiG/HexKF9zMcY3JMAG5MO9my/tECbVyys=;
+  b=DW7fcTCouD/OdmIOy+gN2bfr3UShEK04MuuscF37AGNqeGIKz0sJjpOC
+   3OyH/mdyeOZTeHFRIjtxcgNIfOcOYO1hvMj4VaRYwOIgYmNU9p4HQl5Tx
+   IY1iQo4Gonfn+vK1EnPnAqg+Ymuxdowto4nJQExysk9waYsODWN9n59KL
+   n4KnzHVlX1JIRj3IsHuPjdA3keGwDCSZlB1MrRgCgD2H02KCFn2q3ejIu
+   DhpVngUfTWXSJhmG7DrI6Hnc0sHGLrxvdzLKWV9WGoCH6t6RmImnBgN+M
+   DamQPn8vprnFO9dmiP7vJLic2Nk0OIT4whLJbE0UBa3bpUvs2U+GaN9kR
+   Q==;
+X-CSE-ConnectionGUID: DWj6YYTyRRi6EX8oOeJgjQ==
+X-CSE-MsgGUID: RyAI++qDQeakKtVJ5rfMjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6786932"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6786932"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 05:42:07 -0800
+X-CSE-ConnectionGUID: +aUU9xw1Tiqn5AzBfdKxIQ==
+X-CSE-MsgGUID: x816aYqKTn+ZKp/yxfGeCg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17923563"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 18 Dec 2026 05:42:00 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeYDe-000000004cT-1EGu;
+	Fri, 18 Dec 2026 13:41:58 +0000
+Date: Fri, 18 Dec 2026 14:41:56 +0100
+From: kernel test robot <lkp@intel.com>
+To: Richard Cheng <icheng@nvidia.com>, bhelgaas@google.com,
+	dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com,
+	alison.schofield@intel.com, vishal.l.verma@intel.com,
+	karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com,
+	ogabbay@kernel.org, yangxingui@huawei.com,
+	James.Bottomley@hansenpartnership.com, mkp@kernel.org,
+	jeff.hugo@oss.qualcomm.com
+Cc: oe-kbuild-all@lists.linux.dev, iweiny@kernel.org, ming.li@zohomail.com,
+	carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-cxl@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+	mhi@lists.linux.dev, linux-crypto@vger.kernel.org,
+	qat-linux@intel.com, dmaengine@vger.kernel.org,
+	linux-media@vger.kernel.org, netdev@vger.kernel.org,
+	intel-wired-lan@lists.osuosl.org, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration
+ failure after reset
+Message-ID: <20261218143620.oMf2NyBE-lkp@intel.com>
+References: <20261217091617.24097-7-icheng@nvidia.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,64 +97,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217235106.2732079-39-jarkko@kernel.org>
+In-Reply-To: <20261217091617.24097-7-icheng@nvidia.com>
 
-On Fri, Dec 18, 2026 at 01:51:06AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
-> OpenSSL to create TPMKey files and load them through keyctl. Check that
-> the recovered key decrypts a dm-crypt volume. For example, run the
-> SHA-384 PolicyOR recovery case with an empty owner authorization:
-> 
->   TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
-> 
-> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Hi Richard,
 
-Test pass now with or without TCG_TPM2_HMAC using two TPM emulators:
+kernel test robot noticed the following build warnings:
 
-1. swtpm
-2. https://github.com/puavo-org/tpm2-library/releases/tag/1.6.1
+[auto build test WARNING on awilliam-vfio/next]
+[also build test WARNING on pci/for-linus drm-misc/drm-misc-next linus/master awilliam-vfio/for-linus v7.4-rc7]
+[cannot apply to linux-review/Richard-Cheng/PCI-MSI-Skip-MSI-MSI-X-restoration-when-config-space-is-inaccessible/20261116-145228 pci/next next-20261217]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-I also thought that it is good to provide a shim layer for TPM2
-appearing things (TSS's, CoCo enclaves, ...), so I decoupled the
-life-cycle surface:
+url:    https://github.com/intel-lab-lkp/linux/commits/Richard-Cheng/PCI-Report-inaccessible-devices-during-state-restoration/20261217-171611
+base:   https://github.com/awilliam/linux-vfio.git next
+patch link:    https://lore.kernel.org/r/20261217091617.24097-7-icheng%40nvidia.com
+patch subject: [PATCH v4 6/7] scsi: hisi_sas: Handle PCI state restoration failure after reset
+config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218143620.oMf2NyBE-lkp@intel.com/reproduce)
 
-	https://docs.rs/tpm2-service/1.6.1/tpm2_service/
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218143620.oMf2NyBE-lkp@intel.com/
 
-I.e. I want to keep exactly the tool under GPLv2 but all the enablers to
-implemented e.g., software TPMs are with MIT/Apache (tpm2-crypto,
-tpm2-vtpm, the previous tpm2-service, ...).
+All warnings (new ones prefixed by >>):
 
-Since there was Windows support contributed recently, I thought I need a
-HAL just in case.
+>> drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:6: warning: variable 'rc' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+    5164 |         if (!restore_status) {
+         |             ^~~~~~~~~~~~~~~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5168:6: note: uninitialized use occurs here
+    5168 |         if (rc) {
+         |             ^~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5164:2: note: remove the 'if' if its condition is always true
+    5164 |         if (!restore_status) {
+         |         ^~~~~~~~~~~~~~~~~~~~
+   drivers/scsi/hisi_sas/hisi_sas_v3_hw.c:5162:8: note: initialize the variable 'rc' to silence this warning
+    5162 |         int rc;
+         |               ^
+         |                = 0
+   1 warning generated.
 
-Despite all this complexity:
 
-$ tokei
-===============================================================================
- Language            Files        Lines         Code     Comments       Blanks
-===============================================================================
- Makefile                2           85           58            6           21
- Shell                   8          712          591           34           87
- Plain Text              1          952            0          627          325
- TOML                    9          228          208            0           20
--------------------------------------------------------------------------------
- Markdown                9         1076            0          788          288
- |- BASH                 1            3            3            0            0
- |- PowerShell           1            8            8            0            0
- |- Rust                 7          116          105            0           11
- (Total)                           1203          116          788          299
--------------------------------------------------------------------------------
- Rust                   97        28389        24959          401         3029
- |- Markdown            75         2541            0         2001          540
- (Total)                          30930        24959         2402         3569
-===============================================================================
- Total                 126        31442        25816         1856         3770
-===============================================================================
+vim +5164 drivers/scsi/hisi_sas/hisi_sas_v3_hw.c
 
-It's the macro DSL for the protocol that compresses the implementation.
+  5155	
+  5156	static void hisi_sas_reset_done_v3_hw(struct pci_dev *pdev, int restore_status)
+  5157	{
+  5158		struct sas_ha_struct *sha = pci_get_drvdata(pdev);
+  5159		struct hisi_hba *hisi_hba = sha->lldd_ha;
+  5160		struct Scsi_Host *shost = hisi_hba->shost;
+  5161		struct device *dev = hisi_hba->dev;
+  5162		int rc;
+  5163	
+> 5164		if (!restore_status) {
+  5165			hisi_sas_init_mem(hisi_hba);
+  5166			rc = hw_init_v3_hw(hisi_hba);
+  5167		}
+  5168		if (rc) {
+  5169			dev_err(dev, "FLR: recovery failed rc=%d\n", rc);
+  5170			clear_bit(HISI_SAS_REJECT_CMD_BIT, &hisi_hba->flags);
+  5171			scsi_unblock_requests(shost);
+  5172			clear_bit(HISI_SAS_RESETTING_BIT, &hisi_hba->flags);
+  5173			up(&hisi_hba->sem);
+  5174			return;
+  5175		}
+  5176	
+  5177		hisi_sas_controller_reset_done(hisi_hba);
+  5178		dev_info(dev, "FLR done\n");
+  5179	}
+  5180	
 
-Br, Jarkko
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
