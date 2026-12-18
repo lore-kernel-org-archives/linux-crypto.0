@@ -1,67 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600555;
-	b=4T3ruNcSPNlWG7Fnb2DT8Wz+1AUQHtx7dO3mQ+8aQXSxw4NOy3cnCocmaihP16X54iqN
-	 /YQBORdpACZ+1g8v4CfB6GttWxhxLnSZoVH/WbmBsWM1mhgRiyCmEJWShWc2cwnYSaZIk
-	 Cc7kDQeV750h6WDNMZ4e6/D90h43Gl1PBrakSuryrdkXiFOJmWocG+VIq4VCKZ245+pU1
-	 EiJly41jFYIHqo68xFrmD8LOudF9dz6ge8FQX8iE80PPjZvxEjmTgL++XIDOWWWYKMdlt
-	 VWsl3yLfFDXbO2T7jCUTN2laXdnzdFHxy+CyX1H5REsVyeSF40G9aItHB1gA0hqmohw==
+	t=1797600930;
+	b=2wm2QGApO3VMWw65afswjwfvDlz/KuqKuu9wMpK+WXYg/8tWprMF/OxQ5RzeFjj8aFyX
+	 ubk4sDxIPUmrNMF0at2uKdmOMxTZJd2ouigRwHI5+/RCgYGD3IUXrXu0t58Vh/0iQlyaR
+	 0+n15Ml7XdWDtOzwZpNiCq4ipqqb7cow5nXpbxMFhhgQ8SHG5kkKH8KSnMarDXl0mJ58T
+	 JKocKoES6W1JltmeOXe+vmmnJfUqrcXW+SBMrnmyaSfe0xiOV5Iy7YWzKWdPqYIbx7I9G
+	 a5LHJl77b0k+9DjPFeMsiik7D771uOT/nPAHb8g83kSysBibPD1+GlM+d0hzKTuKTXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600555;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Q4MHmSWCCmfAY7EtUoVeylpHqcYVBiEbhWRTCNyw0TQ=;
-	b=hQ25mmGcrGrHXEeMxf4+iTA6Vvayl81ZplbJ6SVh3W/WeVy13QjCVlqY968qIKAN4Wju
-	 2Cqignur4j4RyKm2Il+wVF1bFOtPI62eQ7z47i/fRIZEYfocmLanjore9FSQbycbBEBxd
-	 +ZUBpcJeRlkHg+JJpqxvUuH9kv5GgbCXQfovgDBFWQYgUc0+z2kwpGVXz/PjqWn4lWKNB
-	 mxqDkPn2lPjkfa+G/8AzkPj3BSQc4kjjjrJNr2yTNXeufaikjz5LpsbQav6RQxOVE5mro
-	 qfrwM7Ky4rHSh42tQrmPj9/NT+lb9Td7zicvpCEscvYnS/LvYfT4znO/qiwfU4IgYsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797600930;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=bxsyIWx711yrElUR3uSXkwDRGJi+u6bq4snf82L1/Co=;
+	b=leVzV2J3tqaEYlBK6k6XSIvDIA3L+H6b4zF/hnXMin2JRHyLTMaYiI0X4zyjWgqQGG1o
+	 Ykk9kUDi7YauVvS/3PeQ/UczAhcOaZh3mA5jRw3/8zeO4uKmpwL2GVaQ0WhsRA7/v/YEP
+	 M56kB+QZSX3IPfb+jDJvKRnTuAmv0AOVc4S38l6VfzQhHivSkVdS2E+W7cfP4ZxYSSwKL
+	 WyT9uIZ5ODIN5mCEZ49D7rQSbdsI9vcpSbJgzdOXlkRlEbJu3DcQXAzaLxVNlwkOBeq+f
+	 V7n/soVUz4OBqs6dHxesmnZj17gylXYlqsxo4Rc7GGgCx5d2aDbBgYsh/EJGGSqvU3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Fz5rMy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kfN/EvpH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28919606A32D
-	for <linux-crypto@vger.kernel.org>; Fri, 18 Dec 2026 13:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 23625606A32E;
+	Fri, 18 Dec 2026 13:35:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D7Fz5rMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBF1C1F000DD;
-	Fri, 18 Dec 2026 13:29:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfN/EvpH
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 306881F000DB;
+	Fri, 18 Dec 2026 13:35:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600554;
-	bh=Q4MHmSWCCmfAY7EtUoVeylpHqcYVBiEbhWRTCNyw0TQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D7Fz5rMyWbIDuR60S9FAmBqN+YXFVcDhPN+l98EzpWJnFojH4QWZOy77Yrfk0DEih
-	 ZsaWSWhUL229iVQPSaCGuQKJkI+axqMtZA8njXtWgzU1VVbnXKo6hn4vytF8WzWVTW
-	 ygun/uVbJF8mLAuJqn+mi+ps2R7Q0FZQksHGQYhKs5F9bnziKfPL6UM/2D1+Ru5E2E
-	 FHY0vasIevknCHfOWk9JvPS5s2FxN6W7jAnzo3QRCCshnybnyysLxKiAZRwSE8u+QD
-	 rFaLYQxI4ahRZ2Q20U0rhCdtxr8E94PpaO5+PggP5N2kgK5NsWmJgZ56AZ/+HebY5P
-	 B6J8hdWsKphoA==
-Message-ID: <sashiko-outbox-277786@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC net-next v3 4/4] handshake: perform TLS 1.3
- KeyUpdate
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Martin Belanger" <martin.nvme.dev@gmail.com>, "Sabrina Dubroca" <sd@queasysnail.net>, "John
- Fastabend" <john.fastabend@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>, "Chuck
- Lever" <cel@kernel.org>, "David S. Miller" <davem@davemloft.net>, "Eric
- Dumazet" <edumazet@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>, "Simon
- Horman" <horms@kernel.org>
-Cc: "Willem de Bruijn" <willemb@google.com>, "Donald Hunter" <donald.hunter@gmail.com>,
- =?utf-8?b?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>, "Hannes
- Reinecke" <hare@kernel.org>, =?utf-8?b?Q2hyaXN0b3BoIELDtmhtd2FsZGVy?= <christoph.boehmwalder@linbit.com>, "Eric
- Biggers" <ebiggers@kernel.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, "Ard
- Biesheuvel" <ardb@kernel.org>, "Herbert Xu" <herbert@gondor.apana.org.au>, "Alistair
- Francis" <alistair.francis@wdc.com>, "David Laight" <david.laight.linux@gmail.com>, linux-nvme@lists.infradead.org, linux-crypto@vger.kernel.org, "Martin
- Belanger" <martin.belanger@dell.com>
-In-Reply-To: <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
-References: <20261217-keyupdate-handshake-rfc-v3-0-e45efc101fde@gmail.com>
- <20261217-keyupdate-handshake-rfc-v3-4-e45efc101fde@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797600929;
+	bh=bxsyIWx711yrElUR3uSXkwDRGJi+u6bq4snf82L1/Co=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kfN/EvpHP5eqy3BANV/EPmWXqyOJ5Tf/mLB4OTX88YsjLT7fEjmpDS7mQiRcF/FzN
+	 Vix7N7NoXt+jCy0vi5WHATagHL1rTVZPp/3zEe8oyUGR8VFCrTBeFa3xN8CQ1nA/Y8
+	 VMxPWfdgJWIrOySNP/Gbag2cRZF3ccMvJJcFbqDB+LlJnp4b2jkB0TxgmS6Or8ZIGM
+	 9Lmsyc9QUESZYMRwjlx8OU9lrQaH3t7gwhH7yeQDp2fCYE7fcUspFqxOtw8RALCYaF
+	 z9CKhCVMhkvvKZo+UA/O7cQ9JDYPRc/tFbFy1ZKki3jH/K0/CdCnpFQ/kE7363IlW9
+	 J5EckOml1Uscw==
+Date: Fri, 18 Dec 2026 15:35:26 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 38/38] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayU2nrbXkE-ekUjh@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-39-jarkko@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -71,133 +81,66 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 13:29:13 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-39-jarkko@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] handshake: hs_ku_rx_record() mishandles coalesced and
-  fragmented records
-- [Medium] handshake: handshake_keyupdate_attach() ignores pending RX
-  key_update_pending
-- [Low] handshake: unsynchronized 64-bit access to keyupdate_records
-  module parameter
---
+On Fri, Dec 18, 2026 at 01:51:06AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> The TPM2 command tests bypass the trusted key type. Use tpm2sh 1.5.1 and
+> OpenSSL to create TPMKey files and load them through keyctl. Check that
+> the recovered key decrypts a dm-crypt volume. For example, run the
+> SHA-384 PolicyOR recovery case with an empty owner authorization:
+> 
+>   TRUSTED_KEYS_EMPTY_OWNER=1 ./validate.sh -t 0x09
+> 
+> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-commit f3181fc3482766cd573fb8e6dc7304709e9f5149
-Author: Martin Belanger <martin.belanger@dell.com>
+Test pass now with or without TCG_TPM2_HMAC using two TPM emulators:
 
-handshake: perform TLS 1.3 KeyUpdate
+1. swtpm
+2. https://github.com/puavo-org/tpm2-library/releases/tag/1.6.1
 
-This commit adds in-kernel TLS 1.3 KeyUpdate handling for kTLS sockets
-whose handshake ran through net/handshake, deriving next keys with HKDF
-and rotating keys on TX record limits or peer KeyUpdate messages.
+I also thought that it is good to provide a shim layer for TPM2
+appearing things (TSS's, CoCo enclaves, ...), so I decoupled the
+life-cycle surface:
 
-> diff --git a/net/handshake/keyupdate.c b/net/handshake/keyupdate.c
-> new file mode 100644
-> index 0000000000000..4bdd658fce40e
-> --- /dev/null
-> +++ b/net/handshake/keyupdate.c
-> @@ -0,0 +1,391 @@
+	https://docs.rs/tpm2-service/1.6.1/tpm2_service/
 
-[ ... ]
+I.e. I want to keep exactly the tool under GPLv2 but all the enablers to
+implemented e.g., software TPMs are with MIT/Apache (tpm2-crypto,
+tpm2-vtpm, the previous tpm2-service, ...).
 
-> +static int hs_ku_rx_record(struct sock *sk, void *priv, struct sk_buff *=
-skb,
-> +			   const struct tls_rekey_ops *rekey)
-> +{
-> +	const struct strp_msg *rxm =3D strp_msg(skb);
-> +	struct hs_keyupdate *ku =3D priv;
-> +	union tls_crypto_context info;
-> +	u8 next[HS_KU_MAX_SECRET] =3D {};
-> +	u64 now =3D get_jiffies_64();
-> +	u8 data[HS_KU_MSG_SIZE];
-> +	unsigned int noio;
-> +	int rc;
-> +
-> +	/* Section 5.1 does not allow an empty handshake record */
-> +	if (!rxm->full_len || skb_copy_bits(skb, rxm->offset, data, 1))
-> +		return -EBADMSG;
-> +	if (data[0] !=3D TLS_HANDSHAKE_KEYUPDATE)
-> +		return 0;
-> +
-> +	/* A KeyUpdate must end its record (section 5.1) */
-> +	if (rxm->full_len !=3D sizeof(data) ||
-> +	    skb_copy_bits(skb, rxm->offset, data, sizeof(data)))
-> +		return -EBADMSG;
+Since there was Windows support contributed recently, I thought I need a
+HAL just in case.
 
-[Severity: Medium]
-Does hs_ku_rx_record() handle coalesced or fragmented TLS 1.3 handshake
-records?
+Despite all this complexity:
 
-RFC 8446 and RFC 9846 section 5.1 allow handshake messages to be coalesced
-in a single record or fragmented across records, requiring only that a
-KeyUpdate align with the end of a record boundary.  Because this function
-only inspects the first byte and enforces rxm->full_len =3D=3D 5, a record
-coalescing NewSessionTicket followed by KeyUpdate returns 0 without
-rotating the RX key, causing AEAD decryption failures on later records.
+$ tokei
+===============================================================================
+ Language            Files        Lines         Code     Comments       Blanks
+===============================================================================
+ Makefile                2           85           58            6           21
+ Shell                   8          712          591           34           87
+ Plain Text              1          952            0          627          325
+ TOML                    9          228          208            0           20
+-------------------------------------------------------------------------------
+ Markdown                9         1076            0          788          288
+ |- BASH                 1            3            3            0            0
+ |- PowerShell           1            8            8            0            0
+ |- Rust                 7          116          105            0           11
+ (Total)                           1203          116          788          299
+-------------------------------------------------------------------------------
+ Rust                   97        28389        24959          401         3029
+ |- Markdown            75         2541            0         2001          540
+ (Total)                          30930        24959         2402         3569
+===============================================================================
+ Total                 126        31442        25816         1856         3770
+===============================================================================
 
-A continuation fragment of a fragmented handshake message whose first
-payload byte happens to be 0x18 (TLS_HANDSHAKE_KEYUPDATE) is also
-misclassified as a KeyUpdate and aborts the connection via tls_err_abort().
-Likewise, a 5-byte KeyUpdate split across two records fails the length
-check and aborts the connection with -EBADMSG.
+It's the macro DSL for the protocol that compresses the implementation.
 
-[ ... ]
-
-> +int handshake_keyupdate_attach(struct sock *sk, const u8 *tx, const u8 *=
-rx,
-> +			       unsigned int len)
-> +{
-
-[ ... ]
-
-> +	rc =3D -EBUSY;
-> +	if (ctx->handshake.ops)
-> +		goto out;
-
-[Severity: Medium]
-Can handshake_keyupdate_attach() wedge RX if a peer KeyUpdate was already
-received before HANDSHAKE_CMD_DONE runs?
-
-If a receive runs on the socket after initial TLS_RX setsockopt and before
-handshake_keyupdate_attach() acquires lock_sock(sk),
-tls_check_pending_rekey() sees ctx->handshake.ops =3D=3D NULL and sets
-rx_ctx->key_update_pending =3D true without changing ctx->crypto_recv.
-handshake_keyupdate_attach() then matches the initial keys and installs
-ctx->handshake.ops without checking key_update_pending.
-
-Once both key_update_pending and ctx->handshake.ops are set,
-tls_rx_rec_wait() returns -EKEYEXPIRED, tls_sk_poll() suppresses EPOLLIN,
-and do_tls_setsockopt_conf() rejects userspace TLS_RX rekey with -EBUSY,
-leaving no path to clear key_update_pending.  Checking
-READ_ONCE(tls_sw_ctx_rx(ctx)->key_update_pending) under lock_sock(sk) and
-refusing to attach when set would avoid this.
-
-[ ... ]
-
-> +	ku->cipher =3D c;
-> +	ku->limit =3D c->limit;
-> +	if (c->limit !=3D U64_MAX)
-> +		ku->limit =3D min_not_zero(READ_ONCE(keyupdate_records),
-> +					 c->limit);
-
-[Severity: Low]
-Can READ_ONCE(keyupdate_records) race with sysfs updates to the module
-parameter?
-
-keyupdate_records is an unsigned long long exposed with 0644 permissions
-via module_param(keyupdate_records, ullong, 0644).  Writes through sysfs
-hold kernel_param_lock() and update it with an unmarked 64-bit store in
-_kstrtoull(), while handshake_keyupdate_attach() reads it under
-lock_sock(sk) without kernel_param_lock().
-
-This triggers a KCSAN data race on all architectures, and on 32-bit
-systems a concurrent update (for example between 0x100000001 and 0) can
-tear into 1 and force a KeyUpdate on every transmitted record.  Since
-every cipher honoring keyupdate_records has a limit of at most 2^24, using
-a 32-bit parameter or a custom kernel_param_ops setter with WRITE_ONCE()
-avoids both the data race and 32-bit tearing.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217-keyupdate-=
-handshake-rfc-v3-0-e45efc101fde@gmail.com?part=3D4
+Br, Jarkko
