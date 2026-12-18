@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797552400;
-	b=bCEyU7pSAqIa1ySj89Q430w/pK4m+gISgqCpP3q+Y5+Yju/ZFzGNh+cDdRU4cofGe0YP
-	 1U9Ap2kUguqbfAqKk830YxERk9Zj0XqzBAYBroT+lWy5qVGjykJcnKNUHN7gHf3wNPenY
-	 mveNrOn9DIQYSX2lNqHtEPqHYrqVHrLDD2uQQqpZNIRCWgQaXmnDiE2gBfuo5DmqADDQl
-	 RchmZY5CTNEuZa6iRP8otyOdDpOUa3I/tv6w+PAvhmMLZXlyisf2LR/sjJHTcIk2pciiv
-	 e9mzNIlnpgG+F4OeRzUbqgiMWAyJ/Cfw8iKpp2p8VIeO4yFYfPaPdT0RX9zX5IlB5dw==
+	t=1797552508;
+	b=xVvPFOxptqsOjYF3hKH6mzzOoc12Mopy5z5qp2ZfmPpkZwmr4LChSUX+6/+buer4JE9u
+	 yiSq7Q4Z27rZVtdRSlqGy+yS82u7wdQPNtuBNq1REQJynQcOuLMVlLQtQBKTirNupCXGi
+	 WvvvjWSpT0FZLwXNaEMcI4JApq5vFKLUzuGlW8WSoF9uav1rhlgGyD8R4W1QpNjH5PTCN
+	 ZYMbdlxFbrWjQtgXLyCVsq9OPu8x8TuvvaVtqLicBXEy8gJPaUcgwY36RdpPf7L/Pks4B
+	 oDXkZkE9wN1rWDIinMh8Ekp7jp/5pdrm2f6V1rh8xVljG17IHbkycZfbZGyBMNTXvJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797552400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797552508;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=QHGgh4KqZgVfuCMuEVpIcZuobTChRBP2iO7jeH+dXeY=;
-	b=EJCPn3C6k8rKNeISsN6mvh0LSJcXLs0y242wiRQ6O0hfdnJ4rlSb6hgJQXqEWzZnkpWy
-	 D9GTWwaTapSfNPLJU4FKzatKv6TZIMjZZX02i39RQRVgh4rtKJfOjLXxOjGpTzxrh1Wn4
-	 xL0RORuAPl7ZQJsHB74TY4nPcUeHRMaWnybOHlbsT/q93vNVTdTVn3VDGXiMFxs1FBnMd
-	 QXgGFek0ZUz1zcZUmZj39q7S1zVDX/ic9fGRfXnZcQHoItFVUjYgCH3TsMZX2yupVVmSH
-	 xYkdz1+CbxNEbDZGi7rH5fHdauGvesw+rVHf3lSCDXPO55lpryqFmrqvDxl43R7QCuQ==
+	bh=HcEHW3RuMLZmiKpvCh9hXA4rjMRH2ziDzh5upVnDCZs=;
+	b=xi5v1MAFBIvHUnIJm9pOY1S3KMqolbIXRN1HOrbK0urXVd8urR2ZP95FnQpmVCiP+YCu
+	 1D3ZuCA+/cEHRhOhnMRF54ERtBfid/QkO1WS6GyIw7RqYITFFgbDx6V3fgPGNgwSnBiJg
+	 zWJth1mVCX/BVkgMb4lLRQgkHkAHOFLIyAR3Av99PcPdCRpZw8F/yDOhEguxV5QrHuQ3i
+	 mDfBpi/t+8L7/WEgc4S1WyNVozOc6H+o1H1HonA6ArImwVBRZAGMBL7uLzhDf0B7RY+Gl
+	 Eear7vmT/HVFBtgM3p3vhh+wC1xsPB7tn88GmbrZFLksQ9I3luY/xF/DhkCQx9CMZTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Icv6cUbS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOtD6fPa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 447CB606A31D;
-	Fri, 18 Dec 2026 00:06:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D407606A31D;
+	Fri, 18 Dec 2026 00:08:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Icv6cUbS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12061F000D9;
-	Fri, 18 Dec 2026 00:06:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOtD6fPa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775F81F000D9;
+	Fri, 18 Dec 2026 00:08:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797552399;
-	bh=QHGgh4KqZgVfuCMuEVpIcZuobTChRBP2iO7jeH+dXeY=;
+	s=k20260515; t=1797552507;
+	bh=HcEHW3RuMLZmiKpvCh9hXA4rjMRH2ziDzh5upVnDCZs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Icv6cUbSylVu7kCldZil7cj6GDl83req3V85WRSpuGaCGbvOHhpYF2+X/Rucl5Mop
-	 VlOcYKHn7i0hH6OAGGOHguDv/g2zxtGnbCGs97Cz1KesbFG4yxWwUZFkSKW+zTW4PS
-	 Bo6JSZ1s+MdavUHrSjvxRRZQEjBEfozWxr0w+TexpYuvWuQ504FhsUp0M3BEAisZKA
-	 5VIGegQTjkjL0xdBPza+GhN8N/bPAqazSaJ1clvoEhVaUBgRvBXNrDQpCiv10LccqP
-	 zJbC0IMDfrX3JSHD0+3b7d/XfzH7/cg5cI1rWVeXPiNDRpAtN8i5uFW9rbRNKCesKR
-	 o5JQOGUR+pZGA==
-Message-ID: <sashiko-outbox-276455@kernel.org>
+	b=lOtD6fPaIQWmRg5kf0XKA7GbkDyi1efiN5ZS4dBK8Rxg7g3xXfOSlim5Q/SAfaC0K
+	 zxYceem/xqWcVx1sIMgnIXHutLPRsIbLjPjtFyrM/1/wFsZYSaBH2AJAj/Hz8FtVlr
+	 KT/PwUNSZ8Ddf1lc33jcuOkMi9epzwrESfBr0381TeIOGGPktBB731DkcecHt88SoY
+	 nyhI5z3KjoTahdrQcXWkAFDbH9bmDHaTIQMSclMR77I0rX5C4zFxYuFemkQHRjm8Mt
+	 Nm3ZbGPaYbstTEGFvpFFpmnRpYZGv9qFFrffM5xOhM0Nx2v79l8MshR0uhuNXUjoqa
+	 0g6XcRpmG1gZg==
+Message-ID: <sashiko-outbox-276458@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 08/38] tpm: Reuse a per-chip command buffer
+Subject: Re: [PATCH v5 13/38] KEYS: trusted: Allow TPM2 blobauth up to the
+ largest name digest
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>, keyrings@vger.kernel.org
 Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
@@ -58,9 +59,9 @@ Cc: linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ahmad
  Dunlap" <rdunlap@infradead.org>, "Roberto Sassu" <roberto.sassu@huawei.com>, "Serge
  E. Hallyn" <serge@hallyn.com>, "Shuah Khan" <skhan@linuxfoundation.org>, "Sumit
  Garg" <sumit.garg@kernel.org>, "Jarkko Sakkinen" <jarkko.sakkinen@opinsys.fi>
-In-Reply-To: <20261217235106.2732079-9-jarkko@kernel.org>
+In-Reply-To: <20261217235106.2732079-14-jarkko@kernel.org>
 References: <20261217235106.2732079-1-jarkko@kernel.org>
- <20261217235106.2732079-9-jarkko@kernel.org>
+ <20261217235106.2732079-14-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -72,47 +73,83 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 00:06:37 +0000
+Date: Fri, 18 Dec 2026 00:08:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] tpm: mix of guard(mutex) and goto unwinding in tpm_pm_suspend()
+- [Medium] KEYS: trusted: getoptions() rejects 40-byte non-hex TPM 2.0
+  blobauth
 --
 
-commit 38bb2ee36b1e2f1b5978f220727043527530480d
+commit 718b19345f0e4cb332e1223d90761486dcecaa25
 Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm: Reuse a per-chip command buffer
+KEYS: trusted: Allow TPM2 blobauth up to the largest name digest
 
-This commit replaces per-command buffer allocations with a single buffer
-embedded in struct tpm_chip, serialized by chip->tpm_mutex and wiped in
-tpm_put_ops().
+This commit enlarges the TPM 2.0 blobauth and HMAC passphrase buffers to
+TPM2_MAX_DIGEST_SIZE and validates blobauth_len against the selected name
+hash algorithm in tpm2_seal_trusted().
 
-> diff --git a/drivers/char/tpm/tpm-interface.c b/drivers/char/tpm/tpm-inte=
-rface.c
-> index 01c921507c4fe..436d0aa702f1c 100644
-> --- a/drivers/char/tpm/tpm-interface.c
-> +++ b/drivers/char/tpm/tpm-interface.c
-
-[ ... ]
-
-> @@ -474,7 +472,7 @@ int tpm_pm_suspend(struct device *dev)
+> diff --git a/security/keys/trusted-keys/trusted_tpm1.c b/security/keys/tr=
+usted-keys/trusted_tpm1.c
+> index a8dbe2cc77fd6..a757231f4d288 100644
+> --- a/security/keys/trusted-keys/trusted_tpm1.c
+> +++ b/security/keys/trusted-keys/trusted_tpm1.c
+> @@ -757,16 +757,12 @@ static int getoptions(char *c, struct trusted_key_p=
+ayload *pay,
+>  				break;
+>  			}
 > =20
->  	rc =3D tpm_try_get_ops(chip);
->  	if (rc) {
-> -		/* Can be safely set out of locks, as no action cannot race: */
-> +		guard(mutex)(&chip->tpm_mutex);
->  		chip->flags |=3D TPM_CHIP_FLAG_SUSPENDED;
->  		goto out;
->  	}
+> -			if (is_tpm2 &&
+> -			    private->blobauth_len <=3D
+> -			    sizeof(private->blobauth)) {
+> -				memcpy(private->blobauth, args[0].from,
+> -				       private->blobauth_len);
+> -				break;
+> -			}
+> -
+> -			return -EINVAL;
+> +			if (!is_tpm2 ||
+> +			    private->blobauth_len > sizeof(private->blobauth))
+> +				return -EINVAL;
+> =20
+> +			memcpy(private->blobauth, args[0].from,
+> +			       private->blobauth_len);
+>  			break;
+> =20
+>  		case Opt_migratable:
 
-[Severity: Low]
-This isn't a bug since guard(mutex) is scoped to the if (rc) block and
-unlocks before reaching the out label, but tpm_pm_suspend() still uses
-goto-based unwinding (goto out and goto suspended).  Per the Cleanup API
-convention, should this use plain mutex_lock() and mutex_unlock() instead
-of mixing guard() with goto in the same function?
+[Severity: Medium]
+Can getoptions() reject valid 40-character non-hex TPM 2.0 blobauth
+passphrases?
+
+Previously, private->blobauth was 20 bytes, so raw TPM 2.0 passphrases
+never overlapped with the 40-character (2 * TPM_DIGEST_SIZE) hex check
+just above this hunk:
+
+security/keys/trusted-keys/trusted_tpm1.c:getoptions() {
+	...
+			if (private->blobauth_len =3D=3D 2 * TPM_DIGEST_SIZE) {
+				res =3D hex2bin(private->blobauth, args[0].from,
+					      TPM_DIGEST_SIZE);
+				if (res < 0)
+					return -EINVAL;
+
+				private->blobauth_len =3D TPM_DIGEST_SIZE;
+				break;
+			}
+	...
+}
+
+With private->blobauth enlarged to 64 bytes and tpm2_seal_trusted()
+allowing up to 48 bytes for SHA-384 and 64 bytes for SHA-512, a
+40-character non-hex passphrase now fails hex2bin() and returns -EINVAL
+instead of reaching the raw memcpy() path.
+
+Only returning -EINVAL on hex2bin() failure when !is_tpm2 and falling
+through to memcpy() otherwise would preserve 40-character hex decoding
+and TPM 1.2 validation while accepting 40-character TPM 2.0 passphrases.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217235106.2732=
-079-1-jarkko@kernel.org?part=3D8
+079-1-jarkko@kernel.org?part=3D13
