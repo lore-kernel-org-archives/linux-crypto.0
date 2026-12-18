@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797584901;
-	b=4vJHIpnfFc5gGiruorPR9XwJq99ZUD7yl6vJA1N3VdBePPDqXUXv7VopLrKjf7qnxkfi
-	 YGv4D1cyo/0Aac0YWG9bf+BdwoJIawIf2fIFuMVGZhi2YlrVYIzk77dlpbVYeS8KbF995
-	 aBmeifn2bGD8a1EtRVq1L3L2k7v8JNKl75feo7AXh8e5WIbsZRu5n+CTujm5vmAEkNWUC
-	 shFihMeUCmUHFeSaBPeYK+A0ELNIWKlxyK2oa41DIU6tEz48SnNiUR5IBhshadaFDQWce
-	 SZhQnAzFEzaXVbOnjwOwJ97Vzj6/YFJIis+VMvtiy2DjPBFXtxzcmR20Zg+PCc4f5Ng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584901;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
-	bh=FsMLGl+brDCiPdklJ/9hEBXvZ8/+m9jee5h/LK7/LAI=;
-	b=rS1hVhk0uvRZOFaJV79eZC9IVd7CjXSCBr9dqSE4ugHsZkF7ago2SEjpITy495X0Pq2G
-	 9ydoNuRWee3MqjduvtMnnHhR3170bDViB9wbQh4bQ3q2keJFRXfXXC8VlCni2IVL20y9g
-	 AbGAwCoIJ4GsGPTxY54am0qfvGoRk1P+pWn0mqj/DAJ+7eKiItAiGUyB/zasMCRSwlyo0
-	 odL0q9NGD9QTwH8WkXjvyt6CPCy5AFEK16HtBReWLj3iJJV20DEFCYZfpAX1hsa51Ox1g
-	 OMOlscQyxwQc5JMl9kCFznF31pEsA4nogq2oLSTVX0ADDNwcXBcoYz9qBHx3uNk4iqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=UCInTYdW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797586060;
+	b=pQNyDMUXFHGJFYFtMY41f0M/PvQH/f8DxwzmkQNM9RHgt3pS+x2mg7Nvn3t5b4IfQXOY
+	 tR2UcDlE6NYtkA60nwwe5d10PLIzNv0qJUCrf8ioL2XKZx3ZZYofavmjGXTFt9EluKA0Y
+	 HUQhKd+IzpApMo5sMf18jhakSHuyWbxNDrkQqD3Mqw4xfEYB4csbg9T5XVUwY2g8c23xx
+	 Jya6asSh/HsvFuPgOi0t/rCDL+DQGHwlGht/c3PD8ZVTowoFt1J2TTJs+7YXTOxO91O2e
+	 SkoM+s9bIYgY97RpYm4EL39Fh3H2NVkhvwmUo//VHLfeYjq1Rxf+FMshSy0LvWplkNA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586060;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ySvoMby2CP4l9hklFTHPMyrFkKjxlMy0gsROkH8o7Wk=;
+	b=zgJmNXtKX5fI59dHJnR6YsabuTZ6dJj20JtT3ugpwBuA0XLK+BOCbyIE+VBUA+gv3ugP
+	 9+C7RLPhEQnxyPqJNBPbUa9hfglZN5zxys3YfhS4YqjPCBG26T40/G5As8d0/8hCRV/D4
+	 XgFpcjGx6ULSam+YBFqTl+PiRTD25X8/8mrm7V9+ivoo7IHW+TALSD0/OIceUOb2Y2hkp
+	 vjHmf2ySyOI1j3oiQHw7GGQ0/tEHNJu5OC8kpNtXd8R7elpCQl7Juj+orALHA5MbrEVTa
+	 hfzDs+ZrY3Nm0USNZ1ZlgO8oqO4Rmy/U6wYZjnyaMge3qJ04pibXkmIJrDmD5093SVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pp7k40C8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99AF606A32D;
-	Fri, 18 Dec 2026 09:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99AF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51DB606A337;
+	Fri, 18 Dec 2026 09:27:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=UCInTYdW
-ARC-Seal: i=1; a=rsa-sha256; t=1797584802; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=D+0pML/vc8siSEtVjvnJcFI2NVDOYa6Vh6de8B9iCPJlfo+I7iUSfjtPbQKYtAB3qR1vrhwDw5wg25LEdsBUS81nhX7lrb2g6NZ284dvQ5uLJnVbs7j2+yuySz+6BRB4TsmZrOpsoz4V/9rMkPdBVFHVcDZTS5zQFmvCfit+zkw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797584802; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=FsMLGl+brDCiPdklJ/9hEBXvZ8/+m9jee5h/LK7/LAI=; 
-	b=CkSkIxqzFZk+z1O5FPzqnYWJAF2X0s2p9lCTC7h+f/suVmgxQvj9qgfAeO1OGB5wIYEU1waMv7AA6oteXsAQGH/EmAFC5HbkzwQX5xU92uQhhiCbIlUxOExQzR+ZaNJWs+Uyml9MH6TrJ0fvuHGd19SH3R1ggjE1l3n/Ttq88Wg=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=UCInTYdWLfvTGqwrWkEnPKjuwg00yOsfOPSDz1gCgeP3505HDMIGfGYrhfrr1gsJNpEu2chiMaz3vHFs+yem/dT3c4+wTq2MMP8D8z+d69XEmWu644t0YhpdYvudWyVJ3iEKgBIyjTJepV2xvSbU7a2mt80qk2C7XSXZQIq3sC0=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=FsMLGl+brDCiPdklJ/9hEBXvZ8/+m9jee5h/LK7/LAI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797584799980805.0641447362975;
-	Fri, 18 Dec 2026 14:36:39 +0530 (IST)
-Date: Fri, 18 Dec 2026 09:06:30 +0000
-From: Aditya Choudhury <mail@inferno0230.in>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 05/22] dt-bindings: arm-smmu: document the support on
- Camano
-Message-ID: <ayT3loizQrS51hjE@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-5-05cf157bf454@inferno0230.in>
- <20261218-merciful-chinchilla-of-serenity-eda72a@quoll>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pp7k40C8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B4E1F000D9;
+	Fri, 18 Dec 2026 09:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586059;
+	bh=ySvoMby2CP4l9hklFTHPMyrFkKjxlMy0gsROkH8o7Wk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Pp7k40C8N91lxp0SoCF+vAQtJSCOJkVnZbmDPQsDncgU3Pf1C77i/4FpEw7Ueea+r
+	 9J6qeZTlCE53QSqh2ZAOKEjOQo8ZiaP2XxOXsGlap4UJ1/ly87QEnM8P9VrMZjTmRh
+	 nY9AUcXZpVvL5RJ7frQg61ixvQkCc4nPhm+4vrghaoABq/FMQmDby+7CCVrYVQMZ+L
+	 9hPxtSWCLC86lRRf6bgA0z3h0EW2tv+LUsmBVFXz9DfUl5YwoHBzTJniPsfHAUw2iw
+	 rwDzwrPXtjj09jUP2calyZh7UKSlzKSyWDVE0KN5/xLtqefGkGG5MWaAfkgjwG7OHJ
+	 LsjTfh4eihUzg==
+Message-ID: <sashiko-outbox-277171@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/7] cxl/pci: Skip HDM decoder checks on PCI state
+ restoration failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Richard Cheng" <icheng@nvidia.com>, bhelgaas@google.com, dave@stgolabs.net, jic23@kernel.org, dave.jiang@intel.com, alison.schofield@intel.com, vishal.l.verma@intel.com, djbw@kernel.org, karol.wachowski@linux.intel.com, andrzej.kacprowski@linux.intel.com, ogabbay@kernel.org, yangxingui@huawei.com, James.Bottomley@HansenPartnership.com, mkp@kernel.org, jeff.hugo@oss.qualcomm.com
+Cc: iweiny@kernel.org, ming.li@zohomail.com, carl.vanderlip@oss.qualcomm.com, linux-pci@vger.kernel.org, linux-cxl@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-crypto@vger.kernel.org, qat-linux@intel.com, dmaengine@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-nvme@lists.infradead.org, linux-scsi@vger.kernel.org, kvm@vger.kernel.org, virtualization@lists.linux.dev, intel-xe@lists.freedesktop.org, newtonl@nvidia.com, kristinc@nvidia.com, kaihengf@nvidia.com, kobak@nvidia.com, vkoul@kernel.org, Frank.Li@kernel.org, media-ci@linuxtv.org, "Michael
+ S. Tsirkin" <mst@redhat.com>, "Eugenio Perez" <eperezma@redhat.com>
+In-Reply-To: <20261217091617.24097-5-icheng@nvidia.com>
+References: <20261217091617.24097-1-icheng@nvidia.com>
+ <20261217091617.24097-5-icheng@nvidia.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -99,23 +62,57 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-merciful-chinchilla-of-serenity-eda72a@quoll>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.557.5
-X-ZohoMailClient: External
+Date: Fri, 18 Dec 2026 09:27:37 +0000
 
-On Fri, Dec 18, 2026 at 09:44:20AM +0100, Krzysztof Kozlowski wrote:
-> On Mon, Dec 14, 2026 at 11:06:23AM +0000, Aditya Choudhury wrote:
-> > Add compatible for smmu representing support on the Camano SoCa
-> 
-> Which SMMU?
-> 
-The APPS SMMU (MMU-500). I'll add it in the commit message in v3.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] cxl/pci: cxl_reset_done() skips decoder cleanup and warnings
+  on restore error
+--
 
-> Best regards,
-> Krzysztof
->
-Best regards,
-Aditya Choudhury
+commit 031fd131848e18dfd074c654bc336bb6917761da
+Author: Richard Cheng <icheng@nvidia.com>
+
+cxl/pci: Skip HDM decoder checks on PCI state restoration failure
+
+This commit returns early from cxl_reset_done() when PCI state
+restoration fails, avoiding MMIO reads of HDM decoder registers on an
+inaccessible device.
+
+> diff --git a/drivers/cxl/pci.c b/drivers/cxl/pci.c
+> index 8911bfde207ad..376bd8f96745b 100644
+> --- a/drivers/cxl/pci.c
+> +++ b/drivers/cxl/pci.c
+> @@ -1107,6 +1107,9 @@ static void cxl_reset_done(struct pci_dev *pdev, in=
+t restore_status)
+>  	struct cxl_memdev *cxlmd =3D cxlds->cxlmd;
+>  	struct device *dev =3D &pdev->dev;
+> =20
+> +	if (restore_status)
+> +		return;
+> +
+>  	/*
+>  	 * FLR does not expect to touch the HDM decoders and related
+>  	 * registers.  SBR, however, will wipe all device configurations.
+
+[Severity: Medium]
+Does returning early here leave CXL_DECODER_F_ENABLE and
+CXL_DECODER_F_LOCK stale on active endpoint decoders?
+
+When restore_status is non-zero, cxl_endpoint_decoder_clear_reset_flags()
+is skipped.  Later region teardown via cxl_region_decode_reset() ->
+cxl_decoder_reset() then still issues readl() and writel() MMIO accesses
+to the inaccessible HDM registers for any unlocked enabled decoder.
+
+The early return also skips the dev_crit() warnings and
+add_taint(TAINT_USER, LOCKDEP_STILL_OK) when active memory regions are
+lost, as well as the software-only DVSEC warning in
+__cxl_endpoint_decoder_reset_detected() which performs no MMIO.
+
+Could cxl_reset_done() still inspect software decoder state under
+guard(device)(&cxlmd->dev) and clear the reset flags, warn, and taint
+when restore_status is non-zero, skipping only the HDM register reads?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217091617.2409=
+7-1-icheng@nvidia.com?part=3D4
