@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797730045;
-	b=08Xda/TbeKwLiTETu784VqI/oW9JQJe6nqzNXMNrNy0jL9Q9B1OEqC6jYz6exEjnfe6W
-	 a7pRA/DDHNri7xAAazT8+FkOd0dios/5jXykknlJus6ParBelIfA0dyu4PlAQTIN7XCnx
-	 C/+803kJaFUcsD6AuAnSxrkkgVi69ZQO/4XA3LCjvStdWCOw2IvP+r4RM3gjt4jAsj/KI
-	 U4GcK78gXXrsa4Y8G627t/xZVrEcA3OE8dehVW3ELO+GCxUfsS85oqyJetwPkMlj7QZ0e
-	 Dc0d+E4FaW7kd+vl0UngVxBw3uxnKgIaPFfYuhweggpZcM4ShQYnDhQ08wNqwBFghpg==
+	t=1797730226;
+	b=tvweD5watQ9or8+e+EIwhM0RBP4aoWNsyMY2Ryg44XzzDoq2ct9R2+WW9Mfh4VJLHMi7
+	 BKUViPtI3F6L6eIYayf/Bw2LM2Jxb4Wv7ByBGRB00EDAVn1JDnkVr3jXpbsRtYsA9mdbx
+	 QLFi0/R6++piyh0Q+sTEJlD2WWxj/t1BQGn7EOetsA15gdb/HxCnEJ2upPPijki2L2lWx
+	 a6/ySUVrfdnhHYOxC21sqREPlgf63Cq7CSMIfr5X0U0ANoaGxF6uxcYiEkr1mKi2JLe4X
+	 0kc/iIjFDLVCkV8XbpD58nBkhVt1TPfdPUcBzDFQcZd3OPck9j2h9xXaJ7HquTOloOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797730226;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ABQVZkiQ4/qHbiwlPIkgu49VlaFPP80yfLcV//7bNy4=;
-	b=RefP4Flt9J9hF/bxsQVHJ6OvNTMXjlTAd+x0odDbxcbLT7RtDziyYSpGchIoirrfq6KN
-	 6QjFAFFRJ0X/1QxNXL+9L/SsjJV5hP4Xvw2DqBCbhS8PTRUbSGyEMStWdgvV291/Ko78e
-	 7BP98TDKKUqDWukIvToBAkX9iHY7zza4VvZDc00jdsDLqBZKgvk1AfEonxkJrjtFzBN9q
-	 fKlVbLzo0SkCiXlJHGWTANaElJ+D65S/g9FW+VEdAWZdwF5RN1H9SL84XTj3sukrzT3ID
-	 BivOFKnF626jxt+Vj0sNS3jntQ85NdydIqC3Rc342G7fhXyMT/+yiH0k5npluYicRGg==
+	bh=zJibB8LkwRM4neIQGH0l0FdH5T46o/A93z5Jmy8tI5I=;
+	b=0LcToGpTZhosrbkYUucofrgY6KEjet3klwCvLz32UdYq7W1aCICFqv4XPvk1QM7jK5Um
+	 r9Fh6re+WXbgOdo87XuqPTo3cPtIQF6GKkblsq+ZJzd2UUDSDyucdK7eUAYK1lLwXcoaF
+	 Jag8otLv9m6BMh/U9Ga90N4ODUbJ9bH63w41LMyi/DsvDUD4csNAWJMdsBaPRlcSdAIkE
+	 lOVmJPIAAsGxi4CUPRwjJwN9F8YU7wGGDbZhCB0y8PxcLrAriXwdITBMyBeE6PtS1OT02
+	 XeY5APzyxSRuVX4QnkLRGjmryz1Mlt0Bli7VAihHxvAP+H0s9lspA2b7YZ/HU5fjgMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn99PdHn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqgGePYD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D51606A333;
-	Sun, 20 Dec 2026 01:27:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A753606A33B;
+	Sun, 20 Dec 2026 01:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bn99PdHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE4F1F000D9;
-	Sun, 20 Dec 2026 01:27:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqgGePYD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45C51F000D9;
+	Sun, 20 Dec 2026 01:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797730045;
-	bh=ABQVZkiQ4/qHbiwlPIkgu49VlaFPP80yfLcV//7bNy4=;
+	s=k20260515; t=1797730225;
+	bh=zJibB8LkwRM4neIQGH0l0FdH5T46o/A93z5Jmy8tI5I=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Bn99PdHnTdVBxaiWL3iwC3i24a9Eava26ymvEU6xqkSS6GUlEGyNReyiEhbbdOJ1b
-	 WQxEK+kfSj4MRAmTRqUO47697qcpllkOy4HLDiErdnNuck04Tt6v2twluLvPZei2gb
-	 xNKec/yiJ33IK942D2kZ490+Y9gpUlHuc0sCMRYL+Pe38HbcQdQYSxNEzy+qO+FC+8
-	 XrwsfFx07RAdFoVRdTQMXQrCKYB74MWtKZI6Q9urjzzZDzTn5bdvr6thRPf6gnFDye
-	 u1lXnwjWcaMVbzJUobg1XnEuX/wTBy+RXrewGB+Qc35SRPXKGMdTuLcYGfh9zH+48s
-	 rqbwLR9CDX1cA==
-Message-ID: <sashiko-outbox-280006@kernel.org>
+	b=WqgGePYDo7j4SWLZOzVdm5oXDaMdvh7oc8Yied2AKHBvfhh40sjOfFYawrWmHPr+s
+	 sm0xDRk1tb/GH453fPcVuHRK2rUqvVzJgbOxuZ+xjsh5l1sftFzeuNpSBc4orOKNfs
+	 NThZZ1sLLMscbLpfzF2IsLYc3UzkIcIeNL8A4OymbB0XcqOSD07HMB/6fp2sp8Z/RC
+	 KltmVfNUWHLE2wqbo9kZzDA/FkDfzCeum91XCbHhbhpY7eQV3/SrRIxHchMaEnMAjE
+	 9am+hD/MDVUBgnXDkJAN8ZXmwbqyFXUtzp3jSFliP28doYcq7eeatgVouUOgobdsw3
+	 xI2Onj405khDA==
+Message-ID: <sashiko-outbox-280010@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 15/25] tpm: Reuse a per-chip command buffer
+Subject: Re: [PATCH 19/25] tpm-buf: Remove buf->handles
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ard
@@ -59,9 +59,9 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-security-modul
  Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shrikanth
  Hegde" <sshegde@linux.ibm.com>, "Stefan Berger" <stefanb@linux.vnet.ibm.com>, "Jarkko
  Sakkinen" <jarkko.sakkinen@opinsys.fi>
-In-Reply-To: <20261220011037.1461168-16-jarkko@kernel.org>
+In-Reply-To: <20261220011037.1461168-20-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
- <20261220011037.1461168-16-jarkko@kernel.org>
+ <20261220011037.1461168-20-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -73,98 +73,71 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 01:27:23 +0000
+Date: Sun, 20 Dec 2026 01:30:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] tpm: shifting tpm_buf.data offset from 6 to 4 causes
-  unaligned 32-bit accesses
-It also noticed 1 related pre-existing issue this patch does not
-introduce:
-- [Critical] KEYS: trusted: sensitive stack data leak in tpm_seal() [1]
+- [Low] tpm: tpm_buf_append_auth() does not validate offset against
+  buffer length
 --
 
-commit 3267c477a98b05198535be4b41debc76e427a596
+commit 32dec3347879b1a1c33361a20dd919c0219df028
 Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm: Reuse a per-chip command buffer
+tpm-buf: Remove buf->handles
 
-This commit embeds a single struct tpm_buf directly in struct tpm_chip,
-protected by chip->tpm_mutex and wiped in tpm_put_ops(), to avoid per-comma=
-nd
-allocations. It also drops the capacity field from struct tpm_buf and updat=
-es
-TPM core, driver, and trusted-keys callers to use the per-chip buffer.
+This commit removes the cached handle count from struct tpm_buf and
+instead derives TPM2 command handle counts from chip->cc_attrs_tbl via a
+new tpm2_cmd_handles() helper.
 
-[ ... ]
-
-> diff --git a/include/linux/tpm_buf.h b/include/linux/tpm_buf.h
-> index f8c105d8b8bf0..459c0bc4b34d4 100644
-> --- a/include/linux/tpm_buf.h
-> +++ b/include/linux/tpm_buf.h
+> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-ses=
+sions.c
+> index 0ccf7bb7497c9..5c73ba4f0d62e 100644
+> --- a/drivers/char/tpm/tpm2-sessions.c
+> +++ b/drivers/char/tpm/tpm2-sessions.c
 
 [ ... ]
 
-> @@ -39,16 +41,15 @@ struct tpm_buf {
->  	u8 flags;
->  	u8 handles;
->  	u16 length;
-> -	u16 capacity;
-> -	u8 data[];
-> +	u8 data[TPM_BUFSIZE - 2 * sizeof(u8) - sizeof(u16)];
->  };
+> @@ -282,9 +282,21 @@ void tpm_buf_append_auth(struct tpm_chip *chip, u8 *=
+passphrase,
+>  			 int passphrase_len)
+>  {
+>  	struct tpm_buf *buf =3D tpm_chip_buf(chip);
+> -	/* offset tells us where the sessions area begins */
+> -	int offset =3D buf->handles * 4 + TPM_HEADER_SIZE;
+> +	const struct tpm_header *head =3D (const void *)buf->data;
+> +	u32 cc =3D be32_to_cpu(head->ordinal);
+>  	u32 len =3D 9 + passphrase_len;
+> +	size_t offset;
+> +	int i;
+> +
+> +	i =3D tpm2_find_cc(chip, cc);
+> +	if (i < 0) {
+> +		dev_err(&chip->dev, "command 0x%08x not found\n", cc);
+> +		buf->flags |=3D TPM_BUF_INVALID;
+> +		return;
+> +	}
+> +
+> +	/* The sessions area begins after the command handles. */
+> +	offset =3D TPM_HEADER_SIZE + sizeof(u32) * tpm2_cmd_handles(chip->cc_at=
+trs_tbl[i]);
+> =20
+>  	if (tpm_buf_length(buf) !=3D offset) {
+>  		/* not the first session so update the existing length */
 
-[Severity: Medium]
-Does removing capacity introduce unaligned 32-bit accesses on buf->data?
+[Severity: Low]
+Can this corrupt buf->data if chip->cc_attrs_tbl[i] disagrees with the
+handles appended to buf?
 
-Previously, buf->data started at offset 6 inside kzalloc'd memory, so
-offsets 2, 6, 10 (TPM_HEADER_SIZE), and 14 (TPM_HEADER_SIZE + 4) were
-4-byte aligned.  With capacity removed and struct tpm_buf embedded after
-tpm_mutex in struct tpm_chip, buf->data starts at a 4-byte boundary and
-those offsets are now only 2-byte aligned.
+Previously offset came from buf->handles, so tpm_buf_length(buf) !=3D offset
+implied a prior session header existed at buf->data[offset].  With offset
+now coming from the TPM-supplied cc_attrs_tbl, a non-conforming TPM can
+cause this to overwrite a handle or update past buf->length.
 
-Callers such as tpm1_getcap() (dereferencing cap_t * at offset 14),
-tpm2_load_context() and tpm2_load_cmd() (be32_to_cpup() at offset 10),
-trusted_tpm1.c (LOAD32()/LOAD32N()), and tpm_crb_recv_no_chunks() /
-tpm_cr50_i2c_tis_recv() (be32_to_cpup() at offset 2) still assume 4-byte
-alignment.  On strict-alignment architectures this causes alignment
-faults, and under CONFIG_UBSAN_ALIGNMENT it triggers UBSAN warnings.
-
-Switching those sites to get_unaligned_be32()/memcpy() or keeping 2 bytes
-of padding before data would avoid the regression.
-
-[ ... ]
-
-> diff --git a/security/keys/trusted-keys/trusted_tpm1.c b/security/keys/tr=
-usted-keys/trusted_tpm1.c
-> index 3b7af11d30c42..4c36a189d28cc 100644
-> --- a/security/keys/trusted-keys/trusted_tpm1.c
-> +++ b/security/keys/trusted-keys/trusted_tpm1.c
-
-[ ... ]
-
-> @@ -531,6 +526,8 @@ static int tpm_seal(struct tpm_buf *tb, uint16_t keyt=
-ype,
->  		memcpy(blob, tb->data + TPM_DATA_OFFSET, storedsize);
->  		*bloblen =3D storedsize;
->  	}
-> +out_put:
-> +	tpm_put_ops(chip);
->  out:
->  	kfree_sensitive(td);
->  	return ret;
-
-[Severity: Critical]
-This problem wasn't introduced by this patch, but does tpm_seal() leave
-the OSAP session secret in stack memory [1]?
-
-tpm_seal() populates struct osapsess sess on the stack via osap(),
-including sess.secret, and scrubs td with kfree_sensitive(td) on exit
-without calling memzero_explicit(&sess, sizeof(sess)).  That leaves the
-TPM authorization secret intact on the kernel stack after returning.
-
-[1] https://sashiko.dev/#/bug/linux-a5e41212-37f7-405a-91bd-0fbd2cd2caf9
+Validating offset + sizeof(u32) <=3D tpm_buf_length(buf) and the existing
+session length against tpm_buf_length(buf), as tpm_buf_append_hmac_session()
+does, and setting TPM_BUF_INVALID on mismatch would catch this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220011037.1461=
-168-1-jarkko@kernel.org?part=3D15
+168-1-jarkko@kernel.org?part=3D19
