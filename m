@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734291;
-	b=yuTQ4Rkol5j3lj+S2pTX4z3OqCVjlWfiLqMXUd525xNkrwo5Ez9LczMDKlAtGI8XBHbO
-	 LJamqbyxxJ2/tP6mURs+ifuGNmhHLlxP1ay7Vpxru2vkn36Yz2t+9HPz52818ZdrKONVq
-	 Rn9O/1yjaaA8ocP+wkZNI6FIflBlaZCEHRRjZOsUvbxnvJW+5rf6qBHSqv9v/fgidlzc7
-	 QsJ44DC7+BF2ee+VDQ2KRKPq5rXIRLD2OGFn8OBTVwQk07M1v1+arCYk0yUiiYo/eC/Q5
-	 pQWCBUmuJOClMP1GSgjE/9NDlrZeWVJOZ/MEYfTlE96fRZpeVzcjOCZrhCWpTLZkfOg==
+	t=1797734295;
+	b=a+xbUeTvEk/mku7buAPVOhCseynSjIcCQ/KZd3FKjCXmQ4kwOMeclxM6gD5wWzvXXR7j
+	 adw7q7BvjvsBiiGN0+8jKvSl6CKBRH+W5++EXArz7qR9xSGQXspKz4nVguoODeG+cCXo+
+	 lWPECp+1sfh2MvFdDAs7fbwxPV8qL0M48kPNE+vWNbh78+EuNyuaQb/YQKouD1DwJpLEZ
+	 a08c962l8Kf6ukxeqSwZWtJUDV89ewehHBDMuIp+nCkPbfiCKNfLWjTIWTcNiLytp/gyb
+	 1sIysoAKCQEaxgDUwUAQMNwehNJ+MiGa36OaKyfR1utdy2yMI1fyBJOeXhOlgM7YByA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734295;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=j7DT1OBDHJFr8DWJjl4YU/G4CI5ICo4u7Ul9NvBwYec=;
-	b=W6wk3t4NqflT3xBkYKs2gGnLw4oG15A0iL52BZXIpfYw4oPWZ8CXmueDokKs9tH5/Puz
-	 jyRPIKahDgfKPG+afPULJXcYRfECvfg7YNtRg0yTvLF8kzPz4Kev95LH8O+MPOiSfaKv5
-	 ClChbMgm9TmCyqx6bFyY8GGF5tWrpSa7lnG7vWRcvHgEHHVIZRWsm2NIDybqF0MX3JW4p
-	 I3hL4NT/v96ZvTUNVuTML7L3aZFWDpSVVosoHnvYPK0RYB0GjHpzNORAITTWAcsKgUOHr
-	 I3lLx5WqDpsziNg9j5OhUYO+6gAHfqrFEEWG9wZW1vpDqbZ7CnBLKZ+KecOkP38wyfg==
+	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
+	b=gWl3vdyeHsh0KmKC5Nh5W10oigrgbYZpmDCfsob7343QPSKUSWevEYNgXkwvt2anEeDz
+	 0BsR370XgXcAjZ5zCizwdGWTOpb6TYheO5r3W1wqC3XX/CKcJRkBOf5WSLBFfBbkIodPX
+	 2iWRYYKkHo/BVvqHEOkLI5fnDRNKDAFVTggEo4XkLiTDAqdulZUfT4Nkb33Dda+YKNebN
+	 DkeII92hjzc95Xfwo2g/dYMLlMoIOkvbFUm0tcBDz+YmUASddpEYSxNRLCmIAWEMb2T5Q
+	 Wf49gQowyqPJwElzIbzNzliusaxIXQqacwLelJ6RQ/xkm9FATp4+tvKi3uPLx+uTZRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj8FNSjH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MCP+/FiI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 98AE5606A681;
-	Sun, 20 Dec 2026 02:38:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B8F03606A32F;
+	Sun, 20 Dec 2026 02:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uj8FNSjH
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BF6101F000D9;
-	Sun, 20 Dec 2026 02:38:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCP+/FiI
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C0AAE1F000DB;
+	Sun, 20 Dec 2026 02:38:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734291;
-	bh=j7DT1OBDHJFr8DWJjl4YU/G4CI5ICo4u7Ul9NvBwYec=;
+	s=k20260515; t=1797734295;
+	bh=NQ+7/BfE/mJzdl5siDY/MZhExnuY0ugWVT+HoWBRqlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uj8FNSjHmoHOOHjglJU+rTy0LLc+bGIPn5s327YncxoaU0ftfokwasgytLem6P0zy
-	 z2HwqPX/2r9hlQYIJA/g5LuqISWD5nHiGhQb4jyElY6ojOMRHT33ave4hZGPf71zg8
-	 H4MRBTsTMHNvjr8bUyle70rMhZ7tyrZ0s/6dneMQmWCt8DoCegwH8M7vnGaTttHQCW
-	 LpbyG1lf/3GH/Sab6WwgsKBQQIOJG/pfsbHSqoCEk+uotmRYMzOnAaGOJ0nR/90fbu
-	 Pyi8E9zinH+VEQRcY5+GvSWP4pJzzyab7nUJ0zPD86vqHLFC/H/R4mzGvhvo0FHt0m
-	 NFRCms6D6+WhA==
+	b=MCP+/FiIBbMp3hAiHiAbe5oGvBdyu5ZX2NUg9uDe4NTOnm2MgGRl9sky92cuurIav
+	 /w4z0K8wHx5eBL4lMtLetRwz0Pc9A37Ty4grQpwQZ9jU35ONK4ASlprpXwo0lK3eah
+	 5a4SvjS62DXb2y1MTDckNtPWnttB33Qr0Lu4jDzSAelMPo2Oh8R4EcmjWO6/KfpNiL
+	 FKS/+hfLebTovVFT/czhAkbhqVkUulWDbuHQlD/eB5TZeegUiS6qJZUWfEQGho0xrY
+	 EYZmo2r0K3Pii5bbMb4+Kk5vGd8vt/z9CaaPM44Tp5Opc7Lr/7V/x8Fw3rdPMNNxm2
+	 peyX6CyjHhCSw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Date: Sun, 20 Dec 2026 04:37:25 +0200
-Message-ID: <20261220023749.2382873-3-jarkko@kernel.org>
+Subject: [PATCH v2 03/25] tpm: Drain callbacks when cdev registration fails
+Date: Sun, 20 Dec 2026 04:37:26 +0200
+Message-ID: <20261220023749.2382873-4-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
@@ -91,267 +91,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-sets O_NONBLOCK. If two readers wake up for the same command, the
-second can return zero bytes because the first already cleared req_len.
+Removing a cdev after failed registration does not close files that
+are already open. TPM callbacks can still run while probe releases
+the transport.
 
-Check req_len under buf_lock. If no command is available, return
--EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-acquiring buf_lock.
+Drain callbacks and clear chip->ops before returning the error. Call
+tpm_tis_clkrun_enable() directly in the TIS probe unwind so it does not
+depend on chip->ops.
 
-The wait condition and the status callback run without buf_lock. Use
-atomic bit operations for the flags and pair the lockless reads of the
-request and response lengths with WRITE_ONCE().
-
-Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+Fixes: d972b0523fa9 ("tpm: fix call order in tpm-chip.c")
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 88 ++++++++++++++++++-------------
- 1 file changed, 50 insertions(+), 38 deletions(-)
+ drivers/char/tpm/tpm-chip.c     | 5 +++++
+ drivers/char/tpm/tpm_tis_core.c | 3 +--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index d5f6fb50e2be..18343560d1cc 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -11,6 +11,7 @@
-  */
- 
- #include <linux/types.h>
-+#include <linux/bitops.h>
- #include <linux/spinlock.h>
- #include <linux/uaccess.h>
- #include <linux/wait.h>
-@@ -25,6 +26,13 @@
- 
- #define VTPM_PROXY_REQ_COMPLETE_FLAG  BIT(0)
- 
-+enum {
-+	STATE_OPENED_FLAG,
-+	STATE_WAIT_RESPONSE_FLAG,	/* waiting for emulator response */
-+	STATE_REGISTERED_FLAG,
-+	STATE_DRIVER_COMMAND,		/* sending a driver specific command */
-+};
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index 0be5dbfaa72e..b5cc885c10a3 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -593,6 +593,11 @@ int tpm_chip_register(struct tpm_chip *chip)
+ out_hwrng:
+ 	if (tpm_is_hwrng_enabled(chip))
+ 		hwrng_unregister(&chip->hwrng);
 +
- struct proxy_dev {
- 	struct tpm_chip *chip;
++	/* A file opened before cdev removal can still hold a chip reference. */
++	down_write(&chip->ops_sem);
++	chip->ops = NULL;
++	up_write(&chip->ops_sem);
+ out_ppi:
+ 	tpm_bios_log_teardown(chip);
  
-@@ -34,11 +42,7 @@ struct proxy_dev {
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 143ef160820e..1751a0cc283a 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -1334,8 +1334,7 @@ int tpm_tis_core_init(struct device *dev, struct tpm_tis_data *priv, int irq,
+ 	dev_err(dev, "TPM vid 0x%X, did 0x%X init failed with error %d\n",
+ 		vendor_id, device_id, rc);
  
- 	struct mutex buf_lock;       /* protect buffer and flags */
+-	if (chip->ops->clk_enable != NULL)
+-		chip->ops->clk_enable(chip, false);
++	tpm_tis_clkrun_enable(chip, false);
  
--	long state;                  /* internal state */
--#define STATE_OPENED_FLAG        BIT(0)
--#define STATE_WAIT_RESPONSE_FLAG BIT(1)  /* waiting for emulator response */
--#define STATE_REGISTERED_FLAG	 BIT(2)
--#define STATE_DRIVER_COMMAND     BIT(3)  /* sending a driver specific command */
-+	unsigned long state;
+ 	tpm_tis_remove(chip);
  
- 	size_t req_len;              /* length of queued TPM request */
- 	size_t resp_len;             /* length of queued TPM response */
-@@ -76,21 +80,29 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	size_t len;
- 	int sig;
- 
--	sig = wait_event_interruptible(proxy_dev->wq,
--		proxy_dev->req_len != 0 ||
--		!(proxy_dev->state & STATE_OPENED_FLAG));
--	if (sig)
--		return -EINTR;
-+	for (;;) {
-+		mutex_lock(&proxy_dev->buf_lock);
- 
--	mutex_lock(&proxy_dev->buf_lock);
-+		if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
-+			mutex_unlock(&proxy_dev->buf_lock);
-+			return -EPIPE;
-+		}
-+
-+		len = proxy_dev->req_len;
-+		if (len)
-+			break;
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
-+		if (filp->f_flags & O_NONBLOCK)
-+			return -EAGAIN;
-+
-+		sig = wait_event_interruptible(proxy_dev->wq,
-+					       READ_ONCE(proxy_dev->req_len) != 0 ||
-+					       !test_bit(STATE_OPENED_FLAG, &proxy_dev->state));
-+		if (sig)
-+			return -EINTR;
- 	}
- 
--	len = proxy_dev->req_len;
--
- 	if (count < len || len > sizeof(proxy_dev->buffer)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		pr_debug("Invalid size in recv: count=%zd, req_len=%zd\n",
-@@ -104,8 +116,8 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	}
- 
- 	memset(proxy_dev->buffer, 0, len);
--	proxy_dev->req_len = 0;
--	proxy_dev->state |= STATE_WAIT_RESPONSE_FLAG;
-+	WRITE_ONCE(proxy_dev->req_len, 0);
-+	set_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -130,13 +142,13 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
- 	}
- 
- 	if (count > sizeof(proxy_dev->buffer) ||
--	    !(proxy_dev->state & STATE_WAIT_RESPONSE_FLAG)) {
-+	    !test_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EIO;
- 	}
-@@ -146,9 +158,9 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 		return -EFAULT;
- 	}
- 
--	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
--	proxy_dev->req_len = 0;
--	proxy_dev->resp_len = count;
-+	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
-+	WRITE_ONCE(proxy_dev->req_len, 0);
-+	WRITE_ONCE(proxy_dev->resp_len, count);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -179,7 +191,7 @@ static __poll_t vtpm_proxy_fops_poll(struct file *filp, poll_table *wait)
- 	if (proxy_dev->req_len)
- 		ret |= EPOLLIN | EPOLLRDNORM;
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG))
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
- 		ret |= EPOLLHUP;
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
-@@ -198,7 +210,7 @@ static void vtpm_proxy_fops_open(struct file *filp)
- {
- 	struct proxy_dev *proxy_dev = filp->private_data;
- 
--	proxy_dev->state |= STATE_OPENED_FLAG;
-+	set_bit(STATE_OPENED_FLAG, &proxy_dev->state);
- }
- 
- /**
-@@ -211,7 +223,7 @@ static void vtpm_proxy_fops_undo_open(struct proxy_dev *proxy_dev)
- {
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	proxy_dev->state &= ~STATE_OPENED_FLAG;
-+	clear_bit(STATE_OPENED_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -268,7 +280,7 @@ static int vtpm_proxy_tpm_op_recv(struct tpm_chip *chip, u8 *buf, size_t count)
- 	/* process gone ? */
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
- 	}
-@@ -283,7 +295,7 @@ static int vtpm_proxy_tpm_op_recv(struct tpm_chip *chip, u8 *buf, size_t count)
- 	}
- 
- 	memcpy(buf, proxy_dev->buffer, len);
--	proxy_dev->resp_len = 0;
-+	WRITE_ONCE(proxy_dev->resp_len, 0);
- 
- out:
- 	mutex_unlock(&proxy_dev->buf_lock);
-@@ -336,23 +348,23 @@ static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
- 		return -EIO;
- 	}
- 
--	if (!(proxy_dev->state & STATE_DRIVER_COMMAND) &&
-+	if (!test_bit(STATE_DRIVER_COMMAND, &proxy_dev->state) &&
- 	    vtpm_proxy_is_driver_command(chip, buf, count))
- 		return -EFAULT;
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		return -EPIPE;
- 	}
- 
--	proxy_dev->resp_len = 0;
-+	WRITE_ONCE(proxy_dev->resp_len, 0);
- 
--	proxy_dev->req_len = count;
-+	WRITE_ONCE(proxy_dev->req_len, count);
- 	memcpy(proxy_dev->buffer, buf, count);
- 
--	proxy_dev->state &= ~STATE_WAIT_RESPONSE_FLAG;
-+	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -370,7 +382,7 @@ static u8 vtpm_proxy_tpm_op_status(struct tpm_chip *chip)
- {
- 	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
- 
--	if (proxy_dev->resp_len)
-+	if (READ_ONCE(proxy_dev->resp_len))
- 		return VTPM_PROXY_REQ_COMPLETE_FLAG;
- 
- 	return 0;
-@@ -383,7 +395,7 @@ static bool vtpm_proxy_tpm_req_canceled(struct tpm_chip  *chip, u8 status)
- 
- 	mutex_lock(&proxy_dev->buf_lock);
- 
--	ret = !(proxy_dev->state & STATE_OPENED_FLAG);
-+	ret = !test_bit(STATE_OPENED_FLAG, &proxy_dev->state);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
-@@ -408,11 +420,11 @@ static int vtpm_proxy_request_locality(struct tpm_chip *chip, int locality)
- 
- 	tpm_buf_append_u8(buf, locality);
- 
--	proxy_dev->state |= STATE_DRIVER_COMMAND;
-+	set_bit(STATE_DRIVER_COMMAND, &proxy_dev->state);
- 
- 	rc = tpm_transmit_cmd(chip, buf, 0, "attempting to set locality");
- 
--	proxy_dev->state &= ~STATE_DRIVER_COMMAND;
-+	clear_bit(STATE_DRIVER_COMMAND, &proxy_dev->state);
- 
- 	if (rc < 0)
- 		return rc;
-@@ -452,7 +464,7 @@ static void vtpm_proxy_work(struct work_struct *work)
- 	if (rc)
- 		vtpm_proxy_fops_undo_open(proxy_dev);
- 	else
--		proxy_dev->state |= STATE_REGISTERED_FLAG;
-+		set_bit(STATE_REGISTERED_FLAG, &proxy_dev->state);
- }
- 
- /*
-@@ -593,7 +605,7 @@ static void vtpm_proxy_delete_device(struct proxy_dev *proxy_dev)
- 	 */
- 	vtpm_proxy_fops_undo_open(proxy_dev);
- 
--	if (proxy_dev->state & STATE_REGISTERED_FLAG)
-+	if (test_bit(STATE_REGISTERED_FLAG, &proxy_dev->state))
- 		tpm_chip_unregister(proxy_dev->chip);
- 
- 	vtpm_proxy_delete_proxy_dev(proxy_dev);
 -- 
 2.47.3
 
