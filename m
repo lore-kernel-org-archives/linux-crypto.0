@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797794197;
-	b=Da21C4jHIH6zcTP2kOzpOVVX+IOKTHWGm092yKpmGuQpbjtH5S+O94xUIwoOuWdernwq
-	 Y9Gp4JmOVMgWm4p/V8Gq5vwp5LC2OwpvYrwaMU+NrGGCi6t72oVncsINJHGbPDmu6X/U8
-	 kl5NIcKRQIYMqVAiTv9x5wOk89KQ9z70UOVUFMDVRkPFs+uNp4SwexfILznzVCYFm/Bkb
-	 I7J7tPg+41SI6p1jtm01k67WIJISfBar3lcQA3/xVo7p7MQiqiASGypWT9kfj9JHVibQd
-	 EeThSU7XHXd/boRNWDIYdT+jTyQR68oxqYqnMmcBrnnQDpsDxym7/VPXOkKnUsQ8OhQ==
+	t=1797794403;
+	b=UUBolXjP0Ny9PFuXYCnLT1hfxk6Kx5ZYk78QtYpyA+PThxchJMb1QV8cu66Pj0mXOy4L
+	 TEtoYZM2aSHSluX07NZk7E8rRAK2m+bLQ3eOSNvxllrbZKDehX6ai1963njXAcShqGWKI
+	 WcwagiTQyrZyoHfByRYBuaJYUK4V/d7Me7Ck5r2TBR5CHDLmqPgNtkyWyWIDOtKhJUA1L
+	 t9ULqjXb0aQ7IJlDrbipjEapqDsCWq5BsSj9bXmL8YYqEYzCO7cj2rW9NWXnB6/h3JnIT
+	 Rbuz+Su5NBnzUIYG8ItJAZl7WfJ8pyclw/mQwp239YhRkx8lXio2FTE1aWDSY/iffxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797794197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797794403;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=G1lLlZ6vg/6RahWJ5cVJh3ECzDcRknoAiakBFhHI4Dg=;
-	b=jaGzrFy6DmyXIwBUhvGouNS//iAbRAn1PSwV8Y8+FStYT7TKx7ymVH7kdg9pv6VSJPoH
-	 GiP3govKnkBiMAVPAgKFUvFWKhOqCMZrEx7chZZ424jPFIqzUAUVtOZMIl/BiO4CtqJkP
-	 CmR7pv0AbPJcQrDQ9S9sqWYF0Q3x1jPeBV4ZPdcbRKeqLGwG/bWOMCVyn1dhldyrUfmGF
-	 dsNRPR+LT2u3OuqnOWCBDmdGm7HYzjfoclowvubxxFCKhJFHrfs8nzvMwdlms5O2/hSge
-	 gUh4ffC3RaiBGnVzHVJtGKubvG8Yi2pvzKJEgITrxgWD7HlVV/nlLaWm70res6IrtGg==
+	bh=18a8IhuwmMVvR/YevMfsnfJuqPtaB2pW+JH+XRO8vAc=;
+	b=zrP2i6C4dRpczfzlv1qv7zmslbaix5meGsbclLNDElhGKISnbrK4RZZTNbvJobm9if5H
+	 xZy2R/FWNGpRb94DbRYDjfk2QVr+5W0j4B7OhgUeL3cryr0gT15JY49IyCElEuBk4IlNk
+	 6naFKZf2nbY3yL5JfaOg/XVtpWnrv+wSGdVpx4fA1HIn8qZpGVtwz5HvAsKeCiDiN1pcl
+	 Btj8N2ScHvbd1tdQe4xu5bIONl8p+rH7wkazYlm1rh9BwaRjkorGIBxgu+bDAcJAGPi9L
+	 LiC5f14Srr55+SH+EnKO+9BY0GzDAA31fRy66FwJpB6284+QdiTrbmqI0f4Deg7qz9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCtWGIM7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/BUP6Lj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BF9606A32F;
-	Sun, 20 Dec 2026 19:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC91606A31A;
+	Sun, 20 Dec 2026 19:20:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCtWGIM7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3009A1F000DA;
-	Sun, 20 Dec 2026 19:16:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/BUP6Lj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DEDA1F000D9;
+	Sun, 20 Dec 2026 19:20:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797794196;
-	bh=G1lLlZ6vg/6RahWJ5cVJh3ECzDcRknoAiakBFhHI4Dg=;
+	s=k20260515; t=1797794402;
+	bh=18a8IhuwmMVvR/YevMfsnfJuqPtaB2pW+JH+XRO8vAc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LCtWGIM7BGd8HMXQlZJtYBoHzkL8YCrXWCA8V9DQziQgDxpLVMYx/s2C/SsE+4ur0
-	 vkaR9M8QEY2jJrNfMQginTX+fhosiBW/enRjJ681z+stSzjLZRjIWtsmCyQ5vptfxZ
-	 jMweWkWoBEMtAb8aJZB+5i/owIAetAvm6n5g4NWqw4XvY79LHSgA+4kx0hB/LNUUoi
-	 dzajoR8FIZJx6GCA9VghSuWBh4U0XJsk8YoZxId6vKKi0LIb5uYu7UE5M6PmA/1M+R
-	 cIkR2XmyWplIL5OJiFItbMhYoMrJBdksM0byWaKLIIMoxZV+DKo3oJ7iRm1ed7Ja4k
-	 ieLVTe8O6qzVg==
-Message-ID: <sashiko-outbox-280639@kernel.org>
+	b=W/BUP6LjnTo64WXsN09ogHKbRTy8UbIpVroZrQ9jOYvAmEKbLPCEl9vX00VpWhxLa
+	 6MmfViqafauvAPtgOkbC3pAWVAx9B+yuRFwQtj/VTg6dFf9JapKKcyWEMPWKj04g4U
+	 iXp2jyTjNMekLkJPPdm5pFh40JxB0rEgnQr2kA/MPNdx3UPpCCoVOntfP5UI8+qZ3X
+	 VJb/t1gruPS4OvXx1JGlEXSEIrDT7U9W9oaHqZUQSWVrwyrLlPiqdEaD5V0h5y9anL
+	 RghJ/gLXM4hbFg/MJsND3o6U3wFEmy0f4FjLjQxMq2oqtQ89/TCvl2xZBklb2Go1Ks
+	 oWsPhCPNJH3ZA==
+Message-ID: <sashiko-outbox-280640@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 5/7] crypto: mxs-dcp - Process AES requests without a
- kernel thread
+Subject: Re: [PATCH v2 6/7] crypto: mxs-dcp - Keep the state of a hash in
+ the request
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tomas Paukrt" <tomaspaukrt@email.cz>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
  S. Miller" <davem@davemloft.net>
@@ -51,9 +51,9 @@ Cc: "Frank Li" <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pen
  Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, "Radu
  Solea" <radu.solea@nxp.com>, "Franck LENORMAND" <franck.lenormand@nxp.com>, "Leonard
  Crestez" <cdleonard@gmail.com>, "Marek Vasut" <marex@denx.de>, linux-crypto@vger.kernel.org, imx@lists.linux.dev, Frank.Li@kernel.org
-In-Reply-To: <20261220190011.313877-6-tomaspaukrt@email.cz>
+In-Reply-To: <20261220190011.313877-7-tomaspaukrt@email.cz>
 References: <20261220190011.313877-1-tomaspaukrt@email.cz>
- <20261220190011.313877-6-tomaspaukrt@email.cz>
+ <20261220190011.313877-7-tomaspaukrt@email.cz>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -65,117 +65,129 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 19:16:35 +0000
+Date: Sun, 20 Dec 2026 19:20:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] crypto: mxs-dcp: sdcp->lock held with BH disabled across DMA
-  copies and syncs
-- [Low] crypto: mxs-dcp: dcp_chan_fail() fails unrelated pre-prepared
-  slot request
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] crypto: mxs-dcp: missing memzero_explicit() in
+  mxs_dcp_sha_load()/save()
 --
 
-commit 94f64526b50f14f68470f427f07e5292dc91f758
+commit fd5508d0431412a5dc1c8e2d6d140c2e6c86d600
 Author: Tomas Paukrt <tomaspaukrt@email.cz>
 
-crypto: mxs-dcp - Process AES requests without a kernel thread
+crypto: mxs-dcp - Keep the state of a hash in the request
 
-This commit replaces the AES channel kernel thread with direct submission
-from caller context and a BH work item triggered by the interrupt handler,
-using two pre-prepared transfer slots per channel under a single device
-spinlock.
+This commit enables DCP hardware context switching so hash state is
+stored per request instead of in shared hardware and transform state,
+and moves SHA request handling off the kthread onto the slot-based
+channel queue.
 
 > diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-> index 67b4ba6c49721..a3bdafd6f3bbf 100644
+> index a3bdafd6f3bbf..337e62aa4d7cf 100644
 > --- a/drivers/crypto/mxs-dcp.c
 > +++ b/drivers/crypto/mxs-dcp.c
 
 [ ... ]
 
-> @@ -216,214 +310,337 @@ static int mxs_dcp_start_dma(struct dcp_async_ctx=
- *actx)
+> @@ -791,294 +763,269 @@ static int mxs_dcp_paes_init_tfm(struct crypto_sk=
+cipher *tfm)
 
 [ ... ]
 
-> +/* Fail the requests of the channel, called with the lock held. */
-> +static void dcp_chan_fail(struct dcp *sdcp, int chan, int err,
-> +			  struct dcp_done *done)
-> +{
-> +	struct dcp_channel *ch =3D &sdcp->chan[chan];
-> +	struct dcp_slot *slot;
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < ch->count; i++) {
-> +		slot =3D &ch->slot[(ch->first + i) % DCP_NR_SLOTS];
-> +		if (slot->last)
-> +			dcp_done_add(done, slot->req, err);
-> +	}
-> +	if (ch->req)
-> +		dcp_done_add(done, ch->req, err);
+> +/*
+> + * The context is in uncached memory, so it is copied at once to and fro=
+m a
+> + * temporary buffer.
+> + */
+> +static void mxs_dcp_sha_load(struct dcp *sdcp, struct dcp_slot *slot)
+>  {
+> -	struct dcp *sdcp =3D global_sdcp;
+> -
+> -	struct ahash_request *req =3D ahash_request_cast(arq);
+> -	struct crypto_ahash *tfm =3D crypto_ahash_reqtfm(req);
+> -	struct dcp_async_ctx *actx =3D crypto_ahash_ctx(tfm);
+> +	struct ahash_request *req =3D ahash_request_cast(slot->req);
+>  	struct dcp_sha_req_ctx *rctx =3D ahash_request_ctx(req);
+> -	struct hash_alg_common *halg =3D crypto_hash_alg_common(tfm);
+> -
+> -	uint8_t *in_buf =3D sdcp->coh->sha_in_buf;
+> -	uint8_t digest[SHA256_DIGEST_SIZE];
+> -
+> -	struct scatterlist *src;
+> +	struct dcp_context *ctx =3D dcp_chan_context(sdcp, DCP_CHAN_HASH_SHA);
+> +	unsigned int i, n =3D dcp_sha_words(req);
+> +	uint32_t hash[ARRAY_SIZE(ctx->hash) + 1];
 > =20
-> -	return ret;
-> +	ch->req =3D NULL;
-> +	ch->count =3D 0;
-> +	ch->busy =3D false;
->  }
+> -	unsigned int i, len, clen, oft =3D 0;
+> -	int ret;
+> +	if (slot->init)
+> +		return;
+> =20
+> -	int fin =3D rctx->fini;
+> -	if (fin)
+> -		rctx->fini =3D 0;
+> +	for (i =3D 0; i < ARRAY_SIZE(ctx->hash); i++)
+> +		hash[i] =3D i < n ? rctx->state[n - 1 - i] : 0;
+> +	hash[i] =3D rctx->count;
+> +	memcpy(&ctx->hash_state, hash, sizeof(ctx->hash_state));
+> +}
+> =20
+> -	src =3D req->src;
+> -	len =3D req->nbytes;
+> +static void mxs_dcp_sha_save(struct dcp *sdcp, struct dcp_slot *slot)
+> +{
+> +	struct ahash_request *req =3D ahash_request_cast(slot->req);
+> +	struct dcp_sha_req_ctx *rctx =3D ahash_request_ctx(req);
+> +	struct dcp_context *ctx =3D dcp_chan_context(sdcp, DCP_CHAN_HASH_SHA);
+> +	unsigned int i, n =3D dcp_sha_words(req);
+> +	uint32_t hash[ARRAY_SIZE(ctx->hash)];
+> =20
+> -	while (len) {
+> -		if (actx->fill + len > DCP_BUF_SZ)
+> -			clen =3D DCP_BUF_SZ - actx->fill;
+> -		else
+> -			clen =3D len;
+> -
+> -		scatterwalk_map_and_copy(in_buf + actx->fill, src, oft, clen,
+> -					 0);
+> -
+> -		len -=3D clen;
+> -		oft +=3D clen;
+> -		actx->fill +=3D clen;
+> -
+> -		/*
+> -		 * If we filled the buffer and still have some
+> -		 * more data, submit the buffer.
+> -		 */
+> -		if (len && actx->fill =3D=3D DCP_BUF_SZ) {
+> -			ret =3D mxs_dcp_run_sha(req);
+> -			if (ret)
+> -				return ret;
+> -			actx->fill =3D 0;
+> -			rctx->init =3D 0;
+> -		}
+> -	}
+> +	if (slot->last && rctx->fini)
+> +		return;
+> =20
+> -	if (fin) {
+> -		rctx->fini =3D 1;
+> +	memcpy(hash, ctx->hash, sizeof(hash));
+> +	for (i =3D 0; i < n; i++)
+> +		rctx->state[i] =3D hash[n - 1 - i];
+> +	rctx->count +=3D slot->len;
+> +}
 
 [Severity: Low]
-Can dcp_chan_fail() fail an unrelated request that was never submitted to
-the hardware?
+Should mxs_dcp_sha_load() and mxs_dcp_sha_save() clear hash[] with
+memzero_explicit() before returning?
 
-When the active slot holds the last chunk of one request, dcp_chan_fill()
-pre-prepares a second independent request in the other slot.  If the first
-transfer hits -EIO or -ETIMEDOUT, dcp_chan_fail() fails both requests even
-though the second was never started, while requests in ch->queue still run.
-
-On a single-transfer error, failing only the request in ch->slot[ch->first]
-would preserve the pre-prepared request.
-
-[ ... ]
-
-> +static int dcp_enqueue(struct dcp *sdcp, int chan,
-> +		       struct crypto_async_request *req)
-> +{
-> +	struct dcp_channel *ch =3D &sdcp->chan[chan];
-> +	int ret =3D -EINPROGRESS;
-> +
-> +	spin_lock_bh(&sdcp->lock);
-> +
-> +	if (unlikely(sdcp->dead)) {
-> +		ret =3D -ENODEV;
-> +	} else if (ch->req || ch->queue.qlen || ch->count =3D=3D DCP_NR_SLOTS) {
-> +		ret =3D crypto_enqueue_request(&ch->queue, req);
-> +		if (!ch->req && ch->count < DCP_NR_SLOTS)
-> +			queue_work(system_bh_wq, &sdcp->done_work);
-> +	} else {
-> +		/* Start the request directly from the context of the caller. */
-> +		ch->req =3D req;
-> +		dcp_chan_fill(sdcp, chan, NULL);
->  	}
-> =20
-> +	spin_unlock_bh(&sdcp->lock);
-> +
->  	return ret;
->  }
-
-[Severity: Medium]
-Is it acceptable to hold sdcp->lock with BH disabled across the bounce
-buffer copies and DMA cache maintenance?
-
-Previously, per-channel locks only protected queue operations while copies
-and dma_sync_single_for_*() ran in the preemptible AES kthread.  Now
-dcp_enqueue() holds the unified sdcp->lock across up to 8 KiB of coherent
-bounce-buffer copies and cache invalidations in mxs_dcp_aes_prepare().
-
-mxs_dcp_done_work() similarly holds sdcp->lock in softirq context across up
-to 12 KiB of scatterwalk copies and DMA syncs (finish plus two prepares),
-while SHA queue operations in dcp_sha_update_fx() and dcp_chan_thread_sha()
-contend on the same lock.
-
-On slow embedded i.MX SoCs, this causes BH-disabled and non-preemptible
-latency spikes that delay timers and softirqs, and serializes SHA requests
-behind AES bounce-buffer copies.
+Both functions copy intermediate SHA state (which carries keyed state
+under the hmac template) through the stack buffer hash[] and leave it
+unzeroed on the kernel stack, whereas dcp_sha_fallback() clears its
+stack state buffer with memzero_explicit().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220190011.3138=
-77-1-tomaspaukrt@email.cz?part=3D5
+77-1-tomaspaukrt@email.cz?part=3D6
