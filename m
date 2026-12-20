@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797798572;
-	b=lUd0GXtFxC82MJVifmqeVXbyO+0O7tCS4LIbfbahdk2OvjyzeH9E7ZFyEt/pHyc4fnLy
-	 jSto3qp649o/YYLrSBsH40ySKn9AfFFSBnu+Ziwaa4mZ3XjdS+sbMWJjcXlYM+rcXT7ej
-	 ZVyZvlaIyW3B9/vLHb+ATRTNwePOK7fkjsvwQsbP+cCNUag94Iq6wp6DhPVuWJFoDctPe
-	 jjx40kOr4HqyIaNfEiLctO21duDi39++kcKqmX4QePPW6Zo6RoK5CEOoqLVjhf/Y86aau
-	 oq1o9Pnk9yZs3b9dDrvk67QTZyRUZFuDUIQ2sr56lUbBQRbsSumWLrxGLzMGB+V8B6w==
+	t=1797798668;
+	b=lvv7EJ/BcwVFNsTusqiveICmoo8tM7HP+7/oJbVwkiUhbssxotcqD2uSuIPnhuQAssVq
+	 uzSqKIx4dCnTTCoalm1WHbfcJbGdoaKB3niH+SIIVuDoX30nOtEJh3Z2qN1wjk1Zh+GfI
+	 MucF/D1KQUBYIm0s/cOnezAx9DE05TIxb0jXsZKePaQS1JxLxlXzv5n+VAabaUJmW73QS
+	 x7+9bbPs/AWA9CvvDcF8R5eDKCn4mzHKXcm/5fGjKWpP8z2npoOKNQQoSWgJPJ9Qkl6/M
+	 hxxapI6iv9ODpsw5CeFJgokSm3qgKbJUkYsDtcKh+B+eAKtSWWC8fu1shiS4GH8w4SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798668;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=aH2eqto4mAO11MXf0/Zcv7ynHcOK9IbE/lX7m8MoWXQ=;
-	b=tXpp94JBj3yczaHfSbuqeCR09NguVubDCJZcXz+B57uM4HGnEDYRsZdpZJLNLDRLVcGN
-	 98zBUlX8UGARUZrtP0nP/h6qXFHcliuXdV2K6pz8RnWT7DklnstVGPokVbh/n6SymLyo7
-	 3GVjbK2fRzQvHmHR6T8Hw1k7VJIxZ/cffkS43AI4Ib/d9Eq+9FxL4No0JYDeWfTgEH1VX
-	 2DUPlWfcch8a6VHQHdcCeTQbQnMUz64wdZ851xd1KxR6hq0N5yEKmqTtumUNNVemCVK7A
-	 1EzvXq1lAF8rH5TPs8xGKEJebc0p8CIq4eReNwMHFcXKWCborcKJSAs2aZ709lGKezg==
+	bh=CfioVC73L72cITt0LQ9JCDgED2HOyw5Edh81jwrIiog=;
+	b=TegzPfmvN25TfMKlLSUBI6fup82Nent3kImx1vNMNczf7G9M7axWl4Lti2xh91cu0lDX
+	 WAcNXxDlUi7WgwghsajWppTT7r1ddDOKp4l3yFAca3NfDCt8V4TP5DaD5igSiWmRwlKCB
+	 DkfioPSN6TXAwTDcmbya480embN5sHEUPB9qmKsK12iqBAHbBatti/LJwob5Vh7SToqEd
+	 L8zAwgrR1aWzkhQ0sBK9dhNTaKAV7MfDOJulaQCLPBzN/+miWZynTG70B0hR4HKXQ1W5r
+	 EHrzw6e9pjMvlUwZGl4Q2Dm1O3Ucb1bw5NYZ3b7sYkW7Svab1cTM1jGegYk123kA5cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1rrfEXZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjuSVfti;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA31B606A31A;
-	Sun, 20 Dec 2026 20:29:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7917E606A31A;
+	Sun, 20 Dec 2026 20:31:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1rrfEXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D001F000D9;
-	Sun, 20 Dec 2026 20:29:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjuSVfti
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EE8B1F000D9;
+	Sun, 20 Dec 2026 20:31:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797798572;
-	bh=aH2eqto4mAO11MXf0/Zcv7ynHcOK9IbE/lX7m8MoWXQ=;
+	s=k20260515; t=1797798668;
+	bh=CfioVC73L72cITt0LQ9JCDgED2HOyw5Edh81jwrIiog=;
 	h=Date:From:To:Cc:Subject;
-	b=g1rrfEXZ6vG8aOetn8R37JCdyN4fK8DAK71EwyKOLAOm5Dvdwi6pnB1/sp8kpRRpR
-	 KCAqSFZe+zJq/B0qtV8DBvYkwQXTjZ8Bgf6lDbUBSZOmujcetRdUZIkGo7CJ8LvCLF
-	 g1N0qCFC9POSvhuC7K+7a1/Pl9MGspOjyglPP4vjRvpPm92zlzSjI87emUDk+Mz5dv
-	 CTgMoqhYsC6qSj2vry1bFPgWSx8iEiQzaHeiv/nuRQtL7DK405gelHt+5u3lFYgykM
-	 Bku4HxmIvyS+5gWCAFhQc7ZPv7a5dYgBQGczIPRvvKTZdZeIDuzQkblvcS5AeuRhYD
-	 Y8t1zgk2EhApg==
-Date: Sun, 20 Dec 2026 12:29:28 -0800
+	b=MjuSVftisBUHCXDri/7YcLCnD1wSG8ajWU6q3yOcxh7JCJkzzMZ5SUGLigXIqbInV
+	 dlEWoFFJo6epS/Gr0ES6pecEGYWUGjLris9CyfkLzvUXyf/7fIbaAUPdo9SJ8Qgm6t
+	 GXeVHkqZixSSTkyGhFA3EWgIJF4Eqayf5XNgtuweKMgezZJzlbyIsiDiYLr6TKF85J
+	 74sG4nw19tSdN7Mmpi/oYOHDqV9bspqvPOQ9jKQUrAkr5MwhIRWFomr71aICN7rqwr
+	 xkiOPalfVdHvVCT3GrCfBHhhiOpouZ11SlIsFG/X8ur8+IVDkfDVF+BGodXX3xDI+F
+	 R2oXqSnzTZIfw==
+Date: Sun, 20 Dec 2026 12:31:04 -0800
 From: Eric Biggers <ebiggers@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	HexCodeYT <pawan@hexcode.au>
-Subject: [GIT PULL] Crypto library tests for 7.5
-Message-ID: <20261220202928.GB9722@quark>
+	Emanuele Rocca <emanuele.rocca@arm.com>,
+	Lukas Beckmann <lbckmnn@mailbox.org>,
+	Shreesh Adiga <16567adigashreesh@gmail.com>,
+	Vedant Dave <vedantdave354@gmail.com>
+Subject: [GIT PULL] CRC updates for 7.5
+Message-ID: <20261220203104.GC9722@quark>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,75 +62,59 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-Note: this depends on the "Crypto library updates for 7.5" pull request.
+The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
 
-The following changes since commit 76874cb1de559024a61efbed58986aaadaf1dc09:
-
-  lib/crypto: arc4: Use a u8 array instead of u32 array (2026-12-07 21:38:14 -0800)
+  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/libcrypto-tests-for-linus
+  https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/crc-for-linus
 
-for you to fetch changes up to 048d80634195597b6cb42f79a20bfe2c02853252:
+for you to fetch changes up to 966e6c049ab23652786b849afde92984fc90d3ae:
 
-  lib/crypto: tests: Test some longer lengths in skcipher tests (2026-12-07 21:38:15 -0800)
-
-----------------------------------------------------------------
-
-Add KUnit test suites for ChaCha, AES-ECB, AES-CBC, AES-CBC-CTS,
-AES-CTR, AES-XCTR, AES-XTS, and ARC4.
+  lib/crc: tests: Test longer lengths up to 1 MiB (2026-12-16 11:45:42 -0800)
 
 ----------------------------------------------------------------
-Antonio Quartulli (2):
-      lib/crypto: tests: Add KUnit tests and benchmark for ChaCha
-      lib/crypto: tests: Make the AEAD dst clearing check effective
 
-Eric Biggers (11):
-      lib/crypto: tests: Add some additional lengths to the ChaCha benchmark
-      lib/crypto: tests: Add skcipher-test-template.h and gen-skcipher-testvecs.py
-      lib/crypto: tests: Add KUnit test suite for AES-ECB
-      lib/crypto: tests: Add KUnit test suite for AES-CBC
-      lib/crypto: tests: Add KUnit test suite for AES-CBC-CTS
-      lib/crypto: tests: Add KUnit test suite for AES-CTR
-      lib/crypto: tests: Add KUnit test suite for AES-XCTR
-      lib/crypto: tests: Add KUnit test suite for AES-XTS
-      lib/crypto: tests: Add KUnit test suite for ARC4
-      lib/crypto: tests: Test some longer lengths in AEAD tests
-      lib/crypto: tests: Test some longer lengths in skcipher tests
+Updates to the kernel's cyclic redundancy check code:
 
-HexCodeYT (1):
-      lib/crypto: tests: Annotate POLYVAL test vectors with __nonstring
+- Optimize CRC64-NVME with 4-way folding on arm and arm64
 
- lib/crypto/.kunitconfig                   |    6 +
- lib/crypto/tests/Kconfig                  |   53 ++
- lib/crypto/tests/Makefile                 |    6 +
- lib/crypto/tests/aead-test-template.h     |  101 +--
- lib/crypto/tests/aes_cbc_cts_kunit.c      |  239 ++++++
- lib/crypto/tests/aes_cbc_kunit.c          |  137 ++++
- lib/crypto/tests/aes_ccm_kunit.c          |    6 +-
- lib/crypto/tests/aes_ctr_kunit.c          |  196 +++++
- lib/crypto/tests/aes_ecb_kunit.c          |  227 ++++++
- lib/crypto/tests/aes_gcm_kunit.c          |    6 +-
- lib/crypto/tests/aes_xctr_kunit.c         |  149 ++++
- lib/crypto/tests/aes_xts_kunit.c          |  365 +++++++++
- lib/crypto/tests/arc4_kunit.c             |  271 +++++++
- lib/crypto/tests/chacha_kunit.c           |  270 +++++++
- lib/crypto/tests/polyval_kunit.c          |    6 +-
- lib/crypto/tests/skcipher-test-template.h | 1247 +++++++++++++++++++++++++++++
- lib/crypto/tests/sp800-38a-data.h         |   36 +
- lib/crypto/tests/test-utils.h             |   25 +
- scripts/crypto/gen-aead-testvecs.py       |   20 +-
- scripts/crypto/gen-skcipher-testvecs.py   |  183 +++++
- 20 files changed, 3481 insertions(+), 68 deletions(-)
- create mode 100644 lib/crypto/tests/aes_cbc_cts_kunit.c
- create mode 100644 lib/crypto/tests/aes_cbc_kunit.c
- create mode 100644 lib/crypto/tests/aes_ctr_kunit.c
- create mode 100644 lib/crypto/tests/aes_ecb_kunit.c
- create mode 100644 lib/crypto/tests/aes_xctr_kunit.c
- create mode 100644 lib/crypto/tests/aes_xts_kunit.c
- create mode 100644 lib/crypto/tests/arc4_kunit.c
- create mode 100644 lib/crypto/tests/chacha_kunit.c
- create mode 100644 lib/crypto/tests/skcipher-test-template.h
- create mode 100644 lib/crypto/tests/sp800-38a-data.h
- create mode 100755 scripts/crypto/gen-skcipher-testvecs.py
+- Optimize Barrett reduction in CRC-T10DIF on arm and arm64
+
+- Opt out of initializing MXCSR and 387 state on x86
+
+- Yield the kernel-mode FPU section occasionally on x86
+
+- Make crc_kunit test lengths up to 1 MiB instead of just 16 KiB
+
+----------------------------------------------------------------
+Emanuele Rocca (1):
+      lib/crc: arm64: use .arch_extension to enable CRC and crypto
+
+Eric Biggers (3):
+      lib/crc: x86: Opt out of initializing MXCSR and 387 state
+      lib/crc: x86: Yield kernel-mode FPU section occasionally
+      lib/crc: tests: Test longer lengths up to 1 MiB
+
+Shreesh Adiga (3):
+      lib/crc: Add 4-way folding in NEON crc64_nvme implementation
+      lib/crc: arm64: Add NEON PMULL+EOR3 crc64_nvme implementation
+      lib/crc: Improve Barrett reduction for arm and arm64 CRC-T10DIF
+
+Vedant Dave (1):
+      lib/crc: Fix kernel-doc for crc32init_le_generic
+
+ lib/crc/arm/crc-t10dif-core.S     |  46 +++++-------
+ lib/crc/arm/crc64-neon.h          |  16 +++++
+ lib/crc/arm/crc64.h               |   4 +-
+ lib/crc/arm64/crc-t10dif-core.S   |  54 ++++++---------
+ lib/crc/arm64/crc32-core.S        |   3 +-
+ lib/crc/arm64/crc64-neon.h        |  49 +++++++++++--
+ lib/crc/arm64/crc64.h             |  42 +++++++++--
+ lib/crc/crc64-neon.c              | 142 +++++++++++++++++++++++++++++++++++---
+ lib/crc/gen_crc32table.c          |   4 +-
+ lib/crc/tests/crc_kunit.c         | 106 ++++++++++++++++++++++++----
+ lib/crc/x86/crc-pclmul-template.h |  44 ++++++++----
+ lib/crc/x86/crc32.h               |  31 +++++++--
+ 12 files changed, 420 insertions(+), 121 deletions(-)
