@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729898;
-	b=gbUboacHyk91lTyQ2wVE6/we3ax43gIqerPjTntGQoLwJmm5b50/tjtainjonDBtDtQ0
-	 c7LsK3i03bBG+Sdkq41FOma44osduSdQd2LY5Nr4lv5Eie+T87/R+zRBWReUeybVE79lz
-	 1zXcQRl1BKZaTi1HrCdZseRuMeo8yQ5Jqrzs4+DwwiPfJmfDbhVrS76KMGbjgrWvqJL7y
-	 U/kE6jVWteGuSS3kurSkEcRreK8tgTr1JGK1ZVnj5QzFa4fI3b4Xj8Q8CgKeJWFjGR+e/
-	 SFGU5TTgkkQu7VMF9h+qOOt9p5hV/YjdZNqpN6efSIwn/wPEE4A+ioMP79ATj1r4xmA==
+	t=1797730037;
+	b=KBWOMwKi1eStQ/MwSHCiNCwhiftIJt4Gv+xuoHd+Hf0pua6HBJ8O+c3YTVI6Z7xTGfk7
+	 kRtzfdnhVnTYGmzWJdUxIr1n9bwQTEt26saU5SxTNWxshYjuRf+VM+UwoXJ8dWfA9yHAX
+	 RsUufCxGSnAUY4CmDQ6KpkH6oVVyydMXwe5s9BlR6MXvF01XnCA7eQE13Vrv3WXzSv6Dt
+	 GhbhAE3AA4Uz1loXX4LLQi7FRdQse+vULFNX3fQO5WL+ipmTpky2eaJX1Q/VRHhMcSRQ9
+	 o6iCAO+ETzNBjTHgmU5UNBq/0dSLB/c27scUHGjfxqfB/afHvh6HmZ8BLOxkXoqiL/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797730037;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=VFLr8BRsNSjETljrcYb+BdH/E67ipFpSMHf3GJM9KZU=;
-	b=sGT7jEPN80OAcVsSWf0useUyXs/HTQy/NJTgi6KT2jJfrnwD7wx02GG7qKEysoAvpnEG
-	 /FmBIIxEsCLX9eirpsHf7fy+/x1ciMjkiqFAPFsVl5bBUwIK/Lv+JskXOZ6lz+e5PFQ+m
-	 gzK4VRYX+HgKAGFDcTfLlX9ClqaZLWpWfrnlWhFkREhwR2ahEcFfGzpkfKul/hOOhfJw6
-	 oAC/HWO8nIYKkeksesUZDHPxjNd/BUA4pQhuPC+tmkaFgnXcuRNx0vuNf68Xw6VshthMs
-	 Kw4kDfy2JdNJuZ0zg4tQ68WvMYPDfDydla67M66gjj87M/CoZB1YwmmLMuYTT90A/KQ==
+	bh=VOgTDvR10svJl6DO5fUDPtfKUOAkwacHiQq+NDiP/6A=;
+	b=0raldE1/6jtqh1GRUUYh22EyLVrlzovyLPN4z9kaX4SnfOiJUC5VeM+dP7D1O6lo8maI
+	 xSfP9fkcYHmvLvR6r6uWEXXORlEVDVZKFqFIqC/DLx7+Fh4laEbqFLHQZtWPwCdhMDRMa
+	 vJbBjXaQveh7mfb0/4jT61NcFG+jktYmKk521ecJrd/lBVFmLqResh0RV3XgsxzXLL/9U
+	 O9alTGScK8SVXM8j32Ft43FiQy9L1zufJODXvnBLoi9y7zky8ghyI/1w2HC1L0GSLeYu1
+	 I+CfxOU0nhL58ra2YrBJ7almxBX6AbmdRnWZFS3O0bIDUxSi+BOUfHHSHRa73rp1otw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijt55kus;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDOkMe6T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A84BF606A32F;
-	Sun, 20 Dec 2026 01:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6734606A333;
+	Sun, 20 Dec 2026 01:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijt55kus
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524D31F000DC;
-	Sun, 20 Dec 2026 01:24:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iDOkMe6T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32A471F008B5;
+	Sun, 20 Dec 2026 01:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729898;
-	bh=VFLr8BRsNSjETljrcYb+BdH/E67ipFpSMHf3GJM9KZU=;
+	s=k20260515; t=1797730037;
+	bh=VOgTDvR10svJl6DO5fUDPtfKUOAkwacHiQq+NDiP/6A=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ijt55kusSeO10jEpsSk8gqR5Eu1D/RD4MfAQz8k6SREvME9ezGx39ZRzkGLixph1y
-	 qGdZKoCNARJ6nfPX2IC5Or7oz3TgUggHsr42O9nGygoh3gIU8nTjf7xaLe5RxUb34U
-	 tjIltnoAEuJ/TSsIw/Qpr6vqZQ8oSvk4zwEsrWhYI+mNnKiHMUD4xsqvInDVFDSLZx
-	 ruoywERAMGAvzuluJlvxIEDbI2/Uy3zl/0CNhfmi/jJdao0aT6nojIc6H0w6qeX1kg
-	 vgvpIbiOAblxVGPCIpYUKQMUT0nD8QClF8Pk46FI1Kr3AwcbXDWI7Hrq6JfymESqQn
-	 Pkql778Bg9ywg==
-Message-ID: <sashiko-outbox-280002@kernel.org>
+	b=iDOkMe6TYC1FKLkxAbXmIpwaj0GJuJBdYjuSvnZ4Kgg5Pk75Sr+P2HOq6E+2x76fb
+	 xGGydo/mXrQ35NRBvUtwmxzqKkOd0QlvCgWCSbjMAQ+vRtR5MV/Lxc4O1G/gl1iyCZ
+	 gOK4ZeWZyDAF8d1Gr1WVwKj/6bvSj81PFCxTEsetdVJTv8XFisjY+s+cBLswthFADa
+	 vii3aRYDt16tavhdXkZ/iUUgY0Vn3CuamsNzOlWfY7lFELctS0PD4/fxE+Y9P1YpsJ
+	 8bjd1EnxAI1TRSVez5ErxleVf5KxOhXXUG7lIIddIK+hACdTXsZXauBDMXqU8EubQ/
+	 RMtO5AHkMYrWA==
+Message-ID: <sashiko-outbox-280005@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 14/25] tpm2-sessions: Resolve handle names before
- building commands
+Subject: Re: [PATCH 23/25] tcg: Move algorithm identifiers to linux/tcg.h
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ard
@@ -59,10 +58,10 @@ Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-security-modul
  Moore" <paul@paul-moore.com>, =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Roberto
  Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shrikanth
  Hegde" <sshegde@linux.ibm.com>, "Stefan Berger" <stefanb@linux.vnet.ibm.com>, "Jarkko
- Sakkinen" <jarkko.sakkinen@opinsys.fi>
-In-Reply-To: <20261220011037.1461168-15-jarkko@kernel.org>
+ Sakkinen" <jarkko.sakkinen@opinsys.fi>, "Jonathan McDowell" <noodles@meta.com>
+In-Reply-To: <20261220011037.1461168-24-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
- <20261220011037.1461168-15-jarkko@kernel.org>
+ <20261220011037.1461168-24-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -74,52 +73,33 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 01:24:56 +0000
+Date: Sun, 20 Dec 2026 01:27:15 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] tpm: tpm2_read_public() header declaration lacks
-  CONFIG_TCG_TPM2_HMAC guard
+- [Low] tcg: commit message misspells TCG_ALG_ECDSA as TCG_ALG_ECDS
 --
 
-commit 55a65de3da359fa8be0a600734472525bfd16d91
+commit dd7bbdcd06cd67fe285f4cdf7d4d039998a7776f
 Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm2-sessions: Resolve handle names before building commands
+tcg: Move algorithm identifiers to linux/tcg.h
 
-This commit moves TPM handle Name resolution out of tpm_buf_append_name()
-so callers resolve Names beforehand and pass them in, and exports
-tpm2_read_public() for trusted keys.
+This commit moves the TCG algorithm identifiers from
+include/linux/tpm_command.h to a new include/linux/tcg.h header using the
+TCG_ALG_ prefix, updates callers, and adds RSASSA, RSAPSS, and ECDSA
+identifiers.
 
-> diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-> index f1a3dbf0f347a..e90d8d61789da 100644
-> --- a/include/linux/tpm.h
-> +++ b/include/linux/tpm.h
+Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorit=
+hm-registry
+Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
 
-[ ... ]
-
-> @@ -345,4 +346,6 @@ static inline int tpm_buf_check_hmac_response(struct =
-tpm_chip *chip,
->  }
->  #endif	/* CONFIG_TCG_TPM2_HMAC */
-> =20
-> +int tpm2_read_public(struct tpm_chip *chip, u32 handle, void *name);
-> +
->  #endif
+> In addition, add TCG_ALG_RSASSA, TCG_ALG_RSAPSS and TCG_ALG_ECDS.
 
 [Severity: Low]
-Should tpm2_read_public() be declared inside #ifdef CONFIG_TCG_TPM2_HMAC
-with a matching #else stub, like the other session helpers right above it?
-
-In drivers/char/tpm/tpm2-sessions.c, tpm2_read_public() and its export are
-compiled only under CONFIG_TCG_TPM2_HMAC.  A caller that omits an
-IS_ENABLED(CONFIG_TCG_TPM2_HMAC) guard compiles against this header and
-fails at link or modpost time when CONFIG_TCG_TPM2_HMAC=3Dn.
-
-Providing a static inline stub returning 0 under #else would match the
-sibling session helpers and allow dropping the
-IS_ENABLED(CONFIG_TCG_TPM2_HMAC) guards in trusted_tpm2.c.
+TCG_ALG_ECDS is a typo for TCG_ALG_ECDSA, which is the enumerator defined
+in include/linux/tcg.h.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220011037.1461=
-168-1-jarkko@kernel.org?part=3D14
+168-1-jarkko@kernel.org?part=3D23
