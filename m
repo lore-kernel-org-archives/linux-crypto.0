@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797737025;
-	b=pq7fE8cJvdXaRUbOt8S/wGOUvBmKczBYkuLLJCdar1lrxkGmR/C3VJRHtB93BcbFuLDR
-	 KfhkcxR8CjxvjhbeMNnaB0sKVIJyA/fNx+gV3BvkhQ2ratD24M/16KPdRHdSZMTbtcNZs
-	 zyCR7qVRUf0uLbp0MVSQOZwKiMqQVPNJwq1UqR/IgYkVM2jCx4ILyruI5LxhwkajMTCTo
-	 gUW+6mbuiLT0lS0Mht9BNZ59YTNiu1cbP7Sw2Rkylrd2XZ+Vt4Np1ogBeiCmeqaNBkiOz
-	 GDqHM5WtMR5mcw/PjR5In1I2u1eAP18jN2yTsJlLQTqbqr758BeezqIKIMp3RMrZPzQ==
+	t=1797742692;
+	b=01JSoJkEt4xSd2VUQOZfZIAbELxJ4bfOMTmTxLVfDkPkvuamA9xi5igqcX39MoMvUEff
+	 eivNw50bqbqEtEgIVJAm6YdTtVulQDMe1hF+y28sY+7tJpB4h3ODX2XYx2aZW1Yfd4hRk
+	 3fbgs1vpXbvMr5uoq1KjTPpq/Fefbf0F7pZEdiM3g5MI/Vq8pjNsvgdRX9MYJuq5xRMGb
+	 JTHEEu2UZTUwAUPcSQHvozYGsQHjCQgUAnzOQBkgZSn8LKrvqDROGjNCbQoyrEbNP7RWN
+	 S+Vh2heGqUhnUT/7FeXKw55w6ZXhpzS+AsMO2SGJnuhdAbwqJ/w60+gvARUNQbnbheQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797737025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742692;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=iL2s5CZeLnOPn5Ah4crvVHgTxknqRHjhFPGCdkt3x1E=;
-	b=dx2jdmDGa/Ml5jf+MDoznhgCBn9TzLt6q4DzHynz7qyNSS5s2Ny9OstbiHP8/IrydFPj
-	 hPhkWTXn5kWyCrAI/CEED6v+ELelO1P0rNPyTPHTc9+BeF8p0gdLVpJ7C43fSjbNabNvw
-	 Exmx1ymG1QlA7nHO3U9BnhLpZ0b6IC/7mA77whC11vGm0N7bSFJ5WsLz11bTLY16y+Znb
-	 VUYX5agpcUg5EWuW7zhATBecASSWMA7L/JA7ILNRuqHV08yMEqQTRcPZOvqmxnZMLr0Rt
-	 ud3xDaM7otryF7zY7Ir3wbvHmbOVlDMa0H/8q1ae9rbaW6tqElZ2UkwuB4DkAW3sN7w==
+	bh=LhqI9F3xIBMwShaban1pfLb02E11cSHCbk11w7NthkM=;
+	b=34ZEmrPEjLliIrhb9tNES0MqYY7mIkBi69+HLJPzVejG6iFtH8+L8APaqVAfMc5a2nJz
+	 /S5cLykoZuHhZvRj20yWHL9r+1fgTX+vcgV6+glrkunjRH7w3nQIR0AvnW5eeJp5koO7o
+	 /WRgNmmDyTYVyTXZXe7aJ1ur+9IcmuwVv8vWKjfZh4EWrlH2CFTpk9NHrTq3ekiWG+Swf
+	 bsBtaOVgpgT8L65yBjm8fxhcX+6MjZnjEBn0hwOimiQCwHQKdFHaKJlrtaUkiVJ1zdIgp
+	 6AslkdjM9AHEXEP5Fs7M4qVs1oYsklKd7mH9OxldK3V8+V6ayBdcGnlLHo+xYnnGUyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iv1h6Hkf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nocjx8uR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 153B8606A31A;
-	Sun, 20 Dec 2026 03:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 68AF4606A31A;
+	Sun, 20 Dec 2026 04:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iv1h6Hkf
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0BD911F000D9;
-	Sun, 20 Dec 2026 03:23:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nocjx8uR
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5F4C01F000D9;
+	Sun, 20 Dec 2026 04:58:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797737024;
-	bh=iL2s5CZeLnOPn5Ah4crvVHgTxknqRHjhFPGCdkt3x1E=;
+	s=k20260515; t=1797742691;
+	bh=LhqI9F3xIBMwShaban1pfLb02E11cSHCbk11w7NthkM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iv1h6HkfmlvI7pU778PzOJVs+xcx+otN1zR04H9dZA4mg/KFZd2JnW4JsxhEbhxYG
-	 Glfe2qJ0P++8h1FXvXZS79slBNo1jRKFOMsX2PogH8gnMdLaa85PETexN8h+/UjyXn
-	 NZEQ4q1nNzo8ZRvIO0qaw25uSwZotXFaKDVKsk1CBImMekCGkA5JnzWyOb3H0HSDSP
-	 KeLH/xgVx1opQgT0Gne3JXVJ5nlLMJOFI2Z+jaKKkMQZW8fymBFKNEMNiqpnGeQG9+
-	 GGQhmPikZUpPwYAMlhb2+h7MNmvWuPzxf/O06aoU4+YX3WVKfOIjI0exlAiDdU940x
-	 L2efGpdJc5YAA==
-Date: Sun, 20 Dec 2026 05:23:40 +0200
+	b=Nocjx8uR3doUB7krUpBY1sUevx1vhA59w1jy31PDyt74Jbo/xC0KC/9OJ4LrjaGBQ
+	 xBtAG42wgKmGY8tWf2+GaHt889tyiCzXkbCtcq4f28Dtp5/8m5SwRpQTF+nWV7EPwD
+	 xdeGQxgRKmVJ76DNHafMq0Se8EpGHc7TgVAiZI1JfIgzJb6PtpMJgS/twkT+GTCPvr
+	 3k/VPCBjjFJ+jm/DJUDs6kpCoOeU9KedVgXFezhwHzRzyHVWm1oQppHUzN/ARgNad2
+	 2LUolqt3aPZ6XXrpeugmET9gcT7uY2FMsTzjycs8s2RBd7ndUvTIoS2btFiblVJV0g
+	 Y+/5kK4iWgRpw==
+Date: Sun, 20 Dec 2026 06:58:08 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
@@ -67,13 +67,11 @@ Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
 	Roberto Sassu <roberto.sassu@huawei.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v2 17/25] tpm: Use a static parameter body in
- tpm2_create_primary()
-Message-ID: <aydKPP4sCCi6B9vq@kernel.org>
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Subject: Re: [PATCH v2 00/25] tpm: Refurbish tpm_transmit_cmd()
+Message-ID: <aydgYG9Q521D5LIU@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-18-jarkko@kernel.org>
+ <aydH7m7mDJB3tE1J@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -85,35 +83,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220023749.2382873-18-jarkko@kernel.org>
+In-Reply-To: <aydH7m7mDJB3tE1J@kernel.org>
 
-On Sun, Dec 20, 2026 at 04:37:40AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Sun, Dec 20, 2026 at 05:13:54AM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 20, 2026 at 04:37:23AM +0200, Jarkko Sakkinen wrote:
+> > ...
 > 
-> TPM2_CreatePrimary allocates an 8 KiB scratch buffer for 40 bytes of
-> constant parameters. Append a packed big-endian structure instead.
-> Derive both TPM2B lengths from their contents and check the total size
-> at build time.
+> I'll address all the remaining Sashiko issues quickly.
 > 
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> ---
->  drivers/char/tpm/tpm2-sessions.c | 139 ++++++++++++++-----------------
->  1 file changed, 62 insertions(+), 77 deletions(-)
+> 1. Should tpm2_read_public() be declared inside the CONFIG_TCG_TPM2_HMAC
+>    block with a matching static inline stub?
 > 
-> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-> index e285ecc01384..0ccf7bb7497c 100644
-> --- a/drivers/char/tpm/tpm2-sessions.c
-> +++ b/drivers/char/tpm/tpm2-sessions.c
-> @@ -1236,93 +1236,78 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
->  static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
->  			       u32 *handle, u8 *name)
->  {
-> -	struct tpm_buf *template __free(kfree) = NULL;
+> Yes.
+> 
+> 2. Is the commit message in "tpm2-sessions: Drop TPM2_NAME_SIZE"
+>    accurate about updating struct tpm2_auth?
+> 
+> No.
+> 
+> This version is good to go.
 
-This trick can be possibly reused in some other sites too for more
-complex protocol constructs.
+There's now 24 patches left in [1] ATM. The number will more likely
+decrease than increase while the patch set is on a review break.
 
-And should be because it is easily verifiable. It's now very hard
-for this function to go absolutely wrong.
+[1] https://lore.kernel.org/keyrings/20261217235106.2732079-1-jarkko@kernel.org/
 
 Br, Jarkko
