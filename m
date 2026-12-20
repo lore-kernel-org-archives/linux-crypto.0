@@ -1,79 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797753794;
-	b=uv/D1430tIyM73ueXR+uBVIOEky1Jg75CjTIvLnWxbHEkMYDcxQ8zem/stlde02llMnG
-	 M7+50cgnp5HpZ+KLbvmdQ9Y+HM/3LJX3tpzYLo4bPkYzUnzSyqwLm3+ZiiBLujvDLx0Zm
-	 wLGazWiqeBAUyVVtlXVZMyhEmAXmjNdV2pG/xzpXVNTaU4LEK/RZy6EeAqX6l2TK3zp+s
-	 BVEdLs83RLRl1aS+BpTdLktZybpEWX0a08Euxo0koMVQyG/BS8aPLSBS70S0dapiOkpbv
-	 2cur8IzmqzEPzlj1Q4e6GnDfB2+wuNTDmdD5ZCJOQOGwqBYUVxK4PdT34l2oS8ZrH8g==
+	t=1797762372;
+	b=N0BFsZx8bBFdDSYqTlgKyVjUJt1ReqshtUWTV1uDBRu+GJycX+8CnHHvvFFBSqY0WI6m
+	 GIV5hBQbfiULImA8uqAWEdfGUWxahHUxfgZj1SGtGcRRnQpMgIsRvEwYop7y9jPVaxkSA
+	 fhmKoczvDZ+JNj2hx7iAWORSFSDOZNYY2YoSI3jUVkiT183WXby3AeVFsCM+svKsu9m+V
+	 i+PqGybXh3KBgzcN+/xcGwPg+EJzf91nFax3a/kFdlia/67HsotLcxDvhxFiIQKc4DBBc
+	 uKqpLgZwwLaExzabfT213b5JwUo4VeikYF61e/iWiDSnUnOoj78T+VcvMfcA/eARMaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797753794;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QO5bCkE0ikdQIdlTsFqftz0LPwjfu9Gjk9FpvdIx874=;
-	b=etwyNbnolcsMmqKt2qo4nVGgz8b7zM7tLJN4MQNBpIse+bHOcLZ2g8BQQSucQs3gzYrD
-	 HMiAijLnYXYNnx0k4/3976zuyqq78JtvIm9te7kb7bfZrim4zhyUry73GOh0OLxF/irkX
-	 yYb4Ubugjo3beyRA18kMDRN41NlOE7XFgtXg43PqUl+JiSZ/AP4tBbdloAnYt+LFmR6oQ
-	 4pUoW2UWZcIPYjVNBjsFG7Yrg5brkWgfpvc2Qg8bTRzOxpG8Tk06JaJ96Ny/GklYOlOd/
-	 xzScoCKqvp8kt83bJJnuqSGp3+z8lUoByipcyTpKmhAtkjatXnihmSG3n+XDmatsqsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762372;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XfgN6mc7ilY5bFaswQAj91X2iINvClCNQnGlVAkQ1ss=;
+	b=hIOLodAlYS2NCHD1i94arY4j470k+F0bSP0WyXpEwu5SYogUP7oJnYhNMcr7bJMCOp0i
+	 Zpkx6zl6PUN6AxllGam8zgST+8MJqGDUgNS6YQxQiguE2C3Lzh1u9Ac7b7/MTp5Lf+L+S
+	 ke+DQbF8XXMuy6d2yNsiskGKCHGPhDdG6vxUmdtGxrWnv8sciqR97Zrs06RHX8tQ/EUMU
+	 Jbjo4H0svjOITGsJNEJIb18snrWwyirzNeR5No6B9hIw1cZfLQfofYqZFSf169iQgCd0o
+	 lbtmU+sa7fRSSgmux7F+MCx9yNgrJjr3Ahh10s42ucKogkOS0PtCqFdoS9LEmwq9raw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAUcSo6r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmPlrP2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AEB7A606A31A;
-	Sun, 20 Dec 2026 08:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305C0606A31A
+	for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 10:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAUcSo6r
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C0F3A1F000D9;
-	Sun, 20 Dec 2026 08:03:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmPlrP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1651F000E4
+	for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 10:26:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797753794;
-	bh=QO5bCkE0ikdQIdlTsFqftz0LPwjfu9Gjk9FpvdIx874=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QAUcSo6rQajMyxa+VGJCk46T9ETu0/hCGhHbmD1INK6W2WIptXwxuVsvLB2qAU8WR
-	 i08J6DMk+ViYUSpQje/TzSsOiNq6AUUZ089ij3Kzj3NP0V6rld79N5DqWlkhtohL9W
-	 Ji8WPn5gZiiptCMBOaQr/Iv1ljmRE9FZryV2X63AuIKR4cHvacjv+bUocpEFCPNqHT
-	 U3QuSwT2pvLtVNoSFs02iNRmTGCBzq2da/s+ud7rYLXM70JJwWxoHlQlAQccfXtNPt
-	 SAenz4knAkNXpgXk1tpHY8/NABXb1Ph6c1Msqz0NXyJdrhuE/OLsDhUa+bjR3+yxzw
-	 6645dGw5n59nA==
-Date: Sun, 20 Dec 2026 10:03:10 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v2 21/25] tpm2-sessions: Trim away the out-of-date
- documentation
-Message-ID: <ayeLvt7VF4gAa7Ky@kernel.org>
-References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-22-jarkko@kernel.org>
+	s=k20260515; t=1797762371;
+	bh=XfgN6mc7ilY5bFaswQAj91X2iINvClCNQnGlVAkQ1ss=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=HBmPlrP2zWYWFYr1VrLFscOuuahGlwYVkBDSfOiQU5RjTMi6gbfqycy0cz/Bh9DAW
+	 EbPV8ncVSiJ26v5GRw++wtVe1Y+d0m+g6WaedRu06Mv+aNEuOv7hEnu3mu0x37HQx3
+	 kmNwOQXL38YUIS8Sp9Jq5KIxB/eNqvugB7x3y630hpRbTiuXF2T8p2tlA4Dp1LA/OD
+	 Xn0uhG1KA2TSdufF37ZcxYn42GkpCLUgpRFlLdAOM39wsEQH/pMnxqzITjxhXCZs8+
+	 ybHbM4W5OWnxHMg50kvJiupcQ/0Ycvk4xpVsW+doiLtdY9A34hM72aSChiXUNbbGF4
+	 +vdlTgpulys6A==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so27690791fa.2
+        for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 02:26:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE9AGcoiDjfO4QpiD6cYbGrxdr9GBPLBPRB99fiJLrL6t4DoX1WfE0dWrKouMvCVFkWkvUvRsyH+Hp+M6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmetfyFeYbBprPc4rWTYCCtRTNyznTtV6aKRw6bHEMt5gbTpup
+	vtRNZm2BiMkWpPNTCLFNlLUGVOTZxYR85zAptWGpqvQ+rFWawfkCqUQiFUlUsU/zkK1b50i2NkO
+	U277ixkEPfchP/o9BBA1CZRxl/HQf0BU=
+X-Received: by 2002:a2e:bc05:0:b0:3b0:2508:20bc with SMTP id
+ 38308e7fff4ca-3be7261bea4mr7860751fa.15.1797762370141; Sun, 20 Dec 2026
+ 02:26:10 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -83,21 +59,67 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220023749.2382873-22-jarkko@kernel.org>
+References: <20261130020253.3574516-1-alastair@d-silva.org> <20261130020253.3574516-4-alastair@d-silva.org>
+In-Reply-To: <20261130020253.3574516-4-alastair@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sun, 20 Dec 2026 18:25:56 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67kPe2R6vHJ=-308-o9eWrdLbg4B2zdumVTaySs_6wUkw@mail.gmail.com>
+X-Gm-Features: Aa3M54pqbsL5SR5vkWs-pDZiaDuaypjonpuHYhwGuKVumUDyaGIo6Saq0M-KKPE
+Message-ID: <CAGb2v67kPe2R6vHJ=-308-o9eWrdLbg4B2zdumVTaySs_6wUkw@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] arm64: dts: allwinner: sun60i-a733: Add Crypto
+ Engine node
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
+	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-crypto@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 20, 2026 at 04:37:44AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> 
-> Trim away the out-of-date documentation. It'll be replaced with up to date
-> documentation.
-> 
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Mon, Nov 30, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
+.org> wrote:
+>
+> Add the Crypto Engine v5 node to the Allwinner A733 SoC dtsi.
+>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun60i-a733.dtsi
+> index e062b08006da..bb0556ddee76 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+> @@ -546,6 +546,18 @@ mmc2: mmc@4022000 {
+>                         status =3D "disabled";
+>                 };
+>
+> +               ce: crypto@4603000 {
+> +                       compatible =3D "allwinner,sun60i-a733-crypto",
+> +                                    "allwinner,sun55i-a523-crypto";
+> +                       reg =3D <0x04603000 0x1000>;
+> +                       interrupts =3D <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH 0=
+>;
+> +                       clocks =3D <&ccu CLK_BUS_CE>, <&ccu CLK_CE>,
+> +                                <&ccu CLK_MBUS_CE>, <&hosc>;
+> +                       clock-names =3D "bus", "mod", "ram", "trng";
+> +                       resets =3D <&ccu RST_BUS_CE>;
+> +                       status =3D "disabled";
 
-Out of band patch that I forgot to drop. Nothing to do with this and
-meant as fixup to fold to another patch in TPMKey patch set.
+The crypto engine is internal without any external connections. There is
+no reason to have it disabled by default and then enable it per board.
 
-Will be dropped, has an implicit NAK, and can be safely ignored.
-
-Br, Jarkko
+> +               };
+> +
+>                 r_ccu: clock-controller@7010000 {
+>                         compatible =3D "allwinner,sun60i-a733-r-ccu";
+>                         reg =3D <0x07010000 0x250>;
+> --
+> 2.53.0
+>
+>
