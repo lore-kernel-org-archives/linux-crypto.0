@@ -1,83 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729142;
-	b=f1smpaTt2RhrheVVAx8ReKBasHe4sInqKtudCRSwdMU0KyihMWIxOt58+rQ8jCFczAw3
-	 fL0UZDPz2iUAOmmdbGTIAgnXVS+D/wnzL7NeWkmOSazQ6t/5zVfb26vWVg0gfkfJM9GCv
-	 SsAw3wg+6YLQAz6BfbjfnLAY9fVEmKF9MLrK3r0eXnJP4/thx1OX1P9lJdAHTAqDjw64f
-	 fcVCiaDwdvor1SI7ylXxTkUgpIuPz/aDaPqvH5/fq07fVGK1UH+jb2oDC4UwEkoa7KXAT
-	 pZX12bp3nu123iGI8mVfUWF1gkjhnjYrilr3EHdW+SV/QIKkxZojRH4THm5+GR1NboQ==
+	t=1797729703;
+	b=xxiVEe7Kvcz3/QeE6WhLkL0x6b4qlJS5ptacTjx10Pn1zaB+uV36LwOpwyFabUdWZkiI
+	 NT6b7AJ6rgSBjuIQOENvFP3hLwliq8e7THcY2zMAjulvfz/V2Z5sY9J/UwKDzO32F+CPb
+	 P595KmZaLMHKcqgm6auIzB1zwFbclCMGXY5l8Z0dIAQ4oRRUgwt/u5TsUg8NdwHwgYpaB
+	 kD/lPlb15f6RmhaObyKrloJ7lvdFkwKlAgHebN8vQVkNQ5AO+q2RzLic1181JHLNE1XHV
+	 FQ4AG8eJPsqZMJT47Uwh0snKs6iFZcxXa2YoigGf5Kl+9FQrAWo5+zBOOD6iZImqTrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729142;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kimBFdqwVUtnNdu0qNmX0pSLi5igEQ+QuiY8XLuWh4k=;
-	b=aeZxQ4QDfVbmLe9PUlc/N7yGlzOZ5ovjj3yjfPC6u8aoObkqrJXrjATEyEf5aE32pyUy
-	 6HD3cvFLiXsqs/yRwc/bTqqOx+2mqghguJj1JUR4nxBQnDLK1L+OxKw4fgTaFTuhZZriC
-	 q9wfXvbsrxvWDjLloDJ8n2mS1Z9fLZn5ge+zKiGpc3dCorPKF5PgtN53fsTy3QxIFvTOr
-	 61gcXt9hqyFlN0nNdSiY7aVXFuuzxx3jNfilLVJcy/na3R1HyWDOuMUj0fB2VXZGPTNRd
-	 O3yyW1NMHemjmmqAupfsXBn+LjMwti81Q5WmTnhIuOGKTPRwRkysaFJNm4b3XsScZbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729703;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ngPq3qSkCk//r/P12fFYg/F/GbSBoC6dK8BGwiokwg8=;
+	b=wiY/ACjoe5zekA6rpnwLHHfPLOtsXF/+eSSGuWwf7hCOnx6MmigMvMLTHdhkwj3D/grH
+	 8dbyMf4qDPLtooWQpupU6OtNHtLKHY7zFZtfFYnL/4LLNhHB0581SvdOJTRhGevZj3Yhi
+	 twNERHmiCuLURqJ0lrgBvZ2QXviiT7Vx5iLrC9qj+K98c2k6k49NYLUqIKQ9QLYft5ZNd
+	 JHx9b9WiLbx2rSB0Yh5btXqxuMF5LFVErCcDtdHVMGMSRKVRSoIaIpdLXIuL9JgwmMu6z
+	 HGrj7BSj1H2D9gYhPeykHDM4jHOxSjs8zM5Y9lVc34DQIC58vY+uZA7dMdOl4n1fcaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0pepHMC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ybgwx1zo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5C0EA606A32F;
-	Sun, 20 Dec 2026 01:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B204F606A32F;
+	Sun, 20 Dec 2026 01:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0pepHMC
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4D92D1F000DD;
-	Sun, 20 Dec 2026 01:12:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ybgwx1zo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E870E1F000D9;
+	Sun, 20 Dec 2026 01:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729141;
-	bh=kimBFdqwVUtnNdu0qNmX0pSLi5igEQ+QuiY8XLuWh4k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U0pepHMC0G3y2d0GdsoL2juv4g/CeAes2b9R8JNiBywgM5YrTunePFBFdzU+KmKwr
-	 hCZwVf5IdUcwFtKkOvIaeCLnMbtYxDB/QTr/1KUfDoGFZu63qLcYLSRjgw4gjdwi0E
-	 Qe2v9IiWkys9RKp26IeZzJI+Q/q8A7odmGjKkLLfBPxCL3ZRylZF8RYoYE7nZhy9nu
-	 64nWPt9vGMRJKiY2Z8eObwpv5QwgdhmKpiPThyp/4se0DHYBLv1JYYbKRxx24rf2Hk
-	 K8eDLniZRyIFarMlYcgf3s1fIG5tq2TgYGy1tNJAaWLHbACpNwZGQeptZUpxtz2LPZ
-	 lnc8mNjChI6kw==
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: linux-integrity@vger.kernel.org
-Cc: Jarkko Sakkinen <jarkko@kernel.org>,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@HansenPartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 25/25] MAINTAINERS: Add an entry for the TCG headers
-Date: Sun, 20 Dec 2026 03:10:36 +0200
-Message-ID: <20261220011037.1461168-26-jarkko@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
+	s=k20260515; t=1797729703;
+	bh=ngPq3qSkCk//r/P12fFYg/F/GbSBoC6dK8BGwiokwg8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ybgwx1zo1PWVKrD2ANToNZyWt6j6Zu+ktEGREKIt3fQRaUW3KBEpaoaAP/jfLkxSi
+	 GPBoDpnIRNx+TdsDHj/nTx0OxAkQdFYUiIOvDE0wRE6OKmMzScaMz7NNK5rKBWn0YH
+	 0/fyBfHwx4sPRPYN7X24CZKGlOAUKR4auBUdf4uyvzH/fDZ3U/eubjSopmiGriVV9N
+	 TBK3s9wtu6v8J7j3l2NgJytHxvErtMmYbB8VpMMZysLrg2lwkYsbmwevp0UDiFSTe7
+	 ENI+yOoXkEUt/EG18lvxNK4mECjXcKZGAWNJEbfn8CqgbJaiMEcdkBwpdqvmESrw+g
+	 N3/abQsWDVU+g==
+Message-ID: <sashiko-outbox-279990@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 09/25] tpm: Look up command attributes once per TPM
+ space command
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jarkko Sakkinen" <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-security-module@vger.kernel.org, "Ard
+ Biesheuvel" <ardb@kernel.org>, =?utf-8?b?Q2hyaXN0b3BoZSBMZXJveSAoQ1Mg?=
+ =?utf-8?b?R1JPVVAp?= <chleroy@kernel.org>, "David Howells" <dhowells@redhat.com>, "Dmitry
+ Kasatkin" <dmitry.kasatkin@gmail.com>, "Eric Biggers" <ebiggers@kernel.org>, "Eric
+ Snowberg" <eric.snowberg@oracle.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, "James
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jasob
+ Gunthorpe" <jason.gunthorpe@obsidianresearch.com>, "Jason A. Donenfeld" <Jason@zx2c4.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Kees Cook" <kees@kernel.org>, "Madhavan
+ Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman" <mpe@ellerman.id.au>, "Mimi
+ Zohar" <zohar@linux.ibm.com>, "Nicholas Piggin" <npiggin@gmail.com>, "Paul
+ Moore" <paul@paul-moore.com>, =?utf-8?b?Uml0ZXNoIEhhcmphbmkgKElCTSk=?= <ritesh.list@gmail.com>, "Roberto
+ Sassu" <roberto.sassu@huawei.com>, "Serge E. Hallyn" <serge@hallyn.com>, "Shrikanth
+ Hegde" <sshegde@linux.ibm.com>, "Stefan Berger" <stefanb@linux.vnet.ibm.com>, "Jarkko
+ Sakkinen" <jarkko.sakkinen@opinsys.fi>, "Jonathan McDowell" <noodles@meta.com>
+In-Reply-To: <20261220011037.1461168-10-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
+ <20261220011037.1461168-10-jarkko@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -87,49 +74,39 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 01:21:41 +0000
 
-From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] tpm: tpm_command.h uses BIT() and GENMASK() without including
+  linux/bits.h
+--
 
-The TCG algorithm identifiers and hash helpers are shared by the TPM
-driver and trusted keys. List Jarkko Sakkinen, Jason Gunthorpe and James
-Bottomley as maintainers and keep the headers in the linux-tpmdd tree.
+commit f4a3612015d71437ab8198dde97ad643b762a406
+Author: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
----
- MAINTAINERS | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+tpm: Look up command attributes once per TPM space command
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f0a130a7472e..0f9839802ae1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -27853,6 +27853,16 @@ L:	linux-media@vger.kernel.org
- S:	Odd Fixes
- F:	drivers/media/dvb-frontends/tc90522*
- 
-+TCG ALGORITHM IDENTIFIERS AND HASH HELPERS
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+M:	Jason Gunthorpe <jgg@ziepe.ca>
-+M:	James Bottomley <James.Bottomley@HansenPartnership.com>
-+L:	linux-integrity@vger.kernel.org
-+S:	Maintained
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
-+F:	include/linux/tcg.h
-+F:	include/linux/tcg_hash.h
-+
- TCP LOW PRIORITY MODULE
- M:	"Wong Hoi Sing, Edison" <hswong3i@gmail.com>
- M:	"Hung Hing Lun, Mike" <hlhung3i@gmail.com>
-@@ -28941,8 +28951,6 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
- F:	Documentation/devicetree/bindings/tpm/
- F:	drivers/char/tpm/
--F:	include/linux/tcg.h
--F:	include/linux/tcg_hash.h
- F:	include/linux/tpm*.h
- F:	include/uapi/linux/vtpm_proxy.h
- F:	tools/testing/selftests/tpm2/
--- 
-2.47.3
+This commit looks up command attributes once during TPM space command
+validation, stores them in chip->last_cc_attrs, and reuses them during
+command and response mapping instead of searching cc_attrs_tbl again.
 
+> diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+> index 9ea1ee3cbef18..900bb30482a2c 100644
+> --- a/include/linux/tpm_command.h
+> +++ b/include/linux/tpm_command.h
+> @@ -258,6 +258,8 @@ enum tpm2_cc_attrs {
+>  	TPM2_CC_ATTR_VENDOR	=3D 29,
+>  };
+> =20
+> +#define TPM2_CC_MASK (BIT(TPM2_CC_ATTR_VENDOR) | GENMASK(15, 0))
+
+[Severity: Low]
+Should include/linux/tpm_command.h include linux/bits.h for BIT() and
+GENMASK()?  The header currently only includes crypto/sha2.h, which does not
+pull in linux/bits.h, so a caller that includes linux/tpm_command.h on its
+own and expands TPM2_CC_MASK will fail to build.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220011037.1461=
+168-1-jarkko@kernel.org?part=3D9
