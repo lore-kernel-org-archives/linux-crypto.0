@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797798479;
-	b=yQOQwWXGplVU9q2clgbxNfsd2CsAL7PBkkVP2ka2cTp1CJEzvai2K4VYd3t8jNG5eGHu
-	 TDNXKuXQzNdwTdx8GmLs42cw2nvY7Yc1qzVgUi21iVer1PapyHcPlAe4MRSxw7zoXk35k
-	 vI8pEcpjI9q7RZAa4QNTx3QB+RHYFi47IL6vd8uPZkZ/RzVDx2LsKXLFXy6FT6fthuFz+
-	 7vl2A5+scx0aIuvWcPL7BzF8GG+4itO1XiMhEmLeQnPe2T5irkBhQODiv7kvixQb7QLM+
-	 t9Sbc1cFNt1YNO6zHpT4d+aEnCT+q2G67SSpw7Icg6GOtl9cER+kwzNguSI+///GFFA==
+	t=1797798572;
+	b=lUd0GXtFxC82MJVifmqeVXbyO+0O7tCS4LIbfbahdk2OvjyzeH9E7ZFyEt/pHyc4fnLy
+	 jSto3qp649o/YYLrSBsH40ySKn9AfFFSBnu+Ziwaa4mZ3XjdS+sbMWJjcXlYM+rcXT7ej
+	 ZVyZvlaIyW3B9/vLHb+ATRTNwePOK7fkjsvwQsbP+cCNUag94Iq6wp6DhPVuWJFoDctPe
+	 jjx40kOr4HqyIaNfEiLctO21duDi39++kcKqmX4QePPW6Zo6RoK5CEOoqLVjhf/Y86aau
+	 oq1o9Pnk9yZs3b9dDrvk67QTZyRUZFuDUIQ2sr56lUbBQRbsSumWLrxGLzMGB+V8B6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797798572;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=TPig3EnFLfDOwSifvAOVlvgZkiWBHsK1JkbNjXDL9tQ=;
-	b=i7gTuFl96CprRKu7vupvG1Jes5eQMq187CCCGjeFRuxFbnlo/gOtNwZybBWT1tgBQ1on
-	 72SGNemnALbqZOwgaKat6uQEAHhFAPt03t27R2kiHiWuOiPTslQduVF9DnMcVF5uuKr+V
-	 tHe8mgbLsrrPYCmjriRWmPxCNNUvGXdWh+ug/NP8aE1oH7mOSDHz80BFfiGzS6eAxolXQ
-	 YA7eEtcNarOt7qcvUI/O5SbFz+9p+V+2pcxDIvMLFTipSxkNLhdIoWR13Ak++Ig6s9wEZ
-	 hAiJg+7MPpYy+unPVh69KntsslNm2sRrItrRuSCDntl8JVVk9OtDJXJS2aNnnLncn+g==
+	bh=aH2eqto4mAO11MXf0/Zcv7ynHcOK9IbE/lX7m8MoWXQ=;
+	b=tXpp94JBj3yczaHfSbuqeCR09NguVubDCJZcXz+B57uM4HGnEDYRsZdpZJLNLDRLVcGN
+	 98zBUlX8UGARUZrtP0nP/h6qXFHcliuXdV2K6pz8RnWT7DklnstVGPokVbh/n6SymLyo7
+	 3GVjbK2fRzQvHmHR6T8Hw1k7VJIxZ/cffkS43AI4Ib/d9Eq+9FxL4No0JYDeWfTgEH1VX
+	 2DUPlWfcch8a6VHQHdcCeTQbQnMUz64wdZ851xd1KxR6hq0N5yEKmqTtumUNNVemCVK7A
+	 1EzvXq1lAF8rH5TPs8xGKEJebc0p8CIq4eReNwMHFcXKWCborcKJSAs2aZ709lGKezg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJDjAC1H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1rrfEXZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0AA606A31A;
-	Sun, 20 Dec 2026 20:27:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA31B606A31A;
+	Sun, 20 Dec 2026 20:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJDjAC1H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC30F1F000D9;
-	Sun, 20 Dec 2026 20:27:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1rrfEXZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D001F000D9;
+	Sun, 20 Dec 2026 20:29:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797798478;
-	bh=TPig3EnFLfDOwSifvAOVlvgZkiWBHsK1JkbNjXDL9tQ=;
+	s=k20260515; t=1797798572;
+	bh=aH2eqto4mAO11MXf0/Zcv7ynHcOK9IbE/lX7m8MoWXQ=;
 	h=Date:From:To:Cc:Subject;
-	b=bJDjAC1HC+sTkFpHi0zgyq4l9W4wwv6TQqdgfDZFHkYnffBCBZJTIsckbyAKXeksZ
-	 uoPjEoHFRKIXUvJz3zSQrg1mZCb68zyPpYRfwZqanMpb7HnExyhqklc5rCKBzAwZEk
-	 BMrkj/nyqISrIfhyD8YrsDde2+feuGjLnBJCYVdNFyaw/Fd36GJgP8BoGLMQdVJOLc
-	 WeHZX9q2UuivoGkawHVvaqm9VhMXh26X7WSBDIkAnw4Bop5pABjldnWD7RAF9RIow6
-	 7Nc26xYtJBMvOV1CdC0+6cfKJeLRaW9zBU1awDtFYT+wSP/6ZYtiadkDWqM+s36JEV
-	 mQujNDuX40oCQ==
-Date: Sun, 20 Dec 2026 12:27:50 -0800
+	b=g1rrfEXZ6vG8aOetn8R37JCdyN4fK8DAK71EwyKOLAOm5Dvdwi6pnB1/sp8kpRRpR
+	 KCAqSFZe+zJq/B0qtV8DBvYkwQXTjZ8Bgf6lDbUBSZOmujcetRdUZIkGo7CJ8LvCLF
+	 g1N0qCFC9POSvhuC7K+7a1/Pl9MGspOjyglPP4vjRvpPm92zlzSjI87emUDk+Mz5dv
+	 CTgMoqhYsC6qSj2vry1bFPgWSx8iEiQzaHeiv/nuRQtL7DK405gelHt+5u3lFYgykM
+	 Bku4HxmIvyS+5gWCAFhQc7ZPv7a5dYgBQGczIPRvvKTZdZeIDuzQkblvcS5AeuRhYD
+	 Y8t1zgk2EhApg==
+Date: Sun, 20 Dec 2026 12:29:28 -0800
 From: Eric Biggers <ebiggers@kernel.org>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
@@ -47,14 +47,9 @@ Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
 	"Jason A. Donenfeld" <Jason@zx2c4.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Antonio Quartulli <antonio@mandelbit.com>,
-	Etienne Cordonnier <ecordonnier@snap.com>,
-	Imre Kaloz <kaloz@kernel.org>, Lukas Beckmann <lbckmnn@mailbox.org>,
-	Martin Willi <martin@strongswan.org>,
-	Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>,
-	Thomas Huth <thuth@redhat.com>,
-	Tzu-Ching Yang <shingekinocore@gmail.com>
-Subject: [GIT PULL] Crypto library updates for 7.5
-Message-ID: <20261220202750.GA9722@quark>
+	HexCodeYT <pawan@hexcode.au>
+Subject: [GIT PULL] Crypto library tests for 7.5
+Message-ID: <20261220202928.GB9722@quark>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -67,215 +62,75 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-The following changes since commit bfe0952fd05673193cf5fafab8c2e2c5899b9d69:
+Note: this depends on the "Crypto library updates for 7.5" pull request.
 
-  lib/crypto: gf128hash: Link libgf128hash before libaes (2026-12-07 21:38:10 -0800)
+The following changes since commit 76874cb1de559024a61efbed58986aaadaf1dc09:
+
+  lib/crypto: arc4: Use a u8 array instead of u32 array (2026-12-07 21:38:14 -0800)
 
 are available in the Git repository at:
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/libcrypto-updates-for-linus
+  https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/libcrypto-tests-for-linus
 
-for you to fetch changes up to 124e3c7c4e4cc24c88eaa139f75024000c4cc910:
+for you to fetch changes up to 048d80634195597b6cb42f79a20bfe2c02853252:
 
-  lib/crypto: x86/sha512: Limit FPU sections to 4 KiB (2026-12-14 20:10:40 -0800)
-
-----------------------------------------------------------------
-
-Updates to the kernel's crypto library, excluding tests which are in a
-separate pull request:
-
-- Migrate the x86 optimized AES-GCM code into lib/crypto/.
-
-    - This simplifies the code, optimizes the AES-GCM library on x86
-      (including a one-shot fast path for short messages) while still
-      supporting crypto_aead, and fixes the longstanding issue where
-      these optimizations were disabled by default.
-
-    - aesni-intel.ko is removed, since nothing was left in it. All its
-      functionality was migrated to aes.ko (which calls the code in
-      libaes.ko). CONFIG_CRYPTO_AES_NI_INTEL is left as a transitional
-      symbol that causes CRYPTO_AES and CRYPTO_XTS to be selected.
-
-    - Add new GF(2^128) hashing code that consistently optimizes both
-      GHASH and POLYVAL with PCLMULQDQ and VPCLMULQDQ.
-
-- Migrate the remaining SPARC-optimized AES code into lib/crypto/.
-
-    - As a result: x86, riscv, and sparc now have their AES code fully
-      in lib/crypto/; none is left in arch/$(SRCARCH)/crypto/. The
-      remaining architectures are planned for the next release.
-
-- Optimize ChaCha with AVX-512 instructions.
-
-- Apply various other small optimizations to the ChaCha, BLAKE2s,
-  SHA-512, SM3, and NH assembly code on x86.
-
-- Drop the one-off implementations of SHA-256 and SHA-512 for Sandy
-  Bridge and Ivy Bridge.
-
-- Add some constant-time hardening.
-
-- Make LRW no longer use a massive 64K table per key.
-
-- Opt out of initializing MXCSR and 387 state on x86.
-
-- Limit the length of some kernel-mode FPU sections on x86.
+  lib/crypto: tests: Test some longer lengths in skcipher tests (2026-12-07 21:38:15 -0800)
 
 ----------------------------------------------------------------
-Eric Biggers (47):
-      lib/crypto: poly1305: Hide the mask value from compilers
-      lib/crypto: aes-cmac: Hide selection mask value from compilers
-      lib/crypto: gf128hash: Hide selection mask values from compilers
-      lib/crypto: gf128mul: Hide selection mask values from compilers
-      lib/crypto: x86/chacha: Use bzhi to simplify mask generation
-      lib/crypto: x86/chacha: Remove vzeroupper at beginning of functions
-      lib/crypto: x86/chacha: Improve interleaving in chacha_8block_xor_avx512vl()
-      lib/crypto: x86/chacha: Avoid overly-narrow keystream XORs
-      lib/crypto: x86/chacha: Simplify chacha_dosimd()
-      lib/crypto: x86/chacha: Eliminate more never-taken branches
-      lib/crypto: x86: Opt out of initializing MXCSR and 387 state
-      crypto: x86 - Opt out of initializing MXCSR and 387 state
-      lib/crypto: x86/nh: Optimize nh_sse2()
-      lib/crypto: x86/nh: Optimize nh_avx2()
-      lib/crypto: x86/nh: Remove unnecessary check for SSE2 support on x86_64
-      lib/crypto: x86/blake2s: Drop redundant checks for AVX and AVX512F
-      lib/crypto: x86/chacha: Drop redundant check for AVX
-      lib/crypto: x86/poly1305: Drop redundant checks for AVX and AVX2
-      lib/crypto: x86/chacha: Drop redundant moves from AVX2 code
-      lib/crypto: x86/chacha: Fix mistakes and inconsistencies in comments
-      lib/crypto: x86/blake2s: Permute original message words in AVX-512 code
-      lib/crypto: arm64/sha3: Use assembler for sha3 instructions
-      lib/crypto: arm64/sm3: Use assembler for sm3 instructions
-      lib/crypto: x86/sha2: Drop one-off implementations for Sandy/Ivy Bridge
-      lib/crypto: sparc/aes: Add and use round key load helper
-      lib/crypto: sparc/aes-ctr: Migrate optimized code into library
-      lib/crypto: sparc/aes-ecb: Migrate optimized code into library
-      lib/crypto: sparc/aes-cbc: Migrate optimized code into library
-      lib/crypto: x86/sha512-avx2: Clean up loading and byte-swapping the data
-      lib/crypto: x86/sha512-avx2: Optimize message schedule
-      lib/crypto: x86/sha512-avx2: Factor out SHA512_Round
-      lib/crypto: x86/sha512-avx2: Optimize SHA512_Round
-      lib/crypto: x86/sm3: De-bloat sm3-avx-asm_64.S
-      lib/crypto: sm3: De-bloat sm3_block_generic()
-      lib/crypto: x86/sha512-ssse3: Roll up rounds and reduce stack usage
-      lib/crypto: aes-gcm: Add one-shot AES-GCM arch hooks
-      crypto: aes - Add linear fast path for AES-GCM
-      lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with PCLMULQDQ and AVX
-      lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with VPCLMULQDQ and AVX2
-      lib/crypto: x86/gf128hash: Optimize GHASH and POLYVAL with VPCLMULQDQ and AVX512
-      lib/crypto: x86/aes-gcm: Migrate AES-NI optimized code into library
-      lib/crypto: x86/aes-gcm: Migrate VAES+AVX2 optimized code into library
-      lib/crypto: x86/aes-gcm: Migrate VAES+AVX512 optimized code into library
-      crypto: x86/aesni-intel - Remove empty module
-      crypto: lrw - Implement field multiplication without gf128mul_64k
-      lib/crypto: gf128mul: Remove unused 64k bbe table functions
-      lib/crypto: arc4: Use a u8 array instead of u32 array
 
-Etienne Cordonnier (1):
-      lib/crypto: mpi: use a 128-bit multiply for umul_ppmm() when available
+Add KUnit test suites for ChaCha, AES-ECB, AES-CBC, AES-CBC-CTS,
+AES-CTR, AES-XCTR, AES-XTS, and ARC4.
 
-Imre Kaloz (1):
-      lib/crypto: mips: Remove duplicate Octeon SHA macro definitions
+----------------------------------------------------------------
+Antonio Quartulli (2):
+      lib/crypto: tests: Add KUnit tests and benchmark for ChaCha
+      lib/crypto: tests: Make the AEAD dst clearing check effective
 
-Lukas Beckmann (2):
-      lib/crypto: x86/sha256: Limit FPU sections to 4 KiB
-      lib/crypto: x86/sha512: Limit FPU sections to 4 KiB
+Eric Biggers (11):
+      lib/crypto: tests: Add some additional lengths to the ChaCha benchmark
+      lib/crypto: tests: Add skcipher-test-template.h and gen-skcipher-testvecs.py
+      lib/crypto: tests: Add KUnit test suite for AES-ECB
+      lib/crypto: tests: Add KUnit test suite for AES-CBC
+      lib/crypto: tests: Add KUnit test suite for AES-CBC-CTS
+      lib/crypto: tests: Add KUnit test suite for AES-CTR
+      lib/crypto: tests: Add KUnit test suite for AES-XCTR
+      lib/crypto: tests: Add KUnit test suite for AES-XTS
+      lib/crypto: tests: Add KUnit test suite for ARC4
+      lib/crypto: tests: Test some longer lengths in AEAD tests
+      lib/crypto: tests: Test some longer lengths in skcipher tests
 
-Martin Willi (3):
-      lib/crypto: x86/chacha: Rename the AVX-512VL assembly file
-      lib/crypto: x86/chacha: Wrap the 8-block AVX-512 code in a macro
-      lib/crypto: x86/chacha: Add a 16-block AVX-512 function
+HexCodeYT (1):
+      lib/crypto: tests: Annotate POLYVAL test vectors with __nonstring
 
-Mohamad Raizudeen (1):
-      lib/crypto: aes: use memzero_explicit() instead of memset()
-
-Thomas Huth (1):
-      lib/crypto: docs: Add a sentence about zeroizing raw key material
-
-Tzu-Ching Yang (1):
-      unroll: Drop the unused unrolled and unrolled_none macros
-
- Documentation/crypto/libcrypto-zeroization.rst     |   8 +-
- Documentation/filesystems/fscrypt.rst              |   2 -
- arch/mips/include/asm/octeon/crypto.h              |  74 --
- arch/sparc/crypto/Kconfig                          |  10 -
- arch/sparc/crypto/Makefile                         |   2 -
- arch/sparc/crypto/aes_glue.c                       | 344 --------
- arch/x86/crypto/Kconfig                            |  25 -
- arch/x86/crypto/Makefile                           |   6 -
- arch/x86/crypto/aegis128-aesni-glue.c              |   6 +-
- arch/x86/crypto/aesni-intel_glue.c                 | 888 ---------------------
- arch/x86/crypto/aria_aesni_avx2_glue.c             |   4 +-
- arch/x86/crypto/aria_aesni_avx_glue.c              |   2 +-
- arch/x86/crypto/aria_gfni_avx512_glue.c            |   6 +-
- arch/x86/crypto/ecb_cbc_helpers.h                  |   2 +-
- arch/x86/crypto/sm4_aesni_avx_glue.c               |   6 +-
- crypto/Kconfig                                     |  10 +-
- crypto/aes.c                                       | 210 ++++-
- crypto/lrw.c                                       |  90 +--
- include/crypto/aes.h                               |  39 -
- include/crypto/arc4.h                              |   2 +-
- include/crypto/gf128hash.h                         |  48 +-
- include/crypto/gf128mul.h                          |  42 +-
- include/linux/unroll.h                             |  13 +-
- lib/crypto/Kconfig                                 |   2 +-
- lib/crypto/Makefile                                |  14 +-
- lib/crypto/aes.c                                   | 109 ++-
- lib/crypto/arc4.c                                  |   2 +-
- lib/crypto/arm64/sha3-ce-core.S                    |  73 +-
- lib/crypto/arm64/sm3-ce-core.S                     |  41 +-
- lib/crypto/gf128hash.c                             |  17 +-
- lib/crypto/gf128mul.c                              |  90 ---
- lib/crypto/mpi/longlong.h                          |  11 +
- lib/crypto/poly1305-donna32.c                      |   1 +
- lib/crypto/poly1305-donna64.c                      |   1 +
- lib/crypto/sm3.c                                   | 143 ++--
- lib/crypto/sparc/aes.h                             | 348 +++++++-
- lib/crypto/sparc/aes_asm.S                         |  24 +-
- .../crypto/x86}/aes-gcm-aesni-x86_64.S             | 414 ++++------
- .../crypto => lib/crypto/x86}/aes-gcm-vaes-avx2.S  | 419 +++-------
- .../crypto/x86}/aes-gcm-vaes-avx512.S              | 374 ++-------
- lib/crypto/x86/aes.h                               | 377 ++++++++-
- lib/crypto/x86/blake2s-core.S                      |  18 +-
- lib/crypto/x86/blake2s.h                           |  14 +-
- lib/crypto/x86/chacha-avx2-x86_64.S                | 338 +++-----
- lib/crypto/x86/chacha-avx512-x86_64.S              | 863 ++++++++++++++++++++
- lib/crypto/x86/chacha-avx512vl-x86_64.S            | 836 -------------------
- lib/crypto/x86/chacha-ssse3-x86_64.S               |  87 +-
- lib/crypto/x86/chacha.h                            | 184 +++--
- lib/crypto/x86/gf128hash-cpu.h                     |  54 ++
- lib/crypto/x86/gf128hash-pclmul.S                  | 559 +++++++++++++
- lib/crypto/x86/gf128hash-vpclmul-avx2.S            | 537 +++++++++++++
- lib/crypto/x86/gf128hash-vpclmul-avx512.S          | 516 ++++++++++++
- lib/crypto/x86/gf128hash.h                         | 328 ++++++--
- lib/crypto/x86/ghash-pclmul.S                      | 127 ---
- lib/crypto/x86/nh-avx2.S                           | 116 ++-
- lib/crypto/x86/nh-sse2.S                           |  60 +-
- lib/crypto/x86/nh.h                                |  15 +-
- lib/crypto/x86/poly1305.h                          |  22 +-
- lib/crypto/x86/polyval-pclmul-avx.S                | 319 --------
- lib/crypto/x86/sha1.h                              |   4 +-
- lib/crypto/x86/sha256-avx-asm.S                    | 493 ------------
- lib/crypto/x86/sha256.h                            |  32 +-
- lib/crypto/x86/sha512-avx-asm.S                    | 421 ----------
- lib/crypto/x86/sha512-avx2-asm.S                   | 550 +++----------
- lib/crypto/x86/sha512-ssse3-asm.S                  | 155 ++--
- lib/crypto/x86/sha512.h                            |  32 +-
- lib/crypto/x86/sm3-avx-asm_64.S                    | 236 ++----
- lib/crypto/x86/sm3.h                               |   2 +-
- 68 files changed, 4989 insertions(+), 6228 deletions(-)
- delete mode 100644 arch/sparc/crypto/aes_glue.c
- delete mode 100644 arch/x86/crypto/aesni-intel_glue.c
- rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-aesni-x86_64.S (75%)
- rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-vaes-avx2.S (69%)
- rename {arch/x86/crypto => lib/crypto/x86}/aes-gcm-vaes-avx512.S (74%)
- create mode 100644 lib/crypto/x86/chacha-avx512-x86_64.S
- delete mode 100644 lib/crypto/x86/chacha-avx512vl-x86_64.S
- create mode 100644 lib/crypto/x86/gf128hash-cpu.h
- create mode 100644 lib/crypto/x86/gf128hash-pclmul.S
- create mode 100644 lib/crypto/x86/gf128hash-vpclmul-avx2.S
- create mode 100644 lib/crypto/x86/gf128hash-vpclmul-avx512.S
- delete mode 100644 lib/crypto/x86/ghash-pclmul.S
- delete mode 100644 lib/crypto/x86/polyval-pclmul-avx.S
- delete mode 100644 lib/crypto/x86/sha256-avx-asm.S
- delete mode 100644 lib/crypto/x86/sha512-avx-asm.S
+ lib/crypto/.kunitconfig                   |    6 +
+ lib/crypto/tests/Kconfig                  |   53 ++
+ lib/crypto/tests/Makefile                 |    6 +
+ lib/crypto/tests/aead-test-template.h     |  101 +--
+ lib/crypto/tests/aes_cbc_cts_kunit.c      |  239 ++++++
+ lib/crypto/tests/aes_cbc_kunit.c          |  137 ++++
+ lib/crypto/tests/aes_ccm_kunit.c          |    6 +-
+ lib/crypto/tests/aes_ctr_kunit.c          |  196 +++++
+ lib/crypto/tests/aes_ecb_kunit.c          |  227 ++++++
+ lib/crypto/tests/aes_gcm_kunit.c          |    6 +-
+ lib/crypto/tests/aes_xctr_kunit.c         |  149 ++++
+ lib/crypto/tests/aes_xts_kunit.c          |  365 +++++++++
+ lib/crypto/tests/arc4_kunit.c             |  271 +++++++
+ lib/crypto/tests/chacha_kunit.c           |  270 +++++++
+ lib/crypto/tests/polyval_kunit.c          |    6 +-
+ lib/crypto/tests/skcipher-test-template.h | 1247 +++++++++++++++++++++++++++++
+ lib/crypto/tests/sp800-38a-data.h         |   36 +
+ lib/crypto/tests/test-utils.h             |   25 +
+ scripts/crypto/gen-aead-testvecs.py       |   20 +-
+ scripts/crypto/gen-skcipher-testvecs.py   |  183 +++++
+ 20 files changed, 3481 insertions(+), 68 deletions(-)
+ create mode 100644 lib/crypto/tests/aes_cbc_cts_kunit.c
+ create mode 100644 lib/crypto/tests/aes_cbc_kunit.c
+ create mode 100644 lib/crypto/tests/aes_ctr_kunit.c
+ create mode 100644 lib/crypto/tests/aes_ecb_kunit.c
+ create mode 100644 lib/crypto/tests/aes_xctr_kunit.c
+ create mode 100644 lib/crypto/tests/aes_xts_kunit.c
+ create mode 100644 lib/crypto/tests/arc4_kunit.c
+ create mode 100644 lib/crypto/tests/chacha_kunit.c
+ create mode 100644 lib/crypto/tests/skcipher-test-template.h
+ create mode 100644 lib/crypto/tests/sp800-38a-data.h
+ create mode 100755 scripts/crypto/gen-skcipher-testvecs.py
