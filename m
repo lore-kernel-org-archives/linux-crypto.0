@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729074;
-	b=O1vw39TYRoSZvfsauxq9YCdnIYLxoM8+JBhQB2FoeMqwhpwOJ9hDQXi/NbS0/n3qaG5c
-	 PsyDjvIFkdp4i3lVh3Eqz1CJLVJhOKgbk70O5badEB+nhFSu/2FUYEMlb+Co3E4NXeCzQ
-	 e8Hb0+Ws03Ul70koCz7iZ//ZP+H3vlQHWxQ8t6BYoEA/V21B2kcz+0X8WQaFQavCDwDNo
-	 UArTG9GQoiL7QFATBgweHf0SqTNP0sSuxQ3jo34WLkf9WrTDh4z2t8zCKHm0fnebx3BHZ
-	 Nka4dK4EgPZ20NlxaLfMZEGm7aW3xOa2Cq8ziLMWXnwyoko96PjpfGKUUxRejq3XyPQ==
+	t=1797729081;
+	b=EjHYHYfR8YmzHlRNiO8ayb46phSE8FFQz/nmzbao1hqQ5pcPFTjqVOz/x5rLJPaS3GoG
+	 4Lm9TK2uZtd6jOjcUYQGzgYOyIOLBOzHkejq6fofXi1phOx2nY3gRYDc8rd4luJNN3kWS
+	 BRKJMGSGQ72KvbHxu2MfOpCE5pkF1QB3+9nS7duqS5MvoXf303y13nxBGoHORCC8zt4BU
+	 imYb9dF+5bKE0YacELLnYQ90tBKgd0Vn8x43NUwfLMXnkssUcw3uCe3HyIHw9rB6+D33Y
+	 omEEyCDVCMW21EU5OsIKiVpxTspQerJY1qdlVg+U6Hn2CuQSfSaYdf8dCIv3UpAK3BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jBrDycwvqYvtfrYUo6Yxzl+AsYsUz82wD7zUZhECviY=;
-	b=GA0hdGo5//2ffXUDK2orFcMczJbmZGTmnLLqd6pZE731lY0IeBJnC/SaPjpPhG+8F/8i
-	 A9z4JqPxsuk9pvkleDAXsRiCrMpFyD7h+N56ceMFV3OFcwfavdkIJJ4yn3FFjEoCwsbfb
-	 ap2k+U7K1EZVVChiBcLva1ZlAu7oDh3+5Er1Tu+lei1RXu2wFufOuKh0Wrswdwn/XcYr6
-	 +GtUe0kLweXIjl+EHygdswkzZ06g3JPEzvQD44QIXhRMd3svyC46zGfc2y76YzdQT3Pyo
-	 0Qr9txbVi3gpvwQ/c+5Vq9XsyuNPo5os+Db9Ga5Yja0PUpqaE5Rv4gmOLazDA/CUMPw==
+	bh=T1yFolX/QWkHBFIDbRUCIzYLCAJcDNch+PlYStrnsVE=;
+	b=VT8VDuQeZY0NJhza10m4EStqGRt0nQQ+rcrokTtUEwUYVzDse3yW6us0LiSfl4SKfrBC
+	 QwRUUxU+/O3woU2mBQNHR9MXLGhI4EzpLP4FNFmsBJkl4RpBYGmhEeYlzlRGyX59LgStS
+	 pKxBPLv78UOkRTiD0IQTGwOa3rtXALTgF1kd9y1r6ELmCh8z/W9wuazD2AspMOevvyUmU
+	 1ReOe9mEsPgpkhd4VsQaxscY5kKJbFdQTJfUbCYbBTrqq/S2aJhmuWBmW5BMdUKiM6IvL
+	 hFIv5yIvkCPISwj44sUcr4Ctz6YqmdcviCOyVwptpW3a1zQWryvAa88rfDB9hAs+vUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK4qghb9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXOGZBNd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 28734606A32F;
-	Sun, 20 Dec 2026 01:11:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B1A30606A32F;
+	Sun, 20 Dec 2026 01:11:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK4qghb9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6CDE31F000DB;
-	Sun, 20 Dec 2026 01:11:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXOGZBNd
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C9F991F000D9;
+	Sun, 20 Dec 2026 01:11:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729074;
-	bh=jBrDycwvqYvtfrYUo6Yxzl+AsYsUz82wD7zUZhECviY=;
+	s=k20260515; t=1797729081;
+	bh=T1yFolX/QWkHBFIDbRUCIzYLCAJcDNch+PlYStrnsVE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JK4qghb9aBCfxc7oRtIMGgie31FfScLoPe9srCBjzFY13g7cyLrJyhbz/klAo7FPb
-	 s8QiPLuA9KDdrpyDVinRysEx4UjEqEY/hvzo6Q7cW7O3PodZkJgOvQfOkj9g+Snmpu
-	 I8jMlDWD7aoXPp9zHzAi1U9PWeXkD/17zmmzcK46AFu6nKLOF7A6u2lr+tpi/NKW5L
-	 htfp9BAoiC03zSr0/Q00cnPvp0FVjHdP7aGyp1U7vbjBnVc6uoSXuvzi+YrzE3szGv
-	 nVlUortoQXfdwagc8GCq1xeKq117fLrPMc076Z9o2wTkSVDRJIMMlizktRIxuUGNmX
-	 xqG7qpPBDS2hg==
+	b=GXOGZBNdwqxVO+2ulfFn1826fXuixLsEY+voNYPIowOERNhm/6DxHy4ac9OqHEjs6
+	 TQmgAFKUkU72kT3XGjlzUDJBAdmFI2xhN+DNY5EWbPVb/+oExyqQFj5ctTUhLcJ6Rl
+	 QmnRxUN814VIJVnjRtlMzv5PKQ9C1Y21ITqvhIAOgDF9miez8RBkAnmKn+1J6FFDof
+	 y9rOSF8Qrb5k/rVpATZSZFMOPskgCdvDUbOnuQPnJFebomfO0iNop/JqUmMFrJNmeh
+	 fPCyza4RovcaSKvc2uPTWfXZfriqH80DNbGl8uwH92vwDIx37nKig3DX4iaCky5j7K
+	 Eaa19dUYozk2w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -71,10 +71,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 07/25] tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
-Date: Sun, 20 Dec 2026 03:10:18 +0200
-Message-ID: <20261220011037.1461168-8-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	Jonathan McDowell <noodles@meta.com>
+Subject: [PATCH 09/25] tpm: Look up command attributes once per TPM space command
+Date: Sun, 20 Dec 2026 03:10:20 +0200
+Message-ID: <20261220011037.1461168-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -91,151 +92,246 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-After waiting for TPM_STS_VALID, the TIS driver reads TPM_STS again to
-check DATA_EXPECT during command writes or DATA_AVAIL at the end of a
-response.
+Validation, command mapping and response mapping each search the same
+command table. Look up the attributes once during validation and carry
+them through both mapping steps.
 
-Return the status byte that satisfied the wait and use it for both
-checks. Fold the IRQ wait condition into wait_for_tpm_stat() to keep
-the status byte available on the interrupt path.
-
-The latency decrease is minimal (measurable but irrelevant in practice),
-Unnecessary I/O tapping is overall bad behavior, and bad for stability.
-
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jonathan McDowell <noodles@meta.com>
+Cc: linux-integrity@vger.kernel.org
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_tis_core.c | 50 +++++++++++++--------------------
- 1 file changed, 19 insertions(+), 31 deletions(-)
+ drivers/char/tpm/tpm2-cmd.c   |  4 +-
+ drivers/char/tpm/tpm2-space.c | 73 ++++++++++++++---------------------
+ include/linux/tpm.h           |  2 +-
+ include/linux/tpm_command.h   |  2 +
+ 4 files changed, 32 insertions(+), 49 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index 1751a0cc283a..1eeee9327be3 100644
---- a/drivers/char/tpm/tpm_tis_core.c
-+++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -32,21 +32,6 @@
+diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+index d58c306f7d93..431f4fa6111b 100644
+--- a/drivers/char/tpm/tpm2-cmd.c
++++ b/drivers/char/tpm/tpm2-cmd.c
+@@ -766,12 +766,10 @@ int tpm2_auto_startup(struct tpm_chip *chip)
  
- static void tpm_tis_clkrun_enable(struct tpm_chip *chip, bool value);
- 
--static bool wait_for_tpm_stat_cond(struct tpm_chip *chip, u8 mask,
--					bool check_cancel, bool *canceled)
--{
--	u8 status = chip->ops->status(chip);
--
--	*canceled = false;
--	if ((status & mask) == mask)
--		return true;
--	if (check_cancel && chip->ops->req_canceled(chip, status)) {
--		*canceled = true;
--		return true;
--	}
--	return false;
--}
--
- static u8 tpm_tis_filter_sts_mask(u8 int_mask, u8 sts_mask)
+ int tpm2_find_cc(struct tpm_chip *chip, u32 cc)
  {
- 	if (!(int_mask & TPM_INTF_STS_VALID_INT))
-@@ -69,14 +54,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
- 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
- 	unsigned long stop;
- 	u8 status;
--	bool canceled = false;
- 	u8 sts_mask;
- 	int ret = 0;
+-	u32 cc_mask;
+ 	int i;
  
- 	/* check current status */
- 	status = chip->ops->status(chip);
- 	if ((status & mask) == mask)
--		return 0;
-+		return status;
+-	cc_mask = 1 << TPM2_CC_ATTR_VENDOR | GENMASK(15, 0);
+ 	for (i = 0; i < chip->nr_commands; i++)
+-		if (cc == (chip->cc_attrs_tbl[i] & cc_mask))
++		if (cc == (chip->cc_attrs_tbl[i] & TPM2_CC_MASK))
+ 			return i;
  
- 	sts_mask = mask & (TPM_STS_VALID | TPM_STS_DATA_AVAIL |
- 			   TPM_STS_COMMAND_READY);
-@@ -89,9 +73,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
- 		ret = -ETIME;
- 		add_wait_queue(queue, &wait);
- again:
--		if (wait_for_tpm_stat_cond(chip, sts_mask, check_cancel,
--					   &canceled)) {
--			ret = canceled ? -ECANCELED : 0;
-+		status = chip->ops->status(chip);
-+		if ((status & sts_mask) == sts_mask) {
-+			ret = 0;
-+			goto out;
-+		}
-+		if (check_cancel && chip->ops->req_canceled(chip, status)) {
-+			ret = -ECANCELED;
- 			goto out;
- 		}
- 
-@@ -118,13 +106,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
- 
- 	mask &= ~sts_mask;
- 	if (!mask) /* all done */
--		return 0;
-+		return status;
- 	/* process status changes without irq support */
- 	do {
- 		usleep_range(priv->timeout_min, priv->timeout_max);
- 		status = chip->ops->status(chip);
- 		if ((status & mask) == mask)
--			return 0;
-+			return status;
- 	} while (time_before(jiffies, stop));
- 	return -ETIME;
+ 	return -1;
+diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
+index 5b0f233db898..a3e893e85462 100644
+--- a/drivers/char/tpm/tpm2-space.c
++++ b/drivers/char/tpm/tpm2-space.c
+@@ -221,19 +221,13 @@ static bool tpm2_map_to_phandle(struct tpm_space *space, void *handle)
+ 	return true;
  }
-@@ -382,12 +370,12 @@ static int tpm_tis_try_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ 
+-static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
++static int tpm2_map_command(struct tpm_chip *chip, u32 attrs, u8 *cmd)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	unsigned int nr_handles;
+-	u32 attrs;
+ 	__be32 *handle;
+ 	int i;
+ 
+-	i = tpm2_find_cc(chip, cc);
+-	if (i < 0)
+-		return -EINVAL;
+-
+-	attrs = chip->cc_attrs_tbl[i];
+ 	nr_handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
+ 
+ 	handle = (__be32 *)&cmd[TPM_HEADER_SIZE];
+@@ -247,15 +241,13 @@ static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
+ 	return 0;
+ }
+ 
+-static int tpm_find_and_validate_cc(struct tpm_chip *chip,
+-				    struct tpm_space *space,
+-				    const void *cmd, size_t len)
++static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
++				    size_t len, u32 *cc_attrs)
+ {
+-	const struct tpm_header *header = (const void *)cmd;
+-	int i;
+-	u32 cc;
+-	u32 attrs;
++	const struct tpm_header *header = cmd;
+ 	unsigned int nr_handles;
++	u32 cc, attrs;
++	int i;
+ 
+ 	if (len < TPM_HEADER_SIZE || !chip->nr_commands)
+ 		return -EINVAL;
+@@ -264,36 +256,35 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip,
+ 
+ 	i = tpm2_find_cc(chip, cc);
+ 	if (i < 0) {
+-		dev_dbg(&chip->dev, "0x%04X is an invalid command\n",
+-			cc);
++		dev_dbg(&chip->dev, "0x%04X is an invalid command\n", cc);
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+ 	attrs = chip->cc_attrs_tbl[i];
+ 	nr_handles =
+ 		4 * ((attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0));
+-	if (len < TPM_HEADER_SIZE + 4 * nr_handles)
+-		goto err_len;
+-
+-	return cc;
+-err_len:
+-	dev_dbg(&chip->dev, "%s: insufficient command length %zu", __func__,
+-		len);
+-	return -EINVAL;
++	if (len < TPM_HEADER_SIZE + 4 * nr_handles) {
++		dev_dbg(&chip->dev, "%s: insufficient command length %zu",
++			__func__, len);
++		return -EINVAL;
++	}
++
++	*cc_attrs = attrs;
++	return 0;
+ }
+ 
+ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+ 		       size_t cmdsiz)
+ {
++	u32 attrs;
+ 	int rc;
+-	int cc;
+ 
+ 	if (!space)
+ 		return 0;
+ 
+-	cc = tpm_find_and_validate_cc(chip, space, cmd, cmdsiz);
+-	if (cc < 0)
+-		return cc;
++	rc = tpm_find_and_validate_cc(chip, cmd, cmdsiz, &attrs);
++	if (rc)
++		return rc;
+ 
+ 	memcpy(&chip->work_space.context_tbl, &space->context_tbl,
+ 	       sizeof(space->context_tbl));
+@@ -310,13 +301,13 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+ 		return rc;
+ 	}
+ 
+-	rc = tpm2_map_command(chip, cc, cmd);
++	rc = tpm2_map_command(chip, attrs, cmd);
+ 	if (rc) {
+ 		tpm2_flush_space(chip);
+ 		return rc;
+ 	}
+ 
+-	chip->last_cc = cc;
++	chip->last_cc_attrs = attrs;
+ 	return 0;
+ }
+ 
+@@ -356,27 +347,18 @@ static u32 tpm2_map_to_vhandle(struct tpm_space *space, u32 phandle, bool alloc)
+ 	return TPM2_HT_TRANSIENT | (0xFFFFFF - i);
+ }
+ 
+-static int tpm2_map_response_header(struct tpm_chip *chip, u32 cc, u8 *rsp,
+-				    size_t len)
++static int tpm2_map_response_header(struct tpm_chip *chip, u8 *rsp)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	struct tpm_header *header = (struct tpm_header *)rsp;
+ 	u32 phandle;
+ 	u32 phandle_type;
+ 	u32 vhandle;
+-	u32 attrs;
+-	int i;
+ 
+ 	if (be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS)
+ 		return 0;
+ 
+-	i = tpm2_find_cc(chip, cc);
+-	/* sanity check, should never happen */
+-	if (i < 0)
+-		return -EFAULT;
+-
+-	attrs = chip->cc_attrs_tbl[i];
+-	if (!((attrs >> TPM2_CC_ATTR_RHANDLE) & 1))
++	if (!(chip->last_cc_attrs & BIT(TPM2_CC_ATTR_RHANDLE)))
+ 		return 0;
+ 
+ 	phandle = be32_to_cpup((__be32 *)&rsp[TPM_HEADER_SIZE]);
+@@ -416,18 +398,19 @@ struct tpm2_cap_handles {
+ 	__be32 handles[];
+ } __packed;
+ 
+-static int tpm2_map_response_body(struct tpm_chip *chip, u32 cc, u8 *rsp,
+-				  size_t len)
++static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	struct tpm_header *header = (struct tpm_header *)rsp;
+ 	struct tpm2_cap_handles *data;
++	u32 cc;
+ 	u32 phandle;
+ 	u32 phandle_type;
+ 	u32 vhandle;
+ 	int i;
+ 	int j;
+ 
++	cc = chip->last_cc_attrs & TPM2_CC_MASK;
+ 	if (cc != TPM2_CC_GET_CAPABILITY ||
+ 	    be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS) {
+ 		return 0;
+@@ -525,13 +508,13 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
+ 	if (!space)
+ 		return 0;
+ 
+-	rc = tpm2_map_response_header(chip, chip->last_cc, buf, *bufsiz);
++	rc = tpm2_map_response_header(chip, buf);
+ 	if (rc) {
+ 		tpm2_flush_space(chip);
  		goto out;
  	}
  
--	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
--				&priv->int_queue, false) < 0) {
-+	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
-+				   &priv->int_queue, false);
-+	if (status < 0) {
- 		size = -ETIME;
+-	rc = tpm2_map_response_body(chip, chip->last_cc, buf, *bufsiz);
++	rc = tpm2_map_response_body(chip, buf, *bufsiz);
+ 	if (rc) {
+ 		tpm2_flush_space(chip);
  		goto out;
- 	}
--	status = tpm_tis_status(chip);
- 	if (status & TPM_STS_DATA_AVAIL) {
- 		dev_err(&chip->dev, "Error left over data\n");
- 		size = -EIO;
-@@ -470,15 +458,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 0f97abc82846..be042af1135d 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -153,7 +153,7 @@ struct tpm_chip {
+ #endif /* CONFIG_ACPI */
  
- 		count += burstcnt;
+ 	struct tpm_space work_space;
+-	u32 last_cc;
++	u32 last_cc_attrs;
+ 	u32 nr_commands;
+ 	u32 *cc_attrs_tbl;
  
--		if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
--					&priv->int_queue, false) < 0) {
-+		status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
-+					   &priv->int_queue, false);
-+		if (status < 0) {
- 			if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
- 				rc = -EAGAIN;
- 			else
- 				rc = -ETIME;
- 			goto out_err;
- 		}
--		status = tpm_tis_status(chip);
- 		if (!itpm && (status & TPM_STS_DATA_EXPECT) == 0) {
- 			rc = -EIO;
- 			dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be set. sts = 0x%08x\n",
-@@ -492,15 +480,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
- 	if (rc < 0)
- 		goto out_err;
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index 9ea1ee3cbef1..900bb30482a2 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -258,6 +258,8 @@ enum tpm2_cc_attrs {
+ 	TPM2_CC_ATTR_VENDOR	= 29,
+ };
  
--	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
--				&priv->int_queue, false) < 0) {
-+	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
-+				   &priv->int_queue, false);
-+	if (status < 0) {
- 		if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
- 			rc = -EAGAIN;
- 		else
- 			rc = -ETIME;
- 		goto out_err;
- 	}
--	status = tpm_tis_status(chip);
- 	if (!itpm && (status & TPM_STS_DATA_EXPECT) != 0) {
- 		rc = -EIO;
- 		dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be unset. sts = 0x%08x\n",
++#define TPM2_CC_MASK (BIT(TPM2_CC_ATTR_VENDOR) | GENMASK(15, 0))
++
+ enum tpm2_permanent_handles {
+ 	TPM2_RH_NULL		= 0x40000007,
+ 	TPM2_RS_PW		= 0x40000009,
 -- 
 2.47.3
 
