@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729048;
-	b=uoALSpWKu098O4miQHca5bB6wN+AJi0G+n8IVpo6wpLTlqCsA7x8mYszx/C+uu8DZpaE
-	 aMV4B3a380jVb8IiurPi1H1E31YQlU4Qg+TAU1oCdaIV3dVS3/n47LCrVgbOzFHeg36zS
-	 HiiilxWd8l8j5lS6bdV2/KyowEASSErMFAt228fC3lLxFLmOrrsua4lfYDcTTAKT2mq2J
-	 TSajW3sPP/m/T1AVb8qn7Un6zvt8QVd/q9xY7diyeJlR2wDyz2aRXqWtUrqWgCgvhSSdN
-	 oXwWaJlng2E1uaNkG0uZ43JvIvLV+nod9PjgJtL4rFhmBUF7MICCYaoP8J9+D14zKGQ==
+	t=1797729063;
+	b=zOC1bEejIOYoyIlf2YbY1qPkhyrAYoXbuy21Dk+dmtKc9/g4dHYTFvWno0m2sD9zhvHs
+	 7lkbF6hz1tBpWgjEvH6/wLtPESYEF8QZCkfWQ4kBsSFER7X1zAtSD1msWcdT0EaN9xjR4
+	 fMSpumWSHwf6rHQfjGzNAyBJiXaKqj2Iq4IZ7Gg3doR2kkLN4PNK7toREr4zhwguclng8
+	 vpG7XbpQQXyERuYFkXHWzauCO3Y37p5g/Maf1ws8iFSNaqGbvS4yWfZqNMcYq49I8LwO+
+	 R9NALyeC4YKaAxiEv1jYspYr151bakrKS0p650ORICBF5v9LA0vMD0Qj2kKcx026efA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729063;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oGDFxhYPTEeH/zoUZtZBGwi7sHSZ5OBW6cm9b8WL7Jo=;
-	b=b4Q1gU6zOz4YYERFaMY0/hLnMkQuglTkZ0LCk4yNSU2eXM7TXMZcW4aRVdDoQSOqmDb7
-	 kr4G8ozbfRVdBbaqL8fg/eSfKmDTaHItXtvN7/Gl4A/g+GveSFTaKIfSo0lrhE+BbH8om
-	 Tc6R4hQYo61ZDmFDWKxBbICQ1YzbhbrItdzFb7MkiAUy4SnMrcuL6Cf1QNk+pNUHg2eNL
-	 SM2SW/2m3C5nD144Ra8wHtNgtYHXTs1W8wTCOtm2QReP8Sm5F1uIyOXM9MaPWXv2Gff9L
-	 FNawA4tNsyB1EG2uQNXej98uGbBnmSl2oqLF8FF2NOnZfKkiMnMjvmyO3scFhjQT3kQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
+	b=g2im4y9mqUPUr9/YEf3WrNDsQ2WZtkrhg1MmdpfD6p+lgBLMdh6ST98PC1ssHjQE5/6g
+	 6RBW8Vd7sHrhuaKMu905+u6TFIIfn7fTIlM9Qh1s4z5JA3u1dCOI5sLDftk5tsD2opl1e
+	 YMtzfZi5OnIJzGLFrCP/RTkCGEDOBinE8DvkrDjbkwBkVJzZW1S+IGpS5yxrcT71ygc5c
+	 tsgW77h9j81K65oZXWN/Juo+czjWbwEweCXUS4I+2Tgc+lsurXhxATO6RVEroDKX0q9uZ
+	 Xy4+jPUtvfwthRmrMm8s3zu9EwR3DlYSuLISn/BzKB2WzfxIEATJ791kQbwQfsw9mWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYbrxsZd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhkwzM7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2A27F606A32F;
-	Sun, 20 Dec 2026 01:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F1AAF606A339;
+	Sun, 20 Dec 2026 01:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NYbrxsZd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26CB61F000D9;
-	Sun, 20 Dec 2026 01:10:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhkwzM7V
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2B2F61F000E4;
+	Sun, 20 Dec 2026 01:11:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729047;
-	bh=oGDFxhYPTEeH/zoUZtZBGwi7sHSZ5OBW6cm9b8WL7Jo=;
-	h=From:To:Cc:Subject:Date;
-	b=NYbrxsZd5SHzhHFawnQzAw1XNMJ9CjBFBYaDjWAUphUXnlO9iPD+mIHBk1/XSR5lB
-	 Apt8CoMr1df3vEIGJLgEjR5vzinuv8R/RE1jwoy0fUy2yPHc1F510hjLF4phAuZcRP
-	 Bo6geRYtPpDf5EX5FA8h39u5I2Hlw0QYVy4+IITaj+G2oYijcL7LDHF5TJN4ww4IVE
-	 yWE4UdSmV0TMqAluFDwxi659Bl8FsHEEvDE83sz2kWUPhu3HqwbRLqw+zswZPsyVBo
-	 FO8m/thD5QMEmNibnrEeMY/CaNPBPE6XVSQ0mNJQL4sKPSVl3yHbwlHwOIiFve//+T
-	 PFnY4vlPPg4rw==
+	s=k20260515; t=1797729062;
+	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UhkwzM7VvxRAgWWjDRPTfPKHDDkcjBJYWjyH9g9LZfILjNGdTm4L6ABkJ/UStbu5t
+	 ovo6VBuxBwKx9gUoEH/KGPIQJbn0kDK29zYbFn9Zq3HYDErtTYH0BDjs0/fhWtqd2Y
+	 +/6oS1SetWaMDVX4TvT7MB1k69MrS1VyxMx9BUPfVVsoOVfh4G84CGVIoOlmG92Zbv
+	 2mf7loNGOr7/pFhPzOPc1aWYFBEyAkn/0hiAIQ3A2Lp/ZoSFNBMeqRXXtaK8u6Wvym
+	 WCm+wjpfRCxQhvoepbGBtqtqzs/4udsN8lVk7M04gZFVy32iug5JUhYYtPq1nE3Fun
+	 /bYUNkCbic+Ww==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -70,11 +70,14 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Roberto Sassu <roberto.sassu@huawei.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>
-Subject: [PATCH 00/25] tpm: Refurbish tpm_transmit_cmd()
-Date: Sun, 20 Dec 2026 03:10:11 +0200
-Message-ID: <20261220011037.1461168-1-jarkko@kernel.org>
+	Stefan Berger <stefanb@linux.vnet.ibm.com>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH 04/25] tpm: ibmvtpm: Release resources when probe fails
+Date: Sun, 20 Dec 2026 03:10:15 +0200
+Message-ID: <20261220011037.1461168-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
+References: <20261220011037.1461168-1-jarkko@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -86,118 +89,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-OVERVIEW
-========
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-These are the drivers that anchor these patches together as a whole;
+tpm_ibmvtpm_probe() returns a tpm_chip_register() error without
+releasing the IRQ, CRQ or DMA buffers. The other failures after
+request_irq() also leave the IRQ registered.
 
-1. In-flight transient kalloc's are bad, unless there is a constrained
-   reason to do them.
-2. HMAC boilerplate makes the in-kernel TPM code obfuscated, and makes
-   in-kernel TPM code unreadable.
+Route those failures through free_irq() before releasing the CRQ and
+DMA buffers. Return the original probe error.
 
-BREAKDOWN
-=========
+Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+---
+ drivers/char/tpm/tpm_ibmvtpm.c | 51 +++++++++++++++++++++-------------
+ 1 file changed, 31 insertions(+), 20 deletions(-)
 
-01-06  Unsorted bug fixes.
-07-08  TIS driver latency optimizations.
-09-13  Refurbishment of tpm2-space (/dev/tpmrmX).
-14-20  Reducing allocations with a shared chip->buf.
-21-22  Migrating TPM 2.0 HMAC boilerplate to tpm_transmit_cmd().
-23-25  Adding a new TCG subsystem.
-
-Cc: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org
-Cc: linux-hardening@vger.kernel.org
-Cc: linux-integrity@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linuxppc-dev@lists.ozlabs.org
-Cc: linux-security-module@vger.kernel.org
-Cc: Ard Biesheuvel <ardb@kernel.org>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: David Howells <dhowells@redhat.com>
-Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Cc: Eric Biggers <ebiggers@kernel.org>
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>
-Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-Cc: Roberto Sassu <roberto.sassu@huawei.com>
-Cc: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Stefan Berger <stefanb@linux.vnet.ibm.com>
-
-James Bottomley (1):
-  tcg: Add hash and HMAC helpers for TCG algorithm identifiers
-
-Jarkko Sakkinen (24):
-  tpm: vtpm_proxy: Allow the emulator to retry reads and writes
-  tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-  tpm: Drain callbacks when cdev registration fails
-  tpm: ibmvtpm: Release resources when probe fails
-  tpm: Validate the primary before returning its handle
-  tpm2-sessions: Reject mismatched response session attributes
-  tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
-  tpm: tpm_tis: Defer the relinquish settling period
-  tpm: Look up command attributes once per TPM space command
-  tpm: Copy only modified data in tpm2_save_space()
-  tpm: Reparent /dev/tpmrmX to chip->dev
-  tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
-  tpm: Allocate work_space only for /dev/tpmrmX
-  tpm2-sessions: Resolve handle names before building commands
-  tpm: Reuse a per-chip command buffer
-  tpm2-sessions: Drop TPM2_NAME_SIZE
-  tpm: Use a static parameter body in tpm2_create_primary()
-  tpm-buf: Remove sized buffer support
-  tpm-buf: Remove buf->handles
-  tpm-buf: Make tpm_buf_read*() fallible
-  tpm2-sessions: Trim away the out-of-date documentation
-  tpm: Do HMAC computation in tpm_transmit_cmd()
-  tcg: Move algorithm identifiers to linux/tcg.h
-  MAINTAINERS: Add an entry for the TCG headers
-
- MAINTAINERS                               |  10 +
- drivers/char/tpm/st33zp24/st33zp24.c      |   4 +-
- drivers/char/tpm/tpm-buf.c                | 207 ++----
- drivers/char/tpm/tpm-chip.c               |  52 +-
- drivers/char/tpm/tpm-dev.c                |  11 +
- drivers/char/tpm/tpm-interface.c          |  73 +-
- drivers/char/tpm/tpm-sysfs.c              |  78 +-
- drivers/char/tpm/tpm.h                    |  74 +-
- drivers/char/tpm/tpm1-cmd.c               |  90 +--
- drivers/char/tpm/tpm2-cmd.c               | 357 ++++-----
- drivers/char/tpm/tpm2-sessions.c          | 850 +++++++++-------------
- drivers/char/tpm/tpm2-space.c             | 298 +++-----
- drivers/char/tpm/tpm_ibmvtpm.c            |  51 +-
- drivers/char/tpm/tpm_tis_core.c           |  80 +-
- drivers/char/tpm/tpm_tis_core.h           |   1 +
- drivers/char/tpm/tpm_vtpm_proxy.c         |  66 +-
- drivers/char/tpm/tpmrm-dev.c              |  14 +-
- include/linux/tcg.h                       |  24 +
- include/linux/tcg_hash.h                  | 157 ++++
- include/linux/tpm.h                       |  78 +-
- include/linux/tpm_buf.h                   |  40 +-
- include/linux/tpm_command.h               |  43 +-
- lib/crypto/Kconfig                        |   9 +
- security/integrity/ima/ima_crypto.c       |   4 +-
- security/keys/trusted-keys/trusted_tpm1.c | 138 ++--
- security/keys/trusted-keys/trusted_tpm2.c | 172 ++---
- 26 files changed, 1344 insertions(+), 1637 deletions(-)
- create mode 100644 include/linux/tcg.h
- create mode 100644 include/linux/tcg_hash.h
-
-
-base-commit: 0caf783ff13f7742f816097f9beab830026a5983
---
+diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+index 98e0fea94b59..e0e08e1b9509 100644
+--- a/drivers/char/tpm/tpm_ibmvtpm.c
++++ b/drivers/char/tpm/tpm_ibmvtpm.c
+@@ -618,7 +618,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 	ibmvtpm = kzalloc_obj(struct ibmvtpm_dev);
+ 	if (!ibmvtpm) {
+ 		dev_err(dev, "kzalloc for ibmvtpm failed\n");
+-		goto cleanup;
++		goto out_free_state;
+ 	}
+ 
+ 	ibmvtpm->dev = dev;
+@@ -628,7 +628,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 	crq_q->crq_addr = (struct ibmvtpm_crq *)get_zeroed_page(GFP_KERNEL);
+ 	if (!crq_q->crq_addr) {
+ 		dev_err(dev, "Unable to allocate memory for crq_addr\n");
+-		goto cleanup;
++		goto out_free_state;
+ 	}
+ 
+ 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+@@ -639,7 +639,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 
+ 	if (dma_mapping_error(dev, ibmvtpm->crq_dma_handle)) {
+ 		dev_err(dev, "dma mapping failed\n");
+-		goto cleanup;
++		goto out_free_crq_page;
+ 	}
+ 
+ 	rc = plpar_hcall_norets(H_REG_CRQ, vio_dev->unit_address,
+@@ -649,20 +649,20 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 
+ 	if (rc) {
+ 		dev_err(dev, "Unable to register CRQ rc=%d\n", rc);
+-		goto reg_crq_cleanup;
++		goto out_unmap_crq;
+ 	}
+ 
+ 	rc = request_irq(vio_dev->irq, ibmvtpm_interrupt, 0,
+ 			 tpm_ibmvtpm_driver_name, ibmvtpm);
+ 	if (rc) {
+ 		dev_err(dev, "Error %d register irq 0x%x\n", rc, vio_dev->irq);
+-		goto init_irq_cleanup;
++		goto out_free_crq;
+ 	}
+ 
+ 	rc = vio_enable_interrupts(vio_dev);
+ 	if (rc) {
+ 		dev_err(dev, "Error %d enabling interrupts\n", rc);
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 	}
+ 
+ 	init_waitqueue_head(&ibmvtpm->wq);
+@@ -675,42 +675,53 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 
+ 	rc = ibmvtpm_crq_send_init(ibmvtpm);
+ 	if (rc)
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 
+ 	rc = ibmvtpm_crq_get_version(ibmvtpm);
+ 	if (rc)
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 
+ 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
+ 	if (rc)
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 
+ 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
+ 				ibmvtpm->rtce_buf != NULL,
+ 				HZ)) {
+ 		rc = -ENODEV;
+ 		dev_err(dev, "CRQ response timed out\n");
+-		goto init_irq_cleanup;
++		goto out_free_irq;
+ 	}
+ 
+-
+ 	if (!strcmp(id->compat, "IBM,vtpm20"))
+ 		chip->flags |= TPM_CHIP_FLAG_TPM2;
+ 
+-	return tpm_chip_register(chip);
+-init_irq_cleanup:
++	rc = tpm_chip_register(chip);
++	if (!rc)
++		return 0;
++
++out_free_irq:
++	free_irq(vio_dev->irq, ibmvtpm);
++out_free_crq:
+ 	do {
+ 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
+ 	} while (rc1 == H_BUSY || H_IS_LONG_BUSY(rc1));
+-reg_crq_cleanup:
++
++	/* The IRQ handler may have allocated the RTCE buffer. */
++	if (ibmvtpm->rtce_buf) {
++		dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
++				 ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
++		kfree(ibmvtpm->rtce_buf);
++	}
++out_unmap_crq:
+ 	dma_unmap_single(dev, ibmvtpm->crq_dma_handle, CRQ_RES_BUF_SIZE,
+ 			 DMA_BIDIRECTIONAL);
+-cleanup:
+-	if (ibmvtpm) {
+-		if (crq_q->crq_addr)
+-			free_page((unsigned long)crq_q->crq_addr);
+-		kfree(ibmvtpm);
+-	}
++out_free_crq_page:
++	free_page((unsigned long)crq_q->crq_addr);
++out_free_state:
++	dev_set_drvdata(dev, NULL);
++	dev_set_drvdata(&chip->dev, NULL);
++	kfree(ibmvtpm);
+ 
+ 	return rc;
+ }
+-- 
 2.47.3
 
