@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797793282;
-	b=l52rU8eCmTheursMcLH25iOEbRf6S2JrWurqbU7epoapNucG9XCVPH+n97m3Dlul+nFw
-	 V94fDCiSmdNahCotvYUrI/ih8W+6m4y+IxdX/o1SW3YHVrHikNzs7tJGYiXWPFnA3I7u8
-	 YeWYiilgsQ0esPNB4Nj6ct0rOkS7v47JUUcFOdgWabOgCf/lHCFXKGmcQWQhOaDcnNLzP
-	 UZV9QFusknUAskHdQxtUiM/XwaGHOJSQKgHBnbePopFOTbsStyBpVhLtpiWPANg+OiJRi
-	 wHxBy6TIfyLQxZEZ1dSGKptIvYrtXKFXYN2Exl8zBYpZI4bR8sdKajCuIRYxAXTLn6A==
+	t=1797793278;
+	b=clZPmHfEZRUjPoJNyRF77hzv8hoJ7+ZgpX5UmP9+HdVXrSPcJF/iqvXEFd4o2LEy1SAj
+	 S/e1nq8gO65Eu2Kndkzgzy9gGbNRlXCtTBwTg1pbMwfPdCr0HVUmfrVr5ZywDWYXoMNOV
+	 2tCghRZD6RBm2giWZcS+wSSgmSlk5ae9RNzViA2iLSXOJKz4TDtWgJ5fofLOSAXxDXuh3
+	 WaogeS8qWjas6v9Ye9x7RyOFCkUA2Xy6QvPrnl5cqky6q8SrQXwAOJRYifD/AFvh5HlAU
+	 Kjg8n7weQnrquc5Yc/gz5lAqdqIRRhLVSn++/kYp89xsCmuWp+h/inxomwj2V8HrdpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797793282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797793278;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sCMa8AvQq5oo91yFzZWgyBIMEkfQ4fuzefsq256dV6Q=;
-	b=lGLYKEYiNvT953Aazj29AQmPyO/2p2KOv+G8iD9cpj+/Lfl+F25g5JM9kShoLANQGcvl
-	 M3KSzSC0vtS9zFMp6HsEtPhYnT6QaqD2Dn8swG9k6iLDq6i+6uigEcDqayxJj6Noxya4L
-	 Acd67TbQO0XS0gA/fqAsvWaDCYGebdTICMp/nCRZNpH+a/ijCZ+eZKTpcOPubd1iB0TB6
-	 rgYoHdFLrgNp6NvvPJ2nN9G5lg83C4Z6rIFXLPHnCS4agE/DjhwCdbwAnBGK40HpqRmk9
-	 3B+NBqtkyKTf2AQssGGcR1qyIq2EQM9c2TplRnhqkz64ECyZeBycPQxz9Pa5+4lXZ3g==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mv/EurxyGRBiHhuLXa5BLtLppgegKY+5HBWLjI0nw24=;
+	b=gZWJKQ8slB0pOsebcydGu36SavUhpk4W7J7V7vXXpYa0Ae5lWM5CzxDSV2rlihHi3QXg
+	 h94bXtfJr/2ic4ub/PTvj7Dq9KLo29dZxc0DrDfqOspNdygMu5iMFxzspvGXPnCu4TRKR
+	 p0gEHJC7Ic/ekUvQDT3JMbInMlIoBjcaE9F2hvyNvTEZGLo1F8W4Nylw6Pt/74gyb9YSc
+	 OIt/F2ig3pQDDLyF32X4GSzjuMKhJoFSAblzH6gdzCCCvgVLTzg5dF5H1ZUxm6lxFhiP1
+	 0VkpGgKxWd+AKsNhsZ5D9XsmHajlrr9su9qX43kxJx5FXEOTqeIuODGcptX08IZ6Dxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=email.cz;
 	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=Vp3G0r7b;
-	arc=none smtp.remote-ip=77.75.76.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lbVvZWCQ;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5474606A68D;
-	Sun, 20 Dec 2026 19:01:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5474606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ADE606A334;
+	Sun, 20 Dec 2026 19:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21ADE606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=Vp3G0r7b
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lbVvZWCQ
 Received: from email.seznam.cz
-	by smtpc-mxd-5dbf88b787-cbvv8
-	(smtpc-mxd-5dbf88b787-cbvv8 [2a02:598:128:8a00::1000:a11])
-	id 7cfeb38c820a01267c703d94;
-	Sun, 20 Dec 2026 20:00:48 +0100 (CET)
+	by smtpc-mxd-64cc55b57b-5nwbq
+	(smtpc-mxd-64cc55b57b-5nwbq [2a02:598:64:8a00::1000:a10])
+	id 4d6fca13b39b78b94de1440b;
+	Sun, 20 Dec 2026 20:00:36 +0100 (CET)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1797793248; bh=sCMa8AvQq5oo91yFzZWgyBIMEkfQ4fuzefsq256dV6Q=;
+	t=1797793236; bh=mv/EurxyGRBiHhuLXa5BLtLppgegKY+5HBWLjI0nw24=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	b=Vp3G0r7b6Vsvvd0/vYkmh+oM/NJBWyKCSwjhKmBF2XNBIxFiywl+3ioJR7r+zSGLM
-	 V3338pvE9rb5Gr45d0m/HIqByxj0mp7YpgaRTUo4CT51C1R66xqXBKcCaFxK2iozcL
-	 KhCAAp1a/uzCzybZN7o/tDX9BOC5kUWa+DY023hRBNDozTQSWw2Vx6bw/1fiGFTyim
-	 hiejXcryI9nXDxApB0Q3ykCOfYt7Lo0U1nqtJ1SI2ZXIhmaQq6sbtg82N4oloZsIN8
-	 JyzqtDoFToch+bbxcQT2A1qJMWChA6iKunEOqFZZ2rfrEIUrDB4Ra33lCEdpwysUox
-	 IdPnSFBubQiQQ==
+	b=lbVvZWCQ7DTCWlN+n2/TbL12yUfc5DhKSzY7OvTqrO4ELOW4beAIal0z4NdkpyS3W
+	 XKoXSEChDtJnLCU9Q8wE3P86Aavx8QYnfiB9wezPbkRhG/pDxOggBH/RjmEtRt0AGr
+	 MuNyC5Zlh37DkTCak6ciLIHl65fW3MvozMdbUqXlTKbnziX/8tWD3ExUf4wRGHY17b
+	 QcuEDrs/S21rfo3aL9Ob0e6JkfY1gnYKoID+y7ObGMihBdEGTcc7PJCk2eZdyVNtUC
+	 E4/TqLi7Is9WRu8NUel4DWBkkTgjfuRRVeslmn1apZSjZmu5ndmc1LzrDiBSB1/+R7
+	 spj3msNWUrVSw==
 Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
 	by smtpd-relay-5dfd47847-k67kg (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 4d01987d-ff5a-45e6-8a32-0e3f2c91a1ff;
-	Sun, 20 Dec 2026 20:00:44 +0100
+	id 78d5b361-6092-4762-a3af-543263e324bc;
+	Sun, 20 Dec 2026 20:00:24 +0100
 From: Tomas Paukrt <tomaspaukrt@email.cz>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>
@@ -68,12 +67,10 @@ Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 7/7] crypto: mxs-dcp - Reset the block after an error
-Date: Sun, 20 Dec 2026 20:00:05 +0100
-Message-ID: <20261220190011.313877-8-tomaspaukrt@email.cz>
+Subject: [PATCH v2 0/7] crypto: mxs-dcp - Fixes and faster request processing
+Date: Sun, 20 Dec 2026 19:59:58 +0100
+Message-ID: <20261220190011.313877-1-tomaspaukrt@email.cz>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220190011.313877-1-tomaspaukrt@email.cz>
-References: <20261220190011.313877-1-tomaspaukrt@email.cz>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -85,178 +82,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After an error, a channel stays in the error state and all following
-transfers of the channel fail until the block is reset. After a timeout,
-the hardware may even still be processing the transfer.
+Hello,
 
-Reset the block after an error or a timeout and fail all requests being
-processed, as the reset aborts the transfers of all channels. All
-channels are checked before the next transfers are started, so that no
-transfer is started right before the reset.
+this series fixes several bugs of the i.MX DCP driver and removes most
+of the overhead that the driver adds to each request.
 
-A reset during a transfer can lock up the bus and hang the system, so
-wait for the running transfer of the other channel to finish before the
-block is reset. The block is reset with the lock of the interrupt status
-held, so that the interrupt handler cannot report a transfer finished
-before the reset as a transfer started after it. If the reset fails,
-the channels stay disabled, the following transfers time out and the
-reset is tried again.
+Patch 1 fixes a wrong CBC output IV of requests whose length is a
+multiple of the bounce buffer size and whose data ends at the end of a
+scatterlist entry that is not the last one. Patch 2 stops registering
+the hashes that cannot be allocated, because their software fallback is
+not built. Patch 3 does not allow unbinding the device through sysfs,
+as the transforms that exist at that time keep using the freed device.
+All three are independent of the rest of the series.
 
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
----
- drivers/crypto/mxs-dcp.c | 102 ++++++++++++++++++++++++++++-----------
- 1 file changed, 75 insertions(+), 27 deletions(-)
+Patches 4 and 5 speed up the AES path. The buffers are no longer mapped
+and unmapped for each transfer, and the requests are started from the
+context of the caller and completed from a BH work item instead of the
+kernel thread of the channel.
 
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index 337e62aa4d7c..bae0c379c314 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -432,13 +432,71 @@ static void dcp_wait_idle(struct dcp *sdcp)
- 			 stat);
- }
- 
-+static int dcp_init_hw(struct dcp *sdcp)
-+{
-+	int i, ret;
-+
-+	/* Restart the DCP block. */
-+	ret = stmp_reset_block(sdcp->base);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Initialize control register. The hardware has to save and restore
-+	 * the contexts of the channels in memory, so that the state of the
-+	 * hash can be saved and restored by the driver.
-+	 */
-+	writel(MXS_DCP_CTRL_GATHER_RESIDUAL_WRITES |
-+	       MXS_DCP_CTRL_ENABLE_CONTEXT_SWITCHING | 0xf,
-+	       sdcp->base + MXS_DCP_CTRL);
-+
-+	/* Enable all DCP DMA channels. */
-+	writel(MXS_DCP_CHANNELCTRL_ENABLE_CHANNEL_MASK,
-+	       sdcp->base + MXS_DCP_CHANNELCTRL);
-+
-+	writel(dcp_phys(sdcp, sdcp->coh->context), sdcp->base + MXS_DCP_CONTEXT);
-+	for (i = 0; i < DCP_MAX_CHANS; i++)
-+		writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(i));
-+	writel(0xffffffff, sdcp->base + MXS_DCP_STAT_CLR);
-+
-+	return 0;
-+}
-+
-+/*
-+ * Fail all requests being processed and reset the hardware, which stays in
-+ * the error state otherwise. Called with the lock held.
-+ */
-+static void dcp_recover(struct dcp *sdcp, int err, struct dcp_done *done)
-+{
-+	int chan;
-+
-+	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
-+		if (sdcp->chan[chan].ops)
-+			dcp_chan_fail(sdcp, chan, err, done);
-+	}
-+
-+	dcp_wait_idle(sdcp);
-+
-+	/*
-+	 * The interrupt handler must not report a transfer finished before
-+	 * the reset to the BH work after it. If the reset fails, the channels
-+	 * stay disabled, the next transfers time out and it is tried again.
-+	 */
-+	spin_lock_irq(&sdcp->irq_lock);
-+	if (dcp_init_hw(sdcp))
-+		dev_err(sdcp->dev, "Failed reset\n");
-+	sdcp->irq_stat = 0;
-+	spin_unlock_irq(&sdcp->irq_lock);
-+}
-+
- static void mxs_dcp_done_work(struct work_struct *work)
- {
- 	struct dcp *sdcp = container_of(work, struct dcp, done_work);
- 	struct dcp_done done = { };
- 	struct dcp_channel *ch;
-+	unsigned int finished = 0;
- 	uint32_t stat;
--	int chan, ret;
-+	int chan, ret, err = 0;
- 
- 	spin_lock(&sdcp->lock);
- 
-@@ -447,16 +505,25 @@ static void mxs_dcp_done_work(struct work_struct *work)
- 	sdcp->irq_stat = 0;
- 	spin_unlock_irq(&sdcp->irq_lock);
- 
-+	/* No transfer is started before all channels have been checked. */
- 	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
--		ch = &sdcp->chan[chan];
--		if (!ch->busy)
-+		if (!sdcp->chan[chan].busy)
- 			continue;
- 
- 		ret = dcp_chan_check(sdcp, chan, stat);
- 		if (!ret)
--			dcp_chan_done(sdcp, chan, &done);
--		else if (ret != -EINPROGRESS)
--			dcp_chan_fail(sdcp, chan, ret, &done);
-+			finished |= BIT(chan);
-+		else if (ret != -EINPROGRESS && !err)
-+			err = ret;
-+	}
-+
-+	if (err) {
-+		dcp_recover(sdcp, err, &done);
-+	} else {
-+		for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
-+			if (finished & BIT(chan))
-+				dcp_chan_done(sdcp, chan, &done);
-+		}
- 	}
- 
- 	for (chan = 0; chan < DCP_MAX_CHANS; chan++) {
-@@ -1283,7 +1350,7 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 	struct dcp *sdcp = NULL;
--	int i, ret;
-+	int ret;
- 	int dcp_vmi_irq, dcp_irq;
- 
- 	if (global_sdcp) {
-@@ -1339,31 +1406,12 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 	if (IS_ERR(sdcp->dcp_clk))
- 		return PTR_ERR(sdcp->dcp_clk);
- 
--	/* Restart the DCP block. */
--	ret = stmp_reset_block(sdcp->base);
-+	ret = dcp_init_hw(sdcp);
- 	if (ret) {
- 		dev_err(dev, "Failed reset\n");
- 		return ret;
- 	}
- 
--	/*
--	 * Initialize control register. The hardware has to save and restore
--	 * the contexts of the channels in memory, so that the state of the
--	 * hash can be saved and restored by the driver.
--	 */
--	writel(MXS_DCP_CTRL_GATHER_RESIDUAL_WRITES |
--	       MXS_DCP_CTRL_ENABLE_CONTEXT_SWITCHING | 0xf,
--	       sdcp->base + MXS_DCP_CTRL);
--
--	/* Enable all DCP DMA channels. */
--	writel(MXS_DCP_CHANNELCTRL_ENABLE_CHANNEL_MASK,
--	       sdcp->base + MXS_DCP_CHANNELCTRL);
--
--	writel(dcp_phys(sdcp, sdcp->coh->context), sdcp->base + MXS_DCP_CONTEXT);
--	for (i = 0; i < DCP_MAX_CHANS; i++)
--		writel(0xffffffff, sdcp->base + MXS_DCP_CH_N_STAT_CLR(i));
--	writel(0xffffffff, sdcp->base + MXS_DCP_STAT_CLR);
--
- 	/* No interrupt can be pending after the reset of the block. */
- 	ret = devm_request_irq(dev, dcp_vmi_irq, mxs_dcp_irq, 0,
- 			       "dcp-vmi-irq", sdcp);
+Patch 6 keeps the state of a hash in the request, using the context
+switching of the hardware. Currently the state is kept in the hardware
+and in the transform, so concurrent requests get wrong digests, update()
+takes a mutex in atomic context, and export() and import() do not carry
+the state of the hash, so the hmac template cannot be used on top of the
+driver. The patch is large, as it replaces the hash path as a whole and
+moves it to the request processing introduced by patch 5.
+
+Patch 7 resets the block after an error or a timeout, as a channel does
+not recover from an error without it.
+
+Results on i.MX6ULL (single Cortex-A7), current driver vs. the series:
+
+                                        current   series
+  cbc(aes), 1424 B requests [MB/s]         23.0     39.4
+  sha256, 1424 B requests [MB/s]           34.6     61.7
+  IPsec ESP, board sends [Mbit/s]          24.4     29.2
+  IPsec ESP, board receives [Mbit/s]       24.9     53.0
+
+The first two lines are measured by a kernel module with 8 requests in
+flight. The IPsec lines are iperf3 with one TCP stream over 100 Mbit/s
+Ethernet, transport mode, AES-128-CBC with HMAC-SHA256, where cbc(aes)
+is provided by the driver and the HMAC by the software implementation.
+With hmac(sha256-dcp), which can be instantiated since patch 6, the
+board sends 32.7 Mbit/s and receives 69.9 Mbit/s.
+
+The series was tested on an i.MX6ULL board with v7.4-rc1:
+
+ - the crypto self-tests including the full tests,
+ - a test module comparing random AES and hash requests with the
+   software implementations, after each patch,
+ - IPsec traffic, also for one hour together with the test module,
+ - injected errors and timeouts, also while the device is stopped the
+   way remove() stops it,
+ - lockdep, DMA-API debugging and KFENCE.
+
+Changes in v2:
+
+ - Patch 2: The hashes are registered also when their software
+   implementation is built as a module, as the core loads it when it
+   allocates the fallback. Because of this change, I dropped the
+   Reviewed-by tag of Frank Li.
+ - Patch 3 is new.
+
+Changes in v2, from the review by Frank Li:
+
+ - Patch 1: Added the Reviewed-by tag.
+ - Patch 4: Added measurements to the commit message.
+ - Patch 5: DCP_TIMEOUT is now DCP_TIMEOUT_MS, the value in
+   milliseconds.
+
+Changes in v2, from the review by Sashiko:
+
+ - Patch 5: The status of the interrupts is read, cleared and passed to
+   the work item under a lock, as both interrupt lines share it. The
+   interrupts are requested after the reset of the block. When the
+   device goes away, new requests are refused, the interrupts, the
+   timers and the work item are stopped before the block is reset, the
+   transfer in progress is allowed to finish and the requests that are
+   left are failed. The first transfer of a request is started before
+   the second one is prepared.
+ - Patch 6: The hash algorithms are registered with
+   CRYPTO_ALG_DUP_FIRST, so the core does not use the copies in the
+   memory of the device. Messages of 512 MB or more are passed to the
+   software fallback instead of being rejected with -EOVERFLOW, and so
+   are empty messages. The commit message no longer claims that
+   requests with virtual addresses work: updates of such requests give
+   wrong digests because of a bug of the core, for which I sent a
+   separate patch [1].
+ - Patch 7: All channels are checked before any transfer is started,
+   so nothing is started right before the reset, and the first error is
+   reported. The channels are disabled while the driver waits for the
+   transfer in progress. The block is reset under the lock of the
+   interrupt status, so no interrupt of an aborted transfer is taken for
+   an interrupt of a new one.
+
+Not changed:
+
+ - Patch 4: On ARMv5 (i.MX23, i.MX28) coherent memory is neither cached
+   nor buffered, so I tried input buffers allocated with
+   dma_alloc_noncoherent() and synchronized for the length of each
+   transfer. On i.MX6ULL this takes 8 to 19 % more CPU time per 1424 B
+   request and 30 to 45 % more per 4096 B request, so the series keeps
+   the coherent input buffers. I have no i.MX23 or i.MX28 board to
+   measure it there.
+ - The lock is still held while the data is copied to and from the
+   bounce buffers. All SoCs with the DCP have a single core, and copying
+   outside of the lock would need the kernel thread back.
+ - The error path still waits up to 1 ms for the transfer of the other
+   channel with the lock held. It only runs after an error or a timeout
+   of the hardware, and a reset during a transfer can hang the system.
+
+v1: https://lore.kernel.org/linux-crypto/20261213231310.397182-1-tomaspaukrt@email.cz/
+
+[1] https://lore.kernel.org/linux-crypto/20261214055008.542404-1-tomaspaukrt@email.cz/
+
+Tomas Paukrt (7):
+  crypto: mxs-dcp - Do not submit an empty bounce buffer
+  crypto: mxs-dcp - Register only the hashes with a software fallback
+  crypto: mxs-dcp - Do not allow unbinding the device
+  crypto: mxs-dcp - Do not map the bounce buffers for each transfer
+  crypto: mxs-dcp - Process AES requests without a kernel thread
+  crypto: mxs-dcp - Keep the state of a hash in the request
+  crypto: mxs-dcp - Reset the block after an error
+
+ drivers/crypto/mxs-dcp.c | 1457 ++++++++++++++++++++++----------------
+ 1 file changed, 858 insertions(+), 599 deletions(-)
+
+
+base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
 -- 
 2.43.0
 
