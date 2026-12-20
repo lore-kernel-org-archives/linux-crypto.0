@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797734299;
-	b=hlw5jGO8MwDnn3BCSuPTwLqCSgwOFBzJGFHUtQO8/zVYJAXZWF7U9YVjPDLxAmFjN6lH
-	 YA68q4cGLZi1OQQ+FOchHR+16LYMijL7UdiekEjqFLi4z5ilYzohzY0k+2oYjccXsf57g
-	 tONXmgmMf0WeXzItzF/dhCbwiZk9+mAkAYzJI9HvojQe/4msgdJM9AcGTfjcJEiUpFGZr
-	 PBT66Bj/dTK85lqLDBUfCitq4KsCRG2SDyIasJjXVjr4CN85y+JhT6G1T72DxjrHNBKzk
-	 43JPh1wcwJ6O3zQA6ssp0jWVcu+ZbreJZSNxn2mYMqNpkacRpvk7JvhyBGi9wy0VoDA==
+	t=1797734311;
+	b=haLaPwy6bSC+wndvig4QfBi1lmVIJZekHj8BuROWfc4uD/U/15ZkRyIKufeGEhEqUKot
+	 xSdDtZsHyhdVhzZHkYZFgqQOd+6FiKGRZX4+xunXxdAlCvVmLF4o6SWKcXBC4WmrDJ/yQ
+	 Lm1c8h0u3H6LafDuhgV7igStO6ePi8AAgMG2N2gDMrEXTJgDdVh9Nc9Hk5MUrDSImptI6
+	 lonz7kk5ZxYhvB9qE/jKRih2OES+phudKe87RtdEhrPQbDu9YHo5YVgdrakcvhod+42Fs
+	 CeKF4LiIO+qI/ZBaAGDHYOjf5EzBnTH0bzGv/oxIGXJT7vt/cRCqWR9frIVWzLAgnWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797734299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797734311;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
-	b=2VXqgxO7z5Y9XhEOsiS4IVCH5kM1JBZNfHceIu/VdC4MuzeR4i4l6hDZh0Ggvjab6J69
-	 W4DGTBUmlVcHNj2ReJxNwshh/GL8d/FvlBi6Z9wUlw2Tas+W701vJ1CHYBe1a9FFWs6Ja
-	 DcUMqsaXV2NvCpP9bgvckP1IZyVrpA+bNl1qx6VdYz0yWjoaxeOzXwK+YO0cUI11+ja7N
-	 1wvasSy2PKTZtFaup5Kyi6HlSjUs9oxnZ/P1nALB8RMqcywJa165+52MFmsMag/SSzdx4
-	 BaZNXCXsy+bQVVL4YaJ4NAJtCOe/ukVvqiSlD9MY1jA0YZ/JeUdNWwKrjdIusxPEIRQ==
+	bh=jBrDycwvqYvtfrYUo6Yxzl+AsYsUz82wD7zUZhECviY=;
+	b=bVeR+oFrSKFbief2y0ysqBRZogZM92o6w9Wb/iaPk+X2PeEpOFScBTMsARFhVao/xZGq
+	 H+3TDd9zhqsAStt7RtS5EFvt5d3zfKtjJy9C03WOOIi3Zlw67pB5Sy+e/pzRVL+X1tm08
+	 pwd9zJFHc56L8MRujpB94Os08rAzTAPQZFaaZAOV1cY9WtuDbBHxMSPDuo4tQ5xVo/9K4
+	 +9w4Xlfq136LMYd1YQS4chOUUFC24FTq+2IX8Hsa/k3I/AHONOXI4xwhg0yruUCCRmqnk
+	 RV1JNJD93L7BZICO20ov7JB5IFljmCzh6AMcIXLD5MktEKccCY9jLgTZ8sccpKmpE4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THQvx5Eu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COXUUe7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AC16E606A332;
-	Sun, 20 Dec 2026 02:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C5447606A69A;
+	Sun, 20 Dec 2026 02:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=THQvx5Eu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id CA4481F000DD;
-	Sun, 20 Dec 2026 02:38:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COXUUe7D
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D2B6E1F000DD;
+	Sun, 20 Dec 2026 02:38:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797734299;
-	bh=d5Tq4BTwQdORTFLEFayjFeVFFHG52a5O1SRjDVhad3g=;
+	s=k20260515; t=1797734311;
+	bh=jBrDycwvqYvtfrYUo6Yxzl+AsYsUz82wD7zUZhECviY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=THQvx5Eu9wQqrn2zrhP9k9C8wxyPEfxumGvTfsHC5z24Ee8/ubUwK/7PnoPuahaPJ
-	 095+8Rducbl+zZD4XdHsJSE7Iv87reAFB+yZ99xF+qJA/+73LQ/DJw4+ocpvgdE6vn
-	 NY5qSF47qYUlmVWNg5uvA5g+vxdalUKjDt0uyUjMRh5peXmZQ30Id8o6E3CbEWb2oK
-	 CGrItsfVitduY7lLp4k6LoQFdAH8uaEHe7VKLMf8B2vueuBCBh4sollnsWBTBKmSPB
-	 rR3AkW7Kg1302FdXhvGJG0dZIh7em/ibJD3YvvX7XZXSDrWh1yz9oG149544pVvudV
-	 JSQATFpSRnI+Q==
+	b=COXUUe7DOvkbib9BsYlTU4reZrE8eFwSPKJ+KebZRXAHemi+1VzziftoVt+YriNrF
+	 hWLvoHpR7Ocn67vtf7p54Vgjqp/c7FIh7NhX8VBZ4cjNV9r0mS/wZWVyCLVZoHBUK4
+	 xybhJyvMF909O99Gg9bLO74J8IU+9JxTD7XNOCdm22mHmrKtWwGpe5pllK2MfGXJ/U
+	 sFNPh+KcjZOzDnXY9so4jJDp1qPPrikIyOdsAVFMP8TBzoUfdmVthi/RPlydTnN+aK
+	 dJmKM1WJlMm2Lr3q41qM1g5efde+5FcUq/fzaAbylkZHoVXiaw4PS2lp+xuSiW+Yno
+	 pOUX41BLbp4NQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v2 04/25] tpm: ibmvtpm: Release resources when probe fails
-Date: Sun, 20 Dec 2026 04:37:27 +0200
-Message-ID: <20261220023749.2382873-5-jarkko@kernel.org>
+Subject: [PATCH v2 07/25] tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
+Date: Sun, 20 Dec 2026 04:37:30 +0200
+Message-ID: <20261220023749.2382873-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220023749.2382873-1-jarkko@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
@@ -91,142 +91,151 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-tpm_ibmvtpm_probe() returns a tpm_chip_register() error without
-releasing the IRQ, CRQ or DMA buffers. The other failures after
-request_irq() also leave the IRQ registered.
+After waiting for TPM_STS_VALID, the TIS driver reads TPM_STS again to
+check DATA_EXPECT during command writes or DATA_AVAIL at the end of a
+response.
 
-Route those failures through free_irq() before releasing the CRQ and
-DMA buffers. Return the original probe error.
+Return the status byte that satisfied the wait and use it for both
+checks. Fold the IRQ wait condition into wait_for_tpm_stat() to keep
+the status byte available on the interrupt path.
 
-Fixes: afb5abc262e9 ("tpm: two-phase chip management functions")
+The latency decrease is minimal (measurable but irrelevant in practice),
+Unnecessary I/O tapping is overall bad behavior, and bad for stability.
+
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_ibmvtpm.c | 51 +++++++++++++++++++++-------------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ drivers/char/tpm/tpm_tis_core.c | 50 +++++++++++++--------------------
+ 1 file changed, 19 insertions(+), 31 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
-index 98e0fea94b59..e0e08e1b9509 100644
---- a/drivers/char/tpm/tpm_ibmvtpm.c
-+++ b/drivers/char/tpm/tpm_ibmvtpm.c
-@@ -618,7 +618,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	ibmvtpm = kzalloc_obj(struct ibmvtpm_dev);
- 	if (!ibmvtpm) {
- 		dev_err(dev, "kzalloc for ibmvtpm failed\n");
--		goto cleanup;
-+		goto out_free_state;
- 	}
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 1751a0cc283a..1eeee9327be3 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -32,21 +32,6 @@
  
- 	ibmvtpm->dev = dev;
-@@ -628,7 +628,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 	crq_q->crq_addr = (struct ibmvtpm_crq *)get_zeroed_page(GFP_KERNEL);
- 	if (!crq_q->crq_addr) {
- 		dev_err(dev, "Unable to allocate memory for crq_addr\n");
--		goto cleanup;
-+		goto out_free_state;
- 	}
+ static void tpm_tis_clkrun_enable(struct tpm_chip *chip, bool value);
  
- 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
-@@ -639,7 +639,7 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	if (dma_mapping_error(dev, ibmvtpm->crq_dma_handle)) {
- 		dev_err(dev, "dma mapping failed\n");
--		goto cleanup;
-+		goto out_free_crq_page;
- 	}
- 
- 	rc = plpar_hcall_norets(H_REG_CRQ, vio_dev->unit_address,
-@@ -649,20 +649,20 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	if (rc) {
- 		dev_err(dev, "Unable to register CRQ rc=%d\n", rc);
--		goto reg_crq_cleanup;
-+		goto out_unmap_crq;
- 	}
- 
- 	rc = request_irq(vio_dev->irq, ibmvtpm_interrupt, 0,
- 			 tpm_ibmvtpm_driver_name, ibmvtpm);
- 	if (rc) {
- 		dev_err(dev, "Error %d register irq 0x%x\n", rc, vio_dev->irq);
--		goto init_irq_cleanup;
-+		goto out_free_crq;
- 	}
- 
- 	rc = vio_enable_interrupts(vio_dev);
- 	if (rc) {
- 		dev_err(dev, "Error %d enabling interrupts\n", rc);
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 	}
- 
- 	init_waitqueue_head(&ibmvtpm->wq);
-@@ -675,42 +675,53 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
- 
- 	rc = ibmvtpm_crq_send_init(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	rc = ibmvtpm_crq_get_version(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	rc = ibmvtpm_crq_get_rtce_size(ibmvtpm);
- 	if (rc)
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 
- 	if (!wait_event_timeout(ibmvtpm->crq_queue.wq,
- 				ibmvtpm->rtce_buf != NULL,
- 				HZ)) {
- 		rc = -ENODEV;
- 		dev_err(dev, "CRQ response timed out\n");
--		goto init_irq_cleanup;
-+		goto out_free_irq;
- 	}
- 
+-static bool wait_for_tpm_stat_cond(struct tpm_chip *chip, u8 mask,
+-					bool check_cancel, bool *canceled)
+-{
+-	u8 status = chip->ops->status(chip);
 -
- 	if (!strcmp(id->compat, "IBM,vtpm20"))
- 		chip->flags |= TPM_CHIP_FLAG_TPM2;
- 
--	return tpm_chip_register(chip);
--init_irq_cleanup:
-+	rc = tpm_chip_register(chip);
-+	if (!rc)
-+		return 0;
-+
-+out_free_irq:
-+	free_irq(vio_dev->irq, ibmvtpm);
-+out_free_crq:
- 	do {
- 		rc1 = plpar_hcall_norets(H_FREE_CRQ, vio_dev->unit_address);
- 	} while (rc1 == H_BUSY || H_IS_LONG_BUSY(rc1));
--reg_crq_cleanup:
-+
-+	/* The IRQ handler may have allocated the RTCE buffer. */
-+	if (ibmvtpm->rtce_buf) {
-+		dma_unmap_single(dev, ibmvtpm->rtce_dma_handle,
-+				 ibmvtpm->rtce_size, DMA_BIDIRECTIONAL);
-+		kfree(ibmvtpm->rtce_buf);
-+	}
-+out_unmap_crq:
- 	dma_unmap_single(dev, ibmvtpm->crq_dma_handle, CRQ_RES_BUF_SIZE,
- 			 DMA_BIDIRECTIONAL);
--cleanup:
--	if (ibmvtpm) {
--		if (crq_q->crq_addr)
--			free_page((unsigned long)crq_q->crq_addr);
--		kfree(ibmvtpm);
+-	*canceled = false;
+-	if ((status & mask) == mask)
+-		return true;
+-	if (check_cancel && chip->ops->req_canceled(chip, status)) {
+-		*canceled = true;
+-		return true;
 -	}
-+out_free_crq_page:
-+	free_page((unsigned long)crq_q->crq_addr);
-+out_free_state:
-+	dev_set_drvdata(dev, NULL);
-+	dev_set_drvdata(&chip->dev, NULL);
-+	kfree(ibmvtpm);
+-	return false;
+-}
+-
+ static u8 tpm_tis_filter_sts_mask(u8 int_mask, u8 sts_mask)
+ {
+ 	if (!(int_mask & TPM_INTF_STS_VALID_INT))
+@@ -69,14 +54,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	unsigned long stop;
+ 	u8 status;
+-	bool canceled = false;
+ 	u8 sts_mask;
+ 	int ret = 0;
  
- 	return rc;
+ 	/* check current status */
+ 	status = chip->ops->status(chip);
+ 	if ((status & mask) == mask)
+-		return 0;
++		return status;
+ 
+ 	sts_mask = mask & (TPM_STS_VALID | TPM_STS_DATA_AVAIL |
+ 			   TPM_STS_COMMAND_READY);
+@@ -89,9 +73,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
+ 		ret = -ETIME;
+ 		add_wait_queue(queue, &wait);
+ again:
+-		if (wait_for_tpm_stat_cond(chip, sts_mask, check_cancel,
+-					   &canceled)) {
+-			ret = canceled ? -ECANCELED : 0;
++		status = chip->ops->status(chip);
++		if ((status & sts_mask) == sts_mask) {
++			ret = 0;
++			goto out;
++		}
++		if (check_cancel && chip->ops->req_canceled(chip, status)) {
++			ret = -ECANCELED;
+ 			goto out;
+ 		}
+ 
+@@ -118,13 +106,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
+ 
+ 	mask &= ~sts_mask;
+ 	if (!mask) /* all done */
+-		return 0;
++		return status;
+ 	/* process status changes without irq support */
+ 	do {
+ 		usleep_range(priv->timeout_min, priv->timeout_max);
+ 		status = chip->ops->status(chip);
+ 		if ((status & mask) == mask)
+-			return 0;
++			return status;
+ 	} while (time_before(jiffies, stop));
+ 	return -ETIME;
  }
+@@ -382,12 +370,12 @@ static int tpm_tis_try_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ 		goto out;
+ 	}
+ 
+-	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
+-				&priv->int_queue, false) < 0) {
++	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
++				   &priv->int_queue, false);
++	if (status < 0) {
+ 		size = -ETIME;
+ 		goto out;
+ 	}
+-	status = tpm_tis_status(chip);
+ 	if (status & TPM_STS_DATA_AVAIL) {
+ 		dev_err(&chip->dev, "Error left over data\n");
+ 		size = -EIO;
+@@ -470,15 +458,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
+ 
+ 		count += burstcnt;
+ 
+-		if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
+-					&priv->int_queue, false) < 0) {
++		status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
++					   &priv->int_queue, false);
++		if (status < 0) {
+ 			if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
+ 				rc = -EAGAIN;
+ 			else
+ 				rc = -ETIME;
+ 			goto out_err;
+ 		}
+-		status = tpm_tis_status(chip);
+ 		if (!itpm && (status & TPM_STS_DATA_EXPECT) == 0) {
+ 			rc = -EIO;
+ 			dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be set. sts = 0x%08x\n",
+@@ -492,15 +480,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
+ 	if (rc < 0)
+ 		goto out_err;
+ 
+-	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
+-				&priv->int_queue, false) < 0) {
++	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
++				   &priv->int_queue, false);
++	if (status < 0) {
+ 		if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
+ 			rc = -EAGAIN;
+ 		else
+ 			rc = -ETIME;
+ 		goto out_err;
+ 	}
+-	status = tpm_tis_status(chip);
+ 	if (!itpm && (status & TPM_STS_DATA_EXPECT) != 0) {
+ 		rc = -EIO;
+ 		dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be unset. sts = 0x%08x\n",
 -- 
 2.47.3
 
