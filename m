@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763959;
-	b=Y0xYRIqPWloLpf4+V00EMhF+ZVeYJA7FAKcWVD/N0end/ax6v54MmF66EwjIpQSXADBK
-	 pTfHKQKZRGQYKa2CvQUF9WctRLGM/64BeYhdQh8UEgtDb1dGjtiT+M5uZV/P09Y36oRMw
-	 qVtIliObk1yREC62Uq3qsUSsbz9tGIeJDLdXGdDqDvFZLDXk/pVJFwrjrvAntFLnAqWt7
-	 +Itk8b4NYdrharRMwywoYdLC3ACYC7A/m6Z9iqen4bfKnpCizSP/gvE/TTxtmQ0X9GUyj
-	 mNE+H7dNYPVWmxYvqBhgyiMRUEAQi+xc2Ann/Fn+2FoUlm9n0wVeoNQweunJPJgNWHA==
+	t=1797764182;
+	b=1gtg0vAlPmdVrY2/dg8pFXF/i9Ncv88zoTnktC9L2lqYb8IC0iHjhdN7pN+DyO2h4nJu
+	 wvcE3n2D3KXT23WUhsgLB89zL5P4jcjQ1XkrtAvWJ18exk6JgodPjMVHWvruUPtKuYZQy
+	 ILpOPo3EITXi0E1c67DgzEM0nn9a5nwK6nulf9xyate3ZkErXdHiiQaPog9trAW0FyJ+U
+	 Cj3iH6jFCxKpUYQSD7TOEtgqZy2KxY/44x4rK/j47wN48Pwewd4TXyL93JzU7cgerx+Ev
+	 qnpEnNPVSKP6t4rvKlgXCUfVY5zELVOGJ4FIoW4RDvTUGdrjatLGcdhTRIPZpQFruuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797764182;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eRCYnJQUdFnEvPaUNQNQwqnSEtkPjOQ2zBUL/WorWnI=;
-	b=k5EvAg1x0rAz9XlUlvjgZMjsfc+bgGk110bgeVG4qLnuZGAVYVVlDnIJBJ1WGsm44hTP
-	 pa7uj8T9jYgfiQdNDf33LknmezG3ZWLhxXOXQOZgnTQ/ZBaBE+dqpCIO8jguUXpyE7Ssp
-	 ED8riX/bG0h3wwK3g0WNEiYxUBBrOOptBNPEvJWjbU7JvvEfudXceiCyvZ6SZ+02diVek
-	 W7HoN4P24T5dhGrKK/kLXPjT71qtG45vty57+gLpXcPvXP7zyZn84ZgCiOSrwKM9FIJ3E
-	 IpEzLsDqkivcfVhKWN9rR/Jz/mhWYTKsd5BD25AHPVhs37F2QvaiRVYwohTSUjsbuDA==
+	bh=GJjPa6PqG3XbXZ/TS2uubhagot0gdy9hGI3aH9cNkwo=;
+	b=ECSmUgr88rQshekKu2RoCmdVQyCWJVX6LpxqBtHmcaygr4dwoZpZwgJrmKPC1PAoKhqt
+	 1WLxHKP2kh0oXJQCfHhzJb8d+6fV0HM1juFN/FU4iRbtvZWQiep5yiC1DdCArZK8lfuZy
+	 q5qiH4mSL0ELGxJPwU3uvcKOVCT0hDoO0m5xT+rd1Sc53yYBw0xMu/8LjH5jTk/Lyt1oR
+	 1/rBIuBnbMQ/EdVt4wDOydhmg7I+12u9MdnI0W3s6+FIugRvRoPuvLLwc4ixGGfoEkv1W
+	 fN6b9k1GUHcOGFoWma7WXIiiQkjPtKV6e7rlEdJ/RC0CDwg09mFVcKZ6Xs/p3loUi8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVjeEifr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmSb0WJn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 92E31606A31A;
-	Sun, 20 Dec 2026 10:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5D53E606A31A;
+	Sun, 20 Dec 2026 10:56:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVjeEifr
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C69B81F000D9;
-	Sun, 20 Dec 2026 10:52:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmSb0WJn
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 673341F000D9;
+	Sun, 20 Dec 2026 10:56:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797763959;
-	bh=eRCYnJQUdFnEvPaUNQNQwqnSEtkPjOQ2zBUL/WorWnI=;
+	s=k20260515; t=1797764182;
+	bh=GJjPa6PqG3XbXZ/TS2uubhagot0gdy9hGI3aH9cNkwo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VVjeEifrSvzYxr1lY8GIbAPqK+xHNliFRzr5lrdUxHtKwB9qLf+93jnbSZ+6KoZSw
-	 yc9j9/hwwJceaclpG2I7CAgfteOEyA59x5DiwanRBZKNWwv81gbzgOboiprcSrKXoK
-	 7DXpLRcSPSsStas/AiCr29AcdUETUl5F6UfQGzbM7ozCq1+XavWiJx+t9NFMCNyLSL
-	 zv0mNGVvqwexZVt4QaIwqdEKwoQ9+AONRBsQMLNOvDpfmLNxLRXHHLPCy6/OiAe69x
-	 lQlzAUsH9TCbh/mrR9hEwyqduC2xKgruddSe+uJjPkv9IuLPHqrknGsuDoHDi2uuEU
-	 w4Mj6AQrcWpIQ==
-Date: Sun, 20 Dec 2026 12:52:35 +0200
+	b=YmSb0WJn22Q+7dZ5ldLM09XiYzYn2zm3yA+3cLo+YMbD74M3o5bOVJg5FAVtIMnUk
+	 bb4uRKHHng4pTL7+SCCqlo5k9wVcUrN8fGXoO3+i0B8mroURUcc4FvRto3VNih7Wq1
+	 FEPj1L6izOgtmtSnsQjWB+/kVVg604yKRXvKSw9cfeWXtdyeNcl2TmHMX3Q8RmxFlG
+	 ubbmvUgM5cuo5nYiQ35muSt+/QQFZYQMySKUEBHOvJUkTrjqrWectSCIgZNHGD0M3J
+	 NF3AB1lMALzojmWcjcgZOMfo1/hxRxU9urADqs2euiDb3vPOnKgomDhXFBC2N+OIUi
+	 h7ltKwUSKwQgw==
+Date: Sun, 20 Dec 2026 12:56:18 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
@@ -70,9 +70,10 @@ Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Message-ID: <ayezc_NFWte7eKo7@kernel.org>
+Message-ID: <aye0UlSQioaDdTaC@kernel.org>
 References: <20261220023749.2382873-1-jarkko@kernel.org>
  <20261220023749.2382873-3-jarkko@kernel.org>
+ <ayezc_NFWte7eKo7@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -84,44 +85,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220023749.2382873-3-jarkko@kernel.org>
+In-Reply-To: <ayezc_NFWte7eKo7@kernel.org>
 
-On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
-> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+On Sun, Dec 20, 2026 at 12:52:39PM +0200, Jarkko Sakkinen wrote:
+> On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
+> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > vtpm_proxy_fops_read() waits for a TPM command even when the emulator
+> > sets O_NONBLOCK. If two readers wake up for the same command, the
+> > second can return zero bytes because the first already cleared req_len.
+> > 
+> > Check req_len under buf_lock. If no command is available, return
+> > -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
+> > acquiring buf_lock.
+> > 
+> > The wait condition and the status callback run without buf_lock. Use
+> > atomic bit operations for the flags and pair the lockless reads of the
+> > request and response lengths with WRITE_ONCE().
+> > 
+> > Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-> sets O_NONBLOCK. If two readers wake up for the same command, the
-> second can return zero bytes because the first already cleared req_len.
+> I'll drop the two tpm_vtpm_proxy patches from this series, and
+> make a dedicated series for it.
 > 
-> Check req_len under buf_lock. If no command is available, return
-> -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-> acquiring buf_lock.
+> I have more improvements for it and it is not interesting for
+> the integrity features.
 > 
-> The wait condition and the status callback run without buf_lock. Use
-> atomic bit operations for the flags and pair the lockless reads of the
-> request and response lengths with WRITE_ONCE().
+> It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
+> where I've seen it being used.  However, it lacks the main
+> feature for this use case, which would be boot time deployment,
+> which it existentially must have.
 > 
-> Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
-> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> With FPGA given extra slow init and constant triggering have
+> devastating effect too. It's like if on ASIC we get the init
+> to 50 ms then on FPGA it will be 1000 ms.
 
-I'll drop the two tpm_vtpm_proxy patches from this series, and
-make a dedicated series for it.
-
-I have more improvements for it and it is not interesting for
-the integrity features.
-
-It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
-where I've seen it being used.  However, it lacks the main
-feature for this use case, which would be boot time deployment,
-which it existentially must have.
-
-With FPGA given extra slow init and constant triggering have
-devastating effect too. It's like if on ASIC we get the init
-to 50 ms then on FPGA it will be 1000 ms.
-
-Performance comes first but boot ime use case will need to
-be addressed because it actually has a niche but important
-user segement in CPU/SoC/silicon R&D, which it right now
-just serves extremely badly.
+This thought came up after I got "ASIC versions" init from
+1000 ms down to 50 ms, which is already much more acceptable.
+It was quite horrible to work on a RISC-V SoC on FPGA with
+the current driver few years ago.
 
 Br, Jarkko
