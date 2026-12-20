@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729055;
-	b=3zn/7JWFET1JG73Y/CtyxH+/s8IydJrhJ7vZNEI2GhoXrO/6ADJXImXgXC3PZ74BuE/x
-	 IylaZfUkEayBEwMebyN5SfoxTAQj9uYrjBHd06vH4mPCV/1WZBZ1opRNiq8mlDP1sUhqJ
-	 oJutgYuKrNT2JVOG2YdV5ii9+ysHsbHQuuMtyI3Ofd4qvoh0NOTsUYcFKD9lKlvKnFDBv
-	 k1bFxIz5NoMLsTebN7MN1okBG5aE2QTnYITMvUMpAU3U02e7nRjT6yTXOv+LeCDyyy3do
-	 rswie4sGQiR/2N0mSLm3DZsEFapb5sFP0HKT9mJfbOd/U4RRILSQLp3fJiKVfqqwwiA==
+	t=1797729070;
+	b=BcQA4ynjTLe0AKcOtKOnMP+edGulK/S7ywk65/zvs4OlbYlj8OhRETcCqBJ1/OoOTVq5
+	 WZPOHrrJRMPSTiDfxtdrscEzUOikkmhgh5TihVwETdtK0DoV+uxteTfBUzdKvqlIAQFJl
+	 esE+Lv8zKSPTDg1a8EuRtPB+oPwbXiDT8K+rHStoJmiVh+LKA62uZedkyU3njWs6v2z+j
+	 G8J0/1gYXJhTMs1eqPCOdzuW1k8Y+VZDpMRlA6Wmh2b66gjoFI2WdIqPwK12EwXhRJSZ5
+	 UgCuc7buJaotucJX1k0WOIelIyh4PlrpVcEg1fZOsTdBzjMcoy1t3RZB5OLSd4m68lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729070;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1RClBAnAq4HEzHId8d59WKcXeYw6OVmq09OuhNi4UtY=;
-	b=UFd9SiAohGaluhi/+QOthjhOPR6t+OadL8dwag1apDnGitM1k/lwh71dDPeY5diRrSlI
-	 5wAZyCzMav3ujyrctSfeRJgw6JiP/HdqLatclwIARmpa9pTUy+JEQX8eb71TsPzvunzM6
-	 diUzmlWK6Rdfhn1GnlIwJ1lyfehDCG4hlI5Fgyg1EF8lHG3wNEk1uWpLFCccf8HAb8GPL
-	 imSpCL1rtyiertPjiGf0RaDw5JKEGAkWy8sAHXs7Ljkm8qUvOX5hdTXvoPrtLpWnJvyiP
-	 8WnbyR7XVrnAOXlaFTkOjYeXvRHFdld/qNOHwFshWal0KCZccN0FlEMeTufPBnRNvxg==
+	bh=2ytLgjPgM/vsuhIkjORCOfcKx3N6sC0lc5R2VNQ65NM=;
+	b=CEUzRWlpjyFqtWcQ641MzlSNlXQ7byn9c+uMFRUykvXP2Iv6ESW4GrB3y8s4JKJfkDr7
+	 Qg1ITc3U3Nby1OdW1Slc0o5I0yMJuT2qrbv/j974uFUOiUp7Vfd+8ymIxaipQIbO3zaBA
+	 pCdvtpN64uJuKcmgREJomB7n8ZWl0h9aGDDa0OsQT7LtEnkDawqEXGglTon+2F2/EU9Uj
+	 ag5MmQLWKB+NlkRm0aYuElCNMAx62wMuJmIlFCGYlOdv78oKC4N6rkLfu2Yz0V6SV9dIr
+	 SPqhZRr23KMoQFDitcwX2mNVdX1I13q14d+m0xanMVRQt+DAg1epGFByNdnXOefpYpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLNagbL0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A0FE7606A33C;
-	Sun, 20 Dec 2026 01:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 693D4606A334;
+	Sun, 20 Dec 2026 01:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxWYpPRn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A71B61F000E7;
-	Sun, 20 Dec 2026 01:10:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLNagbL0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AE4371F000DC;
+	Sun, 20 Dec 2026 01:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729055;
-	bh=1RClBAnAq4HEzHId8d59WKcXeYw6OVmq09OuhNi4UtY=;
+	s=k20260515; t=1797729070;
+	bh=2ytLgjPgM/vsuhIkjORCOfcKx3N6sC0lc5R2VNQ65NM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FxWYpPRnXdP83PnSU0QbnEKPt6Re53stLW2U+n7OW+YorqYkPec/MDeiFljLIlQRc
-	 RCrEkOz228W+l9gIfSc9Fuu6q3cFObo2TCkR0hENQoNO8OU40B5pz8E9xwPc2ZWFvS
-	 hp2Th9r0OisRSGGrRPBMeyI5Z0jxhHIzBj1V47vYw+qJEjsNTwF+1Six7ZUE9crXlG
-	 Wu+RJ2/Aw5LwQP6gUuESbWwFTcKqYgrG7cJcENNDGC1ddd8rzF1uiYMi9xJYC9/54F
-	 nHyfa12fiM+EB7cp4pPmAYhB3lEeS+aQLewhdNCwpCfZh2fY602YqZmmBjyFiwxCgE
-	 2pRGEYok8c0Gg==
+	b=QLNagbL0O7ajluezZJSuNGvV/UFLd4CxwNsYMsEJ403NrXgqLKuI5tjC04FmQySoc
+	 4BdxyolkoVkZEfpV0cn05rs9RHf1FuT1WvVIczNhf9G3GK6HoHVf8W/QGgadOhL/ND
+	 0ymzLU5tdvPt/Kh1fMT1kV/0+pAru8rR7Y/WpdokUf+D9Q3WGhkpfjo0JS3c2h54G1
+	 gxhKAmd8vNWgw1SBbwtSIxXPvDDGj9LcZV45GTs6IOLmoLDNfgWw8j1ZqXUuYa/qoS
+	 59ztFR8besuJRkun2NxSzSCLeIXBMp5/CRQQ/bxtzS+jF+MfWTkzqwezQ9i2dzzxYD
+	 LWklKaxmjk9nQ==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Date: Sun, 20 Dec 2026 03:10:13 +0200
-Message-ID: <20261220011037.1461168-3-jarkko@kernel.org>
+Subject: [PATCH 06/25] tpm2-sessions: Reject mismatched response session attributes
+Date: Sun, 20 Dec 2026 03:10:17 +0200
+Message-ID: <20261220011037.1461168-7-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -91,64 +91,30 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-sets O_NONBLOCK. If two readers wake up for the same command, the
-second can return zero bytes because the first already cleared req_len.
+The response HMAC uses the command's session attributes without checking
+the byte returned by the TPM. Reject mismatched attributes before computing
+the HMAC.
 
-Check req_len under buf_lock. If no command is available, return
--EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-acquiring buf_lock.
-
-Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+Fixes: 1085b8276bb4 ("tpm: Add the rest of the session HMAC API")
+Link: https://lore.kernel.org/r/32a8d3f585f08d3f19a591c456fc6cf597627dd8.camel@HansenPartnership.com
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 28 ++++++++++++++++++----------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ drivers/char/tpm/tpm2-sessions.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index d5f6fb50e2be..4b21106b2fd4 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -76,21 +76,29 @@ static ssize_t vtpm_proxy_fops_read(struct file *filp, char __user *buf,
- 	size_t len;
- 	int sig;
- 
--	sig = wait_event_interruptible(proxy_dev->wq,
--		proxy_dev->req_len != 0 ||
--		!(proxy_dev->state & STATE_OPENED_FLAG));
--	if (sig)
--		return -EINTR;
-+	for (;;) {
-+		mutex_lock(&proxy_dev->buf_lock);
- 
--	mutex_lock(&proxy_dev->buf_lock);
-+		if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
-+			mutex_unlock(&proxy_dev->buf_lock);
-+			return -EPIPE;
-+		}
-+
-+		len = proxy_dev->req_len;
-+		if (len)
-+			break;
- 
--	if (!(proxy_dev->state & STATE_OPENED_FLAG)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
-+		if (filp->f_flags & O_NONBLOCK)
-+			return -EAGAIN;
-+
-+		sig = wait_event_interruptible(proxy_dev->wq,
-+					       READ_ONCE(proxy_dev->req_len) != 0 ||
-+					       !(READ_ONCE(proxy_dev->state) & STATE_OPENED_FLAG));
-+		if (sig)
-+			return -EINTR;
- 	}
- 
--	len = proxy_dev->req_len;
--
- 	if (count < len || len > sizeof(proxy_dev->buffer)) {
- 		mutex_unlock(&proxy_dev->buf_lock);
- 		pr_debug("Invalid size in recv: count=%zd, req_len=%zd\n",
+diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+index 0ac7386e7d42..5aea044b5f6d 100644
+--- a/drivers/char/tpm/tpm2-sessions.c
++++ b/drivers/char/tpm/tpm2-sessions.c
+@@ -831,6 +831,8 @@ int tpm_buf_check_hmac_response(struct tpm_chip *chip, struct tpm_buf *buf,
+ 	memcpy(auth->tpm_nonce, &buf->data[offset_s], len);
+ 	offset_s += len;
+ 	attrs = tpm_buf_read_u8(buf, &offset_s);
++	if (attrs != auth->attrs)
++		goto out;
+ 	len = tpm_buf_read_u16(buf, &offset_s);
+ 	if (offset_s + len != tpm_buf_length(buf))
+ 		goto out;
 -- 
 2.47.3
 
