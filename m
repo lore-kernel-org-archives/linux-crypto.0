@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838783;
-	b=EfKFBtEHSRia75eg4Hlf8GaA/6OaiK4CLeqLh6CpAqnhERcBHOs4ne64O58p/6zAp19K
-	 ZiHxJHWZW/KMtrYFIQTMC2t+W95z3IG4wuxxIdirX6H10lpqv8jJ2We3hwKQfKSfb9u09
-	 2mtt7P91Baq7ZTTHiKp7yfHGbXDT8KNArfU5gGTB86skIk8RyW98ZvNxTxm2Z+osdfnxN
-	 m+BZXW7cbEGoFLBpunGSuoUhBxIawQUJqDRpyB+19RyQklwxG4Dv6Dz/MmrLRLAv4bWvD
-	 nHCeVYFOrCng+q0DwUHyE3MZ+L78Qbf1spjCCx4GytvjDDshPtndWTW6WVnVTGXRbJw==
+	t=1797838790;
+	b=EwuuGED6witfh1gitY5Sqa79KLcKYVX+QAfwmLcMaYBFKql7CUcO2WJGSjtvynwmY5oO
+	 DSP7B54M33hUXrLR7+UaTsEFssR5c4y0pt7s2NJkWUS30Oqp48VLuctUAAx9INniAKJcl
+	 ApeS4a2hdohHRnNim9ggMHZu/dR0lLA7b/pLWrMznqYWPtp+2iOxNSV4+A75gHSrVauM+
+	 56m+T0BbsIA46dMayeQ/d6UZg7pQmw92otrSA/RB61G26ATJDHB82jYrGtcgXoLgDhGli
+	 i4TYY+BPzZgynFJNdsaNV4LbvbSDegDHrbkUiaYoXgKOKf0+O1PQoJ+S/lE6CtVQjqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838790;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wemYtXfRKm3PlGQ2XtseM2fk8XRApPtocihDNRXRbNs=;
-	b=fkiIP76PhzNkOh27q01/qdMAYwHJS8PzLohxOBL0fy6TavnGMLL3NyjZvlmRlpZ+9zBz
-	 FCz9OqXs69XKiR0TlZzkCQDtwfbLaFEEgoHSxTG1GiHLmGOsv7pxPrfBzl2sRL4KmU4yu
-	 7ZxHk4nSIYD9pA79uph7fizOsbscEtbEGYR4MxRzvUoYLLSnVJCF5BVgryNb9E9a+Pbbr
-	 xenJCO5f3zi4b7aOhApk9VFYFMNj0v+45u4+XCW5Flx/YxI61pu6GCuscLgF+E6r6Dgar
-	 m0PptspMDSzvrcR2zeNOmGmM33Go8mF1k2WJbF8DJUCNvKY1eHSjpVpOBudqij3CgLQ==
+	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
+	b=QutBiAdodqCCK+2Ac9Hf5+m/HXLmI5wLk73bPGYp4JHM9q+SLWuv61AhfBklTCGeAMJp
+	 E0Lv/v3zlpFRLyNW62TOcU2GDRzmd2foZHW+b7JUKN3jsPF3ZoTA8Ti0/03yUji5bN6hI
+	 dRzRpVoxggLrdROxOFg2JZKR62h97ffVE4HPqINgq1RrQIJNGnIRArpXeSf09hhMsDh4J
+	 J8uaItCvArVjo9SnsGpTFo5fvJe8ISuqf+XBLs7WW+z22W+D1i9QxoGYVDyhBP/b1f2j6
+	 Nz7rP3d/82UqV0XDY3CBNhIkifNaQTVOv7EzevlpT9khFqFPf+Fm29wnXTifLsNjGZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VErszHJC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cbtwS0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 32C45606A680;
-	Mon, 21 Dec 2026 07:39:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9246D606A685;
+	Mon, 21 Dec 2026 07:39:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VErszHJC
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4C78D1F008B5;
-	Mon, 21 Dec 2026 07:39:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cbtwS0
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A51A21F000DA;
+	Mon, 21 Dec 2026 07:39:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838782;
-	bh=wemYtXfRKm3PlGQ2XtseM2fk8XRApPtocihDNRXRbNs=;
+	s=k20260515; t=1797838790;
+	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VErszHJCGw0E1eQ/HFTnmCRen10ipOjKEox7yEKD+hJ2bF4652YlNWB5BU3p55C9O
-	 l08Lm2Ldd6FYOUIfvqbSWCoLEoFsarT0kAQtJ/8Pib1uk+WfO+g6d0KzVrn583ZqDA
-	 Q8rVkbjbGzd6yPcSary4YxphKWCRavWgOaG3CLgBBu2kjqCebYeVW2+qca4pWQ1W/r
-	 wsBCBU4iMwWAXdzjDsUi16q/7dKHZgRcG2ZBtmd3ij0iKWLGSdRotolRlxaJg2IglW
-	 HTfpbnZcobK+iPNTpfDAFHcNa4W+1bJEoCVD98ynCwaVMnJRC9qvva7ZbV1n96aoiP
-	 o/2zjHNTOQwFQ==
+	b=j3cbtwS0RTHEhMP0yH2HoVMmC+mMSC9YSzW2HPTO/Xi7hFKlnG6MaWJ5YDXJ+yd8z
+	 q/KMFRfHPNjJktL956kzVEByzJNzRA6K+/NsMfFVFn3P6uFdnT913+BiuVnJYAC+Pt
+	 lfQSixfstvL8wkmtS68G0FW8HGg4CGSYzTleM+iMYxo8V62SLc/rKGO+Gu0N9IsMsN
+	 NhiLcoVaXU+R0gJDVhONIgkaoupC5DoAKMOauR9fiSnKmcDPfD1Wu6YnDMRjpmV2Wa
+	 S7w7/gWSrXgszIKoaahCNf6dAu39oluzEIOM8KmnSmUu1WQwpt7yN2de9eBa3aM5D1
+	 MvUVEllOwZJwg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -70,11 +70,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Roberto Sassu <roberto.sassu@huawei.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH v4 15/17] tcg: Move algorithm identifiers to linux/tcg.h
-Date: Mon, 21 Dec 2026 09:38:38 +0200
-Message-ID: <20261221073841.3407880-16-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH v4 17/17] MAINTAINERS: Add an entry for the TCG headers
+Date: Mon, 21 Dec 2026 09:38:40 +0200
+Message-ID: <20261221073841.3407880-18-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221073841.3407880-1-jarkko@kernel.org>
 References: <20261221073841.3407880-1-jarkko@kernel.org>
@@ -91,382 +90,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-The TCG Algorithm Registry assigns identifiers used by both TPM commands
-and measured boot. Users of these identifiers should not have to include
-the TPM command definitions.
+The TCG algorithm identifiers and hash helpers are shared by the TPM
+driver and trusted keys. List Jarkko Sakkinen, Jason Gunthorpe and James
+Bottomley as maintainers and keep the headers in the linux-tpmdd tree.
 
-Move the assigned values to a standalone header and use the TCG_ALG_
-prefix from Table 2 of the registry. Keep the TPM-specific error value
-and PCR bank limit in <linux/tpm_command.h>.
-
-In addition, add TCG_ALG_RSASSA, TCG_ALG_RSAPSS and TCG_ALG_ECDSA. They
-are required for supporting TPM 2.0 authorization policies.
-
-Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
-Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- MAINTAINERS                               |  1 +
- drivers/char/tpm/tpm-sysfs.c              | 24 +++++++-------
- drivers/char/tpm/tpm1-cmd.c               |  2 +-
- drivers/char/tpm/tpm2-cmd.c               | 10 +++---
- drivers/char/tpm/tpm2-sessions.c          | 40 +++++++++++------------
- include/linux/tcg.h                       | 24 ++++++++++++++
- include/linux/tpm_command.h               | 22 +++----------
- security/integrity/ima/ima_crypto.c       |  4 +--
- security/keys/trusted-keys/trusted_tpm2.c |  4 +--
- 9 files changed, 70 insertions(+), 61 deletions(-)
- create mode 100644 include/linux/tcg.h
+ MAINTAINERS | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 006c0f8075d1..e2aee7688807 100644
+index af83382edde8..8bcefd6b885f 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -29087,6 +29087,7 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
+@@ -27981,6 +27981,16 @@ L:	linux-media@vger.kernel.org
+ S:	Odd Fixes
+ F:	drivers/media/dvb-frontends/tc90522*
+ 
++TCG ALGORITHM IDENTIFIERS AND HASH HELPERS
++M:	Jarkko Sakkinen <jarkko@kernel.org>
++M:	Jason Gunthorpe <jgg@ziepe.ca>
++M:	James Bottomley <James.Bottomley@HansenPartnership.com>
++L:	linux-integrity@vger.kernel.org
++S:	Maintained
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
++F:	include/linux/tcg.h
++F:	include/linux/tcg_hash.h
++
+ TCP LOW PRIORITY MODULE
+ M:	"Wong Hoi Sing, Edison" <hswong3i@gmail.com>
+ M:	"Hung Hing Lun, Mike" <hlhung3i@gmail.com>
+@@ -29087,8 +29097,6 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
  F:	Documentation/devicetree/bindings/tpm/
  F:	drivers/char/tpm/
-+F:	include/linux/tcg.h
+-F:	include/linux/tcg.h
+-F:	include/linux/tcg_hash.h
  F:	include/linux/tpm*.h
  F:	include/uapi/linux/vtpm_proxy.h
  F:	tools/testing/selftests/tpm2/
-diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
-index 1606f6d85ea3..873569379b00 100644
---- a/drivers/char/tpm/tpm-sysfs.c
-+++ b/drivers/char/tpm/tpm-sysfs.c
-@@ -475,11 +475,11 @@ static ssize_t pcr_value_show(struct device *dev,
-  * pcr-<hash>, so it must not clash with any other names already
-  * in the sysfs directory.
-  */
--PCR_ATTR_BUILD(TPM_ALG_SHA1, sha1);
--PCR_ATTR_BUILD(TPM_ALG_SHA256, sha256);
--PCR_ATTR_BUILD(TPM_ALG_SHA384, sha384);
--PCR_ATTR_BUILD(TPM_ALG_SHA512, sha512);
--PCR_ATTR_BUILD(TPM_ALG_SM3_256, sm3);
-+PCR_ATTR_BUILD(TCG_ALG_SHA1, sha1);
-+PCR_ATTR_BUILD(TCG_ALG_SHA256, sha256);
-+PCR_ATTR_BUILD(TCG_ALG_SHA384, sha384);
-+PCR_ATTR_BUILD(TCG_ALG_SHA512, sha512);
-+PCR_ATTR_BUILD(TCG_ALG_SM3_256, sm3);
- 
- 
- void tpm_sysfs_add_device(struct tpm_chip *chip)
-@@ -499,19 +499,19 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
- 	/* add one group for each bank hash */
- 	for (i = 0; i < chip->nr_allocated_banks; i++) {
- 		switch (chip->allocated_banks[i].alg_id) {
--		case TPM_ALG_SHA1:
-+		case TCG_ALG_SHA1:
- 			chip->groups[chip->groups_cnt++] = &pcr_group_sha1;
- 			break;
--		case TPM_ALG_SHA256:
-+		case TCG_ALG_SHA256:
- 			chip->groups[chip->groups_cnt++] = &pcr_group_sha256;
- 			break;
--		case TPM_ALG_SHA384:
-+		case TCG_ALG_SHA384:
- 			chip->groups[chip->groups_cnt++] = &pcr_group_sha384;
- 			break;
--		case TPM_ALG_SHA512:
-+		case TCG_ALG_SHA512:
- 			chip->groups[chip->groups_cnt++] = &pcr_group_sha512;
- 			break;
--		case TPM_ALG_SM3_256:
-+		case TCG_ALG_SM3_256:
- 			chip->groups[chip->groups_cnt++] = &pcr_group_sm3;
- 			break;
- 		default:
-@@ -529,9 +529,7 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
- 	}
- 
- 	/*
--	 * This will only trigger if someone has added an additional
--	 * hash to the tpm_algorithms enum without incrementing
--	 * TPM_MAX_HASHES.
-+	 * Adding a new PCR hash algorithm here requires updating TPM_MAX_HASHES.
- 	 */
- 	WARN_ON(chip->groups_cnt > TPM_MAX_HASHES + 1);
- }
-diff --git a/drivers/char/tpm/tpm1-cmd.c b/drivers/char/tpm/tpm1-cmd.c
-index 3cd4f586d0bd..b74d9eb323a6 100644
---- a/drivers/char/tpm/tpm1-cmd.c
-+++ b/drivers/char/tpm/tpm1-cmd.c
-@@ -740,7 +740,7 @@ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr)
-  */
- int tpm1_get_pcr_allocation(struct tpm_chip *chip)
- {
--	chip->allocated_banks[0].alg_id = TPM_ALG_SHA1;
-+	chip->allocated_banks[0].alg_id = TCG_ALG_SHA1;
- 	chip->allocated_banks[0].digest_size = hash_digest_size[HASH_ALGO_SHA1];
- 	chip->allocated_banks[0].crypto_id = HASH_ALGO_SHA1;
- 	chip->nr_allocated_banks = 1;
-diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
-index aec34741ff50..d6019a69b0f2 100644
---- a/drivers/char/tpm/tpm2-cmd.c
-+++ b/drivers/char/tpm/tpm2-cmd.c
-@@ -22,11 +22,11 @@ module_param(disable_pcr_integrity, bool, 0444);
- MODULE_PARM_DESC(disable_pcr_integrity, "Disable integrity protection of TPM2_PCR_Extend");
- 
- static const struct tpm2_hash tpm2_hash_map[] = {
--	{HASH_ALGO_SHA1, TPM_ALG_SHA1},
--	{HASH_ALGO_SHA256, TPM_ALG_SHA256},
--	{HASH_ALGO_SHA384, TPM_ALG_SHA384},
--	{HASH_ALGO_SHA512, TPM_ALG_SHA512},
--	{HASH_ALGO_SM3_256, TPM_ALG_SM3_256},
-+	{HASH_ALGO_SHA1, TCG_ALG_SHA1},
-+	{HASH_ALGO_SHA256, TCG_ALG_SHA256},
-+	{HASH_ALGO_SHA384, TCG_ALG_SHA384},
-+	{HASH_ALGO_SHA512, TCG_ALG_SHA512},
-+	{HASH_ALGO_SM3_256, TCG_ALG_SM3_256},
- };
- 
- int tpm2_find_hash_alg(unsigned int crypto_id)
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 7e547a362bbd..e5deb5b2f97f 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -148,13 +148,13 @@ static int name_size(const u8 *name)
- 	u16 hash_alg = get_unaligned_be16(name);
- 
- 	switch (hash_alg) {
--	case TPM_ALG_SHA1:
-+	case TCG_ALG_SHA1:
- 		return SHA1_DIGEST_SIZE + 2;
--	case TPM_ALG_SHA256:
-+	case TCG_ALG_SHA256:
- 		return SHA256_DIGEST_SIZE + 2;
--	case TPM_ALG_SHA384:
-+	case TCG_ALG_SHA384:
- 		return SHA384_DIGEST_SIZE + 2;
--	case TPM_ALG_SHA512:
-+	case TCG_ALG_SHA512:
- 		return SHA512_DIGEST_SIZE + 2;
- 	default:
- 		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
-@@ -966,13 +966,13 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
- 
- 	/* symmetric encryption parameters */
- 	/* symmetric algorithm */
--	tpm_buf_append_u16(buf, TPM_ALG_AES);
-+	tpm_buf_append_u16(buf, TCG_ALG_AES);
- 	/* bits for symmetric algorithm */
- 	tpm_buf_append_u16(buf, AES_KEY_BITS);
- 	/* symmetric algorithm mode (must be CFB) */
--	tpm_buf_append_u16(buf, TPM_ALG_CFB);
-+	tpm_buf_append_u16(buf, TCG_ALG_CFB);
- 	/* hash algorithm for session */
--	tpm_buf_append_u16(buf, TPM_ALG_SHA256);
-+	tpm_buf_append_u16(buf, TCG_ALG_SHA256);
- 
- 	rc = tpm_ret_to_err(tpm_transmit_cmd(chip, 0, "TPM2_StartAuthSession"));
- 	if (!rc)
-@@ -1042,7 +1042,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 		 * now we have the public area, compute the name of
- 		 * the object
- 		 */
--		put_unaligned_be16(TPM_ALG_SHA256, name);
-+		put_unaligned_be16(TCG_ALG_SHA256, name);
- 		sha256(&buf->data[offset_r], len, name + 2);
- 	}
- 
-@@ -1050,12 +1050,12 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 
- 	/* key type (must be what we asked for) */
--	if (val != TPM_ALG_ECC)
-+	if (val != TCG_ALG_ECC)
- 		return -EINVAL;
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 
- 	/* name algorithm */
--	if (val != TPM_ALG_SHA256)
-+	if (val != TCG_ALG_SHA256)
- 		return -EINVAL;
- 	val = tpm_buf_read_u32(buf, &offset_t);
- 
-@@ -1070,7 +1070,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	/* symmetric key parameters */
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != TPM_ALG_AES)
-+	if (val != TCG_ALG_AES)
- 		return -EINVAL;
- 
- 	/* symmetric key length */
-@@ -1080,12 +1080,12 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	/* symmetric encryption scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != TPM_ALG_CFB)
-+	if (val != TCG_ALG_CFB)
- 		return -EINVAL;
- 
- 	/* signing scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != TPM_ALG_NULL)
-+	if (val != TCG_ALG_NULL)
- 		return -EINVAL;
- 
- 	/* ECC Curve */
-@@ -1095,7 +1095,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 
- 	/* KDF Scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != TPM_ALG_NULL)
-+	if (val != TCG_ALG_NULL)
- 		return -EINVAL;
- 
- 	/* extract public key (x and y points) */
-@@ -1232,18 +1232,18 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
- 		.in_sensitive.size = cpu_to_be16(sizeof(body.in_sensitive.sensitive)),
- 		.in_public.size = cpu_to_be16(sizeof(body.in_public.public_area)),
- 		.in_public.public_area = {
--			.object_type = cpu_to_be16(TPM_ALG_ECC),
--			.name_alg = cpu_to_be16(TPM_ALG_SHA256),
-+			.object_type = cpu_to_be16(TCG_ALG_ECC),
-+			.name_alg = cpu_to_be16(TCG_ALG_SHA256),
- 			.object_attributes = cpu_to_be32(TPM2_OA_NULL_KEY),
- 			.parameters = {
- 				.symmetric = {
--					.algorithm = cpu_to_be16(TPM_ALG_AES),
-+					.algorithm = cpu_to_be16(TCG_ALG_AES),
- 					.key_bits = cpu_to_be16(AES_KEY_BITS),
--					.mode = cpu_to_be16(TPM_ALG_CFB),
-+					.mode = cpu_to_be16(TCG_ALG_CFB),
- 				},
--				.scheme = cpu_to_be16(TPM_ALG_NULL),
-+				.scheme = cpu_to_be16(TCG_ALG_NULL),
- 				.curve_id = cpu_to_be16(TPM2_ECC_NIST_P256),
--				.kdf = cpu_to_be16(TPM_ALG_NULL),
-+				.kdf = cpu_to_be16(TCG_ALG_NULL),
- 			},
- 		},
- 	};
-diff --git a/include/linux/tcg.h b/include/linux/tcg.h
-new file mode 100644
-index 000000000000..21d237f0c255
---- /dev/null
-+++ b/include/linux/tcg.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/* Copyright (C) 2026 Opinsys Oy */
-+
-+#ifndef _LINUX_TCG_H
-+#define _LINUX_TCG_H
-+
-+/* Trusted Computing Group (TCG) Algorithm Registry, v2.0, Table 2: TCG_ALG_ID */
-+enum tcg_algorithm {
-+	TCG_ALG_SHA1		= 0x0004,
-+	TCG_ALG_AES		= 0x0006,
-+	TCG_ALG_KEYEDHASH	= 0x0008,
-+	TCG_ALG_SHA256		= 0x000B,
-+	TCG_ALG_SHA384		= 0x000C,
-+	TCG_ALG_SHA512		= 0x000D,
-+	TCG_ALG_NULL		= 0x0010,
-+	TCG_ALG_SM3_256		= 0x0012,
-+	TCG_ALG_RSASSA		= 0x0014,
-+	TCG_ALG_RSAPSS		= 0x0016,
-+	TCG_ALG_ECDSA		= 0x0018,
-+	TCG_ALG_ECC		= 0x0023,
-+	TCG_ALG_CFB		= 0x0043,
-+};
-+
-+#endif /* _LINUX_TCG_H */
-diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index 01fcf591f9c7..2292c6b272c1 100644
---- a/include/linux/tpm_command.h
-+++ b/include/linux/tpm_command.h
-@@ -1,9 +1,11 @@
- /* SPDX-License-Identifier: GPL-2.0 */
-+
- #ifndef __LINUX_TPM_COMMAND_H__
- #define __LINUX_TPM_COMMAND_H__
- 
- #include <crypto/sha2.h>
- #include <linux/bits.h>
-+#include <linux/tcg.h>
- 
- /*
-  * == TPM 1 Family Chips ==
-@@ -444,20 +446,7 @@ struct tpm2_context {
-  */
- #define TPM2_MAX_PCR_BANKS	8
- 
--/* If you add a new hash to this, increment TPM_MAX_HASHES below */
--enum tpm_algorithms {
--	TPM_ALG_ERROR		= 0x0000,
--	TPM_ALG_SHA1		= 0x0004,
--	TPM_ALG_AES		= 0x0006,
--	TPM_ALG_KEYEDHASH	= 0x0008,
--	TPM_ALG_SHA256		= 0x000B,
--	TPM_ALG_SHA384		= 0x000C,
--	TPM_ALG_SHA512		= 0x000D,
--	TPM_ALG_NULL		= 0x0010,
--	TPM_ALG_SM3_256		= 0x0012,
--	TPM_ALG_ECC		= 0x0023,
--	TPM_ALG_CFB		= 0x0043,
--};
-+#define TPM_ALG_ERROR		0x0000
- 
- /*
-  * The locality (0 - 4) for a TPM, as defined in section 3.2 of the
-@@ -482,10 +471,7 @@ struct tpm_bank_info {
- 	u16 crypto_id;
- };
- 
--/*
-- * Maximum number of hashing algorithms a TPM can have.  This is
-- * basically a count of every hash in tpm_algorithms above
-- */
-+/* Number of hash algorithms supported by the TPM PCR bank code. */
- #define TPM_MAX_HASHES		5
- 
- struct tpm_digest {
-diff --git a/security/integrity/ima/ima_crypto.c b/security/integrity/ima/ima_crypto.c
-index 0d72b48249ee..bd8d40a9d711 100644
---- a/security/integrity/ima/ima_crypto.c
-+++ b/security/integrity/ima/ima_crypto.c
-@@ -342,7 +342,7 @@ int ima_calc_field_array_hash(struct ima_field_data *field_data,
- 	if (rc)
- 		return rc;
- 
--	entry->digests[ima_sha1_idx].alg_id = TPM_ALG_SHA1;
-+	entry->digests[ima_sha1_idx].alg_id = TCG_ALG_SHA1;
- 
- 	for (i = 0; i < NR_BANKS(ima_tpm_chip) + ima_extra_slots; i++) {
- 		if (i == ima_sha1_idx)
-@@ -466,7 +466,7 @@ static int ima_calc_boot_aggregate_tfm(char *digest, u16 alg_id,
- 	 * in a typical PCR allocation. Registers 8-9 are only included in
- 	 * non-SHA1 boot_aggregate digests to avoid ambiguity.
- 	 */
--	if (alg_id != TPM_ALG_SHA1) {
-+	if (alg_id != TCG_ALG_SHA1) {
- 		for (i = TPM_PCR8; i < TPM_PCR10; i++) {
- 			ima_pcrread(i, &d);
- 			rc = crypto_shash_update(shash, d.digest,
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 284d9cbf778c..223248daf46d 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -291,7 +291,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 
- 	/* public */
- 	tpm_buf_append_u16(buf, 5 * sizeof(u16) + sizeof(u32) + private->policydigest_len);
--	tpm_buf_append_u16(buf, TPM_ALG_KEYEDHASH);
-+	tpm_buf_append_u16(buf, TCG_ALG_KEYEDHASH);
- 	tpm_buf_append_u16(buf, hash);
- 
- 	/* key properties */
-@@ -305,7 +305,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
- 	tpm_buf_append(buf, private->policydigest, private->policydigest_len);
- 
- 	/* public parameters */
--	tpm_buf_append_u16(buf, TPM_ALG_NULL);
-+	tpm_buf_append_u16(buf, TCG_ALG_NULL);
- 	tpm_buf_append_u16(buf, 0);
- 
- 	/* outside info */
 -- 
 2.47.3
 
