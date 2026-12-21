@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797869092;
-	b=mV9cJv5BSLy3l+O7LcUIgIlXlZxkiamMEQfhfrPD7H8ADRc7o2R/ecCvUTlLzPcg6lrN
-	 4bgzzWg95tjGD8mnwNKP8v59G4vgI/a6JtzSYxVKyB67Rd1Dv9qx0hkX2S08rrchZvVef
-	 ajdDiuBzw4fkBGVcSCYbQBeUkusLA5Kr7tLhVndCB4QYY0477ZsHASfyqvwAoXrS7CgJJ
-	 4s8HrSxwrJzCxwfnig6aDeG33DbAIBr5rzVz+Ix/h6PUCOypQdxscMgyk4gUTgc8Tpdot
-	 Z8I6IdxjVQUFKtFl+IaX+j2z5EZeR8ntEyWwvCEsCzAWbSswTwviqsHxlMzguJJiq2A==
+	t=1797870478;
+	b=VTrVq2Amwwx3VUYJq6/k03vHaWlUtd8KIMBsAT3AfbnuqMVpOM0x6PGm3gdbyRbHuSyp
+	 3DYTwTERONEfL+h0wkn/KHxa905Xfw5u+RxtBjKqnpfLadJSB2P/TSZzRfFYySTBwApwi
+	 4sEe5a6TmCMlbTDE9Q9mYKsqJcvdYvOeIJhtuYNiMiUBmD+kHeA2vKsSF+2YFLmGa4NDe
+	 ClViyl4KJBWoYgH7GIySIO68FqMh3Gpt3nE07bmRPX/GisbVjekwCDz3FDLy2pnid0IHC
+	 W7aBcEq0ijyt92Q3tdGund191onTaxql/jJ0Ybyg+KM9KhWV0aW7rQlP4TRh3Mr/K0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797869092;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=glXrztTKFsneqZUoUE2tUAd22hCTl5/rrTmLfYH0XM8=;
-	b=vKZLljGGSxzi7/3VDiXvdgESIby5T6oLOBoagR8CHvA6NqpuPDBVuLlxbBZvG2/cLXos
-	 k4mIROqKFffe6eImGVpJQykYcYIdCuGavA/mHlAYiuBoj1fyHurMyPm9hk9R+Vm7Nzp4s
-	 QutRqUvj+G9/7dGpjo1jzI9dtTRg7OjbNdRRU5BMZF6rlktkvuq32sCauM+5LRAAgkWdS
-	 nlbvmeslWz/hXwn4KmUQgpFftGaoTuCWzTnT0xgqtoi0DNVdHik93WKHqUXtKoD5Kx3R/
-	 wn8P8+XliJWAJmOnZuFa9sJxRbfNR+LPX6DMq5Ejymp8Sjgt+jQEBV2+CrySRSvyw7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
+	b=eSpTwi8Uk8kxiue4fASrH/I9DAQwFLfqQ6K72T4I7XaEqwTI4dlIBNQU0Ny5vtt3MQ2E
+	 nv1GW390dJufs7tCxLwjwtyxDaMS4oiW4uzV1hlfNIxhTjhIe6MEtCrsOvPrveR/GVr0x
+	 lVsTJkBhYZuNW6gJUatgZpAkOO9h40wOPZ+IwMT4vuz96QYuMWxHahpuEZm+bZuBAoJn8
+	 kY44TjMRJl2xjYq9I1ssBy0ZsrA+FrV6uqn+ClJ/NqIF1syc0LV+IUbTMPUpUdJk/cwf+
+	 IW0HqPWG2MT5ZKeWA8U3oxTVAX9HSxqIFdts9fKeMlOT1x7Cgc7+PgCMbmWL8jx0uZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTXWMWEu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUK4meS;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F235606A31A;
-	Mon, 21 Dec 2026 16:04:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B15606A31A
+	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 16:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B15606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTXWMWEu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 439C11F000D9;
-	Mon, 21 Dec 2026 16:04:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797869092;
-	bh=glXrztTKFsneqZUoUE2tUAd22hCTl5/rrTmLfYH0XM8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WTXWMWEuZrn16d9iyuOTBEgYsSvxbAk9YK8Vk2g/ihH7tBucs4Y4MN+V6yYW6lzmo
-	 u+f42qUezXCrYWrG8Vyd8lI8IkYFTPDzrTPr6O7hLa6+Wz1gzDuOHcvLd5BU26yaqH
-	 YJMBynIQgCGgZGcEtaZn6wZ5yiuPTH9sftEOds8OOJ+q1UjXczDL5aIW899qin2CQ1
-	 AxCnI8laIBu+ygEJoI0tnf2c12BXHXxmr0KAP7YVoaeY2hDCVhIqJkjL2Bzj5crYM2
-	 hD1fK/hMksAhjxLASc2bto+ZWXSmNozb/obKQez4hWYclPARTfjspXH3kei3PY7yIG
-	 p5FFTULq2KkfQ==
-Message-ID: <sashiko-outbox-281913@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] crypto: virtio - Disable the data queue done work
- on freeze
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuho Choi" <oss.patchbox@gmail.com>, Gonglei <arei.gonglei@huawei.com>, "Michael
- S. Tsirkin" <mst@redhat.com>, "Jason Wang" <jasowangio@gmail.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>
-Cc: =?utf-8?b?RXVnZW5pbyBQw6lyZXo=?= <eperezma@redhat.com>, "Xuan Zhuo" <xuanzhuo@linux.alibaba.com>, "David
- S. Miller" <davem@davemloft.net>, wangyangxin <wangyangxin1@huawei.com>, virtualization@lists.linux.dev, linux-crypto@vger.kernel.org
-In-Reply-To: <20261221155142.705582-6-oss.patchbox@gmail.com>
-References: <20261221155142.705582-4-oss.patchbox@gmail.com>
- <20261221155142.705582-6-oss.patchbox@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUK4meS
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94c649bfee7so315727485a.0
+        for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 08:27:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797870477; x=1798475277; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
+        b=IrUK4meSyx7LpyNGvnRxGj3wWIpXVBQXL8TiUuoEqwTNhmc+id8Ho+sVulslBaFl+C
+         5vJ4jPRuRaAMbrMIsAsBklSGdY5QzsM/XNmPBh8b0YhqJoncrehaQZkyLPLw17cRGiUV
+         g9c62Pk9N+GNP4n9uo54HU3yJcMvkEyEPJ7l/BwyWfOesT2NaL++DNIhuztk/xyuWGiR
+         z5QqcoBrQ1kIr7L/YnkF/WlJHt+QWtfwQxPod4i8dLqjZe8bowHbGxknZ02WWskvkKTy
+         UNdQUlx4NQ1wYDaa1Ng54NWd6CmhzLfOvxvzpiHJAJi1itgK2yFfSXmALBq5/bJM/1cu
+         nhcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797870477; x=1798475277;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
+        b=ylkF2nUnwF/sQ9GXk5z1xR/uSGOgJ2X2mJcVHt4jGLB0TUdorzRH5tiXCJuPQeQA2T
+         8MyKiqvujmnZYydphqDO+4pcaSpYZzsP/iYWYyOZ7JSCeC2nCynCLMYdh8Bhumiv7iN3
+         QXUSphYCqUsJVz2euJ1oRwZBfDm2hrMypFPZXKFP8uIiMDKhMSbhhDwc/8lLbmt5paZl
+         5dEN7g53V6gtBtXpc3LtaDFuANCX//H/ys+ROA/KinnfM/aqGwOnLkB4eR/Z8m4wCRmQ
+         eGiIJxeA4w1okQEuL9j8hqQuBIrl0B3p+/5RyjHX9x+UKpzwxA7w2y/sYxepn/xtwWuK
+         gpMA==
+X-Gm-Message-State: AB4q+uH8Juhdvmmw1K06WqpIYQLJTpyfnsz4S2R+6sXea7ikrYm0FU5s
+	XFrXmOwg8Zkwy24v38GPomXxWsV8UOFTNLGH4qQBTL4eAyzzZIUJpUXGxJ0fnQ==
+X-Gm-Gg: AZFdTZdRfmXmFQDadqFQXW9E7tUHSbg08YnT8UNyHJcFHwXfCTX+5WDun6Elcy/IVOh
+	W2vWNMj6QZlu8a0aVa/k7hWk37TumIb8DxyRhdqdLCLXngnaiBQEgLQo1dnC5+p3XQhyf5YRHVK
+	UQUHP8GADdplOBpsh/u3asMlNA9wPm5PUdOp6k12kKNwWXPuUbZrbcIpwsBqtQRahg07Cs1cuH+
+	KRScjHOHzrX0QA6DlOemPsq5CKVu38sTnTwnri7Mpp3TR426H/Jr25U4FLeX3zHaTEnF6h/g600
+	hBtIUzjYyRIzSGJAeYdVVcXNqY4QEB9MeDW+NeUsitSDEnh6jdzLaCp87LwQ+YMkUBsygHlHPTm
+	VfU+AmzRTVi27KRZ/00dZ1liGS5VfTCeo3vXJqAX0bl0yvcDWFdr9zqVGpkomuff5MNyFFDaOis
+	YsYlTw39YCbfCvsLxESRPZ2w6sMQPgx7xmZoq5jeCRdeGoENa05Rpek7ZxV4odGuErLpR4dOnmT
+	0IBE7JFIAHgumqGZaetqUoHx5ABec0wFSxSp/wbYmZxIU+juZFMjelRZTbEKz+F5O15gJ5Xs3CJ
+	L8horT5cH6I6A6r6Bya7379Dk0Cgo8vI0i2yZbYeYNnSgWM4Fb6AyO9Qu4OqtQwtCD/GSVGz3y7
+	S/q1TdkNQYPFcKZtsxGaT3sF8Q5hkqA==
+X-Received: by 2002:a05:620a:2414:10b0:93e:c12c:fbcd with SMTP id af79cd13be357-951ddf8e4e6mr1029275485a.73.1797870477470;
+        Mon, 21 Dec 2026 08:27:57 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm585142385a.19.2026.12.21.08.27.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:27:57 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: octeontx2 - Lock engine group teardown in capability discovery
+Date: Mon, 21 Dec 2026 16:27:51 +0000
+Message-ID: <20261221162753.15321-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221011846.19515-1-gyf161023@gmail.com>
+References: <20261221011846.19515-1-gyf161023@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,84 +100,8 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 16:04:49 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] crypto: virtio: virtcrypto_freeze() disables done_work before
-  engine stop
---
+Please do not apply this patch. I submitted it without sufficient testing.
 
-commit 528cb33c6ae76256df088a49b743fb98742f68d5
-Author: Yuho Choi <oss.patchbox@gmail.com>
-
-crypto: virtio - Disable the data queue done work on freeze
-
-This commit disables each data queue's done_work in virtcrypto_freeze()
-before resetting the virtio device.
-
-> diff --git a/drivers/crypto/virtio/virtio_crypto_core.c b/drivers/crypto/=
-virtio/virtio_crypto_core.c
-> index 65a941eef9569..915b2b44ba559 100644
-> --- a/drivers/crypto/virtio/virtio_crypto_core.c
-> +++ b/drivers/crypto/virtio/virtio_crypto_core.c
-> @@ -520,8 +520,11 @@ static void virtcrypto_config_changed(struct virtio_=
-device *vdev)
->  static int virtcrypto_freeze(struct virtio_device *vdev)
->  {
->  	struct virtio_crypto *vcrypto =3D vdev->priv;
-> +	int i;
-> =20
->  	flush_work(&vcrypto->config_work);
-> +	for (i =3D 0; i < vcrypto->max_data_queues; i++)
-> +		disable_work_sync(&vcrypto->data_vq[i].done_work);
->  	virtio_reset_device(vdev);
->  	virtcrypto_free_unused_reqs(vcrypto);
->  	if (virtcrypto_dev_started(vcrypto))
-
-[Severity: High]
-Can disabling done_work before stopping the crypto engines leave
-engine->kworker alive across virtcrypto_del_vqs() and cause a
-use-after-free on data_vq?
-
-Each data queue's crypto_engine sets retry_support, so submitting a
-request sets engine->busy and only crypto_finalize_request() from
-virtcrypto_done_work() clears it.  Calling disable_work_sync() here
-cancels queued done_work without running it while requests are still in
-flight or newly completed.
-
-CPU0                                CPU1 (engine->kworker)
-virtcrypto_freeze()
-                                    crypto_pump_requests()
-                                      engine->busy =3D true
-                                      virtqueue_add_sgs()
-  disable_work_sync(&done_work)
-  virtio_reset_device()
-  virtcrypto_free_unused_reqs()
-  virtcrypto_dev_stop()
-  virtcrypto_clear_crypto_engines()
-    crypto_engine_stop() -> -EBUSY
-  virtcrypto_del_vqs()
-    kfree(data_vq)
-                                    crypto_pump_requests()
-                                      spin_lock(&data_vq->lock)
-                                        <-- use-after-free
-
-When engine->busy never clears, crypto_engine_stop() stalls for 10 seconds
-per busy queue and returns -EBUSY, so crypto_engine_exit() skips
-kthread_destroy_worker().  virtcrypto_del_vqs() then frees data_vq while
-engine->kworker can still lock data_vq->lock and access data_vq->vq.
-
-While engine->kworker is still running, virtcrypto_free_unused_reqs() also
-detaches buffers from data_vq[i].vq without holding data_vq[i].lock, and
-virtcrypto_clear_request() leaks per-request buffers without finalizing
-the requests.
-
-Unlike virtcrypto_remove(), virtcrypto_freeze() also calls
-virtcrypto_dev_stop() after disable_work_sync().  Stopping the device
-and its crypto engines before disabling done_work and resetting the
-device would avoid tearing down data_vq under a live kworker.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221155142.7055=
-82-4-oss.patchbox@gmail.com?part=3D2
+Sorry for the noise.
