@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874728;
-	b=Pbw7BCjN+lk2HjCc6gJm04XkcH44eQI9VdhQ7NIc/ibuHpDzazJKRRIBBzqE++A+h+EY
-	 IZlbHK+kCxZmqGKbZNj9ZFUJK4MQztppMUVlDpxuwNU2fGv0C4akStoH8NkOj1rZvwHLL
-	 0CZ5j866sIKavn/B/pIxUkwlMAjc17/GcFrElbeYXABz1HSxk9Z3mFje5UqwFuVWQQ/Kn
-	 ttOD/xe/Gv8PgZKccAbhhNVPjooG2UzUBQE6fXZh4P4tYiK/wwtbhZ26ioshYsXFPs3rz
-	 LleCjlC7VS+2LMw4+45lyEevHsRnWgwmENwgzkKaOvQjYD0ZRxB2T4VFfqXUFwfUSrg==
+	t=1797874807;
+	b=xp+PMpP9V2uRUGnDVjXwowrEUFgsPnzi7YDtXYgJ8F4EaYNGT8BJ58u6z5of3cS/wQGx
+	 GBqLrlGXOghzkHhXy529LJ8GsUegvnzNfD/Ntborh09VX1isQ+nenNLVpKLYBANafK38d
+	 ptOhQ45NZ5gc8967maMGr/bR9tDcwjvWhkxzV5AtyQmDkUpRVqBFmca8FIyXO7RMacnff
+	 Gq+9uKefFXxrHUlDrfjfcHEhyJAslN1eS4uc3NY29IItj2CuxPt3h0TbdkL+/X9Mqp+gp
+	 bofBMPWbBegxBoiOTWM3tnnGu+sRg6LKnvrCFzIjOj6ouNv5+nXQyu/gjNQyLGPXMvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1nH9Gp2f7uXTd0PVV+umx4ua8+TBpdbMLl1tPplBhgo=;
-	b=rZR0/vVxgEmO1vbkwlgNgsFYNfaKVhXt3gesY2XRPCowEi8ACPy+1DxrJtKckjEXYR3A
-	 Z7beV/+cTa0+fcWwsOBwoI5bqnYffmgYSLpt/SZIlS+23MiYTIRButjRWlJUl46l8Gz8w
-	 eijFuofES+98eWZYYBh5yhm85lpHPSx/10tJx9gGOVZx5Ccty9UkaXHLz4sewuUdVUl4q
-	 2tjZxcLHOIUehF9fdrnXisfCngC8CWWuztA6jaz7oPvSRz7QTUxZxhDSQu7vxX/GIXehn
-	 isFq38HHAVQeL5tlUe5sZuOZxKtbV0lLjMiyyDofDJ35VXv4Gq+ecQoWq0YDGsn6LJA==
+	bh=blSoU2o8A2dU3C3cfVkdGG/6bcT9oxy1H/UqW0NFJRQ=;
+	b=aZvsoQJ7jB8v9j11hp72dmuE+ns1A2hfmdUixlryeIS/plWJc79jtXSeiQy03qA8r5We
+	 mtpLJWMzBOXLpnFFxeWPe4YNRLHyEdzp0tykjN4Y15mpqjrLV8hRBOXxYD71DpzWZNqXw
+	 H0ku/ULuWyyS4bjDINcrQ6D57B+1ppcOTuhbfM4TjJEtlXg6i3SgcjL3llI17wz+IiI4t
+	 KOvPnJKc446p8FaB2evUhd9dA7VWnuEhn9pN2Yl9QYQcT2KNhKsPpkI3vZd8CF8e2W5Kl
+	 Obdoy3vCC3BheiJ2zvaB/pDrWXEYXcR5vmiFvCdwfyleLgKb1XJmIk/X+AOviaEeS0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+L7KNXC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeReaW1o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E63361416E4;
-	Mon, 21 Dec 2026 17:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4030A60839E5;
+	Mon, 21 Dec 2026 17:40:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f+L7KNXC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EBB1F000E4;
-	Mon, 21 Dec 2026 17:38:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeReaW1o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5F41F000D9;
+	Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874728;
-	bh=1nH9Gp2f7uXTd0PVV+umx4ua8+TBpdbMLl1tPplBhgo=;
+	s=k20260515; t=1797874807;
+	bh=blSoU2o8A2dU3C3cfVkdGG/6bcT9oxy1H/UqW0NFJRQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+L7KNXCZed538cnUc8NKrwGVCGd0qLKDGXF46ztcokuGFYt56UuLHMJb7PuuPvJb
-	 ydcqHRxS33qqUh8Sgb4YYO4xoi9vmS5GSpZANpi2xF4xOWRlgj4VKRvvwEkUl8EcL0
-	 1ONjjB86zGT06qB/D/fpk/0fieID3SA/7OHvjDoPURVZ4dk7E5reMhdXPrczmc+2Ua
-	 dSZcLX8/FI0WbCw7tXOPxrlULxTzlnF6beigTUp9eXriZKLXzREB+RGFYKhYtfe6a2
-	 CnLSAamRvpuZctYI7PMQ7QKm+WQLR4DLn6ZEnksZzTNJsglIAl1Xkh3L6PHr5fJzoS
-	 Agm5ika1FRu8w==
+	b=OeReaW1oxzH/t9mKxFgXqlV+LTE5SfHo3DrIwcepNIxYemQP4/J5nkQRTPK5fdOMo
+	 5ECRHyDuo6KqbzDphIhVjqblgfGmlcf8QzxAUUuNdk6SmYoNMFCn7MKsKNumRCuFu+
+	 q6bPJWrvtfeGacFQBMOj9PahKNceFkdhDurHqfMOiujfd7QyuiaVFgO35e/jcav8Mj
+	 9wD1cBVW15LX3q3CKtCSMI0mbLys78UReazBwS3yaa8cHPBLgD3X2WoMn0fedgCOK9
+	 Jw5+RWwNesJMukLTWujY6etDlLmdix6UtmFfXpAsgrLCPGhGUBs0ulowwRzIMudXDL
+	 t66cC8jgMJ5lw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -47,12 +47,12 @@ Cc: Randy Dunlap <rdunlap@infradead.org>,
 	Tom Lendacky <thomas.lendacky@amd.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	brijesh.singh@amd.com,
-	linux-kernel@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: ccp - Clean up kernel-doc warnings in psp-sev.h
-Date: Mon, 21 Dec 2026 12:02:22 -0500
-Message-ID: <20261221171316.1184659-827-sashal@kernel.org>
+	john.allen@amd.com,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] crypto: ccp - repair all kernel-doc comments
+Date: Mon, 21 Dec 2026 12:03:06 -0500
+Message-ID: <20261221171316.1184659-871-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,61 +73,67 @@ Content-Transfer-Encoding: 8bit
 
 From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 360094ceb2357ed65a9ed7868397ce490fc93ddd ]
+[ Upstream commit 75ed7550da436aeefbe86c1d3e46d9d7e4fcc940 ]
 
-Clean up kernel-doc comments to prevent warnings in both
-<linux/psp-sev.h> and <uapi/linux/psp-sev.h>.
+Eliminate all kernel-doc warnings in <linux/ccp.h>:
+- add Returns: for function return values
+- use the enum keyword when describing an enum in kernel-doc
+- add missing enum value descriptions
+- add or repair missing struct member descriptions
+- use nested struct notation as needed
 
-include/linux/psp-sev.h: (62 lines; edited for brevity)
-Warning: include/linux/psp-sev.h:52 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV platform state
-Warning: include/linux/psp-sev.h:63 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV platform and guest management commands
-Warning: include/linux/psp-sev.h:167 struct member 'reserved' not described in 'sev_data_init'
-Warning: include/linux/psp-sev.h:187 struct member 'reserved' not described in 'sev_data_init_ex'
-Warning: include/linux/psp-sev.h:216 expecting prototype for struct sev_data_cert_import. Prototype was for struct sev_data_pek_cert_import instead
-Warning: include/linux/psp-sev.h:253 struct member 'pdh_cert_address' not described in 'sev_data_pdh_cert_export'
-Warning: include/linux/psp-sev.h:253 struct member 'pdh_cert_len' not described in 'sev_data_pdh_cert_export'
-Warning: include/linux/psp-sev.h:253 struct member 'reserved' not described in 'sev_data_pdh_cert_export'
-Warning: include/linux/psp-sev.h:253 Excess struct member 'pdh_address' description in 'sev_data_pdh_cert_export' (did you mean one of: 'pdh_cert_address', 'cert_chain_address')
-Warning: include/linux/psp-sev.h:253 Excess struct member 'pdh_len' description in 'sev_data_pdh_cert_export' (did you mean one of: 'pdh_cert_len')
-Warning: include/linux/psp-sev.h:446 expecting prototype for struct sev_data_send_update. Prototype was for struct sev_data_send_update_data instead
-Warning: include/linux/psp-sev.h:469 expecting prototype for struct sev_data_send_update. Prototype was for struct sev_data_send_update_vmsa instead
-Warning: include/linux/psp-sev.h:506 struct member 'policy' not described in 'sev_data_receive_start'
-Warning: include/linux/psp-sev.h:799 struct member 'rapl_dis' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:799 struct member 'ciphertext_hiding_en' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:799 struct member 'tio_en' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:799 struct member 'max_snp_asid' not described in 'sev_data_snp_init_ex'
-Warning: include/linux/psp-sev.h:843 missing initial short description on line:
- * struct sev_platform_init_args
-Warning: include/linux/psp-sev.h:893 expecting prototype for struct feature_info. Prototype was for struct snp_feature_info instead
-Warning: include/linux/psp-sev.h:956 missing initial short description on line:
- * struct sev_snp_tcb_version_genoa_milan
-Warning: include/linux/psp-sev.h:973 missing initial short description on line:
- * struct sev_snp_tcb_version_turin
-Warning: include/linux/psp-sev.h:1053 function parameter 'filep' not described in 'sev_issue_cmd_external_user'
-Warning: include/linux/psp-sev.h:1053 function parameter 'id' not described in 'sev_issue_cmd_external_user'
-Warning: include/linux/psp-sev.h:1112 function parameter 'data' not described in 'sev_guest_decommission'
-Warning: include/linux/psp-sev.h:1112 function parameter 'error' not described in 'sev_guest_decommission'
-Warning: include/linux/psp-sev.h:1112 Excess function parameter 'decommission' description in 'sev_guest_decommission'
-Warning: include/linux/psp-sev.h:1112 Excess function parameter 'sev_ret' description in 'sev_guest_decommission'
-
-include/uapi/linux/psp-sev.h:
-Warning: include/uapi/linux/psp-sev.h:18 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV platform commands
-Warning: include/uapi/linux/psp-sev.h:39 This comment starts with '/**', but isn't a kernel-doc comment.
- * SEV Firmware status code
-Warning: include/uapi/linux/psp-sev.h:125 struct member 'api_major' not described in 'sev_user_data_status'
-Warning: include/uapi/linux/psp-sev.h:125 struct member 'api_minor' not described in 'sev_user_data_status'
-Warning: include/uapi/linux/psp-sev.h:125 Excess struct member 'major' description in 'sev_user_data_status' (did you mean one of: 'api_major')
-Warning: include/uapi/linux/psp-sev.h:125 Excess struct member 'minor' description in 'sev_user_data_status' (did you mean one of: 'api_minor')
-Warning: include/uapi/linux/psp-sev.h:153 expecting prototype for struct sev_user_data_cert_import. Prototype was for struct sev_user_data_pek_cert_import instead
-Warning: include/uapi/linux/psp-sev.h:168 struct member 'pdh_cert_address' not described in 'sev_user_data_pdh_cert_export'
-Warning: include/uapi/linux/psp-sev.h:168 struct member 'pdh_cert_len' not described in 'sev_user_data_pdh_cert_export'
-Warning: include/uapi/linux/psp-sev.h:168 Excess struct member 'pdh_address' description in 'sev_user_data_pdh_cert_export' (did you mean one of: 'pdh_cert_address', 'cert_chain_address')
-Warning: include/uapi/linux/psp-sev.h:168 Excess struct member 'pdh_len' description in 'sev_user_data_pdh_cert_export' (did you mean one of: 'pdh_cert_len')
-Warning: include/uapi/linux/psp-sev.h:263 expecting prototype for struct sev_data_snp_vlek_load. Prototype was for struct sev_user_data_snp_vlek_load instead
-Warning: include/uapi/linux/psp-sev.h:273 expecting prototype for struct sev_user_data_snp_vlek_wrapped_vlek_hashstick. Prototype was for struct sev_user_data_snp_wrapped_vlek_hashstick instead
+Warning: include/linux/ccp.h:30 No description found for return value
+ of 'ccp_present'
+Warning: include/linux/ccp.h:42 No description found for return value
+ of 'ccp_version'
+Warning: include/linux/ccp.h:67 No description found for return value
+ of 'ccp_enqueue_cmd'
+Warning: include/linux/ccp.h:97 cannot understand function prototype:
+ 'enum ccp_aes_type'
+Warning: include/linux/ccp.h:114 cannot understand function prototype:
+ 'enum ccp_aes_mode'
+Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GHASH' not
+ described in enum 'ccp_aes_mode'
+Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GCTR' not
+ described in enum 'ccp_aes_mode'
+Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GCM' not
+ described in enum 'ccp_aes_mode'
+Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GMAC' not
+ described in enum 'ccp_aes_mode'
+Warning: include/linux/ccp.h:134 cannot understand function prototype:
+ 'enum ccp_aes_action'
+Warning: include/linux/ccp.h:190 struct member 'authsize' not described
+ in 'ccp_aes_engine'
+Warning: include/linux/ccp.h:190 struct member 'aad_len' not described
+ in 'ccp_aes_engine'
+Warning: include/linux/ccp.h:202 cannot understand function prototype:
+ 'enum ccp_xts_aes_unit_size'
+Warning: include/linux/ccp.h:245 struct member 'type' not described in
+ 'ccp_xts_aes_engine'
+Warning: include/linux/ccp.h:255 cannot understand function prototype:
+ 'enum ccp_sha_type'
+Warning: include/linux/ccp.h:394 cannot understand function prototype:
+ 'enum ccp_passthru_bitwise'
+Warning: include/linux/ccp.h:410 cannot understand function prototype:
+ 'enum ccp_passthru_byteswap'
+Warning: include/linux/ccp.h:472 struct member 'src_dma' not described
+ in 'ccp_passthru_nomap_engine'
+Warning: include/linux/ccp.h:472 struct member 'dst_dma' not described
+ in 'ccp_passthru_nomap_engine'
+Warning: include/linux/ccp.h:472 Excess struct member 'src' description in
+ 'ccp_passthru_nomap_engine' (did you mean one of: 'src_len', 'src_dma')
+Warning: include/linux/ccp.h:472 Excess struct member 'dst' description in
+ 'ccp_passthru_nomap_engine' (did you mean one of: 'dst_dma')
+Warning: include/linux/ccp.h:489 cannot understand function prototype:
+ 'enum ccp_ecc_function'
+Warning: include/linux/ccp.h:587 struct member 'u' not described in
+ 'ccp_ecc_engine'
+Warning: include/linux/ccp.h:587 Excess struct member 'mm' description in
+ 'ccp_ecc_engine' (did you mean one of: 'u.mm')
+Warning: include/linux/ccp.h:587 Excess struct member 'pm' description in
+ 'ccp_ecc_engine' (did you mean one of: 'u.pm')
+Warning: include/linux/ccp.h:602 cannot understand function prototype:
+ 'enum ccp_engine'
 
 Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
 Acked-by: Tom Lendacky <thomas.lendacky@amd.com>
@@ -137,683 +143,523 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting `360094ceb235` to the checked-out **Linux
-v7.3.6** tree. Both headers match the upstream patch’s starting files
-byte for byte. On this checkout, the patch takes strict kernel-doc
-validation from **108 warning emissions to zero** for the internal
-header and **21 to zero** for the UAPI header. Both checks change from
-exit status 3 to 0. The generated documentation also gains descriptions
-that readers were missing.
+**Backport the documentation fix to the checked-out Linux v7.3.6 tree,
+with one wording correction.** The patch applies cleanly and takes the
+local strict kernel-doc check from 35 warning emissions and exit status
+3 to zero warnings and exit status 0. Change the proposed `@authsize`
+description to `length in bytes of the GCM authentication tag`. The
+driver uses that value to copy and verify the tag, and the corrected
+wording also passed the strict check. [GCM request
+setup](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-crypto-aes-
+galois.c:120) · [Tag handling](/home/sasha/linux-
+cve/drivers/crypto/ccp/ccp-ops.c:881)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 1.1 Subject | Subsystem `crypto: ccp`. Action “Clean up.” The stated
-intent is to eliminate kernel-doc warnings in the two AMD SEV headers. |
+| 1.1 Subject | `crypto: ccp`, verb `repair`. Commit `75ed7550da43`
+repairs kernel-doc comments in the AMD Cryptographic Coprocessor header.
+|
 | 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
 `Acked-by: Tom Lendacky <thomas.lendacky@amd.com>` · `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. These are the complete
-upstream trailers. |
-| 1.3 Body | The author provides parser diagnostics for malformed
-comment openings, incorrect structure and member names, missing
-descriptions, and parameter annotations that disagree with declarations.
-The message identifies neither an affected release nor a kernel
-compilation or runtime failure. |
-| 1.4 Hidden fix | There is a concrete documentation defect behind
-“clean up.” For example, the local parser renders `filep`, `id`, and
-`data` as *undescribed* for `sev_issue_cmd_external_user()`. The patch
-restores all three descriptions. |
+Herbert Xu <herbert@gondor.apana.org.au>`. These are the complete commit
+trailers. |
+| 1.3 Body | The author lists 26 warnings covering return sections,
+unrecognized enum headings, undocumented values and fields, obsolete
+field names, and incorrect ECC union paths. The reported symptom is
+documentation extraction failure or warnings. The message identifies no
+affected release, runtime failure, or separate bug report. |
+| 1.4 Hidden fix | The documentation defect is explicit. Comparing the
+header text outside comments found identical C declarations and
+definitions. |
 
 ### Phase 2 — Diff
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 2.1 Inventory | `include/linux/psp-sev.h` changes by +60/−26 and
-`include/uapi/linux/psp-sev.h` by +13/−13. All 73 additions and 39
-deletions are comment lines. Five function documentation blocks change.
+| 2.1 Inventory | One file, `include/linux/ccp.h`, with 38 insertions
+and 20 deletions. No function body changes. |
+| 2.2 Before and after | **First supplied hunk:** marks the return
+sections for `ccp_present`, `ccp_version`, and `ccp_enqueue_cmd`. It
+identifies the AES, XTS, and SHA enums by type, corrects the duplicated
+AES action heading, documents four GCM-related modes and two SHA
+variants, describes AES `authsize` and `aad_len` and XTS `type`, and
+marks internal enum sentinels private. **Second hunk:** fixes the
+passthrough and ECC enum headings, marks passthrough sentinels private,
+and replaces `src` and `dst` with the actual `src_dma` and `dst_dma`
+field names. **Third hunk:** documents `u`, `u.mm`, and `u.pm`, fixes
+the engine enum heading and its XTS and 3DES identifiers, and marks its
+sentinel private. |
+| 2.3 Mechanism | Kernel-doc uses headings and member paths to associate
+prose with declarations. The old text names fields that do not exist and
+leaves real fields undescribed. The patch repairs those associations. |
+| 2.4 Quality | The parser accepts the entire patched header. One new
+description is inaccurate: `authsize` is the GCM authentication-tag
+length. The driver accepts lengths including 4, 8, and 12 bytes and uses
+the selected length when comparing tags. [Size
+validation](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-ops.c:673) ·
+[Tag comparison](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-ops.c:896)
 |
-| 2.2 Before and after | In the internal header, two enum introductions
-become ordinary comments. The init, certificate, launch, migration,
-debug, and attestation blocks gain missing field descriptions or
-corrected names. The SNP blocks document initialization controls, fix
-the feature-info type and `edx` markup, and add short structure
-descriptions. Five function blocks acquire parameter names and syntax
-matching their prototypes. In the UAPI header, two enum introductions
-become ordinary comments, status and certificate fields gain their
-declared names, and two VLEK structure headings are corrected. |
-| 2.3 Mechanism | Kernel-doc associates descriptions with declarations
-by name and markup. For example, the UAPI comment used `@major` and
-`@minor` for fields declared as `api_major` and `api_minor`. The
-generated member list omitted both before the patch and included both
-afterward. |
-| 2.4 Quality and risk | The preprocessed declarations and directives
-compare identically in both headers. One wording issue remains worth
-noting. The new `tio_en` description uses past tense, although the
-driver sets that field before issuing `SNP_INIT_EX`. This limits the
-precision of that description. [Driver assignment](/home/sasha/linux-
-cve/drivers/crypto/ccp/sev-dev.c:1587) |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 3.1 Blame | Many internal-header mismatches trace to `592d5e74ddb2`,
-the original UAPI mismatches to `1d57b17c60ff`, and the function
-annotations to `200664d5237f`. All three first appeared in v4.16 and are
-ancestors of this checkout. Later additions accumulated further
-omissions, including the SNP fields from `c9760b0fca6b` and
-`4be423572da1`. |
-| 3.2 `Fixes:` target | The commit has no `Fixes:` trailer. Blame
-identifies multiple origins. |
-| 3.3 Related history | `3ac949881396` previously corrected `@opaque` to
-`@data` in the UAPI `sev_issue_cmd` comment. That is a different
-annotation. `4b28f0846ef6` introduced the two TCB structures whose
-summaries this candidate supplies. |
-| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
-reviewer and Tom Lendacky as an AMD CCP SEV maintainer. The local author
-search found earlier Dunlap fixes in other crypto drivers and no earlier
-commit by him on the searched CCP driver and header paths.
-[Documentation maintainers](/home/sasha/linux-cve/MAINTAINERS:7793) ·
-[CCP SEV maintainers](/home/sasha/linux-cve/MAINTAINERS:1086) |
-| 3.5 Dependencies | The candidate names no prerequisite. The checkout
-contains every declaration it documents, and the patch applied and
-passed the targeted tests on its own. |
+| 3.1 Blame | The original enum headings, enqueue prose, and ECC labels
+trace to `63b945091a07`, first present in v3.14. Later omissions
+accumulated with CCP versioning, DMA support, GCM, SHA-384/512, 3DES,
+and XTS. `9f00baf74e4b` introduced `authsize` in v5.3. These are
+historical introduction points. The backport target is v7.3.6. |
+| 3.2 Fixes target | No `Fixes:` trailer. Blame independently identified
+the relevant introducing commits and ancestry checks confirmed their
+presence in local `HEAD`. |
+| 3.3 Related history | The latest local header change was
+`a24d22b225ce`, the 2020 SHA header split. Earlier changes explain the
+stale comments, including `58ea8abf4904` for DMA and `36cf515b9bbe` for
+GCM. The candidate needs neither a preparatory refactor nor another
+patch in a series. |
+| 3.4 Author | Randy Dunlap authored this patch and a separate CCP
+documentation cleanup, `360094ceb235`, for `psp-sev.h`. Local
+`MAINTAINERS` lists Tom Lendacky and John Allen for CCP, and Herbert Xu
+for the Crypto API. Lendacky supplied the acknowledgment. [CCP
+maintainers](/home/sasha/linux-cve/MAINTAINERS:1078) · [Crypto API
+maintainers](/home/sasha/linux-cve/MAINTAINERS:6961) |
+| 3.5 Prerequisites | The candidate’s parent header and the local header
+have the same Git blob ID. The local parser understands the added
+syntax. No prerequisite or conflict resolution is needed. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 4.1 Discussion and revisions | The archive contains v1 and v2. On v1,
-Lendacky suggested documenting reserved fields directly instead of
-surrounding them with `private` and `public` markers. Dunlap made that
-change in v2. All 112 added and removed lines in v2 match the commit in
-order. The located replies contain no NAK or stable nomination. [v1 revi
-ew](https://lore.kernel.org/all/108bb0a4-d6a0-4a6a-8fae-
-33d3d9484b57@amd.com/) · [v2 submission](https://lore.kernel.org/all/202
-60918232736.3095763-1-rdunlap@infradead.org/) |
-| 4.2 Recipients and review | The submission went to `linux-kernel` and
-copied `linux-crypto`, Ashish Kalra, Tom Lendacky, Herbert Xu, and David
-S. Miller. Lendacky explicitly acknowledged v2, and Xu confirmed
-upstream application.
-[Acknowledgment](https://lore.kernel.org/all/f7c1c234-bdc3-4db4-8bde-
-dc823d18b6e6@amd.com/) · [Maintainer reply](https://lore.kernel.org/all/
-arOTX7cLai_Y_MUl@gondor.apana.org.au/) |
-| 4.3 Bug report | The original submission supplies the author’s warning
-output. There is no linked separate bug report or verified count of
-affected users. [Original submission](https://lore.kernel.org/all/202609
-01001438.3917854-1-rdunlap@infradead.org/) |
-| 4.4 Series | Both postings are single patches. The archive search
-found v2 as the latest revision. |
-| 4.5 Stable discussion | Targeted stable-list searches returned no
-matching discussion. That result does not establish whether anyone
-discussed the change elsewhere. |
+| 4.1 Submission and review | `b4 dig` received server errors from lore.
+The archive mirror yielded Dunlap’s September 1 submission, Lendacky’s
+September 9 acknowledgment, and Xu’s September 16 acceptance. All 58
+added and removed lines in the mailed diff match the commit. The subject
+search found those three messages and no later revision, objection, or
+stable nomination. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/09/01/2915) ·
+[Review thread](https://lore-kernel.gnuweeb.org/linux-
+crypto/20260901185438.31038-1-rdunlap@infradead.org/T/) |
+| 4.2 Recipients | The original went to LKML and copied `linux-crypto`,
+Lendacky, Allen, Xu, David S. Miller, and Dunlap. The acknowledgment
+came from a listed CCP maintainer. [Original mail
+headers](https://lists.openwall.net/linux-kernel/2026/09/01/2915) |
+| 4.3 Bug report | The submission itself contains the diagnostic report.
+It identifies no separate reporter, affected-user count, or runtime
+incident. [Author’s report](https://lkml.iu.edu/2609.0/02438.html) |
+| 4.4 Series | The submission is a standalone `[PATCH]`. The separate
+`psp-sev.h` cleanup touches a different header and is unnecessary for
+this fix. [Original submission](https://lists.openwall.net/linux-
+kernel/2026/09/01/2915) |
+| 4.5 Stable discussion | The stable archive mirror returned no results
+for the subject. A broader diagnostic-text search timed out and its
+retry reached an anti-bot page. Stable discussion under a different
+subject remains unverified and carries no weight in the verdict. [Stable
+subject search](https://lore-
+kernel.gnuweeb.org/stable/?q=s%3A%22repair+all+kernel-
+doc+comments%22+AND+s%3Accp) |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 5.1 Functions | The five documented declarations are
-`sev_issue_cmd_external_user()`, `sev_guest_deactivate()`,
-`sev_guest_activate()`, `sev_guest_df_flush()`, and
-`sev_guest_decommission()`. No function body changes. |
-| 5.2 Callers | The corresponding x86 KVM callers are
-`__sev_issue_cmd()`, `sev_unbind_asid()`, `sev_bind_asid()`,
-`sev_flush_asids()`, and `sev_decommission()`, respectively. [KVM SEV
-implementation](/home/sasha/linux-cve/arch/x86/kvm/svm/sev.c:649) |
-| 5.3 Callees | The four guest helpers forward their respective commands
-to `sev_do_cmd()`. The external-user helper checks the file and then
-calls `sev_do_cmd()`. The corrected `@id` matches its header prototype.
-[Guest helpers](/home/sasha/linux-cve/drivers/crypto/ccp/sev-dev.c:2773)
-· [External-user helper](/home/sasha/linux-cve/drivers/crypto/ccp/sev-
-dev.c:3046) |
-| 5.4 Reachability | The affected path is directly reachable by running
-`scripts/kernel-doc` on the headers. I reproduced it as an unprivileged
-user, without a guest, firmware command, or SEV device operation. |
-| 5.5 Similar patterns | The nearby `sev_do_cmd()` comment already uses
-recognized `@name:` annotations. The earlier `3ac949881396` correction
-independently illustrates the same member-name issue. [Adjacent
-declaration](/home/sasha/linux-cve/include/linux/psp-sev.h:1116) |
+| 5.1 Functions | Zero functions modified or added. Three existing
+function declarations receive revised documentation. |
+| 5.2 Callers | Within the driver, `ccp_present()` serves crypto
+initialization and v5 debugfs teardown. `ccp_version()` serves algorithm
+registration and XTS operations. `ccp_enqueue_cmd()` serves crypto
+request submission, completion processing, and DMA command issue. |
+| 5.3 Callees and behavior | The presence and version implementations
+inspect the device list under its read lock. The enqueue implementation
+returns `-EINPROGRESS` for ordinary queueing and `-EBUSY` when it
+accepts a backlogged command. The revised return prose agrees with these
+paths. [Implementations](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-
+dev.c:232) |
+| 5.4 Reachability | A GCM request reaches `ccp_aes_gcm_crypt()`, then
+`ccp_crypto_enqueue_request()`, `ccp_crypto_enqueue_cmd()`, and
+`ccp_enqueue_cmd()`. The changed comments enter a separate, directly
+tested path when kernel-doc reads the header. Reproducing the warnings
+requires neither hardware nor a crypto request. [GCM
+submission](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-crypto-aes-
+galois.c:135) · [Queue submission](/home/sasha/linux-
+cve/drivers/crypto/ccp/ccp-crypto-main.c:237) |
+| 5.5 Similar patterns | `ccp-dev.c` also has free-form return prose for
+these functions. The candidate is scoped to the header. The `/* private:
+*/` convention also appears in local kernel headers. [CCP source
+comments](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-dev.c:227) ·
+[Private-member example](/home/sasha/linux-
+cve/include/linux/skbuff.h:953) |
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both working headers equal `HEAD` and match the
-candidate’s parent blobs, `03a79786df1d7` and `52dae70b058b6`. The
-warnings reproduce on those files. |
-| 6.2 Backport difficulty | Clean apply. `git apply --check` succeeded
-against the checkout. Applying the diff to temporary copies produced
-both upstream result blobs exactly. |
-| 6.3 Equivalent fix | The earlier `sev_issue_cmd` comment correction is
-present. The exact preimage match and reproduced warnings establish that
-this tree still needs the candidate’s corrections. |
+| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
+out header and `HEAD:include/linux/ccp.h` both match the candidate
+preimage `868924dec5a17`. [Local version](/home/sasha/linux-
+cve/Makefile:2) · [Local header](/home/sasha/linux-
+cve/include/linux/ccp.h:26) |
+| 6.2 Application | `git apply --check --verbose` passed against the
+checkout. The proposed one-line wording adjustment is for documentation
+accuracy. It is unnecessary for mechanical application. |
+| 6.3 Equivalent fix | The exact preimage match, path-limited history
+search, and reproduced diagnostics establish that the documentation
+defect is present locally. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It affects
-documentation of the AMD Secure Processor’s SEV interface, including its
-userspace header. |
-| 7.2 Activity | The latest 20 CCP driver commits in the checkout
-include SEV initialization fixes, new firmware command support, and
-teardown fixes. The two headers have no intervening change between v7.3
-and this checkout. |
+| 7.1 Criticality | **Peripheral, driver-specific.** The affected
+interface belongs to the AMD CCP driver. The observed defect affects
+readers and checkers of its documentation. |
+| 7.2 Activity | The driver is active. Its recent local history includes
+IRQ teardown and ioctl fixes in November 2026. The public CCP header has
+had little churn, with its latest local change in 2020. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: findings |
 |---|---|
-| 8.1 Population | The demonstrated beneficiaries are developers
-validating these headers and readers of the generated SEV interface
-documentation. |
-| 8.2 Trigger | Parsing either header reproduces the warnings. With
-`-Wall -Werror`, each invocation fails before the patch and succeeds
-afterward. |
-| 8.3 Severity | **LOW.** There is a reproducible documentation-check
-failure and missing generated content. A normal kernel build failure or
-runtime fault was not demonstrated. |
-| 8.4 Trade-off | The benefit is specific and measured. Runtime
-regression risk is negligible given the comment-only diff and identical
-preprocessed headers. The main drawback is the patch’s size under the
-checkout’s written stable rules. |
+| 8.1 Population | Developers and builders who check this header, and
+readers of its extracted API documentation. |
+| 8.2 Trigger | Running the local checker directly on the header
+reproduces the issue without elevated privileges or CCP hardware. With
+`-none -Wall -Werror`, it emitted 35 warnings, including repeated
+diagnostics, and exited 3. |
+| 8.3 Severity | **Low.** The strict documentation check fails and the
+extracted interface descriptions are incomplete. A full kernel or Sphinx
+build failure was not established. |
+| 8.4 Trade-off | The benefit is a reproducibly clean check and accurate
+names for existing fields and enum values. Runtime regression risk is
+negligible because the C text outside comments is identical. The
+verified documentation risk is the new `authsize` wording, which the
+one-line adjustment resolves. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable rules
 
-**9.1 Record:** The case for backporting rests on the failed strict
-check, missing rendered descriptions, exact local applicability, and
-subsystem maintainer acknowledgment. The factors against are low
-operational severity, one imprecise field description, and the formal
-size limit. The number of downstream users affected and the effect on a
-full documentation build remain unverified.
+**9.1 Record:** The exact preimage match, clean application, reproduced
+warnings, successful post-patch check, and maintainer acknowledgment
+favor the backport. Its limited audience, inaccurate `authsize` wording,
+and size with context weigh against taking it verbatim. Full-build
+impact and stable discussion under other subjects remain unverified.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Before-and-after parser and
-rendering tests verify the intended corrections. |
-| Fixes a real user-facing defect | PASS | Generated output omitted UAPI
-field descriptions and marked three function parameters *undescribed*. |
-| Fixes an important operational issue | FAIL | The demonstrated
-severity is low and confined to documentation. |
-| Small and contained | FAIL on size | Scope is confined to two headers,
-but +73/−39 exceeds the checkout’s 100-line limit even before context.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:10) |
-| Introduces no feature or API | PASS | Preprocessed declarations and
-directives are identical. |
-| Applies to this tree | PASS | Clean application produced the exact
-upstream postimages and cleared the warnings. |
+| 1. Obviously correct and tested | **FAIL as written** | Both parser
+tests pass after the patch, but the new `authsize` description conflicts
+with the implementation. The corrected wording also passed. |
+| 2. Fixes a real bug affecting users | **PASS** | The checked-out
+documentation checker fails in strict mode, and the old comments
+identify nonexistent members. |
+| 3. Fixes an important operational issue | **FAIL** | The demonstrated
+failure is confined to documentation checking. Severity is low. |
+| 4. Small and contained | **FAIL on the literal size limit** | The
+change is confined to one header and 58 edited lines. Its standard
+three-line-context diff also contains 155 context lines, exceeding the
+local rule’s 100 lines with context. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 5. Introduces no feature or API | **PASS** | The non-comment C text is
+identical. |
+| 6. Applies to the local tree | **PASS** | Exact preimage and
+successful `git apply --check`. |
 
-**9.3 Record:** This qualifies for the documentation-fix exception
-specified in the request. It repairs generated reference material as
-well as diagnostics.
+**9.3 Record:** The documentation-fix exception specified in the review
+criteria applies. The verified failure is in a strict header
+documentation check.
 
-**9.4 Record:** For v7.3.6, the verified documentation benefit and
-clean, comment-only application justify backporting under that
-exception.
+**9.4 Record:** Backport the repair to v7.3.6 with the corrected tag-
+length description. That preserves the demonstrated benefit and
+addresses the substantive accuracy issue found in review.
 
 ### Verification
 
-- **Phase 1.** Matched the subject in path-limited upstream history
-  after the local `master` search returned no match. Read the full
-  upstream message and extracted its trailers.
-- **Phase 2.** Inspected the zero-context diff and `--numstat`, counted
-  the changed lines, and compared GCC-preprocessed headers. Checked the
-  new `tio_en` wording against the driver’s assignment and firmware
-  submission.
-- **Phase 3.** Blamed both headers, examined the originating and related
-  commits, tested ancestry against v4.15, v4.16, and `HEAD`, and
-  searched path-limited file, function, and author histories. Checked
-  maintainer roles against the local `MAINTAINERS`.
-- **Phase 4.** `b4 dig -c`, `-a`, and `-w` failed with archive server
-  errors, including a retry of the basic lookup. Direct web opens also
-  failed. Archive searches and `lei` recovered both submissions and all
-  four replies. I checked recipients, review text, the v2 diff, and the
-  stable-list search results.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection identified the KVM callers, CCP callees, neighboring
-  annotations, and kernel-doc parsing path. Inspected the generated
-  reStructuredText before and after.
-- **Phase 6.** Verified the release from Git and the Makefile, compared
-  both local files with `HEAD` and the candidate parent, ran `git apply
-  --check`, and compared the patched temporary files with the candidate
-  result. Both working headers remained byte-identical to `HEAD`.
-- **Phase 7.** Inspected the latest 20 path-limited CCP commits and the
-  v7.3-to-`HEAD` header history. Two auxiliary Makefile search paths did
-  not exist. The relevant Kbuild rule was located in
-  [scripts/Makefile.build](/home/sasha/linux-
-  cve/scripts/Makefile.build:170).
-- **Phase 8.** Ran kernel-doc on each header with default warnings,
-  `-Werror`, `-Wshort-desc -Werror`, and `-Wall -Werror`. The strict
-  counts of 108 and 21 include repeated diagnostics, representing 57 and
-  13 distinct warning lines respectively. Every tested mode produced
-  zero warnings after application.
-- **Phase 9.** Compared the measured scope and impact against the
-  checked-out stable rules and the requested documentation exception.
-  Full kernel and Sphinx builds were not run. The verdict relies on the
-  targeted checks.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate by subject in path-limited Git history. Read
+its full message, counted 26 `Warning:` entries, and recorded all three
+trailers. |
+| 2 | Inspected `git show --numstat` and the zero-context and standard-
+context diffs. Counted 38 additions, 20 removals, 22 standard-context
+hunks, and 155 context lines. `git diff --check` passed. Compared both
+headers after stripping C comments and normalizing whitespace. They
+matched. |
+| 3 | Ran line-range blame, path-limited header and author logs, and
+`git merge-base --is-ancestor` against local `HEAD` and release tags.
+Checked author and reviewer roles in `MAINTAINERS`. |
+| 4 | Tried `b4 dig -c`, `-a`, and `-w`. Direct lore access failed.
+Retrieved the original mail and replies from mirrors, compared the
+posted edits with Git, and searched the crypto and stable archives. The
+broader stable diagnostic search remained unverified. |
+| 5 | Used `git grep` and source inspection for callers, queue return
+paths, GCM field assignment, tag comparison, and sibling comment
+conventions. Semcode was unavailable. |
+| 6 | Verified `HEAD`, the Makefile version, both local header blob IDs,
+and the candidate’s parent blob. Ran the clean-application check and
+searched local history for an equivalent repair. |
+| 7 | Inspected the latest 20 CCP-driver changes, the header history,
+and subsystem ownership. |
+| 8 | Ran local `scripts/kernel-doc -none -Werror` before and after:
+**29 warning emissions to 0**. Repeated with `-Wall`: **35 to 0**. Both
+baseline runs exited 3 and both candidate runs exited 0. Repeated the
+strict check on a temporary copy with corrected `authsize` wording: **0
+warnings, exit 0**. |
+| 9 | Compared the evidence with the checkout’s stable rules and the
+requested documentation exception. Verified the tracked header was
+untouched. The initial sandbox startup failed from exhausted temporary
+inodes. The local checks completed outside it, and all commands finished
+before the verdict. |
 
 **YES**
 
- include/linux/psp-sev.h      | 86 +++++++++++++++++++++++++-----------
- include/uapi/linux/psp-sev.h | 26 +++++------
- 2 files changed, 73 insertions(+), 39 deletions(-)
+ include/linux/ccp.h | 58 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 38 insertions(+), 20 deletions(-)
 
-diff --git a/include/linux/psp-sev.h b/include/linux/psp-sev.h
-index 03a79786df1d7..fab62228f9817 100644
---- a/include/linux/psp-sev.h
-+++ b/include/linux/psp-sev.h
-@@ -49,7 +49,7 @@
- 
- #define SEV_FW_BLOB_MAX_SIZE	0x4000	/* 16KB */
- 
--/**
-+/*
-  * SEV platform state
-  */
- enum sev_state {
-@@ -60,7 +60,7 @@ enum sev_state {
- 	SEV_STATE_MAX
- };
- 
--/**
-+/*
-  * SEV platform and guest management commands
-  */
- enum sev_cmd {
-@@ -157,6 +157,7 @@ enum sev_cmd {
-  * struct sev_data_init - INIT command parameters
-  *
-  * @flags: processing flags
-+ * @reserved: reserved
-  * @tmr_address: system physical address used for SEV-ES
-  * @tmr_len: len of tmr_address
-  */
-@@ -174,6 +175,7 @@ struct sev_data_init {
-  * @flags: processing flags
-  * @tmr_address: system physical address used for SEV-ES
-  * @tmr_len: len of tmr_address
-+ * @reserved: reserved
-  * @nv_address: system physical address used for PSP NV storage
-  * @nv_len: len of nv_address
-  */
-@@ -201,12 +203,13 @@ struct sev_data_pek_csr {
- } __packed;
- 
+diff --git a/include/linux/ccp.h b/include/linux/ccp.h
+index 868924dec5a17..e6c599243f116 100644
+--- a/include/linux/ccp.h
++++ b/include/linux/ccp.h
+@@ -26,7 +26,7 @@ struct ccp_cmd;
  /**
-- * struct sev_data_cert_import - PEK_CERT_IMPORT command parameters
-+ * struct sev_data_pek_cert_import - PEK_CERT_IMPORT command parameters
+  * ccp_present - check if a CCP device is present
   *
-- * @pek_address: PEK certificate chain
-- * @pek_len: len of PEK certificate
-- * @oca_address: OCA certificate chain
-- * @oca_len: len of OCA certificate
-+ * @pek_cert_address: PEK certificate chain
-+ * @pek_cert_len: len of PEK certificate
-+ * @reserved: reserved
-+ * @oca_cert_address: OCA certificate chain
-+ * @oca_cert_len: len of OCA certificate
+- * Returns zero if a CCP device is present, -ENODEV otherwise.
++ * Returns: zero if a CCP device is present, -ENODEV otherwise.
   */
- struct sev_data_pek_cert_import {
- 	u64 pek_cert_address;			/* In */
-@@ -240,8 +243,9 @@ struct sev_data_get_id {
- /**
-  * struct sev_data_pdh_cert_export - PDH_CERT_EXPORT command parameters
-  *
-- * @pdh_address: PDH certificate address
-- * @pdh_len: len of PDH certificate
-+ * @pdh_cert_address: PDH certificate address
-+ * @pdh_cert_len: len of PDH certificate
-+ * @reserved: reserved
-  * @cert_chain_address: PDH certificate chain
-  * @cert_chain_len: len of PDH certificate chain
-  */
-@@ -304,6 +308,7 @@ struct sev_data_guest_status {
-  * @policy: guest launch policy
-  * @dh_cert_address: physical address of DH certificate blob
-  * @dh_cert_len: len of DH certificate blob
-+ * @reserved: reserved
-  * @session_address: physical address of session parameters
-  * @session_len: len of session parameters
-  */
-@@ -321,6 +326,7 @@ struct sev_data_launch_start {
-  * struct sev_data_launch_update_data - LAUNCH_UPDATE_DATA command parameter
-  *
-  * @handle: handle of the VM to update
-+ * @reserved: reserved
-  * @len: len of memory to be encrypted
-  * @address: physical address of memory region to encrypt
-  */
-@@ -335,6 +341,7 @@ struct sev_data_launch_update_data {
-  * struct sev_data_launch_update_vmsa - LAUNCH_UPDATE_VMSA command
-  *
-  * @handle: handle of the VM
-+ * @reserved: reserved
-  * @address: physical address of memory region to encrypt
-  * @len: len of memory region to encrypt
-  */
-@@ -349,6 +356,7 @@ struct sev_data_launch_update_vmsa {
-  * struct sev_data_launch_measure - LAUNCH_MEASURE command parameters
-  *
-  * @handle: handle of the VM to process
-+ * @reserved: reserved
-  * @address: physical address containing the measurement blob
-  * @len: len of measurement blob
-  */
-@@ -363,10 +371,13 @@ struct sev_data_launch_measure {
-  * struct sev_data_launch_secret - LAUNCH_SECRET command parameters
-  *
-  * @handle: handle of the VM to process
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing the packet header
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: system physical address of guest memory region
-  * @guest_len: len of guest_paddr
-+ * @reserved3: reserved
-  * @trans_address: physical address of transport memory buffer
-  * @trans_len: len of transport memory buffer
-  */
-@@ -399,10 +410,13 @@ struct sev_data_launch_finish {
-  * @policy: policy information for the VM
-  * @pdh_cert_address: physical address containing PDH certificate
-  * @pdh_cert_len: len of PDH certificate
-+ * @reserved1: reserved
-  * @plat_certs_address: physical address containing platform certificate
-  * @plat_certs_len: len of platform certificate
-+ * @reserved2: reserved
-  * @amd_certs_address: physical address containing AMD certificate
-  * @amd_certs_len: len of AMD certificate
-+ * @reserved3: reserved
-  * @session_address: physical address containing Session data
-  * @session_len: len of session data
-  */
-@@ -423,13 +437,16 @@ struct sev_data_send_start {
- } __packed;
+ int ccp_present(void);
  
+@@ -38,7 +38,7 @@ int ccp_present(void);
  /**
-- * struct sev_data_send_update - SEND_UPDATE_DATA command
-+ * struct sev_data_send_update_data - SEND_UPDATE_DATA command
+  * ccp_version - get the version of the CCP
   *
-  * @handle: handle of the VM to process
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing packet header
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: physical address of guest memory region to send
-  * @guest_len: len of guest memory region to send
-+ * @reserved3: reserved
-  * @trans_address: physical address of host memory region
-  * @trans_len: len of host memory region
+- * Returns a positive version number, or zero if no CCP
++ * Returns: a positive version number, or zero if no CCP
   */
-@@ -447,13 +464,15 @@ struct sev_data_send_update_data {
- } __packed;
+ unsigned int ccp_version(void);
  
- /**
-- * struct sev_data_send_update - SEND_UPDATE_VMSA command
-+ * struct sev_data_send_update_vmsa - SEND_UPDATE_VMSA command
+@@ -61,9 +61,9 @@ unsigned int ccp_version(void);
+  * will be -EINPROGRESS. Any other "err" value during callback is
+  * the result of the operation.
   *
-  * @handle: handle of the VM to process
-  * @hdr_address: physical address containing packet header
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: physical address of guest memory region to send
-  * @guest_len: len of guest memory region to send
-+ * @reserved3: reserved
-  * @trans_address: physical address of host memory region
-  * @trans_len: len of host memory region
+- * The cmd has been successfully queued if:
+- *   the return code is -EINPROGRESS or
+- *   the return code is -EBUSY and CCP_CMD_MAY_BACKLOG flag is set
++ * Returns: The cmd has been successfully queued if:
++ * * the return code is -EINPROGRESS or
++ * * the return code is -EBUSY and CCP_CMD_MAY_BACKLOG flag is set
   */
-@@ -491,8 +510,10 @@ struct sev_data_send_cancel {
-  * struct sev_data_receive_start - RECEIVE_START command parameters
-  *
-  * @handle: handle of the VM to perform receive operation
-+ * @policy: policy information for the VM
-  * @pdh_cert_address: system physical address containing PDH certificate blob
-  * @pdh_cert_len: len of PDH certificate blob
-+ * @reserved1: reserved
-  * @session_address: system physical address containing session blob
-  * @session_len: len of session blob
-  */
-@@ -510,10 +531,13 @@ struct sev_data_receive_start {
-  * struct sev_data_receive_update_data - RECEIVE_UPDATE_DATA command parameters
-  *
-  * @handle: handle of the VM to update
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing packet header blob
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: system physical address of guest memory region
-  * @guest_len: len of guest memory region
-+ * @reserved3: reserved
-  * @trans_address: system physical address of transport buffer
-  * @trans_len: len of transport buffer
-  */
-@@ -534,10 +558,13 @@ struct sev_data_receive_update_data {
-  * struct sev_data_receive_update_vmsa - RECEIVE_UPDATE_VMSA command parameters
-  *
-  * @handle: handle of the VM to update
-+ * @reserved1: reserved
-  * @hdr_address: physical address containing packet header blob
-  * @hdr_len: len of packet header
-+ * @reserved2: reserved
-  * @guest_address: system physical address of guest memory region
-  * @guest_len: len of guest memory region
-+ * @reserved3: reserved
-  * @trans_address: system physical address of transport buffer
-  * @trans_len: len of transport buffer
-  */
-@@ -567,6 +594,7 @@ struct sev_data_receive_finish {
-  * struct sev_data_dbg - DBG_ENCRYPT/DBG_DECRYPT command parameters
-  *
-  * @handle: handle of the VM to perform debug operation
-+ * @reserved: reserved
-  * @src_addr: source address of data to operate on
-  * @dst_addr: destination address of data to operate on
-  * @len: len of data to operate on
-@@ -583,6 +611,7 @@ struct sev_data_dbg {
-  * struct sev_data_attestation_report - SEV_ATTESTATION_REPORT command parameters
-  *
-  * @handle: handle of the VM
-+ * @reserved: reserved
-  * @mnonce: a random nonce that will be included in the report.
-  * @address: physical address where the report will be copied.
-  * @len: length of the physical buffer.
-@@ -781,9 +810,14 @@ struct sev_data_snp_guest_request {
-  *
-  * @init_rmp: indicate that the RMP should be initialized.
-  * @list_paddr_en: indicate that list_paddr is valid
-+ * @rapl_dis: whether RAPL is disabled
-+ * @ciphertext_hiding_en: whether ciphertext hiding is enabled
-+ * @tio_en: Indicates that SNP_INIT_EX initialized the RMP for SEV-TIO
-  * @rsvd: reserved
-  * @rsvd1: reserved
-  * @list_paddr: system physical address of range list
-+ * @max_snp_asid: When non-zero, enable ciphertext hiding and specify the
-+ *  maximum ASID that can be used for an SEV-SNP guest.
-  * @rsvd2: reserved
-  */
- struct sev_data_snp_init_ex {
-@@ -841,7 +875,7 @@ struct sev_data_snp_shutdown_ex {
- } __packed;
+ int ccp_enqueue_cmd(struct ccp_cmd *cmd);
  
- /**
-- * struct sev_platform_init_args
-+ * struct sev_platform_init_args - parameters for sev_platform_init()
-  *
-  * @error: SEV firmware error code
-  * @probe: True if this is being called as part of CCP module probe, which
-@@ -879,12 +913,12 @@ struct sev_data_snp_feature_info {
- } __packed;
+@@ -89,7 +89,7 @@ static inline int ccp_enqueue_cmd(struct ccp_cmd *cmd)
  
+ /***** AES engine *****/
  /**
-- * struct feature_info - FEATURE_INFO structure
-+ * struct snp_feature_info - FEATURE_INFO structure
+- * ccp_aes_type - AES key size
++ * enum ccp_aes_type - AES key size
   *
-  * @eax: output of SNP_FEATURE_INFO command
-  * @ebx: output of SNP_FEATURE_INFO command
-  * @ecx: output of SNP_FEATURE_INFO command
-- * #edx: output of SNP_FEATURE_INFO command
-+ * @edx: output of SNP_FEATURE_INFO command
-  */
- struct snp_feature_info {
- 	u32 eax;
-@@ -954,7 +988,7 @@ struct sev_data_snp_verify_mitigation_dst {
- } __packed;
- 
- /**
-- * struct sev_snp_tcb_version_genoa_milan
-+ * struct sev_snp_tcb_version_genoa_milan - v1 SVN payload
-  *
-  * @boot_loader: SVN of PSP bootloader
-  * @tee: SVN of PSP operating system
-@@ -971,7 +1005,7 @@ struct sev_snp_tcb_version_genoa_milan {
+  * @CCP_AES_TYPE_128: 128-bit key
+  * @CCP_AES_TYPE_192: 192-bit key
+@@ -99,11 +99,12 @@ enum ccp_aes_type {
+ 	CCP_AES_TYPE_128 = 0,
+ 	CCP_AES_TYPE_192,
+ 	CCP_AES_TYPE_256,
++	/* private: */
+ 	CCP_AES_TYPE__LAST,
  };
  
  /**
-- * struct sev_snp_tcb_version_turin
-+ * struct sev_snp_tcb_version_turin - v2 SVN payload
+- * ccp_aes_mode - AES operation mode
++ * enum ccp_aes_mode - AES operation mode
   *
-  * @fmc: SVN of FMC firmware
-  * @boot_loader: SVN of PSP bootloader
-@@ -1037,9 +1071,9 @@ int sev_platform_status(struct sev_user_data_status *status, int *error);
-  * behalf of userspace. The caller must pass a valid SEV file descriptor
-  * so that we know that it has access to SEV device.
-  *
-- * @filep - SEV device file pointer
-- * @cmd - command to issue
-- * @data - command buffer
-+ * @filep: SEV device file pointer
-+ * @id: command to issue
-+ * @data: command buffer
-  * @error: SEV command return code
-  *
-  * Returns:
-@@ -1056,8 +1090,8 @@ int sev_issue_cmd_external_user(struct file *filep, unsigned int id,
- /**
-  * sev_guest_deactivate - perform SEV DEACTIVATE command
-  *
-- * @deactivate: sev_data_deactivate structure to be processed
-- * @sev_ret: sev command return code
-+ * @data: sev_data_deactivate structure to be processed
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-@@ -1071,8 +1105,8 @@ int sev_guest_deactivate(struct sev_data_deactivate *data, int *error);
- /**
-  * sev_guest_activate - perform SEV ACTIVATE command
-  *
-- * @activate: sev_data_activate structure to be processed
-- * @sev_ret: sev command return code
-+ * @data: sev_data_activate structure to be processed
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-@@ -1086,7 +1120,7 @@ int sev_guest_activate(struct sev_data_activate *data, int *error);
- /**
-  * sev_guest_df_flush - perform SEV DF_FLUSH command
-  *
-- * @sev_ret: sev command return code
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-@@ -1100,8 +1134,8 @@ int sev_guest_df_flush(int *error);
- /**
-  * sev_guest_decommission - perform SEV DECOMMISSION command
-  *
-- * @decommission: sev_data_decommission structure to be processed
-- * @sev_ret: sev command return code
-+ * @data: sev_data_decommission structure to be processed
-+ * @error: sev command return code
-  *
-  * Returns:
-  * 0 if the sev successfully processed the command
-diff --git a/include/uapi/linux/psp-sev.h b/include/uapi/linux/psp-sev.h
-index 52dae70b058b6..536626abe6db1 100644
---- a/include/uapi/linux/psp-sev.h
-+++ b/include/uapi/linux/psp-sev.h
-@@ -15,7 +15,7 @@
- 
- #include <linux/types.h>
- 
--/**
-+/*
-  * SEV platform commands
+  * @CCP_AES_MODE_ECB: ECB mode
+  * @CCP_AES_MODE_CBC: CBC mode
+@@ -111,6 +112,10 @@ enum ccp_aes_type {
+  * @CCP_AES_MODE_CFB: CFB mode
+  * @CCP_AES_MODE_CTR: CTR mode
+  * @CCP_AES_MODE_CMAC: CMAC mode
++ * @CCP_AES_MODE_GHASH: GHASH mode
++ * @CCP_AES_MODE_GCTR: GCTR mode
++ * @CCP_AES_MODE_GCM: GCM mode
++ * @CCP_AES_MODE_GMAC: GMAC mode
   */
- enum {
-@@ -36,7 +36,7 @@ enum {
- 	SEV_MAX,
+ enum ccp_aes_mode {
+ 	CCP_AES_MODE_ECB = 0,
+@@ -123,11 +128,12 @@ enum ccp_aes_mode {
+ 	CCP_AES_MODE_GCTR,
+ 	CCP_AES_MODE_GCM,
+ 	CCP_AES_MODE_GMAC,
++	/* private: */
+ 	CCP_AES_MODE__LAST,
  };
  
--/**
-+/*
-  * SEV Firmware status code
-  */
- typedef enum {
-@@ -109,8 +109,8 @@ typedef enum {
  /**
-  * struct sev_user_data_status - PLATFORM_STATUS command parameters
+- * ccp_aes_mode - AES operation mode
++ * enum ccp_aes_action - AES operation mode
   *
-- * @major: major API version
-- * @minor: minor API version
-+ * @api_major: major API version
-+ * @api_minor: minor API version
-  * @state: platform state
-  * @flags: platform config flags
-  * @build: firmware build id for API version
-@@ -139,12 +139,12 @@ struct sev_user_data_pek_csr {
- } __packed;
+  * @CCP_AES_ACTION_DECRYPT: AES decrypt operation
+  * @CCP_AES_ACTION_ENCRYPT: AES encrypt operation
+@@ -135,6 +141,7 @@ enum ccp_aes_mode {
+ enum ccp_aes_action {
+ 	CCP_AES_ACTION_DECRYPT = 0,
+ 	CCP_AES_ACTION_ENCRYPT,
++	/* private: */
+ 	CCP_AES_ACTION__LAST,
+ };
+ /* Overloaded field */
+@@ -146,6 +153,7 @@ enum ccp_aes_action {
+  * @type: AES operation key size
+  * @mode: AES operation mode
+  * @action: AES operation (decrypt/encrypt)
++ * @authsize: AES block request size
+  * @key: key to be used for this AES operation
+  * @key_len: length in bytes of key
+  * @iv: IV to be used for this AES operation
+@@ -156,6 +164,7 @@ enum ccp_aes_action {
+  * @cmac_final: indicates final operation when running in CMAC mode
+  * @cmac_key: K1/K2 key used in final CMAC operation
+  * @cmac_key_len: length in bytes of cmac_key
++ * @aad_len: length in bytes of Additional Authenticated Data
+  *
+  * Variables required to be set when calling ccp_enqueue_cmd():
+  *   - type, mode, action, key, key_len, src, dst, src_len
+@@ -192,7 +201,7 @@ struct ccp_aes_engine {
+ 
+ /***** XTS-AES engine *****/
+ /**
+- * ccp_xts_aes_unit_size - XTS unit size
++ * enum ccp_xts_aes_unit_size - XTS unit size
+  *
+  * @CCP_XTS_AES_UNIT_SIZE_16: Unit size of 16 bytes
+  * @CCP_XTS_AES_UNIT_SIZE_512: Unit size of 512 bytes
+@@ -206,11 +215,13 @@ enum ccp_xts_aes_unit_size {
+ 	CCP_XTS_AES_UNIT_SIZE_1024,
+ 	CCP_XTS_AES_UNIT_SIZE_2048,
+ 	CCP_XTS_AES_UNIT_SIZE_4096,
++	/* private: */
+ 	CCP_XTS_AES_UNIT_SIZE__LAST,
+ };
  
  /**
-- * struct sev_user_data_cert_import - PEK_CERT_IMPORT command parameters
-+ * struct sev_user_data_pek_cert_import - PEK_CERT_IMPORT command parameters
-  *
-- * @pek_address: PEK certificate chain
-- * @pek_len: length of PEK certificate
-- * @oca_address: OCA certificate chain
-- * @oca_len: length of OCA certificate
-+ * @pek_cert_address: PEK certificate chain
-+ * @pek_cert_len: length of PEK certificate
-+ * @oca_cert_address: OCA certificate chain
-+ * @oca_cert_len: length of OCA certificate
-  */
- struct sev_user_data_pek_cert_import {
- 	__u64 pek_cert_address;			/* In */
-@@ -156,8 +156,8 @@ struct sev_user_data_pek_cert_import {
+  * struct ccp_xts_aes_engine - CCP XTS AES operation
++ * @type: ccp_aes_type - AES key size
+  * @action: AES operation (decrypt/encrypt)
+  * @unit_size: unit size of the XTS operation
+  * @key: key to be used for this XTS AES operation
+@@ -247,11 +258,13 @@ struct ccp_xts_aes_engine {
+ 
+ /***** SHA engine *****/
  /**
-  * struct sev_user_data_pdh_cert_export - PDH_CERT_EXPORT command parameters
+- * ccp_sha_type - type of SHA operation
++ * enum ccp_sha_type - type of SHA operation
   *
-- * @pdh_address: PDH certificate address
-- * @pdh_len: length of PDH certificate
-+ * @pdh_cert_address: PDH certificate address
-+ * @pdh_cert_len: length of PDH certificate
-  * @cert_chain_address: PDH certificate chain
-  * @cert_chain_len: length of PDH certificate chain
+  * @CCP_SHA_TYPE_1: SHA-1 operation
+  * @CCP_SHA_TYPE_224: SHA-224 operation
+  * @CCP_SHA_TYPE_256: SHA-256 operation
++ * @CCP_SHA_TYPE_384: SHA-384 operation
++ * @CCP_SHA_TYPE_512: SHA-512 operation
   */
-@@ -248,7 +248,7 @@ struct sev_user_data_snp_config {
- } __packed;
+ enum ccp_sha_type {
+ 	CCP_SHA_TYPE_1 = 1,
+@@ -259,6 +272,7 @@ enum ccp_sha_type {
+ 	CCP_SHA_TYPE_256,
+ 	CCP_SHA_TYPE_384,
+ 	CCP_SHA_TYPE_512,
++	/* private: */
+ 	CCP_SHA_TYPE__LAST,
+ };
+ 
+@@ -384,7 +398,7 @@ struct ccp_rsa_engine {
+ 
+ /***** Passthru engine *****/
+ /**
+- * ccp_passthru_bitwise - type of bitwise passthru operation
++ * enum ccp_passthru_bitwise - type of bitwise passthru operation
+  *
+  * @CCP_PASSTHRU_BITWISE_NOOP: no bitwise operation performed
+  * @CCP_PASSTHRU_BITWISE_AND: perform bitwise AND of src with mask
+@@ -398,11 +412,12 @@ enum ccp_passthru_bitwise {
+ 	CCP_PASSTHRU_BITWISE_OR,
+ 	CCP_PASSTHRU_BITWISE_XOR,
+ 	CCP_PASSTHRU_BITWISE_MASK,
++	/* private: */
+ 	CCP_PASSTHRU_BITWISE__LAST,
+ };
  
  /**
-- * struct sev_data_snp_vlek_load - SNP_VLEK_LOAD structure
-+ * struct sev_user_data_snp_vlek_load - SNP_VLEK_LOAD structure
+- * ccp_passthru_byteswap - type of byteswap passthru operation
++ * enum ccp_passthru_byteswap - type of byteswap passthru operation
   *
-  * @len: length of the command buffer read by the PSP
-  * @vlek_wrapped_version: version of wrapped VLEK hashstick (Must be 0h)
-@@ -264,7 +264,7 @@ struct sev_user_data_snp_vlek_load {
- } __packed;
+  * @CCP_PASSTHRU_BYTESWAP_NOOP: no byte swapping performed
+  * @CCP_PASSTHRU_BYTESWAP_32BIT: swap bytes within 32-bit words
+@@ -412,6 +427,7 @@ enum ccp_passthru_byteswap {
+ 	CCP_PASSTHRU_BYTESWAP_NOOP = 0,
+ 	CCP_PASSTHRU_BYTESWAP_32BIT,
+ 	CCP_PASSTHRU_BYTESWAP_256BIT,
++	/* private: */
+ 	CCP_PASSTHRU_BYTESWAP__LAST,
+ };
+ 
+@@ -450,8 +466,8 @@ struct ccp_passthru_engine {
+  * @byte_swap: byteswap operation to perform
+  * @mask: mask to be applied to data
+  * @mask_len: length in bytes of mask
+- * @src: data to be used for this operation
+- * @dst: data produced by this operation
++ * @src_dma: data to be used for this operation
++ * @dst_dma: data produced by this operation
+  * @src_len: length in bytes of data used for this operation
+  * @final: indicate final pass-through operation
+  *
+@@ -478,7 +494,7 @@ struct ccp_passthru_nomap_engine {
+ #define CCP_ECC_MAX_OUTPUTS	3
  
  /**
-- * struct sev_user_data_snp_vlek_wrapped_vlek_hashstick - Wrapped VLEK data
-+ * struct sev_user_data_snp_wrapped_vlek_hashstick - Wrapped VLEK data
+- * ccp_ecc_function - type of ECC function
++ * enum ccp_ecc_function - type of ECC function
   *
-  * @data: Opaque data provided by AMD KDS (as described in SEV-SNP Firmware ABI
-  *        1.54, SNP_VLEK_LOAD)
+  * @CCP_ECC_FUNCTION_MMUL_384BIT: 384-bit modular multiplication
+  * @CCP_ECC_FUNCTION_MADD_384BIT: 384-bit modular addition
+@@ -564,8 +580,9 @@ struct ccp_ecc_point_math {
+  * @function: ECC function to perform
+  * @mod: ECC modulus
+  * @mod_len: length in bytes of modulus
+- * @mm: module math parameters
+- * @pm: point math parameters
++ * @u: union for math parameters
++ * @u.mm: module math parameters
++ * @u.pm: point math parameters
+  * @ecc_result: result of the ECC operation
+  *
+  * Variables required to be set when calling ccp_enqueue_cmd():
+@@ -589,11 +606,11 @@ struct ccp_ecc_engine {
+ 
+ 
+ /**
+- * ccp_engine - CCP operation identifiers
++ * enum ccp_engine - CCP operation identifiers
+  *
+  * @CCP_ENGINE_AES: AES operation
+- * @CCP_ENGINE_XTS_AES: 128-bit XTS AES operation
+- * @CCP_ENGINE_RSVD1: unused
++ * @CCP_ENGINE_XTS_AES_128: 128-bit XTS AES operation
++ * @CCP_ENGINE_DES3: 3DES operation
+  * @CCP_ENGINE_SHA: SHA operation
+  * @CCP_ENGINE_RSA: RSA operation
+  * @CCP_ENGINE_PASSTHRU: pass-through operation
+@@ -609,6 +626,7 @@ enum ccp_engine {
+ 	CCP_ENGINE_PASSTHRU,
+ 	CCP_ENGINE_ZLIB_DECOMPRESS,
+ 	CCP_ENGINE_ECC,
++	/* private: */
+ 	CCP_ENGINE__LAST,
+ };
+ 
 -- 
 2.53.0
 
