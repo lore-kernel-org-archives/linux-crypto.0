@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835955;
-	b=VzGzl2YOURQHoO65Y+bKSyEwJuKJV14WPyQBnFUhYlSrgkBSCPCUHi/4Lpd9YYxMKgwo
-	 gW50oeCuzcSTUQFCUfkCE8mXLFg4KOejfbbUbO2FmTYwDEPIm7NZ7gyZVZaGRtZR1Cutj
-	 zZFi2teOCHqo5qr5Gr4DpgCSSHfdKOu1Pfga82Bj1omAHbr0Qqf3lzKUbk6d2PRZ/cj2f
-	 2cQpIVVGNMxbGFU5rbjO+kyMDK8BiOvLqaEI9RvR/bvA0cyN/3YYm00cSufgQuqhilQkM
-	 tKaBgtucLDOWyI2U2B7G7KeziaFpl+k2JREp8MvbIl6y0VCYIVdVY9Oo8rIN+AeNdwQ==
+	t=1797835963;
+	b=E1HX2iwEI5ZLCanlmUyT49HTsF9nQfQeRuvBxVTvQffzJ0jyBSx1mYfkMWn6argavIJ0
+	 qHlQZcLcl4WRcG8Rms8Wo9J9tHfWPvYSESqC6CNwdhxIP/Wqkt7v9+vrS1xUaH9Y+g3rw
+	 bXZ92vmsNyAHV+KJf+grDILd5fBQm8LByn74JzEDgNnDmQGisbx6NlXkCQLyGkP1gP4uJ
+	 wBLaPxL1yq/1EkAKvQg0A+wD7B5NFje1tRh/ylNIpiMZl3SsMyDJrAQTLnfe4Tx0LNVfc
+	 tkqbezo8/yRO6KaV4u1uF57vJBqamT707Mrt99mwXwweVWLTCWkYGL5c/AIYeievvWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yQODyjWvDe5boC3ux3vb2yLVqpQcJhzMHcaxQg5mzik=;
-	b=GbPSlgdSsNnPtmwQwJpMnr5CjIRp7sQ4su4KfNKBx3PhMNDVju5yz8J9RkMHwhB/TF7t
-	 U8jhQSG/uAFHE3TrXliLCfCwWWVsDR514g3kWbcrzXaEIEc/1lFtRu2m0i8x1UIzaKmZJ
-	 KCo1EEEj/wlt5byUxXhnFaO2x0rF6CSArUnFjFWnUCvPn8SNbPTSuNtyIog/UNbSDJx6z
-	 RRUSZDwycxgnQmXhxWxLePbfhXbmtwUnjLsY5b/ojHvWf3UFzS/hNwwKF/jmS/JBX2WOi
-	 0KCoERX96MZh2h7P1dyMyJbcz+/EWJkHXRdOmIxo+KGxkbNbk2lptHxujHtWYo/BzPg==
+	bh=EUBlOXVThSdehYWNElYSMaywnz44m8e7XqkJiJlo3bM=;
+	b=s6c72mP+AOjJEqiDvjs37mzmcaqgHxAilKdowtnG1b6S4sZw93fvgeeHT5qlrg0SwNtQ
+	 ut/HL11WO/G9ql3NCS2trJWAMve5bgYqKAbB/zWzpzcH9ESxpbTsDMNL3D0dEFvTLmGPL
+	 smwNsTBArUCdMCLyyosqSfyuchiI1A/hSx98fhpHbaHlg75ss+EObmxs/K34tYXun8kAP
+	 Qx2/QgHdxT0vo3TDFhEWpdiKxvwTlBY2CsvdZBD89cHggcaiiotjfuF+seX42aqopLPEn
+	 ff+Q61Lxi2rlezF07UcuWzcJ+3tTJN9XyKqc3hhQ14ERd8ZtPJLq8WcnTe9FZ+TkF3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg44w+3V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHPoz38o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id ACFDC606A335;
-	Mon, 21 Dec 2026 06:52:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 941A4606A685;
+	Mon, 21 Dec 2026 06:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg44w+3V
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id BDBE11F000DB;
-	Mon, 21 Dec 2026 06:52:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHPoz38o
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id AA6DD1F000DE;
+	Mon, 21 Dec 2026 06:52:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797835955;
-	bh=yQODyjWvDe5boC3ux3vb2yLVqpQcJhzMHcaxQg5mzik=;
+	s=k20260515; t=1797835963;
+	bh=EUBlOXVThSdehYWNElYSMaywnz44m8e7XqkJiJlo3bM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lg44w+3VLTq/YIkFH/6VesaFwi4+qy0TPSPlUC4eZOYt6ahIExx6xsMRv9nl0VFGp
-	 YGyU7PRIYWbobapgZVbOTBb7I5q1ayhT1yURC/3LmdyLgX0E5SjOqmTkkhv0qYViRA
-	 B/KbtAjgMs3kPhKKX7plcjzaTbAtECeWW1wiWTCTjoWmsSnm6bkYTjN9DcX4cs5vKX
-	 bXMRdDKZ5APLaHFA0xsUiuXQjWLXhCdI19YuyolTQAQlV8gascFFS1pK7gfDbW+Vb+
-	 4E9bPU7Usl4qbOEWWNxL1gi2yqeo6/HNrEloXN/w7vv7Gcb6VN3v1MhFi/B2LqdE4n
-	 8/aKYZM3llUHA==
+	b=IHPoz38ohYu320uF01yCcCpLsIzMrNgQkDa2/DTPVnWo0jeqb4miIvEhsNKjAj0nP
+	 7Z+w4tCcMGg/OEWnkMTSIJZO/sPWb8HNXSgBZhNV/xEuZyPwTcz1RnqKuTKa3z49Gk
+	 /MRHupqJhqSzliyhPOnYH6mxXSOGKcpnImwAIDzZFtdARTl7Og383ehBXBGBpCHg21
+	 yVblmYRT3O8p9FjBnR+SqCkrLdEGdb54bhDazswaKNvBMl54gC9xInta2Yk09JZ3MK
+	 bIwiG0HihczE7+v1tS95VJrBDt46q0Cqk9byP137smhjdZzwFyMcBvxq5P1lpqsvQy
+	 YK9PWG/fTR7lg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -71,11 +71,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH v3 08/15] tpm2-sessions: Drop TPM2_NAME_SIZE
-Date: Mon, 21 Dec 2026 08:51:42 +0200
-Message-ID: <20261221065150.3010904-9-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH v3 10/15] tpm-buf: Remove sized buffer support
+Date: Mon, 21 Dec 2026 08:51:44 +0200
+Message-ID: <20261221065150.3010904-11-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221065150.3010904-1-jarkko@kernel.org>
 References: <20261221065150.3010904-1-jarkko@kernel.org>
@@ -92,91 +91,109 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-TPM2_NAME_SIZE duplicates TPM2_NULL_NAME_SIZE. Use the latter for
-chip->null_key_name and use the size of the array in null_name_show().
-Express both TPM2_NULL_NAME_SIZE and TPM2_MAX_NAME_SIZE as the size of
-the algorithm ID plus the corresponding digest size.
+tpm2_create_primary() was the last user of tpm_buf_init_sized() and
+now builds its parameters from a static body. Remove the function, the
+TPM_BUF_TPM2B flag and the TPM2B branches in tpm_buf_append() and
+tpm_buf_append_handle().
 
-Reviewed-by: Jonathan McDowell <noodles@meta.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm-sysfs.c |  9 ++++-----
- include/linux/tpm.h          |  8 +-------
- include/linux/tpm_command.h  | 14 +++-----------
- 3 files changed, 8 insertions(+), 23 deletions(-)
+ drivers/char/tpm/tpm-buf.c | 26 ++------------------------
+ drivers/char/tpm/tpm.h     |  1 -
+ include/linux/tpm_buf.h    |  7 ++-----
+ 3 files changed, 4 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
-index e6fbbe573d7b..1606f6d85ea3 100644
---- a/drivers/char/tpm/tpm-sysfs.c
-+++ b/drivers/char/tpm/tpm-sysfs.c
-@@ -305,12 +305,11 @@ static ssize_t null_name_show(struct device *dev, struct device_attribute *attr,
- 			      char *buf)
- {
- 	struct tpm_chip *chip = to_tpm_chip(dev);
--	int size = TPM2_NAME_SIZE;
-+	char *end;
- 
--	bin2hex(buf, chip->null_key_name, size);
--	size *= 2;
--	buf[size++] = '\n';
--	return size;
-+	end = bin2hex(buf, chip->null_key_name, sizeof(chip->null_key_name));
-+	*end++ = '\n';
-+	return end - buf;
+diff --git a/drivers/char/tpm/tpm-buf.c b/drivers/char/tpm/tpm-buf.c
+index 48e2611cf524..47f8e70335ba 100644
+--- a/drivers/char/tpm/tpm-buf.c
++++ b/drivers/char/tpm/tpm-buf.c
+@@ -38,18 +38,6 @@ void tpm_buf_init(struct tpm_buf *buf, u16 tag, u32 ordinal)
  }
- static DEVICE_ATTR_RO(null_name);
- #endif
-diff --git a/include/linux/tpm.h b/include/linux/tpm.h
-index 1dccc157360a..7e672a6ae0a2 100644
---- a/include/linux/tpm.h
-+++ b/include/linux/tpm.h
-@@ -95,12 +95,6 @@ struct tpm_chip_seqops {
- /* Fixed define for the curve we use which is NIST_P256 */
- #define EC_PT_SZ	32
+ EXPORT_SYMBOL_GPL(tpm_buf_init);
  
--/*
-- * fixed define for the size of a name.  This is actually HASHALG size
-- * plus 2, so 32 for SHA256
+-/**
+- * tpm_buf_init_sized() - Initialize a sized buffer
+- * @buf:	A &tpm_buf
 - */
--#define TPM2_NAME_SIZE	34
+-void tpm_buf_init_sized(struct tpm_buf *buf)
+-{
+-	memset(buf, 0, sizeof(*buf));
+-	buf->flags = TPM_BUF_TPM2B;
+-	buf->length = 2;
+-	buf->capacity = sizeof(buf->data);
+-}
 -
- /*
-  * The maximum size for an object context
-  */
-@@ -168,7 +162,7 @@ struct tpm_chip {
- 	/* saved context for NULL seed */
- 	u8 null_key_context[TPM2_MAX_CONTEXT_SIZE];
- 	 /* name of NULL seed */
--	u8 null_key_name[TPM2_NAME_SIZE];
-+	u8 null_key_name[TPM2_NULL_NAME_SIZE];
- 	u8 null_ec_key_x[EC_PT_SZ];
- 	u8 null_ec_key_y[EC_PT_SZ];
- 	struct tpm2_auth *auth;
-diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
-index b52f03442418..01fcf591f9c7 100644
---- a/include/linux/tpm_command.h
-+++ b/include/linux/tpm_command.h
-@@ -435,17 +435,9 @@ struct tpm2_context {
-  */
- #define TPM2_MAX_DIGEST_SIZE	SHA512_DIGEST_SIZE
+ /**
+  * tpm_buf_reset() - Re-initialize a TPM command
+  * @buf:	A &tpm_buf
+@@ -95,11 +83,7 @@ void tpm_buf_append(struct tpm_buf *buf, const void *new_data, u16 new_length)
  
--/*
-- * A TPM name digest i.e., TPMT_HA, is a concatenation of TPM_ALG_ID of the
-- * name algorithm and hash of TPMT_PUBLIC.
-- */
--#define TPM2_MAX_NAME_SIZE	(TPM2_MAX_DIGEST_SIZE + 2)
+ 	memcpy(&buf->data[buf->length], new_data, new_length);
+ 	buf->length = total_length;
 -
--/*
-- * Fixed define for the size of a name.  This is actually HASHALG size
-- * plus 2, so 32 for SHA256
-- */
--#define TPM2_NULL_NAME_SIZE	34
-+/* An object Name contains the algorithm ID followed by the public area digest. */
-+#define TPM2_MAX_NAME_SIZE	(sizeof(u16) + TPM2_MAX_DIGEST_SIZE)
-+#define TPM2_NULL_NAME_SIZE	(sizeof(u16) + SHA256_DIGEST_SIZE)
+-	if (buf->flags & TPM_BUF_TPM2B)
+-		((__be16 *)buf->data)[0] = cpu_to_be16(buf->length - 2);
+-	else
+-		((struct tpm_header *)buf->data)->length = cpu_to_be32(buf->length);
++	((struct tpm_header *)buf->data)->length = cpu_to_be32(buf->length);
+ }
+ EXPORT_SYMBOL_GPL(tpm_buf_append);
+ 
+@@ -131,19 +115,13 @@ EXPORT_SYMBOL_GPL(tpm_buf_append_u32);
+  * @handle:	a TPM object handle
+  *
+  * Add a handle to the buffer, and increase the count tracking the number of
+- * handles in the command buffer. Works only for command buffers.
++ * handles in the command buffer.
+  */
+ void tpm_buf_append_handle(struct tpm_buf *buf, u32 handle)
+ {
+ 	if (buf->flags & TPM_BUF_INVALID)
+ 		return;
+ 
+-	if (buf->flags & TPM_BUF_TPM2B) {
+-		WARN(1, "tpm-buf: invalid type: TPM2B\n");
+-		buf->flags |= TPM_BUF_INVALID;
+-		return;
+-	}
+-
+ 	tpm_buf_append_u32(buf, handle);
+ 	buf->handles++;
+ }
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index 0c3789d83826..80581b23c18c 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -59,7 +59,6 @@ extern const struct file_operations tpmrm_fops;
+ extern struct idr dev_nums_idr;
+ 
+ ssize_t tpm_transmit(struct tpm_chip *chip, u8 *buf, size_t bufsiz);
+-void tpm_buf_init_sized(struct tpm_buf *buf);
+ int tpm_get_timeouts(struct tpm_chip *);
+ int tpm_auto_startup(struct tpm_chip *chip);
+ void tpm_dev_exit(struct tpm_chip *chip);
+diff --git a/include/linux/tpm_buf.h b/include/linux/tpm_buf.h
+index 9d0ed29570cc..57d770887b05 100644
+--- a/include/linux/tpm_buf.h
++++ b/include/linux/tpm_buf.h
+@@ -28,15 +28,12 @@
+ #include <linux/types.h>
+ 
+ enum tpm_buf_flags {
+-	/* TPM2B format: */
+-	TPM_BUF_TPM2B		= BIT(0),
+ 	/* The buffer is in invalid and unusable state: */
+-	TPM_BUF_INVALID		= BIT(1),
++	TPM_BUF_INVALID		= BIT(0),
+ };
  
  /*
-  * The maximum number of PCR banks.
+- * A buffer for constructing and parsing TPM commands, responses and sized
+- * (TPM2B) buffers.
++ * A buffer for constructing and parsing TPM commands and responses.
+  */
+ struct tpm_buf {
+ 	u8 flags;
 -- 
 2.47.3
 
