@@ -1,96 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797870478;
-	b=VTrVq2Amwwx3VUYJq6/k03vHaWlUtd8KIMBsAT3AfbnuqMVpOM0x6PGm3gdbyRbHuSyp
-	 3DYTwTERONEfL+h0wkn/KHxa905Xfw5u+RxtBjKqnpfLadJSB2P/TSZzRfFYySTBwApwi
-	 4sEe5a6TmCMlbTDE9Q9mYKsqJcvdYvOeIJhtuYNiMiUBmD+kHeA2vKsSF+2YFLmGa4NDe
-	 ClViyl4KJBWoYgH7GIySIO68FqMh3Gpt3nE07bmRPX/GisbVjekwCDz3FDLy2pnid0IHC
-	 W7aBcEq0ijyt92Q3tdGund191onTaxql/jJ0Ybyg+KM9KhWV0aW7rQlP4TRh3Mr/K0w==
+	t=1797870869;
+	b=m5sf/Vowx7u1WiOUqeIkUtlC22ha867XCjaNQCeVTM7ogdgPA4kJMv2ABqubJRJTC0rt
+	 FCYIXDE9ZXIpjYOY5vHtfqUBW64RkaOZAaB3r1x+fauJjuS1e+V/7mjBO7kqkXGkJyxWf
+	 6S0nHKicDBGXTsqV9yHiglp/urBnkaOw5Tbxiti/JTsxU/P2XTGf5c81qyP583DjQMC4L
+	 hz2VkV2PHpQXzS+nK3ZBpzUDg4DDEwuy1CWccilCIWq31mbnjG5WjzpO/Ew1qTJ6K5tdg
+	 USJT6YWuT/vrhhd8MLz+ya6CW6HQzP9jk243+WePOtMB668z4b05PPgtuVA0o+pCRxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797870478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797870869;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Organization:
 	 Content-Transfer-Encoding;
-	bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
-	b=eSpTwi8Uk8kxiue4fASrH/I9DAQwFLfqQ6K72T4I7XaEqwTI4dlIBNQU0Ny5vtt3MQ2E
-	 nv1GW390dJufs7tCxLwjwtyxDaMS4oiW4uzV1hlfNIxhTjhIe6MEtCrsOvPrveR/GVr0x
-	 lVsTJkBhYZuNW6gJUatgZpAkOO9h40wOPZ+IwMT4vuz96QYuMWxHahpuEZm+bZuBAoJn8
-	 kY44TjMRJl2xjYq9I1ssBy0ZsrA+FrV6uqn+ClJ/NqIF1syc0LV+IUbTMPUpUdJk/cwf+
-	 IW0HqPWG2MT5ZKeWA8U3oxTVAX9HSxqIFdts9fKeMlOT1x7Cgc7+PgCMbmWL8jx0uZw==
+	bh=OeDADYwZ7pG4etBL+UNgfHEJZJFEvudiYsOrXUmlvJk=;
+	b=PUAlgWT146PE/fLdzl8MxzJWwBQ3Dng8b4/V1XUVnBVyYrmnbmcgpuYvuQVcMCI/cYce
+	 gb31WEfP/PQOZ8MgUGUpvWJO81t8DfThSTxKbFadhccidWQzv+zqgKs6MqwC2WiiVyakj
+	 JLICZdBypdttQVmKERq/s+9uYNu/SIBBkJjuCnbAApaeAhodRSyr53/hI1DI9Ym/5Saho
+	 EwHUwxOscEISGC2xi5OqeCx45uxVZCs/w8AVqhU2ZDE4/PKIT6vA9nPs8te11LRSuscX2
+	 8kPgwag2fGG5yx/BRQIT3b5o6Focq94IcuBplMbTkM2QChveptNwpiTcjz7YYfuMx4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUK4meS;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+fIxlwX;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B15606A31A
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 16:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85B15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD59D606A31A;
+	Mon, 21 Dec 2026 16:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD59D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IrUK4meS
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94c649bfee7so315727485a.0
-        for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 08:27:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=j+fIxlwX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797870477; x=1798475277; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
-        b=IrUK4meSyx7LpyNGvnRxGj3wWIpXVBQXL8TiUuoEqwTNhmc+id8Ho+sVulslBaFl+C
-         5vJ4jPRuRaAMbrMIsAsBklSGdY5QzsM/XNmPBh8b0YhqJoncrehaQZkyLPLw17cRGiUV
-         g9c62Pk9N+GNP4n9uo54HU3yJcMvkEyEPJ7l/BwyWfOesT2NaL++DNIhuztk/xyuWGiR
-         z5QqcoBrQ1kIr7L/YnkF/WlJHt+QWtfwQxPod4i8dLqjZe8bowHbGxknZ02WWskvkKTy
-         UNdQUlx4NQ1wYDaa1Ng54NWd6CmhzLfOvxvzpiHJAJi1itgK2yFfSXmALBq5/bJM/1cu
-         nhcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797870477; x=1798475277;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WGAQuL3htxrM9SzoplSuecTRQP5j0aR5X95QUgRxbeU=;
-        b=ylkF2nUnwF/sQ9GXk5z1xR/uSGOgJ2X2mJcVHt4jGLB0TUdorzRH5tiXCJuPQeQA2T
-         8MyKiqvujmnZYydphqDO+4pcaSpYZzsP/iYWYyOZ7JSCeC2nCynCLMYdh8Bhumiv7iN3
-         QXUSphYCqUsJVz2euJ1oRwZBfDm2hrMypFPZXKFP8uIiMDKhMSbhhDwc/8lLbmt5paZl
-         5dEN7g53V6gtBtXpc3LtaDFuANCX//H/ys+ROA/KinnfM/aqGwOnLkB4eR/Z8m4wCRmQ
-         eGiIJxeA4w1okQEuL9j8hqQuBIrl0B3p+/5RyjHX9x+UKpzwxA7w2y/sYxepn/xtwWuK
-         gpMA==
-X-Gm-Message-State: AB4q+uH8Juhdvmmw1K06WqpIYQLJTpyfnsz4S2R+6sXea7ikrYm0FU5s
-	XFrXmOwg8Zkwy24v38GPomXxWsV8UOFTNLGH4qQBTL4eAyzzZIUJpUXGxJ0fnQ==
-X-Gm-Gg: AZFdTZdRfmXmFQDadqFQXW9E7tUHSbg08YnT8UNyHJcFHwXfCTX+5WDun6Elcy/IVOh
-	W2vWNMj6QZlu8a0aVa/k7hWk37TumIb8DxyRhdqdLCLXngnaiBQEgLQo1dnC5+p3XQhyf5YRHVK
-	UQUHP8GADdplOBpsh/u3asMlNA9wPm5PUdOp6k12kKNwWXPuUbZrbcIpwsBqtQRahg07Cs1cuH+
-	KRScjHOHzrX0QA6DlOemPsq5CKVu38sTnTwnri7Mpp3TR426H/Jr25U4FLeX3zHaTEnF6h/g600
-	hBtIUzjYyRIzSGJAeYdVVcXNqY4QEB9MeDW+NeUsitSDEnh6jdzLaCp87LwQ+YMkUBsygHlHPTm
-	VfU+AmzRTVi27KRZ/00dZ1liGS5VfTCeo3vXJqAX0bl0yvcDWFdr9zqVGpkomuff5MNyFFDaOis
-	YsYlTw39YCbfCvsLxESRPZ2w6sMQPgx7xmZoq5jeCRdeGoENa05Rpek7ZxV4odGuErLpR4dOnmT
-	0IBE7JFIAHgumqGZaetqUoHx5ABec0wFSxSp/wbYmZxIU+juZFMjelRZTbEKz+F5O15gJ5Xs3CJ
-	L8horT5cH6I6A6r6Bya7379Dk0Cgo8vI0i2yZbYeYNnSgWM4Fb6AyO9Qu4OqtQwtCD/GSVGz3y7
-	S/q1TdkNQYPFcKZtsxGaT3sF8Q5hkqA==
-X-Received: by 2002:a05:620a:2414:10b0:93e:c12c:fbcd with SMTP id af79cd13be357-951ddf8e4e6mr1029275485a.73.1797870477470;
-        Mon, 21 Dec 2026 08:27:57 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm585142385a.19.2026.12.21.08.27.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:27:57 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Srujana Challa <schalla@marvell.com>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797870869; x=1829406869;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=OeDADYwZ7pG4etBL+UNgfHEJZJFEvudiYsOrXUmlvJk=;
+  b=j+fIxlwXXUUdTa7SjUuA+BAh0oJMPai5++DSmxnojTtbWm42kBDlj4bS
+   xuFTnHUmsWTmeXza2Z6A/voHnW5mpmiiXJapTviGmyOfb+4hlIhroL4w6
+   FeN3Fp26oUqU07PUvy8VnEmQCp8fFRvD0hl7XKrhsDoM4A4uXeCzfB1kS
+   ClneAUuyHO1Bqp/VEcCysqDw+8kYHLO2cWc8KiflechJqEcT0Y//1kqq1
+   UpCOI21r7K4TZDx1tq6z9pIPQKzstUWvQ6Cv0Fhlbb6Jx2tTnEyFs4F98
+   NCUWi5RpI2uwnvj/bPtdH43tSRVsPY4RbmG8QZ5bV9zmMdC6gcpu7TQL2
+   Q==;
+X-CSE-ConnectionGUID: 1k/kKxBVSimsrTD56aIHqg==
+X-CSE-MsgGUID: O0bKuKJnQkeSCVYqzfwqlg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6824105"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6824105"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 08:34:29 -0800
+X-CSE-ConnectionGUID: bUof2JKNSf6uBzSE/CPcoQ==
+X-CSE-MsgGUID: ruWtKQ/MTFiBBVOe1fsBfw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18945048"
+Received: from silpixa00401812.ir.intel.com ([10.20.226.90])
+  by orviesa007.jf.intel.com with ESMTP; 21 Dec 2026 08:34:26 -0800
+From: Ahsan Atta <ahsan.atta@intel.com>
+To: herbert@gondor.apana.org.au
 Cc: linux-crypto@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] crypto: octeontx2 - Lock engine group teardown in capability discovery
-Date: Mon, 21 Dec 2026 16:27:51 +0000
-Message-ID: <20261221162753.15321-1-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221011846.19515-1-gyf161023@gmail.com>
-References: <20261221011846.19515-1-gyf161023@gmail.com>
+	qat-linux@intel.com,
+	Ahsan Atta <ahsan.atta@intel.com>,
+	stable@vger.kernel.org,
+	Giovanni Cabiddu <giovanni.cabiddu@intel.com>
+Subject: [PATCH] crypto: qat - preserve per-VF locks across a PF restart
+Date: Mon, 21 Dec 2026 16:36:12 +0000
+Message-ID: <20261221163612.86236-1-ahsan.atta@intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -100,8 +81,152 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Organization: Intel Research and Development Ireland Ltd - Co. Reg. #308263 - Collinstown Industrial Park, Leixlip, County Kildare - Ireland
 Content-Transfer-Encoding: 8bit
 
-Please do not apply this patch. I submitted it without sufficient testing.
+Since commit 4469f9b23468 ("crypto: qat - re-enable sriov after pf
+reset"), adf_disable_sriov() keeps accel_dev->pf.vf_info allocated when
+ADF_STATUS_RESTARTING is set, so existing VF users stay valid across a
+PF restart. It still destroys the per-VF pf2vf_lock and pfvf_mig_lock,
+and adf_reenable_sriov() -> adf_enable_sriov() re-initialises them only
+once the PF is back up.
 
-Sorry for the noise.
+That leaves a window spanning the PCI reset, from adf_dev_down() in
+reset_prepare() until adf_reenable_sriov() in reset_done(), in which
+vf_info is reachable but its locks are not usable:
+
+ - mutex_destroy() on a locked mutex trips
+   DEBUG_LOCKS_WARN_ON(mutex_is_locked()) under CONFIG_DEBUG_MUTEXES,
+   and is a nop otherwise.
+ - mutex_init() on a locked mutex is not debug-only. It clears ->owner
+   and drops the waiter list, so the holder's unlock no longer matches,
+   another thread can acquire the mutex concurrently, and any waiter is
+   left sleeping.
+
+Several callers can hit that window. adf_notify_fatal_error_worker()
+takes pf2vf_lock via adf_pf2vf_notify_fatal_error() whenever vf_info is
+non-NULL, and reset_done() calls adf_pf2vf_notify_restarted() even when
+adf_reenable_sriov() returned early without re-initialising anything.
+A VFIO live migration holds pfvf_mig_lock in adf_gen4_vfmig_save_misc();
+commit 575185000539 ("crypto: qat - keep VFs enabled during reset")
+stopped calling pci_disable_sriov() during a restart, so VFs stay bound
+to vfio-pci and a migration can be in flight while the PF restarts.
+
+Tie the lifetime of the per-VF state to vf_info rather than to the
+SR-IOV start/stop cycle: initialise it right after vf_info is
+allocated, and tear it down only when vf_info is freed. The ratelimit
+state moves with the mutexes, as ratelimit_state_init() likewise
+re-initialises a raw spinlock.
+
+Fixes: 4469f9b23468 ("crypto: qat - re-enable sriov after pf reset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ahsan Atta <ahsan.atta@intel.com>
+Reviewed-by: Giovanni Cabiddu <giovanni.cabiddu@intel.com>
+---
+ .../crypto/intel/qat/qat_common/adf_sriov.c   | 48 +++++++++++--------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/crypto/intel/qat/qat_common/adf_sriov.c b/drivers/crypto/intel/qat/qat_common/adf_sriov.c
+index f45ca2eecc00..2650226a5e3a 100644
+--- a/drivers/crypto/intel/qat/qat_common/adf_sriov.c
++++ b/drivers/crypto/intel/qat/qat_common/adf_sriov.c
+@@ -63,26 +63,45 @@ static void adf_flush_pf2vf_resp_wq(void)
+ 		flush_workqueue(pf2vf_resp_wq);
+ }
+ 
+-static int adf_enable_sriov(struct adf_accel_dev *accel_dev)
++static void adf_init_vf_info(struct adf_accel_dev *accel_dev, int totalvfs)
+ {
+-	struct pci_dev *pdev = accel_to_pci_dev(accel_dev);
+-	int totalvfs = pci_sriov_get_totalvfs(pdev);
+-	struct adf_hw_device_data *hw_data = accel_dev->hw_device;
+ 	struct adf_accel_vf_info *vf_info;
+ 	int i;
+ 
+ 	for (i = 0, vf_info = accel_dev->pf.vf_info; i < totalvfs;
+ 	     i++, vf_info++) {
+-		/* This ptr will be populated when VFs will be created */
+ 		vf_info->accel_dev = accel_dev;
+ 		vf_info->vf_nr = i;
+-
+ 		mutex_init(&vf_info->pf2vf_lock);
+ 		mutex_init(&vf_info->pfvf_mig_lock);
+ 		ratelimit_state_init(&vf_info->vf2pf_ratelimit,
+ 				     ADF_VF2PF_RATELIMIT_INTERVAL,
+ 				     ADF_VF2PF_RATELIMIT_BURST);
+ 	}
++}
++
++static void adf_free_vf_info(struct adf_accel_dev *accel_dev, int totalvfs)
++{
++	struct adf_accel_vf_info *vf;
++	int i;
++
++	if (!accel_dev->pf.vf_info)
++		return;
++
++	for (i = 0, vf = accel_dev->pf.vf_info; i < totalvfs; i++, vf++) {
++		mutex_destroy(&vf->pf2vf_lock);
++		mutex_destroy(&vf->pfvf_mig_lock);
++	}
++
++	kfree(accel_dev->pf.vf_info);
++	accel_dev->pf.vf_info = NULL;
++}
++
++static int adf_enable_sriov(struct adf_accel_dev *accel_dev)
++{
++	struct pci_dev *pdev = accel_to_pci_dev(accel_dev);
++	int totalvfs = pci_sriov_get_totalvfs(pdev);
++	struct adf_hw_device_data *hw_data = accel_dev->hw_device;
+ 
+ 	/* Set Valid bits in AE Thread to PCIe Function Mapping */
+ 	if (hw_data->configure_iov_threads)
+@@ -195,6 +214,7 @@ static int adf_do_enable_sriov(struct adf_accel_dev *accel_dev)
+ 	ret = -ENOMEM;
+ 	if (!accel_dev->pf.vf_info)
+ 		goto err_del_cfg;
++	adf_init_vf_info(accel_dev, totalvfs);
+ 
+ 	ret = adf_dev_up(accel_dev, false);
+ 	if (ret) {
+@@ -217,8 +237,7 @@ static int adf_do_enable_sriov(struct adf_accel_dev *accel_dev)
+ 
+ err_free_vf_info:
+ 	adf_dev_down(accel_dev);
+-	kfree(accel_dev->pf.vf_info);
+-	accel_dev->pf.vf_info = NULL;
++	adf_free_vf_info(accel_dev, totalvfs);
+ 	return ret;
+ err_del_cfg:
+ 	adf_cfg_del_all_except(accel_dev, ADF_GENERAL_SEC);
+@@ -256,8 +275,6 @@ void adf_disable_sriov(struct adf_accel_dev *accel_dev)
+ {
+ 	struct adf_hw_device_data *hw_data = accel_dev->hw_device;
+ 	int totalvfs = pci_sriov_get_totalvfs(accel_to_pci_dev(accel_dev));
+-	struct adf_accel_vf_info *vf;
+-	int i;
+ 
+ 	if (!accel_dev->pf.vf_info)
+ 		return;
+@@ -281,15 +298,8 @@ void adf_disable_sriov(struct adf_accel_dev *accel_dev)
+ 	if (hw_data->configure_iov_threads)
+ 		hw_data->configure_iov_threads(accel_dev, false);
+ 
+-	for (i = 0, vf = accel_dev->pf.vf_info; i < totalvfs; i++, vf++) {
+-		mutex_destroy(&vf->pf2vf_lock);
+-		mutex_destroy(&vf->pfvf_mig_lock);
+-	}
+-
+-	if (!test_bit(ADF_STATUS_RESTARTING, &accel_dev->status)) {
+-		kfree(accel_dev->pf.vf_info);
+-		accel_dev->pf.vf_info = NULL;
+-	}
++	if (!test_bit(ADF_STATUS_RESTARTING, &accel_dev->status))
++		adf_free_vf_info(accel_dev, totalvfs);
+ }
+ EXPORT_SYMBOL_GPL(adf_disable_sriov);
+ 
+-- 
+2.50.1
+
