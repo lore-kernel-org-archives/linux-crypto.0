@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831017;
-	b=MDKOTBSTCzJYm6NnLrLetwF6AY6uw9f+itr79ZSNVLEoGr7TR1SFJxPWtvK594xewl22
-	 I27ryqUvUP9q/EV1NFPalvkzlr3tsGnwt/EuAH/DzBhTPxFIOnPJGK9mqMBCjrVqpKDiN
-	 1eTUczw/AtYAXdA4qvdPRIfDVR+ym199THZkDjDVKjtkcqIXOFFxQ/6t3AXwNvl2AeQGM
-	 vHHsIxzMlJ+EQFUXqYr2l3asRo7ePlyWHNJd3CxaZpGl95YjH26+5BqWCpk48ZjuE5rZG
-	 8bjCflERdhpUKOpAdxIG9dC/tyt9OmtIKy5lmps+Cit1EmwSPUXu5epH9NnjjQM36gg==
+	t=1797831360;
+	b=yRMd5XU+ter2y8SnYQcIrAeQksq0mUNyy4+r1NXuAyQti2I5c4zTuq3YOF2KKGdzIKFV
+	 0SMUoiQb0qGAycFLlQ20Q5GTI7hm1m449CMPMmvgjqnnXIeLjE2wEFLvvsg+V0liwsBIv
+	 GwgTaxmqzyEzSetLdyafZ5kIIRdj0MHNrnKW++qJXAcCT00jaBUoKhCPcfI96ScMeP02m
+	 OOP7FJur85RKIqo6NyiZAdcVinHKeqNCYNs/9Qf6oB08EP9Q/wO7ivWMjorTP3qeHoPmH
+	 fp6YPPGJakUoI+dVg8NOj/C9b4wL/xDdkNG5ABmYYkxNQ2JKNC+004yV3IV8Zm5KAmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831360;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zmLllqJ+pl6nGz4JPrQLMzmaprxPFgIJ/OjSBh1Xv8g=;
-	b=Yc9A00x1S8m4uMlY8NrbZeZ6+jAsvGUd0IvGGzDy/kwT5cC7NSTYOs8iJYbf4NuY/UAW
-	 UrSrc0gG+FweK2SbP4JaNPXe9vg+dGvrLvNg21zAgl+hY9Ln9mT2RkotwiXYR3d+rh1Lp
-	 U42MEtnu/SpM+KQK1NL2aVwXozKcXlhPfyZl3Bxfisx7zY5bUMYcMwYfT780UkzbhUNjT
-	 RWzHfZBbCDyJdFy08+MIcRQ8BvgYVJXr3yg2b47/DcrVE87sER7+n/z+VY0/WYmJi/on7
-	 bvOmOd9Pn9gQSN6mVBXPzZxE2BfzEHHqWXrzbGwVRkY4BsJ0cks/UJb/66gjfTwSM3Q==
+	bh=X4kYBYxCU8HdtkQ4tF83gALk8IMk2k91T8v7k/FXzaM=;
+	b=4XIBk/VbZOyflAOiTg4vElVwYwQzz4TxGYRsN0FSKxBQnEYleh0o3DayTe6vO/mx0Vhg
+	 NH4EggvcdTEEERVi+gUUPeHdIEyLmVLO8lP42ons1k9YqqH9hxIzuyjqaWVmSmhsgjLRP
+	 ELkbvsUXUCwSeSl5xRIRf+E0lKTdJ8EL6scbrFfVCqhkPtOIlOTL6c6EtZOkf57UTDSIR
+	 DbrfDRtELAjtKIpJ09Nv+7plFwQQCRRxGM8teLTzK9xswgIpXGzCg9H6a0JxFN53QiRPr
+	 LTkXMTBeT1lj8PuujjZCjmcCOoW0tdPngHR6JGsqB1qh7cXRudWvfGHKg1un0mYuJxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHTt2xJd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdZPMeEz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14259606A335
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 05:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27A7606A31A
+	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 05:35:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHTt2xJd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B779F1F000DA;
-	Mon, 21 Dec 2026 05:30:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdZPMeEz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A4F1F000D9;
+	Mon, 21 Dec 2026 05:35:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831016;
-	bh=zmLllqJ+pl6nGz4JPrQLMzmaprxPFgIJ/OjSBh1Xv8g=;
+	s=k20260515; t=1797831359;
+	bh=X4kYBYxCU8HdtkQ4tF83gALk8IMk2k91T8v7k/FXzaM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FHTt2xJdJUxZQK2mGdH+hahq2dxSgdo7WdmhI5VBP2CCnCqOBHgMZVwDIBLU/lzfc
-	 8T3lt5uGibSLvvbiydKqEoY2Nn/dcFvlwnu88v2ONZts5m6kPEPneWO1tQXMJGQt0j
-	 o6fJMizvHI57mMy8eNmdAigx4v9aNnoHnNca5l+T4Ri2NKpDKrhpDxBWBXmc4pnIAt
-	 QL71Br871d7ar7Hn70R8LJxbkfUVE88doxPryHZrg9namWeeDrC/HKyuZcFCmjo27J
-	 YYXWxZ1trt0sYkjIr6/n2S5mge/ODds2E6zGHmGNMaMQi0dASDAKpKggR6WbvCGcLE
-	 u42w2sUSyI9Ng==
-Message-ID: <sashiko-outbox-280953@kernel.org>
+	b=IdZPMeEzCPoZYeYiawBuSK4xw07MFTbmZOay8eHc5WkV/+ILg3OhBTAI7FDtt+o5p
+	 c2D6MhEe/J8GKx9UzvrM4MjfS8kk74wijZctJZCTbE9gpJsAbirBCowre8USsTyhLi
+	 KhLhkL/AH8AQPXFo2i2CQb1/jcs9byqqso+5dyxet912Eg2A1V+TKhV4eroNiZIUcc
+	 EBA84dJE1Mji8mMzxpFnL1w4OZV41Rp5BppOcWMlg9ofzvcp+YjgeQkhmBUqmSNUPj
+	 yY1KyFbcr4A1RwUXYV64j2Pb2cAPCXGWg9uKuasy52J+WGRqfBBrt4Wn71gcEnR/EP
+	 GNNWe1BmBI3lw==
+Message-ID: <sashiko-outbox-280974@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: caam/qi - use acquire/release ordering for
- ctx->drv_ctx[type]
+Subject: Re: [PATCH] crypto: nitrox: replace smp_mb__after_atomic() with
+ smp_mb() after atomic_set()
 Reply-To: sashiko-reviews@lists.linux.dev
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>, horia.geanta@nxp.com, linux-crypto@vger.kernel.org
-Cc: pankaj.gupta@nxp.com, sahil.malhotra@nxp.com
-In-Reply-To: <179782913186.3824460.109159275563005244@otcaix.iscas.ac.cn>
-References: <179782913186.3824460.109159275563005244@otcaix.iscas.ac.cn>
+To: wangyang <wangyang25@otcaix.iscas.ac.cn>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org
+In-Reply-To: <179782992658.3852368.3355380315791405700@otcaix.iscas.ac.cn>
+References: <179782992658.3852368.3355380315791405700@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -60,109 +61,122 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:30:16 +0000
+Date: Mon, 21 Dec 2026 05:35:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: caam/qi: missing Fixes trailer for get_drv_ctx() race
-  fix
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] crypto: nitrox: missing release-acquire ordering on
+  ndev->state publication
+- [Low] crypto: nitrox: commit message omits third modified hunk in
+  nitrox_remove()
+- [Low] crypto: nitrox: missing Fixes trailer for commit 41a9aca6a2f3
 --
 
-commit 15ca0bdb2b3bae8061e7a11be3414f1607e69613
+commit ac6bde66a011268ae083ec9f3bf8367a9f944f79
 Author: wangyang <wangyang25@otcaix.iscas.ac.cn>
 
-> crypto: caam/qi - use acquire/release ordering for ctx->drv_ctx[type]
+> crypto: nitrox: replace smp_mb__after_atomic() with smp_mb() after atomic=
+_set()
 >
-> `get_drv_ctx()` in `drivers/crypto/caam/caamalg_qi.c` uses double-checked=
- locking to lazily initialize `ctx->drv_ctx[type]` and publish it via a pla=
-in pointer store (`ctx->drv_ctx[type] =3D drv_ctx;`) while fast-path caller=
-s read `ctx->drv_ctx[type]` outside `ctx->lock` without `smp_load_acquire()=
-` or `READ_ONCE()`. On AArch64 and RISC-V, initialization stores in `caam_d=
-rv_ctx_init()` and `drv_ctx->op_type =3D type` can reorder after `ctx->drv_=
-ctx[type]` becomes visible.
+> Replace `smp_mb__after_atomic()` with `smp_mb()` after `atomic_set(&ndev-=
+>state, ...)` at both locations in `nitrox_probe()` (`drivers/crypto/cavium=
+/nitrox/nitrox_main.c`).
 >
-> Affected code:
-> Commit: `c7e6e95444f8ce006354c276220cbcf1948d086a` (unchanged at upstream=
- HEAD `1e61db4fe7c354e8414e0ea90424301678ab0d41`)
-> File: `drivers/crypto/caam/caamalg_qi.c:836-872`
+> Affected Location:
+> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
+> - File: `drivers/crypto/cavium/nitrox/nitrox_main.c:492`
 >
 > ```c
-> static struct caam_drv_ctx *get_drv_ctx(struct caam_ctx *ctx,
->                                         enum optype type)
-> {
->         struct caam_drv_ctx *drv_ctx =3D ctx->drv_ctx[type];
->         u32 *desc;
+>         atomic64_set(&ndev->stats.posted, 0);
+>         atomic64_set(&ndev->stats.completed, 0);
+>         atomic64_set(&ndev->stats.dropped, 0);
 >
->         if (unlikely(!drv_ctx)) {
->                 spin_lock(&ctx->lock);
+>         atomic_set(&ndev->state, __NDEV_READY);
+>         /* barrier to sync with other cpus */
+>         smp_mb__after_atomic();
 >
->                 /* Read again to check if some other core init drv_ctx */
->                 drv_ctx =3D ctx->drv_ctx[type];
->                 if (!drv_ctx) {
->                         int cpu;
+>         err =3D nitrox_crypto_register();
+>         if (err)
+>                 goto crypto_fail;
 >
->                         if (type =3D=3D ENCRYPT)
->                                 desc =3D ctx->sh_desc_enc;
->                         else /* (type =3D=3D DECRYPT) */
->                                 desc =3D ctx->sh_desc_dec;
->
->                         cpu =3D smp_processor_id();
->                         drv_ctx =3D caam_drv_ctx_init(ctx->qidev, &cpu, d=
-esc);
->                         if (!IS_ERR(drv_ctx))
->                                 drv_ctx->op_type =3D type;
->
->                         ctx->drv_ctx[type] =3D drv_ctx;
->                 }
->
->                 spin_unlock(&ctx->lock);
->         }
->
->         return drv_ctx;
-> }
+>         return 0;
 > ```
 >
-> Impact:
-> On AArch64 and RISC-V SMP SoCs using NXP CAAM QI crypto (note NXP Layersc=
-ape ARM64 SoCs use `caamalg_qi`), concurrent crypto requests on the fast pa=
-th can observe a non-NULL `ctx->drv_ctx[type]` before `caam_drv_ctx_init()`=
- writes and `drv_ctx->op_type =3D type` are visible, leading to uninitializ=
-ed `caam_drv_ctx` fields (e.g., `op_type`, descriptor/FQ state) when queued=
- to hardware (`aead_edesc_alloc` / `skcipher_edesc_alloc`). Plain unlocked =
-reads/writes on `ctx->drv_ctx[type]` are also KCSAN data races.
->
+> Analysis:
+> LKMM combinator misbinding in `drivers/crypto/cavium/nitrox/nitrox_main.c=
+:492,504` (`smp_mb__after_atomic()` after `atomic_set`).
+
+[Severity: Low]
+The commit message states that only the two locations in nitrox_probe() are
+modified, and the Analysis section lists only those two sites, but the patch
+also updates a third site in nitrox_remove().  Should the commit message be
+updated to cover all three sites?
+
 > Verification:
-> - `herd7` 7.58 (`aarch64.cat` and `riscv.cat`, `repro_aa64.litmus` and `r=
-epro_rv64.litmus`):
->   - Before (plain pointer store without release, even with consumer addre=
-ss dependency): `Sometimes 1 2` on both AArch64 and RISC-V (reader sees non=
--NULL `drv_ctx` with stale `op_type=3D0`).
->   - After (`smp_store_release` + `smp_load_acquire`): `Never 0 2` on both=
- AArch64 and RISC-V.
-> - Cross-compiled the extracted `get_drv_ctx` pattern with `aarch64-linux-=
-gnu-gcc 13.3.0 -O2 -S` and `riscv64-linux-gnu-gcc 13.3.0 -O2 -S`:
->   - Before: AA64 emits `ldr` / `str`; RV64 emits `ld` / `sd` with no fenc=
-es.
->   - After (`smp_load_acquire` / `smp_store_release` lowering): AA64 emits=
- `ldar` / `stlr`; RV64 emits `ld; fence r,rw` and `fence rw,w; sd`.
-> - Full Linux kernel build and NXP CAAM hardware tests were not run; `git =
-apply --check` passes cleanly on commit `c7e6e95444`.
->
-> Fix:
-> In `get_drv_ctx()` (`drivers/crypto/caam/caamalg_qi.c`), load `ctx->drv_c=
-tx[type]` on the fast path with `smp_load_acquire(&ctx->drv_ctx[type])` and=
- publish it under `ctx->lock` with `smp_store_release(&ctx->drv_ctx[type], =
-drv_ctx)`.
+> Verified directly against the target source tree; full project build and =
+hardware test were not executed in this environment.
 >
 > Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 
 [Severity: Low]
-This fixes a concurrency bug in get_drv_ctx() originally introduced when
-caamalg_qi.c was added.  Should this include:
+This fixes a memory-ordering bug introduced when commit 41a9aca6a2f3
+("crypto: cavium/nitrox - Added support for SR-IOV configuration.") replaced
+set_bit() and clear_bit() with atomic_set() while leaving
+smp_mb__after_atomic() unchanged.  Should this include:
 
-  Fixes: b189817cf789 ("crypto: caam/qi - add ablkcipher and authenc algori=
-thms")
+  Fixes: 41a9aca6a2f3 ("crypto: cavium/nitrox - Added support for SR-IOV co=
+nfiguration.")
+
+> diff --git a/drivers/crypto/cavium/nitrox/nitrox_main.c b/drivers/crypto/=
+cavium/nitrox/nitrox_main.c
+> index 54b2db6bb5d01..ad791ec0fcc62 100644
+> --- a/drivers/crypto/cavium/nitrox/nitrox_main.c
+> +++ b/drivers/crypto/cavium/nitrox/nitrox_main.c
+> @@ -489,7 +489,7 @@ static int nitrox_probe(struct pci_dev *pdev,
+> =20
+>  	atomic_set(&ndev->state, __NDEV_READY);
+>  	/* barrier to sync with other cpus */
+> -	smp_mb__after_atomic();
+> +	smp_mb();
+> =20
+>  	err =3D nitrox_crypto_register();
+>  	if (err)
+
+[Severity: Medium]
+Does placing smp_mb() after atomic_set(&ndev->state, __NDEV_READY) leave
+ndev publication unordered against prior initialization stores?
+
+nitrox_probe() adds ndev to ndevlist before initializing bar_addr,
+nr_queues, pkt_inq, and stats.  Because atomic_set() is relaxed, a barrier
+after it orders the store before nitrox_crypto_register(), not after those
+prior initialization stores.
+
+CPU0                                CPU1
+nitrox_probe()
+  nitrox_add_to_devlist(ndev)
+  ... init ndev fields / stats ...
+  atomic_set(&ndev->state,
+             __NDEV_READY)
+  smp_mb()
+                                    nitrox_process_se_request()
+                                      nitrox_ready(ndev)
+                                        atomic_read(&ndev->state)
+                                      read ndev->pkt_inq  <-- stale data
+
+On the reader side, nitrox_ready() uses a relaxed atomic_read() before
+nitrox_process_se_request() accesses ndev->nr_queues and ndev->pkt_inq.  A
+reader seeing __NDEV_READY on a weakly-ordered CPU can see stale or
+uninitialized fields, risking corrupted statistics or a NULL dereference.
+
+In addition, nitrox_pf_cleanup() and nitrox_pf_reinit() in
+drivers/crypto/cavium/nitrox/nitrox_sriov.c update ndev->state with bare
+atomic_set() calls while freeing and reallocating pkt_inq and ctx_pool on a
+device still in ndevlist.
+
+Using atomic_set_release(&ndev->state, __NDEV_READY) paired with
+atomic_read_acquire(&ndev->state) in nitrox_ready(), across both
+nitrox_main.c and nitrox_sriov.c, would provide the needed ordering.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782913186.382446=
-0.109159275563005244@otcaix.iscas.ac.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782992658.385236=
+8.3355380315791405700@otcaix.iscas.ac.cn?part=3D1
