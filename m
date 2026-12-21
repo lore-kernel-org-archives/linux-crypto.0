@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797798668;
-	b=lvv7EJ/BcwVFNsTusqiveICmoo8tM7HP+7/oJbVwkiUhbssxotcqD2uSuIPnhuQAssVq
-	 uzSqKIx4dCnTTCoalm1WHbfcJbGdoaKB3niH+SIIVuDoX30nOtEJh3Z2qN1wjk1Zh+GfI
-	 MucF/D1KQUBYIm0s/cOnezAx9DE05TIxb0jXsZKePaQS1JxLxlXzv5n+VAabaUJmW73QS
-	 x7+9bbPs/AWA9CvvDcF8R5eDKCn4mzHKXcm/5fGjKWpP8z2npoOKNQQoSWgJPJ9Qkl6/M
-	 hxxapI6iv9ODpsw5CeFJgokSm3qgKbJUkYsDtcKh+B+eAKtSWWC8fu1shiS4GH8w4SQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797798668;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=CfioVC73L72cITt0LQ9JCDgED2HOyw5Edh81jwrIiog=;
-	b=TegzPfmvN25TfMKlLSUBI6fup82Nent3kImx1vNMNczf7G9M7axWl4Lti2xh91cu0lDX
-	 WAcNXxDlUi7WgwghsajWppTT7r1ddDOKp4l3yFAca3NfDCt8V4TP5DaD5igSiWmRwlKCB
-	 DkfioPSN6TXAwTDcmbya480embN5sHEUPB9qmKsK12iqBAHbBatti/LJwob5Vh7SToqEd
-	 L8zAwgrR1aWzkhQ0sBK9dhNTaKAV7MfDOJulaQCLPBzN/+miWZynTG70B0hR4HKXQ1W5r
-	 EHrzw6e9pjMvlUwZGl4Q2Dm1O3Ucb1bw5NYZ3b7sYkW7Svab1cTM1jGegYk123kA5cg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjuSVfti;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797811331;
+	b=o9VB3i8hhIpQ7KIhoQgHyLdc8rAGauOq8rvv511llbFOf0kRkCDnv2+QB36SzFSmClBc
+	 m4QxYLFBzAjF/GWH+pDr0WjVOb/U2vxUMQxVdVP5BVCfg3QdN3aG2pZQcHZHrbpVO/WFF
+	 18CoxokstGx1LYPusKNNaNSoD4Eq5uZm0aiDy/SMXIjIacOMU9zrG4rAML4Std4XJ4LAP
+	 /2AYBs+IciiAHbnPh8AbuS+lwoP9XNgsah4hTMThoqYCdl06v8oDZQRL1knq3ZqLe97pS
+	 FWVpLyAynpNkPWprm12VCfY/dvH3Yukj1W6Z4mfzFUmetCEsZ0NSMkxP81jdTGNkdLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811331;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
+	b=o1Y2aWnxj2dFJFOQAqzQFTo6zO2J47mNcFMxbbJXYj+ushEXmmsvSkDuY0El1wk+I1sr
+	 7gaYjYAkWGd9K6Kc9/Az0f8NlYPq+GBTcuFYmYnAmmspPIPtTmtzqnSbOvFLLIY1OoWnI
+	 EPsyeLpndJEg2fH1SJqO+fNZjPtkR/Zbh2yIweZ4oQgzGqETi0LNcafRycFQ6PMA4EnLY
+	 b/IhfjN8Q+4JvviyE3snMYEd6h7wda2b+LM3cGii0qT/0PBaWHAUw0+XuLRDW+DmUPGvz
+	 H4520Lo2/y9E/PtNPeVU9qornnjomhd7ktpk7lnulT51g+4w0whP5Nap8OlF800/+Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=paulm.com;
+	spf=pass smtp.mailfrom=paulm.com;
+	dkim=pass header.d=paulm-com.20260707.gappssmtp.com header.i=@paulm-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hhfPehJg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7917E606A31A;
-	Sun, 20 Dec 2026 20:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B346D606A31A
+	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 00:02:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B346D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=paulm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paulm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjuSVfti
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EE8B1F000D9;
-	Sun, 20 Dec 2026 20:31:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797798668;
-	bh=CfioVC73L72cITt0LQ9JCDgED2HOyw5Edh81jwrIiog=;
-	h=Date:From:To:Cc:Subject;
-	b=MjuSVftisBUHCXDri/7YcLCnD1wSG8ajWU6q3yOcxh7JCJkzzMZ5SUGLigXIqbInV
-	 dlEWoFFJo6epS/Gr0ES6pecEGYWUGjLris9CyfkLzvUXyf/7fIbaAUPdo9SJ8Qgm6t
-	 GXeVHkqZixSSTkyGhFA3EWgIJF4Eqayf5XNgtuweKMgezZJzlbyIsiDiYLr6TKF85J
-	 74sG4nw19tSdN7Mmpi/oYOHDqV9bspqvPOQ9jKQUrAkr5MwhIRWFomr71aICN7rqwr
-	 xkiOPalfVdHvVCT3GrCfBHhhiOpouZ11SlIsFG/X8ur8+IVDkfDVF+BGodXX3xDI+F
-	 R2oXqSnzTZIfw==
-Date: Sun, 20 Dec 2026 12:31:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Emanuele Rocca <emanuele.rocca@arm.com>,
-	Lukas Beckmann <lbckmnn@mailbox.org>,
-	Shreesh Adiga <16567adigashreesh@gmail.com>,
-	Vedant Dave <vedantdave354@gmail.com>
-Subject: [GIT PULL] CRC updates for 7.5
-Message-ID: <20261220203104.GC9722@quark>
+	dkim=pass (2048-bit key, unprotected) header.d=paulm-com.20260707.gappssmtp.com header.i=@paulm-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hhfPehJg
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c530a7692bcso524337066b.2
+        for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 16:02:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797811329; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B7uVNEY67UJEW09mRZt0v63vwmSG2QUEmoh7xpxNZj9GTNBBcVOKTVTBOIvXxLQ1id
+         BwgabAYLcQKUulbr9fEWKC3c3iu3ERmEeVCxuUNL2XBJ8y9RG1N4EjJ09E1J6WLNMH4V
+         QWcZAE/z6NO/D/b/KSoBZcog1NihX5i75TbUuY1N4Ez0hkE/DsWhXliJNW0xnrxcHPSA
+         BsOPx1jgs9bX0p1S1KMD/FFdASSeXWqPzuxDOJJvVvlsTxdz2FVyEHr3nXP5RLhP3j3t
+         Pl1wX5u1mnOTRdgo5zdQgyPMW3CG2bEY4QgK3YHr6RORt7mjwsh2psNGK/N1IIDHzn9g
+         fxKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
+        fh=1BISGRALX6MxCJjyDpoSx/jKe44jOnzdBVyOGlkAqJ8=;
+        b=aeeClk32S5yh4NhBwj6EX3R1nPiAJ+Kdws3kgmEy+NWQJXyU9xSVLxjHCcqG5Im7YZ
+         whDzYAyWXq1rsz6HvelFNbCkrwfeBWRbiB8zAU4w9/SbcamoTDBz8JVVRbg+msnB9SJh
+         G3ADkshtQK9Rc3AJHqP9hegt/e2K7gKNU/L6y8cwPSVLhU+RnPEHhBSkGt400bjMcxBZ
+         Jd8tQCNiyB2Qv9ZEnP6T3hNRMX4XvbYtyz+Ynq+uBJWBTi5i0f75L+CGme2BxfBRIqGM
+         IM5uQsxe2JBHPRmrqfQ60gLZbJFzylfMWb4sJDTFmvLN6CrGIMo1Rr2/sJDhGm6aI0Ga
+         8WGw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paulm-com.20260707.gappssmtp.com; s=20260707; t=1797811329; x=1798416129; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
+        b=hhfPehJgNLn7Dpn0JNZYybKu2SjazrfemM1/OB/KQwgehmmE69dm4OLnF6pafJ4e+7
+         3od3IOkw0VrpxRfBpO77IdjcJLXbpzNgF/xVfSXS/UQBP08PUIoyDiQEJoBhvQ3PMEHP
+         OWgmAeGboB1ZWbbp4DAEAVgpPgkH+TkCUGm5JbFli9z5NEEA6IA5hFM/NKADZGRS6UuO
+         PpyQMADYD10RoLW8nxxMX+Fv1zTp0oyW7b+V3SVi4CsVxbLBPB3uV0Abzcfy5+eyr8yB
+         1gi1K6GmxugCEZlY2EvQX/MqghV+N8S2iQp2yoz/p6XrDNGbJl3LsPu0wQqN1mAJp/6p
+         XkIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797811329; x=1798416129;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
+        b=jnwEI3GJ1HRkJaMRc2M2pxZSjsc0FI3JRMrx/diLmJ1UgOIBZjP5D10mH0XoGlLJG+
+         X+l2yxrF0BpurOp9y3y2m3ponNoIoPHBwvxuou8Xh2wxWO0o6M3iWzvvSUC/d0STg8t2
+         D+0GbBodTjr68S8TI2UodxKXb4bDrnV5hlQYxnWkA5OtmWHdntTjVmFX2UKBs2CJxNJ5
+         bxCWUY2Z9G83AXF/HnVt4YORbQo+fkcSMUzSpt/FbsTi/r8/won8POimqYsOVx8kF3kG
+         0uKa/PFH5Qjet/xz5fORh3s/eWb0RTlAftbX3nguNCHXA9CLX7H2PTWag11uhwefhJfr
+         AYrw==
+X-Gm-Message-State: AB4q+uHzoJ0kH+DgxOLt3fwnM+HpLGaOSxCCW4sHWlF//T2V7UvJm8CP
+	Mp+Fc3MTTfjAhUMIDjC6kBSOz1f8Wn4jc5Y5Scg8Z7l2tnK+vK2D7QXyJDTaRbl8XDXlkgl5T19
+	EK1c1m4N9uCGwYCSesaEPWOX9vvxNAg6Q2a9RiSNw
+X-Gm-Gg: AZFdTZeNuEnUmVBOODFngQZSl3SN0XfdQNf+4VlIL+KdNilmKRbXtgzoIML/di64qb1
+	1QHQDqG8wo7xI6ZWnOK7N4aep4WuEGd1+pmwcVYAg5GQDnvUWHQio+UxgvgBttkm2JPTynYI97X
+	jIhZi4XRneeU9Nn9RwG4p9+V0/kDlELCKOu4/E+l545oeUtp3ZRkLZ0c+zvpHUI/J4oquiFaBow
+	HzM/ZdkuJTi7ffxd4464iwiTRzIhyp4Dj4MHV4Kj3PrCmp4lheWpN0Ab8osfxiGN5DNUhob6JDA
+	MvN52OFvRfGqeHhFoimUCOzoE3WmBKHTmt6GvcvPANU0ZA2+S7/8+J7XPSVGlTcisB4lOG/qnul
+	jF+17YR0hDLSB4Y0Nf7pInLBEh595rP0/zu1zAzKghM2IKLmZyEDLp7gxLZyfMqp2nrIBBvIUWl
+	WxXMj5dFuMursGdf2jaUYlQi3Q4JgMMaUPS7z0Yihl5Ro/QUGHGIZL4su+afcCuy0qn7Z7NQsL/
+	RrK5Kc9wES5BIjYBNyQB/Xr2Ae5jS7DVw==
+X-Received: by 2002:a17:907:7ba0:b0:c55:6192:70f4 with SMTP id
+ a640c23a62f3a-c599c70c180mr306262866b.38.1797811328807; Sun, 20 Dec 2026
+ 16:02:08 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,62 +101,34 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+From: Paul Makepeace <paulm@paulm.com>
+Date: Sun, 20 Dec 2026 16:01:55 -0800
+X-Gm-Features: Aa3M54pn5-t5lpEJujaKgq2lh7eUFJJfDrs9sbG0NuuEAc-FuSFaTBaO9cLYHLE
+Message-ID: <CAMEJyivvwsQYJ1HFE7+g+s-WvrYALU_fkQ6FVYnMh9LUYxJuNg@mail.gmail.com>
+Subject: Re: [PATCH] crypto: rockchip - fix inverted hash completion poll
+To: Herbert Xu <herbert@gondor.apana.org.au>, Timur Kussainov <kusainov.timur@gmail.com>
+Cc: linux-crypto@vger.kernel.org, linux-rockchip@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
+I tested this on an RK3399 (Radxa ROCK Pi 4B), which the commit message
+doesn't cover (it was tried on an RK3288).
 
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+Kernel: Debian 6.12.122+deb13-arm64, with rk_crypto built out of tree
+from the stock drivers/crypto/rockchip sources. The only change was
+this one-line hunk (poll for RK_CRYPTO_HASH_DONE, 1000 us timeout).
 
-are available in the Git repository at:
+Without the change, every hash request whose length is a multiple of 4
+bytes fails with -110 ("HASH idle timeout"). Other lengths pass only
+because they take the driver's software fallback. The rk-sha1,
+rk-sha256 and rk-md5 self-tests fail at boot, with a WARN from
+crypto/testmgr.c and a tainted kernel.
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git tags/crc-for-linus
+With the change:
+ - the module loads with no timeout, "alg:" or WARN lines in dmesg;
+ - 1560 digests through AF_ALG on rk-sha1, rk-sha256 and rk-md5
+   (13 lengths from 4 bytes to 1 MiB, 40 back-to-back repeats each,
+   random data) all match hashlib;
+ - the ecb/cbc AES, DES and 3DES drivers also load with no
+   self-test failures logged.
 
-for you to fetch changes up to 966e6c049ab23652786b849afde92984fc90d3ae:
-
-  lib/crc: tests: Test longer lengths up to 1 MiB (2026-12-16 11:45:42 -0800)
-
-----------------------------------------------------------------
-
-Updates to the kernel's cyclic redundancy check code:
-
-- Optimize CRC64-NVME with 4-way folding on arm and arm64
-
-- Optimize Barrett reduction in CRC-T10DIF on arm and arm64
-
-- Opt out of initializing MXCSR and 387 state on x86
-
-- Yield the kernel-mode FPU section occasionally on x86
-
-- Make crc_kunit test lengths up to 1 MiB instead of just 16 KiB
-
-----------------------------------------------------------------
-Emanuele Rocca (1):
-      lib/crc: arm64: use .arch_extension to enable CRC and crypto
-
-Eric Biggers (3):
-      lib/crc: x86: Opt out of initializing MXCSR and 387 state
-      lib/crc: x86: Yield kernel-mode FPU section occasionally
-      lib/crc: tests: Test longer lengths up to 1 MiB
-
-Shreesh Adiga (3):
-      lib/crc: Add 4-way folding in NEON crc64_nvme implementation
-      lib/crc: arm64: Add NEON PMULL+EOR3 crc64_nvme implementation
-      lib/crc: Improve Barrett reduction for arm and arm64 CRC-T10DIF
-
-Vedant Dave (1):
-      lib/crc: Fix kernel-doc for crc32init_le_generic
-
- lib/crc/arm/crc-t10dif-core.S     |  46 +++++-------
- lib/crc/arm/crc64-neon.h          |  16 +++++
- lib/crc/arm/crc64.h               |   4 +-
- lib/crc/arm64/crc-t10dif-core.S   |  54 ++++++---------
- lib/crc/arm64/crc32-core.S        |   3 +-
- lib/crc/arm64/crc64-neon.h        |  49 +++++++++++--
- lib/crc/arm64/crc64.h             |  42 +++++++++--
- lib/crc/crc64-neon.c              | 142 +++++++++++++++++++++++++++++++++++---
- lib/crc/gen_crc32table.c          |   4 +-
- lib/crc/tests/crc_kunit.c         | 106 ++++++++++++++++++++++++----
- lib/crc/x86/crc-pclmul-template.h |  44 ++++++++----
- lib/crc/x86/crc32.h               |  31 +++++++--
- 12 files changed, 420 insertions(+), 121 deletions(-)
+Tested-by: Paul Makepeace <paulm@paulm.com>
