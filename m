@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797843748;
-	b=2K8jjecBD2qzdQfESd2WQr4kajqYNuWLa3EzxSCWxOWV4rdItwLwevVzV3uI8gGOWxTt
-	 /RaxMyG7F4Prf8bfrszJAwttfTHDLKlOJUhSj64a67+EHQd8GAgQDxMrIjXnnpjQ/vjGJ
-	 L1lDfrAKSpK75bfjt5Zio2tZcYliyABh1hDbt8Fajxim5XTFOa7gvaoOvAqv457UBR2Q/
-	 PV/NAfWvckHY557cyt6zee+8R0/Q9Zbl9aq8/YMA7xJ79MeewRAhgldOCz5cqVZ/YZTrH
-	 k9xxGketuk917LeSmdMS/DLFArI+UQi1BKl/AX8f+D0AsetW7x8RT7hkboVNoBQIuaw==
+	t=1797850998;
+	b=O2DUBsGGXMTVYuN4f+ks+z4W0yRWX4dW7DL4B2ftWY63GNOmesLxPkBvoTDuzDZtVSw8
+	 AvQ/punPGuIYovAkFy6ERwx7oPvjkXVIU0GKBNiWQydUs5uboZkvgieH7gdUjLYz/8ODQ
+	 lqtkr0Foc8D/xpHujwNQg5M7M3DrzwQtshPBVt9sbx21Srolr+/GWM7lwARKCbjUOlS2V
+	 5ooiq8cD45HEDs9wD8HZKH2KvqwCurF1+89YwN9vWLRjeFLaMPcYRAtMZ28BCju72b/G/
+	 KcCd5xtN92e7LLafbau8oRPhww1p3ABOilK81zXG/qOzQqn/LSPjItUGumXxXuWTrzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797843748;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aTuUMAurLb5a4L41IMzSAN+/8BsV7FVClMN9HarLhqU=;
-	b=LXFZ1vWvg3a9pqJpziSCtxLqPcL7oUXkRGmEyN/uo57z5nxXcC3IQ16WFEr7TzJn9dOU
-	 6gWJGyVhVe5j8gOrdC1Xu1HfgK4vstbgVxnUV3y36Nh9Q2gEsdEK/0DmyQBRVz4nvNlsb
-	 dKzFWUzvUcscf5eCTTIj4/ys9vQTMhBQnvrZIKZq1LFP9tURyPTkKiEPTevMtkQyYhiS4
-	 GVD+9XXLIjX7psBx32GK4uF6YoSf0kcwOUE0lAdMVh+2rwxgo2Hkb4cK3TaBpzrH+7eU2
-	 lzPNvRLXCbCp11hTFyUFl0s0bar5uNWi2MYmuCc3n6+yRMny5djcYPsJueGSBxyWpSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797850998;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EwqwwKJIvKbhlGcJpntFMXHhIA4F9L++OSyFUFyrW8g=;
+	b=jdIcm0mL//Yhn9pyYtRsOKv6QPCuFLsSBofOXmP3h75VwYgKAxZ0ukJOJl/VB5lozB4e
+	 0ABLoASo76J8leNBHuTYzD407TmWbI5AJmoIlC9bFOdqk36+cESYeie0G36rtAx0lC4An
+	 1iSDizGg9jMs+WWfmewDsSLBh3LUZoyy/byQCvlYxSWeuQ8Dvf1kyFbj5jVujpu/reyo6
+	 RoBxe6oT4TqhWKeNMuWKhOhRfEKWBl0c1PbQoAicQ3D2OAZ3LY/U9OdtVvgn7qTVXT5ul
+	 QR6wSM4HriflhjdBDVIQVf/HB1GO7tt1RTfM5ckTEsvPt3ib3O+AQrfMbHFunO0hZQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+BYw+Cj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkBKfpzf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 230C0606A31A
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 09:02:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C2C606A31A;
+	Mon, 21 Dec 2026 11:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D+BYw+Cj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699091F000D9;
-	Mon, 21 Dec 2026 09:02:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lkBKfpzf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDA01F000D9;
+	Mon, 21 Dec 2026 11:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797843747;
-	bh=aTuUMAurLb5a4L41IMzSAN+/8BsV7FVClMN9HarLhqU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=D+BYw+Cjj8GqSPEEpLTe5Lojh6hKlZgWRBcIyKXH0rjbb0BZhFQGyEXxCBvOYP4vK
-	 goLgIRR4D5AvP/99m2HfFTz9mYY/8p4ml82v13FaHtw9/aATIqgJwIoBGGHnW3kzlx
-	 E5SVyyXUW3InhILneS81eL3ZbriIESOgpoF2k9f94Rvsp0kZgq+I+ZfWis6Pi7VlVU
-	 wg9+lQQnM+M1OWJdOLMad23JMb9pUrrxnLBIJDJj1Ow2HLLkgeM/jCh31bH61OcsAK
-	 oRh++QcpQocooeBugUvwbOnkhZkeHxRJLxDdjhWxIcrdeMNJsYwrLXEamJdjeeb6Id
-	 toGNegt8Vd/lA==
-Message-ID: <sashiko-outbox-281303@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/3] crypto: zstd - call zstd_end_stream() until it
- returns zero
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohamad Raizudeen" <raizudeen.kerneldev@gmail.com>, herbert@gondor.apana.org.au, terrelln@fb.com, dsterba@suse.com
-Cc: davem@davemloft.net, wujianyue000@gmail.com, suman.kumar.chakraborty@intel.com, linux-crypto@vger.kernel.org
-In-Reply-To: <20261221085306.17907-2-raizudeen.kerneldev@gmail.com>
-References: <20261221085306.17907-1-raizudeen.kerneldev@gmail.com>
- <20261221085306.17907-2-raizudeen.kerneldev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797850998;
+	bh=EwqwwKJIvKbhlGcJpntFMXHhIA4F9L++OSyFUFyrW8g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lkBKfpzfQEEr8gIiG+gLNg6QJppeJvXbruyyPYw6HBnkBRwUtwin/9g7ck4Zl9pvS
+	 i5rXg/Gs+KxqBDkk6TVIK+59A0jmmBEYsihAnIqVdGWTjZyIZkH//JerujQs7+FTN7
+	 MRDD0IiDQV8G9MYqHlHjODQLTMbhFyYFFO/iw0KJO2fRUoiR4/dk4QMzblGZadz/LA
+	 91+MUuEl96trAEV+oOtjSkZNbG6yT6SZ1RJoqXLMLeHCpSUjNR86uIiBef6GMy2At5
+	 iw1Z6L9vGnofnlp0MsWR6zN+ZEiLBQCjtifjrlY3+uBm+RlF8UAms7N5CuMsxxIMSL
+	 /YTRvhHa0Ki+Q==
+Date: Mon, 21 Dec 2026 12:03:16 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, 
+	Herbert Xu <herbert@gondor.apana.org.au>
+Subject: Re: [PATCH] dt-bindings: crypto: qcom,inline-crypto-engine: document
+ the Seca ICE
+Message-ID: <20261221-accelerated-speedy-silkworm-2a46db@quoll>
+References: <20261211-seca-ice-v1-1-e33514f059cc@oss.qualcomm.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,83 +61,26 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 09:02:26 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261211-seca-ice-v1-1-e33514f059cc@oss.qualcomm.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: zstd: duplicated zstd_end_stream() dst-walk loop in
-  zstd_compress()
---
 
-commit ddb81b025b6f2b73a2e51ebebaf0083755c9513c
-Author: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+On Fri, 11 Dec 2026 15:33:28 +0100, Bartosz Golaszewski wrote:
+> Document the inline crypto engine used by the UFS controller on the
+> Qualcomm Seca platform.
+> 
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/crypto/qcom,inline-crypto-engine.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-crypto: zstd - call zstd_end_stream() until it returns zero
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-This commit loops on zstd_end_stream() in zstd_compress() so that any
-remaining buffered frame bytes are written across subsequent destination
-segments until it returns zero.
+Best regards,
+Krzysztof
 
-> diff --git a/crypto/zstd.c b/crypto/zstd.c
-> index 2a3a487c6dbb3..bd837b213acfe 100644
-> --- a/crypto/zstd.c
-> +++ b/crypto/zstd.c
-> @@ -182,10 +182,39 @@ static int zstd_compress(struct acomp_req *req)
-> =20
->  	pos =3D outbuf.pos;
->  	num_bytes =3D zstd_end_stream(ctx->cctx, &outbuf);
-> -	if (ZSTD_isError(num_bytes))
-> +	if (ZSTD_isError(num_bytes)) {
->  		ret =3D -EIO;
-> -	else
-> -		total_out +=3D (outbuf.pos - pos);
-> +		goto out;
-> +	}
-> +
-> +	total_out +=3D (outbuf.pos - pos);
-> +
-> +	/*
-> +	 * zstd_end_stream() must be called until it returns zero: a positive
-> +	 * return means that the rest of the frame is still buffered inside
-> +	 * the library.
-> +	 */
-> +	while (num_bytes) {
-> +		dcur =3D acomp_walk_next_dst(&walk);
-> +		if (!dcur) {
-> +			ret =3D -ENOSPC;
-> +			goto out;
-> +		}
-> +
-> +		outbuf.pos =3D 0;
-> +		outbuf.dst =3D (u8 *)walk.dst.virt.addr;
-> +		outbuf.size =3D dcur;
-> +
-> +		num_bytes =3D zstd_end_stream(ctx->cctx, &outbuf);
-> +		if (ZSTD_isError(num_bytes)) {
-> +			acomp_walk_done_dst(&walk, 0);
-> +			ret =3D -EIO;
-> +			goto out;
-> +		}
-> +
-> +		total_out +=3D outbuf.pos;
-> +		acomp_walk_done_dst(&walk, outbuf.pos);
-> +	}
 
-[Severity: Low]
-Could zstd_end_stream() be folded into the existing outer destination-walki=
-ng
-loop instead of duplicating it here?
 
-The outer loop in zstd_compress() already handles acomp_walk_next_dst(),
--ENOSPC, outbuf setup, total_out accounting, and acomp_walk_done_dst().
-Keeping the standalone zstd_end_stream() call after acomp_walk_done_dst()
-alongside a second walk loop duplicates that logic and error handling.
 
-Finalizing the stream inside the outer loop before acomp_walk_done_dst() on=
-ce
-data_available becomes false (similar to deflate_compress_one() in
-crypto/deflate.c) would remove the duplication and the extra pos variable.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221085306.1790=
-7-1-raizudeen.kerneldev@gmail.com?part=3D1
