@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874183;
-	b=1+zqlF1264msMYg4kTkxMVzmHPEvqKXmNKL1ZAUCWBe022VXkCnoONha/FfgcXAs+wq3
-	 mIcRPlmrecRYTgRPl17sPfVTMhbh5YgrEcsK5IqBeI1rL12gG9JVQdREV3OtLZvVQ+WbQ
-	 jGTc64tqjDkU7g0yXM7MK9yaCzYwrqbbcdSRNRDDT2Iid/0VCQIhGl+uFj23vMtCX2K0p
-	 1hukmKQu7Iv4GeqJgR+cRbEyLsCYPIEfr0IuRvx2cJ/bJ82GhXjhAvLdinqgrr1IRaqMj
-	 q9xXkicDkCpcaTimp4Uz82pctri+LmuYK2e4yYOlIj3mWchWAk07h5I3JW64EGmqeag==
+	t=1797874319;
+	b=nHq7hbrBDYdnYPn3/t89a96VRoJqGrGhWZn/XlBknXpaHeLX7ix7XHYezGLumxRY/uQZ
+	 EBrc2hA1VOUZu6ycPqwQuQVSnjZ1DT88mI/j58xPf3CSNA7MAiCyh1Tj3W8Ua9sz1hur3
+	 OWWEFFaSKn2NXpa4nWeYjgkqZWnmaUtLnrXGn12VGelR9wQnfHpvYd0iGvpsxtiEIbOTI
+	 93EenKCaB3iv18jG355JNzvbkLs6ErmXqxfdSCj3dXC7as3+fX+zE1cuYGA6THrvjvnFH
+	 LCfU5O8WG89XXzH4Bp5TIG1WYVptEEqDOef/k0pjAoKUmkzYGHL+wFbHv7XIaOZqXZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Sfeaiv0mFUpmlW+5xjVLmky7LPyvBHj/DzjpS/SFS1A=;
-	b=Gz9A9+eqSemV+pHs8g3VplqQ+v8Mu9Bev68SBhizgDx6KYA6lg3AdgNp4a20/2aIoi5x
-	 IL1VBMQeVxPr7hjDNl6ko6Dt0MfrPgb06fZmLM+X7ptAUyBRCecvu4BfE5cMhUGBgm8/q
-	 MaadzLx49di9O2gP8zWX0Acf1ifls1zcrDHap2Rm6jxE6AttU55kGjZi2HDMsF6ekVkU5
-	 SdL17NmO2LbJaUwo3Zu9lOLbuJLsTdXPG/EKG2ZGScEWnxiz8e/jjE2Zo1yJ/BK/nvi/b
-	 z28NvZRnjcJzq5jvkxXrzuLzb9ZC6osmW9nhhhrPdTIjrVng5ygxzORq32H9JGnrB3Q==
+	bh=kyXN2gEngvGhTqOlrqXARpkArwzOs0SMgcy6Sv9wgOc=;
+	b=5nArWEPxNHy3318I/LWmMbnP196MMMGnN1MOMOHyiWTqEMq96Vc01lYxBCkRgsdB48Sw
+	 rRahXOCSdS6v6N1GFaCrpj1atEDLb2evES8kNqf8/pBv2gxLK2FmY4WOM7MZa0hYyx5YR
+	 SrgleLUcdZFr20eBeGKq3cSbTK6Bsi1LM2tZ5AG2TSjrd1/zRtQm+pGXaZ57dKTFyLddH
+	 FJXl3evtUP5ygE2H87cB3rkP1cJHhC2dC4BTIf+FVGvJSiDL3UUryMs2UfUoKRGXE0b4m
+	 md7HXs9gv7jB8pnIo6WY1yor1ad/EwyHzklr1cWuZ3W4XCqWbg06/F646TsUK2UlX0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVc9CMy6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2DZgBeT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C336078BF8;
-	Mon, 21 Dec 2026 17:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 250EC606E125;
+	Mon, 21 Dec 2026 17:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVc9CMy6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12C61F000D9;
-	Mon, 21 Dec 2026 17:29:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N2DZgBeT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7E451F000DA;
+	Mon, 21 Dec 2026 17:31:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874183;
-	bh=Sfeaiv0mFUpmlW+5xjVLmky7LPyvBHj/DzjpS/SFS1A=;
+	s=k20260515; t=1797874318;
+	bh=kyXN2gEngvGhTqOlrqXARpkArwzOs0SMgcy6Sv9wgOc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VVc9CMy64YVvKs9gJUBqXP/J6Osgb76PuhXwO8vxpI8+g/nuz+RymxwFS32ujKXpL
-	 MuevdaD94oRf5H336dcywWxUQ96mYv3C7oAE7jDc1xjwyQ+tFY2/1/7oJI2NfD5rc8
-	 D23nkLGnNg1wd0ZvqTL/i7p/KPP/7Y5j4FMNZIvyH8AmOnAt5XNqhKZsNixb23xyzp
-	 MG/78L3HwWkTFWNCRdLgS6bLq0GPa9Z1/ZNxTokz2xqz/NooYrBIoPVfyh5HVbE6Lz
-	 s/HfRyjXBqqSLINw5s1VTjSFj9sPBDLZaIkNFSxPrFT0bId8dOGIo5W6uBKgvXtWTl
-	 3vkA6c0po5n8g==
+	b=N2DZgBeT2C8I20ZzaMrUhhRa5RUCNSgyzX6LFq6095RLX3Lua7fAx1wpBBV1sWrRD
+	 AFU2YUL81YV14b+jLX0abaZKzaTiTRVDQrgcvOAXK8WtKwZ0zE+W0ZV41oQ4+BrdWH
+	 nOIFQ+xMImla0YJImZF1pfe4RZDpCdNOOfu6llb0ZL1ZVnQFhHthHCWdQnlIrJLSz3
+	 idsZTPVLBjJOY3VPtmJA0HbkKUsEMjrsOYmNV8M8wImEAlmbTWa7Uoor5hpS6hTAVV
+	 G1vbqy0vTO45bz+iIRA/7cdev+7BE+nHrAK6jLuNUO271vx3Aq7B3zLftmeKvYAouM
+	 To54OX2n/Y4dA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emanuele Rocca <emanuele.rocca@arm.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: "Justin M. Forbes" <jforbes@fedoraproject.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	sgoutham@marvell.com,
-	gakula@marvell.com,
-	sbhatta@marvell.com,
-	hkelam@marvell.com,
 	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	bbrezillon@kernel.org,
-	arno@natisbad.org,
-	schalla@marvell.com,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] octeontx2: use arch_extension to enable LSE
-Date: Mon, 21 Dec 2026 11:57:19 -0500
-Message-ID: <20261221171316.1184659-524-sashal@kernel.org>
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] crypto: algif_hash - Allow hmac(sha512) for unpriviledged users
+Date: Mon, 21 Dec 2026 11:58:33 -0500
+Message-ID: <20261221171316.1184659-598-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -80,358 +70,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emanuele Rocca <emanuele.rocca@arm.com>
+From: "Justin M. Forbes" <jforbes@fedoraproject.org>
 
-[ Upstream commit 9142c2f8f84bf4eafe23e9d68b6ba016a60300c0 ]
+[ Upstream commit 80fb9a85807177d3ca64746d59a68b1c6e8f20a6 ]
 
-Instead of using ".cpu generic+lse", use ".arch_extension lse" to
-enable LSE.
+By default users cannot run sha512hmac with the current set up. This
+is problematic because our kernel builds call this for FIPS compliance.
+Rather than have anyone turn off af_alg_restrict all together, let's
+allow a common use case.
 
-The ".cpu generic+lse" directive replaces the assembler's current feature
-set with generic+lse, dropping other previously enabled features. In
-contrast, ".arch_extension lse" enables LSE while preserving the current
-feature set.
-
-For example, the following code is rejected with "selected processor does
-not support retaa", because ".cpu generic+lse" drops PAuth even though it
-was enabled by armv9-a:
-
- .arch armv9-a
- .text
- .cpu generic+lse
- retaa
-
-We encountered this issue while building the kernel with GCC configured
-using --with-arch=armv9-a. Since Armv9-A includes pointer authentication,
-GCC can assume that PAuth instructions are available and may use retaa
-when generating PAuth-protected returns.
-
-Signed-off-by: Emanuele Rocca <emanuele.rocca@arm.com>
-Link: https://patch.msgid.link/20261005162137.71397-1-emanuele.rocca@arm.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Justin M. Forbes <jforbes@fedoraproject.org>
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9142c2f8f84b` to the checked-out v7.3.6 tree
-(`1a0388846138`).** I reproduced the reported `retaa` assembler error in
-two v7.3.6 driver objects, one networking and one crypto. Both built
-with the same Armv9-A compiler flags after applying the four-line fix.
-As a regression check, I also built both objects for Armv8-A. Their
-`.text` sections were byte-for-byte identical before and after the
-patch.
+**Backport `80fb9a858071` to the checked-out Linux 7.3.6 tree.** Its
+default AF_ALG policy makes an unprivileged `bind()` for `hmac(sha512)`
+fail with `ENOENT`. Fedora’s kernel RPM build uses `sha512hmac` to
+generate HMAC files for the kernel and unified kernel images. The one-
+line change restores that operation while allowing build hosts to keep
+`af_alg_restrict=1`. In 96 before-and-after policy test cases, that
+single permission decision was the only result that changed. [Local
+allowlist](/home/sasha/linux-cve/crypto/algif_hash.c:26) · [Fedora build
+report](https://lore.kernel.org/linux-
+crypto/asE128W4CxHDCFiB@fedora64.linuxtx.org/) · [RPM
+spec](https://gitlab.com/cki-project/kernel-ark/-/blob/os-
+build/redhat/kernel.spec.template#L2485)
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | The subsystem is `octeontx2`. The action verb is “use.”
-The stated intent is to enable Arm Large System Extensions (LSE) in the
-driver’s inline assembly while preserving the assembler’s other enabled
-features. |
-| 1.2 Tags | The commit has `Signed-off-by: Emanuele Rocca
-<emanuele.rocca@arm.com>`, the `Link` below, and `Signed-off-by: Jakub
-Kicinski <kuba@kernel.org>`. There are no other trailers in the commit.
-The original submission and a review reply supply additional evidence
-recorded in phases 3 and 4. [Original submission](https://patch.msgid.li
-nk/20261005162137.71397-1-emanuele.rocca@arm.com) |
-| 1.3 Reported failure | Rocca encountered a kernel build failure with
-GCC configured using `--with-arch=armv9-a`. GCC could emit `retaa` for a
-pointer-authenticated return. An earlier `.cpu generic+lse` in the same
-assembly file had reset the assembler’s feature set, so the assembler
-rejected the return instruction. The report includes a short assembly
-example and names no specific kernel release. |
-| 1.4 Hidden fix | The neutral subject understates the impact. The body
-describes an observed compilation failure, and the local object builds
-reproduced it. |
+| 1.1 Subject | Subsystem `crypto: algif_hash`. Verb `Allow`. The stated
+intent is to permit unprivileged use of the existing HMAC-SHA512
+algorithm. |
+| 1.2 Tags | `Signed-off-by: Justin M. Forbes
+<jforbes@fedoraproject.org>` and `Signed-off-by: Herbert Xu
+<herbert@gondor.apana.org.au>` are the complete trailer list. There is
+no formal test or review trailer. |
+| 1.3 Body | Forbes reports that `sha512hmac` fails for ordinary users
+under the default policy and that his kernel builds invoke it for FIPS-
+related packaging. The message gives no kernel version, stack trace, or
+errno. The local code establishes the errno, and the mailing-list
+discussion identifies the packaging step. |
+| 1.4 Hidden fix | The word “Allow” describes a compatibility fix. The
+original restriction commit added a capability requirement to an
+operation that userspace could previously request. The existing table
+comment even names `sha512hmac` as a consumer. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | Two headers, four additions and four deletions. There
-is one directive replacement in [otx2_common.h](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h:789) and
-three in [asm.h](/home/sasha/linux-
-cve/include/linux/soc/marvell/octeontx2/asm.h:17). |
-| 2.2 Each changed site | `otx2_atomic64_add` enables LSE before
-`ldadd`. `otx2_lmt_flush` does so before `ldeor`, `cn10k_lmt_flush`
-before `steorl`, and `otx2_atomic64_fetch_add` before `ldadda`. At each
-site, `.cpu generic+lse` becomes `.arch_extension lse`. The four
-instructions, operands, constraints and clobbers are unchanged. |
-| 2.3 Mechanism | This is a build-correctness bug. The old directive
-selects a CPU feature set that drops pointer authentication. The
-replacement adds LSE to the active set, allowing the assembler to accept
-both the driver’s LSE instruction and a subsequent `retaa`. |
-| 2.4 Quality and risk | The edit is confined to the `CONFIG_ARM64`
-implementations. GNU `as` accepted all four LSE instructions followed by
-`retaa` with the new directive. On Armv8-A, the old and new directives
-produced identical instruction encodings in the assembly test and
-identical `.text` in both driver objects tested. |
+| 2.1 Inventory | One file, `crypto/algif_hash.c`, with one insertion
+and one deletion in `hash_allowlist[]`. No function changes. |
+| 2.2 Before and after | Before, the entry’s zero flags require the
+caller to pass `af_alg_capable()` at restriction level 1. After,
+`AF_ALG_UNPRIVILEGED` satisfies the check for the exact name
+`hmac(sha512)`. `hash_bind()` can then proceed to normal algorithm
+allocation. |
+| 2.3 Mechanism | An access-policy mismatch causes a deterministic
+failure on the normal socket bind path. `af_alg_check_restriction()`
+deliberately returns `-ENOENT` for a disallowed algorithm. |
+| 2.4 Quality and risk | The patch uses the flag already used for `sha1`
+in the same table. The security trade-off is specific: an unprivileged
+process gains access to this keyed hash through AF_ALG at level 1. Level
+0 already permits it, and level 2 still rejects AF_ALG socket creation.
+|
+
+[Restriction check](/home/sasha/linux-cve/crypto/af_alg.c:138) · [Hash
+bind callback](/home/sasha/linux-cve/crypto/algif_hash.c:401) · [Socket
+creation check](/home/sasha/linux-cve/crypto/af_alg.c:565)
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame and first release | `otx2_atomic64_add` acquired the
-directive in `caa2da34fd25` and `otx2_lmt_flush` in `3ca6c4c882a7`, both
-first present in v5.6. `956fb852181e` moved the latter into the shared
-header in v5.11. `4c236d5dc8b8` added the CN10K flush site in v5.12, and
-`af3826db74d1` added the fetch-add site in v5.16. All five commits are
-ancestors of local `HEAD`. These release tags establish provenance only.
-|
-| 3.2 `Fixes` target | The committed message has no `Fixes` trailer. The
-original email does name `caa2da34fd25` (“octeontx2-pf: Initialize and
-config queues”). Its diff adds the exact `.cpu generic+lse` and `ldadd`
-pair. It accounts for the earliest atomic-add site. [Original submission
-](https://patch.msgid.link/20261005162137.71397-1-
-emanuele.rocca@arm.com) |
-| 3.3 Related history | `c4246f4cce05` later changed the atomic-add
-helper’s pointer typing. Blame still attributes its assembler directive
-to the original commit. Recent changes to these headers include queue
-and driver fixes. All four old directives survive in local `HEAD`. |
-| 3.4 Author | The path-limited author search found only the candidate
-in the upstream Marvell networking and SoC paths searched, and no match
-in the local Marvell networking, crypto and SoC paths. `MAINTAINERS`
-lists Geetha sowjanya among the driver maintainers. Rocca authored the
-patch, and Geetha supplied the test endorsement. |
-| 3.5 Prerequisites | No prerequisite commit is needed. The local tree
-already uses `.arch_extension lse` in [the arm64 LSE
-preamble](/home/sasha/linux-cve/arch/arm64/include/asm/lse.h:7). The
-candidate alone applied and built. |
+| 3.1 Blame and introduction | Blame attributes the current initializer
+to `185c67edbb7cb`, which converted a privilege boolean to flags. The
+behavior originated in `2f204fe718f5b`, which added the default
+restriction and marked `hmac(sha512)` privileged-only. Ancestry checks
+place both changes in v7.3-rc1 and the checked-out release. The first
+mainline release with the restriction was v7.3. |
+| 3.2 `Fixes` | No `Fixes:` trailer. I checked the introducing commit
+directly. Its diff adds both the privileged-only entry and the
+restriction check in `hash_bind()`. |
+| 3.3 File history | The restriction and flag conversion are the two
+most recent changes to `crypto/algif_hash.c` in this tree. A related
+core change, `68554337b4aa6`, stops scanning after an exact match. It
+retains the same privilege decision. |
+| 3.4 Author | The path-limited history also shows Forbes’s earlier
+`e56e189855966` crypto configuration change. `MAINTAINERS` lists Herbert
+Xu and David S. Miller for the Crypto API. Xu signed this commit as
+maintainer. |
+| 3.5 Prerequisites | Both the allowlist and `AF_ALG_UNPRIVILEGED` exist
+in 7.3.6. The candidate references no prerequisite patch, and its diff
+applies standalone. |
 
-### Phase 4 — Mailing list and external research
+### Phase 4 — Mailing lists and external evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one revision, the October 5, 2026 `[PATCH net]`
-submission. The four-message thread contains Geetha’s offer to test on
-hardware, her subsequent `Tested-by`, and the patchwork notification.
-There was no NAK, requested revision or stable nomination in that
-thread. [Original thread](https://lore.kernel.org/netdev/20261005162137.
-71397-1-emanuele.rocca@arm.com/T/) |
-| 4.2 Recipients and review | `b4 dig -w` confirmed that the five listed
-NIC maintainers, crypto maintainer Srujana Challa, networking
-maintainers including Jakub Kicinski, and the netdev, linux-crypto,
-linux-arm-kernel and linux-kernel lists were included. Geetha’s October
-6 reply explicitly supplies `Tested-by: Geetha sowjanya
-<gakula@marvell.com>`. [Maintainer’s test reply](https://lore.kernel.org
-/netdev/CH0PR18MB4339334C066191D935ABD90DCD952@CH0PR18MB4339.namprd18.pr
-od.outlook.com/) |
-| 4.3 Bug report | The submission is a first-hand report with the
-compiler configuration, rejected instruction and assembly example. The
-thread identifies no separate bug tracker, fuzzer report or count of
-affected users. [Author’s report](https://patch.msgid.link/2026100516213
-7.71397-1-emanuele.rocca@arm.com) |
-| 4.4 Series | The revision search and author/subject search found a
-standalone patch. There is no companion patch to bring over. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by `octeontx2 retaa` found no matching discussion. A control query on
-the same archive returned the v7.3.6 release messages. The decision
-rests on the local build evidence. |
+| 4.1 Original discussion | `b4 dig` matched the exact patch ID and
+found one revision, v1. Eric Biggers initially asked why the privileged
+dracut FIPS hook needed this change. After Forbes identified the
+unprivileged RPM build, Biggers accepted the code, requested a clearer
+commit message, and encouraged removing the packaging dependency on
+AF_ALG in the longer term. Xu applied the patch. [Original
+submission](https://lore.kernel.org/linux-
+crypto/20261003160302.3000325-1-jforbes@fedoraproject.org/) · [Biggers’s
+review](https://lore.kernel.org/linux-
+crypto/20261003173744.GA158720@quark/) |
+| 4.2 Recipients | `b4 dig -w` identified Forbes, Xu, Miller, `linux-
+crypto`, and `linux-kernel`. Both listed Crypto API maintainers were
+included. Biggers participated in the discussion. |
+| 4.3 Bug report | Forbes reported that ordinary users on Fedora 45
+could no longer build the kernel RPM from its spec with the restriction
+enabled. The spec independently confirms `sha512hmac` invocations for
+the kernel image and a UKI. The number of affected users is unknown.
+[Forbes’s report](https://lore.kernel.org/linux-
+crypto/asE128W4CxHDCFiB@fedora64.linuxtx.org/) · [Kernel image
+step](https://gitlab.com/cki-project/kernel-ark/-/blob/os-
+build/redhat/kernel.spec.template#L2487) · [UKI
+step](https://gitlab.com/cki-project/kernel-ark/-/blob/os-
+build/redhat/kernel.spec.template#L2878) |
+| 4.4 Series | `b4 dig -a`, the six-message original thread, and the
+author/subject archive search identify a standalone patch. No companion
+change or later revision surfaced. |
+| 4.5 Stable discussion | On October 29, Biggers explicitly requested
+this commit for 7.3.y because of the Fedora kernel RPM build regression.
+The retrieved stable thread contained that request and no objection.
+[Stable-list request](https://lore.kernel.org/stable/20261029230724.GB12
+54086@google.com/) |
 
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Affected definitions | Two inline functions, `otx2_atomic64_add`
-and `otx2_atomic64_fetch_add`, and two macros, `otx2_lmt_flush` and
-`cn10k_lmt_flush`. |
-| 5.2 Direct callers | `otx2_atomic64_add` is used by
-`otx2_nix_rq_op_stats`, `otx2_nix_sq_op_stats`, `otx2_sqb_flush`,
-`otx2_aura_allocptr`, `otx2_q_intr_handler` and `otx2_qos_sqb_flush`.
-`otx2_lmt_flush` is used by `otx2_sqe_flush` and `otx2_cpt_send_cmd`.
-`cn10k_lmt_flush` is used by `cn10k_sqe_flush`, `cn10k_cpt_inst_flush`,
-`__cn10k_aura_freeptr` and `cn10k_cpt_send_cmd`.
-`otx2_atomic64_fetch_add` is used by `otx2_nix_cq_op_status`. |
-| 5.3 Callees | The four definitions issue inline assembly directly. The
-change affects assembler state while compiling their callers. It adds no
-call, allocation, lock or I/O operation. |
-| 5.4 Reachability | One verified runtime chain is the registered NAPI
-handler → `otx2_rx_napi_handler` → `otx2_nix_cq_op_status` →
-`otx2_atomic64_fetch_add`. For this bug, compiling a translation unit
-that emits the inline assembly is sufficient. A packet, syscall or
-physical device is unnecessary to reproduce the failure. [NAPI
-registration](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_pf.c:2012) ·
-[Completion-queue caller](/home/sasha/linux-
-cve/drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c:404) |
-| 5.5 Similar patterns | A search of arm64 and the Marvell networking,
-crypto and shared-header paths found the four affected `.cpu
-generic+lse` sites. The local arm64 LSE preamble and `entry.S` already
-use the proposed directive. |
-
-### Phase 6 — Local-tree applicability
+### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe --exact-match HEAD` returned `v7.3.6`,
-and the Makefile reports `7.3.6`. The old directives are present at
-`otx2_common.h:789` and `asm.h:20`, `:33` and `:43`. The unpatched build
-reproduced the failure from this source. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed. The
-NIC-header hunk matched with a one-line offset. The shared-header hunks
-matched directly. No edits to the candidate were needed. |
-| 6.3 Equivalent fix | The path-limited history search found no
-alternative fix, and the failing baseline build confirms the defect
-remains observable in this checkout. |
+| 5.1 Functions | The changed object is `hash_allowlist[]`. Its direct
+consumer is `hash_bind()`. |
+| 5.2 Callers | The registered `"hash"` AF_ALG type sets `.bind =
+hash_bind`. `alg_bind()` selects the type and calls `type->bind()` with
+the requested algorithm name. |
+| 5.3 Callees | `hash_bind()` first calls `af_alg_check_restriction()`.
+It propagates an error on denial and calls `crypto_alloc_ahash()` on
+permission. The restriction helper compares the full name using
+`strcmp()`. |
+| 5.4 Reachability | The userspace path is `bind()` → `__sys_bind()` →
+`__sys_bind_socket()` → `alg_bind()` → `hash_bind()` →
+`af_alg_check_restriction()`. The build user encounters the denial
+before the hash is allocated. |
+| 5.5 Similar patterns | The same hash table already grants unprivileged
+access to `sha1`. The skcipher table uses the same flag for specific
+algorithms used by `cryptsetup`. Plain `sha512` and the sibling HMAC
+entries retain their own separate permissions. |
+
+[Generic socket dispatch](/home/sasha/linux-cve/net/socket.c:1937) ·
+[AF_ALG dispatch](/home/sasha/linux-cve/crypto/af_alg.c:240) · [Hash
+type registration](/home/sasha/linux-cve/crypto/algif_hash.c:468) ·
+[Sibling allowlist](/home/sasha/linux-cve/crypto/algif_skcipher.c:39)
+
+### Phase 6 — Applicability to this checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Line 26 contains the unflagged entry. The checkout’s
+`.config` disables `CONFIG_CRYPTO_USER_API_HASH`, so a kernel built with
+that particular config does not expose the path. The source regression
+affects supported builds of this tree that enable the hash interface. |
+| 6.2 Application | The local `crypto/algif_hash.c` blob and the
+candidate’s parent blob are identical (`6e8b5fb82a7f1`). `git apply
+--check --verbose` passed against the checkout. No backport adjustment
+is needed. |
+| 6.3 Equivalent fix | The current table, the restriction helper, and
+their path-limited history show that an unprivileged caller is still
+denied. The related lookup change did not grant this permission. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** by the requested classification. The
-affected code serves Marvell NIC and CPT crypto drivers on arm64. The
-shared header matters because either subsystem can encounter the build
-failure. |
-| 7.2 Activity | Both driver paths have continuing maintenance. Local
-NIC history includes November 2026 fixes, and the crypto path includes
-July 2026 changes. Blame separately establishes that the four directives
-are longstanding. |
+| 7.1 Subsystem | **IMPORTANT**, scoped to the optional AF_ALG userspace
+hash interface. The tree documents AF_ALG as deprecated and retained for
+backward compatibility. This fix serves that stated purpose. |
+| 7.2 Activity | The last 20 local `crypto/` commits include several
+November fixes. The narrower `algif_hash.c` history shows that the
+relevant policy dates to the v7.3 development cycle. |
+
+[AF_ALG documentation](/home/sasha/linux-
+cve/Documentation/crypto/userspace-if.rst:14) · [Hash interface
+configuration](/home/sasha/linux-cve/crypto/Kconfig:1248)
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Affected population | Builders compiling the affected Marvell
-drivers for arm64 with a compiler target that uses features discarded by
-the old directive. The confirmed case is Armv9-A with kernel return-
-address authentication enabled. |
-| 8.2 Trigger | With `CONFIG_ARM64_PTR_AUTH_KERNEL=y`, the NIC and CPT
-drivers enabled as modules, and GCC targeting Armv9-A, both
-`otx2_txrx.o` and `cn10k_cpt.o` failed during assembly. The trigger is
-deterministic in that configuration. An unprivileged runtime action is
-irrelevant. The prevalence of affected build configurations is unknown.
-|
-| 8.3 Severity | **HIGH for the affected build.** Kbuild cannot produce
-the requested objects. The demonstrated impact is a hard build failure.
-|
-| 8.4 Risk–benefit | **High benefit for affected builders, low
-regression risk.** The same two objects built after the patch. For the
-Armv8-A control build, their `.text` sections compared identical across
-the change. |
+| 8.1 Population | Unprivileged callers on build hosts that enable
+AF_ALG hashing and provide HMAC-SHA512. Fedora kernel RPM builders are a
+documented affected population. |
+| 8.2 Trigger | At the default `af_alg_restrict=1`, an exact-name HMAC-
+SHA512 bind by a caller lacking the relevant initial-user-namespace
+capability fails on each attempt. No timing condition is involved. |
+| 8.3 Severity | **MEDIUM** overall, with a blocking effect on the
+affected build. The kernel returns `ENOENT` and the reported RPM
+packaging operation cannot complete. |
+| 8.4 Balance | **High benefit for affected builders, low implementation
+risk.** The fix restores the build without requiring a host-wide
+relaxation to level 0. The residual risk is the deliberately enlarged
+unprivileged AF_ALG surface for one algorithm. |
 
-### Phase 9 — Stable rules and decision
+### Phase 9 — Synthesis and stable rules
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | In favor are the author’s report, independent
-maintainer testing, local reproduction in two consumers, successful
-patched builds, and clean application. The limiting factor is the
-configuration-specific impact. Local testing covered the two objects and
-the focused assembler case. A full kernel link, local hardware
-execution, and the prevalence of the affected toolchain configuration
-remain unverified. |
-| 9.2 Stable criteria | **1. PASS** — correctness verified by assembler
-and Kbuild tests, with an independent maintainer test reply. **2. PASS**
-— a reported and reproduced user-facing build failure. **3. PASS** — a
-hard build error explicitly covered by the local stable rules. **4.
-PASS** — four one-line substitutions in two headers. **5. PASS** — no
-new feature or API. **6. PASS** — the exact patch applies and the tested
-objects build. [Local stable-kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10) |
-| 9.3 Exception | **Build fix.** Both affected drivers were selectable
-and enabled in the test configuration. |
-| 9.4 Decision | Backport the candidate as written to this v7.3.6
-checkout. |
+**9.1 Record:** The case for backporting rests on a documented build
+failure, a verified denial in this tree, an exact one-line remedy, and a
+clean application. The consideration against it is the deliberate
+expansion of a deprecated interface’s unprivileged surface. Testing
+covered the policy decision. A booted patched 7.3.6 kernel and a
+complete Fedora RPM build remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | A compiled test of the actual
+restriction helper and both hash tables found exactly the intended
+permission change. |
+| Fixes a real user bug | PASS | Forbes reported the build failure, and
+the RPM spec confirms the affected invocations. |
+| Important issue | PASS | The regression blocks an established
+distribution build under the kernel’s default policy. |
+| Small and contained | PASS | One table entry, one insertion and one
+deletion. |
+| No new feature or API | PASS | Restores access to an existing named
+algorithm through an existing socket API. |
+| Applies to the local tree | PASS | Identical preimage and successful
+`git apply --check`. |
+
+**9.3 Record:** The relevant exception is a build fix for distribution
+kernel packaging. The failing step generates the image HMAC during RPM
+construction.
+
+**9.4 Record:** The narrow permission change is justified for this tree
+by the build regression and the ability to retain the rest of the
+default restriction policy.
 
 ### Verification
 
-- **Phase 1.** Located the candidate by exact subject in path-limited
-  upstream history. Read the full commit body and trailers with `git
-  log` and `git show`, then compared them with the original email.
-- **Phase 2.** Inspected `git show --numstat` and the full diff. With
-  GNU AArch64 `as`, assembled the four LSE instructions followed by
-  `retaa` under Armv9-A. The old directive failed on `retaa`, and the
-  new one succeeded. Under Armv8-A with an ordinary `ret`, `objdump`
-  showed identical instruction encodings.
-- **Phase 3.** Used line-limited `git blame` on both local headers and
-  on the pre-move flush helper. Inspected the introducing and move
-  commits. Used `git merge-base --is-ancestor` against `HEAD` and
-  adjacent release tags to establish the first releases recorded above.
-  Checked file history, function-name history, author history and
-  `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c 9142c2f8f84b` and its `-a`, `-w` and `-m`
-  modes. Read all four messages in the retrieved mailbox. Direct web and
-  feed fetches were unavailable, so I used the public-inbox mailbox
-  interface for the author, bug and stable-list searches. The stable-
-  list control query succeeded.
-- **Phase 5.** Semcode was unavailable. Used `git grep -n -p` and read
-  the matching helper bodies, direct callers, NAPI registration, Kbuild
-  files and neighboring assembler directives.
-- **Phase 6.** Checked the exact tag, `HEAD`, Makefile version, four
-  local lines, path-limited related history and clean patch application.
-  Confirmed the two reviewed headers had no working-tree changes after
-  testing.
-- **Phase 7.** Read the NIC and crypto `MAINTAINERS`, Kconfig and
-  Makefile entries. Checked path-limited commit histories for both
-  driver directories.
-- **Phase 8.** Used GCC 16.2.0 and GNU binutils 2.47.50 on an isolated
-  copy of v7.3.6, passing `KCFLAGS=-march=armv9-a` to select the target
-  the reporter configured as GCC’s default. Both baseline objects failed
-  on `retaa`. With only the candidate applied, both produced AArch64 ELF
-  objects. Repeated with `-march=armv8-a` and compared `.text` using
-  `objcopy` and `cmp`: all 13,784 NIC bytes and 3,160 crypto bytes
-  matched. An initial temporary extraction exhausted `/tmp` inodes, and
-  the first isolated Kbuild preparation lacked a syscall-table input.
-  Both setup issues were corrected before the recorded comparisons.
-- **Phase 9.** Checked the six requested criteria against the local
-  rules and the completed tests. The full kernel link, local hardware
-  execution and deployment prevalence were not used to determine the
-  verdict.
+- **Phase 1.** Matched the subject in path-limited upstream history.
+  `git show` confirmed the author, committer, full message, and two
+  trailers.
+- **Phase 2.** `git show --numstat --patch` confirmed the one-entry
+  diff. Reading the flag definition, capability check, and socket
+  creation path established the behavior at restriction levels 0, 1, and
+  2.
+- **Phase 3.** Ran line-range `git blame`, inspected the introducing and
+  flag-conversion diffs, checked release ancestry with `git merge-base
+  --is-ancestor`, and searched file, function, and author history with
+  path limits. `MAINTAINERS` confirmed the maintainer roles.
+- **Phase 4.** Ran `b4 dig` by commit, with `-a`, `-w`, and `-m`. Read
+  all six original messages, the Fedora RPM spec, and the separate
+  stable-list request. The web viewer and some broad archive queries
+  failed. Direct archive retrieval and an exact-subject stable-list
+  search recovered the primary sources.
+- **Phase 5.** Semcode was unavailable. `git grep` and source inspection
+  traced the bind syscall through both callback tables, checked the
+  error propagation and exact-name comparison, and identified sibling
+  flag users and the existing HMAC-SHA512 provider.
+- **Phase 6.** Checked `git describe HEAD`, the Makefile version,
+  `.config`, source blob IDs, recent file history, and clean patch
+  application. The affected source files had no working-tree changes.
+- **Phase 7.** Read the Crypto API maintainer entry, AF_ALG
+  documentation, Kconfig, and the last 20 local `crypto/` commits.
+- **Phase 8.** Compiled the checkout’s restriction helper with the local
+  and candidate tables, supplying controlled sysctl and capability
+  values. The first harness compile treated the kernel table’s
+  intentional omitted-field initializers as errors. After adjusting that
+  harness warning, all 96 cases per table passed: 14 listed names plus
+  two unlisted names, three levels, and two capability outcomes. Only
+  unprivileged `hmac(sha512)` at level 1 changed, from `-ENOENT` to `0`.
+- **Phase 9.** Checked the evidence against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:7). The policy test covers authorization; end-to-end RPM
+  completion and the affected-user count remain unverified.
 
 **YES**
 
- drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h | 2 +-
- include/linux/soc/marvell/octeontx2/asm.h                | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ crypto/algif_hash.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-index 9a80450857f89..0bd13bd03453a 100644
---- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-+++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
-@@ -786,7 +786,7 @@ static inline u64 otx2_atomic64_add(u64 incr, void __iomem *addr)
- 	u64 __iomem *ptr = addr;
- 	u64 result;
- 
--	__asm__ volatile(".cpu   generic+lse\n"
-+	__asm__ volatile(".arch_extension lse\n"
- 			 "ldadd %x[i], %x[r], [%[b]]"
- 			 : [r]"=r"(result), "+m"(*ptr)
- 			 : [i]"r"(incr), [b]"r"(ptr)
-diff --git a/include/linux/soc/marvell/octeontx2/asm.h b/include/linux/soc/marvell/octeontx2/asm.h
-index d683251a0b409..8b572d3d741ce 100644
---- a/include/linux/soc/marvell/octeontx2/asm.h
-+++ b/include/linux/soc/marvell/octeontx2/asm.h
-@@ -17,7 +17,7 @@
- #define otx2_lmt_flush(ioaddr)                          \
- ({                                                      \
- 	u64 result = 0;                                 \
--	__asm__ volatile(".cpu  generic+lse\n"          \
-+	__asm__ volatile(".arch_extension lse\n"	\
- 			 "ldeor xzr, %x[rf], [%[rs]]"   \
- 			 : [rf]"=r" (result)            \
- 			 : [rs]"r" (ioaddr));           \
-@@ -30,7 +30,7 @@
-  */
- #define cn10k_lmt_flush(val, addr)			\
- ({							\
--	__asm__ volatile(".cpu  generic+lse\n"		\
-+	__asm__ volatile(".arch_extension lse\n"	\
- 			 "steorl %x[rf],[%[rs]]"		\
- 			 : [rf] "+r"(val)		\
- 			 : [rs] "r"(addr));		\
-@@ -40,7 +40,7 @@ static inline u64 otx2_atomic64_fetch_add(u64 incr, u64 *ptr)
- {
- 	u64 result;
- 
--	asm volatile (".cpu  generic+lse\n"
-+	asm volatile (".arch_extension lse\n"
- 		      "ldadda %x[i], %x[r], [%[b]]"
- 		      : [r] "=r" (result), "+m" (*ptr)
- 		      : [i] "r" (incr), [b] "r" (ptr)
+diff --git a/crypto/algif_hash.c b/crypto/algif_hash.c
+index 6e8b5fb82a7f1..0d3ec5760de60 100644
+--- a/crypto/algif_hash.c
++++ b/crypto/algif_hash.c
+@@ -23,7 +23,7 @@ static const struct af_alg_allowlist_entry hash_allowlist[] = {
+ 	{ "hmac(sha224)" }, /* iwd */
+ 	{ "hmac(sha256)" }, /* iwd */
+ 	{ "hmac(sha384)" }, /* iwd */
+-	{ "hmac(sha512)" }, /* iwd, sha512hmac */
++	{ "hmac(sha512)", AF_ALG_UNPRIVILEGED }, /* iwd, sha512hmac */
+ 	{ "md4" }, /* iwd */
+ 	{ "md5" }, /* iwd */
+ 	{ "sha1", AF_ALG_UNPRIVILEGED }, /* iwd, iproute2 < 7.0 */
 -- 
 2.53.0
 
