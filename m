@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874408;
-	b=Atnyg34ASwtnyWGuoItqZkb3e0h16q0432uzmb9MeihoadtdXF6+HYyLuTO/mDqdlzg8
-	 qZwAFaw8xd5uncFT2dtaLKTAaw5buDnicNDIx4YSPwttWxh9A3hxJ+HMhO0WXDnZtTue/
-	 fgDVMN2o8TubddTyyqugqO782nJOIlaLhTUPQVG43qvug527VrLH9PAyzc3zpH75W4xpL
-	 XqE0CFIiSHqtSdj+IjTIPOQEaJJdcaGipWM1jDM2JsoEzNKWw4GfRTCf5/UzTqtDY+baA
-	 x3+WdR3edxcZioNZAUEx1b8a1C85IarPjp1nL3dqRoXgr/SPN0suG0WvNNoTWJZ6Y8w==
+	t=1797874645;
+	b=Vi2DouuVL6U6y/5DYo8QFqw0kKjGaa0Tk3DXHWZjdmDG+I37lhz9XtA1hZzYpcWpGJSl
+	 HTgRgcBKBWvkp1pX6W0kYI8WhQ3Aaewx0QfnGSD8O4fy3ehL6/HvuNybSwRNFHZJ2KbBZ
+	 ILoqgjqRlmONcFCYqMMIv8CW2HZlE9hqBqqT41d0XXIj7SiwHFLya5NioLwj6USSuMUi9
+	 WYdYjrdh7ZfZULVMIBdzuVThLj9beURMzjCUmrnCwwgaTMOjrRVieCL+YV+ExZs0kxWrU
+	 CT/GLwXhHRywRUiG/lLZUHy3fbHJCGdv0gDEjyx/hJg44bL+qMyWliQ3t3gzW9sokNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874645;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
-	b=sZtgkd2i9hh1mbeO9y2Y9zCPrbqOXQfZ/begILAhjpB0tAL35o96POnevjj39nem1jpM
-	 V0ayH4yPkpm/iFFt7NHydRLswDXrEWKx/ZpmaD2b322YfPeY9Uf7nCewk8LDzJGKWEOKy
-	 A/WCGVA2n3M+r+3kul5UxVxOYejJjlEqcPMXhf/AbzXADsWdLlDF8UeGBSUpIUWhn4GBy
-	 XOF+puvVKbkqvKsF68fMe4G9voP6wfzRfcObHD0g5a/50FIUILAiNwTBR147Phj34lO26
-	 AM2s9iZoxVG1HuD15FUtGhGnoP7gkyVKvP3fS8xzHF3qZbgtSCExXr7Y+4RWWtwDfkQ==
+	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
+	b=PUcT3ZAdVBthkVcBow2wDQltwQvrkjw/2uw9hKDp6JW/rF49Jns/C6Lbx8XbhUT/1lfZ
+	 oK9QhDdo41uatTFRh7ZVCMXRDovSs5uDSc/ImgUNACL5HIgOjyyLI1TykQWdVmS1iRqyg
+	 0XoZi8KnpKUb9gF2BN8FUhrJGXOYwbsB1JRiWJEz8WsGYe4t9dbjeENU3PQ+UCzO6xbZN
+	 4QgPDdHirkg/g9OBpWSPlpWr7isaMqMxxJyDOEw9NwFFw29xvHhv5qIqMmjR2cRnRYxJ4
+	 bUVXCmoLy0l0dXZhO6H5eMJIY/Dz8nsLkP7ChGiw7NDu9nb/bhwj/12QzSOEttEJ3Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/3RHuQU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEA260A5BE0;
-	Mon, 21 Dec 2026 17:33:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F80960B2E8D;
+	Mon, 21 Dec 2026 17:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/3RHuQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE0D1F000D9;
-	Mon, 21 Dec 2026 17:33:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRAp2Xtq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237131F000DC;
+	Mon, 21 Dec 2026 17:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874407;
-	bh=6E+hkbV0HhVr1KjtoIoSOT/3sgbzGULAhxsNXLET0/c=;
+	s=k20260515; t=1797874645;
+	bh=ybzeEfBJ9Yj8dgRobShjSJem/E0Rlpgf+c2zXUiailc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L/3RHuQUj/MalAOUL3LdwqSlIAU+hoFgpadHeU6ygGuzw1g9yKjc2PLfyEg9ogE9f
-	 g3CB3OF6SbMB+Q79Ywqfnjaxsn7kYEMzfZun8yX7C6OLMcv13x61dhnClwSxwzkznk
-	 75Mc62PGZdS7SFPbzcFWtrz4pKut5Y+B+im9yoUh9AocWsi6QN2LTCu8bLrO9HSTuP
-	 ePX3WVf6K/oXLPm9MNY8QR1TWRDXYGndF2MI9EnbXZP/nHBzJb9p5sRuUhTih8m0xZ
-	 ZTbsyFJaW+Bz7JgyDTJsSR1WOeeET8kWvcHNAWJM0XbO+ntAGvXPd3y+8Z3wgyEs5x
-	 B1VP1R1cLOn8w==
+	b=QRAp2XtqfNYy75UfDDvqb8CS2E9fnowRqf1FGqnl2MoehSUKjdD9HnRDa1ZcvGDco
+	 e+1IvRCVn1myJJvE9yn9PyWIKEcxjo+LpGHUv6NgoHUHH884x3RF5rS0hd1eMpG6ot
+	 3IhK7G9Ut84Lr7a1v9OA+zbC+MZ4dcd9KruoUosBu3jUICc8gbk7dnWnBLyt6dffRc
+	 5LRBMc3l3lTCQi84mIxsV8x6UPzuxbIWoK7yq/RzACQMdWLrRie5ZaccD8P/cEel9P
+	 pMpbC7t76HsWEgDpMAngFOtZWCZNZgRqWtVtvtKAFAtkKQPQNqrDBP51bQOmhmUrrI
+	 dorPCii41T+IA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Li Youhong <liyouhong@kylinos.cn>,
-	Frank Li <Frank.Li@nxp.com>,
-	Martin Kaiser <martin@kaiser.cx>,
+Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	olivia@selenic.com,
-	shawnguo@kernel.org,
+	bbrezillon@kernel.org,
+	arno@natisbad.org,
+	schalla@marvell.com,
+	davem@davemloft.net,
 	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] hwrng: imx-rngc - check clk_prepare_enable() return value
-Date: Mon, 21 Dec 2026 11:59:19 -0500
-Message-ID: <20261221171316.1184659-644-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] crypto: octeontx2 - use crypto_memneq() to check HMAC for cipher_null authenc
+Date: Mon, 21 Dec 2026 12:01:37 -0500
+Message-ID: <20261221171316.1184659-782-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,314 +73,385 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Li Youhong <liyouhong@kylinos.cn>
+From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
 
-[ Upstream commit 8ba2b068e1b3607289ba5778e4c27c167fdbfee6 ]
+[ Upstream commit aaab22844300556823474f57aa7622e87606afb0 ]
 
-The driver ignored clk_prepare_enable() failures during probe and
-resume.  If enabling the RNG clock fails, subsequent register accesses
-or resume after system sleep may not work while the driver still reports
-success.
+validate_hmac_cipher_null() compares the computed and received HMAC
+with memcmp(), which short-circuits on the first differing byte and
+leaks tag-match length via timing. Use crypto_memneq() instead.
 
-Signed-off-by: Li Youhong <liyouhong@kylinos.cn>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Martin Kaiser <martin@kaiser.cx>
+Because for cipher_null the validated payload is un-encrypted, this
+valid prefix leak allows for authenticated message forgery.
+
+Assisted-by: gregkh_clanker_t1000
+Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `8ba2b068e1b36` to the checked-out v7.3.6 tree.** Its probe
-and resume paths both discard clock errors. With an injected clock
-failure, I verified that the local probe reached its first register read
-and resume returned success. With the patch, probe stopped before that
-read and both callbacks returned the original error. The patch applies
-cleanly and the patched driver builds for ARM i.MX.
+The OcteonTX2 cipher-null HMAC check in this tree still uses `memcmp()`.
+That leaks how much of the tag matched and, because the payload is not
+encrypted, lets an attacker forge an authenticated message. The
+replacement is a four-line switch to `crypto_memneq()` and applies
+cleanly here.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `hwrng: imx-rngc`. **Action** `check`. The stated
-intent is to handle the result of `clk_prepare_enable()` during probe
-and resume. |
-| 1.2 | `Signed-off-by: Li Youhong <liyouhong@kylinos.cn>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Martin Kaiser
-<martin@kaiser.cx>` · `Signed-off-by: Herbert Xu
-<herbert@gondor.apana.org.au>`. These are all four trailers. |
-| 1.3 | The author describes register access after a failed clock enable
-and a resume callback that can report success despite that failure. The
-message gives no affected version, hardware incident, reproducer, or
-crash trace. |
-| 1.4 | This is an explicit error-handling fix. The unchecked return
-determines whether the driver may proceed to hardware access. |
+**Step 1.1:** Record: [crypto: octeontx2] [use] [constant-time HMAC
+compare in `validate_hmac_cipher_null()` for
+`authenc(hmac(sha*),ecb(cipher_null))`]. The verb is “use”, but the body
+is a security fix.
 
-### Phase 2 — Diff and correctness
+**Step 1.2:** Tags present:
+- `Assisted-by: gregkh_clanker_t1000` (same tag is on this author’s
+  other AEAD `crypto_memneq` commits already in this tree)
+- `Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>`
+- `Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>` (crypto
+  maintainer)
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/char/hw_random/imx-rngc.c`, with **4
-insertions and 4 deletions** across `imx_rngc_probe()` and
-`imx_rngc_resume()`. |
-| 2.2 | **Probe:** the local driver calls `readl(RNGC_VER_ID)`
-immediately after attempting clock enable. The patch first checks `ret`
-and returns it through `dev_err_probe()` on failure. **Resume:** the
-local callback discards the result and returns zero. The patch returns
-the clock helper’s result directly. |
-| 2.3 | The bug is lost error propagation. At probe it permits MMIO
-after a prerequisite failed. At runtime resume, returning zero tells the
-PM core to mark the device active. A callback error instead takes the
-`RPM_SUSPENDED` branch. |
-| 2.4 | The early return has the correct cleanup semantics.
-`clk_prepare_enable()` returns immediately on prepare failure and calls
-`clk_unprepare()` if enable fails after preparation. An additional
-driver-side disable on this branch would be incorrect. The successful
-path retains its original operations. [Clock helper](/home/sasha/linux-
-cve/include/linux/clk.h:1188) · [Runtime PM status
-handling](/home/sasha/linux-cve/drivers/base/power/runtime.c:940) |
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+`Link:`, or `Cc: stable@`. That absence is expected for this review and
+is not a reason to reject the patch.
 
-### Phase 3 — Git history
+**Step 1.3:** Record: `validate_hmac_cipher_null()` compares the
+computed and received HMAC with `memcmp()`, which returns on the first
+differing byte and leaks the matching-prefix length through timing. With
+`ecb(cipher_null)` the payload is plaintext, so that leak is an oracle
+for forging a valid authentication tag. Symptom: authenticated-message
+forgery. No kernel version range is named. Root cause, as stated by the
+author: short-circuiting tag compare on the null-cipher path.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and release-tag ancestry give two origins. The original
-driver, `1d5449445bd0af`, first released in **v4.14**, checked probe but
-ignored resume errors. `7a96a64e8689f`, first released in **v6.15**,
-introduced the current unchecked probe call when it replaced managed
-clock enablement to support runtime PM. Both commits are ancestors of
-local `HEAD`. |
-| 3.2 | There is no `Fixes:` trailer to follow. The origins above were
-established from the actual driver revisions. |
-| 3.3 | `6a2bc448423ce` previously used `devm_clk_get_enabled()` with an
-error check. The later `188bb9ad86c3b` fixes clock cleanup when hwrng
-registration fails, downstream of the first register read. It leaves
-both candidate sites exposed. |
-| 3.4 | The path-limited author search found this candidate as Li
-Youhong’s only matching hwrng commit on `origin/master`, and none on
-local `HEAD`. Herbert Xu is a listed hwrng maintainer. Reviewer Martin
-Kaiser authored both the original driver and its runtime-PM conversion.
-|
-| 3.5 | The candidate references no prerequisite. The existing driver
-already has the `ret` variable, clock helper, `dev_err_probe()`, and
-both PM callbacks. It applies standalone. |
+**Step 1.4:** Record: This is not a disguised cleanup. The message
+states the bug, the leak, and the forgery consequence directly.
 
-### Phase 4 — Mailing-list evidence
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by exact patch ID. `-a` found
-one revision, **v1**, dated August 28, 2026. The four-message thread
-contains the submission, reviews from Frank Li and Martin Kaiser, and
-Herbert Xu’s application reply. It contains no objection, requested
-revision, hardware test result, or stable nomination. [Original review t
-hread](https://lore.kernel.org/all/20260828025423.2149304-1-
-dayou5941@163.com/) |
-| 4.2 | `b4 dig -w` and the original headers confirm that both listed
-hwrng maintainers, Olivia Mackall and Herbert Xu, were addressed. The
-`linux-crypto` and `imx` lists were copied. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:11496) |
-| 4.3 | There is no `Reported-by:` or `Link:` trailer. A lore search for
-the clock-failure wording returned the patch thread. An independent
-hardware report and affected-user count remain unverified. |
-| 4.4 | The author/subject search also returned only that thread. The
-submission is a single patch, with no companion patch identified. |
-| 4.5 | The exact stable-list subject search returned no match. A
-broader driver-and-clock search found postings of the separate
-registration-failure fix. I found no stable-specific objection or
-nomination for this change. [Related registration-failure posting](https
-://lore.kernel.org/stable/20260912065647.631256770@linuxfoundation.org/)
-|
+**Step 2.1:** Record: One file,
+`drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` (+4/−3). Adds
+`#include <crypto/utils.h>` and changes the compare in
+`validate_hmac_cipher_null()`. Single-file surgical fix.
 
-### Phase 5 — Call paths and reachability
+**Step 2.2:** Record: Before, a successful null-cipher decrypt compared
+`hmac_calc` and `hmac_recv` with `memcmp()` over
+`crypto_aead_authsize()` and returned `-EBADMSG` on mismatch. After, the
+same compare uses `crypto_memneq()`, which returns 1 on mismatch and 0
+on match, so the `-EBADMSG` / success result is unchanged. Affected
+path: AEAD decrypt completion when `req_type ==
+OTX2_CPT_AEAD_ENC_DEC_NULL_REQ` and `is_enc` is false. Encrypt and non-
+null ciphers do not call this function.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The two modified functions are `imx_rngc_probe()` and
-`imx_rngc_resume()`. |
-| 5.2 | `module_platform_driver_probe()` supplies the probe callback to
-the platform bus for synchronous binding. Resume is registered as the
-runtime-PM callback. System sleep uses `pm_runtime_force_resume()`,
-which invokes the runtime callback when the device requires resumption.
-Neither modified function is the IRQ handler. [Driver
-registration](/home/sasha/linux-cve/drivers/char/hw_random/imx-
-rngc.c:346) · [System resume](/home/sasha/linux-
-cve/drivers/base/power/runtime.c:2076) |
-| 5.3 | Probe obtains the mapping, clock handle and IRQ before enabling
-the clock. The next hardware operation is the version-register read.
-Resume retrieves driver data and enables the clock. `dev_err_probe()`
-returns the errno supplied by the caller. [Probe](/home/sasha/linux-
-cve/drivers/char/hw_random/imx-rngc.c:245) · [Error
-helper](/home/sasha/linux-cve/drivers/base/core.c:5151) |
-| 5.4 | A permitted `/dev/hwrng` read can reach `rng_dev_read()` →
-`rng_get_data()` → `imx_rngc_read()` when this RNG is selected and more
-data is needed. The driver calls `pm_runtime_resume_and_get()` before
-reading status or FIFO registers and exits on error. The hwrng fill
-thread also uses `rng_get_data()`. Propagating the resume error makes
-the driver’s existing guard effective. [Character-device
-read](/home/sasha/linux-cve/drivers/char/hw_random/core.c:238) · [Driver
-read](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:124) |
-| 5.5 | The local StarFive hwrng driver checks clock errors in both
-probe and resume. Commit `c88fe2dd8c288` provides a direct sibling
-example of the same correction. |
+**Step 2.3:** Record: [memory-safety / cryptographic side channel].
+`memcmp()` stops at the first mismatch. `crypto_memneq()`
+(`lib/crypto/memneq.c`) XORs the whole tag and uses `OPTIMIZER_HIDE_VAR`
+so the compiler cannot restore an early exit. Tag length is public
+(`authsize`); only the tag bytes are secret. Buffers are `u8
+hmac_calc[64]` and `u8 hmac_recv[64]`. The AEAD core rejects `authsize >
+maxauthsize`, and these algorithms’ max is at most `SHA512_DIGEST_SIZE`
+(64), so the length is in range for both the old and new compare.
 
-### Phase 6 — Local applicability
+**Step 2.4:** Record: Obviously correct and semantics-preserving. No new
+API, no lock, no change to the error code. Extra work is a full scan of
+at most 64 bytes. Regression risk is negligible. `__crypto_memneq` is
+`EXPORT_SYMBOL`, and the driver is `tristate`, so a modular build can
+call it.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. Both
-unchecked calls are present. [Probe call](/home/sasha/linux-
-cve/drivers/char/hw_random/imx-rngc.c:269) · [Resume
-call](/home/sasha/linux-cve/drivers/char/hw_random/imx-rngc.c:341) |
-| 6.2 | The entire local driver blob, `7693328f10564`, matches the
-candidate’s preimage. `git apply --check --index` passed. **No backport
-adjustment is needed.** |
-| 6.3 | File history and a clock-specific history search found the
-registration-failure cleanup. Direct inspection confirms that it handles
-a different failure and leaves both unchecked returns in place. |
+## Phase 3: Git history
 
-### Phase 7 — Subsystem context
+**Step 3.1:** Record: `git blame` shows the `memcmp` lines come from
+`6f03f0e8b6c8` (Srujana Challa, 2021-01-22), “crypto: octeontx2 -
+register with linux crypto framework”. `aead_request_ctx_dma()` on the
+line above is from `d887dec105cd` (Herbert Xu, 2022-12-09). Both commits
+are ancestors of `HEAD`. The compare itself has not changed since the
+driver registered these algorithms.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral, platform-specific.** The change is confined to the
-Freescale i.MX RNGB/RNGC driver under `CONFIG_HW_RANDOM_IMX_RNGC`.
-[Kconfig](/home/sasha/linux-cve/drivers/char/hw_random/Kconfig:270) |
-| 7.2 | The latest 20 local hwrng commits show ongoing maintenance,
-including clock-error, resume, and runtime-PM fixes. The i.MX file
-history identifies the specific changes responsible here. |
+**Step 3.2:** No `Fixes:` tag. The introducing commit is the one in step
+3.1, and it is in this tree.
 
-### Phase 8 — Impact and risk
+**Step 3.3:** Record: Recent history of this file is unrelated (engine-
+group lookup, authenc setkey, DMA alignment, `request_complete`
+helpers). Nothing in that history replaces this compare. Standalone
+patch, not “patch X/Y”.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is limited to systems using this driver. The i.MX25
-device tree supplies the `rngb_ipg` gate. The matching i.MX6SL, i.MX6SLL
-and i.MX6ULL nodes specify dummy clocks, which limits the practical
-exposure suggested by counting compatible devices alone. [i.MX25 clock
-provider](/home/sasha/linux-cve/drivers/clk/imx/clk-imx25.c:190) ·
-[Example i.MX6ULL node](/home/sasha/linux-
-cve/arch/arm/boot/dts/nxp/imx/imx6ull.dtsi:73) |
-| 8.2 | The trigger is a clock-prepare or clock-enable error during
-binding or a required resume. A user with read access can exercise the
-runtime path. I found no evidence that an unprivileged reader can cause
-the underlying clock failure. Its field frequency is unknown. |
-| 8.3 | **Medium severity, device-level correctness.** The verified
-failures are an attempted register read after a clock error and a false
-successful resume that permits further RNG accesses. A board-level hang,
-data corruption, or security impact was not demonstrated. |
-| 8.4 | **Moderate benefit, low regression risk.** Affected systems gain
-accurate PM status and avoid MMIO on a known clock failure. The change
-is confined to two error paths, preserves success behavior in the
-control-flow test, and requires no new interface or locking. |
+**Step 3.4:** Record: David C.C.M. Gall is not the OcteonTX2 maintainer.
+Three earlier commits by the same author are already in this tree, all
+committed 2026-08-15 and signed off by Herbert Xu:
+- `7064af16d2b41` crypto: sa2ul - use `crypto_memneq()` to compare AEAD
+  tag
+- `353b3a85136f2` crypto: keembay - use `crypto_memneq()` to compare GCM
+  AEAD tags
+- `ff2ac77a034e0` crypto: keembay - use `crypto_memneq()` to compare CCM
+  AEAD tags
 
-### Phase 9 — Stable decision
+This OcteonTX2 change is the same fix pattern. It is not in this tree:
+`git log --grep=crypto_memneq -- drivers/crypto/marvell/octeontx2/` is
+empty, and the file still calls `memcmp()`.
 
-**9.1 Record:** Evidence for backporting includes both defects in the
-exact local source, the PM core’s reliance on the callback result,
-direct failure-path tests, a successful ARM object build, two reviews,
-and a clean apply. The limiting evidence is the narrow hardware scope
-and lack of a verified field incident. Actual board behavior and failure
-frequency remain unresolved.
+**Step 3.5:** Record: No prerequisite series. `crypto_memneq()` has been
+in `lib/crypto/memneq.c` since `6bf37e5aa90f` and is what
+`crypto/authenc.c` already uses for the generic decrypt check
+(`crypto_memneq(ihash, ahreq->result, authsize)`). The patch applies to
+the blob that is checked out:
+`HEAD:drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` is
+`8d9f394d6b50e…`, the same index as the diff.
 
-**9.2 Record:** I applied the requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:7).
+The older `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` still has
+the same `memcmp` in its own `validate_hmac_cipher_null()`. This commit
+does not touch that driver. That leftover is not a dependency and does
+not make this fix incorrect.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Clock unwind verified in source.
-Injected prepare and enable errors behaved correctly. Patched ARM object
-compiled. |
-| Fixes a real user-relevant bug | PASS | The local callbacks
-demonstrably lose errors on paths used to initialize and read the RNG. |
-| Important issue | PASS | Accessing peripheral registers after a
-required clock operation failed, and marking the device active after
-failed resume, are functional hardware errors. Severity is medium. |
-| Small and contained | PASS | One driver, two functions, +4/−4. |
-| No new features or APIs | PASS | Uses existing error and clock
-interfaces. |
-| Applies to the local tree | PASS | Exact preimage match and successful
-indexed apply check. |
+## Phase 4: Mailing list
 
-**9.3 Record:** No exception category is needed. This is an ordinary
-driver error-handling fix.
+**Step 4.1:** Record: Submitted Sat, 15 Aug 2026, Message-ID `<aoCdBZ-
+kLQ0rciFi@david.gall>`, archived at https://lists.openwall.net/linux-
+kernel/2026/08/15/570 and https://patchew.org/linux/aoCdBZ-
+kLQ0rciFi@david.gall/. Herbert Xu replied Fri, 4 Sep 2026: “Patch
+applied. Thanks.” (https://lists.openwall.net/linux-
+kernel/2026/09/04/1024). One revision only. No NAK, no requested
+changes, no `Cc: stable` line in the body. `lore.kernel.org` returned
+403, so the lore URL itself was not fetched; the openwall copy is the
+full thread.
 
-**9.4 Record:** The verified control-flow defect and low-risk correction
-justify backporting to v7.3.6.
+`b4 dig -c` was not run: this commit is not in the local repository, so
+there is no hash to pass. The openwall thread is the original
+submission.
 
-### Verification
+**Step 4.2:** Record: To: Srujana Challa, Bharat Bhushan (Marvell),
+Herbert Xu, David S. Miller, `linux-crypto`, `linux-kernel`. Cc:
+`gregkh@linuxfoundation.org`. The crypto maintainer applied it. No other
+review mail is in the thread.
 
-- **Phase 1:** Located `8ba2b068e1b36` by a path-limited subject search
-  on `origin/master`. `git show` confirmed the author, message and four
-  trailers. The local `master` search had no match.
-- **Phase 2:** Checked candidate numstat and both hunks against the
-  driver, clock helper and `dev_err_probe()` implementation. The diff
-  has 26 lines including headers and context.
-- **Phase 3:** Ran line-limited blame, inspected the original driver and
-  the managed-clock, runtime-PM and registration-cleanup changes, and
-  ran path-limited file, function and author histories. `git merge-base
-  --is-ancestor` verified local ancestry and the release boundaries for
-  both origins.
-- **Phase 4:** Ran `b4 dig` in match, revision, recipient and mbox
-  modes. Read all four messages and searched lore by author, failure
-  wording and stable-list subject. The web viewer could not open lore,
-  and direct HTTP GET returned 403 even on retry. The b4/liblore archive
-  interface supplied the thread and search results.
-- **Phase 5:** No semcode tool was available. Traced the platform bus,
-  PM core, driver callbacks, hwrng character device and fill thread in
-  local source. Checked neighboring hwrng drivers and the StarFive fix.
-- **Phase 6:** Compared the Makefile version, `git describe`, the `HEAD`
-  blob and the candidate preimage. Checked application against the index
-  and confirmed the tracked driver remained unchanged.
-- **Phase 7:** Read `MAINTAINERS`, Kconfig, the driver Makefile, and the
-  20-entry subsystem history.
-- **Phase 8:** Checked the DT nodes and clock providers under
-  `arch/arm/boot/dts/nxp/imx`. A host harness exercised the source
-  through probe’s first MMIO and the complete resume callback, using the
-  actual `clk_prepare_enable()` helper with mocked clock operations.
-  With `-EIO` at prepare or `-ETIMEDOUT` at enable, local probe reached
-  MMIO and resume returned zero. Patched probe skipped MMIO and both
-  callbacks returned the injected errno. The success case reached the
-  register read and resumed successfully in both versions.
-- **Phase 9:** Built the patched driver object with the local x86
-  compile-test configuration and with ARM `imx_v6_v7_defconfig` in a
-  temporary build directory. The ARM configuration enabled this driver,
-  common clocks and system PM. `file` and `llvm-nm` confirmed an ARM
-  object containing both callbacks and references to the clock
-  operations. **Physical i.MX execution remains unverified.**
+**Step 4.3:** No `Reported-by:` and no bug-tracker link. The report is
+the patch itself (code inspection), consistent with the author’s other
+tag-compare fixes.
+
+**Step 4.4:** Record: Not a multi-patch series. The Aug 2026
+keembay/sa2ul commits are the same class of fix and are already in 7.3;
+this one was applied on 4 Sep 2026, after that batch, and missed v7.3
+(tagged 2026-10-18).
+
+**Step 4.5:** Record: No stable-list discussion found. A lore stable
+search returned 403. Nothing in the openwall thread says the patch was
+rejected for stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1:** Record: `validate_hmac_cipher_null()` only. The include is
+file-scope.
+
+**Step 5.2:** Record: Sole caller is `otx2_cpt_aead_callback()`, and
+only when the CPT completion status is 0, `req_type ==
+OTX2_CPT_AEAD_ENC_DEC_NULL_REQ`, and the request is a decrypt. That
+callback is installed by `cpt_aead_enc_dec()`. Null decrypt entry points
+are `otx2_cpt_aead_null_decrypt()`, wired as `.decrypt` for:
+- `authenc(hmac(sha1),ecb(cipher_null))` (`cpt_hmac_sha1_ecb_null`)
+- `authenc(hmac(sha256),ecb(cipher_null))`
+- `authenc(hmac(sha384),ecb(cipher_null))`
+- `authenc(hmac(sha512),ecb(cipher_null))`
+
+Priority is 4001, so once the CPT VF probes and `cpt_register_algs()`
+runs, these names prefer this driver over generic `authenc`. Call
+context is the async completion path, then `crypto_request_complete()`.
+
+**Step 5.3:** Record: The function reads the request transform and DMA
+request context and compares the two HMAC buffers. On decrypt,
+`create_aead_null_output_list()` copies the received tag from the source
+scatterlist into `hmac_recv` and points the CPT output at `hmac_calc`.
+The hardware produces the tag; software decides accept or `-EBADMSG`.
+Non-null AEAD leaves that check to the hardware and does not use this
+function.
+
+**Step 5.4:** Record: Reachable from any crypto-API user of those four
+names after the OcteonTX2 CPT VF has registered them
+(`otx2_cpt_crypto_init()` from the VF probe). That includes in-kernel
+IPsec (ESP-NULL + HMAC) and `AF_ALG`. An unprivileged local `AF_ALG`
+user picks the key, so forging against that key is meaningless. The
+security-relevant oracle is verification under a key the attacker does
+not know, typically ESP-NULL on this offload. A remote sender can submit
+packets; whether the few-nanosecond `memcmp` gap is visible through CPT
+plus interrupt jitter is not demonstrated in the thread. The leak is
+still the one the generic stack already closed: `crypto/authenc.c` uses
+`crypto_memneq` for the same check, and this driver replaces that
+implementation at priority 4001.
+
+**Step 5.5:** Record: The same `memcmp` remains in
+`drivers/crypto/marvell/octeontx/otx_cptvf_algs.c` (OcteonTX v1,
+introduced by `10b4f09491bf` in 2020). No other `memcmp` of these HMAC
+fields exists in the OcteonTX2 driver.
+
+## Phase 6: This tree
+
+**Step 6.1:** Record: Local tree is v7.3.6 (`git describe HEAD`,
+`Makefile` `VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`, tag date of
+v7.3 is 2026-10-18). The buggy `memcmp` is present at
+`otx2_cptvf_algs.c:93`. The bug has been in the driver since it gained
+these algorithms in 2021.
+
+**Step 6.2:** Record: Clean apply. The checked-out blob hash matches the
+patch index `8d9f394d6b50e`, and the surrounding lines match the hunk.
+`include/crypto/utils.h` provides `crypto_memneq()`.
+
+**Step 6.3:** Record: No earlier fix for this compare in this file. The
+generic `authenc` path is already constant-time; this hardware path is
+not.
+
+## Phase 7: Subsystem
+
+**Step 7.1:** Record: [drivers/crypto, Marvell OcteonTX2 CPT]
+[PERIPHERAL hardware, IMPORTANT for machines that offload IPsec to it].
+`CRYPTO_DEV_OCTEONTX2_CPT` depends on `ARCH_THUNDER2 || COMPILE_TEST`,
+`PCI_MSI`, `64BIT`, and `NET_VENDOR_MARVELL`. `COMPILE_TEST` only builds
+it; the algorithms register when a CPT device probes.
+
+**Step 7.2:** Record: The file is still actively maintained (engine-
+group rework and an authenc setkey fix are among the last 20 commits),
+but this compare has been stable since 2021.
+
+## Phase 8: Impact and risk
+
+**Step 8.1:** Record: Driver-specific and config-specific. Users of
+OcteonTX2 CPT who decrypt with `authenc(hmac(sha*),ecb(cipher_null))`.
+That is the standard ESP-NULL integrity suite, and the driver registers
+it on purpose. Everyone else is unaffected.
+
+**Step 8.2:** Record: Trigger is a null-cipher AEAD decrypt whose CPT
+completion status is success. Common on hosts that use this offload for
+ESP-NULL; absent otherwise. A remote packet sender can hit the IPsec
+path. A local user can hit `AF_ALG` only with a key they chose. The
+timing window is real in the CPU compare, and small next to hardware
+completion latency. No public reproducer is attached to the patch.
+
+**Step 8.3:** Record: [authenticated-message forgery via a tag-prefix
+timing oracle] [HIGH]. Not a crash or a memory-corruption bug. If the
+oracle is usable, tag recovery is linear in the tag length (256 tries
+per byte) instead of exponential, and the recovered tag authenticates
+attacker-chosen plaintext. Failure result stays `-EBADMSG`.
+
+**Step 8.4:** Record: Benefit is high for those platforms because
+loading this driver currently replaces a constant-time generic verify
+with a short-circuit one. Risk is very low: same result, at most 64
+extra bytes of compare, no API or locking change. Benefit outweighs
+risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1:** For: real MAC-verify side channel; forgery is explained
+and is specific to unencrypted cipher-null; generic `authenc` already
+uses `crypto_memneq`; crypto maintainer applied the patch; same
+author/maintainer pattern is already in 7.3 for other drivers; bug
+present since 2021; patch matches this blob exactly; no functional
+behavior change.
+
+Against: no `Reported-by`, no measured exploit, and CPT completion
+jitter may hide a remote timing signal; only four algorithms on one
+vendor’s CPT; the v1 OcteonTX driver keeps the same bug. None of that
+makes this patch unsafe or unnecessary.
+
+Unresolved: lore.kernel.org fetches returned 403, so the lore copy of
+the thread was not read (openwall has the same messages). No proof the
+timing delta is observable over CPT latency. Upstream commit hash was
+not in this repository, so `b4 dig -c` was not run.
+
+**Step 9.2:**
+1. Obviously correct and tested? PASS. Boolean result matches `memcmp()
+   != 0`. Maintainer applied it. No separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Null-cipher decrypt on
+   this offload accepts or rejects the tag with a leaking compare. Users
+   of that offload lose the guarantee generic `authenc` already
+   provides.
+3. Important issue? PASS. Security: tag forgery on unencrypted
+   authenticated data. Severity HIGH, not a panic.
+4. Small and contained? PASS. One function, +4/−3, well under 100 lines.
+5. No new features or APIs? PASS.
+6. Applies to this tree? PASS. Blob `8d9f394d6b50e` is the file in
+   v7.3.6, and `crypto_memneq()` is already exported.
+
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a normal security bugfix.
+
+**Step 9.4:** Backport it to this 7.3.6 tree. The null-cipher HMAC check
+is the software substitute for what generic `authenc` does with
+`crypto_memneq`, it has been wrong since the driver was added, and the
+fix does not change success or failure results.
+
+## Verification
+
+- [Phase 1] Parsed subject and body: timing leak in
+  `validate_hmac_cipher_null()`, forgery because cipher-null leaves the
+  payload unencrypted. Tags: two Sign-offs plus `Assisted-by:
+  gregkh_clanker_t1000`. No `Fixes:`, `Reported-by:`, `Cc: stable`, or
+  `Link:`.
+- [Phase 2] Diff matches the tree: `memcmp` at `otx2_cptvf_algs.c:93-95`
+  becomes `crypto_memneq`; include `crypto/utils.h`. `crypto_memneq()`
+  returns 1 if unequal (`include/crypto/utils.h`). `__crypto_memneq()`
+  does not early-exit (`lib/crypto/memneq.c`). HMAC buffers are 64 bytes
+  (`otx2_cptvf_algs.h:110-111`). `crypto_aead_setauthsize()` rejects
+  `authsize > maxauthsize` (`crypto/aead.c:69-70`).
+- [Phase 3] `git blame -L 84,99`: `memcmp` from `6f03f0e8b6c8`
+  (2021-01-22). `git merge-base --is-ancestor` confirms that commit and
+  `d887dec105cd` are in `HEAD`. `git log --grep=crypto_memneq --
+  drivers/crypto/marvell/octeontx2/` is empty. Same author’s
+  sa2ul/keembay commits `7064af16d2b41`, `353b3a85136f2`,
+  `ff2ac77a034e0` are in this tree. Identical `memcmp` still in
+  `drivers/crypto/marvell/octeontx/otx_cptvf_algs.c:108`.
+- [Phase 3] Generic compare already constant-time:
+  `crypto/authenc.c:246`.
+- [Phase 4] Openwall: patch `<aoCdBZ-kLQ0rciFi@david.gall>` (15 Aug
+  2026); Herbert Xu “Patch applied” (4 Sep 2026). Single version, no
+  NAK. Recipients include Marvell authors, Herbert Xu, David Miller,
+  linux-crypto; Cc gregkh. lore.kernel.org fetch: 403. No stable-list
+  thread found.
+- [Phase 5] Call chain from the file: `otx2_cpt_aead_null_decrypt` →
+  `cpt_aead_enc_dec(NULL_REQ, decrypt)` → callback →
+  `validate_hmac_cipher_null`. Algorithms registered in
+  `cpt_register_algs()` at priority 4001, from VF probe via
+  `otx2_cpt_crypto_init()`. Received tag copied in
+  `create_aead_null_output_list()`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; v7.3
+  tagged 2026-10-18. File blob
+  `8d9f394d6b50ea0680653ff44423adb249672625` matches the patch index.
+  Kconfig: `CRYPTO_DEV_OCTEONTX2_CPT`.
+- [Phase 8] Failure mode is tag forgery on plaintext, not an oops.
+  Timing exploitability across CPT latency is UNVERIFIED (no reproducer
+  in the thread). That uncertainty does not change the result: the fix
+  is the same primitive the generic path already requires, and it cannot
+  change accept/reject behavior.
+- UNVERIFIED: upstream git SHA (commit is not in this clone).
+  UNVERIFIED: a measured end-to-end timing exploit. UNVERIFIED:
+  lore.kernel.org HTML (403); openwall was used instead.
 
 **YES**
 
- drivers/char/hw_random/imx-rngc.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/char/hw_random/imx-rngc.c b/drivers/char/hw_random/imx-rngc.c
-index 7693328f10564..0545a18701467 100644
---- a/drivers/char/hw_random/imx-rngc.c
-+++ b/drivers/char/hw_random/imx-rngc.c
-@@ -266,7 +266,9 @@ static int __init imx_rngc_probe(struct platform_device *pdev)
- 	if (irq < 0)
- 		return irq;
+diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
+index 8d9f394d6b50e..3ccf17d031c68 100644
+--- a/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
++++ b/drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c
+@@ -11,6 +11,7 @@
+ #include <crypto/xts.h>
+ #include <crypto/gcm.h>
+ #include <crypto/scatterwalk.h>
++#include <crypto/utils.h>
+ #include <linux/sort.h>
+ #include <linux/module.h>
+ #include "otx2_cptvf.h"
+@@ -90,9 +91,9 @@ static inline int validate_hmac_cipher_null(struct otx2_cpt_req_info *cpt_req)
+ 	req = container_of(cpt_req->areq, struct aead_request, base);
+ 	tfm = crypto_aead_reqtfm(req);
+ 	rctx = aead_request_ctx_dma(req);
+-	if (memcmp(rctx->fctx.hmac.s.hmac_calc,
+-		   rctx->fctx.hmac.s.hmac_recv,
+-		   crypto_aead_authsize(tfm)) != 0)
++	if (crypto_memneq(rctx->fctx.hmac.s.hmac_calc,
++			  rctx->fctx.hmac.s.hmac_recv,
++			  crypto_aead_authsize(tfm)))
+ 		return -EBADMSG;
  
--	clk_prepare_enable(rngc->clk);
-+	ret = clk_prepare_enable(rngc->clk);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Cannot enable rng_clk\n");
- 
- 	ver_id = readl(rngc->base + RNGC_VER_ID);
- 	rng_type = FIELD_GET(RNG_TYPE, ver_id);
-@@ -338,9 +340,7 @@ static int imx_rngc_resume(struct device *dev)
- {
- 	struct imx_rngc *rngc = dev_get_drvdata(dev);
- 
--	clk_prepare_enable(rngc->clk);
--
--	return 0;
-+	return clk_prepare_enable(rngc->clk);
- }
- 
- static const struct dev_pm_ops imx_rngc_pm_ops = {
+ 	return 0;
 -- 
 2.53.0
 
