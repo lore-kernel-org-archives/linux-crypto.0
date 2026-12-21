@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797838790;
-	b=EwuuGED6witfh1gitY5Sqa79KLcKYVX+QAfwmLcMaYBFKql7CUcO2WJGSjtvynwmY5oO
-	 DSP7B54M33hUXrLR7+UaTsEFssR5c4y0pt7s2NJkWUS30Oqp48VLuctUAAx9INniAKJcl
-	 ApeS4a2hdohHRnNim9ggMHZu/dR0lLA7b/pLWrMznqYWPtp+2iOxNSV4+A75gHSrVauM+
-	 56m+T0BbsIA46dMayeQ/d6UZg7pQmw92otrSA/RB61G26ATJDHB82jYrGtcgXoLgDhGli
-	 i4TYY+BPzZgynFJNdsaNV4LbvbSDegDHrbkUiaYoXgKOKf0+O1PQoJ+S/lE6CtVQjqw==
+	t=1797838786;
+	b=RDtwnYTBaWmmbd34sv9um0FoaK/M4kfyASYv2Ipywi2kHFpkyUxyXmCaeXBhNLAcHT/F
+	 PaayAVlzYsFVp4gtC2aQ8U6OSSgUVDt8TW9HIgt8ZCA4sCK9VInH5xRvaIauVg2uUlvup
+	 sjNa4OFsPQRHQu3K3crQddEH70/xb2u8jq5AUnlXhPk9tQmPb/LlQs8RCgW2AK0IesrkZ
+	 drTsz+i8YyGLL0tvTSqsE90bvhXXsYW9C9i24ZTQX6pRn/wQhrHlZ98cLRPEqvLvAPcA2
+	 +aD8OsLvhpQklSIZYYnAU3wW4/fl55rKIMDqfeQ/UDhIEBYPDh9uZv3TPYjBNw6tWwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797838790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
-	b=QutBiAdodqCCK+2Ac9Hf5+m/HXLmI5wLk73bPGYp4JHM9q+SLWuv61AhfBklTCGeAMJp
-	 E0Lv/v3zlpFRLyNW62TOcU2GDRzmd2foZHW+b7JUKN3jsPF3ZoTA8Ti0/03yUji5bN6hI
-	 dRzRpVoxggLrdROxOFg2JZKR62h97ffVE4HPqINgq1RrQIJNGnIRArpXeSf09hhMsDh4J
-	 J8uaItCvArVjo9SnsGpTFo5fvJe8ISuqf+XBLs7WW+z22W+D1i9QxoGYVDyhBP/b1f2j6
-	 Nz7rP3d/82UqV0XDY3CBNhIkifNaQTVOv7EzevlpT9khFqFPf+Fm29wnXTifLsNjGZA==
+	bh=OoFiEv+mPuux8wADqPiE9GvJUiROcsZJvENeQcHJ68c=;
+	b=tDWHCrI/Dm2JZjaHf7ji79D5uSH49xXCNtRpjznVh2CBYm3qdknV2gAu481cnPvblBLZ
+	 rWW7VM/gm5fENUZM3WdLuWpYuEcMUxqqqmgamYGcdCYa3NavCIxCntlZVSigxLqfco9TM
+	 WbPXPtjPFrcp5pvZ6yXX94w9PiCBPZaH3jL+NUx7vSBfXh61qhMiPj880sL2VuAfAYomk
+	 G/WeaqtK2rIiwNPYJCdVbjYWXkpthQ7mkCtesJoDxae8VFrjnZB+OzD51M8aL/4TUsuR3
+	 yd7h/L+XsZDNfYAyRMm6fj3ZFzPBqPsjRnT2gjiI1P1gcyCVlfhbjzQAMdzaTWt/okg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cbtwS0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joAvfoU8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9246D606A685;
-	Mon, 21 Dec 2026 07:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BDA27606A68D;
+	Mon, 21 Dec 2026 07:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3cbtwS0
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A51A21F000DA;
-	Mon, 21 Dec 2026 07:39:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joAvfoU8
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1A37D1F000DC;
+	Mon, 21 Dec 2026 07:39:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797838790;
-	bh=KWLKgueENUdeXU6/AYMHEfogXmuK2O8Ik9mpRhTo3es=;
+	s=k20260515; t=1797838786;
+	bh=OoFiEv+mPuux8wADqPiE9GvJUiROcsZJvENeQcHJ68c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j3cbtwS0RTHEhMP0yH2HoVMmC+mMSC9YSzW2HPTO/Xi7hFKlnG6MaWJ5YDXJ+yd8z
-	 q/KMFRfHPNjJktL956kzVEByzJNzRA6K+/NsMfFVFn3P6uFdnT913+BiuVnJYAC+Pt
-	 lfQSixfstvL8wkmtS68G0FW8HGg4CGSYzTleM+iMYxo8V62SLc/rKGO+Gu0N9IsMsN
-	 NhiLcoVaXU+R0gJDVhONIgkaoupC5DoAKMOauR9fiSnKmcDPfD1Wu6YnDMRjpmV2Wa
-	 S7w7/gWSrXgszIKoaahCNf6dAu39oluzEIOM8KmnSmUu1WQwpt7yN2de9eBa3aM5D1
-	 MvUVEllOwZJwg==
+	b=joAvfoU848ahKTpRK5Ig9fLUuv0KzKhD/wt/yJobk1WEXadp2Dzp0DH7cpLwNZ1nL
+	 yYWe0CxwCHcM0CpE3XnKVWK1DoJzHXZFIhmrHB6wjIiV257CspK4+qpH6LAjJoD8CU
+	 pp8buom+9/UzX3i7nbckBHYAke5Q8TXB9Woo7fIjcgI/38uKKc4iAm5/eOXG3YOtzX
+	 9zB/TGTFH65Fgxf3RJCQZCqA/ZUCiJWZUsMBeN8402SgXG47c6wkdCkROTs44iuZvS
+	 2JRouLxMdp3s+YHkTeTtP8TqM8HTaD4qSqcjT69KWL0QZMNCO1gCtH0ApI9dbSD2Dc
+	 GhVzAU7rsM0GA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -71,9 +71,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH v4 17/17] MAINTAINERS: Add an entry for the TCG headers
-Date: Mon, 21 Dec 2026 09:38:40 +0200
-Message-ID: <20261221073841.3407880-18-jarkko@kernel.org>
+Subject: [PATCH v4 16/17] tcg: Add hash and HMAC helpers for TCG algorithm identifiers
+Date: Mon, 21 Dec 2026 09:38:39 +0200
+Message-ID: <20261221073841.3407880-17-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221073841.3407880-1-jarkko@kernel.org>
 References: <20261221073841.3407880-1-jarkko@kernel.org>
@@ -88,47 +88,221 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
 
-The TCG algorithm identifiers and hash helpers are shared by the TPM
-driver and trusted keys. List Jarkko Sakkinen, Jason Gunthorpe and James
-Bottomley as maintainers and keep the headers in the linux-tpmdd tree.
+TPM sessions and trusted keys both need to select a hash by its TCG
+algorithm identifier. Put the dispatch in linux/tcg_hash.h so users
+outside the TPM driver need not link against tpm.ko.
 
+Provide digest sizes and incremental hash and HMAC operations for
+SHA-1, SHA-256, SHA-384 and SHA-512 using the crypto library.
+Group their library dependencies under TCG_HASH and fail the build
+if the helpers are unreachable from the caller.
+
+Link: https://lore.kernel.org/r/405e1c4a8c944664fdad8e75d0a5d19798d5227d.camel@HansenPartnership.com
+Link: https://lore.kernel.org/r/bdd16bf5cbf9de3eae58be56302f96d8edcb4cf1.camel@HansenPartnership.com
+Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
+Co-developed-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- MAINTAINERS | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ MAINTAINERS              |   1 +
+ include/linux/tcg_hash.h | 157 +++++++++++++++++++++++++++++++++++++++
+ lib/crypto/Kconfig       |   9 +++
+ 3 files changed, 167 insertions(+)
+ create mode 100644 include/linux/tcg_hash.h
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index af83382edde8..8bcefd6b885f 100644
+index e2aee7688807..af83382edde8 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -27981,6 +27981,16 @@ L:	linux-media@vger.kernel.org
- S:	Odd Fixes
- F:	drivers/media/dvb-frontends/tc90522*
- 
-+TCG ALGORITHM IDENTIFIERS AND HASH HELPERS
-+M:	Jarkko Sakkinen <jarkko@kernel.org>
-+M:	Jason Gunthorpe <jgg@ziepe.ca>
-+M:	James Bottomley <James.Bottomley@HansenPartnership.com>
-+L:	linux-integrity@vger.kernel.org
-+S:	Maintained
-+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
-+F:	include/linux/tcg.h
-+F:	include/linux/tcg_hash.h
-+
- TCP LOW PRIORITY MODULE
- M:	"Wong Hoi Sing, Edison" <hswong3i@gmail.com>
- M:	"Hung Hing Lun, Mike" <hlhung3i@gmail.com>
-@@ -29087,8 +29097,6 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
+@@ -29088,6 +29088,7 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
  F:	Documentation/devicetree/bindings/tpm/
  F:	drivers/char/tpm/
--F:	include/linux/tcg.h
--F:	include/linux/tcg_hash.h
+ F:	include/linux/tcg.h
++F:	include/linux/tcg_hash.h
  F:	include/linux/tpm*.h
  F:	include/uapi/linux/vtpm_proxy.h
  F:	tools/testing/selftests/tpm2/
+diff --git a/include/linux/tcg_hash.h b/include/linux/tcg_hash.h
+new file mode 100644
+index 000000000000..2d2d657235e9
+--- /dev/null
++++ b/include/linux/tcg_hash.h
+@@ -0,0 +1,157 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2026 James Bottomley <James.Bottomley@HansenPartnership.com>
++ * Copyright (C) 2026 Opinsys Oy
++ */
++
++#ifndef _LINUX_TCG_HASH_H
++#define _LINUX_TCG_HASH_H
++
++#include <crypto/sha1.h>
++#include <crypto/sha2.h>
++#include <linux/tcg.h>
++
++#if !IS_REACHABLE(CONFIG_TCG_HASH)
++#error "Users of <linux/tcg_hash.h> must select TCG_HASH"
++#endif
++
++union tcg_hmac_ctx {
++	struct hmac_sha1_ctx sha1;
++	struct hmac_sha256_ctx sha256;
++	struct hmac_sha384_ctx sha384;
++	struct hmac_sha512_ctx sha512;
++};
++
++union tcg_hash_ctx {
++	struct sha1_ctx sha1;
++	struct sha256_ctx sha256;
++	struct sha384_ctx sha384;
++	struct sha512_ctx sha512;
++};
++
++/* Validate the algorithm before using the hash and HMAC helpers below. */
++static inline unsigned int tcg_hash_digestsize(u16 alg)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		return SHA1_DIGEST_SIZE;
++	case TCG_ALG_SHA256:
++		return SHA256_DIGEST_SIZE;
++	case TCG_ALG_SHA384:
++		return SHA384_DIGEST_SIZE;
++	case TCG_ALG_SHA512:
++		return SHA512_DIGEST_SIZE;
++	default:
++		return 0;
++	}
++}
++
++static inline void tcg_hmac_init(u16 alg, union tcg_hmac_ctx *ctx, const u8 *key, size_t key_len)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		hmac_sha1_init_usingrawkey(&ctx->sha1, key, key_len);
++		return;
++	case TCG_ALG_SHA256:
++		hmac_sha256_init_usingrawkey(&ctx->sha256, key, key_len);
++		return;
++	case TCG_ALG_SHA384:
++		hmac_sha384_init_usingrawkey(&ctx->sha384, key, key_len);
++		return;
++	case TCG_ALG_SHA512:
++		hmac_sha512_init_usingrawkey(&ctx->sha512, key, key_len);
++		return;
++	}
++}
++
++static inline void tcg_hmac_update(u16 alg, union tcg_hmac_ctx *ctx, const void *data, size_t len)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		hmac_sha1_update(&ctx->sha1, data, len);
++		return;
++	case TCG_ALG_SHA256:
++		hmac_sha256_update(&ctx->sha256, data, len);
++		return;
++	case TCG_ALG_SHA384:
++		hmac_sha384_update(&ctx->sha384, data, len);
++		return;
++	case TCG_ALG_SHA512:
++		hmac_sha512_update(&ctx->sha512, data, len);
++		return;
++	}
++}
++
++static inline void tcg_hmac_final(u16 alg, union tcg_hmac_ctx *ctx, u8 *out)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		hmac_sha1_final(&ctx->sha1, out);
++		return;
++	case TCG_ALG_SHA256:
++		hmac_sha256_final(&ctx->sha256, out);
++		return;
++	case TCG_ALG_SHA384:
++		hmac_sha384_final(&ctx->sha384, out);
++		return;
++	case TCG_ALG_SHA512:
++		hmac_sha512_final(&ctx->sha512, out);
++		return;
++	}
++}
++
++static inline void tcg_hash_init(u16 alg, union tcg_hash_ctx *ctx)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		sha1_init(&ctx->sha1);
++		return;
++	case TCG_ALG_SHA256:
++		sha256_init(&ctx->sha256);
++		return;
++	case TCG_ALG_SHA384:
++		sha384_init(&ctx->sha384);
++		return;
++	case TCG_ALG_SHA512:
++		sha512_init(&ctx->sha512);
++		return;
++	}
++}
++
++static inline void tcg_hash_update(u16 alg, union tcg_hash_ctx *ctx, const void *data, size_t len)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		sha1_update(&ctx->sha1, data, len);
++		return;
++	case TCG_ALG_SHA256:
++		sha256_update(&ctx->sha256, data, len);
++		return;
++	case TCG_ALG_SHA384:
++		sha384_update(&ctx->sha384, data, len);
++		return;
++	case TCG_ALG_SHA512:
++		sha512_update(&ctx->sha512, data, len);
++		return;
++	}
++}
++
++static inline void tcg_hash_final(u16 alg, union tcg_hash_ctx *ctx, u8 *out)
++{
++	switch (alg) {
++	case TCG_ALG_SHA1:
++		sha1_final(&ctx->sha1, out);
++		return;
++	case TCG_ALG_SHA256:
++		sha256_final(&ctx->sha256, out);
++		return;
++	case TCG_ALG_SHA384:
++		sha384_final(&ctx->sha384, out);
++		return;
++	case TCG_ALG_SHA512:
++		sha512_final(&ctx->sha512, out);
++		return;
++	}
++}
++
++#endif /* _LINUX_TCG_HASH_H */
+diff --git a/lib/crypto/Kconfig b/lib/crypto/Kconfig
+index 1a5ca6409756..8187d48fb38e 100644
+--- a/lib/crypto/Kconfig
++++ b/lib/crypto/Kconfig
+@@ -304,3 +304,12 @@ config CRYPTO_LIB_SM3_ARCH
+ 	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+ 		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
+ 	default y if X86_64
++
++config TCG_HASH
++	tristate
++	select CRYPTO_LIB_SHA1
++	select CRYPTO_LIB_SHA256
++	select CRYPTO_LIB_SHA512
++	help
++	  Select this if you use the hash or HMAC helpers from
++	  <linux/tcg_hash.h>.
 -- 
 2.47.3
 
