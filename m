@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797811331;
-	b=o9VB3i8hhIpQ7KIhoQgHyLdc8rAGauOq8rvv511llbFOf0kRkCDnv2+QB36SzFSmClBc
-	 m4QxYLFBzAjF/GWH+pDr0WjVOb/U2vxUMQxVdVP5BVCfg3QdN3aG2pZQcHZHrbpVO/WFF
-	 18CoxokstGx1LYPusKNNaNSoD4Eq5uZm0aiDy/SMXIjIacOMU9zrG4rAML4Std4XJ4LAP
-	 /2AYBs+IciiAHbnPh8AbuS+lwoP9XNgsah4hTMThoqYCdl06v8oDZQRL1knq3ZqLe97pS
-	 FWVpLyAynpNkPWprm12VCfY/dvH3Yukj1W6Z4mfzFUmetCEsZ0NSMkxP81jdTGNkdLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797811331;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797815942;
+	b=jeDTUNXedf9tMy6kK7gKW52qfa3NSDQfgJuT29SkGIWqcbJqgeviQXDUjVdHGypI/Gwj
+	 I5AW+85bUJSWl20d4QOxx+g3tzJJjZB43qS2snIvFEUa/2tGA8bEgk3JqSJjRC5XlQCmD
+	 28L1OVTMXG6x4wWDKSRhTNYYwlM9nltQasqlliEREKtvN3KmHCc7CT1VZhkUOWKGOsmFn
+	 Fym28xwqc//cY3hyNn3+ww71TtePiVG+Ci24OPKtN5cpqllWjr70JlKw3pGlkbZlBOmO9
+	 B8khSn4qmKo3HiVaDhjw334i2c63DD1ldah9j/93Ox1vnQsexHXdhau6kRhIB6POoWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797815942;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
-	b=o1Y2aWnxj2dFJFOQAqzQFTo6zO2J47mNcFMxbbJXYj+ushEXmmsvSkDuY0El1wk+I1sr
-	 7gaYjYAkWGd9K6Kc9/Az0f8NlYPq+GBTcuFYmYnAmmspPIPtTmtzqnSbOvFLLIY1OoWnI
-	 EPsyeLpndJEg2fH1SJqO+fNZjPtkR/Zbh2yIweZ4oQgzGqETi0LNcafRycFQ6PMA4EnLY
-	 b/IhfjN8Q+4JvviyE3snMYEd6h7wda2b+LM3cGii0qT/0PBaWHAUw0+XuLRDW+DmUPGvz
-	 H4520Lo2/y9E/PtNPeVU9qornnjomhd7ktpk7lnulT51g+4w0whP5Nap8OlF800/+Rg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=paulm.com;
-	spf=pass smtp.mailfrom=paulm.com;
-	dkim=pass header.d=paulm-com.20260707.gappssmtp.com header.i=@paulm-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hhfPehJg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XTydKGPLJ43U6ZF6Fxx1HxlIb4lXuwfBHJvxGSW2jVQ=;
+	b=L9AkPzpKn1mjaFMOHIhUE0uqIHQlKGjr+2/1HNGh0LfkXwG70qKlqvFx0R3h+9YCboUO
+	 JKBcRqi4ntN96ezu5e7U/bqfjOfizW13vMBhzBNs6NoovSuKFz40MYHl2aLBbYATYFPlB
+	 nhC6hFiGUswUjrtteV0GG4VgZn9Usa47ZVYOjDxpEfqBh2bMroHQ8uUtw/LFEchKYlJuR
+	 ZmORyIl6msyCQaZAWaB3Z0uJGX0AKbrgw/vhBKoINhDzUtIn4Xf9JS76wDAMLsoAKJGQa
+	 fEdsqkU8OOCrSURtDZbAlLhlBiXpJTq4GsD0X7coql663FO6jJEnIoPonLTCGVzYMRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHJ1uli6;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B346D606A31A
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 00:02:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B346D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=paulm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paulm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF687606A32F
+	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 01:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF687606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paulm-com.20260707.gappssmtp.com header.i=@paulm-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hhfPehJg
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c530a7692bcso524337066b.2
-        for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 16:02:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797811329; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B7uVNEY67UJEW09mRZt0v63vwmSG2QUEmoh7xpxNZj9GTNBBcVOKTVTBOIvXxLQ1id
-         BwgabAYLcQKUulbr9fEWKC3c3iu3ERmEeVCxuUNL2XBJ8y9RG1N4EjJ09E1J6WLNMH4V
-         QWcZAE/z6NO/D/b/KSoBZcog1NihX5i75TbUuY1N4Ez0hkE/DsWhXliJNW0xnrxcHPSA
-         BsOPx1jgs9bX0p1S1KMD/FFdASSeXWqPzuxDOJJvVvlsTxdz2FVyEHr3nXP5RLhP3j3t
-         Pl1wX5u1mnOTRdgo5zdQgyPMW3CG2bEY4QgK3YHr6RORt7mjwsh2psNGK/N1IIDHzn9g
-         fxKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
-        fh=1BISGRALX6MxCJjyDpoSx/jKe44jOnzdBVyOGlkAqJ8=;
-        b=aeeClk32S5yh4NhBwj6EX3R1nPiAJ+Kdws3kgmEy+NWQJXyU9xSVLxjHCcqG5Im7YZ
-         whDzYAyWXq1rsz6HvelFNbCkrwfeBWRbiB8zAU4w9/SbcamoTDBz8JVVRbg+msnB9SJh
-         G3ADkshtQK9Rc3AJHqP9hegt/e2K7gKNU/L6y8cwPSVLhU+RnPEHhBSkGt400bjMcxBZ
-         Jd8tQCNiyB2Qv9ZEnP6T3hNRMX4XvbYtyz+Ynq+uBJWBTi5i0f75L+CGme2BxfBRIqGM
-         IM5uQsxe2JBHPRmrqfQ60gLZbJFzylfMWb4sJDTFmvLN6CrGIMo1Rr2/sJDhGm6aI0Ga
-         8WGw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hHJ1uli6
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-95157d59e0cso231264485a.2
+        for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 17:19:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paulm-com.20260707.gappssmtp.com; s=20260707; t=1797811329; x=1798416129; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
-        b=hhfPehJgNLn7Dpn0JNZYybKu2SjazrfemM1/OB/KQwgehmmE69dm4OLnF6pafJ4e+7
-         3od3IOkw0VrpxRfBpO77IdjcJLXbpzNgF/xVfSXS/UQBP08PUIoyDiQEJoBhvQ3PMEHP
-         OWgmAeGboB1ZWbbp4DAEAVgpPgkH+TkCUGm5JbFli9z5NEEA6IA5hFM/NKADZGRS6UuO
-         PpyQMADYD10RoLW8nxxMX+Fv1zTp0oyW7b+V3SVi4CsVxbLBPB3uV0Abzcfy5+eyr8yB
-         1gi1K6GmxugCEZlY2EvQX/MqghV+N8S2iQp2yoz/p6XrDNGbJl3LsPu0wQqN1mAJp/6p
-         XkIA==
+        d=gmail.com; s=20260707; t=1797815941; x=1798420741; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XTydKGPLJ43U6ZF6Fxx1HxlIb4lXuwfBHJvxGSW2jVQ=;
+        b=hHJ1uli675eu7iaz08EwgHPYdzyNtM0Wz0+/wiqYb6vfM5HtgY0WJvUQu0ILiNa9q5
+         zxsI9lP8FXkKJHmaORb8LpH8l38BxDwzuk6mZjD85BsOiOad5YPVNB47KdylqRTJNS9k
+         +cflQAENs/V3NgztUJ5S27s0OL8P9ueB5r3wDp2bSYTy2xaVGLUtWyA4il2lNO4fuJjY
+         quVN7Dzj7NCbuRAVFuRsaZONxeehpO+vevE6nJdeswmGvnnwVP0kF40bNcS76QypgbT4
+         1cq9d49qt2THqhogqGJjm2oRrBYqWubzUZe+medp0lo+EPHpbuQZfLwuXxAtE83bhMhg
+         xWwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797811329; x=1798416129;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4pG2H//ANvSEndpjv0y7lCCQfUjG5g36L0MgthNSJTo=;
-        b=jnwEI3GJ1HRkJaMRc2M2pxZSjsc0FI3JRMrx/diLmJ1UgOIBZjP5D10mH0XoGlLJG+
-         X+l2yxrF0BpurOp9y3y2m3ponNoIoPHBwvxuou8Xh2wxWO0o6M3iWzvvSUC/d0STg8t2
-         D+0GbBodTjr68S8TI2UodxKXb4bDrnV5hlQYxnWkA5OtmWHdntTjVmFX2UKBs2CJxNJ5
-         bxCWUY2Z9G83AXF/HnVt4YORbQo+fkcSMUzSpt/FbsTi/r8/won8POimqYsOVx8kF3kG
-         0uKa/PFH5Qjet/xz5fORh3s/eWb0RTlAftbX3nguNCHXA9CLX7H2PTWag11uhwefhJfr
-         AYrw==
-X-Gm-Message-State: AB4q+uHzoJ0kH+DgxOLt3fwnM+HpLGaOSxCCW4sHWlF//T2V7UvJm8CP
-	Mp+Fc3MTTfjAhUMIDjC6kBSOz1f8Wn4jc5Y5Scg8Z7l2tnK+vK2D7QXyJDTaRbl8XDXlkgl5T19
-	EK1c1m4N9uCGwYCSesaEPWOX9vvxNAg6Q2a9RiSNw
-X-Gm-Gg: AZFdTZeNuEnUmVBOODFngQZSl3SN0XfdQNf+4VlIL+KdNilmKRbXtgzoIML/di64qb1
-	1QHQDqG8wo7xI6ZWnOK7N4aep4WuEGd1+pmwcVYAg5GQDnvUWHQio+UxgvgBttkm2JPTynYI97X
-	jIhZi4XRneeU9Nn9RwG4p9+V0/kDlELCKOu4/E+l545oeUtp3ZRkLZ0c+zvpHUI/J4oquiFaBow
-	HzM/ZdkuJTi7ffxd4464iwiTRzIhyp4Dj4MHV4Kj3PrCmp4lheWpN0Ab8osfxiGN5DNUhob6JDA
-	MvN52OFvRfGqeHhFoimUCOzoE3WmBKHTmt6GvcvPANU0ZA2+S7/8+J7XPSVGlTcisB4lOG/qnul
-	jF+17YR0hDLSB4Y0Nf7pInLBEh595rP0/zu1zAzKghM2IKLmZyEDLp7gxLZyfMqp2nrIBBvIUWl
-	WxXMj5dFuMursGdf2jaUYlQi3Q4JgMMaUPS7z0Yihl5Ro/QUGHGIZL4su+afcCuy0qn7Z7NQsL/
-	RrK5Kc9wES5BIjYBNyQB/Xr2Ae5jS7DVw==
-X-Received: by 2002:a17:907:7ba0:b0:c55:6192:70f4 with SMTP id
- a640c23a62f3a-c599c70c180mr306262866b.38.1797811328807; Sun, 20 Dec 2026
- 16:02:08 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797815941; x=1798420741;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XTydKGPLJ43U6ZF6Fxx1HxlIb4lXuwfBHJvxGSW2jVQ=;
+        b=etaWlhmsQtUNYGrMkFxPQR3Gu7eCB57WsCI4+ypAmYwlMo9oeshx/H5RYkN/ajlL9N
+         nS2NKWTM4faX/nOpt/RT9rzkJIjYlpi2zjwqOApHqiXxPSDqG+8//Pe01n03K6KVWQR8
+         qOF59rdbdUIWL/WHBi7qEFmnn4dlJVmuZT446AG9F5ftKudxCTRJ8+an+QHHLbuHdYdq
+         fhm+uD8/Q3nmiIM/4kDcXxP4u3UD+oOiPv9g6BuxoVvz79vinVmAH83/Jc9oMNEvePlx
+         GXX5snnx9ZBKmJwZJ54wbgp00AqvnSoKQ6a3DooW9D+r+iKkoxTkW77ZfmOBFV5c8NxW
+         NNsA==
+X-Gm-Message-State: AB4q+uHlKLa9SOSF5om+YGSrDn72tDXMZpeTs/mvANtMJQ+sj0QgJ4QO
+	oA2AXFzEcLrF7hh+/pSY/kFsJBxoJ2x40O15GpuWu2MUmwCPAt3ktPig3o5EyA==
+X-Gm-Gg: AZFdTZddieA8+pgduf6CeIHbNUc/c+TiwCLcb74G9kDe6Y7ldpmNyxrIFx6FhTGVxOB
+	8uH3yNv59xxZQsdnfXMFjRkc5+sPetOg3jtjV4PYfQhf6yYmZxXTr8SC7GTecqEny9jBl4MEaVF
+	M77WbmK4YOEJyQxhE0L0TAi73Xi294mpbvT66Ki/Vpyv8nR9YS/F53Evx/q1WNW6hJ7p8do7UyU
+	vRNLdtJxT/0/SRypjo+XOtanXXyNkT/ujtAwZ65q9BoecQqaLyB/hQBczbDB2RbyX1gg0MFPJye
+	Dm2PP+FIxxArVZ5/MTMQECWtswNRXPFg4GmCwab1cX12tOyGKTW2SzttEuetU/Yc8PJAd4tJXvZ
+	0j11S+wxOcQAMGU9g7OkZT9BbmD3dRR/WAuOT7Ep8YUK6kbn6HvDeB7D5nxV4Lairi4Dw0QwPrk
+	Xc5b10BO6AjSv2LYj1abrdc6QtqmrdwDA0PWm8VAGW6S0vQNt52Gg4RhJnQUW89vKzLGjo5OfE2
+	/d+T5aDxdPdnFr+UyQ+qWGz59/uSUdaJZb9rWavQ3fgFgPto5Aoy/nHJxzuuYnGw7fTxhve85Vb
+	iJRK79C/im3Fc4MedYkTLuMWvLbgG+udMtIlN3fw2e8DMhocEySWk+kNPcc1mewfxStUM5HrSEz
+	/AtJZMZj9QMpZp0ZF9z0YYgP8dt7Kug==
+X-Received: by 2002:a05:620a:2616:b0:949:bed0:b895 with SMTP id af79cd13be357-9520c32379fmr974295985a.72.1797815941023;
+        Sun, 20 Dec 2026 17:19:01 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f7de6sm437126585a.26.2026.12.20.17.19.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 17:19:00 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	Yifei Gao <gyf161023@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: octeontx2 - Lock engine group teardown in capability discovery
+Date: Mon, 21 Dec 2026 01:18:45 +0000
+Message-ID: <20261221011846.19515-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -101,34 +97,69 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Paul Makepeace <paulm@paulm.com>
-Date: Sun, 20 Dec 2026 16:01:55 -0800
-X-Gm-Features: Aa3M54pn5-t5lpEJujaKgq2lh7eUFJJfDrs9sbG0NuuEAc-FuSFaTBaO9cLYHLE
-Message-ID: <CAMEJyivvwsQYJ1HFE7+g+s-WvrYALU_fkQ6FVYnMh9LUYxJuNg@mail.gmail.com>
-Subject: Re: [PATCH] crypto: rockchip - fix inverted hash completion poll
-To: Herbert Xu <herbert@gondor.apana.org.au>, Timur Kussainov <kusainov.timur@gmail.com>
-Cc: linux-crypto@vger.kernel.org, linux-rockchip@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-I tested this on an RK3399 (Radxa ROCK Pi 4B), which the commit message
-doesn't cover (it was tried on an RK3288).
+otx2_cpt_discover_eng_capabilities() tears down its temporary engine
+groups with delete_engine_grps() without holding eng_grps->lock, and
+otx2_cpt_dl_custom_egrp_delete() checks is_enabled outside the lock.
+devlink egrp_delete and sriov_configure are not serialized, so both
+can delete the same discovery group at once. Both pass the is_enabled
+check, so disable_eng_grp() and release_engines() run twice, which can
+free the microcode DMA buffer twice, decrement eng_ref_cnt[] twice and
+return the engines twice.
 
-Kernel: Debian 6.12.122+deb13-arm64, with rk_crypto built out of tree
-from the stock drivers/crypto/rockchip sources. The only change was
-this one-line hunk (poll for RK_CRYPTO_HASH_DONE, 1000 us timeout).
+Take eng_grps->lock around the final delete_engine_grps(). In
+egrp_delete, reject the request until the default groups exist, like
+egrp_create does, and check that and is_enabled under the lock.
 
-Without the change, every hash request whose length is a multiple of 4
-bytes fails with -110 ("HASH idle timeout"). Other lengths pass only
-because they take the driver's software fallback. The rk-sha1,
-rk-sha256 and rk-md5 self-tests fail at boot, with a WARN from
-crypto/testmgr.c and a tainted kernel.
+Found by static analysis.
 
-With the change:
- - the module loads with no timeout, "alg:" or WARN lines in dmesg;
- - 1560 digests through AF_ALG on rk-sha1, rk-sha256 and rk-md5
-   (13 lengths from 4 bytes to 1 MiB, 40 back-to-back repeats each,
-   random data) all match hashlib;
- - the ecb/cbc AES, DES and 3DES drivers also load with no
-   self-test failures logged.
+Fixes: fed8f4d5f946 ("crypto: octeontx2 - parameters for custom engine groups")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+---
+Not compiled: driver depends on 64BIT and objtool could not be built.
 
-Tested-by: Paul Makepeace <paulm@paulm.com>
+ drivers/crypto/marvell/octeontx2/otx2_cptpf_ucode.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/crypto/marvell/octeontx2/otx2_cptpf_ucode.c b/drivers/crypto/marvell/octeontx2/otx2_cptpf_ucode.c
+index 465f00e74..6907f6b79 100644
+--- a/drivers/crypto/marvell/octeontx2/otx2_cptpf_ucode.c
++++ b/drivers/crypto/marvell/octeontx2/otx2_cptpf_ucode.c
+@@ -1591,7 +1591,9 @@ int otx2_cpt_discover_eng_capabilities(struct otx2_cptpf_dev *cptpf)
+ lf_cleanup:
+ 	otx2_cptlf_shutdown(lfs);
+ delete_grps:
++	mutex_lock(&cptpf->eng_grps.lock);
+ 	delete_engine_grps(pdev, &cptpf->eng_grps);
++	mutex_unlock(&cptpf->eng_grps.lock);
+ 
+ 	return ret;
+ }
+@@ -1781,12 +1783,19 @@ int otx2_cpt_dl_custom_egrp_delete(struct otx2_cptpf_dev *cptpf,
+ 		dev_err(dev, "Invalid engine group %d", egrp);
+ 		return -EINVAL;
+ 	}
++	mutex_lock(&eng_grps->lock);
++	if (!eng_grps->is_grps_created) {
++		dev_err(dev, "Not allowed before creating the default groups\n");
++		ret = -EINVAL;
++		goto unlock;
++	}
+ 	if (!eng_grps->grp[egrp].is_enabled) {
+ 		dev_err(dev, "Error engine_group%d is not configured", egrp);
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto unlock;
+ 	}
+-	mutex_lock(&eng_grps->lock);
+ 	ret = delete_engine_group(dev, &eng_grps->grp[egrp]);
++unlock:
+ 	mutex_unlock(&eng_grps->lock);
+ 
+ 	return ret;
+-- 
+2.34.1
+
