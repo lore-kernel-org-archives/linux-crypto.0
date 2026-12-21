@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.79.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831360;
-	b=yRMd5XU+ter2y8SnYQcIrAeQksq0mUNyy4+r1NXuAyQti2I5c4zTuq3YOF2KKGdzIKFV
-	 0SMUoiQb0qGAycFLlQ20Q5GTI7hm1m449CMPMmvgjqnnXIeLjE2wEFLvvsg+V0liwsBIv
-	 GwgTaxmqzyEzSetLdyafZ5kIIRdj0MHNrnKW++qJXAcCT00jaBUoKhCPcfI96ScMeP02m
-	 OOP7FJur85RKIqo6NyiZAdcVinHKeqNCYNs/9Qf6oB08EP9Q/wO7ivWMjorTP3qeHoPmH
-	 fp6YPPGJakUoI+dVg8NOj/C9b4wL/xDdkNG5ABmYYkxNQ2JKNC+004yV3IV8Zm5KAmw==
+	t=1797831797;
+	b=M3g8MS0wmCehFgkjBa5VqzXGx1YH1NkKBWI5rewcZMiLrSFCT2tuB2c53gDpzdGcny4A
+	 i+I1bHAg6LR2JJw6mPYwAFu/ludDGp6JgcItRdr4eThRAcNkGp5xnNLh1RXtgMwlpiyC/
+	 7nh3v5QzRzTyfZMlOpA5e6QIj+jUTe30MaEBKOfNXEtVMZwM8FZA+YYnFTDPtUTnLav4C
+	 B3CkaVJoIWEKdzemIY8EznCWP4q8V1TNlc3MRq1LPb79xBHms5utP8mOAaygzqzoAeSgg
+	 xJ3w/NLA6kcWx+FN9wcHXZ9aJ3MeMNlhcxC0KcaD34LApox5HpX0pUa2LRS0Z+0ag9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831360;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=X4kYBYxCU8HdtkQ4tF83gALk8IMk2k91T8v7k/FXzaM=;
-	b=4XIBk/VbZOyflAOiTg4vElVwYwQzz4TxGYRsN0FSKxBQnEYleh0o3DayTe6vO/mx0Vhg
-	 NH4EggvcdTEEERVi+gUUPeHdIEyLmVLO8lP42ons1k9YqqH9hxIzuyjqaWVmSmhsgjLRP
-	 ELkbvsUXUCwSeSl5xRIRf+E0lKTdJ8EL6scbrFfVCqhkPtOIlOTL6c6EtZOkf57UTDSIR
-	 DbrfDRtELAjtKIpJ09Nv+7plFwQQCRRxGM8teLTzK9xswgIpXGzCg9H6a0JxFN53QiRPr
-	 LTkXMTBeT1lj8PuujjZCjmcCOoW0tdPngHR6JGsqB1qh7cXRudWvfGHKg1un0mYuJxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831797;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-Id:References:In-Reply-To:Mime-Version:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=N4gFQ8OP8Kqz+SN+1O7qKzjzUY40wdywyq7+H6uBoaM=;
+	b=t8qAscHmgAy0QeCEFeeKpqpXKXyKxbwlZ2WTA/yGwM/xfZ45iygzdVMuHEthAz2inNn0
+	 164H22FEPCaWFQ1DecuyCEm0oznkb4CRV8aCp7ZxcQ0xlxSReI21m2jdtfjsYo3dVQiuJ
+	 75zuTIMc/YZCKdrO0+LxzaqonJ5GK7im7GSxQtxqNL/h/XpYxm2K/l+j+e66O6E8aPGW3
+	 ca2Yq9/hpoZxynffAEnqXiLzRsebTsMVQoWAgBDzYBP6kZ98b8e4xb1qYlO96ejHp8NF3
+	 CoSCEZkAsIKSTIIS67EX/FOVxM8MDJRDoeES1wry95e/Kz1HPg5nuSUzSuyqwV9TWeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdZPMeEz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=email.cz;
+	spf=pass smtp.mailfrom=email.cz;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=fpbeDzM4;
+	arc=none smtp.remote-ip=77.75.79.23
+Received: from mxc.seznam.cz (mxc.seznam.cz [77.75.79.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27A7606A31A
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 05:35:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9CDF606A31A;
+	Mon, 21 Dec 2026 05:43:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9CDF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IdZPMeEz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A4F1F000D9;
-	Mon, 21 Dec 2026 05:35:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797831359;
-	bh=X4kYBYxCU8HdtkQ4tF83gALk8IMk2k91T8v7k/FXzaM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IdZPMeEzCPoZYeYiawBuSK4xw07MFTbmZOay8eHc5WkV/+ILg3OhBTAI7FDtt+o5p
-	 c2D6MhEe/J8GKx9UzvrM4MjfS8kk74wijZctJZCTbE9gpJsAbirBCowre8USsTyhLi
-	 KhLhkL/AH8AQPXFo2i2CQb1/jcs9byqqso+5dyxet912Eg2A1V+TKhV4eroNiZIUcc
-	 EBA84dJE1Mji8mMzxpFnL1w4OZV41Rp5BppOcWMlg9ofzvcp+YjgeQkhmBUqmSNUPj
-	 yY1KyFbcr4A1RwUXYV64j2Pb2cAPCXGWg9uKuasy52J+WGRqfBBrt4Wn71gcEnR/EP
-	 GNNWe1BmBI3lw==
-Message-ID: <sashiko-outbox-280974@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: nitrox: replace smp_mb__after_atomic() with
- smp_mb() after atomic_set()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: wangyang <wangyang25@otcaix.iscas.ac.cn>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org
-In-Reply-To: <179782992658.3852368.3355380315791405700@otcaix.iscas.ac.cn>
-References: <179782992658.3852368.3355380315791405700@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=fpbeDzM4
+Received: from email.seznam.cz
+	by smtpc-mxc-76cf4df758-qtvbn
+	(smtpc-mxc-76cf4df758-qtvbn [2a02:598:128:8a00::1000:990])
+	id 3775f187c981432d37fb7f9f;
+	Mon, 21 Dec 2026 06:42:17 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1797831737; bh=N4gFQ8OP8Kqz+SN+1O7qKzjzUY40wdywyq7+H6uBoaM=;
+	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=fpbeDzM4GRVsvu/0SvmA4qrjvwu16etAVlK9hr1VjtI4q05X+eTOAocRoucmXwdmy
+	 oibs3nd6bHF0xaWJl4Ggx5DEuDScxGY+QcxmdqnnlU9qsBYqPd7mQ2aBYg7vbnIhA8
+	 BlSXhEXEQuNo8hZd0+MbyQlwJpDFgIJvwS6A1Ve6QiOerL1w/hqCA7yXMAUha4Fd+A
+	 lreS7e/jxSqBK9QkS4u5ESk9GwmRTNJo6TlVARaFeAH/N+PkEy1W3TrvE5EZxni4gB
+	 UvzMjEv9Yc0SBRiMVlskzNl7E4kB41elZmosVvQiE/d+xXnZBzIOav172KQ9jtpWpq
+	 xlsRjl1g0QVZw==
+Received: from unknown ([82.144.143.184])
+	by email.seznam.cz (szn-email-ebox-5.1.46) with HTTP;
+	Mon, 21 Dec 2026 06:42:02 +0100 (CET)
+From: "Tomas Paukrt" <tomaspaukrt@email.cz>
+To: "Eric Biggers" <ebiggers@kernel.org>
+Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Frank Li" <Frank.Li@nxp.com>,
+	"Sascha Hauer" <s.hauer@pengutronix.de>,
+	"Pengutronix Kernel Team" <kernel@pengutronix.de>,
+	"Fabio Estevam" <festevam@gmail.com>,
+	"Radu Solea" <radu.solea@nxp.com>,
+	"Franck LENORMAND" <franck.lenormand@nxp.com>,
+	"Leonard Crestez" <cdleonard@gmail.com>,
+	"Marek Vasut" <marex@denx.de>,
+	<linux-crypto@vger.kernel.org>,
+	<imx@lists.linux.dev>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: =?utf-8?q?Re=3A_=5BPATCH_v2_6/7=5D_crypto=3A_mxs-dcp_-_Keep_the_s?=
+	=?utf-8?q?tate_of_a_hash_in_the_request?=
+Date: Mon, 21 Dec 2026 06:42:01 +0100 (CET)
+Message-Id: <1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
+References: <20261220190011.313877-1-tomaspaukrt@email.cz>
+	<20261220190011.313877-7-tomaspaukrt@email.cz>
+	<20261220194742.GA6798@quark>
+In-Reply-To: <20261220194742.GA6798@quark>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,123 +83,41 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 05:35:59 +0000
+Mime-Version: 1.0 (szn-mime-2.2.28)
+X-Mailer: szn-email-ebox-5.1.46
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] crypto: nitrox: missing release-acquire ordering on
-  ndev->state publication
-- [Low] crypto: nitrox: commit message omits third modified hunk in
-  nitrox_remove()
-- [Low] crypto: nitrox: missing Fixes trailer for commit 41a9aca6a2f3
---
+Hi Eric,
 
-commit ac6bde66a011268ae083ec9f3bf8367a9f944f79
-Author: wangyang <wangyang25@otcaix.iscas.ac.cn>
+> This sounds quite critical!  How were these bugs not noticed before, and=
 
-> crypto: nitrox: replace smp_mb__after_atomic() with smp_mb() after atomic=
-_set()
->
-> Replace `smp_mb__after_atomic()` with `smp_mb()` after `atomic_set(&ndev-=
->state, ...)` at both locations in `nitrox_probe()` (`drivers/crypto/cavium=
-/nitrox/nitrox_main.c`).
->
-> Affected Location:
-> - Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-> - File: `drivers/crypto/cavium/nitrox/nitrox_main.c:492`
->
-> ```c
->         atomic64_set(&ndev->stats.posted, 0);
->         atomic64_set(&ndev->stats.completed, 0);
->         atomic64_set(&ndev->stats.dropped, 0);
->
->         atomic_set(&ndev->state, __NDEV_READY);
->         /* barrier to sync with other cpus */
->         smp_mb__after_atomic();
->
->         err =3D nitrox_crypto_register();
->         if (err)
->                 goto crypto_fail;
->
->         return 0;
-> ```
->
-> Analysis:
-> LKMM combinator misbinding in `drivers/crypto/cavium/nitrox/nitrox_main.c=
-:492,504` (`smp_mb__after_atomic()` after `atomic_set`).
+> why doesn't this commit have Fixes and 'Cc stable'?  And why isn't this=
 
-[Severity: Low]
-The commit message states that only the two locations in nitrox_probe() are
-modified, and the Analysis section lists only those two sites, but the patch
-also updates a third site in nitrox_remove().  Should the commit message be
-updated to cover all three sites?
+> driver already marked BROKEN?
 
-> Verification:
-> Verified directly against the target source tree; full project build and =
-hardware test were not executed in this environment.
->
-> Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+It needs a fairly specific situation to show up. You only get wrong digest=
+s when two or more hashes run at the same time and they are done step by s=
+tep with init/update/final. The driver keeps the state between the steps i=
+n the hardware and in the tfm, so the hashes overwrite each other. A one-s=
+hot digest() is fine, and so is a single init/update/final sequence runnin=
+g alone, which is why the self-tests don't catch it. I only noticed it bec=
+ause I wrote a test module that runs several hashes in parallel and checks=
+ the results against the library.
 
-[Severity: Low]
-This fixes a memory-ordering bug introduced when commit 41a9aca6a2f3
-("crypto: cavium/nitrox - Added support for SR-IOV configuration.") replaced
-set_bit() and clear_bit() with atomic_set() while leaving
-smp_mb__after_atomic() unchanged.  Should this include:
+Honestly, I don't think many people use the hashes from this driver. It's =
+slower than software for small requests and for IPsec too. On my i.MX6ULL =
+board I get about 24 Mbit/s with cbc-aes-dcp against 30 Mbit/s with cbc-ae=
+s-neonbs when sending, and 25 against 46 Mbit/s when receiving. That's wha=
+t I'm trying to improve with this series.
 
-  Fixes: 41a9aca6a2f3 ("crypto: cavium/nitrox - Added support for SR-IOV co=
-nfiguration.")
+There is no Fixes or Cc stable because I don't see how it could be backpor=
+ted. The patch rewrites the whole hash path and it needs the earlier patch=
+es from the series.
 
-> diff --git a/drivers/crypto/cavium/nitrox/nitrox_main.c b/drivers/crypto/=
-cavium/nitrox/nitrox_main.c
-> index 54b2db6bb5d01..ad791ec0fcc62 100644
-> --- a/drivers/crypto/cavium/nitrox/nitrox_main.c
-> +++ b/drivers/crypto/cavium/nitrox/nitrox_main.c
-> @@ -489,7 +489,7 @@ static int nitrox_probe(struct pci_dev *pdev,
-> =20
->  	atomic_set(&ndev->state, __NDEV_READY);
->  	/* barrier to sync with other cpus */
-> -	smp_mb__after_atomic();
-> +	smp_mb();
-> =20
->  	err =3D nitrox_crypto_register();
->  	if (err)
+As for BROKEN, the AES part works fine, and paes with the hardware-bound k=
+eys is used by the trusted keys, so there are people who need the driver.=
 
-[Severity: Medium]
-Does placing smp_mb() after atomic_set(&ndev->state, __NDEV_READY) leave
-ndev publication unordered against prior initialization stores?
 
-nitrox_probe() adds ndev to ndevlist before initializing bar_addr,
-nr_queues, pkt_inq, and stats.  Because atomic_set() is relaxed, a barrier
-after it orders the store before nitrox_crypto_register(), not after those
-prior initialization stores.
-
-CPU0                                CPU1
-nitrox_probe()
-  nitrox_add_to_devlist(ndev)
-  ... init ndev fields / stats ...
-  atomic_set(&ndev->state,
-             __NDEV_READY)
-  smp_mb()
-                                    nitrox_process_se_request()
-                                      nitrox_ready(ndev)
-                                        atomic_read(&ndev->state)
-                                      read ndev->pkt_inq  <-- stale data
-
-On the reader side, nitrox_ready() uses a relaxed atomic_read() before
-nitrox_process_se_request() accesses ndev->nr_queues and ndev->pkt_inq.  A
-reader seeing __NDEV_READY on a weakly-ordered CPU can see stale or
-uninitialized fields, risking corrupted statistics or a NULL dereference.
-
-In addition, nitrox_pf_cleanup() and nitrox_pf_reinit() in
-drivers/crypto/cavium/nitrox/nitrox_sriov.c update ndev->state with bare
-atomic_set() calls while freeing and reallocating pkt_inq and ctx_pool on a
-device still in ndevlist.
-
-Using atomic_set_release(&ndev->state, __NDEV_READY) paired with
-atomic_read_acquire(&ndev->state) in nitrox_ready(), across both
-nitrox_main.c and nitrox_sriov.c, would provide the needed ordering.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179782992658.385236=
-8.3355380315791405700@otcaix.iscas.ac.cn?part=3D1
+Tomas
