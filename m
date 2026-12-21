@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873689;
-	b=s6M3RfPx5g6oscxqWNq2wMjVNukokDTCMw2mOm7T3H/mGFG81hrroJ59gbrPnwrcYvav
-	 eiLGAD77znODlsP7KHItsVWkaYoAvDQySLO35+Yd3nPYUi1PHns5bw7yc3enTypyhvNY6
-	 cyszusmsKp7hX8tGqXMpJn89FqSk+iRTeKggY18xcscJCSaTaMxB5/AyrMQ4ESf18jiro
-	 PBk8RM+hdgBuq/JeUwN/xzj4w+ThqrWaC8qlCVANMM7n4v1i4E36tSECLKD1VgZmS2Hiz
-	 MXW4/fRR+Y9ll7o3g8hquEjJpuFfuUIZMY23tI3dBQScE2yKnzYokn625ztv2BTlfrA==
+	t=1797874040;
+	b=ahXERWeS0xs5lHuAf/ioac6yBCTDQzjcRmdpVJ6Ag1OsyMMC9TFwEql3PKDaq2GTpfyj
+	 3rcZqz/n5wSL4S1RIU8x3ftdentjAv7DuTksY+BTuefWEeYWIVfbk/mywklB1tcqKKNvo
+	 16A+eZAOOFXHPE9E6JYTzDQ1+Qq9FnJyslNNREy0MrRViVuiTBLGNmiWPFMLGJQ4F5oAn
+	 RJYhk/VCcOsnfx3sj8UvuDYwshkUA5+t4D0IdhdpQhyEsZA27C+sR1buqVk+lv0zaljHn
+	 sfzPL6i1yF8OOmIW+VRHI9p751g5WRmsI1bYjZViDN3kSvGLXt2UBDVNE4oSjz75FrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873689;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874040;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8SxYQWKtH6O3lfFAfoMYgFOnjehWhaGwp+a5GXqpaiE=;
-	b=gVYPHw2IYX8e/iqjqzbFAptYEJ/zi+AnHso8hDfEMOMJZJf5UlTqK4QeIs+nhvknYWZS
-	 hPfHdUicWPEeW+PymJFwD+5sfmP0u+QPYQY0v+luq1c09G61SQEMtS5aLf1V37j4Y3Elg
-	 S//YE5oLPV2QRMtOPNmcIUOvUFypluLZG6k8cig41+thWQ4fwpMB3XOU0z91lKjJrXJAV
-	 pJi4piwGFxqLnjzlSzwBqZy320aCT+HyZlQRVzjEX1hVchuxm4Hzb0OJYKa4emNEjeJOx
-	 704KR9FBfSS8/w0NY+B2Fc8s4NEZ5jlpnYEmhb36mrm6bhuAI43W1ddTcShLi8IJvdQ==
+	bh=DsDMmtNvKlT/azeMhwWDdcLemDoU6bfUM4+s4O+hBvo=;
+	b=Vdf5aJdi1AuGyDyy8F1HQ/zzQphDZHQcschdm2XVcHOR24L9etEiorAwabctuZ6zSIiO
+	 eHyX7Az1/WsptNI+rQAXTRgu14LWY2G4EQZPIBMe+JYyv+rEHqVJZPX/LcPM38xbXsR6W
+	 1zTdZK1yU2+fmBic50kUMvGhrQNQvB+uhdNAYHcYU1c+kSeiJYheEnWZj20XfmswS03Tx
+	 tbI+sVt+uHYuH1OhctszpQL+pI0eIZW4zbt3tOp0KFRcxpv2oUGEQRYPvJSWU32K18FpC
+	 brVULseJb504IRqTUdSO9JANujrc2Fl2vOnqSfo22C61zPjbcC2RdRRkjDMvJkNqXcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kk5KpF11;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSFWDsT8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAB8606F176;
-	Mon, 21 Dec 2026 17:21:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152C360DAA20;
+	Mon, 21 Dec 2026 17:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kk5KpF11
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D3C1F000E7;
-	Mon, 21 Dec 2026 17:21:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GSFWDsT8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B09A1F000DD;
+	Mon, 21 Dec 2026 17:27:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873689;
-	bh=8SxYQWKtH6O3lfFAfoMYgFOnjehWhaGwp+a5GXqpaiE=;
+	s=k20260515; t=1797874039;
+	bh=DsDMmtNvKlT/azeMhwWDdcLemDoU6bfUM4+s4O+hBvo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kk5KpF111G9z4oYdF1S7c3QsUhgPVFrU/GguTWuSZl60l/8wYf8Xe10epnsVQl9oe
-	 Bv6jdMjBANCPMGB9guN0Miyb38FNkusmvTiEb3PEZwgcxj3Qwi45jSAg1iviu5Wyio
-	 Jgnhe3EBlWpDEB42i5ETTX1u+OqLBu2V4s7+uSlbE6qHw93yFfd1lreXQ1BLKo0PQm
-	 8ul1ViCiQPY66kw+cfCAcDlZ49O1wyPlgoT0ofgozalB9Pdeq8IQUrhr9i9asQEi00
-	 HfitrGhAeFWPDJ7xgQWMfUYOrHbv8a09E9zw/gjfYSMrTJyWi6CCUPTABYHFcLwjQX
-	 PYb7NXTbFiiYA==
+	b=GSFWDsT8CxqxmpXzvgNSmtrsL+45QZZvsnu0cGiUtOq/P9Xdv0+6c7R+j7tmcGXjh
+	 MaZU3QWNZtKurzE9lOU4CIJNkTyOyo12gowoeXIxv62Pblt6w45mOJYfkAGvh//Ftj
+	 9oq0HHXM1EPRZXPWNDbcJMcUvDk7106Y4tJHxFFpcKc6MnNikxAo5NEyVMlGD9toMj
+	 EfpjxuGULkFyKy0MQ7V17bRUqzTzvXPmH6W8soQapS/KA1HKX/UJVMAvd2gvOThUlz
+	 A37uWvfBLLfpKviNaRF4zvuBk9KQL+sBLgfrxqbB21vkmpdk6O6WEjiriCHDmNsiHe
+	 JgLt/xwi+avrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thomas Huth <thuth@redhat.com>,
-	Antoine Tenart <atenart@kernel.org>,
+Cc: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
+	bbrezillon@kernel.org,
+	arno@natisbad.org,
+	schalla@marvell.com,
 	davem@davemloft.net,
 	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] crypto: safexcel - Simplify the check for a valid AES key
-Date: Mon, 21 Dec 2026 11:53:02 -0500
-Message-ID: <20261221171316.1184659-267-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] crypto: octeontx - use crypto_memneq() to check HMAC
+Date: Mon, 21 Dec 2026 11:56:01 -0500
+Message-ID: <20261221171316.1184659-446-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,386 +73,367 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thomas Huth <thuth@redhat.com>
+From: "David C.C.M. Gall" <david.ccm.gall@googlemail.com>
 
-[ Upstream commit 41d39d6f2b1b95c0887345a928b2a53f4f660db6 ]
+[ Upstream commit caad4d7cbca42f075be867490cfad8d204f40710 ]
 
-safexcel_aead_setkey() currently uses aes_expandkey() to check for a valid
-AES key, but then does not use the crypto_aes_ctx afterwards anymore,
-i.e. this is just a wasteful way of checking the key length, and thus
-aes_check_keylen() should be used instead.
-This also fixes a potential leak of sensitive data via the stack, since
-this function forgot to zeroize crypto_aes_ctx before returning to the
-caller.
+validate_hmac_cipher_null() compares the computed and received HMAC
+with memcmp(), which short-circuits on the first differing byte and
+leaks tag-match length via timing. Use crypto_memneq() instead.
 
-Suggested-by: Antoine Tenart <atenart@kernel.org>
-Signed-off-by: Thomas Huth <thuth@redhat.com>
-Acked-by: Antoine Tenart <atenart@kernel.org>
+Because for cipher_null the validated payload is un-encrypted, this
+valid prefix leak allows for authenticated message forgery.
+
+Assisted-by: gregkh_clanker_t1000
+Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The AEAD setkey path in this tree still expands a full AES key schedule
-onto the stack and never clears it. That is a real key leak on hardware
-that offloads IPsec, and the replacement check is already present and
-equivalent.
+The OcteonTX CPT driver verifies HMAC tags for null-cipher AEAD with
+`memcmp()`. That comparison stops at the first mismatched byte and leaks
+how much of the tag matched. On this tree the bug is present, the
+constant-time helper already exists, and the replacement applies
+unchanged.
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1**
-Record: [crypto: safexcel] [Simplify] [stop using `aes_expandkey()` in
-`safexcel_aead_setkey()` and validate the AES key length with
-`aes_check_keylen()`].
+**Step 1.1:** Record: [crypto: octeontx] [use] [constant-time HMAC
+compare in `validate_hmac_cipher_null()`]. The verb is not “fix”, but
+the body describes a timing leak that allows forgery.
 
-**Step 1.2**
-Record: Tags present:
-- Suggested-by: Antoine Tenart \<atenart@kernel.org\> (safexcel author)
-- Signed-off-by: Thomas Huth \<thuth@redhat.com\>
-- Acked-by: Antoine Tenart \<atenart@kernel.org\>
-- Signed-off-by: Herbert Xu \<herbert@gondor.apana.org.au\> (crypto
-  maintainer)
+**Step 1.2:** Record: Tags present:
+- `Assisted-by: gregkh_clanker_t1000`
+- `Signed-off-by: David C.C.M. Gall <david.ccm.gall@googlemail.com>`
+- `Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>`
 
-No Fixes:, Reported-by:, Tested-by:, Cc: stable, or Link: tag. That
-absence is expected for this review and is not treated as a negative
-signal. No syzbot report.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+`Link:`, or `Cc: stable`. Absence of those tags is expected for this
+review. Herbert Xu’s sign-off matches his later “Patch applied” mail
+(Phase 4).
 
-**Step 1.3**
-Record: `safexcel_aead_setkey()` calls `aes_expandkey()` only to reject
-a bad AES key length, then never reads `struct crypto_aes_ctx`. The
-schedule stays on the stack because the function never zeroizes it.
-Symptom is leftover AES key material after every successful AES AEAD
-`setkey`. No version range and no crash trace are given. Root cause, as
-stated by the author: the expand result is unused, and the missing
-`memzero_explicit()` leaves the key schedule live on return.
+**Step 1.3:** Record: `validate_hmac_cipher_null()` compares the
+computed and received HMAC with `memcmp()`, which returns on the first
+differing byte and leaks the matching prefix length through timing. For
+`ecb(cipher_null)` the payload is not encrypted, so a recovered tag is
+an authenticated forgery. No stack trace, reproducer, or version range
+is given.
 
-**Step 1.4**
-Record: Hidden bug fix: yes. The subject says "simplify", and the body
-also describes a stack leak of sensitive key material. The code change
-removes the only copy of that material.
+**Step 1.4:** Record: This is a security fix written as a helper
+substitution. The failure mode is a timing oracle on an authentication
+tag, which is the same class as earlier `memcmp()` to `crypto_memneq()`
+conversions in the crypto subsystem.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1**
-Record: `drivers/crypto/inside-secure/safexcel_cipher.c`, one function,
-`safexcel_aead_setkey()`. About +1/−2 lines. Single-file surgical
-change.
+**Step 2.1:** Record: One file,
+`drivers/crypto/marvell/octeontx/otx_cptvf_algs.c`, about +4/−3.
+Functions touched: `validate_hmac_cipher_null()` plus a new include.
+Scope: single-file surgical change.
 
-**Step 2.2**
-Record:
-- Drop the stack `struct crypto_aes_ctx aes`.
-- `SAFEXCEL_AES` arm: `aes_expandkey(&aes, keys.enckey, keys.enckeylen)`
-  becomes `aes_check_keylen(keys.enckeylen)`. The error path (`goto
-  badkey` on nonzero) is unchanged.
-- Success and `badkey` paths still `memzero_explicit(&keys)`. They never
-  cleared `aes`.
-- Affected path: AES AEAD `setkey` after `crypto_authenc_extractkeys()`,
-  including the RFC3686 CTR case that strips the nonce before the length
-  check. Normal path, not only the error path.
+**Step 2.2:** Record:
+- Include hunk: adds `#include <crypto/utils.h>`, which declares
+  `crypto_memneq()`.
+- Compare hunk: `memcmp(calc, recv, authsize) != 0` becomes
+  `crypto_memneq(calc, recv, authsize)`. Both treat inequality as
+  failure and return `-EBADMSG`; equality still returns 0.
+  `crypto_memneq()` returns 0 when the buffers match and 1 otherwise
+  (`include/crypto/utils.h`).
 
-**Step 2.3**
-Record: Memory-safety / key-erasure bug. `aes_expandkey()`
-(`lib/crypto/aes.c`) rejects a bad length via `aes_check_keylen()` and
-otherwise writes `key_length` plus both round-key arrays.
-`AES_MAX_KEYLENGTH` is `15 * 16`, so `struct crypto_aes_ctx` is 60+60
-`u32`s plus `key_length` (484 bytes). The round keys include the raw
-key. After the call, this function copies `keys.enckey` into `ctx->key`
-and never reads `aes`. Sibling helpers in the same file
-(`safexcel_skcipher_aes_setkey`, CTR, XTS, CCM) call
-`memzero_explicit(&aes, sizeof(aes))`. This one does not.
+**Step 2.3:** Record: [logic / side-channel] The bug is a variable-time
+tag compare. `memcmp()` stops early; `__crypto_memneq()` xors the whole
+range and hides the accumulator from the optimizer
+(`lib/crypto/memneq.c`). The length stays `crypto_aead_authsize(tfm)`.
 
-**Step 2.4**
-Record: Obviously correct and minimal. `aes_check_keylen()` returns
-`-EINVAL` or `0` for the same lengths `aes_expandkey()` accepts, so
-accept/reject behavior matches. No new API, no locking, no change to the
-key stored in the driver context. Regression risk is low: a NULL
-`enckey` with a valid length would already fault on the later
-`keys.enckey` copy.
+**Step 2.4:** Record: The result is the same for equal and unequal tags.
+The helper does not sleep or allocate, so it is safe in the completion
+worker. No API, lock, or data-structure change. Regression risk is low.
 
 ## Phase 3: Git history
 
-**Step 3.1**
-Record: `git blame -L 403,507` shows the `struct crypto_aes_ctx aes` and
-the `aes_expandkey()` call coming from `0e17e3621a28a` (Pascal van
-Leeuwen, 2019-07-26, "crypto: inside-secure - add support for
-authenc(hmac(sha*),rfc3686(ctr(aes))) suites"). `git merge-base --is-
-ancestor 0e17e3621a28a6 HEAD` succeeds. The `memzero_explicit(&keys)`
-lines date from the 2018 introduction of the function. The AES context
-was never scrubbed.
+**Step 3.1:** Record: `git blame` attributes the `memcmp()` and
+`validate_hmac_cipher_null()` to `10b4f09491bfe` (“crypto: marvell - add
+the Virtual Function driver for CPT”, committed 2020-03-20).
+`aead_request_ctx_dma()` on that path comes from `0a55f4e38556f` (2022).
+The buggy compare has been in the driver since it was added.
 
-**Step 3.2**
-Record: No Fixes: tag. Not applicable. The introducing commit is in this
-tree.
+**Step 3.2:** Record: No `Fixes:` tag. The introducing commit is an
+ancestor of `HEAD`.
 
-**Step 3.3**
-Record: Recent history of this file is feature work (MD5 authenc, AES
-library API, error handling), not another fix for this leak. `git log
---grep=aes_check_keylen -- drivers/crypto/inside-secure` is empty. The
-change is standalone. It was submitted as patch 8/10 and later 2/11 of a
-zeroize series; the next patch switches other functions to
-`__cleanup(aes_zeroize_ctx)` and is not required for this one.
+**Step 3.3:** Record: Recent history of this file is unrelated (setkey,
+sort helper, CFB removal, request-complete helpers, DMA alignment).
+Nothing in `git log --grep='use crypto_memneq' --
+drivers/crypto/marvell` touches this driver. Standalone patch, not
+“patch X/Y”.
 
-**Step 3.4**
-Record: Thomas Huth is not the safexcel maintainer. Antoine Tenart
-suggested and acked the change. The same author already has
-`542299e662947` in this tree ("crypto: inside-secure - Zeroize temporary
-arrays on stack with sensitive data"), which scrubs key bytes in
-`safexcel_hash.c` for the same reason.
+**Step 3.4:** Record: Herbert Xu is the crypto maintainer and applied
+the patch. The author also has three already-merged tag-compare fixes in
+this tree: `7064af16d2b41` (sa2ul), `353b3a85136f2` and `ff2ac77a034e0`
+(keembay), all `memcmp()` to `crypto_memneq()`. Older precedent in this
+tree: `79960943fdc11` (talitos ESP ICV) and `cb8affb55c7e6` (nx
+GCM/CCM), both `Cc: stable`.
 
-**Step 3.5**
-Record: No prerequisite commit. `aes_check_keylen()` is a static inline
-in `include/crypto/aes.h`, and this file already includes that header.
-`aes_zeroize_ctx` does not exist in this tree and is not used by this
-diff. Applies on its own.
+**Step 3.5:** Record: No prerequisite commit. `crypto_memneq()` has been
+in-tree since `6bf37e5aa90f1` and lives in `lib/crypto/memneq.c` behind
+`CONFIG_CRYPTO_LIB_UTILS`, which `CRYPTO` selects. This driver selects
+`CRYPTO_AEAD` under `CRYPTO`. The patch can apply on its own.
 
 ## Phase 4: Mailing list
 
-**Step 4.1**
-Record: Original submission is `[PATCH v5 08/10] crypto: safexcel -
-Simplify the check for a valid AES key`, Message-ID
-`20260810093009.608090-9-thuth@redhat.com` (10 Aug 2026):
-https://lists.openwall.net/linux-kernel/2026/08/10/674. Antoine replied
-the same day with Acked-by and no changes requested:
-https://lists.openwall.net/linux-kernel/2026/08/10/1459. The committed
-diff matches that submission. It was carried again as patch 2 of `[PATCH
-00/11] libcrypto: Provide more __cleanup functions for zeroizing data`
-(`20260813134953.979481-1-thuth@redhat.com`). No NAK. No reviewer asked
-for Cc: stable.
+**Step 4.1:** Record: Submitted Sat 15 Aug 2026, Message-ID
+`<aoCdOiyhQZZsFm5S@david.gall>`, https://lists.openwall.net/linux-
+kernel/2026/08/15/572. Herbert Xu replied Fri 4 Sep 2026,
+https://lists.openwall.net/linux-kernel/2026/09/04/1050, with “Patch
+applied. Thanks.” One revision. No NAK and no review changes. `b4 dig`
+was not used because this checkout has no commit object for the patch.
 
-**Step 4.2**
-Record: To: Herbert Xu, David S. Miller, Antoine Tenart. Cc: linux-
-crypto, Eric Biggers, linux-kernel. The driver author and the crypto
-maintainer both signed off.
+**Step 4.2:** Record: To: Srujana Challa, Bharat Bhushan, Herbert Xu,
+David Miller, linux-crypto, linux-kernel. Cc: gregkh. The crypto
+maintainer applied it; the CPT authors were on the submission.
 
-**Step 4.3**
-Record: No bugzilla, syzbot, or user report. The failure mode is
-described only in the patch.
+**Step 4.3:** Record: No bugzilla, syzbot, or `Reported-by` report. The
+issue is the tag comparison itself.
 
-**Step 4.4**
-Record: Patch 9/10 ("zeroize crypto_aes_ctx with
-`__cleanup(aes_zeroize_ctx)`") is a follow-up for the skcipher/CCM/XTS
-paths and depends on a new helper that this tree does not have. This
-patch does not depend on it. The cover letter's other patches add
-libcrypto helpers and are unrelated.
+**Step 4.4:** Record: A sibling patch the same day, “crypto: octeontx2 -
+use crypto_memneq() to check HMAC for cipher_null authenc”
+(https://lists.openwall.net/linux-kernel/2026/08/15/570), fixes the same
+pattern in `otx2_cptvf_algs.c`. It is a separate change. This commit
+does not depend on it. `otx2` in this tree still uses `memcmp()` at line
+93.
 
-**Step 4.5**
-Record: No stable-list discussion found for this subject.
+**Step 4.5:** Record: No stable-list discussion of this patch turned up.
+The submission does not carry `Cc: stable`. That is not evidence against
+backporting.
 
-`b4 dig -c` was not run: the commit object is not in this checkout, so
-there is no local hash to pass. The openwall copies match the diff and
-the Acked-by in the commit message. lore.kernel.org search returned HTTP
-403.
+Linux 7.3 was tagged 2026-10-18 and 7.3.6 on 2026-11-23. The file blob
+in this tree is `096be42e9d0319dece578676bd23cd8d5f8af531`, the same
+preimage as the patch index, and the source still calls `memcmp()`. The
+fix landed in the crypto tree after the 7.3 window and is not in this
+checkout.
 
-## Phase 5: Code semantics
+## Phase 5: Code semantic analysis
 
-**Step 5.1**
-Record: Only `safexcel_aead_setkey()` is modified.
+**Step 5.1:** Record: Modified function: `validate_hmac_cipher_null()`.
 
-**Step 5.2**
-Record: It is the `.setkey` method of the safexcel authenc AEAD
-templates (HMAC-MD5/SHA1/SHA2/SM3 with CBC-AES and RFC3686 CTR-AES, and
-the same via `safexcel_aead_setkey` wrappers). Those register at
-`SAFEXCEL_CRA_PRIORITY` (300) with `CRYPTO_ALG_KERN_DRIVER_ONLY`. Call
-chain: `crypto_aead_setkey()` in `crypto/aead.c` calls
-`crypto_aead_alg(tfm)->setkey()`. Kernel callers include IPsec
-`esp_init_aead()` / `esp_init_authenc()` in `net/ipv4/esp4.c` and
-`net/ipv6/esp6.c`. AF_ALG can bind algorithms that set
-`CRYPTO_ALG_KERN_DRIVER_ONLY` (`crypto/af_alg.c` allows that flag). Not
-an interrupt handler; it runs in process context when a key is
-installed.
+**Step 5.2:** Record: Sole caller is `otx_cpt_aead_callback()`, and only
+when `req_type == OTX_CPT_AEAD_ENC_DEC_NULL_REQ` and `is_enc` is false.
+That callback is `req_info->callback` from `cpt_aead_enc_dec()`.
+Completion runs from `process_pending_queue()` in `otx_cptvf_reqmgr.c`,
+invoked by `otx_cpt_post_process()` from `vq_work_handler()` in
+`otx_cptvf_main.c`.
 
-**Step 5.3**
-Record: Callees on this path: `crypto_authenc_extractkeys()`,
-`aes_expandkey()` (today) / `aes_check_keylen()` (after the fix),
-`verify_aead_des_key` / `verify_aead_des3_key` for the other ciphers,
-`safexcel_hmac_setkey()`, `memzero_explicit()` on `keys`.
+Decrypt entry points are the four null-cipher AEAD algorithms, all with
+`.decrypt = otx_cpt_aead_null_decrypt` and `cra_priority = 4001`:
+- `authenc(hmac(sha1),ecb(cipher_null))`
+- `authenc(hmac(sha256),ecb(cipher_null))`
+- `authenc(hmac(sha384),ecb(cipher_null))`
+- `authenc(hmac(sha512),ecb(cipher_null))`
 
-**Step 5.4**
-Record: Reachable whenever a safexcel AES AEAD tfm is keyed. On a
-machine with this driver loaded, priority 300 prefers it over generic
-software authenc for IPsec. Unprivileged AF_ALG can hit it only if the
-caller is allowed to bind that algorithm; the important case is kernel
-IPsec SAs. The leaked material is the SA's AES key schedule, not an
-attacker-chosen key.
+AES-CBC authenc and GCM do not use this compare; the comment in the
+callback says the manual check is only for the null cipher.
 
-**Step 5.5**
-Record: Every other `aes_expandkey()` in this file is followed by
-`memzero_explicit(&aes)`. The AEAD helper is the one that forgot. The
-XTS early return before `memzero_explicit` is a separate path and is
-what patch 9/10 addresses; `aes_expandkey()` cannot fail the second call
-when the first call used the same length, so that path is not why this
-patch matters.
+**Step 5.3:** Record: The function reads the AEAD request, auth size,
+and the two HMAC buffers (`hmac_calc` / `hmac_recv` in
+`otx_cptvf_algs.h`). It returns 0 or `-EBADMSG`. No allocation and no
+locking.
+
+**Step 5.4:** Record: Reachable when this driver is registered and a
+decrypt is issued on those algorithms. `net/xfrm/xfrm_algo.c` lists
+`ecb(cipher_null)` as `SADB_EALG_NULL`, so IPsec ESP-NULL plus HMAC is
+the network-facing user. Priority 4001 prefers this driver over generic
+`authenc`, which already compares with `crypto_memneq()` in
+`crypto/authenc.c`. A local AF_ALG user of the same algorithm also hits
+the compare, but they set the key themselves; forgery matters when the
+verifier holds a key the attacker does not, which is the IPsec case.
+
+**Step 5.5:** Record: The same `memcmp()` remains in
+`drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.c` and in
+`drivers/crypto/ccree/cc_aead.c`. Generic AEAD paths (`authenc`, `gcm`,
+`ccm`, `authencesn`) already use `crypto_memneq()`. Allowed auth sizes
+here are full or truncated SHA digests (12, 16, 20, 24, 32, 48, 64).
+Size 16 uses `__crypto_memneq_16()`; every other size uses the generic
+constant-time loop.
 
 ## Phase 6: This tree
 
-**Step 6.1**
-Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`). `safexcel_aead_setkey()` still has `struct crypto_aes_ctx
-aes` and `aes_expandkey(&aes, keys.enckey, keys.enckeylen)` at lines 410
-and 441, and both exits zeroize only `keys`. The bug is in this tree and
-has been since 2019.
+**Step 6.1:** Record: `git describe HEAD` is `v7.3.6` (`VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`). The vulnerable `memcmp()` is at
+`otx_cptvf_algs.c:108-110`. The bug dates from the driver addition in
+March 2020, which is an ancestor of this tree.
 
-**Step 6.2**
-Record: The pre-change source matches the patch context, including the
-surrounding DES/3DES/SM4 arms and the `keys` zeroize.
-`aes_check_keylen()` is already in this tree. Expected to apply cleanly,
-with at most a line-number fuzz (`@@ -390` in the submission vs. the
-function starting at line 372 here).
+**Step 6.2:** Record: Clean apply. The checked-in file hash matches the
+patch’s preimage blob. Context lines around the include and the compare
+match the diff. `include/crypto/utils.h` and `__crypto_memneq()` are
+already present.
 
-**Step 6.3**
-Record: No earlier version of this fix. `542299e662947` zeroizes
-different stack buffers in `safexcel_hash.c`. It does not touch
-`safexcel_aead_setkey()`.
+**Step 6.3:** Record: No earlier fix of this compare in this file.
+OcteonTX2 is still unfixed; that is a different driver and a different
+patch.
 
 ## Phase 7: Subsystem
 
-**Step 7.1**
-Record: `drivers/crypto/inside-secure`, Inside Secure SafeXcel
-EIP-97/EIP-197 (`CRYPTO_DEV_SAFEXCEL`). Criticality: IMPORTANT for
-boards that offload IPsec to this engine, peripheral otherwise. The
-Kconfig text says it accelerates AES-CBC/HMAC-SHA AEAD.
+**Step 7.1:** Record: [crypto driver, Marvell OcteonTX CPT VF]
+[IMPORTANT for systems that offload IPsec to this device; PERIPHERAL
+relative to all kernel users]. `CRYPTO_DEV_OCTEONTX_CPT` depends on
+`ARCH_THUNDER || COMPILE_TEST`, `PCI_MSI`, and 64-bit.
 
-**Step 7.2**
-Record: The file is still actively changed (MD5 authenc landed in this
-tree in Feb 2026). The buggy lines themselves are from 2019 and have
-been stable since.
+**Step 7.2:** Record: The file has a modest history of real fixes since
+2020 (NULL deref, double free, setkey). The compare itself has not
+changed since the driver was introduced.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1**
-Record: Driver-specific. Users of SafeXcel AEAD (IPsec authenc on those
-SoCs, and anyone who allocates these tfms). Config-specific:
-`CONFIG_CRYPTO_DEV_SAFEXCEL`.
+**Step 8.1:** Record: Driver-specific and config-specific. Users of
+OcteonTX CPT VF with `authenc(hmac(sha*),ecb(cipher_null))`. On those
+machines the priority-4001 registration replaces the constant-time
+software implementation.
 
-**Step 8.2**
-Record: Every successful AES `setkey` on those AEADs. That is SA setup,
-not a rare error path. A local user can reach it through AF_ALG when
-binding is permitted; the sensitive case is the kernel installing an
-IPsec key. Not a timing race.
+**Step 8.2:** Record: Trigger is a decrypt of a null-cipher AEAD. A
+network attacker who can submit ESP-NULL packets and observe completion
+latency can try to recover the tag one byte at a time. The compare runs
+after hardware HMAC and queue processing, so the signal is small
+relative to that noise. The exploit path is still the standard MAC
+timing oracle, and it is the path the driver uses exactly when the
+payload is plaintext. An unprivileged local user can exercise the
+algorithm only if the device is bound and the crypto user API is
+enabled; forging another party’s IPsec tag requires injecting traffic
+under that SA.
 
-**Step 8.3**
-Record: Failure mode is leftover AES key and round keys (484 bytes) on
-the kernel stack after `setkey` returns. Round keys are enough to
-decrypt. Exposure is through a later stack dump, crash dump, or another
-memory disclosure, which is why this code is supposed to use
-`memzero_explicit`. Severity: HIGH security bug, not a panic.
+**Step 8.3:** Record: [authenticated message forgery / AEAD integrity
+break] [HIGH on affected hardware]. No oops, leak of key bytes, or
+memory corruption. A forged tag on a null cipher accepts attacker-chosen
+plaintext.
 
-**Step 8.4**
-Record: Benefit is high for systems that actually use this offload:
-IPsec keys stop being left on the stack at every rekey. Risk is very low
-(two-line behavioral equivalent, maintainer ack, no new API). Benefit
-outweighs risk.
+**Step 8.4:** Record: Benefit is high for OcteonTX IPsec-NULL users and
+zero for everyone else, because the change is confined to this driver.
+Risk is very low: four lines, identical accept/reject result, helper
+already used for this purpose throughout crypto. Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1**
-For: real missing zeroization of an AES key schedule on the success
-path; same class of bug as `542299e662947`, which is already in this
-tree; fix is smaller than adding a `memzero_explicit` because the
-schedule is unused; `aes_check_keylen()` is exactly the check
-`aes_expandkey()` uses; driver author suggested and acked it; crypto
-maintainer applied it; code and helper both exist here; no dependency on
-the `__cleanup` follow-up.
+**Step 9.1:** Record:
 
-Against: no user report or CVE; disclosure needs a second channel (dump
-or memory read); hardware-specific; submitted inside a cleanup series
-whose subject is "simplify".
+For:
+- Variable-time HMAC compare on the only software tag check in this
+  driver.
+- Null cipher means a recovered tag forges an authenticated plaintext.
+- Same construction as the talitos ESP ICV fix, which was sent to
+  stable, and as the sa2ul/keembay fixes already in 7.3.6.
+- Four lines, result-preserving, maintainer applied it, blob matches
+  this tree.
 
-Unresolved: upstream SHA was not retrieved locally (`b4 dig` needs a
-hash this checkout does not have). lore.kernel.org itself returned 403;
-the thread was read from the openwall mirror of the same Message-ID.
+Against:
+- Limited to OcteonTX CPT and four null-cipher algorithms.
+- Timing is taken in a completion worker after hardware crypto, so a
+  remote byte-by-byte attack is noisy.
+- No syzbot report and no `Cc: stable` on the submission.
+- OcteonTX2 still has the same bug; this commit does not fix it.
 
-**Step 9.2**
-1. Obviously correct and tested? PASS. Equivalent to the existing length
-   check; Acked-by the driver author and applied by Herbert Xu. No
-   separate Tested-by.
-2. Fixes a real bug that affects users? PASS. Successful AES AEAD
-   `setkey` leaves the key schedule on the stack.
-3. Important issue? PASS. Key-material leak (HIGH), the case
-   `memzero_explicit` exists for. Not a crash or corruption bug.
-4. Small and contained? PASS. One function, a couple of lines.
-5. No new features or APIs? PASS.
-6. Applies to this tree? PASS. Bug and `aes_check_keylen()` are both in
-   v7.3.6.
+Unresolved:
+- No measurement in this review of how visible the `memcmp()` delta is
+  against CPT completion jitter. That does not change the
+  classification: this is the established tag-compare bug, and the tree
+  already carries the same fix for other drivers.
 
-**Step 9.3**
-Record: Not a device ID, quirk, DT, build, or documentation exception.
-It qualifies as a security bug fix.
+**Step 9.2:** Stable rules:
+1. Obviously correct and tested? PASS. Boolean result matches `memcmp()
+   != 0`. Crypto maintainer applied it. Same helper as
+   `crypto/authenc.c`.
+2. Fixes a real bug that affects users? PASS. Null-cipher authenc on
+   this hardware verifies tags with a short-circuit compare. Those
+   algorithms are registered and used for ESP-NULL.
+3. Important issue? PASS. Authentication forgery. Severity HIGH for
+   users of this offload, not a crash.
+4. Small and contained? PASS. One function, one file, well under 100
+   lines.
+5. No new features or APIs? PASS. Substitution of an existing helper.
+6. Applies to this tree? PASS. Preimage blob matches `v7.3.6`;
+   `crypto_memneq()` is already built with `CRYPTO`.
 
-**Step 9.4**
-This should be backported to v7.3.6. `safexcel_aead_setkey()` writes a
-full AES key schedule to the stack and returns without clearing it,
-while every neighboring helper in the same file does clear it. Replacing
-the unused expand with `aes_check_keylen()` removes that copy and keeps
-the same accept/reject result. The patch does not need the later
-`__cleanup` helper, which is absent here.
+**Step 9.3:** Record: Not a device ID, quirk, DT, build, or
+documentation exception. It qualifies as a security bugfix.
 
-Verification:
-- [Phase 1] Parsed the supplied message: Suggested-by/Acked-by Antoine
-  Tenart, SOB Thomas Huth and Herbert Xu; no Fixes/Reported-by/Cc:
-  stable
-- [Phase 2] Read `safexcel_aead_setkey()` (lines 403–507): `aes` is only
-  passed to `aes_expandkey()`; exits zeroize `keys` only
-- [Phase 2] Read `aes_expandkey()` (`lib/crypto/aes.c` 327–335): sole
-  failure is `aes_check_keylen()`; otherwise it fills
-  `key_enc`/`key_dec`
-- [Phase 2] Read `aes_check_keylen()` (`include/crypto/aes.h` 131–143):
-  `-EINVAL` unless length is 16, 24, or 32
-- [Phase 2] `AES_MAX_KEYLENGTH` is `15 * 16`; context is two 60-word
-  arrays plus `key_length`
-- [Phase 2] Other `aes_expandkey()` sites at lines 381, 1373, 2556,
-  2573, 2762 are paired with `memzero_explicit(&aes)`
-- [Phase 3] `git blame`: leak introduced by `0e17e3621a28a`
-  (2019-07-26); ancestor of HEAD
-- [Phase 3] `git log --oneline -30 -- drivers/crypto/inside-
-  secure/safexcel_cipher.c`: fix not present
-- [Phase 3] `542299e662947` is a different zeroize fix in
-  `safexcel_hash.c`, already in this tree
-- [Phase 3] `git grep aes_zeroize_ctx`: no matches; this patch does not
-  need it
-- [Phase 4] Openwall v5 08/10 matches the diff; Antoine Acked-by with no
-  changes
-- [Phase 4] Cover `20260813134953.979481-1` lists this patch beside an
-  independent `__cleanup` patch
-- [Phase 4] Stable-list search: no discussion found
-- [Phase 4] UNVERIFIED: `b4 dig` not run (no local commit object);
-  lore.kernel.org fetch returned 403
-- [Phase 5] `.setkey = safexcel_aead_setkey` on the authenc templates;
-  `crypto_aead_setkey()` calls `alg->setkey`
-- [Phase 5] IPsec `esp_init_aead()` in `net/ipv4/esp4.c` calls
-  `crypto_aead_setkey()`; priority is 300
-- [Phase 6] `git describe HEAD` = `v7.3.6`; buggy `aes_expandkey()`
-  still at line 441; `#include <crypto/aes.h>` at line 13
-- [Phase 8] Failure mode: AES key schedule left on the kernel stack
-  after successful `setkey`, severity HIGH
+**Step 9.4:** Backport it to this 7.3.6 tree. The vulnerable compare is
+here, the fix is the standard constant-time tag check, and it drops in
+without other commits.
+
+## Verification
+
+- [Phase 1] Parsed subject and body from the candidate patch. Tags:
+  Assisted-by gregkh_clanker_t1000, SOB David C.C.M. Gall, SOB Herbert
+  Xu. No Fixes, Reported-by, Link, or Cc: stable.
+- [Phase 2] Diff is one include plus `memcmp()` to `crypto_memneq()` in
+  `validate_hmac_cipher_null()`. Header comment: `crypto_memneq()`
+  returns 0 if equal and 1 otherwise.
+- [Phase 2] `__crypto_memneq()` in `lib/crypto/memneq.c` is `noinline`
+  and folds the whole buffer with `OPTIMIZER_HIDE_VAR`.
+- [Phase 3] `git blame -L 99,114`: compare introduced by `10b4f09491bfe`
+  (2020-03-20). `git merge-base --is-ancestor` of that commit and of
+  `6bf37e5aa90f1` against `HEAD` both succeeded.
+- [Phase 3] `git log --oneline --grep='use crypto_memneq' --
+  drivers/crypto/marvell` returned nothing. Author’s other tag fixes
+  `7064af16d2b41`, `353b3a85136f2`, `ff2ac77a034e0` are in this tree.
+  Talitos `79960943fdc11` and nx `cb8affb55c7e6` have `Cc: stable`.
+- [Phase 4] Web search and fetch: submission
+  https://lists.openwall.net/linux-kernel/2026/08/15/572, Herbert Xu
+  “Patch applied” https://lists.openwall.net/linux-
+  kernel/2026/09/04/1050. Sibling octeontx2 patch submitted the same
+  day. No stable-list thread found for this subject.
+- [Phase 4] `b4 dig` not run: the commit is not an object in this
+  checkout.
+- [Phase 5] Call chain read in tree: `otx_cpt_aead_null_decrypt` →
+  `cpt_aead_enc_dec(OTX_CPT_AEAD_ENC_DEC_NULL_REQ, false)` →
+  `otx_cpt_aead_callback` → `validate_hmac_cipher_null`. Completion:
+  `vq_work_handler` → `otx_cpt_post_process` → `process_pending_queue`.
+- [Phase 5] Four null-cipher AEADs at priority 4001. `xfrm_algo.c` has
+  `ecb(cipher_null)` / `SADB_EALG_NULL`. Generic
+  `crypto_authenc_decrypt_tail` uses `crypto_memneq()`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile `7.3.6`. `git hash-
+  object` of `otx_cptvf_algs.c` =
+  `096be42e9d0319dece578676bd23cd8d5f8af531`, matching the patch index.
+  Source lines 108–110 are still `memcmp()`. `CRYPTO` selects
+  `CRYPTO_LIB_UTILS`.
+- [Phase 6] Linux 7.3 tag date 2026-10-18; 7.3.6 commit date 2026-11-23.
+  Patch applied 2026-09-04 and is not in this tree.
+- [Phase 8] Failure mode taken from the commit text and from the null-
+  cipher decrypt path. Remote timing practicality against worker jitter
+  was not measured.
+- UNVERIFIED: Whether the octeontx2 sibling was applied upstream after
+  7.3. It is still vulnerable in this tree and is not required for this
+  patch.
 
 **YES**
 
- drivers/crypto/inside-secure/safexcel_cipher.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/crypto/marvell/octeontx/otx_cptvf_algs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/crypto/inside-secure/safexcel_cipher.c b/drivers/crypto/inside-secure/safexcel_cipher.c
-index a8349b684693e..f07d043c67d45 100644
---- a/drivers/crypto/inside-secure/safexcel_cipher.c
-+++ b/drivers/crypto/inside-secure/safexcel_cipher.c
-@@ -407,7 +407,6 @@ static int safexcel_aead_setkey(struct crypto_aead *ctfm, const u8 *key,
- 	struct safexcel_cipher_ctx *ctx = crypto_tfm_ctx(tfm);
- 	struct safexcel_crypto_priv *priv = ctx->base.priv;
- 	struct crypto_authenc_keys keys;
--	struct crypto_aes_ctx aes;
- 	int err = -EINVAL, i;
- 	const char *alg;
+diff --git a/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c b/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
+index 096be42e9d031..70befbdd442b8 100644
+--- a/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
++++ b/drivers/crypto/marvell/octeontx/otx_cptvf_algs.c
+@@ -16,6 +16,7 @@
+ #include <crypto/sha1.h>
+ #include <crypto/sha2.h>
+ #include <crypto/xts.h>
++#include <crypto/utils.h>
+ #include <crypto/scatterwalk.h>
+ #include <linux/sort.h>
+ #include <linux/module.h>
+@@ -105,9 +106,9 @@ static inline int validate_hmac_cipher_null(struct otx_cpt_req_info *cpt_req)
+ 	req = container_of(cpt_req->areq, struct aead_request, base);
+ 	tfm = crypto_aead_reqtfm(req);
+ 	rctx = aead_request_ctx_dma(req);
+-	if (memcmp(rctx->fctx.hmac.s.hmac_calc,
+-		   rctx->fctx.hmac.s.hmac_recv,
+-		   crypto_aead_authsize(tfm)) != 0)
++	if (crypto_memneq(rctx->fctx.hmac.s.hmac_calc,
++			  rctx->fctx.hmac.s.hmac_recv,
++			  crypto_aead_authsize(tfm)))
+ 		return -EBADMSG;
  
-@@ -438,7 +437,7 @@ static int safexcel_aead_setkey(struct crypto_aead *ctfm, const u8 *key,
- 			goto badkey;
- 		break;
- 	case SAFEXCEL_AES:
--		err = aes_expandkey(&aes, keys.enckey, keys.enckeylen);
-+		err = aes_check_keylen(keys.enckeylen);
- 		if (unlikely(err))
- 			goto badkey;
- 		break;
+ 	return 0;
 -- 
 2.53.0
 
