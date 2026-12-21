@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797822513;
-	b=ykFEKSnR4lDcno9FdVQZD4HeQVqrFx28N8ihEu9lctwgS439fT+kcPsAy897276T0GCP
-	 H5Qs+PjeVCR8SOO82pAmsQ9nfygjHGzPBOmZ63T/pTMa5B+nWNLxWXcVipCb/qGEqFGms
-	 UXWGJ4hzj9W+GQyEZIIFX9v+8FtG9/5oT4Q0t1rdLI9IFV6o1YBx2skJAX2eis2L397ww
-	 S9B/dIJKrYh7iQbYWVUB/E9GljernKaYROExBmn0Z+bx77XzR+hijMf+dAHzxNGGW7YJt
-	 ED5fw89raO1tUTkMRrPBiaDOkRVebzimR4xVrYSP3ogK1mmxK5MQYnkV3PVhfmkQC1Q==
+	t=1797822514;
+	b=B+zBSm3Vw9FU4oX22ZfvLbDDlYIVB07A+n0TxmD79o342SgLXc5cEPQEZFXlxC4vhMVz
+	 zmOoZ1aARD+ar/MwcTPPyh54s3JVm9IXu7ZeCMjUO9iWfNZkHmsuKMKOBymUrIDYJi3h0
+	 Fpkmv+jWe/6cYkAVXx4w1Zo8mQw9EZZ1/hPjfLeuUeHbbYnmCZW+CBPedWM41CPQ2L0XJ
+	 Rc2wtSsilfx3lKw6L0sQndIi2vNC/yGxMNWiuTpvCixwoAdHD0WUy4EOLWhUiGnEo6Uc1
+	 4N1wb1/ejAc8iF2m86H99qzY04ZxoaFL1TCInbB9BuD37uM7MjgnHcBGRh7NrXyGIxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797822513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797822514;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DV0m+oTgzkzmdAsJoP4/TQlzC1lyjGdGRCqNWGFk8Ts=;
-	b=NqFuxRoVo2a66GqQboed0r14NO1RuFqhXMF7AYY4zddT+FdckfskD20bV38KUqpnrEma
-	 XvHVqj5pcDau4VcxWnGiJZbvhNUgpSM/8wnRtdMtQmF6yQvxq8f+Iz/Ft9WttbI10q4po
-	 cMTdF6g06eV4YRpwBRT2p606Oqaow1yscO2A9RE7L38lKYwRwbj9A7LJRenP9ZmayMpP8
-	 dwyY01mnP8Mlyynax7PrlXH21sDOblw8JkPWZvX5A/YcrHrrJmQ0TzeFMSqRblBXJLCJ/
-	 67eYFOt0NXlHmqSTZ+W1ZbGl78t6sozFv5tqUdF2Q+MgXl0AQJVOQ3ywXfia1HCovOw==
+	bh=raXL7dhcGpmQaPhfXDrMGIQcTh0bj1P8XvnfLVeXzt0=;
+	b=hpNWqCMv61rhh1TnZQDLiRoBYjHCEwSS/XjX35X/dNsHP/kgPyboQ5PiH2h3YVzHblqU
+	 riIVkHUk2BaaGgQeOOl0zNRNyLbNWMLovUOx+kTJUFOigSTvrcx4RCDK46fcCtUnNE4Uv
+	 1YaquxxZFQwZRK+qWYBXyOzc7w1ztlNaRWW8yFrQjaOOacf4Lc/yrKI+Gk2+LyV+u7ysC
+	 /jn7D0cVy58mpd859kg1XdoAOIMfgzh9b0S93hjEbI6mTNJ93Duc2m3n8WN6wbDcF1v6M
+	 sILckDqmUaIxyyfkQMaFko1cwIFUbC0obfK7v2bQkcGVqWhmrMh5herUqjD7PVTO9Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AK/vr1AP";
-	arc=none smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1zWWVlP;
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B649560A261B
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 03:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B649560A261B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C8D60A262A
+	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 03:08:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C8D60A262A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AK/vr1AP
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b903d98bf6so3070397b3.0
-        for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 19:08:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g1zWWVlP
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4f4095a7aso35464357b3.0
+        for <linux-crypto@vger.kernel.org>; Sun, 20 Dec 2026 19:08:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797822512; x=1798427312; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797822513; x=1798427313; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DV0m+oTgzkzmdAsJoP4/TQlzC1lyjGdGRCqNWGFk8Ts=;
-        b=AK/vr1APyzFlHqd2TG3vRui4Pd1Ea1o+ulIxZ4kOuCdhfGDnXs0b1ICPL+bqlkSNhk
-         WOz+JhKEG8BmODIV695jsfnJcG4Wyyg3vhs55o7/lyPnv1tvMqZGqIIpcR51Qcic32Tv
-         BuqboNJ2/IJU0o4m6A+0Ys96SOuHuWTW88fwB799zUF4auuxXZ+HqO28BW5yCNw8cscy
-         eUkrRfh+uoEiotaLe4WVBekfvyFa0EPjyL29fJJdmRoavksxDrYZV+DF4ez2w3K0hxkt
-         t2C3sfRLO4o56EoKuwbmiLmVD7TFyNJsYksE3ntJ86HgN8ZUUbgQx1ehYcLTg6rKBD5+
-         xQ7Q==
+        bh=raXL7dhcGpmQaPhfXDrMGIQcTh0bj1P8XvnfLVeXzt0=;
+        b=g1zWWVlPTMTM7du8sfsWVTBT1sF2TckXCTVFOlyfK44vpY6BsqyaaRm7ECGGpMURac
+         LT2ARd78rxM/Cvdfv+1ZuEWiys4SU1JJmfKAnd9I/sr4XjjIbeOT9xeT38KOxFD46sqB
+         fhx/6Fqw3SG6ovI2zWjWIWkYa6O7uqmwAaUlWZcRJvn+G7QtjogDmTf0bdEeowqx4pvo
+         mecftQAIr9/qstgeORdIj8S0yszZgF/fEerXzx4b6vrOUnd6ICfb+odpGiR9L+as2khp
+         /3Uq3FdfUO4mnzFtNCvUvfNVyLYSOh6D9ok0mM584sLVriZoswB0drpBDfcZVyMzo4aM
+         K3HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797822512; x=1798427312;
+        d=1e100.net; s=20260707; t=1797822513; x=1798427313;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DV0m+oTgzkzmdAsJoP4/TQlzC1lyjGdGRCqNWGFk8Ts=;
-        b=A+OmDnyZaLhrCAKDuhFb0js2dTIUvdtACkTdD/E/doeh7NeaaXCr/VR+kC+X0qdl98
-         GSY967aJ8arGSbKgifJViVLRmZ+O9QLDvJcAZN8BaUc870eHCdWJtHMR072cDF4P7dsn
-         iMRc6D/Y0VKjwrIw4H1c0ts4MjBchMF6dcaJAlcIioswphgD8xn9esCcSUvWhn3CDrMA
-         lwHGnex1hcrg453KBxfC+cka1Vc3AtY2gmfdIForpvfSUeLd8T0KRVkjSkCgVab9EQAw
-         DzklcD0QabCXAqJIn/YvkjW911VwqgYoOuOsAK4Lv88wVd500r8e8zXq1FUBEESjnW33
-         8eFQ==
-X-Forwarded-Encrypted: i=1; AL+hErHv7ArzcF1ijrx89nLRi3qUPKvyimwLbZA8x4INiO0Y98F3l0dB9xDR5IzoXLw3Eezo0MIXv6phSTcmqVI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8IEHKsasTw32n+7DVYT7xUONv3LEXKsfCNTZLusIOfI58744f
-	9KnNelcS6lLLQzjJkFLurasaNm+M90ETlQ3q92Hq2wh3Z4BhCqfcBGka
-X-Gm-Gg: AZFdTZdX7q7MzT8Ta4Cg71jqrJvEBI4KgFFXCicsbCcZkXGkkgNDtEqS/sGyly77QQT
-	llD80+DCmTn7AKwcp7xSBGKQNMKZ/EOpCDh0Xkh12LRWOMxgL91fOX+aMT4rfftq0agkL+npTB6
-	SitH36gJMlaXZC900Bahw2qpSwSWcc1X2xzDevXnHe0YAbKwn020JFtV8lHtY5dUkrCoSsXJN/j
-	2VYeQU5/JyOT0Qdm7IDM0q5lF7rXjy8rjooejK1dCB8tIOeT6gj/xJ3Zw4P94lOHhHo2itkW4Xf
-	OSHe+GU6cz7OELtv06uhav2WdeMV0HAuXn2db1Jvs/MZKfNGffQe2uhLQORHWI25EhF9CPQ/NJS
-	q1wtny+isEgiNpnNZQBU94SUmyGVd+40RvEcnKUv6o824tWr1VwCPi2ysGji/zOeKsw91JlLm4W
-	zZ22TZ4dRQrstE++P/TeeRUfM9ND7lnZSwIjP76m2xTZL7FLfm7jVl6Yzb1LDsHRM7QICgMYF7B
-	Gv3h7/ARKVd53aocV7Mxdbx5XZW9O7j912wXPZzzP9HEdjRTOJ9xgVqOxZz/+rA3DnUPoE3xcOZ
-	WxlD+yo+crrv+1PrPL/s0e5U68H3Q49fMGd669h1IglXVrrB5axp9OlNnBpg/c+rJKsv/VYw54Z
-	x53Puf4tA4zhn1Mk0brJPcKLkUdk=
-X-Received: by 2002:a05:690c:e188:10b0:8b3:5314:54ff with SMTP id 00721157ae682-8b8e33f6430mr10762287b3.62.1797822511851;
-        Sun, 20 Dec 2026 19:08:31 -0800 (PST)
+        bh=raXL7dhcGpmQaPhfXDrMGIQcTh0bj1P8XvnfLVeXzt0=;
+        b=hfXJKh7JmGiKu2zyvqXqZhhXFDSvIcUook1K991Ek/jmbyUvdmnxRU1l2FqJlizSyp
+         pmB20H48ZnoTf94wRFRWZ/1/IHdZBNpWp7pQ9r4p+ZnptFLk1XQPL+LYmFROShZfC7gX
+         8xVRMB4bEcRcLZ1kwY2C9uXKWPGZSGemXHaBDIrx5v4NWKpvVTDWbWKdFv+syNRWshDT
+         VBpizQc1ZkNOFuOAqp0QcDUdhtbPYeNeSZhbDxe6nuu8ePMVfo2JP9P4cuqbzbUyBVTB
+         /28Dp6BkdsZcXLsCM1p+F0eOjwlf23CEp9Mvd3D3sImL3im7sYds9eKeJG82ERF+3sR1
+         XijQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbYiSt1+AzWXOoYGZXuIZdaS+ZfXRnvZWHWXMRjWys/7loy+bfaFlfY5lUF9Xqpg8gOK9tig+oRFXxuUk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp5FMQGUKkj0WUeqUkdRzfXW1mKltnJC/vGBIBbessytzhkFeU
+	RU4ex2tqkJYAEnXjW92kXl0Lm1SS56rWnjOTIZQHNbd7HJlRu4HM/eQ6
+X-Gm-Gg: AZFdTZcpnWN93/TqpgXeXxm+GaY1n5zuHiD5E0SwQGw9u3LiJ9cSRrPBBdHQJMOFmYL
+	k6bVbpP7sdag8YTRQCLnW+iqqD/1Ol0KXZPJDOmbogXQGl59Y9giPRFouIoLDyt3I6eWayb/4VF
+	7OUPbMPnUdhkiec+20ko20Gz4XQMV4ewJkeiAPJ8s1p0JeQ18hEmseM82s9NZVETvaRwIPKY5Iw
+	4s6IVEwRwr6iKKrbKWEES3lb+nNC+yT3m2Gd7B8HJuVDkphv/aFQPuo0XT7jQ1GDFGHC9fBJCN7
+	o0gE4gUrXnNQlQ08q/lRGSz44b2IQ23Zq2kLDPMd94jb29U2GyC57Um0tq0PMaui/vFasSrGb6w
+	8j7o+jarSPLbja1h3QjkZXRcpMJAxIC90+jewekwivaNLM9EUgLMfLuNw/Dfc1dNW7IVBAPu/X7
+	LSy4yCsK3U6Cn15oeVz0Jz+Y1+Ko4o+l3JeZfvZF2Sq2V9pK6jtp+lt2c0tU4ElJ/15yTt6CEIO
+	MH0NpWgsZMbU3T1g6isRsuZShui66rpsHe8y14iC1Hd38Vrw76Zr/I9G8AWp+ApMUIgySrnE7YS
+	OkhMhc2kKNiYdha6s6LWaHKUUZckznoGMepjSdW6wj3CLPhYRsH8Et5CVr/hHTCl4OLMvfMmkb8
+	8dS1qJA==
+X-Received: by 2002:a05:690c:45c9:b0:8b7:cd4f:ada0 with SMTP id 00721157ae682-8b8e339e59cmr18530617b3.23.1797822513313;
+        Sun, 20 Dec 2026 19:08:33 -0800 (PST)
 Received: from mm-saas.. ([162.142.111.32])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c522sm28532297b3.14.2026.12.20.19.08.30
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2e5c522sm28532297b3.14.2026.12.20.19.08.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 19:08:30 -0800 (PST)
+        Sun, 20 Dec 2026 19:08:32 -0800 (PST)
 From: James Widner <jameswidner2@gmail.com>
 To: Giovanni Cabiddu <giovanni.cabiddu@intel.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -88,9 +88,9 @@ Cc: qat-linux@intel.com,
 	linux-kernel@vger.kernel.org,
 	Michael Bommarito <michael.bommarito@gmail.com>,
 	Xin Zeng <xin.zeng@intel.com>
-Subject: [PATCH 3/5] crypto: qat - reject a migration preamble length below the header size
-Date: Mon, 21 Dec 2026 03:08:24 +0000
-Message-ID: <20261221030826.2625330-4-jameswidner2@gmail.com>
+Subject: [PATCH 4/5] crypto: qat - do not dump past the migration preamble
+Date: Mon, 21 Dec 2026 03:08:25 +0000
+Message-ID: <20261221030826.2625330-5-jameswidner2@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221030826.2625330-1-jameswidner2@gmail.com>
 References: <20261221030826.2625330-1-jameswidner2@gmail.com>
@@ -105,17 +105,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-adf_mstate_preamble_def_checker() rejects a remote preh_len that is
-larger than the buffer, but accepts one that is smaller than struct
-adf_mstate_preh, down to zero. The section list then starts inside the
-preamble, and the magic, version and length fields are parsed a second
-time as a section header.
+adf_mstate_mgr_init_from_remote() hex dumps the remote preamble before it
+has been checked and takes the length of the dump from the remote
+preh_len, a 16-bit field. When the dump is enabled through dynamic debug,
+a preh_len larger than the buffer makes print_hex_dump_debug() read up to
+64 KiB, starting at the preamble in the 4096-byte state buffer, and write
+it to the kernel log.
 
-The short length does not by itself cause an out-of-bounds access, as
-the section list only moves to an earlier place in the same buffer. It
-is still a malformed stream that the driver never produces:
-adf_mstate_preamble_init() always sets preh_len to
-sizeof(struct adf_mstate_preh). Reject it.
+Dump the fixed part of the preamble instead. A version 1 preamble has
+nothing else. This relies on the size check added by "crypto: qat -
+reject a migration state too short for a preamble", which returns before
+the dump when the buffer cannot hold a preamble.
 
 This finding was researched and validated with substantial assistance
 from LLM-based tools, including Codex Daybreak, DeepSeek 4.1 Heretic,
@@ -125,23 +125,25 @@ and take responsibility for it.
 Fixes: f0bbfc391aa7 ("crypto: qat - implement interface for live migration")
 Signed-off-by: James Widner <jameswidner2@gmail.com>
 ---
-Not tested on QAT hardware.
+Not tested on QAT hardware, or in a kernel built with DEBUG defined for
+adf_mstate_mgr.c.
 
- drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c b/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c
-index ca33e7166..61c61a711 100644
+index 61c61a711..b261a0017 100644
 --- a/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c
 +++ b/drivers/crypto/intel/qat/qat_common/adf_mstate_mgr.c
-@@ -83,6 +83,7 @@ static int adf_mstate_preamble_def_checker(struct adf_mstate_preh *preamble,
+@@ -275,7 +275,7 @@ int adf_mstate_mgr_init_from_remote(struct adf_mstate_mgr *mgr, u8 *buf, u32 siz
+ 	pre = (struct adf_mstate_preh *)(mgr->buf);
  
- 	if (preamble->magic != ADF_MSTATE_MAGIC ||
- 	    preamble->version > ADF_MSTATE_VERSION ||
-+	    preamble->preh_len < sizeof(*preamble) ||
- 	    preamble->preh_len > mgr->size) {
- 		pr_debug("QAT: LM - Invalid state (magic=%#x, version=%#x, hlen=%u), state_size=%u\n",
- 			 preamble->magic, preamble->version, preamble->preh_len,
+ 	pr_debug("QAT: LM - Dump state preambles\n");
+-	print_hex_dump_debug("", DUMP_PREFIX_OFFSET, 16, 2, pre, pre->preh_len, 0);
++	print_hex_dump_debug("", DUMP_PREFIX_OFFSET, 16, 2, pre, sizeof(*pre), 0);
+ 
+ 	if (pre_checker)
+ 		ret = (*pre_checker)(pre, opaque);
 -- 
 2.43.0
 
