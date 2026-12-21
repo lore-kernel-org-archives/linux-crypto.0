@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797868311;
-	b=DUOMvHAh2BU+qbHkFGxbuY27jc547AK8vM3FAeqMmR7UGl+72DnngzQNoGe0Ni9kOC6V
-	 UFZ12lFk657mqPNTJMyCLQ09JZMOBDsobpxj7Xf8k4bsXV5xSxmLWYZcKTE6kpARdBPkK
-	 noQD1AhxVDMC5yllvtBnCVOufqKINLS/BXoNeHSXVI+fIo8RkGOlRIJHrVYwhFvBZQJiE
-	 qMjmsTloqMKhu1FnpIIqCHOhawGieqB918ekGOiATwHyzlgIoh6rz8XPUUYwGnKxxXu4T
-	 N3DLK60qqOQF8CQ6i5kgOpXciokyRrsu4triifxULXaaGHCHE1IoFyKZCGsVjpOGK3g==
+	t=1797868316;
+	b=dmWh8C/knUocBvU/8hg2fojwCnZCU5ZLXGdl9LrRjtjO0WGY2fnjANVw+QANNBOPBbFd
+	 qLqzlI1pCgg/ogIa2h9/vHOBi0HZEyTISrPs1+GamYtPpGmZe+YVotLD/efNmhJS5/vVO
+	 TBubTY/7x1+Gxu7W4F7QWK7nyDv3Li/JrI2sYcgUYUFBPGMvZgkz7ScmMHN8bcjSj/kd0
+	 +nfvY1FejUbA9a58NEdBWdlU7BO2EYcn6g7E/Y4mhNdEP0Uw8jaeUgA9s5P5t/FprSnEn
+	 +T4UMAw91/8qmeiYWoVM0zPbcyNdTT2jIK4eB5wAzAMsRqgAolvYXQz48kUSCVck7PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797868311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797868316;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
-	b=2Yo/ACd7w/PawYAoB0g0J8D2v12BtrlblHSaaqG5O6iRzbHBjDE1bn2ef8oaB4YU2SOs
-	 PsHyTYuDltfxlxoru30m0CGm3QzdL/Z5ALkrFbimRXj/bSxFmN4f5B7Vs75KmOTEoszbf
-	 VZhZMcftghDxxnaWzXRnjm1sy5dhol+VbjJmEouLrMLdfxQtwVw2FsWwPQ9pLt35tW2v+
-	 LuQohU0LszOt8Sunp1J0Q2CwAAR+G/CQ5GyVi7aZTvblS/8LmtaW50RbzX6xsgAz327Pp
-	 SYVA4t7+DkWVPxWqmGkPEpnuwLKWnLnbhX7ePkcqJ0qR46q8Sxt++iBIABomzRPOgaw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PcOnmUvX8QxJvAuqiap9TAMo3Momo09sFpWaBdjQ9Pw=;
+	b=LEZb6Gnf2VCtvMhGxBGune66RpWMIQDSvYvq8lqSYOfHfqZ2ZbNrXsCMGZd5ANv/7zLF
+	 a4px3FhemzJPSHlqiSCXQq/6OvEKWPzqkX0xRE0RUKXkYKwxC38ci+jZod/SVunLaiUEV
+	 HVvt0u/MROrELBBNrhuDHBhbOL2qKhstzrB77IuKFl067SsO9KD7TbIDEo9yfflceFxYf
+	 Dtxw7jl2nCgrRP04miJRkv7BIf3aId0nqVtJoxM9F21spDGz+QF6K7EwH1WrUvTUoU6l+
+	 Ld7fTNookFPzMFjWD5gRsy5t2KiOkY3deYe1vhAtiX+dacAkyRt6hd2VQ5vNhl7/zUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R8j/Haru";
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pDjLPmxa;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 101C6606A333
-	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 15:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 101C6606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2040606A33E
+	for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 15:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2040606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R8j/Haru
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8650c6922d4so1685893a34.1
-        for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 07:51:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pDjLPmxa
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71ad5f20016so2954615eaf.1
+        for <linux-crypto@vger.kernel.org>; Mon, 21 Dec 2026 07:51:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797868310; x=1798473110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
-        b=R8j/HarusS+iEg31FzaC2kt/zNZ9Fa6T2mYY5Zr00QXxiStwZXCtQ427ANa2iIb+zC
-         ph5MWNGhk5FyDrj1Y9L/4WS3WIJf1WiemAeY25V9NMYlzZQLNG0CQFiaobXXPlKwSk9+
-         jwule2SdLRjVnKhHAMTfWcqUlqyJIZs2JDbn8Cfs1pReSHUifPgWSLj/AGH7smYN+5h6
-         0gHU8oxNyqGj1GwKDtquntzvBiONXMU2A0RkfdRNOFi0c6uErwAEpFwmsscNBBjN9AFk
-         6/YLkANOG8YIxK+pANVfapFhPj5KBFHs9fHMhZQ0urEuCkSsGQstr0PKI+dsY6ZD2YX+
-         Bclg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797868310; x=1798473110;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797868315; x=1798473115; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mhluDG+UdCJ2fllONaRNE4JS6iuVjBP9WXIorxpgnY0=;
-        b=QAFvBqP+AU4/7MDRsBDuauyR/oniVItgV0opM86NHzxbJv1ZKJoHV9/hHTKlVZUpJz
-         t3vxsg9FFL9fdiyWigluNbIgz4wNcKgPQDvolybDjbVB65DQxUWZEM5y4fuxE+sg/JVN
-         /gLuqSvkfNKbVpn8Z1vC/rIHkiWOvEaoCSJSHIb27jPDSPXoUObaOSGhRT2XyYObjd2g
-         6QwGZoeFVlObKnhebkD+ImldPPOvdaBr4EbY3Ohr8fllOB6a1VcIjTwGjkj14YMy2G0s
-         fkEUM4pxa+p47Nt0JrARfJxXi9gmR/iDa+ECDzBFVUfKGg0LiTLPBKbamZf/2wO6l0rb
-         voLw==
-X-Forwarded-Encrypted: i=1; AL+hErGXwpg8wwsgK2dF89Ly9FTU00ZIH4P6l1EketmxZxchfPbmY/aVfBOWgfM3hXT83+RkOi+TEQJSAC38mm8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWu4pOz5FlQmI0FB/wUBYjSN/6WIdvef13GAYTedqeNGd64tZf
-	MyxFuX8MHnGgj8sfjLaMvyHmuIbaQXmN8eturCC+9FB/Ov0s4rohLJEk
-X-Gm-Gg: AZFdTZdiPx07Yx8GQsEP8V9Z5UFYAD3GY8du3P95QfHjzpb+N0bPQqHJ2+Ceq82GhYQ
-	pv3tcGamLwwNkXvaAzDjJHwdGT+pr98VM7n1/wH4WZxzPz6jqxb7N0Rg9WBLZldczVu8qijUYR2
-	6yZcUTzYGp6rYtCOIzQrT7YU9hYIkolGd5Kg+x8HxYWtIypTAdxwdFeQ0XIGjZPIRT5OhEuWFfH
-	QYXZ50dlM5e2eAarvPXb4Q67Fu6GBinlMZDoJ3cGsqxj8qAPgxqztXqo3+wJ5xN/QF8oj7wWJNu
-	vxtbzNLj9t5j21vVJiQWswQs+HxWC85yR6crcFQgogxtz4wfGIq6lCVxwyLU/cMrr6xSakAU2VO
-	GHTEJMAhErmF1AX29gaCY05pe7Aqe3vqmb/ljUZ4N56I8GsWjp4vBbYDGXv8c332cmz5GE2VCaR
-	Q8O3XMUe1pQtlUl8/9uAOh/9qNxTfu/vQU2pOaANlB/stlhRNHx4LZUYPDVkM8aB/5itMUQpszv
-	UBVAliH5v8MOdh6UXiFyVcoU/oZQWnj+b1YcnN0HojE4yT0jUhcLAKv0TCycq3JbjUT549z3pDk
-	wfQHGnn7rULmXNKevCVacWlMwli61rNFHzEeuJBCz1z6VBcyxrqDnEFURhN/MrhqKp0o4+ap7bU
-	Ig7egt1fDpfeLTF1iiYmbTzLrCk7wX8nVcBt4XE5Km6y6TNw6AajlVL8IVvRqaCXnyRNQCE5Y9b
-	vjyO/Lwv14efJU
-X-Received: by 2002:a05:6830:448e:b0:864:5160:dfac with SMTP id 46e09a7af769-8664e538f0bmr5784705a34.3.1797868309959;
-        Mon, 21 Dec 2026 07:51:49 -0800 (PST)
+        bh=PcOnmUvX8QxJvAuqiap9TAMo3Momo09sFpWaBdjQ9Pw=;
+        b=pDjLPmxaXxGj60vQ+1VY3fiaLYg/RNKJRarsVTfvGrfAL7bukM1boQRFdnl9qmwNK4
+         L1sq41Pl9B5dX2hMkxhZ0iUrzQFKHpKmRIdNs7T0nnObJl9WMZol34rgGM3mmeOmGzPC
+         fUeI5/5otmV6hSXevAJ97DJsIKqI7TDjErxgkb2juI1ePle71fXtLWuJuBCKX1Hauk4j
+         3PoMFYcUUlS2dn6iX+O+V21XNHXE/EARL2N/skMjN1fqb5w+NmXYtyasv5MlIU42rE28
+         4rtGIF1B24XlZ+N1gescVUKHyvnyQXmycSIJ7fxmFMEQa22ncQ1uISOYDHdFxdW8pGQT
+         urAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797868315; x=1798473115;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PcOnmUvX8QxJvAuqiap9TAMo3Momo09sFpWaBdjQ9Pw=;
+        b=FjopOHLq4UBrJj6sH+jsFxI+tHnvEKmXjlqdHCmCleCApkkAXvLfoBiH+GsXKp53jS
+         4HSdYhQDulshaNKc3/64qROBt/68E37ByoUaY9XL+SHYy1OnfS4d1jQyOs3g6bg0Mr5z
+         GQWNiT6hUG5erFFGgKr71yM7t10lZ8H4u4wgGUDJQaQge94Tabjcoc/4tCbCymjZUEmc
+         Mw+gro7jlcvL5riX4zCvJXFNb45oHb2COTkHHWPM9pt7OHb4PJ5a4sD//lSGftWST4ha
+         7hL7CVEQ+beFzrqQCamESwpbr+cMRvcuDYZ+tadzzv1vaWMkvL3gRDUpGXOvyC7oKapN
+         8gjA==
+X-Forwarded-Encrypted: i=1; AL+hErHUrW19pzcvF4mtnf7V34QxIm3wsP5w5/8gjwTFEl2jb7nu60urqipqnpp/S/65h8EuYsMaI7Y/+xuTMPA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3mE+5299/a16hM28EDQBZVOSY6J0klcLbxv3hyACIlV5Q3sBA
+	o4+f3jefF7zy0BYLnUBnC8ZbjvKqd729tYNkJxoy9YWSJC//8YYy5d/OaupFzQ==
+X-Gm-Gg: AZFdTZfFReHUDzM8GcpCM2HIaSIh/y1l1n/owFiWZOuM1/23hOXkd6TH4/CWTbE17J4
+	piFeTAzMrqkdiu222kTfsuO27CPsiWx9FwH86mufg24lmVO4GEKY7adMJISadnyyqzKwTJSHtoL
+	HMW00UaQj+C8tEC0nnXHM5ofj4L4nfGnjrHPt9rnx5thMzo0auDfM0CZkHkbONEs1cz1GwbZQYX
+	3adHyPY78Y0HsZtZhcC8TCTlf1dHGjWiDWDC/d7ynavzkBOpXC2qSNzQMjHEVvVS2ljzqhLriIm
+	twcS13l0QZeul9lErjPkKa6YEcXHzpuHi6OhgGTfDFZ4W33OIE6l7fcUOJcv1SpXIplk5sMtVMa
+	Q+WXu+s/GQG4eDaeeS+lmWmXvBUdf6HXI6H3tLyXprjKtXz2cS2SxVb04wD0y90AhTbEltO/tDu
+	CoJX7vr31+eMRRxqLR3w7wWWOTvep4E9MCMWvPALdbiZF5FKDWGrlxOIicYhqxD7bqWOV7OuQ4m
+	WLRUlq9yqT1sTmsdXQzvYChS7dpE0BKZjKYdHqHl1WAKulnif7hESjIDzKHPLbZGmE/JUw469V6
+	U9hYNihtzY3e9UnnEVkQR6XoqmWzIUxv4Odbn0mYXKD6fzp2u5zlutMyFIeR+jh6SIoYQ4fF5K3
+	4FlYmWvqHLZag243I+N3rMqNwtZbniYzRL//GFedvolAI1jz1YGgU7izPnLfg6LcbV4852qBlJL
+	1tPmC1eMOgMHJ1
+X-Received: by 2002:a05:6820:209:b0:72f:5928:e2f5 with SMTP id 006d021491bc7-72f59291bffmr5168410eaf.11.1797868315019;
+        Mon, 21 Dec 2026 07:51:55 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm7129126a34.2.2026.12.21.07.51.49
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866537172e9sm7129126a34.2.2026.12.21.07.51.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:51:49 -0800 (PST)
+        Mon, 21 Dec 2026 07:51:54 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Gonglei <arei.gonglei@huawei.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
@@ -92,10 +93,12 @@ Cc: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/2] crypto: virtio - Stop done_work before freeing the data queues
-Date: Mon, 21 Dec 2026 15:48:41 +0000
-Message-ID: <20261221155142.705582-4-oss.patchbox@gmail.com>
+Subject: [PATCH 1/2] crypto: virtio - Disable the data queue done work on remove
+Date: Mon, 21 Dec 2026 15:48:42 +0000
+Message-ID: <20261221155142.705582-5-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221155142.705582-4-oss.patchbox@gmail.com>
+References: <20261221155142.705582-4-oss.patchbox@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -107,44 +110,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-virtcrypto_remove() and virtcrypto_freeze() reset the device and then
-free the data queues. A data queue interrupt that comes in before the
-reset can leave done_work queued, and the work then runs on the freed
-queues. remove() cancels the work too early to prevent this, and
-freeze() does not stop it at all. Both patches use disable_work_sync().
-The probe() and restore() error paths also delete the queues without
-stopping the work; they are not covered by this series.
+virtcrypto_remove() cancels each data queue's done_work before it resets
+the device. A data queue interrupt that comes in between queues the work
+again, and the work then runs on the queues that virtcrypto_del_vqs() has
+freed.
 
-An LLM helped write this letter and the reproduction test, and ran
-the test.
+Use disable_work_sync() so that the callback cannot queue it again.
 
-Tested on v7.4 (87b69755cfd3) with KASAN in a KVM guest with two vCPUs,
-using test-only changes: QEMU completes a data queue buffer and raises
-the interrupt when it gets a kick with nothing available (standing in
-for a request that completes in that window), remove() and freeze() kick
-dataq.0 right before the device reset, and done_work waits 3 s before it
-touches the queue, standing in for a vCPU the host does not run.
-remove() runs from a driver unbind, freeze() from hibernation with
-pm_test=devices, each on the vCPU that does not take the data queue
-interrupt. With the crypto engine thread kept on that vCPU, the
-unpatched kernel reports a slab-use-after-free in virtcrypto_done_work()
-3 of 3 times on each path (details in each patch). Without that,
-stopping the engine thread can wait for the delayed work, and the report
-shows up 2 of 3 (remove) and 2 of 5 (freeze) times. With the series, 6
-of 6 runs on each path are clean. W=1 builds of the driver show no
-warnings. No crypto request was sent after the thaw: restore() allocates
-the data queues and initializes their works again, so the disabled works
-do not carry over.
+Fixes: 67cc511e8d43 ("crypto: virtio - Wait for tasklet to complete on device remove")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+---
+Tested as described in the cover letter. Before this patch, unbinding
+the driver gives, 3 of 3 times:
 
-Yuho Choi (2):
-  crypto: virtio - Disable the data queue done work on remove
-  crypto: virtio - Disable the data queue done work on freeze
+  BUG: KASAN: slab-use-after-free in virtcrypto_done_work+0x1ba/0x1c0
+  Read of size 8 at addr ffff888004b44000 by task swapper/1/0
+  Freed by task 168:
+   kfree+0x129/0x3c0
+   virtcrypto_remove+0x2e2/0x470
+   virtio_dev_remove+0xb1/0x1e0
+   device_release_driver_internal+0x32d/0x520
+   unbind_store+0xdb/0xf0
 
- drivers/crypto/virtio/virtio_crypto_core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+With it, the callback no longer queues the work, 6 of 6 runs are clean,
+and binding the device again works.
 
+ drivers/crypto/virtio/virtio_crypto_core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/drivers/crypto/virtio/virtio_crypto_core.c b/drivers/crypto/virtio/virtio_crypto_core.c
+index ee83bf6568f0..65a941eef956 100644
+--- a/drivers/crypto/virtio/virtio_crypto_core.c
++++ b/drivers/crypto/virtio/virtio_crypto_core.c
+@@ -500,7 +500,7 @@ static void virtcrypto_remove(struct virtio_device *vdev)
+ 	if (virtcrypto_dev_started(vcrypto))
+ 		virtcrypto_dev_stop(vcrypto);
+ 	for (i = 0; i < vcrypto->max_data_queues; i++)
+-		cancel_work_sync(&vcrypto->data_vq[i].done_work);
++		disable_work_sync(&vcrypto->data_vq[i].done_work);
+ 	virtio_reset_device(vdev);
+ 	virtcrypto_free_unused_reqs(vcrypto);
+ 	virtcrypto_clear_crypto_engines(vcrypto);
 -- 
 2.56.1
 
