@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874807;
-	b=xp+PMpP9V2uRUGnDVjXwowrEUFgsPnzi7YDtXYgJ8F4EaYNGT8BJ58u6z5of3cS/wQGx
-	 GBqLrlGXOghzkHhXy529LJ8GsUegvnzNfD/Ntborh09VX1isQ+nenNLVpKLYBANafK38d
-	 ptOhQ45NZ5gc8967maMGr/bR9tDcwjvWhkxzV5AtyQmDkUpRVqBFmca8FIyXO7RMacnff
-	 Gq+9uKefFXxrHUlDrfjfcHEhyJAslN1eS4uc3NY29IItj2CuxPt3h0TbdkL+/X9Mqp+gp
-	 bofBMPWbBegxBoiOTWM3tnnGu+sRg6LKnvrCFzIjOj6ouNv5+nXQyu/gjNQyLGPXMvQ==
+	t=1797874813;
+	b=cFLe3210JFqaW6sx3BQyhemXywfyVuWiFRBbr+aqic+o4dgTEaeIzgea+zfZkdR60h/U
+	 g1htJM0bEuqv6Yp6yy4n4pxATq54YNuRN66umFWVleskBrEQ+0YZlI3k/5GFBzllmA//T
+	 ERfh9Rpemk2zkGysOHpQuvx0W+QZFTc4wMY3E7MpfOJd0kWNqVQ6j01YViCO3qW0gckwt
+	 JOVEyOemfl0/4gb9yvRpGCskBGT32XUN438TV+hanKJN7jkYn1kl6a86bAp79OqYXSvn3
+	 Np4HdTLVV6ZJqQwT7ryh2dy4OC1ZX+Jz97kfwOS6yfHPqElKhmJJell53Hw5CZballw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874813;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=blSoU2o8A2dU3C3cfVkdGG/6bcT9oxy1H/UqW0NFJRQ=;
-	b=aZvsoQJ7jB8v9j11hp72dmuE+ns1A2hfmdUixlryeIS/plWJc79jtXSeiQy03qA8r5We
-	 mtpLJWMzBOXLpnFFxeWPe4YNRLHyEdzp0tykjN4Y15mpqjrLV8hRBOXxYD71DpzWZNqXw
-	 H0ku/ULuWyyS4bjDINcrQ6D57B+1ppcOTuhbfM4TjJEtlXg6i3SgcjL3llI17wz+IiI4t
-	 KOvPnJKc446p8FaB2evUhd9dA7VWnuEhn9pN2Yl9QYQcT2KNhKsPpkI3vZd8CF8e2W5Kl
-	 Obdoy3vCC3BheiJ2zvaB/pDrWXEYXcR5vmiFvCdwfyleLgKb1XJmIk/X+AOviaEeS0g==
+	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
+	b=04ZLI7MudGcBTeoFkohBhi0EfRMsE2bYqiw6g1xMih5HWN3nOCXK/VRZ3o/mjXz6UjWJ
+	 cjAtRBItl4b1UG/HEG1j4Wv7r0MAeg7zKtMRA9Ri++0cRVjD6FvJLYSm+UMB/IXKd93Zj
+	 +9Ztsr4ZwwbsEz91Z8apTyRlXmRDitlnhp5y/byiP3BQp7/9v/BWKrlN8UWdZUEBBbtq1
+	 PM9d3bBfHn7RmH09BaSuSjUNnbiQEVxsShruf0zweCW1pimdh84d10p680EwfgTyEVQpT
+	 VEn3XpYa5KnI1Z/epGxp99G/K1k0fDbJpegUuw/DKip54F9k5zPseJ2mMQoLPTj/4QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeReaW1o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y20/isBU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4030A60839E5;
-	Mon, 21 Dec 2026 17:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DB60839C8;
+	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OeReaW1o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E5F41F000D9;
-	Mon, 21 Dec 2026 17:40:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
+	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874807;
-	bh=blSoU2o8A2dU3C3cfVkdGG/6bcT9oxy1H/UqW0NFJRQ=;
+	s=k20260515; t=1797874812;
+	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OeReaW1oxzH/t9mKxFgXqlV+LTE5SfHo3DrIwcepNIxYemQP4/J5nkQRTPK5fdOMo
-	 5ECRHyDuo6KqbzDphIhVjqblgfGmlcf8QzxAUUuNdk6SmYoNMFCn7MKsKNumRCuFu+
-	 q6bPJWrvtfeGacFQBMOj9PahKNceFkdhDurHqfMOiujfd7QyuiaVFgO35e/jcav8Mj
-	 9wD1cBVW15LX3q3CKtCSMI0mbLys78UReazBwS3yaa8cHPBLgD3X2WoMn0fedgCOK9
-	 Jw5+RWwNesJMukLTWujY6etDlLmdix6UtmFfXpAsgrLCPGhGUBs0ulowwRzIMudXDL
-	 t66cC8jgMJ5lw==
+	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
+	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
+	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
+	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
+	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
+	 bvh1VR9Q6opOQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
+Cc: Thorsten Blum <blum@kernel.org>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	john.allen@amd.com,
+	tudor.ambarus@microchip.com,
+	davem@davemloft.net,
+	nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@microchip.com,
 	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] crypto: ccp - repair all kernel-doc comments
-Date: Mon, 21 Dec 2026 12:03:06 -0500
-Message-ID: <20261221171316.1184659-871-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
+Date: Mon, 21 Dec 2026 12:03:09 -0500
+Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,595 +75,309 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Thorsten Blum <blum@kernel.org>
 
-[ Upstream commit 75ed7550da436aeefbe86c1d3e46d9d7e4fcc940 ]
+[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
 
-Eliminate all kernel-doc warnings in <linux/ccp.h>:
-- add Returns: for function return values
-- use the enum keyword when describing an enum in kernel-doc
-- add missing enum value descriptions
-- add or repair missing struct member descriptions
-- use nested struct notation as needed
+The driver already supports the ATECC508A and ATECC608B and uses only
+commands shared by these devices.
 
-Warning: include/linux/ccp.h:30 No description found for return value
- of 'ccp_present'
-Warning: include/linux/ccp.h:42 No description found for return value
- of 'ccp_version'
-Warning: include/linux/ccp.h:67 No description found for return value
- of 'ccp_enqueue_cmd'
-Warning: include/linux/ccp.h:97 cannot understand function prototype:
- 'enum ccp_aes_type'
-Warning: include/linux/ccp.h:114 cannot understand function prototype:
- 'enum ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GHASH' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GCTR' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GCM' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:128 Enum value 'CCP_AES_MODE_GMAC' not
- described in enum 'ccp_aes_mode'
-Warning: include/linux/ccp.h:134 cannot understand function prototype:
- 'enum ccp_aes_action'
-Warning: include/linux/ccp.h:190 struct member 'authsize' not described
- in 'ccp_aes_engine'
-Warning: include/linux/ccp.h:190 struct member 'aad_len' not described
- in 'ccp_aes_engine'
-Warning: include/linux/ccp.h:202 cannot understand function prototype:
- 'enum ccp_xts_aes_unit_size'
-Warning: include/linux/ccp.h:245 struct member 'type' not described in
- 'ccp_xts_aes_engine'
-Warning: include/linux/ccp.h:255 cannot understand function prototype:
- 'enum ccp_sha_type'
-Warning: include/linux/ccp.h:394 cannot understand function prototype:
- 'enum ccp_passthru_bitwise'
-Warning: include/linux/ccp.h:410 cannot understand function prototype:
- 'enum ccp_passthru_byteswap'
-Warning: include/linux/ccp.h:472 struct member 'src_dma' not described
- in 'ccp_passthru_nomap_engine'
-Warning: include/linux/ccp.h:472 struct member 'dst_dma' not described
- in 'ccp_passthru_nomap_engine'
-Warning: include/linux/ccp.h:472 Excess struct member 'src' description in
- 'ccp_passthru_nomap_engine' (did you mean one of: 'src_len', 'src_dma')
-Warning: include/linux/ccp.h:472 Excess struct member 'dst' description in
- 'ccp_passthru_nomap_engine' (did you mean one of: 'dst_dma')
-Warning: include/linux/ccp.h:489 cannot understand function prototype:
- 'enum ccp_ecc_function'
-Warning: include/linux/ccp.h:587 struct member 'u' not described in
- 'ccp_ecc_engine'
-Warning: include/linux/ccp.h:587 Excess struct member 'mm' description in
- 'ccp_ecc_engine' (did you mean one of: 'u.mm')
-Warning: include/linux/ccp.h:587 Excess struct member 'pm' description in
- 'ccp_ecc_engine' (did you mean one of: 'u.pm')
-Warning: include/linux/ccp.h:602 cannot understand function prototype:
- 'enum ccp_engine'
+Microchip documents the ATECC608B as a backwards-compatible, functional
+drop-in replacement for the ATECC608A, with the same device structure
+and command interface [1]. Therefore, add support for the ATECC608A.
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Acked-by: Tom Lendacky <thomas.lendacky@amd.com>
+ATECC608A hardware was not available for testing.
+
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport the documentation fix to the checked-out Linux v7.3.6 tree,
-with one wording correction.** The patch applies cleanly and takes the
-local strict kernel-doc check from 35 warning emissions and exit status
-3 to zero warnings and exit status 0. Change the proposed `@authsize`
-description to `length in bytes of the GCM authentication tag`. The
-driver uses that value to copy and verify the tag, and the corrected
-wording also passed the strict check. [GCM request
-setup](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-crypto-aes-
-galois.c:120) · [Tag handling](/home/sasha/linux-
-cve/drivers/crypto/ccp/ccp-ops.c:881)
+Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
+patch adds the two identifiers needed for an ATECC608A to match the
+existing driver. It applies cleanly, and a before-and-after build
+verified that it adds only the expected module aliases. The remaining
+uncertainty is whether probe and ECDH succeed on physical ATECC608A
+hardware.
 
 ### Phase 1 — Commit message
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | `crypto: ccp`, verb `repair`. Commit `75ed7550da43`
-repairs kernel-doc comments in the AMD Cryptographic Coprocessor header.
+| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
+is to recognize the ATECC608A in the existing ECC driver. |
+| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
+<blum@kernel.org>`, `Link:
+https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
+ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
+Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
 |
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Acked-by: Tom Lendacky <thomas.lendacky@amd.com>` · `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. These are the complete commit
-trailers. |
-| 1.3 Body | The author lists 26 warnings covering return sections,
-unrecognized enum headings, undocumented values and fields, obsolete
-field names, and incorrect ECC union paths. The reported symptom is
-documentation extraction failure or warnings. The message identifies no
-affected release, runtime failure, or separate bug report. |
-| 1.4 Hidden fix | The documentation defect is explicit. Comparing the
-header text outside comments found identical C declarations and
-definitions. |
+| 1.3 | The author identifies a missing device match and cites the
+shared command interface. The message gives no affected kernel version,
+crash, or user report. It explicitly says ATECC608A hardware was
+unavailable for testing. [Original
+submission](https://lore.kernel.org/linux-
+crypto/20260830220151.21469-4-blum@kernel.org/) |
+| 1.4 | The subject describes the change accurately. Its standalone
+value is enabling a device ID, an express category in the local stable
+rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
 
 ### Phase 2 — Diff
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `include/linux/ccp.h`, with 38 insertions
-and 20 deletions. No function body changes. |
-| 2.2 Before and after | **First supplied hunk:** marks the return
-sections for `ccp_present`, `ccp_version`, and `ccp_enqueue_cmd`. It
-identifies the AES, XTS, and SHA enums by type, corrects the duplicated
-AES action heading, documents four GCM-related modes and two SHA
-variants, describes AES `authsize` and `aad_len` and XTS `type`, and
-marks internal enum sentinels private. **Second hunk:** fixes the
-passthrough and ECC enum headings, marks passthrough sentinels private,
-and replaces `src` and `dst` with the actual `src_dma` and `dst_dma`
-field names. **Third hunk:** documents `u`, `u.mm`, and `u.pm`, fixes
-the engine enum heading and its XTS and 3DES identifiers, and marks its
-sentinel private. |
-| 2.3 Mechanism | Kernel-doc uses headings and member paths to associate
-prose with declarations. The old text names fields that do not exist and
-leaves real fields undescribed. The patch repairs those associations. |
-| 2.4 Quality | The parser accepts the entire patched header. One new
-description is inaccurate: `authsize` is the GCM authentication-tag
-length. The driver accepts lengths including 4, 8, and 12 bytes and uses
-the selected length when comparing tags. [Size
-validation](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-ops.c:673) ·
-[Tag comparison](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-ops.c:896)
-|
+| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
+change. No function changes. `atmel_ecc_remove()` appears only as diff
+context. |
+| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
+`atecc608a`. Before the change, each table listed only the 508A and
+608B. Afterward, an A-only device description can match during normal
+driver binding. [Local match tables](/home/sasha/linux-
+cve/drivers/crypto/atmel-ecc.c:349) |
+| 2.3 | The mechanism is missing hardware identification. Neither new
+entry supplies model-specific data. Both lead to the existing probe and
+P-256 ECDH implementation. |
+| 2.4 | The change is surgical. Comparing generated aliases before and
+after confirmed that both existing models keep their aliases. The
+residual risk is hardware behavior on the newly matched model. |
 
 ### Phase 3 — Git history
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 3.1 Blame | The original enum headings, enqueue prose, and ECC labels
-trace to `63b945091a07`, first present in v3.14. Later omissions
-accumulated with CCP versioning, DMA support, GCM, SHA-384/512, 3DES,
-and XTS. `9f00baf74e4b` introduced `authsize` in v5.3. These are
-historical introduction points. The backport target is v7.3.6. |
-| 3.2 Fixes target | No `Fixes:` trailer. Blame independently identified
-the relevant introducing commits and ancestry checks confirmed their
-presence in local `HEAD`. |
-| 3.3 Related history | The latest local header change was
-`a24d22b225ce`, the 2020 SHA header split. Earlier changes explain the
-stale comments, including `58ea8abf4904` for DMA and `36cf515b9bbe` for
-GCM. The candidate needs neither a preparatory refactor nor another
-patch in a series. |
-| 3.4 Author | Randy Dunlap authored this patch and a separate CCP
-documentation cleanup, `360094ceb235`, for `psp-sev.h`. Local
-`MAINTAINERS` lists Tom Lendacky and John Allen for CCP, and Herbert Xu
-for the Crypto API. Lendacky supplied the acknowledgment. [CCP
-maintainers](/home/sasha/linux-cve/MAINTAINERS:1078) · [Crypto API
-maintainers](/home/sasha/linux-cve/MAINTAINERS:6961) |
-| 3.5 Prerequisites | The candidate’s parent header and the local header
-have the same Git blob ID. The local parser understands the added
-syntax. No prerequisite or conflict resolution is needed. |
+| 3.1 | Blame and release-boundary checks trace the original 508A driver
+and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
+added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
+explain the current table formatting. The missing 608A entry is a
+longstanding support gap. |
+| 3.2 | No `Fixes` target to follow. The related 608B commit is an
+ancestor of local `HEAD`. Its message records successful hardware
+binding, sanity checks, key generation, and shared-secret computation
+**on the 608B**. |
+| 3.3 | The recent file history includes ECDH error handling and
+cleanup. The submitted series has two patches. Its companion,
+`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
+devices.yaml`. |
+| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
+Microchip ECC driver maintainer. He also authored the 608B enablement
+and subsequent changes to this driver. Herbert Xu is a listed Crypto API
+maintainer. [ECC maintainership](/home/sasha/linux-
+cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
+cve/MAINTAINERS:6961) |
+| 3.5 | No runtime prerequisite is missing. The local driver blob,
+`075f38a67935`, is identical to the candidate’s parent. The companion
+schema entry documents the compatible for DT validation and is
+independent of driver compilation and matching. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and vendor evidence
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` received server errors from lore.
-The archive mirror yielded Dunlap’s September 1 submission, Lendacky’s
-September 9 acknowledgment, and Xu’s September 16 acceptance. All 58
-added and removed lines in the mailed diff match the commit. The subject
-search found those three messages and no later revision, objection, or
-stable nomination. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/09/01/2915) ·
-[Review thread](https://lore-kernel.gnuweeb.org/linux-
-crypto/20260901185438.31038-1-rdunlap@infradead.org/T/) |
-| 4.2 Recipients | The original went to LKML and copied `linux-crypto`,
-Lendacky, Allen, Xu, David S. Miller, and Dunlap. The acknowledgment
-came from a listed CCP maintainer. [Original mail
-headers](https://lists.openwall.net/linux-kernel/2026/09/01/2915) |
-| 4.3 Bug report | The submission itself contains the diagnostic report.
-It identifies no separate reporter, affected-user count, or runtime
-incident. [Author’s report](https://lkml.iu.edu/2609.0/02438.html) |
-| 4.4 Series | The submission is a standalone `[PATCH]`. The separate
-`psp-sev.h` cleanup touches a different header and is unnecessary for
-this fix. [Original submission](https://lists.openwall.net/linux-
-kernel/2026/09/01/2915) |
-| 4.5 Stable discussion | The stable archive mirror returned no results
-for the subject. A broader diagnostic-text search timed out and its
-retry reached an anti-bot page. Stable discussion under a different
-subject remains unverified and carries no weight in the verdict. [Stable
-subject search](https://lore-
-kernel.gnuweeb.org/stable/?q=s%3A%22repair+all+kernel-
-doc+comments%22+AND+s%3Accp) |
+| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
+v1 only. Herbert Xu acknowledged applying the upstream series. An
+automated review raised a pre-existing removal-path concern. The diff
+confirms that the candidate does not modify that path. The retrieved
+thread contains no NAK or stable nomination. [Patch
+thread](https://lore.kernel.org/linux-
+crypto/20260830220151.21469-4-blum@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
+maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
+`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
+applies specifically to the **binding** patch. [Binding
+acknowledgement](https://lore.kernel.org/all/20260831-irritably-
+bacteria-e3ddad58fd80@spud/) |
+| 4.3 | The linked document is a Microchip migration note. It confirms
+shared device structure, commands, and command modes. It also documents
+a 608A-specific erratum involving an **idle** device on a shared I²C bus
+at **300 kHz or below**. The driver sends **Sleep** after a successful
+transaction. No 608A test result or affected-user count appeared in the
+submission thread. [Microchip AN2237,
+§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
+the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
+path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
+| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
+the runtime matches. The driver change can be backported independently.
+[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
+3-blum@kernel.org/) |
+| 4.5 | Targeted stable-archive searches returned no matching 608A
+discussion. No stable-specific endorsement or objection was verified. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 5.1 Functions | Zero functions modified or added. Three existing
-function declarations receive revised documentation. |
-| 5.2 Callers | Within the driver, `ccp_present()` serves crypto
-initialization and v5 debugfs teardown. `ccp_version()` serves algorithm
-registration and XTS operations. `ccp_enqueue_cmd()` serves crypto
-request submission, completion processing, and DMA command issue. |
-| 5.3 Callees and behavior | The presence and version implementations
-inspect the device list under its read lock. The enqueue implementation
-returns `-EINPROGRESS` for ordinary queueing and `-EBUSY` when it
-accepts a backlogged command. The revised return prose agrees with these
-paths. [Implementations](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-
-dev.c:232) |
-| 5.4 Reachability | A GCM request reaches `ccp_aes_gcm_crypt()`, then
-`ccp_crypto_enqueue_request()`, `ccp_crypto_enqueue_cmd()`, and
-`ccp_enqueue_cmd()`. The changed comments enter a separate, directly
-tested path when kernel-doc reads the header. Reproducing the warnings
-requires neither hardware nor a crypto request. [GCM
-submission](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-crypto-aes-
-galois.c:135) · [Queue submission](/home/sasha/linux-
-cve/drivers/crypto/ccp/ccp-crypto-main.c:237) |
-| 5.5 Similar patterns | `ccp-dev.c` also has free-form return prose for
-these functions. The candidate is scoped to the header. The `/* private:
-*/` convention also appears in local kernel headers. [CCP source
-comments](/home/sasha/linux-cve/drivers/crypto/ccp/ccp-dev.c:227) ·
-[Private-member example](/home/sasha/linux-
-cve/include/linux/skbuff.h:953) |
+| 5.1 | No functions are added or modified. The two changed objects are
+`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
+| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
+`.id_table`. The I²C core consults those tables in `i2c_device_match()`
+and dispatches a successful match through `i2c_device_probe()`. [Driver
+registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
+[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
+| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
+adapter and reads the device configuration to verify the lock state. On
+success the ECC driver registers its existing `ecdh-nist-p256`
+implementation. The hardware paths use the existing GenKey and ECDH
+commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
+ecc.c:293) · [Device sanity check](/home/sasha/linux-
+cve/drivers/crypto/atmel-i2c.c:318) |
+| 5.4 | The normal path is adapter enumeration → I²C client registration
+→ bus match → driver probe. Administrative client creation through I²C
+sysfs also reaches matching. Its `new_device` attribute is owner-write-
+only by default. No unprivileged action is required for firmware-
+enumerated hardware to encounter the missing match. [OF
+enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
+[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:1265) |
+| 5.5 | The 608B enablement used the same two-table change. The
+neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to the checkout
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 6.1 Affected tree | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. The Makefile independently reports 7.3.6. The checked-
-out header and `HEAD:include/linux/ccp.h` both match the candidate
-preimage `868924dec5a17`. [Local version](/home/sasha/linux-
-cve/Makefile:2) · [Local header](/home/sasha/linux-
-cve/include/linux/ccp.h:26) |
-| 6.2 Application | `git apply --check --verbose` passed against the
-checkout. The proposed one-line wording adjustment is for documentation
-accuracy. It is unnecessary for mechanical application. |
-| 6.3 Equivalent fix | The exact preimage match, path-limited history
-search, and reproduced diagnostics establish that the documentation
-defect is present locally. |
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The Makefile independently reports `7.3.6`. Both local match tables lack
+the A identifier. |
+| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
+the patch to a temporary copy of the local driver produced blob
+`0904bb47fd0a`, exactly matching the upstream result. |
+| 6.3 | The local tables and path-limited history show no equivalent
+runtime match. The companion schema entry is also absent from this
+checkout. |
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **Peripheral, driver-specific.** The affected
-interface belongs to the AMD CCP driver. The observed defect affects
-readers and checkers of its documentation. |
-| 7.2 Activity | The driver is active. Its recent local history includes
-IRQ teardown and ioctl fixes in November 2026. The public CCP header has
-had little churn, with its latest local change in 2020. |
+| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
+accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
+depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
+| 7.2 | The path-limited 20-commit logs show active maintenance in both
+`drivers/crypto` and this driver, including registration, error-
+handling, and ECDH fixes. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: findings |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Developers and builders who check this header, and
-readers of its extracted API documentation. |
-| 8.2 Trigger | Running the local checker directly on the header
-reproduces the issue without elevated privileges or CCP hardware. With
-`-none -Wall -Werror`, it emitted 35 warnings, including repeated
-diagnostics, and exited 3. |
-| 8.3 Severity | **Low.** The strict documentation check fails and the
-extracted interface descriptions are incomplete. A full kernel or Sphinx
-build failure was not established. |
-| 8.4 Trade-off | The benefit is a reproducibly clean check and accurate
-names for existing fields and enum values. Runtime regression risk is
-negligible because the C text outside comments is identical. The
-verified documentation risk is the new `authsize` wording, which the
-one-line adjustment resolves. |
+| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
+ATECC608A identified by its own compatible or device name. |
+| 8.2 | The omission is deterministic. An A-only description misses both
+existing tables whenever matching runs. The trigger requires neither a
+race nor unusual load. Deployment frequency is unverified. |
+| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
+named device from reaching this driver’s probe and supplying its
+hardware ECDH implementation. The candidate makes no crash, corruption,
+or security-fix claim. |
+| 8.4 | The benefit is direct for those systems. Regression risk is low
+because the change adds exact IDs and preserves the existing aliases and
+command paths. Physical 608A operation remains the material testing gap.
+|
 
-### Phase 9 — Synthesis and stable rules
+### Phase 9 — Synthesis
 
-**9.1 Record:** The exact preimage match, clean application, reproduced
-warnings, successful post-patch check, and maintainer acknowledgment
-favor the backport. Its limited audience, inaccurate `authsize` wording,
-and size with context weigh against taking it verbatim. Full-build
-impact and stable discussion under other subjects remain unverified.
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** both IDs are missing locally, the patch
+applies exactly, the aliases were verified, and Microchip documents
+command compatibility. **Against:** there is no physical 608A test, and
+the vendor documents a model-specific I²C erratum. **Unresolved:**
+actual probe and ECDH results on the A, including on boards subject to
+that erratum. |
+| 9.2 | The six stable criteria are assessed below. |
+| 9.3 | **Exception applies:** new device IDs in an existing driver. The
+local rules expressly allow this as an independent ground for inclusion.
+[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15) |
+| 9.4 | The two-line match-table change qualifies for this checkout. The
+software test directly covers the changed behavior, and the hardware
+limitation remains explicit. |
 
-**9.2 Record:**
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **FAIL as written** | Both parser
-tests pass after the patch, but the new `authsize` description conflicts
-with the implementation. The corrected wording also passed. |
-| 2. Fixes a real bug affecting users | **PASS** | The checked-out
-documentation checker fails in strict mode, and the old comments
-identify nonexistent members. |
-| 3. Fixes an important operational issue | **FAIL** | The demonstrated
-failure is confined to documentation checking. Severity is low. |
-| 4. Small and contained | **FAIL on the literal size limit** | The
-change is confined to one header and 58 edited lines. Its standard
-three-line-context diff also contains 155 context lines, exceeding the
-local rule’s 100 lines with context. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9) |
-| 5. Introduces no feature or API | **PASS** | The non-comment C text is
-identical. |
-| 6. Applies to the local tree | **PASS** | Exact preimage and
-successful `git apply --check`. |
-
-**9.3 Record:** The documentation-fix exception specified in the review
-criteria applies. The verified failure is in a strict header
-documentation check.
-
-**9.4 Record:** Backport the repair to v7.3.6 with the corrected tag-
-length description. That preserves the demonstrated benefit and
-addresses the substantive accuracy issue found in review.
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS for device matching.** The
+patched object compiled, and before-and-after alias tests distinguished
+the 608A correctly. Hardware probe and ECDH remain unverified. |
+| 2. Real user-facing bug or device ID | **PASS.** A correctly named
+device gains a match under the explicit device-ID rule. |
+| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
+The demonstrated impact is hardware availability. The device-ID
+exception applies independently. |
+| 4. Small and contained | **PASS.** One file, two insertions, no
+executable code changed. |
+| 5. No new feature or API beyond the allowed ID addition | **PASS.**
+The new entries select the existing driver and algorithm. |
+| 6. Applies to the local tree | **PASS.** The apply check succeeded and
+the patched file matched the upstream blob. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate by subject in path-limited Git history. Read
-its full message, counted 26 `Warning:` entries, and recorded all three
-trailers. |
-| 2 | Inspected `git show --numstat` and the zero-context and standard-
-context diffs. Counted 38 additions, 20 removals, 22 standard-context
-hunks, and 155 context lines. `git diff --check` passed. Compared both
-headers after stripping C comments and normalizing whitespace. They
-matched. |
-| 3 | Ran line-range blame, path-limited header and author logs, and
-`git merge-base --is-ancestor` against local `HEAD` and release tags.
-Checked author and reviewer roles in `MAINTAINERS`. |
-| 4 | Tried `b4 dig -c`, `-a`, and `-w`. Direct lore access failed.
-Retrieved the original mail and replies from mirrors, compared the
-posted edits with Git, and searched the crypto and stable archives. The
-broader stable diagnostic search remained unverified. |
-| 5 | Used `git grep` and source inspection for callers, queue return
-paths, GCM field assignment, tag comparison, and sibling comment
-conventions. Semcode was unavailable. |
-| 6 | Verified `HEAD`, the Makefile version, both local header blob IDs,
-and the candidate’s parent blob. Ran the clean-application check and
-searched local history for an equivalent repair. |
-| 7 | Inspected the latest 20 CCP-driver changes, the header history,
-and subsystem ownership. |
-| 8 | Ran local `scripts/kernel-doc -none -Werror` before and after:
-**29 warning emissions to 0**. Repeated with `-Wall`: **35 to 0**. Both
-baseline runs exited 3 and both candidate runs exited 0. Repeated the
-strict check on a temporary copy with corrected `authsize` wording: **0
-warnings, exit 0**. |
-| 9 | Compared the evidence with the checkout’s stable rules and the
-requested documentation exception. Verified the tracked header was
-untouched. The initial sandbox startup failed from exhausted temporary
-inodes. The local checks completed outside it, and all commands finished
-before the verdict. |
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the complete commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected the patch, numstat, hunk context, local table
+  declarations, and driver registration. Confirmed two insertions and no
+  function changes.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, targeted commit searches, `git show` on the driver and 608B
+  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
+  lookup. Compared the local and upstream preimage hashes.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
+  all five messages in the retrieved mailbox and the vendor PDF. Direct
+  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
+  stable-list 608A queries returned no-match responses. Archive coverage
+  beyond those searches is unverified.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace enumeration, both matching paths,
+  probe, lock checks, crypto registration, command construction, and
+  Sleep. Checked the sysfs attribute mode and sibling driver tables.
+- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
+  clean indexed apply check, patched blob, and absence of an equivalent
+  local change.
+- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
+  entries, and the latest 20 path-limited history entries.
+- **Phase 8.** Compiled baseline and patched driver objects in temporary
+  directories against the prepared v7.3.6 tree. `modpost` generated
+  exactly one additional I²C alias and two OF alias forms. Matching
+  checks passed for the 608A, both existing IDs, and an unrelated
+  negative control. The checkout lacks `Module.symvers`, so this
+  verified object compilation and alias generation only. No module load
+  or hardware test was performed.
+- **Phase 9.** Compared those results with the checked-out stable rules,
+  including the explicit device-ID provision. The decision is limited to
+  v7.3.6.
 
 **YES**
 
- include/linux/ccp.h | 58 +++++++++++++++++++++++++++++----------------
- 1 file changed, 38 insertions(+), 20 deletions(-)
+ drivers/crypto/atmel-ecc.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/linux/ccp.h b/include/linux/ccp.h
-index 868924dec5a17..e6c599243f116 100644
---- a/include/linux/ccp.h
-+++ b/include/linux/ccp.h
-@@ -26,7 +26,7 @@ struct ccp_cmd;
- /**
-  * ccp_present - check if a CCP device is present
-  *
-- * Returns zero if a CCP device is present, -ENODEV otherwise.
-+ * Returns: zero if a CCP device is present, -ENODEV otherwise.
-  */
- int ccp_present(void);
+diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
+index 075f38a67935c..0904bb47fd0a9 100644
+--- a/drivers/crypto/atmel-ecc.c
++++ b/drivers/crypto/atmel-ecc.c
+@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
  
-@@ -38,7 +38,7 @@ int ccp_present(void);
- /**
-  * ccp_version - get the version of the CCP
-  *
-- * Returns a positive version number, or zero if no CCP
-+ * Returns: a positive version number, or zero if no CCP
-  */
- unsigned int ccp_version(void);
- 
-@@ -61,9 +61,9 @@ unsigned int ccp_version(void);
-  * will be -EINPROGRESS. Any other "err" value during callback is
-  * the result of the operation.
-  *
-- * The cmd has been successfully queued if:
-- *   the return code is -EINPROGRESS or
-- *   the return code is -EBUSY and CCP_CMD_MAY_BACKLOG flag is set
-+ * Returns: The cmd has been successfully queued if:
-+ * * the return code is -EINPROGRESS or
-+ * * the return code is -EBUSY and CCP_CMD_MAY_BACKLOG flag is set
-  */
- int ccp_enqueue_cmd(struct ccp_cmd *cmd);
- 
-@@ -89,7 +89,7 @@ static inline int ccp_enqueue_cmd(struct ccp_cmd *cmd)
- 
- /***** AES engine *****/
- /**
-- * ccp_aes_type - AES key size
-+ * enum ccp_aes_type - AES key size
-  *
-  * @CCP_AES_TYPE_128: 128-bit key
-  * @CCP_AES_TYPE_192: 192-bit key
-@@ -99,11 +99,12 @@ enum ccp_aes_type {
- 	CCP_AES_TYPE_128 = 0,
- 	CCP_AES_TYPE_192,
- 	CCP_AES_TYPE_256,
-+	/* private: */
- 	CCP_AES_TYPE__LAST,
+ static const struct of_device_id atmel_ecc_dt_ids[] = {
+ 	{ .compatible = "atmel,atecc508a", },
++	{ .compatible = "atmel,atecc608a", },
+ 	{ .compatible = "atmel,atecc608b", },
+ 	{ }
  };
+@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
  
- /**
-- * ccp_aes_mode - AES operation mode
-+ * enum ccp_aes_mode - AES operation mode
-  *
-  * @CCP_AES_MODE_ECB: ECB mode
-  * @CCP_AES_MODE_CBC: CBC mode
-@@ -111,6 +112,10 @@ enum ccp_aes_type {
-  * @CCP_AES_MODE_CFB: CFB mode
-  * @CCP_AES_MODE_CTR: CTR mode
-  * @CCP_AES_MODE_CMAC: CMAC mode
-+ * @CCP_AES_MODE_GHASH: GHASH mode
-+ * @CCP_AES_MODE_GCTR: GCTR mode
-+ * @CCP_AES_MODE_GCM: GCM mode
-+ * @CCP_AES_MODE_GMAC: GMAC mode
-  */
- enum ccp_aes_mode {
- 	CCP_AES_MODE_ECB = 0,
-@@ -123,11 +128,12 @@ enum ccp_aes_mode {
- 	CCP_AES_MODE_GCTR,
- 	CCP_AES_MODE_GCM,
- 	CCP_AES_MODE_GMAC,
-+	/* private: */
- 	CCP_AES_MODE__LAST,
+ static const struct i2c_device_id atmel_ecc_id[] = {
+ 	{ .name = "atecc508a" },
++	{ .name = "atecc608a" },
+ 	{ .name = "atecc608b" },
+ 	{ }
  };
- 
- /**
-- * ccp_aes_mode - AES operation mode
-+ * enum ccp_aes_action - AES operation mode
-  *
-  * @CCP_AES_ACTION_DECRYPT: AES decrypt operation
-  * @CCP_AES_ACTION_ENCRYPT: AES encrypt operation
-@@ -135,6 +141,7 @@ enum ccp_aes_mode {
- enum ccp_aes_action {
- 	CCP_AES_ACTION_DECRYPT = 0,
- 	CCP_AES_ACTION_ENCRYPT,
-+	/* private: */
- 	CCP_AES_ACTION__LAST,
- };
- /* Overloaded field */
-@@ -146,6 +153,7 @@ enum ccp_aes_action {
-  * @type: AES operation key size
-  * @mode: AES operation mode
-  * @action: AES operation (decrypt/encrypt)
-+ * @authsize: AES block request size
-  * @key: key to be used for this AES operation
-  * @key_len: length in bytes of key
-  * @iv: IV to be used for this AES operation
-@@ -156,6 +164,7 @@ enum ccp_aes_action {
-  * @cmac_final: indicates final operation when running in CMAC mode
-  * @cmac_key: K1/K2 key used in final CMAC operation
-  * @cmac_key_len: length in bytes of cmac_key
-+ * @aad_len: length in bytes of Additional Authenticated Data
-  *
-  * Variables required to be set when calling ccp_enqueue_cmd():
-  *   - type, mode, action, key, key_len, src, dst, src_len
-@@ -192,7 +201,7 @@ struct ccp_aes_engine {
- 
- /***** XTS-AES engine *****/
- /**
-- * ccp_xts_aes_unit_size - XTS unit size
-+ * enum ccp_xts_aes_unit_size - XTS unit size
-  *
-  * @CCP_XTS_AES_UNIT_SIZE_16: Unit size of 16 bytes
-  * @CCP_XTS_AES_UNIT_SIZE_512: Unit size of 512 bytes
-@@ -206,11 +215,13 @@ enum ccp_xts_aes_unit_size {
- 	CCP_XTS_AES_UNIT_SIZE_1024,
- 	CCP_XTS_AES_UNIT_SIZE_2048,
- 	CCP_XTS_AES_UNIT_SIZE_4096,
-+	/* private: */
- 	CCP_XTS_AES_UNIT_SIZE__LAST,
- };
- 
- /**
-  * struct ccp_xts_aes_engine - CCP XTS AES operation
-+ * @type: ccp_aes_type - AES key size
-  * @action: AES operation (decrypt/encrypt)
-  * @unit_size: unit size of the XTS operation
-  * @key: key to be used for this XTS AES operation
-@@ -247,11 +258,13 @@ struct ccp_xts_aes_engine {
- 
- /***** SHA engine *****/
- /**
-- * ccp_sha_type - type of SHA operation
-+ * enum ccp_sha_type - type of SHA operation
-  *
-  * @CCP_SHA_TYPE_1: SHA-1 operation
-  * @CCP_SHA_TYPE_224: SHA-224 operation
-  * @CCP_SHA_TYPE_256: SHA-256 operation
-+ * @CCP_SHA_TYPE_384: SHA-384 operation
-+ * @CCP_SHA_TYPE_512: SHA-512 operation
-  */
- enum ccp_sha_type {
- 	CCP_SHA_TYPE_1 = 1,
-@@ -259,6 +272,7 @@ enum ccp_sha_type {
- 	CCP_SHA_TYPE_256,
- 	CCP_SHA_TYPE_384,
- 	CCP_SHA_TYPE_512,
-+	/* private: */
- 	CCP_SHA_TYPE__LAST,
- };
- 
-@@ -384,7 +398,7 @@ struct ccp_rsa_engine {
- 
- /***** Passthru engine *****/
- /**
-- * ccp_passthru_bitwise - type of bitwise passthru operation
-+ * enum ccp_passthru_bitwise - type of bitwise passthru operation
-  *
-  * @CCP_PASSTHRU_BITWISE_NOOP: no bitwise operation performed
-  * @CCP_PASSTHRU_BITWISE_AND: perform bitwise AND of src with mask
-@@ -398,11 +412,12 @@ enum ccp_passthru_bitwise {
- 	CCP_PASSTHRU_BITWISE_OR,
- 	CCP_PASSTHRU_BITWISE_XOR,
- 	CCP_PASSTHRU_BITWISE_MASK,
-+	/* private: */
- 	CCP_PASSTHRU_BITWISE__LAST,
- };
- 
- /**
-- * ccp_passthru_byteswap - type of byteswap passthru operation
-+ * enum ccp_passthru_byteswap - type of byteswap passthru operation
-  *
-  * @CCP_PASSTHRU_BYTESWAP_NOOP: no byte swapping performed
-  * @CCP_PASSTHRU_BYTESWAP_32BIT: swap bytes within 32-bit words
-@@ -412,6 +427,7 @@ enum ccp_passthru_byteswap {
- 	CCP_PASSTHRU_BYTESWAP_NOOP = 0,
- 	CCP_PASSTHRU_BYTESWAP_32BIT,
- 	CCP_PASSTHRU_BYTESWAP_256BIT,
-+	/* private: */
- 	CCP_PASSTHRU_BYTESWAP__LAST,
- };
- 
-@@ -450,8 +466,8 @@ struct ccp_passthru_engine {
-  * @byte_swap: byteswap operation to perform
-  * @mask: mask to be applied to data
-  * @mask_len: length in bytes of mask
-- * @src: data to be used for this operation
-- * @dst: data produced by this operation
-+ * @src_dma: data to be used for this operation
-+ * @dst_dma: data produced by this operation
-  * @src_len: length in bytes of data used for this operation
-  * @final: indicate final pass-through operation
-  *
-@@ -478,7 +494,7 @@ struct ccp_passthru_nomap_engine {
- #define CCP_ECC_MAX_OUTPUTS	3
- 
- /**
-- * ccp_ecc_function - type of ECC function
-+ * enum ccp_ecc_function - type of ECC function
-  *
-  * @CCP_ECC_FUNCTION_MMUL_384BIT: 384-bit modular multiplication
-  * @CCP_ECC_FUNCTION_MADD_384BIT: 384-bit modular addition
-@@ -564,8 +580,9 @@ struct ccp_ecc_point_math {
-  * @function: ECC function to perform
-  * @mod: ECC modulus
-  * @mod_len: length in bytes of modulus
-- * @mm: module math parameters
-- * @pm: point math parameters
-+ * @u: union for math parameters
-+ * @u.mm: module math parameters
-+ * @u.pm: point math parameters
-  * @ecc_result: result of the ECC operation
-  *
-  * Variables required to be set when calling ccp_enqueue_cmd():
-@@ -589,11 +606,11 @@ struct ccp_ecc_engine {
- 
- 
- /**
-- * ccp_engine - CCP operation identifiers
-+ * enum ccp_engine - CCP operation identifiers
-  *
-  * @CCP_ENGINE_AES: AES operation
-- * @CCP_ENGINE_XTS_AES: 128-bit XTS AES operation
-- * @CCP_ENGINE_RSVD1: unused
-+ * @CCP_ENGINE_XTS_AES_128: 128-bit XTS AES operation
-+ * @CCP_ENGINE_DES3: 3DES operation
-  * @CCP_ENGINE_SHA: SHA operation
-  * @CCP_ENGINE_RSA: RSA operation
-  * @CCP_ENGINE_PASSTHRU: pass-through operation
-@@ -609,6 +626,7 @@ enum ccp_engine {
- 	CCP_ENGINE_PASSTHRU,
- 	CCP_ENGINE_ZLIB_DECOMPRESS,
- 	CCP_ENGINE_ECC,
-+	/* private: */
- 	CCP_ENGINE__LAST,
- };
- 
 -- 
 2.53.0
 
