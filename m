@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874813;
-	b=cFLe3210JFqaW6sx3BQyhemXywfyVuWiFRBbr+aqic+o4dgTEaeIzgea+zfZkdR60h/U
-	 g1htJM0bEuqv6Yp6yy4n4pxATq54YNuRN66umFWVleskBrEQ+0YZlI3k/5GFBzllmA//T
-	 ERfh9Rpemk2zkGysOHpQuvx0W+QZFTc4wMY3E7MpfOJd0kWNqVQ6j01YViCO3qW0gckwt
-	 JOVEyOemfl0/4gb9yvRpGCskBGT32XUN438TV+hanKJN7jkYn1kl6a86bAp79OqYXSvn3
-	 Np4HdTLVV6ZJqQwT7ryh2dy4OC1ZX+Jz97kfwOS6yfHPqElKhmJJell53Hw5CZballw==
+	t=1797875030;
+	b=N4UHpLycYB/WKJWUcIL5MaeyNqnzbkWHvkpgViy0f2SY4SskJmm5kH32JVeE8dEe8O5e
+	 j9rxo6YFCKLUHxG6sgGu2NI+49zaQkLKh84UKs+NRohVjlmuRDr798iRywKM6Pk7p/IPM
+	 dPUF4w1kC3NYDyTKmmU59pJpnzZ6dpr5MdtmJUSOkgLYSD2eff6HkqW6kzzsuB0CcuZid
+	 a6Ip3HfQvGStmMRlbwFDg0qrHVYbqe/7WzwqBo/EOZgqbAl5Cxo6W6g34pI+61HStdhqt
+	 qiPYf3inkoFRfuRkXspcUO+6uu8hb3khpqDEkTgDP08fkHRQsNkkfg9guF2tUiMhSNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
-	b=04ZLI7MudGcBTeoFkohBhi0EfRMsE2bYqiw6g1xMih5HWN3nOCXK/VRZ3o/mjXz6UjWJ
-	 cjAtRBItl4b1UG/HEG1j4Wv7r0MAeg7zKtMRA9Ri++0cRVjD6FvJLYSm+UMB/IXKd93Zj
-	 +9Ztsr4ZwwbsEz91Z8apTyRlXmRDitlnhp5y/byiP3BQp7/9v/BWKrlN8UWdZUEBBbtq1
-	 PM9d3bBfHn7RmH09BaSuSjUNnbiQEVxsShruf0zweCW1pimdh84d10p680EwfgTyEVQpT
-	 VEn3XpYa5KnI1Z/epGxp99G/K1k0fDbJpegUuw/DKip54F9k5zPseJ2mMQoLPTj/4QQ==
+	bh=/zAsblUQkXABj+Vywjnfuk7g4jioefabHbJ9Bh1Oo5k=;
+	b=cIlqrDxXg/RIg+ULh7u2k6RKATWRwuav+jz5tl2L+Z4KitdnACNBlb86ZMcK0jkbvJ6z
+	 oe1nE5TRggWcO2I0A4jiAjCHxlAXORWNVH1xvu0s5XgkmmFVao4Ewp7bew1fmyj4ftXOy
+	 9voOUX5JH3FffGz+49cRiWdrby4Moh6NJFKIn4qIMcXm4yxmg7N96aJeE/lQb2PLocJEO
+	 Z9Y6pNiQVyEDKEtVPAkFT+aPgCrDerQPDW91rTp9q8Ra5RjKdkg7dl1VnXfE4Uzpbf67u
+	 7jgtyGrOT4hsmHXRGF+b6+DLrpwAv4R/SLJhXgzKFnD4ZTXZ415r3D0GUd0FKWTIm/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y20/isBU";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTKSHlY4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DB60839C8;
-	Mon, 21 Dec 2026 17:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9337460C854D;
+	Mon, 21 Dec 2026 17:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
-	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTKSHlY4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 434761F000E7;
+	Mon, 21 Dec 2026 17:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874812;
-	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
+	s=k20260515; t=1797875030;
+	bh=/zAsblUQkXABj+Vywjnfuk7g4jioefabHbJ9Bh1Oo5k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
-	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
-	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
-	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
-	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
-	 bvh1VR9Q6opOQ==
+	b=GTKSHlY4xNFHaHgl8LWbRpcuktDdG3tYy+XQteMaNU98GBjVwPMX0uzgrts8/be5G
+	 Y5LrF68ayTwvCLQyi6c1fvOXIRa3c/BnX/B01pK/VK2NwuiVX4EX2agnIoeP7OLPXK
+	 XIQ5ds1U5F4YJJ5NLEYAnc+U8BH5jOLSNUfZIos/MxM826mBET6AZCLWYF2x3Z9tdk
+	 YUCCUiJGNFVQDl43iNvnwmV+zj34jfvnftqHTB8ar12ONMzdHB7+Ohp3OMcXZaEA/y
+	 xShRFiMc04XdING6Cm8Cp1A5i/cgmdcnrMev4gj5h2Y8EhyGABSs3kizr8DNmWUURA
+	 2ybXpnyIF7rzw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thorsten Blum <blum@kernel.org>,
+Cc: Vincent Jardin <vjardin@free.fr>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	tudor.ambarus@microchip.com,
+	horia.geanta@nxp.com,
+	pankaj.gupta@nxp.com,
+	gaurav.jain@nxp.com,
 	davem@davemloft.net,
-	nicolas.ferre@microchip.com,
-	alexandre.belloni@bootlin.com,
-	claudiu.beznea@microchip.com,
 	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
-Date: Mon, 21 Dec 2026 12:03:09 -0500
-Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] crypto: caam/qi2 - reset the DPSECI at probe only when enabled
+Date: Mon, 21 Dec 2026 12:05:16 -0500
+Message-ID: <20261221171316.1184659-1001-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,309 +73,337 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thorsten Blum <blum@kernel.org>
+From: Vincent Jardin <vjardin@free.fr>
 
-[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
+[ Upstream commit 87bb7ce07a212ce4f81bf7bb56b87cfafcd34071 ]
 
-The driver already supports the ATECC508A and ATECC608B and uses only
-commands shared by these devices.
+Since the commit
+  060ce5037d5f ("crypto: caam/qi2 - add support for dpseci_reset()")
+probe resets every DPSECI.
 
-Microchip documents the ATECC608B as a backwards-compatible, functional
-drop-in replacement for the ATECC608A, with the same device structure
-and command interface [1]. Therefore, add support for the ATECC608A.
+On a DPSECI the MC has just created from the DPL, never enabled,
+MC 10.40.x then logs for each of its queues:
 
-ATECC608A hardware was not available for testing.
+  [E, qbman_rec_isr:396, QBMAN]  QBMAN recoverable event 0x1000000
+  [E, dpmng_dump_rerr_fqid:1335, QBMAN]  REL_FQ (FQ[0]) has 1 messages, dumping up to 16:
+  [W, DPSECI]  DPSECI ID[0]: Flush on queue 43 not confirmed
 
-Signed-off-by: Thorsten Blum <blum@kernel.org>
-Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
+That is 16 error lines for an 8-queue DPSECI, at every boot, although
+there is nothing to flush: a disabled DPSECI has no request in flight.
+
+The reset at remove is unchanged.
+
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
-patch adds the two identifiers needed for an ATECC608A to match the
-existing driver. It applies cleanly, and a before-and-after build
-verified that it adds only the expected module aliases. The remaining
-uncertainty is whether probe and ECDH succeed on physical ATECC608A
-hardware.
+**Backport `87bb7ce07a21` to the checked-out Linux v7.3.6 tree.** Its
+CAAM driver resets a newly created, disabled DPSECI during probe. On MC
+firmware 10.40.x, the author observed 16 spurious firmware errors at
+every boot for an eight-queue device. The patch avoids the operation
+that causes those errors, preserves the reset for enabled devices, and
+applies cleanly. Six control-flow tests passed with mocked firmware
+commands. Hardware verification remains outstanding.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
-is to recognize the ATECC608A in the existing ECC driver. |
-| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
-<blum@kernel.org>`, `Link:
-https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
-Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
-`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
-|
-| 1.3 | The author identifies a missing device match and cites the
-shared command interface. The message gives no affected kernel version,
-crash, or user report. It explicitly says ATECC608A hardware was
-unavailable for testing. [Original
-submission](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 1.4 | The subject describes the change accurately. Its standalone
-value is enabling a device ID, an express category in the local stable
-rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
+| 1.1 Subject | Subsystem `crypto: caam/qi2`. Action `reset`, qualified
+by `only when enabled`. The stated intent is to make the probe-time
+reset conditional on device state. |
+| 1.2 Tags | `Signed-off-by: Vincent Jardin <vjardin@free.fr>` and
+`Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>` are the
+complete trailers. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
+| 1.3 Body | Jardin reports that resetting a never-enabled DPSECI
+created from the DPL causes QBMan recoverable-event and unconfirmed-
+flush diagnostics on MC 10.40.x. He identifies `060ce5037d5f` as the
+origin of the reset and reports 16 error lines per boot for eight
+queues. The report documents firmware diagnostics. It gives no instance
+of failed probe, lost requests, or incorrect cryptographic output.
+[Original submission](https://lore.kernel.org/linux-crypto/20260928-for-
+upstream-caam-qi2-dpseci-reset-v1-1-042be6c05472@free.fr/) |
+| 1.4 Hidden fix | The subject omits the word “fix,” but the body
+identifies a specific driver operation, firmware version, and observed
+symptom. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
-change. No function changes. `atmel_ecc_remove()` appears only as diff
-context. |
-| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
-`atecc608a`. Before the change, each table listed only the 508A and
-608B. Afterward, an A-only device description can match during normal
-driver binding. [Local match tables](/home/sasha/linux-
-cve/drivers/crypto/atmel-ecc.c:349) |
-| 2.3 | The mechanism is missing hardware identification. Neither new
-entry supplies model-specific data. Both lead to the existing probe and
-P-256 ECDH implementation. |
-| 2.4 | The change is surgical. Comparing generated aliases before and
-after confirmed that both existing models keep their aliases. The
-residual risk is hardware behavior on the newly matched model. |
+| 2.1 Inventory | One hunk in `drivers/crypto/caam/caamalg_qi2.c`, **13
+insertions and 2 deletions**, entirely in `dpaa2_dpseci_setup()`. |
+| 2.2 Before and after | For DPSECI API versions above 5.3, probe
+formerly issued `dpseci_reset()` immediately after reading the API
+version. The patch first calls `dpseci_is_enabled()`. A disabled object
+proceeds to attribute discovery. An enabled object is reset first.
+Either command error takes the existing `err_get_vers` exit. API
+versions through 5.3 bypass the block. |
+| 2.3 Mechanism | This is a device-initialization logic fix. It avoids
+sending a reset that causes firmware to attempt a queue flush on a
+freshly created object. It changes no logging filter. |
+| 2.4 Quality and risk | The state helper writes its result on success,
+and the patch checks its return before reading that result. The existing
+exit closes the MC handle and frees the CPU mask. The concrete new
+failure mode is that a failed state query aborts probe. The guard also
+applies to *every* disabled object, a broader set than the fresh objects
+in the report. [State query implementation](/home/sasha/linux-
+cve/drivers/crypto/caam/dpseci.c:133) · [Setup
+cleanup](/home/sasha/linux-cve/drivers/crypto/caam/caamalg_qi2.c:5141) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 | Blame and release-boundary checks trace the original 508A driver
-and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
-added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
-explain the current table formatting. The missing 608A entry is a
-longstanding support gap. |
-| 3.2 | No `Fixes` target to follow. The related 608B commit is an
-ancestor of local `HEAD`. Its message records successful hardware
-binding, sanity checks, key generation, and shared-secret computation
-**on the 608B**. |
-| 3.3 | The recent file history includes ECDH error handling and
-cleanup. The submitted series has two patches. Its companion,
-`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
-devices.yaml`. |
-| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
-Microchip ECC driver maintainer. He also authored the 608B enablement
-and subsequent changes to this driver. Herbert Xu is a listed Crypto API
-maintainer. [ECC maintainership](/home/sasha/linux-
-cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
-cve/MAINTAINERS:6961) |
-| 3.5 | No runtime prerequisite is missing. The local driver blob,
-`075f38a67935`, is identical to the candidate’s parent. The companion
-schema entry documents the compatible for DT validation and is
-independent of driver compilation and matching. |
+| 3.1 Blame | Blame attributes the version gate and unconditional reset
+to Andrei Botila’s `060ce5037d5f`. Ancestry checks place its first
+mainline release in **v5.9**. It is an ancestor of this checkout. |
+| 3.2 Introducing commit | There is no formal `Fixes` trailer. I
+followed the body reference. `060ce5037d5f` added resets during both
+setup and teardown and documented broken firmware reset support below
+DPSECI API 5.4. This explains the version gate the candidate preserves.
+|
+| 3.3 File history | Later changes include `7d43252b3060` for a probe-
+time netdev leak and `e8752a2eb736` for a cipher descriptor key length.
+The blamed reset block survives intact. Neither change is a
+prerequisite. |
+| 3.4 Author | Jardin also authored the descriptor key-length fix
+present locally. The local `MAINTAINERS` file lists Horia Geantă, Pankaj
+Gupta, and Gaurav Jain for CAAM, and Herbert Xu as a Crypto API
+maintainer. [CAAM maintainers](/home/sasha/linux-cve/MAINTAINERS:10351)
+· [Crypto API maintainers](/home/sasha/linux-cve/MAINTAINERS:6961) |
+| 3.5 Dependencies | The local tree declares and implements both MC
+commands. This driver already calls `dpseci_is_enabled()` after disable.
+The candidate needs no companion patch or new firmware-command
+definition. [Existing caller](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5177) |
 
-### Phase 4 — Mailing list and vendor evidence
+### Phase 4 — Mailing lists
 
 | Step | Record: |
 |---|---|
-| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
-v1 only. Herbert Xu acknowledged applying the upstream series. An
-automated review raised a pre-existing removal-path concern. The diff
-confirms that the candidate does not modify that path. The retrieved
-thread contains no NAK or stable nomination. [Patch
-thread](https://lore.kernel.org/linux-
-crypto/20260830220151.21469-4-blum@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
-maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
-`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
-applies specifically to the **binding** patch. [Binding
-acknowledgement](https://lore.kernel.org/all/20260831-irritably-
-bacteria-e3ddad58fd80@spud/) |
-| 4.3 | The linked document is a Microchip migration note. It confirms
-shared device structure, commands, and command modes. It also documents
-a 608A-specific erratum involving an **idle** device on a shared I²C bus
-at **300 kHz or below**. The driver sends **Sleep** after a successful
-transaction. No 608A test result or affected-user count appeared in the
-submission thread. [Microchip AN2237,
-§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
-path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
-| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
-the runtime matches. The driver change can be backported independently.
-[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
-3-blum@kernel.org/) |
-| 4.5 | Targeted stable-archive searches returned no matching 608A
-discussion. No stable-specific endorsement or objection was verified. |
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1, posted September 28, 2026. Herbert Xu’s October
+8 reply confirmed upstream application. The retrieved two-message thread
+contains no objection, requested revision, or stable nomination.
+[Submission](https://lore.kernel.org/linux-crypto/20260928-for-upstream-
+caam-qi2-dpseci-reset-v1-1-042be6c05472@free.fr/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+crypto/asdQgEO3fZ0H3zfm@gondor.apana.org.au/) |
+| 4.2 Recipients | The recipients included CAAM maintainers Geantă and
+Gupta, Crypto API maintainers Xu and David S. Miller, Sahil Malhotra,
+`linux-crypto`, and `linux-kernel`. Xu supplied the sole reply. Receipt
+alone provides no review or test endorsement. |
+| 4.3 Bug report | The submission itself supplies the firmware log.
+Searching for the distinctive flush diagnostic and `DPSECI` retrieved
+the submission and reply. The number of affected users is unverified. |
+| 4.4 Series | The matching v1 was a single patch. The revision and
+author/subject searches found no companion change or later revision. |
+| 4.5 Stable history | Stable-archive searches for the subject and flush
+diagnostic found no matching discussion. A control query retrieved the
+v7.3.6 release thread from that archive. The decision rests on the
+driver behavior. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 | No functions are added or modified. The two changed objects are
-`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
-| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
-`.id_table`. The I²C core consults those tables in `i2c_device_match()`
-and dispatches a successful match through `i2c_device_probe()`. [Driver
-registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
-[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
-| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
-adapter and reads the device configuration to verify the lock state. On
-success the ECC driver registers its existing `ecdh-nist-p256`
-implementation. The hardware paths use the existing GenKey and ECDH
-commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
-ecc.c:293) · [Device sanity check](/home/sasha/linux-
-cve/drivers/crypto/atmel-i2c.c:318) |
-| 5.4 | The normal path is adapter enumeration → I²C client registration
-→ bus match → driver probe. Administrative client creation through I²C
-sysfs also reaches matching. Its `new_device` attribute is owner-write-
-only by default. No unprivileged action is required for firmware-
-enumerated hardware to encounter the missing match. [OF
-enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
-[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
-base.c:1265) |
-| 5.5 | The 608B enablement used the same two-table change. The
-neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
+| 5.1 Changed function | `dpaa2_dpseci_setup()` is the sole function
+modified. |
+| 5.2 Caller | Its single direct caller is `dpaa2_caam_probe()`,
+registered as the FSL-MC driver’s probe callback for Freescale `dpseci`
+objects. [Call site](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5255) · [Device match and driver
+registration](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5544) |
+| 5.3 Callees | Setup opens the object and reads its API version before
+reaching the changed block. `dpseci_is_enabled()` and `dpseci_reset()`
+each send an MC command. Setup subsequently reads the device and queue
+attributes. [Setup](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5012) · [MC command
+implementations](/home/sasha/linux-cve/drivers/crypto/caam/dpseci.c:114)
+|
+| 5.4 Reachability | FSL-MC bus probe → `dpaa2_caam_probe()` →
+`dpaa2_dpseci_setup()`. The driver enables the DPSECI and registers
+crypto algorithms later. Normal device discovery reaches the changed
+block before any application crypto request. The generic manual driver-
+bind attribute has mode `0200`. I found no direct unprivileged crypto-
+request path to setup. [Bus dispatch](/home/sasha/linux-
+cve/drivers/bus/fsl-mc/fsl-mc-bus.c:157) · [Manual
+bind](/home/sasha/linux-cve/drivers/base/bus.c:258) |
+| 5.5 Similar paths | The other CAAM call to `dpseci_reset()` is in
+`dpaa2_dpseci_free()`, used by remove and later probe-error cleanup. The
+candidate leaves that reset in place. [Teardown
+reset](/home/sasha/linux-cve/drivers/crypto/caam/caamalg_qi2.c:4813) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
-The Makefile independently reports `7.3.6`. Both local match tables lack
-the A identifier. |
-| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
-the patch to a temporary copy of the local driver produced blob
-`0904bb47fd0a`, exactly matching the upstream result. |
-| 6.3 | The local tables and path-limited history show no equivalent
-runtime match. The companion schema entry is also absent from this
-checkout. |
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. Line 5046 issues the reset without querying device
+state. [Local probe block](/home/sasha/linux-
+cve/drivers/crypto/caam/caamalg_qi2.c:5045) |
+| 6.2 Apply check | `git apply --check --verbose` succeeded with a two-
+line offset. Applying the upstream diff to a temporary copy of the
+`HEAD` file also succeeded without edits. |
+| 6.3 Equivalent fix | The local source still issues the unconditional
+reset, and the path-limited history search found no alternative fix for
+the reported condition. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
-accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
-depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
-Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
-| 7.2 | The path-limited 20-commit logs show active maintenance in both
-`drivers/crypto` and this driver, including registration, error-
-handling, and ECDH fixes. |
+| 7.1 Criticality | **PERIPHERAL** for this change. The affected
+component is the QorIQ DPAA2 CAAM hardware driver selected by
+`CONFIG_CRYPTO_DEV_FSL_DPAA2_CAAM`. Its probe is specific to matching MC
+devices. [Driver configuration](/home/sasha/linux-
+cve/drivers/crypto/caam/Kconfig:169) |
+| 7.2 Activity | The latest 20 local CAAM commits show active
+maintenance, including November 2026 fixes for RSA key cleanup and
+cipher descriptor setup. Blame independently dates this particular reset
+behavior to 2020. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
-ATECC608A identified by its own compatible or device name. |
-| 8.2 | The omission is deterministic. An A-only description misses both
-existing tables whenever matching runs. The trigger requires neither a
-race nor unusual load. Deployment frequency is unverified. |
-| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
-named device from reaching this driver’s probe and supplying its
-hardware ECDH implementation. The candidate makes no crash, corruption,
-or security-fix claim. |
-| 8.4 | The benefit is direct for those systems. Regression risk is low
-because the change adds exact IDs and preserves the existing aliases and
-command paths. Physical 608A operation remains the material testing gap.
-|
+| 8.1 Population | Users of the DPAA2 CAAM driver on affected hardware.
+The firmware version specifically evidenced is **MC 10.40.x**. |
+| 8.2 Trigger | Probe of a freshly created, never-enabled DPSECI with
+object API above 5.3. The author observed the diagnostic on every boot
+of the reported configuration. No timing race or application workload is
+required. |
+| 8.3 Severity | **LOW** for the demonstrated failure. The firmware
+emits recoverable-event, queue-dump, and unconfirmed-flush diagnostics.
+The report establishes repeated false errors. It does not establish an
+outage, data loss, or security impact. |
+| 8.4 Trade-off | **Modest, recurring benefit and low risk.** Avoiding
+the unnecessary reset removes a concrete source of firmware errors. The
+additional query introduces one probe failure point. Its implementation
+and error handling already exist locally, and the changed code is
+outside request processing. |
 
 ### Phase 9 — Synthesis
 
 | Step | Record: |
 |---|---|
-| 9.1 | **For backporting:** both IDs are missing locally, the patch
-applies exactly, the aliases were verified, and Microchip documents
-command compatibility. **Against:** there is no physical 608A test, and
-the vendor documents a model-specific I²C erratum. **Unresolved:**
-actual probe and ECDH results on the A, including on boards subject to
-that erratum. |
-| 9.2 | The six stable criteria are assessed below. |
-| 9.3 | **Exception applies:** new device IDs in an existing driver. The
-local rules expressly allow this as an independent ground for inclusion.
-[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:15) |
-| 9.4 | The two-line match-table change qualifies for this checkout. The
-software test directly covers the changed behavior, and the hardware
-limitation remains explicit. |
+| 9.1 Evidence | **For:** a reported firmware quirk on every affected
+boot, exact local source match, existing command support, clean
+application, and passing branch tests. **Against:** the demonstrated
+impact is diagnostic, and the new query can abort probe. **Unverified:**
+patched behavior on physical MC 10.40.x hardware, behavior of previously
+used disabled objects on rebind, and affected-user count. |
+| 9.2 Stable rules | The six checks are recorded below against the
+[local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7). |
+| 9.3 Exception | **Hardware/firmware workaround.** The local rules
+explicitly recognize hardware quirks. The patch avoids the command
+responsible for an observed firmware event. |
+| 9.4 Decision basis | The firmware workaround merits inclusion in
+v7.3.6. Its value is the correction of a repeatable initialization error
+with a small, independently applicable change. |
 
-| Stable criterion | Assessment |
+| Stable criterion | Result |
 |---|---|
-| 1. Obviously correct and tested | **PASS for device matching.** The
-patched object compiled, and before-and-after alias tests distinguished
-the 608A correctly. Hardware probe and ECDH remain unverified. |
-| 2. Real user-facing bug or device ID | **PASS.** A correctly named
-device gains a match under the explicit device-ID rule. |
-| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
-The demonstrated impact is hardware availability. The device-ID
-exception applies independently. |
-| 4. Small and contained | **PASS.** One file, two insertions, no
-executable code changed. |
-| 5. No new feature or API beyond the allowed ID addition | **PASS.**
-The new entries select the existing driver and algorithm. |
-| 6. Applies to the local tree | **PASS.** The apply check succeeded and
-the patched file matched the upstream blob. |
+| 1. Obviously correct and tested | **PASS** for the changed control
+flow. Six compiled cases with mocked MC commands passed. The scope of
+testing excludes physical firmware. |
+| 2. Fixes a real user-visible bug | **PASS** — the submission supplies
+the observed diagnostics and boot frequency. |
+| 3. Important issue or accepted equivalent | **PASS** under the
+documented hardware-quirk category. The demonstrated diagnostic severity
+is low. |
+| 4. Small and contained | **PASS** — one function, one hunk, +13/−2. |
+| 5. No new feature or API | **PASS** — both driver commands already
+exist. |
+| 6. Applies to this tree | **PASS** — the upstream patch applies
+without adjustment. |
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the complete commit body and trailers with `git
-  show`.
-- **Phase 2.** Inspected the patch, numstat, hunk context, local table
-  declarations, and driver registration. Confirmed two insertions and no
-  function changes.
-- **Phase 3.** Ran line-limited blame, path-limited file and author
-  histories, targeted commit searches, `git show` on the driver and 608B
-  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
-  lookup. Compared the local and upstream preimage hashes.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
-  all five messages in the retrieved mailbox and the vendor PDF. Direct
-  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
-  stable-list 608A queries returned no-match responses. Archive coverage
-  beyond those searches is unverified.
-- **Phase 5.** Semcode was unavailable. Used source searches and
-  function-body inspection to trace enumeration, both matching paths,
-  probe, lock checks, crypto registration, command construction, and
-  Sleep. Checked the sysfs attribute mode and sibling driver tables.
-- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
-  clean indexed apply check, patched blob, and absence of an equivalent
-  local change.
-- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
-  entries, and the latest 20 path-limited history entries.
-- **Phase 8.** Compiled baseline and patched driver objects in temporary
-  directories against the prepared v7.3.6 tree. `modpost` generated
-  exactly one additional I²C alias and two OF alias forms. Matching
-  checks passed for the 608A, both existing IDs, and an unrelated
-  negative control. The checkout lacks `Module.symvers`, so this
-  verified object compilation and alias generation only. No module load
-  or hardware test was performed.
-- **Phase 9.** Compared those results with the checked-out stable rules,
-  including the explicit device-ID provision. The decision is limited to
-  v7.3.6.
+- **Phase 1.** Identified the checkout with `git describe HEAD`, `git
+  rev-parse`, and the Makefile version fields. A path-limited subject
+  lookup found `87bb7ce07a21`. `git show --format=fuller` verified the
+  author, committer, body, and two trailers. The exact project-memory
+  directory had no memory index.
+- **Phase 2.** `git show --numstat --patch` verified the one-file scope,
+  counts, gate, both error exits, and absence of teardown edits. Reading
+  `dpseci.c` and the setup cleanup labels verified the output-value and
+  resource-handling claims.
+- **Phase 3.** Line-limited `git blame`, `git show 060ce5037d5f`, and
+  `git merge-base --is-ancestor` verified introduction and presence. The
+  introducing commit is absent from v5.8 and present in v5.9-rc1, v5.9,
+  and `HEAD`. File-, function-, and author-limited histories, plus
+  `MAINTAINERS`, supplied the related commits and roles.
+- **Phase 4.** Ran `b4 dig -c 87bb7ce07a21` and its `-a`, `-w`, and `-m`
+  modes. Read both messages from the saved mbox. Direct web opens failed
+  and direct archive queries returned HTTP 403. The b4 archive client
+  retrieved the thread and search results after configuration
+  initialization. Stable-specific searches returned the archive’s no-
+  match 404, and the control query succeeded. Transient sandbox mount
+  failures were retried.
+- **Phase 5.** Semcode was unavailable. `git grep` and direct source
+  reads verified the caller, FSL-MC callback and match table, query and
+  reset commands, setup/enable ordering, manual-bind mode, and both
+  teardown call sites.
+- **Phase 6.** Inspected the `HEAD` source, recent file history, and
+  targeted fix history. Checked the diff against the working file and
+  applied it separately to a temporary `HEAD` copy. Both succeeded at
+  offset +2. The reviewed source had no local edits.
+- **Phase 7.** Read the CAAM Kconfig and Makefile, the matching
+  `MAINTAINERS` entries, and the latest 20 commits under
+  `drivers/crypto/caam/`.
+- **Phase 8.** Cross-checked the reported trigger and severity against
+  the original message and the probe call chain. Compiled the exact
+  patched conditional with the tree’s version macro and mocked MC
+  commands. All six cases passed: API 5.3 bypass, API 5.4 disabled, API
+  5.4 enabled, query failure, reset failure, and API 6.0 disabled. The
+  tests checked command counts, return values, and error-exit selection.
+- **Phase 9.** Read the checkout’s stable rules and applied their
+  hardware-quirk criterion. **Unverified:** a full target-kernel build,
+  a hardware boot or rebind with the patch, and the number of affected
+  systems. The review host exposed no FSL-MC device.
 
 **YES**
 
- drivers/crypto/atmel-ecc.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/crypto/caam/caamalg_qi2.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
-index 075f38a67935c..0904bb47fd0a9 100644
---- a/drivers/crypto/atmel-ecc.c
-+++ b/drivers/crypto/atmel-ecc.c
-@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
+diff --git a/drivers/crypto/caam/caamalg_qi2.c b/drivers/crypto/caam/caamalg_qi2.c
+index d527069312851..959e7963f1615 100644
+--- a/drivers/crypto/caam/caamalg_qi2.c
++++ b/drivers/crypto/caam/caamalg_qi2.c
+@@ -5043,11 +5043,22 @@ static int __cold dpaa2_dpseci_setup(struct fsl_mc_device *ls_dev)
+ 	dev_info(dev, "dpseci v%d.%d\n", priv->major_ver, priv->minor_ver);
  
- static const struct of_device_id atmel_ecc_dt_ids[] = {
- 	{ .compatible = "atmel,atecc508a", },
-+	{ .compatible = "atmel,atecc608a", },
- 	{ .compatible = "atmel,atecc608b", },
- 	{ }
- };
-@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
+ 	if (DPSECI_VER(priv->major_ver, priv->minor_ver) > DPSECI_VER(5, 3)) {
+-		err = dpseci_reset(priv->mc_io, 0, ls_dev->mc_handle);
++		int enabled;
++
++		err = dpseci_is_enabled(priv->mc_io, 0, ls_dev->mc_handle,
++					&enabled);
+ 		if (err) {
+-			dev_err(dev, "dpseci_reset() failed\n");
++			dev_err(dev, "dpseci_is_enabled() failed\n");
+ 			goto err_get_vers;
+ 		}
++
++		if (enabled) {
++			err = dpseci_reset(priv->mc_io, 0, ls_dev->mc_handle);
++			if (err) {
++				dev_err(dev, "dpseci_reset() failed\n");
++				goto err_get_vers;
++			}
++		}
+ 	}
  
- static const struct i2c_device_id atmel_ecc_id[] = {
- 	{ .name = "atecc508a" },
-+	{ .name = "atecc608a" },
- 	{ .name = "atecc608b" },
- 	{ }
- };
+ 	err = dpseci_get_attributes(priv->mc_io, 0, ls_dev->mc_handle,
 -- 
 2.53.0
 
