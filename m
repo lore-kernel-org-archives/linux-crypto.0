@@ -1,73 +1,169 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913563;
-	b=hPht+rf1xy1gN7yn64hkWVIDRXm2gTuMhh9Jfg9nbBXLpbtbWi2xJqn6FeXV9vatrb72
-	 5E1s/Cfrjpb+ghbnL2tekgtwhtMoXluPuCUC85z7mqy2qdeMDgSD/k4nYr/DKtifeiFLe
-	 y98SMxIQJey2PYlBEjdbPG186MKt7OMB68OlCmDRhS7PflvYnOUAHs5RtQ/1JF39Mpd31
-	 FiUAF4Ga6qKqE0vO8H+L2+uhwQ98R9x0++o18vIW8YvAxl7l9EzUd5s5SGD92tYyVWdxm
-	 KU55zRjVJd+QwT0faaS/NkEa594CwGGaaUlpHR9zfJfgaj54v8ijLhQeeJkPEzHdBFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913563;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=oWgqkhtgmnb72Jpc4j0oMkDmaQ3gscifDgq0Yjs56OE=;
-	b=SH7NYkgyB5pkpWohIxVtZ1k2l368pM8UnKDmAKJbfO3pVx1mnIQKIy7nUgm2kE70u99z
-	 wBawUDXZ77PqbKKhMX6N97oVVchq48kNpjBOjZ1ZAXD8/xkV1nDPaqntr9CrofDkBhZuJ
-	 R4S3uBXZrSOAdZkg6KBhr9M9JklJwGBwrw792XtFf6qmtDGKtxVECM+Qo3oyXSr2/4KwI
-	 60UI5bwGrSygiX2hpzxCUgw4DVz6S5KLgEx04yRPyPsB8eEwBNWetlpj0iDIVzX2Ua+kJ
-	 zlXTyDemQqLbjIPYMK+YBkxPuSWpeaxRmiAe5TKiwBt8MpPZqoUC5tSFo6w+3YZaqCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPSqNKm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.148.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797915174;
+	b=DPSToHDA9H56w6egpy6jgWoqskW9Pr6d1VIqVjLNK+Bd+635IrPeJ06ubKnozZm6Wwdf
+	 OMCZZUNikrhSkpcyGvM0lV7lqqv6ObUnf24Sh/wmIc1OKfj+80CVfCBcQbf7wTlmMs2Pp
+	 MwZc/cciU+r2pFuWr0awNIaeJIno0SZOqPCQyv6QgqmYQJwSWz1nLYGn0k/WEnOvhROL+
+	 LzToF+UVWCDF1QEy0tDpY1dlwZve0OZ1Ms/fRS52o1y9nKdmJDvArs5Rju7XDMnyzirYz
+	 uIbD9ZzgPINCWjYCxv83Wr/MK9IQsngHzmImU09X/i69qedxV2ztQstjx8A08PZzjOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797915174;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-ms-publictraffictype:
+	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=eBE+IdXE4tcf+1r6jKkHDPjmM77p4tr3Dtx6jdrVnqw=;
+	b=yK43C51hXLyLVW5P+vmtdxuE9MdxJX7KGlhwuKUFqEowLVCTwAgAMRlhXzcKLo89hxt/
+	 AZabzqhb8pJgEy7YYFgkl2K9TUG3dphRs476x5PaV9J1eo4g3yoNuyJKOtcm8EmbU9MeE
+	 JS1mQHEZno///OHIt7K4QpnK9HmYFlC7n7ckEiNlNIdWVlROwpXiZcsaedqa9+JiZ6rcl
+	 0tmaEvcR5F0b9LhrugnBiiy16QTqFg2ma+13qAACk+I68vPtkZ3homS6bgVyjyUR4rv4x
+	 oqPAoEd519d8Uwx1UrEreR2EOEqonCc43jK0tGDHTne9oAErKBpS6FScsjUOmEaqE4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=selector1 header.b=PKbtkczY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.148.174
+Received: from mx0b-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6D3606A33A;
-	Tue, 22 Dec 2026 04:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C783606A333;
+	Tue, 22 Dec 2026 04:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C783606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPSqNKm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBCA1F000D9;
-	Tue, 22 Dec 2026 04:26:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913563;
-	bh=oWgqkhtgmnb72Jpc4j0oMkDmaQ3gscifDgq0Yjs56OE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UlPSqNKmG78xQb22w9m2FB88V007w3b+c9IsJxFi0LoJbFLPkR+vxNN2SzwWtcU3C
-	 bT4xcFGrz5NjkJ9EHuC7tqDT6ASxTuugrjkRsqwfBLb/v92LRhJmYQsbXP8YuL7Wt6
-	 HRSw5CDSbegvWKXXPowQ7Ee8ygWmGolN1hNdX1FW8UyP0iaS6l1uJ9ehVgt6kKY8C2
-	 m3dz7zKriOsenqrsRV48uZvAjaNXAl8vMrxeU5jben1PD+yyjMhDL6znmm5ykG53pj
-	 kbkKQU6rFK88XIrowt/RbbkkS6iug3cLu7JDVbmaGfQpX2BvBLNhsZbJFOlpnPcEkS
-	 P3m7NZtGcfTFA==
-Message-ID: <sashiko-outbox-283761@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 20/21] arm64: dts: qcom: Add initial Camano dtsi
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, "Konrad
- Dybcio" <konrad.dybcio@oss.qualcomm.com>, olteanv@gmail.com
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=selector1 header.b=PKbtkczY
+Received: from pps.filterd (m0045849.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0mfiu2623447;
+	Mon, 21 Dec 2026 20:52:49 -0800
+Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11022109.outbound.protection.outlook.com [40.107.209.109])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jq0bsug6n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 20:52:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=G3YTspZEgXfOhPyKnLFvKamCCrSBgggg62TMmSyaXcOTvqHLBmuG6b+CxGpme/2m6jQFQ2F4Z0qjd563cUY7+cSVfdXrV3zb5DMwD0NBm2KbkvHZoqyIYLJEOQdHueNObvGZ9j20LmFgHWo6itap9o/0m/oAdSt+YEBLBPijhZHkDfAglgw5MPm9DiTCqCK7SUL93lvBvgbIMkBogIimZHt+6D/6ax++pfsodtV2yyJusSMVs9a58h2+BVkPZwcH8I/21EXzIo5z/V0Ek2aAI6Hn/C15qZn90MTC+0OphN9TmhBsskU2IWxD6qnMdSmHmvU5ny7Cy4/ugsgPHyKo4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eBE+IdXE4tcf+1r6jKkHDPjmM77p4tr3Dtx6jdrVnqw=;
+ b=qxaoacwKB0h0518wGX3w7YQs0hiUYHKfHjYaO5NqB9xobX7nP63e+AspH2+Fd1pKoAbRB3CYycnF0HCFgXAlgNUFNYdoCromePo9zQU0e/EFSqqFvaIHTyTTZm4EuXYSilvv0W9ckwuejtihpmVdjnWfjeQKaPY3jPhkSMllhlbd3RfXkCkqoFC3pOyWeaaZw8uaTfxLVche1YaqDMMsUqrp3X+UX71lovYa+ti3/1Cz3OaetWgfqnHMVNMTVSghwYCt6uUdCokzmL0sHU/oSlD5nsCC1cfwFxU9mLb+5nxb2c3iTa28c4c1kBHatc7VOfeh00o51KUUNZgjtXR7rg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=marvell.com; dmarc=pass action=none header.from=marvell.com;
+ dkim=pass header.d=marvell.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eBE+IdXE4tcf+1r6jKkHDPjmM77p4tr3Dtx6jdrVnqw=;
+ b=PKbtkczYKrXd1e6P+HzR78tHZl5Fu2fLF+HYhbA+ii6gyZ1512rd8Dh2XbUYa7COAxF8WPsK0eH8OOIgD090qQXAI0/oq/JzyX3Sqd8bUmwKg8Nmmir920lB5iewr90UrH60twJdmjoYXHSb06vjSbCHKOPXc8b4MftAoxi9KsE=
+Received: from DM3PPF7732E70AE.namprd18.prod.outlook.com
+ (2603:10b6:f:fc00::6af) by CHBPR18MB657931.namprd18.prod.outlook.com
+ (2603:10b6:610:33f::6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 04:52:47 +0000
+Received: from DM3PPF7732E70AE.namprd18.prod.outlook.com
+ ([fe80::21a0:a0d2:6bf5:daa8]) by DM3PPF7732E70AE.namprd18.prod.outlook.com
+ ([fe80::21a0:a0d2:6bf5:daa8%8]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 04:52:47 +0000
+From: Geethasowjanya Akula <gakula@marvell.com>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+CC: Bharat Bhushan <bbhushan2@marvell.com>,
+        Ratheesh Kannoth
+	<rkannoth@marvell.com>,
+        Srujana Challa <schalla@marvell.com>,
+        "linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
+        "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Subject: RE: [EXTERNAL] [PATCH] soc: marvell: octeontx2: add memory clobber to
+ cn10k_lmt_flush()
+Thread-Topic: [EXTERNAL] [PATCH] soc: marvell: octeontx2: add memory clobber
+ to cn10k_lmt_flush()
+Thread-Index: AQHdkQnlJrjn2wtgR0ST9/7keQdHBLdnBylggAFWPgCAACBgwA==
+Date: Tue, 22 Dec 2026 04:52:47 +0000
+Message-ID:
+ <DM3PPF7732E70AE53A6C5413DDB6B6A9C5CCD58A@DM3PPF7732E70AE.namprd18.prod.outlook.com>
+References: <179782992656.3852368.5931671207507157862@otcaix.iscas.ac.cn>
+ <DM3PPF7732E70AE59E4862F59EC564025A8CD592@DM3PPF7732E70AE.namprd18.prod.outlook.com>
+ <179790806014.1290947.2548792887002697674@otcaix.iscas.ac.cn>
+In-Reply-To: <179790806014.1290947.2548792887002697674@otcaix.iscas.ac.cn>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=marvell.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM3PPF7732E70AE:EE_|CHBPR18MB657931:EE_
+x-ms-office365-filtering-correlation-id: 117cd965-0811-4c91-8ad2-08df5fe76c74
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|10070799003|1800799024|23010399003|376014|366016|38070700021|11063799006|56012099006|4143699003|18002099003|22082099003|10067099003|3023799007|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261022075727099003|261102123227099003;
+x-microsoft-antispam-message-info:
+ fCM6G73lUj/F06+9j38hQHgK40d/0QHxVaXBldl6kfn6z0qVknD6cQDwEDqhwhbBt0VNPxsPtmDx8DbxynqoHRbgT+fWpyzk8ZvL9KWDlWnlTzE0aNFDZw5kIOpIIJKHKkFeVnwD7us4FaOqkpJh7tq7TXyVksko1Qo10xFM1jCI5pVpzWK74Qfz5qvwYp0UZ++yW3Wj+Iw0HpnPRfM7uh8XKM9oA2/Lpx/t+NUKzbuuNTRD9NeCaTx64rhXq5X3wpbzhIKfam64ZCRJfdYjOw4dLdttSfM8BXtxeTPaj4Hf6F6pet70vlYtK/CW2cvv5Bw9wYGpXFht+xuao2Vj6+q0Uh3nxoxFK0YGgT7gjC3Hy5kq0gRfrzwWb+wcvrsexKzl/jHh9y07eun4mFzvknjji9F9c1YUMvZYtotfpJQW6tIT1efOF9d3RsEHFk139U1FV7xGCsNEvXAj+Vz4oplpxe5Xdu1L/Te7byTuLk/qsVJQgLRzS2PctpZnJTcYrweYNQs855QO0//EA0SUiGFSvC+wo470JgVKz8fV6HEPuIdxmJv86s+Ji/fMFPuV1RunpUqm19u/ByuUq6JPv52pk5au722FwPUtRxVZ2CnaoqH5SQ1n91mMBJHzi7vJygpMiS9MPrE8qXN6nYClThu/aY2Y+sH3bVkQ13Jf063MG9XmUAuqMESvlkFFLx/nHLf+FxcpMTBQV9jqgciJwUZdTaAU4W/QBULFN2rGmAU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM3PPF7732E70AE.namprd18.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(23010399003)(376014)(366016)(38070700021)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(10067099003)(3023799007)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?RXc0dEpVSlkxc05tY25VczBOTiszdE9Wd0tjYitEZDBWV2FKanBoWjNTcE9H?=
+ =?utf-8?B?R002ek94aGhkQUhrYUZ2UWVxQkx3WUo4ejRsYzhVNmo5OHp0QnlZcHlQWnRh?=
+ =?utf-8?B?UFZwcGpPWjJDdzI0VFJNbEdHUnlFcE1NcUh4YVlyaEtsY2doeXcxR2NnYzRE?=
+ =?utf-8?B?WURQdGdVcVFCOVNLN2V1SFl0MS9lKzFiOXVWaittTjVCaXlnMXFqL3FmS1Jp?=
+ =?utf-8?B?ejZjcldlVWFaK2FQZFNCNnFodEhKY0psY2RvMEFPUk44YWwvWUxsVkhsQTRx?=
+ =?utf-8?B?YWJVVldZbnhuWityYjlNMzVnUmI4Z0hUQ3F4aUVDQWwvT2NDU1hYeWpTQ2FX?=
+ =?utf-8?B?NjUzdDgvQjF1VFdSRlZDWlRKRk1KMDgwYXpYMWJSU2JKZDBnTlREb2phWUlS?=
+ =?utf-8?B?bmNPTUdRZmQ5c0VKOWRqTlZRQktKRTFscGp6NzVZUmxHMnMySEN1N3JpMXFa?=
+ =?utf-8?B?K01OaE1jRjB6V285MWlNdmdiVER5NEFvUDZ6VDJGK0I5Z2ptQThOMjUyT3Y3?=
+ =?utf-8?B?cEhjbllQZjBGYXVzV0NqV3o5NTdYd1EzZjVCeEx1OTZpOXRYODdMbGxmVUJU?=
+ =?utf-8?B?RGF0QmNoaU9nNmJkR285ai9GUldIL0dOc0dJSzVIL1hSZW1HbWlmVTVsd3hr?=
+ =?utf-8?B?SGhzOGhEVzl2K0duRHlneUtVQWhqMC8vckZLT2tMK1JyMnUyZzFEMWJ6THlS?=
+ =?utf-8?B?NXgrQkZ0Wk03OTRYTm1wK2oxcXNTR3ZtQmxBRlYvb1VHcG5UUEFGdlQwbnR6?=
+ =?utf-8?B?aFpvUUNDVzF6OTUrbFVUVmNWTzZoanhKcDVtT3Z6bW9XdVpzWnJUbDFZK2Na?=
+ =?utf-8?B?VzRqREhHS2hSYmtkV3QrQktwWVRyUTBWOUppT1FwZEphMTk4azM2NDlWWmgw?=
+ =?utf-8?B?WjNVaUZDK095ZXVLOGFZeFZuSzY2YTJ1YkZTNkV2V1ozc3Bqb29WL3dzbEM0?=
+ =?utf-8?B?YkdZODdmdGVsZWVKUHhvMHp2YzJNb0dCN1d3dnp1alg5U2tLeWNjZlpXM0pX?=
+ =?utf-8?B?eXpNZkhOb0V1SWwxS1RJa1Z5Qm5PQWZZN055emUwbzlDOGtBWHpCMGdzekVw?=
+ =?utf-8?B?aVJKSkZnS3NBN0xSU29BZUpKNDEwVVBKdFYrZjE1UUpIVktseEVHTjhhL3lG?=
+ =?utf-8?B?cVFaVDhnekl4S1JpUVRLSFF0eDRBa2hFdjZTZUhsaTU5SmpvdU9NUHo2Z1o1?=
+ =?utf-8?B?Qy9UeFZKSnNuaDU1M3dnL0EydkpoMjUzUWhPb1llZ2ZxUFZYZVpGZ24vNG4y?=
+ =?utf-8?B?MTF4UW5lZzhuN3o0ZlY2VlNIenVMWk5Gd0tlc1ZFTUxGaUZMZG9uY2d2cjJz?=
+ =?utf-8?B?R0ZlZzVvU1VDZVFwWEJ2aHF4eDlwQi9GTUVXd0JsVFB2QS9XYzgyYUkvZkdQ?=
+ =?utf-8?B?QTAwMGNIaHlyMHBIK2dVeXBqbXFwS1UrYmVtd1Zjd1ZOY2luTnhlUDhLblVY?=
+ =?utf-8?B?U2N2SVpFS1J5Q1R0MW11ckJmQ0NjdVZIMjVzR3dtanVhT0hGem41K3pBYzlF?=
+ =?utf-8?B?TFg2bDkxbjRjMnlIRVhoTG1uSzZsK2tXMVh3a0ExdnU0K3UxamtpUHJLZHpw?=
+ =?utf-8?B?OXcvSHJ6N0lrN04yeDZ6bmUydlgvVndEMTdCeWpCWlhEbnVPYWhHWXFXZktP?=
+ =?utf-8?B?VDB0WFdHN01iRlI3ZmVRSjRhYldOTlZsNmlZVm81OXZuTEc3MVhUOVVqUU1j?=
+ =?utf-8?B?bXhBcHhsbnJHS2pBOEN6S2MrT1U3RGJ2YVpKd21SbXM2RzdjMHVOUjVtMmc0?=
+ =?utf-8?B?VTNRUW9kRTFzUjRMNU9VQXl0SEgwUENXVGV0YzdQbEhMUko2anFKcnNqOVE0?=
+ =?utf-8?B?WFZMc3U2TzEzdXlXb0VZeVV0VnpYUmRsSXh5WVR5OThKamJmRml2b0x1TVVv?=
+ =?utf-8?B?ZnZyaDZaOGovTGg1ZWVRNXpaT1dxK3pURXJidEE1ZjFvU3NaT2VUbTQ3VlMv?=
+ =?utf-8?B?NUFVb1ViUjlZOE5jS3ZxcHBlSVBGbUZxVHhjakxTMXNiRVk3ZXkvSWZmVUpQ?=
+ =?utf-8?B?cFZLeHBIRXVOVFU0MmVWRDRVbU1WdDgxK3FWak1BbmdpTDVTb2pqdHlSTzVI?=
+ =?utf-8?B?bnNhZmFRdXdMQUxTKzg4cFBtanVUWVpLcUtNTUljWlVUMXZHNlk1Tkhja3pW?=
+ =?utf-8?B?YlJZUTc0Si9naTlzZGx4MDdmQk5BU0REa0dzYktvb0FoVTNLV2VJd0NOSEVN?=
+ =?utf-8?B?ZXdic3NGL1BiUnNpc0t5bUd2YnVBUG1kVDVxcGl1eHFMSjQ2NmN2Z2llc25Y?=
+ =?utf-8?B?Ry9kSk43Q3daOUJORnlqbGRqVVRnMUdlTzl6ZUNPVmdxWCtYWDBqTHY1NG5S?=
+ =?utf-8?B?VS9MRXJlWDlQeWt1c21PUFd3cHRzd0YyRFRHVXJVbC9MUGVDZGwwV1lvQWt4?=
+ =?utf-8?Q?xeERZTaJyJpXk46s5Hd0cUhbRVFPKvOehMaX1?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -77,150 +173,57 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 04:26:01 +0000
+X-Exchange-RoutingPolicyChecked:
+	oL8QpIwG3gsfUydw2N2MX6XKMXNX7xcA0AZlOUvjzONWe/1uJ8PooT/TqETQP+HnQPH+WfhqIwP4jnFtZ3aFh/UEiWsyzibnXjSaFWMy2cTX3kfE4/VIE4y+V1rEVQPw4FQxHzHybcrw2RvvkHtqzxHEuErzcdS//ZXdnclS1/F0fwcEUNcSNy/7lfTJCkk6kcWXXMLURV2xYbjV5nupH8o5O++kwnoMLCucfXxo5hvyUfpPlBieoc5rPLMwhgcq8kMBxd9rokEXMj6oB3p6ZAiCNYeTrRzi0lPfPQ044UMcZiuZ7kYAjdci4Ep0mtulLg2ncH+e3XYUEBIeDGNigA==
+X-OriginatorOrg: marvell.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM3PPF7732E70AE.namprd18.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 117cd965-0811-4c91-8ad2-08df5fe76c74
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 04:52:47.1438
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 70e1fb47-1155-421d-87fc-2e58f638b6e0
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 6XJhVQuflzjxuDNSU9fVn+dTYABhbWHrb3XjtVnoQK4tORM+Smp0eXeSzUdPid8AN6d+iqiq/D43KggUYDjp+Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR18MB657931
+X-Proofpoint-GUID: FYWOHIiE_zqtaGw2_Jcoxh2Pup3M9c-5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNCBTYWx0ZWRfX9YlL5VGu9VLp
+ ea7H9nUNQ8eksNgYt6Pq2KR4uUxocQNRrh11Lrp3TAEiDkKvyvsCXuXbRVgZTPGPJfwtX85fr6r
+ YzyhAB+kGd+4wW7F7VVlYiM2pNkqUME=
+X-Authority-Analysis: v=2.4 cv=crwOAF4i c=1 sm=1 tr=0 ts=6b2a0221 cx=c_pps
+ a=EbZLtURYOTQ0fwzjyAv4Ug==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=-AAbraWEqlQA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=l0iWHRpgs5sLHlkKQ1IR:22 a=EAYMVhzMl8SCOHhVQcBL:22 a=M5GUcnROAAAA:8
+ a=VwQbUJbxAAAA:8 a=QIMC0PhdOOVgYWNezm8A:9 a=QEXdDO2ut3YA:10
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNCBTYWx0ZWRfX0QqXoNRmOC4P
+ LqMX9sp/+7T3s5W62pgC/474jw8sYZP67jhR2NjiMa3F6j8mF/1SP0eLJG7HzTTWN0iKuad8zQs
+ 1y3Ko49NztCLtzhq9OLRpwbJ7EhEyvWMSTOEJGspiDU8COEV3NkSSC75UwAIS5jSKCBy2lnhudk
+ f70AWgpmg5viZTW3GiJZ6xjG0kEWAA9moF1SHmidx9YrlZZzm9EfuOYmQriTaNR/CoUgpJh76ch
+ PIru96ExPzOwFC1s/u7nGtsHpXzwdQiVs8Gv1j3S6DdFxm2VRIFQjJjMcz2HrGv6et1AXPgQrk2
+ GoQzmtOerwCZKKQCrzc6FkIXXeqi7y1WchczCnZOLJ/t+BegoeQld6OIdmGcZmZ0Rcw7ZqR6v1X
+ SLNioAJbMOrtv6EaZ/lB98IvGlgWrTlUYK2wQjT62pjmejMf/pF+scBkRN+3FM0IDii3kbCTSvN
+ Y6V7C1I8NBkkxZldcJQ==
+X-Proofpoint-ORIG-GUID: FYWOHIiE_zqtaGw2_Jcoxh2Pup3M9c-5
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issues to consider:
-- [High] arm64: dts: qcom: camano: missing rpmhpd binding and driver
-  support
-- [High] arm64: dts: qcom: camano: missing tlmm binding and pinctrl
-  driver
-- [High] arm64: dts: qcom: camano: remoteproc_cdsp lacks binding and
-  driver match
-- [Medium] arm64: dts: qcom: camano: apps_smmu missing from SMMU-500
-  TLBIVAL errata
-- [Low] arm64: dts: qcom: camano: remoteproc PAS nodes violate DT
-  bindings
-- [Low] arm64: dts: qcom: camano: invalid ufs_mem_hc compatible breaks
-  dtbs_check
---
-
-commit fdbc35764986b96e7f4602813454e39c9e8319eb
-Author: Aditya Choudhury <mail@inferno0230.in>
-
-arm64: dts: qcom: Add initial Camano dtsi
-
-This commit adds the initial devicetree include file describing the Qualcomm
-Camano SoC, including CPUs, caches, interconnects, clocks, power domains,
-remoteprocs, and peripheral controllers.
-
-> diff --git a/arch/arm64/boot/dts/qcom/camano.dtsi b/arch/arm64/boot/dts/q=
-com/camano.dtsi
-> new file mode 100644
-> index 0000000000000..18042162edc73
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano.dtsi
-
-[ ... ]
-
-> +		ufs_mem_hc: ufshc@1d84000 {
-> +			compatible =3D "qcom,camano-ufshc", "qcom,milos-ufshc",
-> +				     "qcom,ufshc";
-> +			reg =3D <0x0 0x01d84000 0x0 0x3000>;
-
-[Severity: Low]
-Does this compatible list pass make dtbs_check?
-
-Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml selects this
-node via qcom,milos-ufshc, but does not document qcom,camano-ufshc, does not
-allow prepending another compatible ahead of qcom,milos-ufshc, and requires
-jedec,ufs-2.0 as a fallback.
-
-[ ... ]
-
-> +		remoteproc_adsp: remoteproc@3000000 {
-> +			compatible =3D "qcom,camano-adsp-pas", "qcom,sm8550-adsp-pas";
-> +			reg =3D <0x0 0x03000000 0x0 0x10000>;
-
-[ ... ]
-
-> +		remoteproc_mpss: remoteproc@4080000 {
-> +			compatible =3D "qcom,camano-mpss-pas", "qcom,milos-mpss-pas";
-> +			reg =3D <0x0 0x04080000 0x0 0x10000>;
-
-[ ... ]
-
-> +		remoteproc_wpss: remoteproc@8a00000 {
-> +			compatible =3D "qcom,camano-wpss-pas", "qcom,milos-wpss-pas";
-> +			reg =3D <0x0 0x08a00000 0x0 0x10000>;
-
-[Severity: Low]
-Are the Camano PAS compatibles for remoteproc_adsp, remoteproc_mpss, and
-remoteproc_wpss missing from the DT bindings?
-
-Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml omits
-qcom,camano-adsp-pas from both compatible and the 6-interrupt allOf branch
-for shutdown-ack.  Similarly, qcom,milos-pas.yaml defines compatible as a
-single-string enum, rejecting the two-element fallback lists and omitting
-qcom,camano-mpss-pas and qcom,camano-wpss-pas, so all three nodes fail
-make dtbs_check.
-
-[ ... ]
-
-> +		tlmm: pinctrl@f100000 {
-> +			compatible =3D "qcom,camano-tlmm";
-> +			reg =3D <0x0 0x0f100000 0x0 0x300000>;
-
-[Severity: High]
-Is driver and binding support for qcom,camano-tlmm missing from the tree?
-
-With no driver matching qcom,camano-tlmm and no fallback compatible, tlmm
-never binds at runtime, leaving all pinctrl and GPIO consumers such as
-uart5, sdhc_2, and ufs_mem_hc in indefinite probe deferral.  The missing
-binding also causes make dtbs_check to fail.
-
-[ ... ]
-
-> +		apps_smmu: iommu@15000000 {
-> +			compatible =3D "qcom,camano-smmu-500", "qcom,smmu-500",
-> +				     "arm,mmu-500";
-> +			reg =3D <0x0 0x15000000 0x0 0x100000>;
-
-[Severity: Medium]
-Does qcom,camano-smmu-500 need to be added to qcom_smmu_500_tlbival_errata[]
-in drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c?
-
-All other SM8550-generation and newer Qualcomm SMMU-500 compatibles are
-listed there following commit e1fc47d7e665 ("iommu/arm-smmu: Work around
-Qualcomm SMMU-500 TLBIVAL granule issue").  If Camano silicon shares this
-erratum, omitting it leaves force_min_tlbival_granule unset in
-arm_smmu_tlb_inv_range_s1(), so large IOMMU unmaps such as
-dma_free_coherent() will leave stale TLB entries pointing to freed pages
-and risk DMA use-after-free.
-
-[ ... ]
-
-> +			rpmhpd: power-controller {
-> +				compatible =3D "qcom,camano-rpmhpd";
-> +				#power-domain-cells =3D <1>;
-> +				operating-points-v2 =3D <&rpmhpd_opp_table>;
-
-[Severity: High]
-Is qcom,camano-rpmhpd missing from both the DT binding and rpmhpd driver?
-
-qcom,camano-rpmhpd is absent from
-Documentation/devicetree/bindings/power/qcom,rpmpd.yaml and from
-rpmhpd_match_table[] in drivers/pmdomain/qcom/rpmhpd.c, with no fallback
-compatible.  This breaks make dtbs_check and leaves rpmhpd unbound, which
-blocks gcc (via RPMHPD_CX) and cascades indefinite probe deferral across
-dependent SoC peripherals.
-
-[ ... ]
-
-> +		remoteproc_cdsp: remoteproc@32300000 {
-> +			compatible =3D "qcom,camano-cdsp-pas";
-> +			reg =3D <0x0 0x32300000 0x0 0x10000>;
-
-[Severity: High]
-Can remoteproc_cdsp bind to any driver with compatible qcom,camano-cdsp-pas?
-
-qcom_pas_of_match[] in drivers/remoteproc/qcom_q6v5_pas.c has no entry for
-qcom,camano-cdsp-pas and there is no fallback compatible or DT binding for
-it, so CDSP never probes and make dtbs_check fails.  Because this node uses
-power-domain-names "cx" and "mxc", which differs from both
-milos_cdsp_resource and sm8550_cdsp_resource, it needs its own driver
-resource entry and binding documentation.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-sm7550-soc=
--id-v1-v4-0-69333fbc3230@inferno0230.in?part=3D20
+DQoNCj4tLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPkZyb206IFlhbmcgV2FuZyA8d2FuZ3lh
+bmcyNUBvdGNhaXguaXNjYXMuYWMuY24+DQo+U2VudDogVHVlc2RheSwgRGVjZW1iZXIgMjIsIDIw
+MjYgODoyNCBBTQ0KPlRvOiBHZWV0aGFzb3dqYW55YSBBa3VsYSA8Z2FrdWxhQG1hcnZlbGwuY29t
+Pg0KPkNjOiBCaGFyYXQgQmh1c2hhbiA8YmJodXNoYW4yQG1hcnZlbGwuY29tPjsgUmF0aGVlc2gg
+S2Fubm90aA0KPjxya2Fubm90aEBtYXJ2ZWxsLmNvbT47IFNydWphbmEgQ2hhbGxhIDxzY2hhbGxh
+QG1hcnZlbGwuY29tPjsgbGludXgtDQo+Y3J5cHRvQHZnZXIua2VybmVsLm9yZzsgbmV0ZGV2QHZn
+ZXIua2VybmVsLm9yZw0KPlN1YmplY3Q6IFJFOiBbRVhURVJOQUxdIFtQQVRDSF0gc29jOiBtYXJ2
+ZWxsOiBvY3Rlb250eDI6IGFkZCBtZW1vcnkgY2xvYmJlcg0KPnRvIGNuMTBrX2xtdF9mbHVzaCgp
+DQo+DQo+SGkgR2VldGhhLA0KPg0KPldpdGggR0NDIDEzLjMgYXQgLU8yLCB0aGUgZGlzYXNzZW1i
+bHkgb2YgdGhlIHRocmVlIGFmZmVjdGVkIG9iamVjdHMgaXMgaWRlbnRpY2FsDQo+YmVmb3JlIGFu
+ZCBhZnRlciBhZGRpbmcgdGhlICJtZW1vcnkiIGNsb2JiZXIgKGFsbCBzaXggc3Rlb3JsIGluc3Ry
+dWN0aW9ucyBhcmUNCj51bmNoYW5nZWQpLiBBZGRpbmcgIm1lbW9yeSIgb25seSBjb25zdHJhaW5z
+IGNvbXBpbGVyIHJlb3JkZXJpbmcgYWNyb3NzIHRoZQ0KPmlubGluZSBhc20uDQo+DQo+SSBkbyBu
+b3QgaGF2ZSBPY3Rlb25UWDIgaGFyZHdhcmUgdG8gcnVuIHBhY2tldC1wcm9jZXNzaW5nIGJlbmNo
+bWFya3MsIHNvIEkNCj5sb29rIGZvcndhcmQgdG8geW91ciB0ZXN0IHJlc3VsdHMuDQpUaGFua3Mg
+Zm9yIHRoZSBkZXRhaWxzLiBXaWxsIGdldCB0aGUgcGVyZm9ybWFjZSB0ZXN0IHJlc3VsdHMgaW4g
+MS0yIGRheXMuDQoNCkdlZXRoYS4NCg0KPg0KPlJlZ2FyZHMsDQo+WWFuZyBXYW5nDQoNCg==
