@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921805;
-	b=btLNJbyjpnFRoFNY+vHguLhVKrlwpclnKoLJh6Yeh0HOydKmwz9aZiDNIbPJrM661MRn
-	 n9+74MVq9lXac/UfTFsKSghRMtYKw5UaXG4yBqRkpP06kVHk/Zbbtt6+J4dcHBT8LSPtq
-	 utt8rma69FrXwn+JCJvSTfMu5HGMIIQgN9/3VRm1mBesA3ZNVomkMfHYNawNBYttoVCxL
-	 OSrAOzXt/vUEhYXq01QuqWW7g1s3XBxEkziPG9rSf3NiRnOieGwuis3IEj5oiz4Fn0w3i
-	 zUy+Y1rtEp0y8iAIHZTcTUQBP9t/fE7Tm5lIlIpB+7Lj4YTrOWO+ndXmM0Ul0l3FuIA==
+	t=1797921806;
+	b=j5L3J51dMlQyPkR1dv3khRW5ulNT/hZ+9X71KrUh73sYg20tPzp08GMw3xk5xY+S8XyG
+	 Zj/y4wfpxUBreh2mbt6haMNcH0IDswrWFBBVOxX1SEcJgz/tkvZXKt0QO+lCg8aFmaPZJ
+	 jXuBTDbe2LOBll9Wdtv496qnDQns/I7gT3P8oaS6FUa8IYi/diGB2OdOQ/eCCrLUMkDke
+	 9MmE85QaT4M+JEAG2FlhoDfqlYVQqqSqHpgvVOdg6e238JjbYPpFJIpjdkMOpSZaQXf4y
+	 0yvuCdExVkXjupR+RizOOqx/EHM9w+EfhJjKO2Gul4xzfuVqn6lKAN8GpI9Hy50B3ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921806;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3Bw3D8w2SHwBVvqnBOd8A0rpQ8FJK1pOyzzAGeueUQ4=;
-	b=jLR6F9VPgYqPCJ+y2HogqMUf41xWs0zaE1iiLYkVN7QtXRwcdZyoxvkrnrUmBuzWbiW2
-	 QUETC72pbKu5B0H+rb0LaP5bDacB3HFOgDW64/myRigxGdHVSBPmhoteNtldzB7IarwFy
-	 FfCRqc+mjIa97MBVAv8R6Tf4Yith/zdJ96WTNOmtionzNhEcdjRnTErX6Mvs3tZXYAvf8
-	 IxB2EGMlMqs+yw/t8ya3Ndr0JlcON5siMbkip0hd1xiQ97MjWg364oUshXlnBFZH3rXaN
-	 7TiiF+K3VcEuZMfujtIk5DatvAznljVcMByySIh3Jl2mxPRNI6OrXUR0oWjZIyH8CvA==
+	bh=WJVB5VhmtfmK4mWyPU6R0UnQgzfD/6phFj6Z3jqKYMg=;
+	b=xedxrESj0rkQVa3Mv2tmMnMMQxw34Jrw3fSIs/VOiWVcIFTmYwraJctcnjuuOFWu0QgD
+	 sedd9vnkP+PN4lsKLzvCY9niudy17hyBYM3W28z82xgXLqP7ihPtAh9rV++2lM5i+x4Ws
+	 RuCH/iqOGd4lss34uDxMUInKpB44V62g7rlYTwXAxCRC1+Ot1J3uFhfqrJ/4I3qztA5/a
+	 F0P/M3WTjJ8Buftq8YWE7MuVLhvChrnScr5y4mzxuvCWC9l7YX1TTkBJeB0DXLkJFJz6P
+	 xOAE0cQkSVS7yjVnwWGd4ZhaiXaU74lA6sWOhRADKD5mV0ljqJRzmg5XDeIDgXaNBPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiYjStl8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q/AoETDV";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5223606A31A
-	for <linux-crypto@vger.kernel.org>; Tue, 22 Dec 2026 06:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DE9606A31A
+	for <linux-crypto@vger.kernel.org>; Tue, 22 Dec 2026 06:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiYjStl8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981161F000D9;
-	Tue, 22 Dec 2026 06:43:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q/AoETDV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1ADC1F000DB;
+	Tue, 22 Dec 2026 06:43:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797921805;
-	bh=3Bw3D8w2SHwBVvqnBOd8A0rpQ8FJK1pOyzzAGeueUQ4=;
+	s=k20260515; t=1797921806;
+	bh=WJVB5VhmtfmK4mWyPU6R0UnQgzfD/6phFj6Z3jqKYMg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hiYjStl8dVLQSSXh/3HcGi02DtWTh8tUFzP52zMUrC91awIDYSaNSCEoKGtW3FbQ/
-	 yHVYm5w5zecVjeQDsO7e5HVmAOZyzwDlrLlM9Ajmkcn/zbNSfDW9ma2CocIlVLsztS
-	 XCPGn3T7NsCvxM2xBzKasP//lyMDyBlgyFpoGVkqqQ50cxld2b8JVtem966hisenv9
-	 gGIJqe7G/01UBzI+WwWsOTqjt0lS4F2gDg+BQsOEF0Uzw8OuC5l6fGEGsPE/jL22Lo
-	 qXFlf/HbXe1hcENwTwqIGUam3giCiqREWXs5eekJ0OKOaPjnx/tOWSwidf51J942x8
-	 ihQm2m7pcpyeQ==
-Message-ID: <sashiko-outbox-283878@kernel.org>
+	b=Q/AoETDVaTp6rziy7H8sltUA8jcKHdI6Aw8HlZtKvrmuvjZs7I/xNzMsKruQOPpee
+	 lilIm+nnI1pI5JUVAbW8N/vOZQMRusCMc8PZfkmmatBI3B+gQ1/dSJeLS0wyf+PLNH
+	 J2eyeAZWUZyqieqP/vG+bAqI5+RgZsZfbnVwzTh84XYNyY+4cge/CoVOiRKnlNyjUG
+	 kt+UMLfqFp/YQjF/iBe2BzP1efO6yavsJm0Mmt9qctj/I1mZoFGe3wHNPJI5XXXUlQ
+	 UYPP91QVKpbuykiAbehmmEVzIsD7cORwiO4PLrIrkCVbAOdkNLp7s6dUvFBCFrLKwD
+	 MgWEh1inMzCgQ==
+Message-ID: <sashiko-outbox-283880@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 06/10] crypto: acomp - Define a unit_size in struct
- acomp_req to enable batching mm: zswap: Set the unit size for zswap to
- PAGE_SIZE
+Subject: Re: [PATCH v8 08/10] crypto: acomp - Add trivial segmentation
+ wrapper
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, baohua@kernel.org
-In-Reply-To: <20261221064238.7333-7-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261221064238.7333-9-kanchanapsridhar2026@gmail.com>
 References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <20261221064238.7333-7-kanchanapsridhar2026@gmail.com>
+ <20261221064238.7333-9-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -62,71 +61,152 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:43:24 +0000
+Date: Tue, 22 Dec 2026 06:43:25 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: zswap: unaddressed maintainer objection to compression
-  batching
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] crypto: acomp: crypto_acomp_decompress() bypasses unit_size
+  -ENOSYS check
+- [Low] crypto: acomp: unreachable unit_size check in
+  crypto_acomp_compress()
+- [Low] crypto: acomp: missing header docs for unit_size dst sg->length
+  contract
 --
 
-commit b0651676f23502b6a84622d90ac0e76717f49b26
+commit 390048f460d23ec1d6fa681163e19fabad09e563
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-crypto: acomp - Define a unit_size in struct acomp_req to enable batching m=
-m: zswap: Set the unit size for zswap to PAGE_SIZE
+crypto: acomp - Add trivial segmentation wrapper
 
-This commit adds a unit_size field to struct acomp_req, introduces
-acomp_request_set_unit_size(), propagates unit_size in
-acomp_fbreq_on_stack_init(), and sets the unit size to PAGE_SIZE for zswap
-requests in zswap_acomp_req_init().
+This commit adds a single-segment wrapper in crypto_acomp_compress() so
+existing compression algorithms without native segmentation support can
+accept a single-unit req->unit_size request and report the output length
+or errno via req->dst->length.  It also marks the fast-path helpers
+__always_inline and adds a unit_size check in crypto_acomp_decompress().
 
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index 69faa4dfa81d6..e84ef2739502a 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-> @@ -857,6 +857,12 @@ static int zswap_acomp_req_init(struct zswap_acomp_r=
-eq *areq,
->  	crypto_init_wait(&areq->wait);
->  	zswap_set_acomp_req_callback(areq->req, &areq->wait);
-> =20
-> +	/*
-> +	 * This should be called after acomp_request_set_callback(),
-> +	 * which initializes req->unit_size to 0.
-> +	 */
-> +	acomp_request_set_unit_size(areq->req, PAGE_SIZE);
+> diff --git a/crypto/acompress.c b/crypto/acompress.c
+> index c8b4b8589769e..738e7fcdc955e 100644
+> --- a/crypto/acompress.c
+> +++ b/crypto/acompress.c
+
+[ ... ]
+
+> @@ -269,20 +277,68 @@ static int acomp_do_req_chain(struct acomp_req *req=
+, bool comp)
+
+[ ... ]
+
+> +static inline int crypto_acomp_init_dst_lengths(struct acomp_req *req)
+> +{
+> +	struct scatterlist *sg =3D req->dst;
+> +	unsigned int rem =3D req->slen;
 > +
->  	mutex_init(&areq->mutex);
->  	return 0;
+> +	while (sg && rem) {
+> +		sg->length =3D req->unit_size;
+> +		rem -=3D min(rem, req->unit_size);
+> +		sg =3D sg_next(sg);
+> +	}
+> +
+> +	return unlikely(rem) ? -EINVAL : 0;
+> +}
+> +
+>  int crypto_acomp_compress(struct acomp_req *req)
+>  {
+>  	struct crypto_acomp *tfm =3D crypto_acomp_reqtfm(req);
+> =20
+> +	if (likely(req->unit_size && (req->unit_size =3D=3D req->slen) &&
+> +		   acomp_request_issg(req) && req->dst &&
+> +		   !crypto_acomp_req_seg(tfm) && !acomp_is_async(tfm))) {
+> +		int err;
+> +
+> +		req->dst->length =3D req->unit_size;
+> +		err =3D tfm->compress(req);
+> +		req->dst->length =3D unlikely(err) ? err : req->dlen;
+> +		return err;
+> +	}
+
+[Severity: Low]
+Should the req->unit_size contract for req->dst be documented in the
+kernel-doc for acomp_request_set_unit_size() and crypto_acomp_compress()
+in include/crypto/acompress.h?
+
+Unlike normal scatterlist APIs where sg->length is caller-owned,
+crypto_acomp_compress() overwrites each destination sg->length with
+req->unit_size on entry, writes req->dlen or a negative errno back on
+completion, and rejects virtual or NULL destinations with -EINVAL.
+
+The commit message notes these requirements, but callers reading only
+include/crypto/acompress.h could pass undersized destination buffers or
+misinterpret req->dst->length.
+
+> +	if (unlikely(req->unit_size && (acomp_request_isvirt(req) || !req->dst)=
+))
+> +		return -EINVAL;
+> +
+>  	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
+>  		return -EAGAIN;
+> +
+> +	if (req->unit_size && acomp_request_issg(req)) {
+> +		int err =3D crypto_acomp_init_dst_lengths(req);
+> +
+> +		if (unlikely(err))
+> +			return err;
+> +
+> +		if (crypto_acomp_req_seg(tfm))
+> +			return tfm->compress(req);
+> +
+> +		if (unlikely(req->slen > req->unit_size))
+> +			return -ENOSYS;
+> +
+> +		return acomp_do_req_chain(req, true);
+> +	}
+> +
+> +	if (unlikely(req->unit_size && (req->slen > req->unit_size)))
+> +		return -ENOSYS;
+
+[Severity: Low]
+Is the second req->unit_size check here unreachable?
+
+The earlier check returns -EINVAL when req->unit_size is non-zero and
+acomp_request_isvirt(req) is true, which is the exact negation of
+acomp_request_issg(req).  That makes && acomp_request_issg(req) redundant,
+and every path in that block returns, so req->unit_size is always zero here.
+
+[ ... ]
+
+> @@ -293,8 +349,13 @@ int crypto_acomp_decompress(struct acomp_req *req)
+> =20
+>  	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
+>  		return -EAGAIN;
+> +
+>  	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
+> -		return crypto_acomp_reqtfm(req)->decompress(req);
+> +		return tfm->decompress(req);
+> +
+> +	if (unlikely(req->unit_size))
+> +		return -ENOSYS;
+> +
+>  	return acomp_do_req_chain(req, false);
 >  }
 
 [Severity: Medium]
-Should zswap opt into unit_size compression batching here while the zswap
-maintainer objection to adding and bundling compression batching remains
-unaddressed?
+Does the early return for crypto_acomp_req_virt(tfm) ||
+acomp_request_issg(req) bypass the req->unit_size check below?
 
-This series still bundles the crypto acomp batching plumbing and batched
-compression changes with the standalone zswap store patches without any
-Acked-by or Reviewed-by from the zswap maintainers.
+Segmented batch decompression uses scatterlists, so acomp_request_issg()
+is true and multi-segment requests with req->dlen > req->unit_size on
+algorithms without CRYPTO_ALG_REQ_SEG go straight to tfm->decompress() as
+a single unsegmented stream instead of returning -ENOSYS.
 
-Across the tree at the end of the series, mm/zswap.c is the only caller of
-acomp_request_set_unit_size() and crypto_acomp_batch_size(), and no
-in-tree crypto driver sets CRYPTO_ALG_REQ_SEG or batch_size > 1.
+Virtual-address requests with non-zero req->unit_size also behave
+inconsistently, running on CRYPTO_ALG_REQ_VIRT algorithms while returning
+-ENOSYS on others instead of -EINVAL.
 
-As a result, crypto_acomp_batch_size() always returns 1 in-tree, while
-commit "mm: zswap: Batched zswap_compress() for storing large folios in
-batches" unconditionally allocates ZSWAP_MAX_BATCH_SIZE (4) PAGE_SIZE
-per-CPU destination buffers for all compressors.
-
-Its benchmark numbers also compare only the full series against
-mm-unstable without isolating the impact of the compression batching
-patches, while noting a slight latency regression on order-0 folios.
-
-Consider splitting the compression batching patches out of the standalone
-zswap store series until an in-tree batching compressor and isolated
-performance data are available, with zswap maintainer sign-off on the
-mm/zswap.c changes.
+Note that zswap_acomp_req_init() sets req->unit_size =3D PAGE_SIZE for async
+decompression, so moving an unconditional check above the early return
+would break zswap; either leave decomp.req->unit_size at 0 in zswap or
+validate virtual buffers, crypto_acomp_req_seg(tfm), and req->dlen first.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221064238.7333=
--1-kanchanapsridhar2026@gmail.com?part=3D6
+-1-kanchanapsridhar2026@gmail.com?part=3D8
