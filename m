@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797908270;
-	b=CFSVYFmryTskLF8E0HWEp6ZO5EkPRS5fSrUeF3iCfCaWg9V7jCui6Gds75lgnzfieHJL
-	 PsDHypOS/aO+OKe7Rj2dmmjPVbIWvwGklY/IYJ9ikiYQ7HiV4vhmcuYLyx2/vNZH8zsn0
-	 UCVQVjHXvyyC/sDWBl3MPRjrEZ6afhcX2rnUYNfIWLXke9W1bT+nW/kGlUhBIcn03QEVp
-	 NEWzvJWwp4vrNwuy3xZ2Ushpcr3JcIHldiueF/ra8UbLmDKbFDygLRxXE/witFBsnOGGY
-	 8Lo3X9PwV649eNHcCW48zrnWdV1sEl36fgXbmI3CtRI3ztlgPeh9zOVA0SP08oTNL4w==
+	b=ko7CsyJA2GGro+yANpskE3j3Tcb+hIx4P51DRU8Rva+4YX1FbMPmGC/gFXeT93uPu3Da
+	 Q8i8x+aRuxfMfO+dquylrJesYKm+a0wJ5a/0EEbYzqHyw7i4aALe5QzRl4W/ucdFyYlfO
+	 YsArejU/+22j8pa9ttMWvAy7DplN85iqmt/6XlrfojruhF073woLGPIN05VSUoH3AV6qE
+	 3hDIULTgfcwzFQWCadWo592wp9kLA3E1INdjcE5hw08g40MHQH9XEGv3UcV5T7rGbwwc4
+	 mABG7zZdicu1/d435AHVLx+pJvdjtpauBelKrCuLNW4ZjdqvS1X5NoK3WpG1tS7Jj8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797908270;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
 	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=Fjr1c6SHZL5nsJ/ulluCpi/QOL92ADcdWsZGPyBKA7Y=;
-	b=pIbC7tyvtM1iyOL+bUmTOf+xE5LHUHyzj3D3y2b6eK8eIIkE/ByNXNnKreqb5vA3dNnb
-	 J8ahRuyDzhoHp4v6rQiNJWlurfU/hoEwX8fVxZ7Oi5HeGWurlBLQ1qjuDAd8spN75DcIB
-	 jNLxC3GgjL93x6/oBrreRTmxvT2YRrV9MRmi3ufqO0/6O4FoiYPuTorMVC/gh9TKifkCR
-	 o05CV5kwesUzWnqKCUDcsSwqdf+paqDFGh4ae7LukjimVICeS9U7xNbHoL4UjlE5woZLY
-	 eHtuUioOxU/bvyHK0KKFF6WvR2kwWLoRQ9Ac9JGQxH+BR3vfpcZqR83xHCYZVR5mswg==
+	bh=m9E3MuPWXeEz67MAbaDAAhUtj6+jmML2cWyKMIamsOE=;
+	b=YJ2bpYdg/1ihzIhIAB/vsDfdO/4TKMQXQ8bWJwb4/St1RegY3BRjUzzph3sLnvMZJn5I
+	 SzevlOSc9RKVwnrd7/47yAK0h7kUJdIDYUQlZdVKJknohm8ZmCyylxgePi4CIlrD5EL7r
+	 fepxky1kh/191tKw7MD5/QykQdH2o4RvprFSJwecvurAAlFCBqBBLAq1449epkqkLXeLB
+	 9MGUQhelSep3SJRBOgf+il58PsojhctnV27smAn3cL/Rt3Ke1fJGTI7epiWF44D1XB2Fo
+	 gBOgdfOVryzjs1i1GAb4Jd5X8PxHpHbvNGd55BoqB3vHhJhfMfoQCs9XKaAhRldRxpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,22 +25,22 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D4A606A333;
-	Tue, 22 Dec 2026 02:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D4A606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF6B1606A33A;
+	Tue, 22 Dec 2026 02:57:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF6B1606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S15;
-	Tue, 22 Dec 2026 10:57:43 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowADXN0EZ5ylr3nmSAA--.12527S19;
+	Tue, 22 Dec 2026 10:57:47 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Horia Geanta <horia.geanta@nxp.com>, Pankaj Gupta <pankaj.gupta@nxp.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Cc: Sahil Malhotra <sahil.malhotra@nxp.com>, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] crypto: caam/qi - use acquire/release for ctx->drv_ctx[type]
+To: Geethasowjanya Akula <gakula@marvell.com>
+Cc: Bharat Bhushan <bbhushan2@marvell.com>, Ratheesh Kannoth <rkannoth@marvell.com>, Srujana Challa <schalla@marvell.com>, "linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>
+Subject: RE: [EXTERNAL] [PATCH] soc: marvell: octeontx2: add memory clobber to cn10k_lmt_flush()
 Date: Tue, 22 Dec 2026 02:54:20 +0000
-Message-ID: <179790806013.1290947.11020447000302545424@otcaix.iscas.ac.cn>
-In-Reply-To: <179782913186.3824460.109159275563005244@otcaix.iscas.ac.cn>
-References: <179782913186.3824460.109159275563005244@otcaix.iscas.ac.cn>
+Message-ID: <179790806014.1290947.2548792887002697674@otcaix.iscas.ac.cn>
+In-Reply-To: <DM3PPF7732E70AE59E4862F59EC564025A8CD592@DM3PPF7732E70AE.namprd18.prod.outlook.com>
+References: <179782992656.3852368.5931671207507157862@otcaix.iscas.ac.cn> <DM3PPF7732E70AE59E4862F59EC564025A8CD592@DM3PPF7732E70AE.namprd18.prod.outlook.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -52,67 +52,34 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S15
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kr1kKw4Dur1kXFW7uF4fGrg_yoW8Cr4xpr
-	48Xw45K3yjyaykGFy7tw4xWrySga4ftry5Jr1rWw1aka1UWr1rAay7KrZrAF1xAr18JFyU
-	XrWqqw4Fkr1kAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
-	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI
-	8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2
-	jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082
-	IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv
-	7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I
-	0En4kS14v26r126r1DMxkIecxEwVAFwVW8JwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE
-	7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI
-	8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5
-	JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJV
-	WUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIY
-	CTnIWIevJa73UjIFyTuYvjxUg9jbDUUUU
+X-CM-TRANSID:zQCowADXN0EZ5ylr3nmSAA--.12527S19
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOh7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26ryj6s0DM28l
+	Y4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr
+	1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr0_
+	Cr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2
+	I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8I
+	cVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjc
+	xG0xvEwIxGrwCY02Avz4vE14v_Gr1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AF
+	wI0_JF0_Jw1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s
+	026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF
+	0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42
+	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280
+	aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8s0ePUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-get_drv_ctx() uses double-checked initialization of ctx->drv_ctx[type]
-without memory ordering between initializing drv_ctx->op_type and
-publishing the pointer, or on the lockless fast-path load. On weakly
-ordered architectures, another CPU can observe a non-NULL drv_ctx
-pointer before its fields are visible.
+Hi Geetha,
 
-Pair smp_store_release() when publishing ctx->drv_ctx[type] with
-smp_load_acquire() on the lockless read.
+With GCC 13.3 at -O2, the disassembly of the three affected objects is
+identical before and after adding the "memory" clobber (all six steorl
+instructions are unchanged). Adding "memory" only constrains compiler
+reordering across the inline asm.
 
-Found by static analysis and manual code review. Cross-compiled
-caamalg_qi.o on arm64 against mainline; not tested on CAAM hardware.
+I do not have OcteonTX2 hardware to run packet-processing benchmarks, so
+I look forward to your test results.
 
-Fixes: b189817cf789 ("crypto: caam/qi - add ablkcipher and authenc algorithms")
-Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
----
-Changes in v2:
-- Pair smp_store_release()/smp_load_acquire() with Fixes tag.
-- Restore Sahil Malhotra in Cc and thread under v1.
-
-diff --git a/drivers/crypto/caam/caamalg_qi.c b/drivers/crypto/caam/caamalg_qi.c
-index 2f2682c8b..992b6c4a1 100644
---- a/drivers/crypto/caam/caamalg_qi.c
-+++ b/drivers/crypto/caam/caamalg_qi.c
-@@ -841,7 +841,8 @@ static struct caam_drv_ctx *get_drv_ctx(struct caam_ctx *ctx,
- 	 * known at compile time. Invalid arguments are not expected and
- 	 * thus no checks are made.
- 	 */
--	struct caam_drv_ctx *drv_ctx = ctx->drv_ctx[type];
-+	/* Pair with the release after context initialization below. */
-+	struct caam_drv_ctx *drv_ctx = smp_load_acquire(&ctx->drv_ctx[type]);
- 	u32 *desc;
- 
- 	if (unlikely(!drv_ctx)) {
-@@ -862,7 +863,8 @@ static struct caam_drv_ctx *get_drv_ctx(struct caam_ctx *ctx,
- 			if (!IS_ERR(drv_ctx))
- 				drv_ctx->op_type = type;
- 
--			ctx->drv_ctx[type] = drv_ctx;
-+			/* Publish the initialized context to the lockless reader. */
-+			smp_store_release(&ctx->drv_ctx[type], drv_ctx);
- 		}
- 
- 		spin_unlock(&ctx->lock);
+Regards,
+Yang Wang
 
