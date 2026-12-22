@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921804;
-	b=PzLh3XuoX9j1Z6ZStyA7UGBFCfDVnJjd2A/rx1DY1MyTNQ0Wk1MCHsnb/+FqCa5tKBtC
-	 +yRH/Nak54uc5r+VYzbMwerAolxNh6oKVsEvhHzgMNUXMyOZzeBXAqqgyzAAuJFF1gQZZ
-	 HZ4A5La9fvujN/9Q4M4VnFkHEEbUrACZ1B8JugjAvLfCPHKgP2Tarmvq0hPzs7Fw1ruL8
-	 GuXB8yGUq/pzhQk6ODL0XCJW9WOtoIcGZBG4PuKcoJyY/xCGVSGzUgynS11JQDUZVjtII
-	 3F+nWS9G1HijAqIOQMVUI6pWIf9nPUv1jk5FVHmBPi931DWeU1M0Wd509rOVSytoFsg==
+	t=1797921805;
+	b=btLNJbyjpnFRoFNY+vHguLhVKrlwpclnKoLJh6Yeh0HOydKmwz9aZiDNIbPJrM661MRn
+	 n9+74MVq9lXac/UfTFsKSghRMtYKw5UaXG4yBqRkpP06kVHk/Zbbtt6+J4dcHBT8LSPtq
+	 utt8rma69FrXwn+JCJvSTfMu5HGMIIQgN9/3VRm1mBesA3ZNVomkMfHYNawNBYttoVCxL
+	 OSrAOzXt/vUEhYXq01QuqWW7g1s3XBxEkziPG9rSf3NiRnOieGwuis3IEj5oiz4Fn0w3i
+	 zUy+Y1rtEp0y8iAIHZTcTUQBP9t/fE7Tm5lIlIpB+7Lj4YTrOWO+ndXmM0Ul0l3FuIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797921805;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SZnSKHLL45297RYgb0dVzRo6+pXbEkZcTnTHOBq/Qtg=;
-	b=NqcXlsgiaUqGr4Bic4orPfqoApbhhIrOp9kdgwSR9b5KJodBc1fo5Twn+9nNu051yao9
-	 t+EwnEN7nDKqXTZFamT79MD2vu8pBYsm9hIC66zEMHmMG7D9Zc6M275jvuQMSFwDgdkvE
-	 y3fQkx/3FU/U6UVKMEZpHvOojjbQsqOAawsyyUOoT+NvqR2PuSbbS2tRzYcs7KeMPLRLL
-	 aSFZArXXzSUVjs+hqQ5bhiz2wrHcL1PzeA031sWEByV25qTMU+n3GEgSdan1wTzD4D5C0
-	 6S9BV30CSn1iy54ncQvXe7NZokK9UxxNigFTykQI1niYHkWc5lJHChRDVOEeIfRMbGQ==
+	bh=3Bw3D8w2SHwBVvqnBOd8A0rpQ8FJK1pOyzzAGeueUQ4=;
+	b=jLR6F9VPgYqPCJ+y2HogqMUf41xWs0zaE1iiLYkVN7QtXRwcdZyoxvkrnrUmBuzWbiW2
+	 QUETC72pbKu5B0H+rb0LaP5bDacB3HFOgDW64/myRigxGdHVSBPmhoteNtldzB7IarwFy
+	 FfCRqc+mjIa97MBVAv8R6Tf4Yith/zdJ96WTNOmtionzNhEcdjRnTErX6Mvs3tZXYAvf8
+	 IxB2EGMlMqs+yw/t8ya3Ndr0JlcON5siMbkip0hd1xiQ97MjWg364oUshXlnBFZH3rXaN
+	 7TiiF+K3VcEuZMfujtIk5DatvAznljVcMByySIh3Jl2mxPRNI6OrXUR0oWjZIyH8CvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+3Wqgcj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiYjStl8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70022606A31A
-	for <linux-crypto@vger.kernel.org>; Tue, 22 Dec 2026 06:43:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5223606A31A
+	for <linux-crypto@vger.kernel.org>; Tue, 22 Dec 2026 06:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+3Wqgcj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F3E31F000DB;
-	Tue, 22 Dec 2026 06:43:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hiYjStl8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 981161F000D9;
+	Tue, 22 Dec 2026 06:43:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797921804;
-	bh=SZnSKHLL45297RYgb0dVzRo6+pXbEkZcTnTHOBq/Qtg=;
+	s=k20260515; t=1797921805;
+	bh=3Bw3D8w2SHwBVvqnBOd8A0rpQ8FJK1pOyzzAGeueUQ4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F+3WqgcjcR8RMiK9nVF5y07rH7H5Bogzd6/MtCmw2zmFdYqc+TVUWl6FS8bIa7dUp
-	 ceolSGgkvrI9bnHfG/afB7bCINKnnhHX0rXFizvS/mvsq2pti3+MQKqAZGgjQXKdnS
-	 gRut9/kQRFo/5Ssx83dB/OioHhYUy9cr4bMaLPmmJntw/4U+lhHAODlQuehgGDrkFj
-	 Sp0O9R5XUsRatVFyHwFe9eJbET696U/0rJkr34aUal2aPBM+5cnfp/EIm9H7mJfECE
-	 eXeZuuBa1Dnj7KLJ+5HSm2f039dEfrXkuExbQaTpFhEkJRj6P52lnHt1uTklqNGyWV
-	 SI3eAW/cSiCIQ==
-Message-ID: <sashiko-outbox-283876@kernel.org>
+	b=hiYjStl8dVLQSSXh/3HcGi02DtWTh8tUFzP52zMUrC91awIDYSaNSCEoKGtW3FbQ/
+	 yHVYm5w5zecVjeQDsO7e5HVmAOZyzwDlrLlM9Ajmkcn/zbNSfDW9ma2CocIlVLsztS
+	 XCPGn3T7NsCvxM2xBzKasP//lyMDyBlgyFpoGVkqqQ50cxld2b8JVtem966hisenv9
+	 gGIJqe7G/01UBzI+WwWsOTqjt0lS4F2gDg+BQsOEF0Uzw8OuC5l6fGEGsPE/jL22Lo
+	 qXFlf/HbXe1hcENwTwqIGUam3giCiqREWXs5eekJ0OKOaPjnx/tOWSwidf51J942x8
+	 ihQm2m7pcpyeQ==
+Message-ID: <sashiko-outbox-283878@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 04/10] mm: zswap: Batched objcg charging/referencing
- and pool referencing
+Subject: Re: [PATCH v8 06/10] crypto: acomp - Define a unit_size in struct
+ acomp_req to enable batching mm: zswap: Set the unit size for zswap to
+ PAGE_SIZE
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
 Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, baohua@kernel.org
-In-Reply-To: <20261221064238.7333-5-kanchanapsridhar2026@gmail.com>
+In-Reply-To: <20261221064238.7333-7-kanchanapsridhar2026@gmail.com>
 References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <20261221064238.7333-5-kanchanapsridhar2026@gmail.com>
+ <20261221064238.7333-7-kanchanapsridhar2026@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -61,76 +62,71 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:43:23 +0000
+Date: Tue, 22 Dec 2026 06:43:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: memcg: obj_cgroup_charge_zswap_many() splits batch into
-  two page charges
+- [Medium] mm: zswap: unaddressed maintainer objection to compression
+  batching
 --
 
-commit 3fc2617b940ffc283bc5ad70bf59401fb6ec9be0
+commit b0651676f23502b6a84622d90ac0e76717f49b26
 Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 
-mm: zswap: Batched objcg charging/referencing and pool referencing
+crypto: acomp - Define a unit_size in struct acomp_req to enable batching m=
+m: zswap: Set the unit size for zswap to PAGE_SIZE
 
-This commit batches pool referencing, objcg referencing, zswap atomic
-counters, and objcg zswap charging in zswap_store_pages() by introducing
-obj_cgroup_charge_zswap_many().
+This commit adds a unit_size field to struct acomp_req, introduces
+acomp_request_set_unit_size(), propagates unit_size in
+acomp_fbreq_on_stack_init(), and sets the unit size to PAGE_SIZE for zswap
+requests in zswap_acomp_req_init().
 
-> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> index f077e59a339fb..13bbbaf5b75f9 100644
-> --- a/mm/memcontrol.c
-> +++ b/mm/memcontrol.c
-
-[ ... ]
-
-> @@ -6367,16 +6373,26 @@ void obj_cgroup_charge_zswap(struct obj_cgroup *o=
-bjcg, size_t size)
+> diff --git a/mm/zswap.c b/mm/zswap.c
+> index 69faa4dfa81d6..e84ef2739502a 100644
+> --- a/mm/zswap.c
+> +++ b/mm/zswap.c
+> @@ -857,6 +857,12 @@ static int zswap_acomp_req_init(struct zswap_acomp_r=
+eq *areq,
+>  	crypto_init_wait(&areq->wait);
+>  	zswap_set_acomp_req_callback(areq->req, &areq->wait);
 > =20
->  	VM_WARN_ON_ONCE(!(current->flags & PF_MEMALLOC));
-> =20
-> -	/* PF_MEMALLOC context, charging must succeed */
-> -	if (obj_cgroup_charge(objcg, GFP_KERNEL, size))
 > +	/*
-> +	 * PF_MEMALLOC context, charging must succeed. Charge whole pages
-> +	 * directly and pass only the sub-page remainder to obj_cgroup_charge()
-> +	 * to preserve the per-CPU obj_stock byte cache (which is u16-bounded
-> +	 * on 64KiB base-page kernels).
+> +	 * This should be called after acomp_request_set_callback(),
+> +	 * which initializes req->unit_size to 0.
 > +	 */
-> +	nr_whole_pages =3D size >> PAGE_SHIFT;
-> +	rem =3D size & (PAGE_SIZE - 1);
-> +	if (nr_whole_pages &&
-> +	    obj_cgroup_charge_pages(objcg, GFP_KERNEL, nr_whole_pages))
-> +		VM_WARN_ON_ONCE(1);
-> +	if (rem && obj_cgroup_charge(objcg, GFP_KERNEL, rem))
->  		VM_WARN_ON_ONCE(1);
+> +	acomp_request_set_unit_size(areq->req, PAGE_SIZE);
+> +
+>  	mutex_init(&areq->mutex);
+>  	return 0;
+>  }
 
 [Severity: Medium]
-Does splitting the batch into separate obj_cgroup_charge_pages() and
-obj_cgroup_charge() calls defeat the charging batching here?
+Should zswap opt into unit_size compression batching here while the zswap
+maintainer objection to adding and bundling compression batching remains
+unaddressed?
 
-When nr_whole_pages >=3D 1 and rem > 0, obj_cgroup_charge() misses
-consume_obj_stock() with probability rem / PAGE_SIZE and issues a second
-obj_cgroup_charge_pages() call.  Under PF_MEMALLOC reclaim,
-try_charge_memcg() skips restocking memcg_stock.
+This series still bundles the crypto acomp batching plumbing and batched
+compression changes with the standalone zswap store patches without any
+Acked-by or Reviewed-by from the zswap maintainers.
 
-For 4-page batches in the 2:1 to 4:1 compression range
-(nr_whole_pages =3D=3D 1), that averages 1 + rem / PAGE_SIZE hierarchical
-page_counter_charge() calls per batch, matching the unbatched baseline
-and leaving atomic contention on memcg->memory.usage unchanged.
+Across the tree at the end of the series, mm/zswap.c is the only caller of
+acomp_request_set_unit_size() and crypto_acomp_batch_size(), and no
+in-tree crypto driver sets CRYPTO_ALG_REQ_SEG or batch_size > 1.
 
-In addition, on 4KiB base-page kernels, incompressible order-0 pages
-(size =3D=3D PAGE_SIZE, rem =3D=3D 0) now bypass consume_obj_stock() comple=
-tely
-instead of consuming cached bytes on-CPU when obj_stock holds at least
-PAGE_SIZE bytes.
+As a result, crypto_acomp_batch_size() always returns 1 in-tree, while
+commit "mm: zswap: Batched zswap_compress() for storing large folios in
+batches" unconditionally allocates ZSWAP_MAX_BATCH_SIZE (4) PAGE_SIZE
+per-CPU destination buffers for all compressors.
 
-Checking consume_obj_stock(objcg, rem) first and, on a miss, charging
-nr_whole_pages + 1 pages in one obj_cgroup_charge_pages() call followed by
-refill_obj_stock(objcg, PAGE_SIZE - rem, false) would cap each batch to at
-most one page charge while keeping obj_stock within u16 on 64KiB kernels.
+Its benchmark numbers also compare only the full series against
+mm-unstable without isolating the impact of the compression batching
+patches, while noting a slight latency regression on order-0 folios.
+
+Consider splitting the compression batching patches out of the standalone
+zswap store series until an in-tree batching compressor and isolated
+performance data are available, with zswap maintainer sign-off on the
+mm/zswap.c changes.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221064238.7333=
--1-kanchanapsridhar2026@gmail.com?part=3D4
+-1-kanchanapsridhar2026@gmail.com?part=3D6
