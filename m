@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797913279;
-	b=yErS7wDT5NX1k3gzyzBCIMDnkdeY6KgEOs7PpvwBorGSPe+5c+uU7Ag3uqvLnsPJ3FpN
-	 KY/bx3qMCHiTNEeMchsJMB3Dcrr94pIkJCz/wwOHkkIOErugChpt54ur9qaeNI0aXNkWu
-	 Sw3iRIln1bKj9v+fYfEkBJL3na90dyBB9ZXq2BvA7VcSXgRa5khWD30VHO5lJB4sW0AK/
-	 YIIg49VX36WcSMWR81Rk44KzHag5LX0mD1E+NsDgepaZNt2PJyLV5hvu1i4vic/cvBQr1
-	 YBFW6oqfxM6M0NfA+HVXK+RyKfbnYC+Mp6m5iUa6FaBu9IMLF6+TLssrEq1H9EDvzHg==
+	t=1797913563;
+	b=hPht+rf1xy1gN7yn64hkWVIDRXm2gTuMhh9Jfg9nbBXLpbtbWi2xJqn6FeXV9vatrb72
+	 5E1s/Cfrjpb+ghbnL2tekgtwhtMoXluPuCUC85z7mqy2qdeMDgSD/k4nYr/DKtifeiFLe
+	 y98SMxIQJey2PYlBEjdbPG186MKt7OMB68OlCmDRhS7PflvYnOUAHs5RtQ/1JF39Mpd31
+	 FiUAF4Ga6qKqE0vO8H+L2+uhwQ98R9x0++o18vIW8YvAxl7l9EzUd5s5SGD92tYyVWdxm
+	 KU55zRjVJd+QwT0faaS/NkEa594CwGGaaUlpHR9zfJfgaj54v8ijLhQeeJkPEzHdBFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797913279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913563;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=B7xsaYuwYZB/yVogFUWiug3oesm7ReXLOWWqoBkw8CQ=;
-	b=tJRAfPtAisVy47z1TpeGtObQc/4KY70uZEw1HCH6dimCtQAVbVnJMVsgxCR6GIqvUm/y
-	 JUus8Wwlo3qe+H3Toa/aJew202pDmQtwknvH8fY8EkweOVUfH+Tmz4dGKilTj0E65v0J+
-	 kF4pyPX/ORNSVti0aQTU/chjAvrBnOK+xdfleINIT22Mtj816u5jLrD4jH8atRzRKXDrW
-	 xEg/998n3kczcKWexlHsVlyxqsbcL93zrSBE1C09wrqXYuiFAJmPMUk9VieCLWVahKoJk
-	 112rSln9pl1iEUBN5tBRxXFHYB9qy+D4nGfqOYHmY+07JIks5lCa3i4ZIicXYkW0/sQ==
+	bh=oWgqkhtgmnb72Jpc4j0oMkDmaQ3gscifDgq0Yjs56OE=;
+	b=SH7NYkgyB5pkpWohIxVtZ1k2l368pM8UnKDmAKJbfO3pVx1mnIQKIy7nUgm2kE70u99z
+	 wBawUDXZ77PqbKKhMX6N97oVVchq48kNpjBOjZ1ZAXD8/xkV1nDPaqntr9CrofDkBhZuJ
+	 R4S3uBXZrSOAdZkg6KBhr9M9JklJwGBwrw792XtFf6qmtDGKtxVECM+Qo3oyXSr2/4KwI
+	 60UI5bwGrSygiX2hpzxCUgw4DVz6S5KLgEx04yRPyPsB8eEwBNWetlpj0iDIVzX2Ua+kJ
+	 zlXTyDemQqLbjIPYMK+YBkxPuSWpeaxRmiAe5TKiwBt8MpPZqoUC5tSFo6w+3YZaqCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrAJ3VXa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPSqNKm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC58606A698;
-	Tue, 22 Dec 2026 04:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6D3606A33A;
+	Tue, 22 Dec 2026 04:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrAJ3VXa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44F7B1F000D9;
-	Tue, 22 Dec 2026 04:21:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlPSqNKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBCA1F000D9;
+	Tue, 22 Dec 2026 04:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797913279;
-	bh=B7xsaYuwYZB/yVogFUWiug3oesm7ReXLOWWqoBkw8CQ=;
+	s=k20260515; t=1797913563;
+	bh=oWgqkhtgmnb72Jpc4j0oMkDmaQ3gscifDgq0Yjs56OE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HrAJ3VXaWI95MMmlufFRGXbWVAykSr9W6VNmwxf4WYd1+/RMch9TS5VwSq/QFvIpW
-	 tklBu/QjNubJZxZRZAMTbcHLFhmCgjl7cNPVIcmbNamrRt0ZOEozrWQbp4ZAw0HjLq
-	 7DcpLA1PbWAv8pWMoSigife28TMy/dr5M2GhaA55yHk68yDKDzIcCdmypw31/vJCkE
-	 jbcg022wb2XfZHmg7r8XCTrGJeS2cIlt5lFDHI9/8cVIJKGZyiYhsHw5KRh2ajpALQ
-	 iUDg3glBmyKNC+iYqnimXQI0n2ptgVarDqm6mgqY+ViCdqds2//85rrL0xCUKlTjS+
-	 R22ZMPz+UfAEA==
-Message-ID: <sashiko-outbox-283758@kernel.org>
+	b=UlPSqNKmG78xQb22w9m2FB88V007w3b+c9IsJxFi0LoJbFLPkR+vxNN2SzwWtcU3C
+	 bT4xcFGrz5NjkJ9EHuC7tqDT6ASxTuugrjkRsqwfBLb/v92LRhJmYQsbXP8YuL7Wt6
+	 HRSw5CDSbegvWKXXPowQ7Ee8ygWmGolN1hNdX1FW8UyP0iaS6l1uJ9ehVgt6kKY8C2
+	 m3dz7zKriOsenqrsRV48uZvAjaNXAl8vMrxeU5jben1PD+yyjMhDL6znmm5ykG53pj
+	 kbkKQU6rFK88XIrowt/RbbkkS6iug3cLu7JDVbmaGfQpX2BvBLNhsZbJFOlpnPcEkS
+	 P3m7NZtGcfTFA==
+Message-ID: <sashiko-outbox-283761@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 21/21] arm64: dts: qcom: Add OnePlus Nord CE 4
+Subject: Re: [PATCH v4 20/21] arm64: dts: qcom: Add initial Camano dtsi
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
  Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
@@ -63,9 +63,9 @@ To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kerne
  Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
 Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, "Konrad
  Dybcio" <konrad.dybcio@oss.qualcomm.com>, olteanv@gmail.com
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-21-69333fbc3230@inferno0230.in>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
 References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-21-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-20-69333fbc3230@inferno0230.in>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -77,137 +77,150 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 04:21:16 +0000
+Date: Tue, 22 Dec 2026 04:26:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [Medium] arm64: dts: qcom: PM8010 vdd-l5-supply below vreg_l5m_2p8
-  output
-- [Medium] arm64: dts: qcom: PM7550 vdd-l1-supply max below vreg_l1b max
-- [Medium] arm64: dts: qcom: PM8550VS NLDO supplies wired to vph_pwr
+- [High] arm64: dts: qcom: camano: missing rpmhpd binding and driver
+  support
+- [High] arm64: dts: qcom: camano: missing tlmm binding and pinctrl
+  driver
+- [High] arm64: dts: qcom: camano: remoteproc_cdsp lacks binding and
+  driver match
+- [Medium] arm64: dts: qcom: camano: apps_smmu missing from SMMU-500
+  TLBIVAL errata
+- [Low] arm64: dts: qcom: camano: remoteproc PAS nodes violate DT
+  bindings
+- [Low] arm64: dts: qcom: camano: invalid ufs_mem_hc compatible breaks
+  dtbs_check
 --
 
-commit 3d45a0ea26d88a344a4fc11d234399f59895efde
+commit fdbc35764986b96e7f4602813454e39c9e8319eb
 Author: Aditya Choudhury <mail@inferno0230.in>
 
-arm64: dts: qcom: Add OnePlus Nord CE 4
+arm64: dts: qcom: Add initial Camano dtsi
 
-This commit adds the devicetree for the OnePlus Nord CE 4 (CPH2613,
-codename benz) smartphone based on the Camano/SM7550 SoC.
+This commit adds the initial devicetree include file describing the Qualcomm
+Camano SoC, including CPUs, caches, interconnects, clocks, power domains,
+remoteprocs, and peripheral controllers.
 
-> diff --git a/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts b/arch/arm6=
-4/boot/dts/qcom/camano-oneplus-benz.dts
+> diff --git a/arch/arm64/boot/dts/qcom/camano.dtsi b/arch/arm64/boot/dts/q=
+com/camano.dtsi
 > new file mode 100644
-> index 0000000000000..5ba788967bf8a
+> index 0000000000000..18042162edc73
 > --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts
-> @@ -0,0 +1,681 @@
+> +++ b/arch/arm64/boot/dts/qcom/camano.dtsi
 
 [ ... ]
 
-> +&apps_rsc {
-> +	regulators-0 {
-> +		compatible =3D "qcom,pm7550-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s2-supply =3D <&vph_pwr>;
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s4-supply =3D <&vph_pwr>;
-> +		vdd-s5-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vreg_s3b_0p88>;
+> +		ufs_mem_hc: ufshc@1d84000 {
+> +			compatible =3D "qcom,camano-ufshc", "qcom,milos-ufshc",
+> +				     "qcom,ufshc";
+> +			reg =3D <0x0 0x01d84000 0x0 0x3000>;
+
+[Severity: Low]
+Does this compatible list pass make dtbs_check?
+
+Documentation/devicetree/bindings/ufs/qcom,sc7180-ufshc.yaml selects this
+node via qcom,milos-ufshc, but does not document qcom,camano-ufshc, does not
+allow prepending another compatible ahead of qcom,milos-ufshc, and requires
+jedec,ufs-2.0 as a fallback.
 
 [ ... ]
 
-> +		vreg_l1b: ldo1 {
-> +			regulator-name =3D "vreg_l1b";
-> +			regulator-min-microvolt =3D <880000>;
-> +			regulator-max-microvolt =3D <1200000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
+> +		remoteproc_adsp: remoteproc@3000000 {
+> +			compatible =3D "qcom,camano-adsp-pas", "qcom,sm8550-adsp-pas";
+> +			reg =3D <0x0 0x03000000 0x0 0x10000>;
 
 [ ... ]
 
-> +		vreg_s3b_0p88: smps3 {
-> +			regulator-name =3D "vreg_s3b_0p88";
-> +			regulator-min-microvolt =3D <880000>;
-> +			regulator-max-microvolt =3D <1040000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
-> +		};
+> +		remoteproc_mpss: remoteproc@4080000 {
+> +			compatible =3D "qcom,camano-mpss-pas", "qcom,milos-mpss-pas";
+> +			reg =3D <0x0 0x04080000 0x0 0x10000>;
+
+[ ... ]
+
+> +		remoteproc_wpss: remoteproc@8a00000 {
+> +			compatible =3D "qcom,camano-wpss-pas", "qcom,milos-wpss-pas";
+> +			reg =3D <0x0 0x08a00000 0x0 0x10000>;
+
+[Severity: Low]
+Are the Camano PAS compatibles for remoteproc_adsp, remoteproc_mpss, and
+remoteproc_wpss missing from the DT bindings?
+
+Documentation/devicetree/bindings/remoteproc/qcom,sm8550-pas.yaml omits
+qcom,camano-adsp-pas from both compatible and the 6-interrupt allOf branch
+for shutdown-ack.  Similarly, qcom,milos-pas.yaml defines compatible as a
+single-string enum, rejecting the two-element fallback lists and omitting
+qcom,camano-mpss-pas and qcom,camano-wpss-pas, so all three nodes fail
+make dtbs_check.
+
+[ ... ]
+
+> +		tlmm: pinctrl@f100000 {
+> +			compatible =3D "qcom,camano-tlmm";
+> +			reg =3D <0x0 0x0f100000 0x0 0x300000>;
+
+[Severity: High]
+Is driver and binding support for qcom,camano-tlmm missing from the tree?
+
+With no driver matching qcom,camano-tlmm and no fallback compatible, tlmm
+never binds at runtime, leaving all pinctrl and GPIO consumers such as
+uart5, sdhc_2, and ufs_mem_hc in indefinite probe deferral.  The missing
+binding also causes make dtbs_check to fail.
+
+[ ... ]
+
+> +		apps_smmu: iommu@15000000 {
+> +			compatible =3D "qcom,camano-smmu-500", "qcom,smmu-500",
+> +				     "arm,mmu-500";
+> +			reg =3D <0x0 0x15000000 0x0 0x100000>;
 
 [Severity: Medium]
-Is vdd-l1-supply for PM7550 ldo1 wired to the right parent rail, or is the
-vreg_l1b voltage range too high?
+Does qcom,camano-smmu-500 need to be added to qcom_smmu_500_tlbival_errata[]
+in drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c?
 
-PM7550 ldo1 is a linear step-down regulator (pmic5_nldo515), so it cannot
-deliver up to 1.20 V from vreg_s3b_0p88, which is capped at 1.04 V.  If
-ldo1 is physically supplied by a higher-voltage SMPS, enabling vreg_l1b
-will vote on vreg_s3b_0p88 instead of its real parent and risk a brownout.
-
-[ ... ]
-
-> +	regulators-1 {
-> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s4-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vph_pwr>;
-> +		qcom,pmic-id =3D "c";
+All other SM8550-generation and newer Qualcomm SMMU-500 compatibles are
+listed there following commit e1fc47d7e665 ("iommu/arm-smmu: Work around
+Qualcomm SMMU-500 TLBIVAL granule issue").  If Camano silicon shares this
+erratum, omitting it leaves force_min_tlbival_granule unset in
+arm_smmu_tlb_inv_range_s1(), so large IOMMU unmaps such as
+dma_free_coherent() will leave stale TLB entries pointing to freed pages
+and risk DMA use-after-free.
 
 [ ... ]
 
-> +	regulators-2 {
-> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vph_pwr>;
-> +		vdd-l2-supply =3D <&vph_pwr>;
-> +		vdd-l3-supply =3D <&vph_pwr>;
-> +		qcom,pmic-id =3D "d";
+> +			rpmhpd: power-controller {
+> +				compatible =3D "qcom,camano-rpmhpd";
+> +				#power-domain-cells =3D <1>;
+> +				operating-points-v2 =3D <&rpmhpd_opp_table>;
 
-[Severity: Medium]
-Should the PM8550VS vdd-l1/l2/l3-supply properties point to their upstream
-low-voltage SMPS rails instead of vph_pwr?
+[Severity: High]
+Is qcom,camano-rpmhpd missing from both the DT binding and rpmhpd driver?
 
-PM8550VS ldo1, ldo2, and ldo3 are low-voltage NMOS LDOs (pmic5_nldo515).
-Pointing them to the fixed always-on 3.7 V vph_pwr rail keeps the
-regulator framework from voting on the real upstream SMPS when ufs_mem_hc
-enables vreg_l2d, risking UFS VCCQ brownout on unused-regulator cleanup.
+qcom,camano-rpmhpd is absent from
+Documentation/devicetree/bindings/power/qcom,rpmpd.yaml and from
+rpmhpd_match_table[] in drivers/pmdomain/qcom/rpmhpd.c, with no fallback
+compatible.  This breaks make dtbs_check and leaves rpmhpd unbound, which
+blocks gcc (via RPMHPD_CX) and cascades indefinite probe deferral across
+dependent SoC peripherals.
 
 [ ... ]
 
-> +	regulators-4 {
-> +		compatible =3D "qcom,pm8010-rpmh-regulators";
-> +		vdd-l1-l2-supply =3D <&vreg_s1b_1p8>;
-> +
-> +		vdd-l3-l4-supply =3D <&vreg_bob1>;
-> +		vdd-l5-supply =3D <&vreg_s1b_1p8>;
-> +		vdd-l6-supply =3D <&vreg_bob1>;
-> +		vdd-l7-supply =3D <&vreg_bob1>;
-> +		qcom,pmic-id =3D "m";
+> +		remoteproc_cdsp: remoteproc@32300000 {
+> +			compatible =3D "qcom,camano-cdsp-pas";
+> +			reg =3D <0x0 0x32300000 0x0 0x10000>;
 
-[ ... ]
+[Severity: High]
+Can remoteproc_cdsp bind to any driver with compatible qcom,camano-cdsp-pas?
 
-> +		vreg_l5m_2p8: ldo5 {
-> +			regulator-name =3D "vreg_l5m_2p8";
-> +			regulator-min-microvolt =3D <2700000>;
-> +			regulator-max-microvolt =3D <2900000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Can vreg_s1b_1p8 supply PM8010 ldo5 when vreg_l5m_2p8 is configured for
-2.70 V to 2.90 V?
-
-vreg_s1b_1p8 is capped at 2.04 V, and PM8010 ldo5 is a linear step-down
-regulator (pmic5_pldo502) that cannot boost its input.  Like the other
-2.8 V PM8010 LDOs, vdd-l5-supply likely needs a higher-voltage parent such
-as vreg_bob1, or enabling vreg_l5m_2p8 will vote on the wrong supply rail.
+qcom_pas_of_match[] in drivers/remoteproc/qcom_q6v5_pas.c has no entry for
+qcom,camano-cdsp-pas and there is no fallback compatible or DT binding for
+it, so CDSP never probes and make dtbs_check fails.  Because this node uses
+power-domain-names "cx" and "mxc", which differs from both
+milos_cdsp_resource and sm8550_cdsp_resource, it needs its own driver
+resource entry and binding documentation.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-sm7550-soc=
--id-v1-v4-0-69333fbc3230@inferno0230.in?part=3D21
+-id-v1-v4-0-69333fbc3230@inferno0230.in?part=3D20
