@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797912151;
-	b=RII4dZpsRlcGNdXLqEzOZ6rWQliTAC8HAfagvUk7tnHJJ2flXvRuxZubjxiYLOcZE1Jf
-	 s2fGPszHvLYDJfL0KRHiiEJwDZPxzK1km1fZqdr2wNEmj2Sj7EjtKT0czseClkokD47C3
-	 40xuHw0FmqATgxHp/J+j7y8AmHtsfIoL6MtzVqwQRGX3385mfFXPgmgfMJU02et/duOCv
-	 xqUkxgJexTnqAVIW3HuQKXROq36adYWh+H6zDNjI5g/AR/DwN5Bh17yq+RkBUrhU4E3kc
-	 Hd4qgejP4ZYB1EyOUWtp0TaoIG0ytO1T+Jv9agqzw95al4Uw080/WMzeCHwnrFwyBVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797912151;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=;
-	b=j2e6pqiKK54K3LI3rUOo26Ue41UnclP1MWNx4274/tZf+8l1NOD8o4MFvMH/Tt+FMfkR
-	 ev9y4ujpJm8VZy+jwIyx7Unq0XfiA7PTnqHQ2vHr6C26kqsgPks8wDndwaHLqaj/T6zRl
-	 K6Qq8qxF9NziUSWKqmwW9Y9sDjfO36dlopejny+wq+/tN490ufNKEtRZOedIpPjJiTqbT
-	 wyKnil4cvmpmtpf2lP9lPR2IYJL5M9jxDerWFPBOuqr15b9vLa4OrCcE7laFCQGkpEPMl
-	 e2Zd+DkUcB59VhxcSBNDIDhovxROdjUTU4R6M6VcvOMg+T1+mVbMEVzZswPIUuXUKrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=inferno0230.in;
-	spf=pass smtp.mailfrom=inferno0230.in;
-	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Rec21Ksx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797913279;
+	b=yErS7wDT5NX1k3gzyzBCIMDnkdeY6KgEOs7PpvwBorGSPe+5c+uU7Ag3uqvLnsPJ3FpN
+	 KY/bx3qMCHiTNEeMchsJMB3Dcrr94pIkJCz/wwOHkkIOErugChpt54ur9qaeNI0aXNkWu
+	 Sw3iRIln1bKj9v+fYfEkBJL3na90dyBB9ZXq2BvA7VcSXgRa5khWD30VHO5lJB4sW0AK/
+	 YIIg49VX36WcSMWR81Rk44KzHag5LX0mD1E+NsDgepaZNt2PJyLV5hvu1i4vic/cvBQr1
+	 YBFW6oqfxM6M0NfA+HVXK+RyKfbnYC+Mp6m5iUa6FaBu9IMLF6+TLssrEq1H9EDvzHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797913279;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=B7xsaYuwYZB/yVogFUWiug3oesm7ReXLOWWqoBkw8CQ=;
+	b=tJRAfPtAisVy47z1TpeGtObQc/4KY70uZEw1HCH6dimCtQAVbVnJMVsgxCR6GIqvUm/y
+	 JUus8Wwlo3qe+H3Toa/aJew202pDmQtwknvH8fY8EkweOVUfH+Tmz4dGKilTj0E65v0J+
+	 kF4pyPX/ORNSVti0aQTU/chjAvrBnOK+xdfleINIT22Mtj816u5jLrD4jH8atRzRKXDrW
+	 xEg/998n3kczcKWexlHsVlyxqsbcL93zrSBE1C09wrqXYuiFAJmPMUk9VieCLWVahKoJk
+	 112rSln9pl1iEUBN5tBRxXFHYB9qy+D4nGfqOYHmY+07JIks5lCa3i4ZIicXYkW0/sQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrAJ3VXa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D49606A69A;
-	Tue, 22 Dec 2026 04:02:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D49606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC58606A698;
+	Tue, 22 Dec 2026 04:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=Rec21Ksx
-ARC-Seal: i=1; a=rsa-sha256; t=1797911899; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=F7V8kaO1h1yFdC/07fZYS8FZVaTihkqseLWQ02wQmbW1F/1VHes6DBxZcAZlPUekR+AzMMG96QStctEct0tERCWPBErwCeWijQenCoj3UUQzf+zL5vT44cVsKQ4FlQ0GwH5Tc7Hv/UcJyjRuHVyisWTjrSVWxSOwubAQW5dMQ7M=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797911899; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=; 
-	b=NNSGkBsJzTdk84jsPEJ7OlxRuRZ0/IEai8FqKNmLSrCIcORN+rCqW9r0KebKYl71u33Q+rtOxnGm4XZqsoNn80aYfgHHb9IbXGludGy9mkYX4eSXP3BQTZy5LXP2grtSgmHsFWCmwwRH1vD87QLmDb5BkYPuF3thihn8BrhA59U=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=Rec21Ksxf9mycqRYgYFSTuojIfUCpJkv6vLi7VBaX+U+7q2cIG7vGv2C9PXOLnUvrS+8aAn+ZJtxYyvms6TRRI+xnzqOfIftfpmZOCDChlAmXE8pEYMxKE2Dr9+iXXqLy0OFYkZt5Kspxjnxm2RDg5ZMMkODuo73ZGdgyUz1smw=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=iXc4N+DAkKRdj18HI8ocjyBzdkPazpBVwpZFLkOg3XE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797911898473658.5362331844951;
-	Tue, 22 Dec 2026 09:28:18 +0530 (IST)
-From: Aditya Choudhury <mail@inferno0230.in>
-Date: Tue, 22 Dec 2026 03:58:01 +0000
-Subject: [PATCH v4 01/21] soc: qcom: socinfo: Add SoC ID for SM7550
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HrAJ3VXa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44F7B1F000D9;
+	Tue, 22 Dec 2026 04:21:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797913279;
+	bh=B7xsaYuwYZB/yVogFUWiug3oesm7ReXLOWWqoBkw8CQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HrAJ3VXaWI95MMmlufFRGXbWVAykSr9W6VNmwxf4WYd1+/RMch9TS5VwSq/QFvIpW
+	 tklBu/QjNubJZxZRZAMTbcHLFhmCgjl7cNPVIcmbNamrRt0ZOEozrWQbp4ZAw0HjLq
+	 7DcpLA1PbWAv8pWMoSigife28TMy/dr5M2GhaA55yHk68yDKDzIcCdmypw31/vJCkE
+	 jbcg022wb2XfZHmg7r8XCTrGJeS2cIlt5lFDHI9/8cVIJKGZyiYhsHw5KRh2ajpALQ
+	 iUDg3glBmyKNC+iYqnimXQI0n2ptgVarDqm6mgqY+ViCdqds2//85rrL0xCUKlTjS+
+	 R22ZMPz+UfAEA==
+Message-ID: <sashiko-outbox-283758@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 21/21] arm64: dts: qcom: Add OnePlus Nord CE 4
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
+ Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
+ Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
+ Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
+ Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
+ Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
+ J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
+ Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
+ Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
+ Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
+ Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
+ Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, "Konrad
+ Dybcio" <konrad.dybcio@oss.qualcomm.com>, olteanv@gmail.com
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-21-69333fbc3230@inferno0230.in>
+References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-21-69333fbc3230@inferno0230.in>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,84 +77,137 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-sm7550-soc-id-v1-v4-1-69333fbc3230@inferno0230.in>
-References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
- Guru Das Srinagesh <linux@gurudas.dev>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
- linux-mmc@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Abel Vesa <abel.vesa@oss.qualcomm.com>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Andrei-Lucian Bogza <andreilucianbogza@gmail.com>, 
- Aditya Choudhury <mail@inferno0230.in>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Date: Tue, 22 Dec 2026 04:21:16 +0000
 
-Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] arm64: dts: qcom: PM8010 vdd-l5-supply below vreg_l5m_2p8
+  output
+- [Medium] arm64: dts: qcom: PM7550 vdd-l1-supply max below vreg_l1b max
+- [Medium] arm64: dts: qcom: PM8550VS NLDO supplies wired to vph_pwr
+--
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
----
- drivers/soc/qcom/socinfo.c       | 1 +
- include/linux/soc/qcom/socinfo.h | 1 +
- 2 files changed, 2 insertions(+)
+commit 3d45a0ea26d88a344a4fc11d234399f59895efde
+Author: Aditya Choudhury <mail@inferno0230.in>
 
-diff --git a/drivers/soc/qcom/socinfo.c b/drivers/soc/qcom/socinfo.c
-index f3c689905d65..e2c276d7f101 100644
---- a/drivers/soc/qcom/socinfo.c
-+++ b/drivers/soc/qcom/socinfo.c
-@@ -548,6 +548,7 @@ static const struct soc_id soc_id[] = {
- 	{ qcom_board_id(IPQ5302) },
- 	{ qcom_board_id(QCS8550) },
- 	{ qcom_board_id(QCM8550) },
-+	{ qcom_board_id(SM7550) },
- 	{ qcom_board_id(SM8750)  },
- 	{ qcom_board_id(IPQ5300) },
- 	{ qcom_board_id(SM7635) },
-diff --git a/include/linux/soc/qcom/socinfo.h b/include/linux/soc/qcom/socinfo.h
-index d1dbf2bf4ba9..101b2da9b1d8 100644
---- a/include/linux/soc/qcom/socinfo.h
-+++ b/include/linux/soc/qcom/socinfo.h
-@@ -165,6 +165,7 @@ enum qcom_socinfo_feature_code {
- #define QCOM_ID_IPQ5302			595
- #define QCOM_ID_QCS8550			603
- #define QCOM_ID_QCM8550			604
-+#define QCOM_ID_SM7550			608
- #define QCOM_ID_SM8750			618
- #define QCOM_ID_IPQ5300			624
- #define QCOM_ID_SM7635			636
+arm64: dts: qcom: Add OnePlus Nord CE 4
 
--- 
-2.56.1
+This commit adds the devicetree for the OnePlus Nord CE 4 (CPH2613,
+codename benz) smartphone based on the Camano/SM7550 SoC.
 
+> diff --git a/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts b/arch/arm6=
+4/boot/dts/qcom/camano-oneplus-benz.dts
+> new file mode 100644
+> index 0000000000000..5ba788967bf8a
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts
+> @@ -0,0 +1,681 @@
+
+[ ... ]
+
+> +&apps_rsc {
+> +	regulators-0 {
+> +		compatible =3D "qcom,pm7550-rpmh-regulators";
+> +		vdd-s1-supply =3D <&vph_pwr>;
+> +
+> +		vdd-s2-supply =3D <&vph_pwr>;
+> +		vdd-s3-supply =3D <&vph_pwr>;
+> +		vdd-s4-supply =3D <&vph_pwr>;
+> +		vdd-s5-supply =3D <&vph_pwr>;
+> +		vdd-s6-supply =3D <&vph_pwr>;
+> +		vdd-l1-supply =3D <&vreg_s3b_0p88>;
+
+[ ... ]
+
+> +		vreg_l1b: ldo1 {
+> +			regulator-name =3D "vreg_l1b";
+> +			regulator-min-microvolt =3D <880000>;
+> +			regulator-max-microvolt =3D <1200000>;
+> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +		};
+
+[ ... ]
+
+> +		vreg_s3b_0p88: smps3 {
+> +			regulator-name =3D "vreg_s3b_0p88";
+> +			regulator-min-microvolt =3D <880000>;
+> +			regulator-max-microvolt =3D <1040000>;
+> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_AUTO>;
+> +		};
+
+[Severity: Medium]
+Is vdd-l1-supply for PM7550 ldo1 wired to the right parent rail, or is the
+vreg_l1b voltage range too high?
+
+PM7550 ldo1 is a linear step-down regulator (pmic5_nldo515), so it cannot
+deliver up to 1.20 V from vreg_s3b_0p88, which is capped at 1.04 V.  If
+ldo1 is physically supplied by a higher-voltage SMPS, enabling vreg_l1b
+will vote on vreg_s3b_0p88 instead of its real parent and risk a brownout.
+
+[ ... ]
+
+> +	regulators-1 {
+> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
+> +		vdd-s1-supply =3D <&vph_pwr>;
+> +
+> +		vdd-s3-supply =3D <&vph_pwr>;
+> +		vdd-s4-supply =3D <&vph_pwr>;
+> +		vdd-s6-supply =3D <&vph_pwr>;
+> +		vdd-l1-supply =3D <&vph_pwr>;
+> +		qcom,pmic-id =3D "c";
+
+[ ... ]
+
+> +	regulators-2 {
+> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
+> +		vdd-s1-supply =3D <&vph_pwr>;
+> +
+> +		vdd-s3-supply =3D <&vph_pwr>;
+> +		vdd-s6-supply =3D <&vph_pwr>;
+> +		vdd-l1-supply =3D <&vph_pwr>;
+> +		vdd-l2-supply =3D <&vph_pwr>;
+> +		vdd-l3-supply =3D <&vph_pwr>;
+> +		qcom,pmic-id =3D "d";
+
+[Severity: Medium]
+Should the PM8550VS vdd-l1/l2/l3-supply properties point to their upstream
+low-voltage SMPS rails instead of vph_pwr?
+
+PM8550VS ldo1, ldo2, and ldo3 are low-voltage NMOS LDOs (pmic5_nldo515).
+Pointing them to the fixed always-on 3.7 V vph_pwr rail keeps the
+regulator framework from voting on the real upstream SMPS when ufs_mem_hc
+enables vreg_l2d, risking UFS VCCQ brownout on unused-regulator cleanup.
+
+[ ... ]
+
+> +	regulators-4 {
+> +		compatible =3D "qcom,pm8010-rpmh-regulators";
+> +		vdd-l1-l2-supply =3D <&vreg_s1b_1p8>;
+> +
+> +		vdd-l3-l4-supply =3D <&vreg_bob1>;
+> +		vdd-l5-supply =3D <&vreg_s1b_1p8>;
+> +		vdd-l6-supply =3D <&vreg_bob1>;
+> +		vdd-l7-supply =3D <&vreg_bob1>;
+> +		qcom,pmic-id =3D "m";
+
+[ ... ]
+
+> +		vreg_l5m_2p8: ldo5 {
+> +			regulator-name =3D "vreg_l5m_2p8";
+> +			regulator-min-microvolt =3D <2700000>;
+> +			regulator-max-microvolt =3D <2900000>;
+> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
+> +		};
+
+[Severity: Medium]
+Can vreg_s1b_1p8 supply PM8010 ldo5 when vreg_l5m_2p8 is configured for
+2.70 V to 2.90 V?
+
+vreg_s1b_1p8 is capped at 2.04 V, and PM8010 ldo5 is a linear step-down
+regulator (pmic5_pldo502) that cannot boost its input.  Like the other
+2.8 V PM8010 LDOs, vdd-l5-supply likely needs a higher-voltage parent such
+as vreg_bob1, or enabling vreg_l5m_2p8 will vote on the wrong supply rail.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-sm7550-soc=
+-id-v1-v4-0-69333fbc3230@inferno0230.in?part=3D21
