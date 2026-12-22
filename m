@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797921807;
-	b=PPVKRQJTF5Ex2oWfuCiOZMzbcKVwB6cNuJxmOiR1nNpBmbQbDucTL/Y607mVwlhvELnG
-	 pDXLYmT37r7NTe/e60mJYTZ/fE6gwPLpNeRq6WKLxA05u5AOSMZZTdOZOqp58wqYWK+1A
-	 lkGfPJPcB2mmpVb2pLelKPq1RCbXhVGcWd+i34Y+KhWH3LYHMUt98Nkw/KXcpdxETapKw
-	 E37UmsY6AZvxcpe4gKJ31Xln4txMlvqvRmECTvpWgXzcZTUxiqU3O8CqhUcZXTCGOOlLy
-	 EiSiiKPjKCEbKPIlczUpvVGvDoKv8IU0jzHJik4VUZ3lP4dq856PVRfRBaUKhBH5VXQ==
+	t=1797922111;
+	b=q4Al96wZLypl6BkskBqe9oogbGU+8ejDgQfitbCYpgca0OzZJo5O4LclIjt0hRV4zprO
+	 PuddJdQLRdu6EXQKHo1+eylUpURAXQTPOQiTy0StYql18iAv704aGtnJjCiEvtfPtOXUm
+	 E0bgOFi1RU/vMGcEzE9NosbCI9gWeF7Uj0xRhSgzMh1lcp6x7YnxIC0h+XmvKqOllJwM1
+	 mvEiChusUfEBV9wuu2Ju6MpX2B2ESAwa4Zj9b2wzXv3m48IjfAjDvRauH22E6BJcj97iq
+	 fd7y4dK1Mbo0C1P8RgIt8k+TLGJ0Ay0GGPNS1T9GchI7RQHMawwNpxtiyFxRTiJsvLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797921807;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922111;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=XFqvR0tllRLiSzedASYT69HUWj1oCYsZBIJtw51Iv0M=;
-	b=Q8hHlNkh7+Sw2GLQvVZEEEvsFIPQLHN/dnAi52EZ9fxihU97O8t8kydY2Vh42v/kx6b4
-	 054lcWl2y9mTPm7cHxTckY+p7tw3YXH/xMZH6eOGHn1+7f0a/n0rB3myHXI/NB1x7+6f/
-	 e4VEb8aSO/PblbrP7ZmmFwDe11VqFu9Q1DgAKDQgHJRMlwIvpQQyeoucCgx8wSRuYIDA5
-	 l9AfcCwbWNW8/C/2XxHev2kqGZNej+eamC0rEWLpP4wV3g11pRbVagJW0M+LssYlAz8ir
-	 PO0DpDehv+O3lyKHJ/FcVevKQR9rGRZEbV79pC7g8bHEWkigte2GJ3qqWpWWuiBix5g==
+	bh=mUf5P8YWqF2snqZi0bZqEFNYTgHzEmFOki6xCwJqH44=;
+	b=Rk3Q5JJ3rSZguoWNvDb/DODYya4CF55m8Wy5rfxbE8OWC4Fx6eclnFZf1ucUvUkuH8to
+	 Zhmn43Ti9beZfX4DJnduk60V46AL2RmtnYK4rB7mQ0hgkPOhMlGkhjgIiDeFkTURwfbZv
+	 HtNVLtsf4KztZEqfke9Lab0ZoAe1AyhjDCSRpUiw0AL2P+yGSIf4V8h9eehPCzgwygLhg
+	 wkwvbBR6T/GbHwq6y+6gz42dVKqdgym7OJj70LJ6lOzyVkENTvZDuJEjz+G+2XxxQH22R
+	 MXAWov5QZcChghOTpH8mnaV86QObLNByGb4mjdkGG4/jtPe+q8g2/kTfIhbn/IqSa3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLrfsQ26;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5axMsnj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CAD606A31A
-	for <linux-crypto@vger.kernel.org>; Tue, 22 Dec 2026 06:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01716606A31A;
+	Tue, 22 Dec 2026 06:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLrfsQ26
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C18B01F000D9;
-	Tue, 22 Dec 2026 06:43:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5axMsnj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F070C1F000D9;
+	Tue, 22 Dec 2026 06:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797921807;
-	bh=XFqvR0tllRLiSzedASYT69HUWj1oCYsZBIJtw51Iv0M=;
+	s=k20260515; t=1797922110;
+	bh=mUf5P8YWqF2snqZi0bZqEFNYTgHzEmFOki6xCwJqH44=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SLrfsQ26HlftSBsmG2BgRbjJcMqBFNeiaDYAMFgFQB8MZ9pxEyYPr6V1iPQSUbhWt
-	 wfmm7oRwamRcMM1ZFKc1o1vZMgu1ktFpdJNez2s4Fy8t5ENKzyoynF0VzQ8KUlHDbp
-	 0U/7x3YOkwKGyMokEExE943plm6RZzegJtHZi0U+NRLAHmWfqF85Tek+wyYV1NLi+3
-	 jCHGVdJeA/ajS5TCHGtXXT8DsiA079IzGDtxQkduu+QT1N514GlR1xIcHLblDdHpZc
-	 1zdlfnHr9H/grQQTY5O+gYmOTvyZqTOBJJSObxPStThkPGn+8dkx5KwMowxE54JxH8
-	 55UW/x3QOwsGg==
-Message-ID: <sashiko-outbox-283882@kernel.org>
+	b=L5axMsnjQceg4IUT5Nz7vGXtH5wPS+LoKhvCqdRRQoopdjG/te7LpggibDfWuKMjh
+	 oToGZjhAmCzgyCC0ZdQ3ssqOSCWlv7QleA6un/EBo5bUyllBzx/PwwvXeLPdIdF3aZ
+	 thcfKyDQ9EJ+C7CMV1MmU1R0k+7AXSCESbljLUuu9Xnc2KlBSoYnrMKyBx0wu65Mp2
+	 hGF5riUm4iv6D1X8JulOqUp3uPiLHOA2cce/a/utr+idKipk18O2uK4MPEFEDJ9lBm
+	 yqMqo1TJsVAxL31VFWpJWEToAcZ42Qbije/2bbnRXQnhXcF8sI5A5SKwRIHUZgiO02
+	 HWb8xJtGDvkiw==
+Message-ID: <sashiko-outbox-283890@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 10/10] mm: zswap: Batched zswap_compress() for
- storing large folios in batches
+Subject: Re: [PATCH v3 1/3] drivers: tee: Add tee_find_device() to check for
+ a TEE dev
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, davem@davemloft.net, linux-crypto@vger.kernel.org
-Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, baohua@kernel.org
-In-Reply-To: <20261221064238.7333-11-kanchanapsridhar2026@gmail.com>
-References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <20261221064238.7333-11-kanchanapsridhar2026@gmail.com>
+To: "Harshal Dev" <harshal.dev@oss.qualcomm.com>, "Eric Biggers" <ebiggers@kernel.org>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Konrad Dybcio" <konradybcio@kernel.org>, "Abel
+ Vesa" <abelvesa@kernel.org>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, "Neeraj
+ Soni" <neeraj.soni@oss.qualcomm.com>, "Manivannan Sadhasivam" <manivannan.sadhasivam@oss.qualcomm.com>, "Sumit
+ Garg" <sumit.garg@oss.qualcomm.com>, "Selvam Sathappan Periakaruppan" <selvam.periakaruppan@oss.qualcomm.com>, "Jens
+ Wiklander" <jens.wiklander@oss.qualcomm.com>
+Cc: "Basant Kumar" <basantk@qti.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, op-tee@lists.trustedfirmware.org
+In-Reply-To: <20261222-ice-migrate-tee-svc-v3-1-223c4c4d630b@oss.qualcomm.com>
+References: <20261222-ice-migrate-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com>
+ <20261222-ice-migrate-tee-svc-v3-1-223c4c4d630b@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -61,254 +66,132 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 06:43:26 +0000
+Date: Tue, 22 Dec 2026 06:48:29 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] mm: zswap: missing SG_END and stale sg->length on partial
-  compress batches
-- [Medium] mm: zswap: zswap_acomp_req_init() sets unit_size on async
-  decompress req
-- [Medium] mm: zswap: holding comp_ctx mutex across 4-page batch in
-  zswap_store_pages()
-- [Medium] mm: zswap: unconditional 4x buffer alloc and deferred
-  zs_store() for batch 1
-- [Medium] mm: zswap: unresolved maintainer Nacked-by on batched
-  zswap_compress()
+- [Medium] tee: tee_find_device() returns incomplete tee_device type in
+  tee_drv.h
+- [Medium] tee: tee_find_device() does not acquire tee_device_get()
+  reference
+- [Low] tee: tee_find_device() omits data parameter for match callback
 --
 
-commit b6e414165320a6731088dc0d923d0100c67adb10
-Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
+commit 9ebdefbb1e3dce558b3b8b2607c9310cb95a5513
+Author: Harshal Dev <harshal.dev@oss.qualcomm.com>
 
-mm: zswap: Batched zswap_compress() for storing large folios in batches
+drivers: tee: Add tee_find_device() to check for a TEE dev
 
-This commit replaces per-page compression in zswap_store_pages() with a
-batched zswap_compress() that allocates ZSWAP_MAX_BATCH_SIZE per-CPU
-destination buffers and scatterlists, compresses pages in chunks of the
-compressor's batch size, and stores the compressed results in zsmalloc
-via zswap_update_entries().
+This commit adds and exports tee_find_device() to search the TEE class
+for a device matching a caller-provided predicate.
 
-> diff --git a/mm/zswap.c b/mm/zswap.c
-> index e84ef2739502a..f67a371c051e4 100644
-> --- a/mm/zswap.c
-> +++ b/mm/zswap.c
-
-[ ... ]
-
-> @@ -149,10 +151,22 @@ struct zswap_acomp_req {
->  	struct mutex mutex;
->  };
+> diff --git a/drivers/tee/tee_core.c b/drivers/tee/tee_core.c
+> index 1aac50c7c1de7..e28eb22b4d494 100644
+> --- a/drivers/tee/tee_core.c
+> +++ b/drivers/tee/tee_core.c
+> @@ -1354,6 +1354,24 @@ tee_client_open_context(struct tee_context *start,
+>  }
+>  EXPORT_SYMBOL_GPL(tee_client_open_context);
 > =20
-> -/* The compression mutex also protects the output buffer. */
-> +/*
-> + * The compression mutex also protects the output buffer(s).
+> +struct tee_device *tee_find_device(int (*match)(struct tee_ioctl_version=
+_data *,
+> +						const void *))
+> +{
+> +	struct tee_ioctl_version_data v;
+> +	struct match_dev_data match_data =3D { &v, NULL, match };
+
+[Severity: Low]
+Should tee_find_device() also take a const void *data argument to pass to
+match()?
+
+It uses the same two-argument match callback signature as
+tee_client_open_context(), yet hardcodes NULL in match_data and does not
+document that the second argument is always NULL.  Accepting const void *da=
+ta
+would keep the two APIs consistent and let callers pass match criteria.
+
+> +	struct device *dev;
+> +
+> +	if (!match)
+> +		return NULL;
+> +
+> +	dev =3D class_find_device(&tee_class, NULL, &match_data, match_dev);
+> +	if (!dev)
+> +		return NULL;
+> +
+> +	return container_of(dev, struct tee_device, dev);
+> +}
+
+[Severity: Medium]
+Can tee_find_device() return a device that is concurrently being
+unregistered, leaving its driver state freed?
+
+class_find_device() only takes a reference on teedev->dev, which defers
+kfree(teedev).  Device liveness is synchronized via tee_device_get() and
+teedev->c_no_users instead, so tee_device_unregister() can finish and let
+the backend driver free driver_data while a caller holds the pointer:
+
+CPU0                              CPU1
+tee_find_device()
+  class_find_device(...)
+                                  tee_device_unregister()
+                                    cdev_device_del(...)
+                                    tee_device_put(teedev)
+                                    wait_for_completion(&c_no_users)
+                                    teedev->pool =3D NULL
+                                  tstee_remove()
+                                    kfree(tstee)
+  return teedev  <-- desc/pool NULL, driver_data freed
+
+Any caller reading teedev->desc, teedev->pool, or driver_data then hits a
+NULL pointer dereference or use-after-free.  Taking tee_device_get() and
+skipping unregistering devices like tee_client_open_context(), or dropping
+the reference internally and returning a bool, would close this window.
+
+> diff --git a/include/linux/tee_drv.h b/include/linux/tee_drv.h
+> index f3c5e106d853e..f592c07b7894c 100644
+> --- a/include/linux/tee_drv.h
+> +++ b/include/linux/tee_drv.h
+> @@ -215,6 +215,23 @@ tee_client_open_context(struct tee_context *start,
+>  				     const void *),
+>  			const void *data, struct tee_ioctl_version_data *vers);
+> =20
+> +/**
+> + * tee_find_device() - Find a TEE device matching a predicate
+> + * @match: function to check TEE device version/capabilities
 > + *
-> + * @compr_batch_size: The max batch size of the compression algorithm,
-> + *                    bounded by ZSWAP_MAX_BATCH_SIZE.
+> + * This function searches the TEE class and returns the first TEE device=
+ for
+> + * which @match() returns true.
 > + *
-> + * @sgl: Array of ZSWAP_MAX_BATCH_SIZE scatterlists for batch compressio=
-n.
-> + *       As part of the zswap_pool's per-CPU "struct crypto_acomp_ctx", =
-each
-> + *       scatterlist in @sgl is statically mapped to the dst @buffers at=
- pool
-> + *       creation time for fast per-CPU processing of batch compressed d=
-ata.
+> + * On success, the returned device has an active reference from
+> + * class_find_device(). The caller must drop that reference with
+> + * put_device(&teedev->dev) when the device is no longer needed.
+> + *
+> + * Returns a pointer to a matching struct tee_device, or %NULL if none is
+> + * found.
 > + */
->  struct zswap_comp_ctx {
->  	struct zswap_acomp_req areq;
-> -	u8 *buffer;
-> +	u8 compr_batch_size;
-> +	struct scatterlist sgl[ZSWAP_MAX_BATCH_SIZE];
-> +	u8 *buffers[ZSWAP_MAX_BATCH_SIZE];
->  };
+> +struct tee_device *
+> +tee_find_device(int (*match)(struct tee_ioctl_version_data *, const void=
+ *));
 
 [Severity: Medium]
-As reported by Yosry Ahmed on v6 [1], is the Nacked-by from a zswap
-maintainer on this batched zswap_compress() architecture still unresolved?
+Can a TEE client driver compile put_device(&teedev->dev) when including
+only include/linux/tee_drv.h?
 
-v8 keeps the same two-phase batched design, per-CPU scatterlists, and
-unconditional ZSWAP_MAX_BATCH_SIZE buffer allocations even though no
-in-tree compressor advertises batch_size > 1, while still acknowledging a
-slight order-0 folio zswap_store() latency impact.
+include/linux/tee_drv.h only forward-declares struct tee_device, while the
+full definition lives in the internal provider header
+include/linux/tee_core.h.  Because no release helper is exported in
+tee_drv.h, client callers are forced to include tee_core.h.
 
-[ ... ]
+Including tee_core.h breaks the client/provider header boundary and
+exposes tee_device_put(), which decrements teedev->num_users instead of
+the struct device refcount from class_find_device() and corrupts num_users
+if called by mistake.
 
-> @@ -898,10 +921,47 @@ static int zswap_cpu_comp_prepare(unsigned int cpu,=
- struct hlist_node *node)
->  		goto fail;
->  	}
-> =20
-> +	/*
-> +	 * Constrain the crypto algorithm's batch size by ZSWAP_MAX_BATCH_SIZE,
-> +	 * store this in the per-CPU zswap_comp_ctx's @compr_batch_size.
-> +	 */
-> +	batch_size =3D min(ZSWAP_MAX_BATCH_SIZE,
-> +			 crypto_acomp_batch_size(acomp_ctx->acomp));
-> +
-> +	/*
-> +	 * Only support power-of-2 compression batch sizes. Fall back to the
-> +	 * nearest smaller power-of-2 if the crypto algorithm's batch size does
-> +	 * not meet this criterion.
-> +	 */
-> +	batch_size =3D batch_size ? rounddown_pow_of_two(batch_size) : 1;
-> +	acomp_ctx->comp.compr_batch_size =3D batch_size;
-> +
->  	ret =3D zswap_acomp_req_init(&acomp_ctx->comp.areq, acomp_ctx->acomp);
->  	if (ret)
->  		goto req_fail;
-> =20
-> +	/*
-> +	 * Allocate ZSWAP_MAX_BATCH_SIZE dst buffers for all compressors.
-> +	 */
-> +	for (i =3D 0; i < ZSWAP_MAX_BATCH_SIZE; ++i) {
-> +		acomp_ctx->comp.buffers[i] =3D kmalloc_node(PAGE_SIZE, GFP_KERNEL, nid=
-);
-> +		if (!acomp_ctx->comp.buffers[i]) {
-> +			ret =3D -ENOMEM;
-> +			goto fail;
-> +		}
-> +	}
-
-[Severity: Medium]
-Should zswap_cpu_comp_prepare() allocate compr_batch_size buffers instead
-of ZSWAP_MAX_BATCH_SIZE?
-
-For all current in-tree compressors, crypto_acomp_batch_size() returns 1,
-so this quadruples permanent non-reclaimable per-CPU buffer memory per
-pool (+12 KiB per online CPU with 4 KiB pages, +192 KiB with 64 KiB
-pages) since CPUHP_MM_ZSWP_POOL_PREPARE registers no teardown callback.
-
-Deferring zswap_update_entries() until all pages in the store batch are
-compressed also wastes compression of later pages if zs_store() fails on
-an earlier page under memory pressure, and evicts earlier buffers from
-L1d before they are copied to zsmalloc.  Storing each compr_batch_size
-chunk inside the compression loop would need only compr_batch_size
-buffers per CPU while preserving batching when compr_batch_size > 1.
-
-> +	/* Set up scatterlist END markers for batch compression. */
-> +	for (i =3D 0; i < ZSWAP_MAX_BATCH_SIZE; i +=3D batch_size)
-> +		sg_init_table(acomp_ctx->comp.sgl + i, batch_size);
-> +
-> +	/*
-> +	 * Statically map the per-CPU destination buffers to the per-CPU
-> +	 * SG lists; crucial for performance.
-> +	 */
-> +	for (i =3D 0; i < ZSWAP_MAX_BATCH_SIZE; ++i)
-> +		sg_set_buf(&acomp_ctx->comp.sgl[i], acomp_ctx->comp.buffers[i], PAGE_S=
-IZE);
-> +
->  	/* Skip the per-CPU request when decompression can use the stack. */
->  	if (acomp_is_async(acomp_ctx->acomp)) {
->  		ret =3D zswap_acomp_req_init(&acomp_ctx->decomp, acomp_ctx->acomp);
-
-[Severity: Medium]
-Should acomp_ctx->decomp leave req->unit_size at 0 instead of PAGE_SIZE?
-
-zswap_acomp_req_init() unconditionally calls acomp_request_set_unit_size()
-with PAGE_SIZE, whereas sync on-stack decompression leaves unit_size at
-0.
-
-__zswap_decompress() passes a 1-to-2-entry zsmalloc input scatterlist for
-a single compressed page to crypto_acomp_decompress().  An async
-CRYPTO_ALG_REQ_SEG driver that treats non-zero unit_size as independent
-per-SG segments can fail decompression on two-segment objects.
-
-Setting unit_size only on acomp_ctx->comp.areq.req avoids this until
-batch decompression is implemented.
-
-[ ... ]
-
-> +		dst_sg =3D &zc->comp_ctx->sgl[batch_start];
-> +
-> +		/*
-> +		 * The per-CPU @zc->comp_ctx->sgl scatterlists are statically
-> +		 * mapped to the per-CPU dst @buffers at pool creation time.
-> +		 * There are ZSWAP_MAX_BATCH_SIZE per-CPU SG lists and dst
-> +		 * buffers allocated for all compressors.
-> +		 */
-> +		acomp_request_set_dst_sg(zc->comp_ctx->areq.req, dst_sg, slen);
-
-[Severity: High]
-Can a partial compress batch expose trailing scatterlist entries with
-stale negative-errno lengths to a batching compressor?
-
-zswap_cpu_comp_prepare() places SG_END markers only at compr_batch_size
-boundaries.  When nr_batch_pages < compr_batch_size (such as any order-0
-folio with compr_batch_size >=3D 2), dst_sg[nr_batch_pages - 1] is not
-marked SG_END.
-
-If an earlier batch on the same CPU fails via compress_error, negative
-errnos such as (unsigned int)-ENOSPC (0xffffffe4) remain in
-comp_ctx->sgl[].length.  On the next partial batch,
-crypto_acomp_init_dst_lengths() only resets the entries covered by
-req->slen:
-
-crypto/acompress.c:crypto_acomp_init_dst_lengths() {
-	struct scatterlist *sg =3D req->dst;
-	unsigned int rem =3D req->slen;
-
-	while (sg && rem) {
-		sg->length =3D req->unit_size;
-		rem -=3D min(rem, req->unit_size);
-		sg =3D sg_next(sg);
-	}
-...
-}
-
-The trailing entries remain chained onto req->dst with ~4 GiB lengths
-backed only by PAGE_SIZE kmalloc buffers.  A batching DMA driver that
-walks sg_nents(req->dst) will attempt out-of-bounds DMA mappings, causing
-IOMMU faults or memory corruption, and sg_last(req->dst, nr_batch_pages)
-will hit BUG_ON(!sg_is_last(ret)).
-
-Marking SG_END on dst_sg[nr_batch_pages - 1] for partial batches and
-unmarking it after completion, or resetting stale lengths on error exit,
-would keep req->dst terminated at nr_batch_pages.
-
-[ ... ]
-
-> @@ -1730,11 +1931,19 @@ static bool zswap_store_pages(struct zswap_store_=
-context *zc,
-> =20
->  	zswap_init_entries(zc, pool, objcg);
-> =20
-> -	for (i =3D 0; i < zc->nr_pages; ++i) {
-> -		if (!zswap_compress(zc->folio, zc->folio_start + i,
-> -				    zc->entries[i], pool))
-> -			goto store_pages_failed;
-> -	}
-> +	/*
-> +	 * Locking the comp_ctx mutex once per store batch results in better
-> +	 * performance as compared to locking per compress batch.
-> +	 */
-> +	zc->comp_ctx =3D &raw_cpu_ptr(pool->acomp_ctx)->comp;
-> +	mutex_lock(&zc->comp_ctx->areq.mutex);
-> +
-> +	ret =3D zswap_compress(zc);
-> +
-> +	mutex_unlock(&zc->comp_ctx->areq.mutex);
-
-[Severity: Medium]
-Does holding comp_ctx->areq.mutex across the entire 4-page batch hurt
-reclaim tail latency under CPU oversubscription?
-
-For all current in-tree compressors (compr_batch_size =3D=3D 1), this single
-mutex hold now spans up to four sequential crypto_acomp_compress() calls
-and four zs_store() calls in zswap_update_entries(), quadrupling the lock
-hold time compared to locking per page.
-
-Because zswap stores serialize on comp.areq.mutex, as noted in commit
-eb2cb0491cb0 ("mm: zswap: use separate compression and decompression
-requests"), higher-priority direct reclaim or MADV_PAGEOUT can wait up
-to four times longer behind a running or preempted store.
-
-If the task sleeps on mutex_lock() or crypto_wait_req() and migrates, it
-also stays pinned to the remote CPU's comp_ctx for the rest of the batch.
-
-[1] https://lore.kernel.org/r/CAO9r8zMbdO7_U_dBYCtYzP7W=3D+46cQEtT_31MKco5V=
-qD=3DYSTDw@mail.gmail.com
+Returning a bool after calling put_device() internally, or exporting a
+paired put helper in tee_drv.h, would keep struct tee_device opaque.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221064238.7333=
--1-kanchanapsridhar2026@gmail.com?part=3D10
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-ice-migrat=
+e-tee-svc-v3-0-223c4c4d630b@oss.qualcomm.com?part=3D1
