@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797928254;
-	b=enyQAQ2A1WA/DMV+c5gdqdAKwhILI1O9vhQPXCwh5+85p+P1CsXmSX2hdOYSltpueDfQ
-	 mmz+/FEswWNpYf4KZxTnZRfEQkAzD7h1hC6/UApE+kPsUeloJthrERJQuESVnDJk8fD5K
-	 PTO3viHW984Anl2u1Lfd86LXJTruUaLPAcG3y694JxgsrGJ92FYBZdCSDitNcaXOUHA/g
-	 uw3upOM5lEIqx71OaFw15rG8fHauEHT1OqPlwSKQl7sFuCvPQDbzLv1kXNFdZ7oAyLh+O
-	 O4cadYyATk4e4YUwv63e5cXM+C8zHzyW5OfkyLvr59RxJH13ZvDYNNixz23mDd+/zoQ==
+	b=MR3t7ln8HkbSf03J/fk4odo9gh/4pVt7W+87zZri7LdQNvGgMqd9PmtiEOvVR8ovXKmh
+	 Z7nnZSqzy83lrnC9v0UN/A//uQ5qeYZHS86usJzt9Kp9d7Tpi8FF6vML3pYD5ACahte2k
+	 SOpyqMLDR5eULMGllnq6CI/2Ri7CJb+KgiUTKl7q8oDii7xoqorjHuTDPTez4w+/7E/tg
+	 csWKxWTSGgPn5Or3mnZwAV7JyXI7F14EAbsbvmclL+phJbj2z//+EICUm8kBgNRnRMih0
+	 ziB9jPLyxrAcQ8AQmZmKY4qY0iClRbDlZ6cq8J/IfGE7W9Xa73/WqKvuYb2R8kXr0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797928254;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EydnetV1yqIihsasFJcMUzoqKm/ALEgw4PPa197kKno=;
-	b=Knqk53msjobrwWUA4T9yPFE1C5GpcC0uNANmj2K8ieH6LlQuMX9hp3FYYFQydL6W+bZZ
-	 IK1M7iUiuoxMEPmG3e7a9/t1iVJnBv3RbyJhSSquDibJoGKyNVCvhIUc/0V5NvezuybuX
-	 bbAkYWjTXilafJNMRd/4gJXVmpVLy4NpbZSIh9uvk0kHMwhoosQyXktnv1Fk6FOl3M58i
-	 aKPQ+eiOxj4TNn/XV/TmKt0snTw6eTQwTaqn+bPIVqc6iAmeOSlRQk8WhaVBEnMxzyVJ+
-	 fX1Fy/95d4ilLhaZeNv+mDfHkE9yMHkxXIgwDQm8IaSK1SPvIswn0ZoOOEW1tLRJc1w==
+	bh=G/IdtDC77vC74W1jmQHXIPo+Vx2gk/R6i18BmHRCKaU=;
+	b=V3XnDWet6zQTj32nweBEC2ZXNbbpKXZjuXnopzj1QnfKo28e0x7UhWGyh4OPWK051m+H
+	 GpWe1qTzNuK431P8Zy9di4pRyB6SS0NudJTRQsY7KqJP1QaclPR+4xoKdPYGYCdA7QP1E
+	 RRhR9jwcFDFlBICXt4sUshMzRz1ZonHlcd99laUIzu5XgKQDz18BbsKHc6cytyqhZAYVb
+	 wekBuF0SggMJeVrs2ehEFlVPS4AI6kseTps55D5O/YcNrlMqqL6CIiYX1iS2I3/RcQHOB
+	 JojSVNyXpVK3DshTg5HJBov6or0t4R0E2rv0YDJTxswepJUv90i5/eIG1JWDN2CoDdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhjTm2Sl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnePULCE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8EB0606A33F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9ACE606A681;
 	Tue, 22 Dec 2026 08:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OhjTm2Sl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 667361F000DE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LnePULCE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60AE21F000DA;
 	Tue, 22 Dec 2026 08:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797928254;
-	bh=EydnetV1yqIihsasFJcMUzoqKm/ALEgw4PPa197kKno=;
+	bh=G/IdtDC77vC74W1jmQHXIPo+Vx2gk/R6i18BmHRCKaU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OhjTm2SlxfvpqJ4jdF16c3zpb+jfYPs8zNJJJzFcpN84q9BS3b7L0Bbi5Kus9AgZO
-	 sKr50DTcD+f7g604IKOK8Z7x6Q7RC2X8wwf/Zj6mGkKOTm0Ty5bJk1kflbg+kIHPga
-	 fWCP8R2hptdDRSuf8B6i+f3ivSnzJBzhzbrx4yze/AisuzznqG7b6QPQaC6SaEh4F0
-	 1VUXCUwWulX2cQxurGw3VrsG9dFm98XuOAApLEYjEgQp0Z9rIhtXnVRz2+8s0eEfRA
-	 GDcAJ6H4PI3devXuV9T+e3/EYhU9I1ExqwhtY/D1qLEcSB/dT+0v1wyKBjXvaEsxOc
-	 QdSUJO1RPsd2A==
+	b=LnePULCE3NkHEaj2qAMXZaesH8KzEbsbmP+BSU0KngyvSZFO1yqe+VLKtw3x+oNp1
+	 neL8296MZ2wE4tZknYTm1MH1ZEDyo1N0oc6qpBjVD71k84DgoHlwmoDHZ2pIddRba/
+	 643N1miwrizKl5C6lmbEVx8eHeeXf5o6Dd7j2wEnVPx8GrlAW+WP9xRxdpuAXfM9cS
+	 jG/80Sewe208m7PnXuSt2QRfeJkla9fho3HQoKg9ucYJZSjN7TMCfIWM583HZ6hA2P
+	 M4lVJpmmmQIVA/Hn8fu9HSmDS8oNVc0925QtGokKM4CdMo/uigVtKyQUODyXFyLm+Q
+	 MIi5MwIZ8P5BQ==
 Date: Tue, 22 Dec 2026 09:30:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
-Cc: linux-usb@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, linux-phy@lists.infradead.org, iommu@lists.linux.dev, 
-	Bjorn Andersson <andersson@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	Vinod Koul <vkoul@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Will Deacon <will@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
-	linux-crypto@vger.kernel.org, Srinivas Kandagatla <srini@kernel.org>, 
-	Amit Kucheria <amitk@kernel.org>, Robert Marko <robimarko@gmail.com>, 
-	Frank Li <Frank.Li@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, devicetree@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	dmaengine@vger.kernel.org, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	"David S. Miller" <davem@davemloft.net>, Georgi Djakov <djakov@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	linux-mmc@vger.kernel.org, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	Abel Vesa <abelvesa@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Viresh Kumar <viresh.kumar@linaro.org>
-Subject: Re: [PATCH v4 15/21] dt-bindings: dma: qcom,gpi: document the Camano
- GPI DMA Engine
-Message-ID: <20261222-stereotyped-native-zebra-548d66@quoll>
+Cc: linux-crypto@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
+	Will Deacon <will@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Frank Li <Frank.Li@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Conor Dooley <conor+dt@kernel.org>, 
+	Robert Marko <robimarko@gmail.com>, Rob Herring <robh@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-arm-kernel@lists.infradead.org, 
+	Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org, linux-pm@vger.kernel.org, 
+	Thomas Gleixner <tglx@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	iommu@lists.linux.dev, Bartosz Golaszewski <brgl@kernel.org>, 
+	linux-phy@lists.infradead.org, Amit Kucheria <amitk@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Georgi Djakov <djakov@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	dmaengine@vger.kernel.org, "David S. Miller" <davem@davemloft.net>, 
+	Abel Vesa <abelvesa@kernel.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	linux-mmc@vger.kernel.org, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Robin Murphy <robin.murphy@arm.com>
+Subject: Re: [PATCH v4 07/21] dt-bindings: nvmem: qfprom: Add Camano
+ compatible
+Message-ID: <20261222-inscrutable-majestic-cockatrice-81d6c3@quoll>
 References: <20261222-sm7550-soc-id-v1-v4-0-69333fbc3230@inferno0230.in>
- <20261222-sm7550-soc-id-v1-v4-15-69333fbc3230@inferno0230.in>
+ <20261222-sm7550-soc-id-v1-v4-7-69333fbc3230@inferno0230.in>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -79,19 +79,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261222-sm7550-soc-id-v1-v4-15-69333fbc3230@inferno0230.in>
+In-Reply-To: <20261222-sm7550-soc-id-v1-v4-7-69333fbc3230@inferno0230.in>
 
 
-On Tue, 22 Dec 2026 03:58:15 +0000, Aditya Choudhury wrote:
-> Document the GPI DMA Engine on the Camano SoC.
-> 
-> It is fully compatible with the GPI DMA engine found on SM6350,
-> thus using qcom,sm6350-gpi-dma as fallback compatible.
+On Tue, 22 Dec 2026 03:58:07 +0000, Aditya Choudhury wrote:
+> Document compatible string for the QFPROM on Camano platform.
 > 
 > Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  Documentation/devicetree/bindings/dma/qcom,gpi.yaml | 1 +
+>  Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml | 1 +
 >  1 file changed, 1 insertion(+)
 > 
 
