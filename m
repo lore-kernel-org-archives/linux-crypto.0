@@ -1,65 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986657;
-	b=Bwd47m+N1nmzV9nKYBgppHKW2RIryZAkPM5D5rgBpYiXLXQkAu1RRuUGQ+uan9/bAotv
-	 7beiX8DICUk+JfkjwoLb1PMv98z3EGQ3G+A4d1kfZ4zzT3u8CKKKKUV/Sf1kRB/9WMTQ9
-	 nGfsvQqLMa5fV81V7DN100x6A3RriF1E0Ji/jYWTgQ6wNc7NxDcdiVLnnyG/qesF4geR8
-	 g6lsLpPwWNv7N4GeKpdJ1HV5FDUUiIo5rDvQec0q/Qh6f6xZb4ceEX3ZgfjUvZzFA4s9d
-	 fCVPqOtiObcdVLolkH0OGOmYqi4bb/JPhxqjdS5zqIzfr/Uodzc/G8HQ5eqUU8B5Ohg==
+	t=1797990195;
+	b=na++H/m62OqV3O0jDHfPQihrQpVEKnnBeEMcquvMJ3ZiEYC0i3JkZc8PdsZud/0Ce0RT
+	 qL0LcLM64elzLtuJ58BD2C6L6kCxo30UMxUQR/Gpx35/4N4O1J7ggP1GTHhIthocDW9uW
+	 u6PN4iQP+528tAANUOOVW4WZNP+/+hMhXOI7cjOEOH/OXUb7ZLGH0bboIQ133mBjGSUOC
+	 D9qAUKuFLovLHp0e3EAdKGTp/a8b/ysTcAhyC+LFgBgsyrnMvGmyPRcQorTEJ+IuFB5AC
+	 0kpWOG82ZV/JylBPECmOFkAb594PGkkhZ+qvwbH0Ypjw97dNmKJsHkI3W8PuNui+tbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986657;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Wu7CSVmx6nek3u2W4/1Uqf8yHM2lBJhxxbg2VoyUdzM=;
-	b=hQsABEyJpqpaA7T4rDvBWLlmZ8Go1zveXXv2A9xTvDk12pUgBWCS3ODs4D45H7E/+eqd
-	 Wxn90irvb5I49BE4zQoY7ETdamwfdxZ79+NK4G3vJ3dOGQxSqCcbp1tUdKJyWzJLForKZ
-	 7ngcKwo6vtD7apY4kh17Ra2v2Yz4z/CsTrz3WxUGvr0HmKgTOPi2MLZYXiLlfAr4lTDbk
-	 58gcwk/WRxdBPWUnrmM2yXuYQH+3fSd4fNynaSjRpq+iIzJRU7h+lqFjLEjF8vXoDgjmk
-	 +3hDzbc/KtmuXAoXOPOTtxRY4+FaooJWYs23Fk0Forh6qZAWlgbp379kXzwK24HYHyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797990195;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gXUUIDX9ZyrIdVUFZXM3qA/PJdJpv3jiKYqbFU0FnZQ=;
+	b=T3B7f1SWnxm1cMuoiv41vmBtqlbvqMJ158qJkEgFwLoLyiB3jRtEroDJV2WKzEmKPE8r
+	 mCCWr0cy3SfZnJAP8ZXkOtGx7XsKOJPuN9sVuXMYyW9YM/RGvaYqB8bXN+GH/CEGH/y+/
+	 09TqiEe6w3nODvDm4hBICJqGfhlhijdYPewqMzWHa1tL0tt6CKA9gV/UZU2QasNqRiE51
+	 J3x5FrjMtKw6FhW8i2xCnkLUXQvz9Jb+xrVq/LgYz77uavZV86PwXRgLwuXNtF76K0Y2f
+	 wmS6sN6eZPQ5ucVP+wzEg8HmQz99jnlM9UZqAyIgTbhBn67NQjM82V1qWrRL656FtUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=CrTi50EH;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A87CZBJN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261AA606A31A;
-	Wed, 23 Dec 2026 00:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 261AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7494606A31A;
+	Wed, 23 Dec 2026 01:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=CrTi50EH
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=Wu7CSVmx6nek3u2W4/1Uqf8yHM2lBJhxxbg2VoyUdzM=; 
-	b=CrTi50EHxLTuKhAepDACVCHwWqYSay2MbMFxMCykxE9VRkbEpolTzDeXFD9AaFTGDIl0bROtNqB
-	soRJ8bFJFbDM3FYp2I2TmR+KuGVu4Hy/ZxLEPk+b/joNzW79tMJ33n2DftH08XRNdjAwX7mIOs9pN
-	RJJRaqp11hMJUd7TmV3Kmg0hvBbM+sARUNRzVHJRHTS1alFep2NstYNFVXGWl531n1UGfDN7BWFwy
-	OxrBzsugGxSL85uWjbuzSqDVZAwAf9qOIfdrrIx6BXWe3clUF64ADv+ibKtvLjyBJX8lf6Cx3xA4a
-	QXf6FZNIweqRMrHwOVw2oU8oAS3TF6a7TrxQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xgASa-0000000CJCE-0eog;
-	Wed, 23 Dec 2026 08:44:05 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 23 Dec 2026 08:44:04 +0800
-Date: Wed, 23 Dec 2026 08:44:04 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Jingbo Fan <fanjingbo1@gmail.com>
-Cc: Thomas Graf <tgraf@suug.ch>, Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rhashtable: Serialize table publication with walker
- registration
-Message-ID: <aysZVA7maNccGdum@gondor.apana.org.au>
-References: <20261218023826.81764-1-fanjingbo1@gmail.com>
- <ayiG4nNKIp_tp8yn@gondor.apana.org.au>
- <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A87CZBJN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBCF1F000D9;
+	Wed, 23 Dec 2026 01:43:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797990195;
+	bh=gXUUIDX9ZyrIdVUFZXM3qA/PJdJpv3jiKYqbFU0FnZQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=A87CZBJNzfcMo9GhDKBXANcKuQaufBi2wU+4Wos8RsoBqE3grKvPBrAi+3k+d9kf6
+	 TUoguaboBS/7Ymm4RRnvBvCpqt/8PD5zGU94EIDT7D3H5kxq4hasEvvm/VnOORSKob
+	 hhH8o7iyY/epI67kL7PNx+pOlPTlnzpztY3j+C2UbywAmROQYjbEz46SyvFuvZijav
+	 wHVAIDqCr1bLY7Y3M2Ci3qdJuf9z+F+N4XyFwvTi1nsdGIsIlp2QfW3isjJp+oczjj
+	 lJZ1I8Y0TkNONEdwxt9t6mAMYreS2vGlYT73WcuBkU//KdVzaxowYX8VLfBWuPxITL
+	 4FzLBabEBBzcw==
+From: SJ Park <sj@kernel.org>
+To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Cc: SJ Park <sj@kernel.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	hannes@cmpxchg.org,
+	nphamcs@gmail.com,
+	chengming.zhou@linux.dev,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rientjes@google.com,
+	willy@infradead.org,
+	senozhatsky@chromium.org,
+	baohua@kernel.org
+Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
+Date: Tue, 22 Dec 2026 17:43:05 -0800
+Message-ID: <20261223014307.95163-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <CACpmpod2KGWfbiVc0vSWunuE4yzVpwMxn0F62MzaQ3hheYHUuQ@mail.gmail.com>
+References: 
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -69,28 +72,30 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEfkMD8+LbP1G7zepv2CD-dbmRYNkyEBFXJb1q8CAC3J9W61Fw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 20, 2026 at 06:46:05PM -0800, Jingbo Fan wrote:
->
-> On SMP Alpha, even if we load ht->tbl just once and get new_tbl,
-> list_add() can read a value of new_tbl->walkers.next that predates
-> INIT_LIST_HEAD().  It uses that pointer to update next->prev.
-> The mb() in spin_lock() precedes both loads.
-> rcu_dereference_protected() omits READ_ONCE(), which would put
-> an mb() between them.
+On Tue, 22 Dec 2026 13:58:10 -0800 "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com> wrote:
 
-OK so this is specific to data-dependent barriers.  That's what
-your patch description should say.
+> On Tue, Dec 22, 2026 at 1:37 PM Yosry Ahmed <yosry@kernel.org> wrote:
+[...]
+> > I won't discuss this any further. Drop patches 5-8 if you want to make
+> > progress here.
+[...]
+> I would like to get inputs from the other zswap/MM maintainers (Nhat,
+> Johannes, Andrew).
 
-Please also include the rhashtable_flush_and_free fixes together
-with this as a single patch against mainline once that hits the
-tree.
+Just my two cents.  I'd suggest following Yosry's suggestion: focus on merging
+the first four patches for now.  You both agree those four patches are
+improving zswap and acceptable.  So I find no reason to  block the first four
+patches for the remaining patches.
+
+You could discuss about the remaining patches after that if you still want to.
+
+I hope both of you to have nice holidays.
+
 
 Thanks,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+SJ
+
+[...]
