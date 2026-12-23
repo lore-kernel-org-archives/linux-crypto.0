@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045321;
-	b=EAxSQyMB+kk1o+SLRZdgPyBG4EQFvnjhdtHs/MFgJ1KzJ5SSdVEpXFNHtSLHdkyJ+nr4
-	 Cee9dZnvAFRusiyxscFhavQcl6ksBVvxl1G6b2eqiERLsG+S8Nj0lNcC5TM9Dl9spS1YS
-	 bnkVEkCCWTJ5QhAVZZiSByFy+GpLnjvR9hX2cxNQl+MOq5zRRLyJfmUef9umQ64aIUQgw
-	 7pQRkeeFRsfvo+kH5F6m2DWiZfY/7gJzeOxVWAHhprfDacxSpBAtx03GltyKq+2o7s9Ud
-	 FjWZD/AhWXr2383S5BFDL2ytW7XBHjvuHxxi1AJc1VAKGq+bmTLx9PPxvMHTJ75MfYw==
+	t=1798045952;
+	b=U/JFUgmUzIkFy1BNpjszXzkqdw/9TY2nG4hLqGeLVj0F74qovHMf5mKCbQ9oMN0+/4mr
+	 VOMMgD92x/KxSVINIQQSf4bCJa3aL/PCyHES8JLwlDdWPnmw3E5Qn9IYIL+nWMlHjnh8z
+	 tiBr/StGP17ATad00WbBhNBquNWPwLk8ML+NC8WWdmJxulrcmFRGZxTQQDMsRQkAl+OpX
+	 QwegzTIJAq8EBEOVgQ/4ro2pFW8Qa1uJw+ZAlBVjCmyidAnAXZDNEhXX0BhHhe3cRt92T
+	 8dEopQTvbMf9vfGdM+xQ3XFrgfRiaFWgNDYmb/8nosMBJWYnV30/jNstMuKgUydSykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V1EBZAlbZdstKTK5DrZDtphBlG2s82YATsBtU4yjVy0=;
-	b=2azXpSB0ySsKlIFtd1jnbVcyvB8tM4BYmRiHjEGv0i57Q8pq1Rwkd8bnT/3RY/aAQeAP
-	 mS37n7oBPOjMYvpQMG5OyFQSRQkRnXKp03ZKgyIXYsBcSvtm/c//ubCHNFYAXpTcvFutS
-	 nLoF9gsK5be73/4H/Hy7kR2y+ZCJbEf11K3RbMRk8ZECliOK7uxRIdQBqstliElsYBzsB
-	 fMiPza9VL4RiEKr7vWiPtN0VqURQ/KCYdK3mbpDw8GNIorCAaJOSWlczEXcPPPSe4R5cQ
-	 zFe/wr2X+sR8pk0XX92kdgNOi+6CPQtb4x/ZFlBVXbnFXs+WO8YAMOvjvPSUXE47pfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045952;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=n4uCm3tuyQRfpcJzsTBnfWRXKLQA1Re6873JdkPI4LY=;
+	b=rEZwGmh7rEHx3nMwXGtSwxIM9VffCYCpttP2tIoNPrYlaW0YGCf/hRkgh8PWFnWXJc7r
+	 5qmkf2pexzzrcN/Z8EXsicrbdFrN6K3H87A31Znkumtiio1rAABK7zZuH3iDv6VLzxAfL
+	 MWuQ8o28u4gVl5WzcgYI67Sy03xXyKLn2bdBoQzCwDOr+e/h+UvQXJnefJyMrolhcAV2P
+	 VhHkqQwm4eUggJnn6eREmgPfReG8hsfGjnp3Bl54d+szuG9fvbmouPAy/ASJLedNIW8bR
+	 Zwta5ayO9Wuu/MoBKVKAf4pgIsJYr1o0DTurgEXTlWiXxz/FMvGVg/8nJi+c9HRtvcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FURX7TJS;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4EwySLH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35B9A606A333
-	for <linux-crypto@vger.kernel.org>; Wed, 23 Dec 2026 17:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35B9A606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC22606A31A
+	for <linux-crypto@vger.kernel.org>; Wed, 23 Dec 2026 17:12:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FURX7TJS
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso1475396eec.0
-        for <linux-crypto@vger.kernel.org>; Wed, 23 Dec 2026 09:02:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798045320; x=1798650120; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V1EBZAlbZdstKTK5DrZDtphBlG2s82YATsBtU4yjVy0=;
-        b=FURX7TJS3/778Hl3CFnpaGcd8JylSH9HXufaJKc6mpPS3rahuZV5A5+wyiZkBm0QcS
-         XlYx9BW3TYNSvS3P43Y7wP77XnDTQhhj8QzUJxT765SI7xVrKu9MaPmDOfTap6zl/BN5
-         luBO8bnt7Z66LA+t+QlibgQKfilKM2gBpz0ibd+UohpjlJbzYpOpC8Jwz4xHO7vebir1
-         XgfzKciVdm/xPmRbsm5IWCo6kNHYwk3TFMjA9PMqGfnRYbQfaEfsm2KEM1R1FshggDNt
-         ZhyuZDAWXE4dG2BC/Vf0npj0BAgGif56f9cMdHMe7kuX6dE4El4z80UG49lQlYvrW1wr
-         xQNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798045320; x=1798650120;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V1EBZAlbZdstKTK5DrZDtphBlG2s82YATsBtU4yjVy0=;
-        b=HH4ToPunEJP8rOGNIuA9vTzOCmax5ShgA/cvt/Wqsc+68z8BlkgjMJXaDF6cb32Fb+
-         z8NyXo77u0pd57QFh/FErdtyaVNtySbN/wXb7qN9GUl5rFs2mp4CGpT0kZlcXUtnsA10
-         OcC4rY4QJeRJJ2C/JzyU2E9sjCW4uEIKeonJdaYXKT/RldnqbOZOCarVoFyzAB6t4ovt
-         0gWS4H1jn/mg4yUev+m3r0kTU3BCH4TTzMtNHRwoq+lgnkdwTbMKKj0ca9XKwTpRizIa
-         RLl9aQ+aRFvk0f+fLF9DHaLzwnf88O4SgOl80ipa1g1hmr/eiyuimBQ4eryUu/OspiNk
-         qVFA==
-X-Forwarded-Encrypted: i=1; AL+hErEWHNZFMsGmtutw+bG8nnEafaPkUCXBYp9MwIpWUXeP7I0rWNJK2Q2FBnkRteAhs9mDHs2xQNNYfzMXVJU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0BEhMbbo0xTN0/lbSqCo2OixAeu1H3z1+qSTAQtdfK4kxlt2s
-	3ko9Is8TdWwwcABH5Dwa1xx3QGUyyUcZyoF9u2DAy7s1UOl9LT2ZIn5auYRMx2f/QXWaZmdu
-X-Gm-Gg: AZFdTZfrKQbUUv/FyPLGiKo5PVsTY7AmRmbXxEPy5TPIJAx2aFXWCA0sL5WOTAl5nHY
-	w3tbxRdwl1swPdljX2njCz5LCh1kGd7Cpl564G61lQzxtFPzgqj/0SfVlEO/24IqnGZakUYRsck
-	2oOQ0fLkJucq6tkESgh4chnze5r2OH6bEI2hyYJC23hKKoE9BgOh2zfl7ScK2OPVzvjoc4D4ov3
-	CR02L0Hl++JX0Tbz+LWZb7W0TtIuufHy91U6QX10DfLOEC4zpE4zWQmBIatB8uPQ9iQ+oj87XIn
-	9cSySqi+0vPLMnkcSyfvpAsJihpCtmtTctGEIBVQX87a6QVTaDRlZxq3fUVHLKeVYQhFT9TX3re
-	O/oOwdKYhCg+oN/kob1LI0oPlJNhG+TD4RJ6k/XT5BPFs+EFIUxc650NFdRZSEGcXgNKI1bauuf
-	eyIQIIM47DHHP5q5dur8TX4nVbnBs6yPa2wid5N8ysUiOHnHX3hT7ONk7rI+lFjq1KCkw5PDlkf
-	B4jD47gY+eHNoTBvMFrN0fcZ0W5Q5pcEo7XxhpltQIHxyf2ZUo9r9ve/ONApAIWfKWGH0vjcowO
-	dsIL/T6qiVgRyGfspBqz4R0M18ZtDCe3e8bjVs1wUx+qY7gAxbHNAwAQ4VdfzpKgWk7LoOgmE6z
-	SRIQUt6b9s9QjMUo=
-X-Received: by 2002:a05:7300:a947:b0:387:4d80:eebf with SMTP id 5a478bee46e88-38b2785aaaamr9345448eec.5.1798045320101;
-        Wed, 23 Dec 2026 09:02:00 -0800 (PST)
-Received: from localhost.localdomain ([128.14.31.132])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm41477480c88.9.2026.12.23.09.01.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 09:01:59 -0800 (PST)
-From: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
-X-Google-Original-From: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] crypto: af_alg: reject partial skcipher requests without export state
-Date: Thu, 24 Dec 2026 01:01:55 +0800
-Message-ID: <20261223170155.75778-1-zhuruofan.zrf@alibaba-inc.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X4EwySLH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449431F000D9;
+	Wed, 23 Dec 2026 17:12:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798045951;
+	bh=n4uCm3tuyQRfpcJzsTBnfWRXKLQA1Re6873JdkPI4LY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X4EwySLH2yS8CYsS9ZwGcJZxT6HD81edFyzfZvyao02Jm9y4ene4z7w0geHTqBR0k
+	 gCOW8+tGsq0yy65RETgXoo49N+6Rl/XM0OnYV0MMs5uKuOj9MQsTj7/0+hZvjEqJDv
+	 nu7KtNY5FI3XtLU3DKQmjOz2thiPNOxu3w6S/QsV5F4Vt2TPDWtR2m77eRK3P6TyzB
+	 f/5y9UwQ4W2fsCzx+9spr1AM8jvLKzil/a7M2Zf0eo+YWT/+4u3Y9+8RM20PurdP5O
+	 IBSeHbvbekU84gHhqFRdsFmi1vEtqrVrknV1Vrc302sMRvoQ0kBZuX0KPDOBbpB6rp
+	 kwKGvFGCpmfdA==
+Message-ID: <sashiko-outbox-286459@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] crypto: af_alg: reject partial skcipher requests
+ without export state
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ruofan Zhu" <zhuzhuzhuzai@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
+Cc: "Eric Biggers" <ebiggers@kernel.org>, "Jason A . Donenfeld" <Jason@zx2c4.com>, "Ard
+ Biesheuvel" <ardb@kernel.org>
+In-Reply-To: <20261223170155.75778-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261223170155.75778-1-zhuruofan.zrf@alibaba-inc.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -100,50 +62,100 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 23 Dec 2026 17:12:30 +0000
 
-Partial skcipher recvmsg() requests use crypto_skcipher_export() to
-save the tfm state for the next call and set CRYPTO_SKCIPHER_REQ_CONT
-on import.  Algorithms such as xts(aes) using the generic lskcipher
-path report statesize == 0 and use no-op export/import callbacks, so no
-state is preserved while the request IV is advanced.  A subsequent
-recvmsg() restarts with the wrong state and silently returns wrong data.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Critical] crypto: rejecting zero statesize breaks AF_ALG skcipher
+  recvmsg()
+- [Medium] crypto: missing iov_iter_revert() on -EOPNOTSUPP in
+  _skcipher_recvmsg()
+- [Low] crypto: commit message misstates xts(aes) lskcipher and
+  statesize
+--
 
-Return -EOPNOTSUPP for non-final requests when the algorithm has no
-exportable state, before consuming any data.
+commit e5cfec0116cfd2525e26ca17a6102216387a1f8f
+Author: Ruofan Zhu <zhuzhuzhuzai@gmail.com>
 
-Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
----
- crypto/algif_skcipher.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+crypto: af_alg: reject partial skcipher requests without export state
 
-diff --git a/crypto/algif_skcipher.c b/crypto/algif_skcipher.c
-index cece9cf..dcdf724 100644
---- a/crypto/algif_skcipher.c
-+++ b/crypto/algif_skcipher.c
-@@ -86,6 +86,9 @@ static int algif_skcipher_export(struct sock *sk, struct skcipher_request *req)
- 	tfm = pask->private;
- 
- 	statesize = crypto_skcipher_statesize(tfm);
-+	if (!statesize)
-+		return -EOPNOTSUPP;
-+
- 	ctx->state = sock_kmalloc(sk, statesize, GFP_ATOMIC);
- 	if (!ctx->state)
- 		return -ENOMEM;
-@@ -149,6 +152,12 @@ static int _skcipher_recvmsg(struct socket *sock, struct msghdr *msg,
- 		cflags |= CRYPTO_SKCIPHER_REQ_NOTFINAL;
- 	}
- 
-+	if ((cflags & CRYPTO_SKCIPHER_REQ_NOTFINAL) &&
-+	    !crypto_skcipher_statesize(tfm)) {
-+		err = -EOPNOTSUPP;
-+		goto free;
-+	}
-+
- 	/*
- 	 * Create a per request TX SGL for this request which tracks the
- 	 * SG entries from the global TX SGL.
--- 
-2.50.1 (Apple Git-155)
+This commit rejects non-final AF_ALG skcipher recvmsg() requests with
+-EOPNOTSUPP when the underlying skcipher reports statesize =3D=3D 0.
 
+> Algorithms such as xts(aes) using the generic lskcipher
+> path report statesize =3D=3D 0 and use no-op export/import callbacks, so =
+no
+> state is preserved while the request IV is advanced.
+
+[Severity: Low]
+Is this description of xts(aes) and statesize accurate?
+
+Neither xts(aes) implementation uses lskcipher: xts-aes-lib in crypto/aes.c
+is a struct skcipher_alg, and the generic xts template in crypto/xts.c
+registers a CRYPTO_ALG_TYPE_SKCIPHER instance.
+
+Also, statesize =3D=3D 0 with no-op export/import callbacks does not mean
+chaining state is lost.  IV-chained modes keep their state in ctx->iv;
+crypto_aes_xts_encrypt() and crypto_aes_xts_decrypt() fail on split
+requests because they pass cont =3D false and re-encrypt req->iv as a tweak.
+
+> diff --git a/crypto/algif_skcipher.c b/crypto/algif_skcipher.c
+> index cece9cf387ccd..dcdf724a8f978 100644
+> --- a/crypto/algif_skcipher.c
+> +++ b/crypto/algif_skcipher.c
+> @@ -86,6 +86,9 @@ static int algif_skcipher_export(struct sock *sk, struc=
+t skcipher_request *req)
+>  	tfm =3D pask->private;
+> =20
+>  	statesize =3D crypto_skcipher_statesize(tfm);
+> +	if (!statesize)
+> +		return -EOPNOTSUPP;
+> +
+>  	ctx->state =3D sock_kmalloc(sk, statesize, GFP_ATOMIC);
+>  	if (!ctx->state)
+>  		return -ENOMEM;
+> @@ -149,6 +152,12 @@ static int _skcipher_recvmsg(struct socket *sock, st=
+ruct msghdr *msg,
+>  		cflags |=3D CRYPTO_SKCIPHER_REQ_NOTFINAL;
+>  	}
+> =20
+> +	if ((cflags & CRYPTO_SKCIPHER_REQ_NOTFINAL) &&
+> +	    !crypto_skcipher_statesize(tfm)) {
+> +		err =3D -EOPNOTSUPP;
+> +		goto free;
+> +	}
+
+[Severity: Critical]
+Won't rejecting statesize =3D=3D 0 break streaming and multi-chunk AF_ALG
+operations for every skcipher in the kernel?
+
+crypto_skcipher_statesize() only reports extra internal state beyond the
+IV.  IV-chained modes such as cbc(aes) and ctr(aes) carry their chaining
+state in ctx->iv, and stateless modes such as ecb(aes) need none, so
+every registered skcipher in the tree legitimately reports statesize =3D=3D=
+ 0.
+
+Because _skcipher_recvmsg() sets CRYPTO_SKCIPHER_REQ_NOTFINAL for
+MSG_MORE streaming, partial recvmsg() reads, and even single-shot
+messages larger than af_alg_rcvbuf(sk), this regression breaks existing
+userspace callers instead of only rejecting non-chainable modes like xts.
+
+The same check in algif_skcipher_export() shares this flaw and is also
+unreachable behind the check in _skcipher_recvmsg().
+
+[Severity: Medium]
+Does this error path leave msg->msg_iter advanced by len unwritten bytes?
+
+af_alg_get_rsgl() already advanced msg->msg_iter by len + excess, and the
+block above only reverted excess.  Jumping to free without calling
+iov_iter_revert(&msg->msg_iter, len) leaves the iterator shifted when
+sock_read_iter() writes msg.msg_iter back to the caller.
+
+Under io_uring, __io_read() turns -EOPNOTSUPP with force_nonblock into
+-EAGAIN before iov_iter_restore().  Since af_alg_poll() reports EPOLLIN
+while ctx->used is non-zero, the retry runs with the shifted iterator and
+either returns a spurious 0-byte EOF or writes at a +len buffer offset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223170155.7577=
+8-1-zhuruofan.zrf@alibaba-inc.com?part=3D1
