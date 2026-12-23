@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797993743;
-	b=xRQ+PLMplEVkh4qVuG7XZl+iTVahFu/59aRjdOaSNiLxKJm+EwF0CSX9d6zNp8TZpkAS
-	 DzBnd83e3o1wpQnUPBii+M+L3uDQXf9VNZqiGCBfjVTOLr/uLFygJHq5vUoWBFTMo144D
-	 rKJX9H0XPdCG+/KV9henGKgNgYl9Mb4tRTAAyXKj/xQSMwfW9bwxLfmrFvjiN+hpDTnKa
-	 qK5tsla9/isTSYqAMuu+Fl8N4efxNzDV0r5KDXNojTpLTSsasTFDdfguZIej0LcmqITop
-	 S9kfFM95m3bwnER7F2SvGlf8kcNddWV7Yjn3Zxck9tXLbYagZJMUGoKt3+MRT9JF2BA==
+	t=1797994871;
+	b=0JGp3MIDQhgn7MWSgteiAZ+UlUXUO9lxhydpv9pbGHGomwUoZH3P+tg5HGA0gDS7LI8D
+	 dkkkCfT1wKUrt7/EDcmybawUnq5i7KmA2jR1LL2Ih/yhEF+fkWZKCzeh8uR8Kwd1g0AtQ
+	 g255jiLqUS2InyoPhbIs7pUlYO2WKtXAQNQI0S6Pdmk1TnrQbg14tl4XfBjxVYUpa+MKU
+	 DCtR+F1Bfkvc5nbQXAEFCTOJLR94EEeC8V4Yv0w4DsDu18GGorNTsqRk+6XU0/DAoZD6v
+	 hmCmQLTaxaNhc1GAbO4YK2omZ9QwMal7Ak8QDLuuqdoLw5vj4gU6QoTGoaWf3xaxQUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797993743;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-	b=mCEpJfNuvmf9jH2FJiVpfTi9Bnv4rR2h35HTfFQiMbEqkR43kGRpn+TlJr2K8PzqZsE4
-	 kqjY7bZ7hIVx6zWwu+YBiCjOyeV1G/QiWbXDLMQLJZMALWQuvnSOnzkC7R5wVZFKRfwNI
-	 lc090nD1QE9/x85dorunlTM4buGq6LjYw5q7F7aXX6CxrwPxovGXVjDSBOsxqq8TJJUcM
-	 tqWc8kHTbteKOECGK0PKekzgK1hD3SxniJV6IpbjgEJChMO79G5y+T3XbG9DIaHNMyfTw
-	 P/r/2UR0QLeyCeMHtDbCDNHqEiFvXufeECXcpbVWCntzTz//gzcxT2GXMFYWutcpTJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994871;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9d05sexIGWBrdTdTkVJSSOHH1Q+Sulb2ks14aEAAgg8=;
+	b=MA4aFyiReZDy+VGJVq00q3soBTzhXi9xsSH3zKljgxu1Q35u369wBm25N0avV+UGwfZs
+	 59m+5fvzqWH4uZIIjwV7v2oxq8g5PE7uFLx5l2aivYJFxZInzreYS0oAJ6gqmbErN6nh9
+	 4JiCs8crqIfu8XqjOF4FDY3LwK3esZayf3HOU08QV0L2Tk4TWLPukU+TdEapQtTGcihvP
+	 CBaEZixIfJO6EX0qNRViAyWrEjuVaTMWJBVBa7LiVECDLx5iXNna1SxyFzmt9tKKZujd6
+	 P344qJoHi+aeQTwFqrWBhmW6035KhsRJe7C1/CHkmt+O7zu9up3JOXmIhMur8v/cC8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY9Y98Zc;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJgN57UJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08810606A33E
-	for <linux-crypto@vger.kernel.org>; Wed, 23 Dec 2026 02:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08810606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 704B560A262E;
+	Wed, 23 Dec 2026 03:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NY9Y98Zc
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56078cd1033so18450051cf.3
-        for <linux-crypto@vger.kernel.org>; Tue, 22 Dec 2026 18:42:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797993742; x=1798598542; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-        b=NY9Y98ZcT1nS65ILe+NTF6Sd0tERzWXzF76LEI6VZZpIpwf/NE7doqdcJeHj9Lkv9z
-         FQ0vvoqFqj6asPX37cwmP2ALNwhJJFK6bDpaw2atxSJeKn8x77Dzp+1Y/I9fn/dlQ11I
-         E/SlfeREZxrnNGaB2uYeiWxLBtIpM9xlceGVUkvQ0XNBflmUeBQUAVoyCInAsvYEs3dI
-         2ikVxZkokjPeSsaT2lmjLY54cU/8GvV4ty1gphl02CgMj7894rh0QPu1y7yMIJkWZ4UQ
-         sm6IcKn1xt6nQdwZUgv/U//PtQDPb/xC1HWDBHgzctmURPoyxhJEOvFPzHPj0LJhOeVW
-         59Rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797993742; x=1798598542;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=euWSLomYopghEWEH8eC8Nmm5eumWR+bDGloFqPble6E=;
-        b=xVZXjE5hOyWIgpmNA1X/DPGu65DlJx38S2Di852Fpl1AuVBgN51c/4G1s7AiqaS/XO
-         RSJ04LMVrJvD4oFIA40vfm9Gw9WOkj/zBKwxgQiJWzpC6O4ZReL2TTQt238TisbjiuGW
-         6QtKZTKUpIor5l7nVMyvXF2bsGuhBbDQufs6KvmcjybgeS2/6CL3gzRV5XlkAavd+mG2
-         1ymg9OiJ/braFqnS67T30NdJxI+iJ5HQ0TDcHY81yIxng6UPO/6iW9HPCb9l8BhDPGgw
-         d3xIqiJaiaP6kBoPDM7IW1MmkRTdMyGl4Niw9y6i41JaKF7NcWFBjrqNmbOjOZnpDfBN
-         gG+Q==
-X-Forwarded-Encrypted: i=1; AL+hErE8LoyNBZSYVLUb/Wji3MBCnmIT6g8R1Np0Bz0qVPmREOARSkVfPlM3B8r8UVx5aknv3CgV4gwmhaK6tog=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHX178qj6HNCNaHVsbNTOvQvPyqm+4LL+FmvGXGloYih1lXcbqK
-	NS+2hp3zl6MXyw2TURZrpgSln2OopsymanYGJ0E7iwrR0745H9rtE9qB
-X-Gm-Gg: AZFdTZflG2EpNPqI6I6U4bOUzwdGXjnAp5PCbX+jtlSaJjwYpgj9k38Q5x7xzyhWKi5
-	K2zA4+gmL8b1GQHM5ABiIEHJYb8pgFzReSRo4bp8LeRC3eK/BYeEtDq9z0/c/Z7F2zTIzYD51bG
-	1E/IYCrmkwW/QxTwATGySkNMPhFZpt0P1XX/p01SRufXxCKRBqDFqmvV4yNSjNnLVbCiSfyhv1C
-	O1E87NakokxkacTwQ12+Imk4dJfgxssPiJdWx60VtJsoKcbS41yPTsmStdLBePBxCK5bB5NDbvM
-	JrHuYnHTRcD+u3LlqmxZIXr2gvu6RfYzQE5FnBP6UzJELm3FnqOETtIGr87U+I5kG9Nlq7Svipz
-	DlMsW3dkOaMqqAqPcQOB7xSKcpqyajJIqj7CXEUmhpvk8vdNRl7RN5ficUZaHYR007gLsvcUhh6
-	Js15S/E3RaeyVpo+T6cDMho0janxxEmNfj1YfMGgCF5yZeFxMudpht7q99vQePcfe7mSoZPQAhH
-	6KkCVFjAyu43W/uKBLvbeowdGvwv79K5geUlBbPU5NyKNDaTxWwEVdcZmJ6OCnuS8WyH3v/HzzJ
-	qKs7ytBEz7wCaVEejC8mgI3132MLGaEO2XPeXzMFvPvj6mg0TeEJhiDu1lO7uV27tumnlsRBSsh
-	jXlUgIYVK53zQabqxdb6thwnss9k=
-X-Received: by 2002:ac8:598b:0:b0:560:7e79:4c62 with SMTP id d75a77b69052e-5608f3bc9bfmr76878221cf.3.1797993741799;
-        Tue, 22 Dec 2026 18:42:21 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm47327271cf.3.2026.12.22.18.42.17
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 18:42:21 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	Thomas Graf <tgraf@suug.ch>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	linux-crypto@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] rhashtable: Serialize table publication with walker registration
-Date: Wed, 23 Dec 2026 10:42:08 +0800
-Message-Id: <20261223024208.87850-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJgN57UJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B571F000DA;
+	Wed, 23 Dec 2026 03:01:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797994871;
+	bh=9d05sexIGWBrdTdTkVJSSOHH1Q+Sulb2ks14aEAAgg8=;
+	h=From:To:Cc:Subject:Date;
+	b=dJgN57UJtLlCGAmtosb4eFAthqXZBFWDPR63zGY1VActMDR2ZLytEpfj5WNoihup5
+	 nAUizRWj3eJ3jSqqOFzScY5BxZtDHtamnuC7za7+YkqQYvqy82JKkHDYHpH6QtXgoQ
+	 xd4aCoezSPUujIOCJEbiSsgiO2oxQvNUar5LINKeBWS5V0AldBv1C4ujx5+a0BzH2u
+	 a/XYYMyrsfPtLLPNP5LMBJdygQVvJS9Jozu3Uy9+EoMJTppbay+ksPg1OkvA8aHQDL
+	 JWta+6wPIphYfK/FxvcY15XNsqmlg/5JBX7wnhZbPOFNcDJgIsUKLOnk35UZwla3Nm
+	 2N9Moi5JrDMtg==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-s390@vger.kernel.org,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: [PATCH] tools/testing/crypto: Remove unused chacha20-s390 test module
+Date: Tue, 22 Dec 2026 19:00:37 -0800
+Message-ID: <20261223030037.45272-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -102,100 +61,466 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rhashtable_walk_enter() reads ht->tbl with rcu_dereference_protected()
-under ht->lock.  The lock keeps the old table alive because the rehasher
-must take it to invalidate walkers and queue the RCU callback.  However,
-rhashtable_rehash_table() publishes the new table before taking the lock.
+When the s390 implementation of the ChaCha library was added in v5.19, a
+standalone test module was added to test and benchmark it.
 
-A walker that sees the new table in this window has no lock handoff
-from the publisher.  On SMP Alpha it needs a data dependency barrier
-between the load of ht->tbl and the load of walkers.next in list_add().
-The barrier in spin_lock() precedes both loads.  The protected
-dereference omits READ_ONCE() and hence its trailing mb() on Alpha.
-Even if ht->tbl is loaded only once, list_add() can read a value of
-walkers.next that predates INIT_LIST_HEAD() and use it to update
-next->prev.
+Now that the ChaCha KUnit test suite serves that purpose, this
+architecture-specific test module is redundant.
 
-rhashtable_flush_and_free() also changes ht->tbl outside ht->lock,
-first clearing it and then installing a new table.  Either change
-can race with the plain load.  A compiler refetch could make the NULL
-test and the saved table pointer disagree.
+Also, it's been broken since at least v6.18, since it hardcodes skcipher
+driver names that were changed in v6.18.  Indeed, this test module isn't
+wired up to anything; it most likely has never been run after its
+initial contribution in v5.19.
 
-Take ht->lock before publishing the new table in both paths and
-also hold it while clearing ht->tbl in the flush path.  This keeps
-ht->tbl stable during registration and orders initialization of the
-new table before a walker can register on it.  Keep the RCU stores
-for lockless readers.
+Remove it.
 
-KCSAN reported the resize race during concurrent nf_tables set dumps
-and resizes on x86-64; no list corruption was observed.  The flush
-case was found by inspection.
-
-Tested with KCSAN, lockdep, and PROVE_RCU using test_rhashtable,
-concurrent nf_tables set resize/dump loops (which no longer trigger
-the KCSAN report), and concurrent ipset hash:ip flush/list loops.
-
-Fixes: c6ff5268293e ("rhashtable: Fix walker list corruption")
-Fixes: 4a8e2951642b ("rhashtable: Add rhashtable_flush_and_free helper")
-Cc: <stable@vger.kernel.org> # Rehash only if flush helper is absent
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
-Changes in v2:
-- Describe the missing data dependency barrier on SMP Alpha.
-- Include the rhashtable_flush_and_free() fixes in the same patch
-  now that commit 4a8e2951642b is in mainline.
 
-v1: https://lore.kernel.org/r/20261218023826.81764-1-fanjingbo1@gmail.com/
+This patch is targeting libcrypto-fixes.
 
- lib/rhashtable.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ tools/testing/crypto/chacha20-s390/Makefile   |  12 -
+ .../testing/crypto/chacha20-s390/run-tests.sh |  34 --
+ .../crypto/chacha20-s390/test-cipher.c        | 368 ------------------
+ 3 files changed, 414 deletions(-)
+ delete mode 100644 tools/testing/crypto/chacha20-s390/Makefile
+ delete mode 100644 tools/testing/crypto/chacha20-s390/run-tests.sh
+ delete mode 100644 tools/testing/crypto/chacha20-s390/test-cipher.c
 
-diff --git a/lib/rhashtable.c b/lib/rhashtable.c
-index 7b33dd046..89a2fe9f0 100644
---- a/lib/rhashtable.c
-+++ b/lib/rhashtable.c
-@@ -346,10 +346,10 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
- 		cond_resched();
- 	}
- 
--	/* Publish the new table pointer. */
--	rcu_assign_pointer(ht->tbl, new_tbl);
+diff --git a/tools/testing/crypto/chacha20-s390/Makefile b/tools/testing/crypto/chacha20-s390/Makefile
+deleted file mode 100644
+index db81cd2fb9c5e..0000000000000
+--- a/tools/testing/crypto/chacha20-s390/Makefile
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# SPDX-License-Identifier: GPL-2.0
+-#
+-# Copyright (C) 2022 Red Hat, Inc.
+-# Author: Vladis Dronov <vdronoff@gmail.com>
 -
- 	spin_lock(&ht->lock);
-+
-+	/* Serialize publication with rhashtable_walk_enter(). */
-+	rcu_assign_pointer(ht->tbl, new_tbl);
- 	old_tbl->dying = true;
- 
- 	list_for_each_entry(walker, &old_tbl->walkers, list)
-@@ -1405,7 +1405,9 @@ void rhashtable_flush_and_free(struct rhashtable *ht,
- 
- 	mutex_lock(&ht->mutex);
- 	old_tbl = rht_dereference(ht->tbl, ht);
-+	spin_lock(&ht->lock);
- 	RCU_INIT_POINTER(ht->tbl, NULL);
-+	spin_unlock(&ht->lock);
- 	mutex_unlock(&ht->mutex);
- 
- 	/* Wait for insertions/removals on the old ht->tbl to complete. */
-@@ -1417,12 +1419,13 @@ void rhashtable_flush_and_free(struct rhashtable *ht,
- 
- 	atomic_set(&ht->nelems, 0);
- 
-+	tbl = old_tbl;
-+	spin_lock(&ht->lock);
-+
- 	/* No need for mutex as rehashes have all stopped. */
- 	rcu_assign_pointer(ht->tbl, new_tbl);
- 
- 	/* Detach walkers from the old hash table. */
--	tbl = old_tbl;
--	spin_lock(&ht->lock);
- 	do {
- 		tbl->dying = true;
- 		list_for_each_entry(walker, &tbl->walkers, list) {
+-obj-m += test_cipher.o
+-test_cipher-y := test-cipher.o
+-
+-all:
+-	make -C /lib/modules/$(shell uname -r)/build/ M=$(PWD) modules
+-clean:
+-	make -C /lib/modules/$(shell uname -r)/build/ M=$(PWD) clean
+diff --git a/tools/testing/crypto/chacha20-s390/run-tests.sh b/tools/testing/crypto/chacha20-s390/run-tests.sh
+deleted file mode 100644
+index 43108794b9969..0000000000000
+--- a/tools/testing/crypto/chacha20-s390/run-tests.sh
++++ /dev/null
+@@ -1,34 +0,0 @@
+-#!/bin/bash
+-# SPDX-License-Identifier: GPL-2.0
+-#
+-# Copyright (C) 2022 Red Hat, Inc.
+-# Author: Vladis Dronov <vdronoff@gmail.com>
+-#
+-# This script runs (via instmod) test-cipher.ko module which invokes
+-# generic and s390-native ChaCha20 encryprion algorithms with different
+-# size of data. Check 'dmesg' for results.
+-#
+-# The insmod error is expected:
+-# insmod: ERROR: could not insert module test_cipher.ko: Operation not permitted
+-
+-lsmod | grep chacha | cut -f1 -d' ' | xargs rmmod
+-modprobe chacha_generic
+-modprobe chacha_s390
+-
+-# run encryption for different data size, including whole block(s) +/- 1
+-insmod test_cipher.ko size=63
+-insmod test_cipher.ko size=64
+-insmod test_cipher.ko size=65
+-insmod test_cipher.ko size=127
+-insmod test_cipher.ko size=128
+-insmod test_cipher.ko size=129
+-insmod test_cipher.ko size=511
+-insmod test_cipher.ko size=512
+-insmod test_cipher.ko size=513
+-insmod test_cipher.ko size=4096
+-insmod test_cipher.ko size=65611
+-insmod test_cipher.ko size=6291456
+-insmod test_cipher.ko size=62914560
+-
+-# print test logs
+-dmesg | tail -170
+diff --git a/tools/testing/crypto/chacha20-s390/test-cipher.c b/tools/testing/crypto/chacha20-s390/test-cipher.c
+deleted file mode 100644
+index 9f61454ed077f..0000000000000
+--- a/tools/testing/crypto/chacha20-s390/test-cipher.c
++++ /dev/null
+@@ -1,368 +0,0 @@
+-/* SPDX-License-Identifier: GPL-2.0
+- *
+- * Copyright (C) 2022 Red Hat, Inc.
+- * Author: Vladis Dronov <vdronoff@gmail.com>
+- */
+-
+-#include <asm/elf.h>
+-#include <asm/uaccess.h>
+-#include <asm/smp.h>
+-#include <crypto/skcipher.h>
+-#include <crypto/akcipher.h>
+-#include <crypto/acompress.h>
+-#include <crypto/rng.h>
+-#include <crypto/kpp.h>
+-#include <crypto/internal/simd.h>
+-#include <crypto/chacha.h>
+-#include <crypto/aead.h>
+-#include <crypto/hash.h>
+-#include <linux/crypto.h>
+-#include <linux/debugfs.h>
+-#include <linux/delay.h>
+-#include <linux/err.h>
+-#include <linux/fs.h>
+-#include <linux/fips.h>
+-#include <linux/kernel.h>
+-#include <linux/kthread.h>
+-#include <linux/module.h>
+-#include <linux/sched.h>
+-#include <linux/scatterlist.h>
+-#include <linux/time.h>
+-#include <linux/vmalloc.h>
+-#include <linux/zlib.h>
+-#include <linux/once.h>
+-#include <linux/random.h>
+-#include <linux/slab.h>
+-#include <linux/string.h>
+-
+-static unsigned int data_size __read_mostly = 256;
+-static unsigned int debug __read_mostly = 0;
+-
+-/* tie all skcipher structures together */
+-struct skcipher_def {
+-	struct scatterlist sginp, sgout;
+-	struct crypto_skcipher *tfm;
+-	struct skcipher_request *req;
+-	struct crypto_wait wait;
+-};
+-
+-/* Perform cipher operations with the chacha lib */
+-static int test_lib_chacha(u8 *revert, u8 *cipher, u8 *plain)
+-{
+-	struct chacha_state chacha_state;
+-	u8 iv[16], key[32];
+-	u64 start, end;
+-
+-	memset(key, 'X', sizeof(key));
+-	memset(iv, 'I', sizeof(iv));
+-
+-	if (debug) {
+-		print_hex_dump(KERN_INFO, "key: ", DUMP_PREFIX_OFFSET,
+-			       16, 1, key, 32, 1);
+-
+-		print_hex_dump(KERN_INFO, "iv:  ", DUMP_PREFIX_OFFSET,
+-			       16, 1, iv, 16, 1);
+-	}
+-
+-	/* Encrypt */
+-	chacha_init(&chacha_state, (u32 *)key, iv);
+-
+-	start = ktime_get_ns();
+-	chacha_crypt_arch(&chacha_state, cipher, plain, data_size, 20);
+-	end = ktime_get_ns();
+-
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "encr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, cipher,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	pr_info("lib encryption took: %lld nsec", end - start);
+-
+-	/* Decrypt */
+-	chacha_init(&chacha_state, (u32 *)key, iv);
+-
+-	start = ktime_get_ns();
+-	chacha_crypt_arch(&chacha_state, revert, cipher, data_size, 20);
+-	end = ktime_get_ns();
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "decr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, revert,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	pr_info("lib decryption took: %lld nsec", end - start);
+-
+-	return 0;
+-}
+-
+-/* Perform cipher operations with skcipher */
+-static unsigned int test_skcipher_encdec(struct skcipher_def *sk,
+-					 int enc)
+-{
+-	int rc;
+-
+-	if (enc) {
+-		rc = crypto_wait_req(crypto_skcipher_encrypt(sk->req),
+-				     &sk->wait);
+-		if (rc)
+-			pr_info("skcipher encrypt returned with result"
+-				"%d\n", rc);
+-	}
+-	else
+-	{
+-		rc = crypto_wait_req(crypto_skcipher_decrypt(sk->req),
+-				     &sk->wait);
+-		if (rc)
+-			pr_info("skcipher decrypt returned with result"
+-				"%d\n", rc);
+-	}
+-
+-	return rc;
+-}
+-
+-/* Initialize and trigger cipher operations */
+-static int test_skcipher(char *name, u8 *revert, u8 *cipher, u8 *plain)
+-{
+-	struct skcipher_def sk;
+-	struct crypto_skcipher *skcipher = NULL;
+-	struct skcipher_request *req = NULL;
+-	u8 iv[16], key[32];
+-	u64 start, end;
+-	int ret = -EFAULT;
+-
+-	skcipher = crypto_alloc_skcipher(name, 0, 0);
+-	if (IS_ERR(skcipher)) {
+-		pr_info("could not allocate skcipher %s handle\n", name);
+-		return PTR_ERR(skcipher);
+-	}
+-
+-	req = skcipher_request_alloc(skcipher, GFP_KERNEL);
+-	if (!req) {
+-		pr_info("could not allocate skcipher request\n");
+-		ret = -ENOMEM;
+-		goto out;
+-	}
+-
+-	skcipher_request_set_callback(req, CRYPTO_TFM_REQ_MAY_BACKLOG,
+-					  crypto_req_done,
+-					  &sk.wait);
+-
+-	memset(key, 'X', sizeof(key));
+-	memset(iv, 'I', sizeof(iv));
+-
+-	if (crypto_skcipher_setkey(skcipher, key, 32)) {
+-		pr_info("key could not be set\n");
+-		ret = -EAGAIN;
+-		goto out;
+-	}
+-
+-	if (debug) {
+-		print_hex_dump(KERN_INFO, "key: ", DUMP_PREFIX_OFFSET,
+-			       16, 1, key, 32, 1);
+-
+-		print_hex_dump(KERN_INFO, "iv:  ", DUMP_PREFIX_OFFSET,
+-			       16, 1, iv, 16, 1);
+-	}
+-
+-	sk.tfm = skcipher;
+-	sk.req = req;
+-
+-	/* Encrypt in one pass */
+-	sg_init_one(&sk.sginp, plain, data_size);
+-	sg_init_one(&sk.sgout, cipher, data_size);
+-	skcipher_request_set_crypt(req, &sk.sginp, &sk.sgout,
+-				   data_size, iv);
+-	crypto_init_wait(&sk.wait);
+-
+-	/* Encrypt data */
+-	start = ktime_get_ns();
+-	ret = test_skcipher_encdec(&sk, 1);
+-	end = ktime_get_ns();
+-
+-	if (ret)
+-		goto out;
+-
+-	pr_info("%s tfm encryption successful, took %lld nsec\n", name, end - start);
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "encr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, cipher,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	/* Prepare for decryption */
+-	memset(iv, 'I', sizeof(iv));
+-
+-	sg_init_one(&sk.sginp, cipher, data_size);
+-	sg_init_one(&sk.sgout, revert, data_size);
+-	skcipher_request_set_crypt(req, &sk.sginp, &sk.sgout,
+-				   data_size, iv);
+-	crypto_init_wait(&sk.wait);
+-
+-	/* Decrypt data */
+-	start = ktime_get_ns();
+-	ret = test_skcipher_encdec(&sk, 0);
+-	end = ktime_get_ns();
+-
+-	if (ret)
+-		goto out;
+-
+-	pr_info("%s tfm decryption successful, took %lld nsec\n", name, end - start);
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "decr:", DUMP_PREFIX_OFFSET,
+-			       16, 1, revert,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	/* Dump some internal skcipher data */
+-	if (debug)
+-		pr_info("skcipher %s: cryptlen %d blksize %d stride %d "
+-			"ivsize %d alignmask 0x%x\n",
+-			name, sk.req->cryptlen,
+-			crypto_skcipher_blocksize(sk.tfm),
+-			crypto_skcipher_alg(sk.tfm)->walksize,
+-			crypto_skcipher_ivsize(sk.tfm),
+-			crypto_skcipher_alignmask(sk.tfm));
+-
+-out:
+-	if (skcipher)
+-		crypto_free_skcipher(skcipher);
+-	if (req)
+-		skcipher_request_free(req);
+-	return ret;
+-}
+-
+-static int __init chacha_s390_test_init(void)
+-{
+-	u8 *plain = NULL, *revert = NULL;
+-	u8 *cipher_generic = NULL, *cipher_s390 = NULL;
+-	int ret = -1;
+-
+-	pr_info("s390 ChaCha20 test module: size=%d debug=%d\n",
+-		data_size, debug);
+-
+-	/* Allocate and fill buffers */
+-	plain = vmalloc(data_size);
+-	if (!plain) {
+-		pr_info("could not allocate plain buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	memset(plain, 'a', data_size);
+-	get_random_bytes(plain, (data_size > 256 ? 256 : data_size));
+-
+-	cipher_generic = vzalloc(data_size);
+-	if (!cipher_generic) {
+-		pr_info("could not allocate cipher_generic buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-
+-	cipher_s390 = vzalloc(data_size);
+-	if (!cipher_s390) {
+-		pr_info("could not allocate cipher_s390 buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-
+-	revert = vzalloc(data_size);
+-	if (!revert) {
+-		pr_info("could not allocate revert buffer\n");
+-		ret = -2;
+-		goto out;
+-	}
+-
+-	if (debug)
+-		print_hex_dump(KERN_INFO, "src: ", DUMP_PREFIX_OFFSET,
+-			       16, 1, plain,
+-			       (data_size > 64 ? 64 : data_size), 1);
+-
+-	/* Use chacha20 generic */
+-	ret = test_skcipher("chacha20-generic", revert, cipher_generic, plain);
+-	if (ret)
+-		goto out;
+-
+-	if (memcmp(plain, revert, data_size)) {
+-		pr_info("generic en/decryption check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("generic en/decryption check OK\n");
+-
+-	memset(revert, 0, data_size);
+-
+-	/* Use chacha20 s390 */
+-	ret = test_skcipher("chacha20-s390", revert, cipher_s390, plain);
+-	if (ret)
+-		goto out;
+-
+-	if (memcmp(plain, revert, data_size)) {
+-		pr_info("s390 en/decryption check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("s390 en/decryption check OK\n");
+-
+-	if (memcmp(cipher_generic, cipher_s390, data_size)) {
+-		pr_info("s390 vs generic check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("s390 vs generic check OK\n");
+-
+-	memset(cipher_s390, 0, data_size);
+-	memset(revert, 0, data_size);
+-
+-	/* Use chacha20 lib */
+-	test_lib_chacha(revert, cipher_s390, plain);
+-
+-	if (memcmp(plain, revert, data_size)) {
+-		pr_info("lib en/decryption check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("lib en/decryption check OK\n");
+-
+-	if (memcmp(cipher_generic, cipher_s390, data_size)) {
+-		pr_info("lib vs generic check FAILED\n");
+-		ret = -2;
+-		goto out;
+-	}
+-	else
+-		pr_info("lib vs generic check OK\n");
+-
+-	pr_info("--- chacha20 s390 test end ---\n");
+-
+-out:
+-	if (plain)
+-		vfree(plain);
+-	if (cipher_generic)
+-		vfree(cipher_generic);
+-	if (cipher_s390)
+-		vfree(cipher_s390);
+-	if (revert)
+-		vfree(revert);
+-
+-	return -1;
+-}
+-
+-static void __exit chacha_s390_test_exit(void)
+-{
+-	pr_info("s390 ChaCha20 test module exit\n");
+-}
+-
+-module_param_named(size, data_size, uint, 0660);
+-module_param(debug, int, 0660);
+-MODULE_PARM_DESC(size, "Size of a plaintext");
+-MODULE_PARM_DESC(debug, "Debug level (0=off,1=on)");
+-
+-module_init(chacha_s390_test_init);
+-module_exit(chacha_s390_test_exit);
+-
+-MODULE_DESCRIPTION("s390 ChaCha20 self-test");
+-MODULE_AUTHOR("Vladis Dronov <vdronoff@gmail.com>");
+-MODULE_LICENSE("GPL v2");
 
-base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
 -- 
-2.53.0
+2.56.1
 
