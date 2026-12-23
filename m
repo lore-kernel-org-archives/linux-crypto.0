@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798062645;
-	b=TNzuqpk8TW68FMgrhStdlyfOJL9Y8hX0dr4l4ST/6HBPTcNZaFgAYQxnstHtioQDr26S
-	 6KHOg+D4cpCEOJxLaaY/+UqAsgTEHkFr+7ZCLt6eTr+yRMP6Z/a4ca6/vPXWxG9PDJ2l9
-	 7XdO0W3OdWyNonPcCAxfPYpOdL+yBIXIiB4Qc4+zKdZOwSIw9e1amw7H6KSi2r+XnBVss
-	 zGLXySuZyRMV8lvR/10vG2cQNjq9U8Hx0THiHqIFB6JN2AGhtMsqcmRzW2AodmAy678Tv
-	 2ExfH2eipLbqIcicZ3QFA60xVMFjeWwH/WblvwGptZlq9JBGjQInuqixK1LTn75n/rw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798062645;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=12zKn4hd+Ge+okIrb5ecgSvPfsPBIRAZzAAkBTfJc1w=;
-	b=kzldjbDJpbELm5MJtyqAKKhHSBZCKnfvoV+vNtts/TVObwoZvyiHgkESP5aziXoHHvei
-	 n1VnaH2RMYAN4ZVbck3h9+WQrLIGm6uAyudbTHasPR1uHIUoPBTx/aAf4HYgETX5pCKr+
-	 uTQj8yMPvORL2FytyiMzBKxi8avQVdX5wKvDsB+T4eDnhy8PyYiyozCrF/CQ9tpPSsTMk
-	 oy956cTDk/InJKzRgOX+YK3IOJZ4AtPGNA3Ya3RKSL8fiDkMnBU0/PuZfqo4LxPOkcli1
-	 2Hp04+2tghfAwQV2H4OI6zJyF9PW1BCCeoLQ3ts+4qD5lNPioUvmOZNEhRZvhtf5UwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=W0NErckj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798063016;
+	b=2Cp1dAWeb9AnSXBMX0d5emsZIqq4Td/51IQCMqzweyxenzM/wqKE6dRMjKU1034UGXWx
+	 iYV8LUCV5OQA+uzu+xBrLKq+P5aHvivtUBkrZ5rBswPaEJJru21d/zRWAi9BzbTEK+4hf
+	 QRI0caUTOhPpibc751k2pggTh9P8ua6NK/RKtRLCk/65G3Lq2IbMQ8MKc6gE8A+1ssWw7
+	 KEkOdCmDeepXqS3RxKjF3nC4tG2zzt9pWtOKshxZFIX1+9T2DvQGuZtrpRs8DAyeXI+S1
+	 9OGPUvZVUkal44PC9C+5JmzwmLBxGd50IVJlrUQUVm42Kp6+AW6G7DsWLyWGipfgjmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798063016;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=F9S4H2CxgjNPtoQf1vrDeii39V41RlecfQC8xVspieY=;
+	b=m/2vLgY6qB/Frqz1xqku+2lybH8NyBYMQCLJi8chEVxXT3/ls40levOkuDXvwTb0hhRM
+	 A7zyEScZLITUHN8PFPsSNysPAyItC91KplioS2b3fF2MRwyHD3FXSxXf75Sj2OfXghCSL
+	 Z/a/JoeMwOpfBQPM3niEJV45sxdXvKPDs4uJ9oaLncuI4nKYTCYQPggralRdBbmtxij05
+	 LP7tYZPhlFEyduzU/9KvV+r4rnn3+uQ8ga0vd7wR6BQFNZIGEmbW4B+xeoIRO7APZLsu8
+	 joaGIM6n9D9g3y3ndJlymCKpVmRs8Aw93b1KwMlvgL/yMf0aR8N/7fP018uk/aETV5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xypntn5k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06381606A31F;
-	Wed, 23 Dec 2026 21:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06381606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5D7606A31A;
+	Wed, 23 Dec 2026 21:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=W0NErckj
-ARC-Seal: i=1; a=rsa-sha256; t=1798062635; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=l4MqQN78vO2K8nfQiA9UwTLf+WaJFcYM7rFUqxBvpBnNgy9BgmlQVKbXrodmWQnYoLNO8wdqVa5n5ObKSuUnIhB2Utzb8WqOPELZVfw8uZRsSwJorcNCEiWe/ErdqqtqVukB3q1GDNt7J5VSC2n+u3jg2sJXOjB4nIGPqu4qaFs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798062635; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=12zKn4hd+Ge+okIrb5ecgSvPfsPBIRAZzAAkBTfJc1w=; 
-	b=gwe/NFT+kvKmg6coKCTu5YVdzrbNF3a3p5tGO3MlO3385G7nyiGXbL7pbG2stMmU38qTxn/o5cKN1HwUB7nRYZOhqbBpOPm3tPp67dTLw5un9o/+T9Gbm/pwgYsAjUuRFJoCsCOYSfxFj/aR0M0mcGd6w4eWnTtJZ7/YTBuJoaw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=W0NErckjxmb1BJauvopBEa24xw4RpmRn/Jr2urV8HtjiFLJC1TNSdADRmp2QSU9uy9ACUnSX0a7rPig3A0/bx8BijFxrUwBMt+s59vnZ1JniO0sIQ7OXl3Y0xzWF4BD9dalWnIiZHuSU/8bUyRJz4SWi5Vt0ZcRON8xvn92rXsU=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=12zKn4hd+Ge+okIrb5ecgSvPfsPBIRAZzAAkBTfJc1w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798062632757649.6201851222598;
-	Wed, 23 Dec 2026 13:50:32 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xypntn5k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A30501F000D9;
+	Wed, 23 Dec 2026 21:56:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798063015;
+	bh=F9S4H2CxgjNPtoQf1vrDeii39V41RlecfQC8xVspieY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xypntn5kbU4+atnMC/8haRSbucMGAGAl4WXr431y3sKiAnb6uli021U+t+/YY8C+y
+	 B8pzWU1TVIP6w9XD6bQl9F3c0IN51pwhzIShXB8y+dohiOYsr46zn4GKguPoSLGZ7f
+	 DeyYvyWhjNn5vym/JvwtmwX1kH3abHcbVtc1uCd3R2Uu54RNqscLn0eO+C4fJ4Uf4c
+	 5MoYh0KBNRnhihkwLbvzIPc81ib8959shE4La8wWtVpLBrGl2/0J65nEz8vLIm0x3f
+	 2j7J4Rj79FWg/I8XuI+3AOKzhDm+emSEvt7ddFRIAC6FpOHgfY/YWJTWvAqT96gJfp
+	 hpqotAptUQTLg==
+Date: Wed, 23 Dec 2026 13:56:54 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: Ruofan Zhu <zhuzhuzhuzai@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
 	linux-crypto@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Milan Broz <gmazyland@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
-Date: Wed, 23 Dec 2026 13:50:30 -0800
-Message-ID: <20261223215030.73433-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223212757.GK6642@quark>
-References: <20261223212757.GK6642@quark>
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: Re: [PATCH] crypto: af_alg: reject partial skcipher requests without
+ export state
+Message-ID: <20261223215654.GA2007@quark>
+References: <20261223170155.75778-1-zhuruofan.zrf@alibaba-inc.com>
+ <sashiko-outbox-286459@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -71,26 +62,28 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-286459@kernel.org>
 
-On Wed, Dec 23, 2026 at 01:27:57PM -0800, Eric Biggers wrote:
+On Wed, Dec 23, 2026 at 05:12:30PM +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Critical]
+> Won't rejecting statesize == 0 break streaming and multi-chunk AF_ALG
+> operations for every skcipher in the kernel?
 
-> The odd thing about that case is that it seems to actually want a 64-bit
-> bijection, which lib/crypto/ doesn't offer a modern primitive for since
-> it's quite a rare use case that modern primitives generally don't
-> support at all.  It might be okay to switch to the SipHash PRF and
-> accept the collision risk, similar to %p pointer hashing.  If not, I
-> think the main alternative would be a PRP built on top of SipHash using
-> a Feistel network (but that might not be worth the churn over simply
-> leaving the local XTEA code).
+Yep.
 
-I looked into it. I think the lock owner IDs should stay unique. If we
-switch to the SipHash PRF, IMO the small possibility of collision is
-still a regression.
+The current code is very confusing because the skcipher API tries to
+pretend like CRYPTO_SKCIPHER_REQ_NOTFINAL actually does something, when
+in fact it was only ever implemented for ARC4 which has now been
+removed.
 
-A Feistel network would keep them unique but I agree with you it is not
-worth the churn. I will leave the XTEA code in FUSE as it is.
+I am planning to remove the unused lskcipher and skcipher
+statesize/export/import support, which will help clear this up.
 
-Thanks
-Laveesh
+After that AF_ALG should just do what it should have done in the first
+place: special case cbc, ctr, and ecb to allow incremental operations
+for those for backwards compatibility, and reject them for all the other
+algorithms where they have never worked.
+
+- Eric
