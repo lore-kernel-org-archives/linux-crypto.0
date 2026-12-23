@@ -1,68 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797990195;
-	b=na++H/m62OqV3O0jDHfPQihrQpVEKnnBeEMcquvMJ3ZiEYC0i3JkZc8PdsZud/0Ce0RT
-	 qL0LcLM64elzLtuJ58BD2C6L6kCxo30UMxUQR/Gpx35/4N4O1J7ggP1GTHhIthocDW9uW
-	 u6PN4iQP+528tAANUOOVW4WZNP+/+hMhXOI7cjOEOH/OXUb7ZLGH0bboIQ133mBjGSUOC
-	 D9qAUKuFLovLHp0e3EAdKGTp/a8b/ysTcAhyC+LFgBgsyrnMvGmyPRcQorTEJ+IuFB5AC
-	 0kpWOG82ZV/JylBPECmOFkAb594PGkkhZ+qvwbH0Ypjw97dNmKJsHkI3W8PuNui+tbA==
+	t=1797993434;
+	b=xSNUXidVHa5py6j2adIwQliSKqZjWVC0af/uvU2xT4cQgFr3VRYZw1xappWGZJQBEixo
+	 qDrjpAMxfuVpQiXMiv1dUL9VUuv0ou0sRhWIg+3FJLCvGYabT7ucL07kvOuWUL+RIRyYT
+	 t07mgsLiJtl9HT7cEQGfKxqRb6FJepqRHAfavEgnPiX1kId4yNOPzmJ5xveODjQWXKLlE
+	 Yvqp2zS2bL3SqieWBpQLSZqZKQAhvshLuABtoyRqavUvsKzLrE5FgEg8OuQH+wOhRfIED
+	 5Ol9PMYdnf1Re8g5vr/8eW3U0hvsmoTbeyvPIC4W1Xt/PZOx96qQ355IPBvr8qNti5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797990195;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gXUUIDX9ZyrIdVUFZXM3qA/PJdJpv3jiKYqbFU0FnZQ=;
-	b=T3B7f1SWnxm1cMuoiv41vmBtqlbvqMJ158qJkEgFwLoLyiB3jRtEroDJV2WKzEmKPE8r
-	 mCCWr0cy3SfZnJAP8ZXkOtGx7XsKOJPuN9sVuXMYyW9YM/RGvaYqB8bXN+GH/CEGH/y+/
-	 09TqiEe6w3nODvDm4hBICJqGfhlhijdYPewqMzWHa1tL0tt6CKA9gV/UZU2QasNqRiE51
-	 J3x5FrjMtKw6FhW8i2xCnkLUXQvz9Jb+xrVq/LgYz77uavZV86PwXRgLwuXNtF76K0Y2f
-	 wmS6sN6eZPQ5ucVP+wzEg8HmQz99jnlM9UZqAyIgTbhBn67NQjM82V1qWrRL656FtUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797993434;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jdF10ElwS86y9+rmEygISCjsf014uOWdsxnPmIBPrrM=;
+	b=ZJMfPrBPMJAPLGyMsZOf7o3kWipnO+MzgYw82BXm7ocrFzswFBHv9tBjAmgkKkTa5wA7
+	 visQ//X7HezEvZEE2Hn1wU54qpdTA78FwngLtaHMI4OMXMasKNgunVI9Gl9Ltg2ux78QB
+	 qsn0Twvl5JyNpfsprtzXtYc4WJj/UFmZ6rq7InwLUCiRnZbW7Jy02wZXighdwitFwWRyl
+	 pca4P7zJe3cB9+sY9KZ1QrrKeIgUuOxS6T0ESzdDdpcU+xTZEWTyIIC8KSxBSqbk4p7LC
+	 oakl9wfGFiiUQVe7gXOUSu/jIvI7R1T/n7BCKBTGPvsC3puWfcDOucCLf9omtqTSpug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A87CZBJN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXmrZrc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7494606A31A;
-	Wed, 23 Dec 2026 01:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EB1606A31A;
+	Wed, 23 Dec 2026 02:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A87CZBJN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBCF1F000D9;
-	Wed, 23 Dec 2026 01:43:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gLXmrZrc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BD941F000D9;
+	Wed, 23 Dec 2026 02:37:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797990195;
-	bh=gXUUIDX9ZyrIdVUFZXM3qA/PJdJpv3jiKYqbFU0FnZQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A87CZBJNzfcMo9GhDKBXANcKuQaufBi2wU+4Wos8RsoBqE3grKvPBrAi+3k+d9kf6
-	 TUoguaboBS/7Ymm4RRnvBvCpqt/8PD5zGU94EIDT7D3H5kxq4hasEvvm/VnOORSKob
-	 hhH8o7iyY/epI67kL7PNx+pOlPTlnzpztY3j+C2UbywAmROQYjbEz46SyvFuvZijav
-	 wHVAIDqCr1bLY7Y3M2Ci3qdJuf9z+F+N4XyFwvTi1nsdGIsIlp2QfW3isjJp+oczjj
-	 lJZ1I8Y0TkNONEdwxt9t6mAMYreS2vGlYT73WcuBkU//KdVzaxowYX8VLfBWuPxITL
-	 4FzLBabEBBzcw==
-From: SJ Park <sj@kernel.org>
-To: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	Yosry Ahmed <yosry@kernel.org>,
-	hannes@cmpxchg.org,
-	nphamcs@gmail.com,
-	chengming.zhou@linux.dev,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rientjes@google.com,
-	willy@infradead.org,
-	senozhatsky@chromium.org,
-	baohua@kernel.org
-Subject: Re: [PATCH v8 00/10] Batched zswap_store() framework with compression batching
-Date: Tue, 22 Dec 2026 17:43:05 -0800
-Message-ID: <20261223014307.95163-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CACpmpod2KGWfbiVc0vSWunuE4yzVpwMxn0F62MzaQ3hheYHUuQ@mail.gmail.com>
-References: 
+	s=k20260515; t=1797993433;
+	bh=jdF10ElwS86y9+rmEygISCjsf014uOWdsxnPmIBPrrM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gLXmrZrc34umM9IjZ/bbupMiQoIg+VUjfD8A5m2vIre12jpZkf8BoOG2n66kR7XQH
+	 yl38E6r/eFZK5WdACGEhgM8QlWllsDa7o5FGPMQFY3sxUL/A7DJ/eIkifTjMQMXFJ1
+	 t5kc3nkhNlmtHckniSyD44+YCJ6hqFkz/BuF80espqdTCTWWMyDR4RRsiYcmeuShmx
+	 updoYCzcAThJ80Ki1/dc4RyfLUPc8C6VMSCRPituJbkuu5Nj459l/cURqe0gKNUdbT
+	 2Z5NDz+v9dnc/YYZTSzPwON8hsA43+e/p5Y8LjqSiW/+5+GMoMfLI41CA+4DLWLnYS
+	 PuMWC1Wu2B+qA==
+Date: Tue, 22 Dec 2026 18:37:11 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Lukas Beckmann <lbckmnn@mailbox.org>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-rt-devel@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH] lib/crypto: x86/sm3: Limit FPU sections to 4 KiB
+Message-ID: <20261223023711.GA5662@sol>
+References: <20261219-x86-sm3-fpu-chunking-v1-1-7d2a453da4d0@mailbox.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -72,30 +58,25 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219-x86-sm3-fpu-chunking-v1-1-7d2a453da4d0@mailbox.org>
 
-On Tue, 22 Dec 2026 13:58:10 -0800 "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com> wrote:
+On Sat, Dec 19, 2026 at 07:11:57PM +0100, Lukas Beckmann wrote:
+> On x86 the SM3 functions run in a single FPU critical section
+> regardless of the input size. Since FPU critical sections disable
+> preemption, large inputs can lead to high scheduling latency.
+> 
+> Process the data in chunks of at most 4KiB and allow preemption in
+> between chunks as it is already done for other x86 functions using FPU.
+> 
+> A single non-preemptible section stays under 20 us (the target suggested
+> in [1]) as long as throughput is at least ~205 MB/s.
+> 
+> [1] https://lore.kernel.org/all/CAMj1kXGRNCEkTFPGM03h1N+HtOiLVMcm89UJYMZcuWjyFAp5Ag@mail.gmail.com/
+> 
+> Signed-off-by: Lukas Beckmann <lbckmnn@mailbox.org>
 
-> On Tue, Dec 22, 2026 at 1:37 PM Yosry Ahmed <yosry@kernel.org> wrote:
-[...]
-> > I won't discuss this any further. Drop patches 5-8 if you want to make
-> > progress here.
-[...]
-> I would like to get inputs from the other zswap/MM maintainers (Nhat,
-> Johannes, Andrew).
+Applied to libcrypto-fixes.
 
-Just my two cents.  I'd suggest following Yosry's suggestion: focus on merging
-the first four patches for now.  You both agree those four patches are
-improving zswap and acceptable.  So I find no reason to  block the first four
-patches for the remaining patches.
-
-You could discuss about the remaining patches after that if you still want to.
-
-I hope both of you to have nice holidays.
-
-
-Thanks,
-SJ
-
-[...]
+- Eric
