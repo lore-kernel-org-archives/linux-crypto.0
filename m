@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798058044;
-	b=pR4cJtN6DKueU/9TrrBlWeYiVqKHcfFH8JO/pc8qj2a/r4ndZ+Vw6LihNV/zNcp/CoWE
-	 fwpRC/MrfB86n6fEmEqEjfWt1OR7hSQEqFrXep2TEi/bNvSpK6n7jwzNzAfp/lA/vOhsr
-	 fuDMKsy4PYkYI+AgAFGsPXGNaQi+G6tcD6tNUcaSd+pwMoAOtiUhh4h92G0K/1uwi+O7w
-	 xLyq/9OOT1J1fnMUdU4pnmfaMisCnTrZgMfpaBN/jp7JjFcgFsJrfpGWn/OQZ7/OHV3i8
-	 uVSbGSgkQq1o3aQYCZnW1esV3Ks89/g88PoH8m30agAJKPHDv6dmfWv6Xsgceulscsg==
+	t=1798059171;
+	b=yCHOGQPllSWtv5LTcm8S2+1IKmDaiR8B143Sb+51xyg7gHr2rZGFt/ljnUni7qh+Fxe/
+	 21c92ZRFwnxUNxbc/plNZa08u6JdakkSoV3rKp/dJypKCumovWwA8wluBzLlqNEwxanj6
+	 CuGaHZsiSaXhdhTfHm4yASf9k1zkWGHyVled8q+c/6ABBM/NTyrBV4vpcwntJv7uYsxI3
+	 ysap5kCAJw5v3xadFDj3r8co0acvcG2NLgMXHDtn5z02yFPrCUSfxpuCH9kLXeb0TsZ/C
+	 q1zZjG2A5TGy/Yaf/MvklkEeECnQ9Eyoh4LRDdOg7Si6mbZGktXVrkj9LkAyOAPUFRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798058044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798059171;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7RIaQOSNeLHvyTcguK1qW6/xtLOgWLsaBSa2pMxGexk=;
-	b=z2WQl8tI2CZK4avQ/OZs9DftXw6BiK8CZZEg2mwM7YPABeiZrIzMy96IWFWrVzMb8geT
-	 Hct2628ldIn+zFY3t2fwT+QAwR/DO4MMasc61WjYGd/8EYx3CwZZNIaJCA9K0dzlXqiv3
-	 ZUDFpUBjMPH9FaRDAY3rz/waU6xSZ+KajlsG3ul4B2Cslet8kEoHVTlKJH/CeifMVWSaF
-	 mnen3EwCc3XToGyyAeniZ0WK2tmMplBMGfwg+QIjeKzbZsZNwOLrGov+RzOi45DWfOsGG
-	 DN/laAbMdWJlDnTlmpMKkU53K39AozOy4gAsMs87Y4VdOecLBUNoLunrn2omh/s6OPA==
+	bh=4wWi+MzIoAPUJdy/+qxWciu9y38dw/Bd/bglHksI8KQ=;
+	b=MLzMjyiJs07tdAgpenTb1QWQgTQawjmHbUeaeU/P5CMO9jOaUpdIUq5CM0ADzKLQ0lP/
+	 ua1QH7tabE72FinNrQ72rkbiwICNaQGfv02QNpL1519b92YtQrXcJr2aBWEJoYHEmiakm
+	 mlbz0FejzMyFe/GbLKztyaLQ9UMqZMf1SpW1HxidnWi7N94Dr2zy8BAYnXzVrZ8J8/oF2
+	 yUh474vRV9/xTfvGbqU8bR4hzjhnaEobJJ9roL8U5GqHN1vAbzm3vlw9kkHhviFe++95J
+	 vtnoIGsP7HrBuK0bmt+UKsY20tjonxtH1uECpu8qcAmlL1q0jyFtgl809mysQMHsd6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V/ocQLzt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjmwpnCd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07DA6606A31A
-	for <linux-crypto@vger.kernel.org>; Wed, 23 Dec 2026 20:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420D9606A31F;
+	Wed, 23 Dec 2026 20:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V/ocQLzt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4EA1F000D9;
-	Wed, 23 Dec 2026 20:34:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjmwpnCd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ECF21F000DA;
+	Wed, 23 Dec 2026 20:52:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798058043;
-	bh=7RIaQOSNeLHvyTcguK1qW6/xtLOgWLsaBSa2pMxGexk=;
+	s=k20260515; t=1798059170;
+	bh=4wWi+MzIoAPUJdy/+qxWciu9y38dw/Bd/bglHksI8KQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=V/ocQLzt5OIZe89cuVXsfe0vwdK4/R+w0l8m4gW5rsiYC91N7tpvWDQfyGvvKJTEJ
-	 B60UWxMcuOWIDEzdXVVfVtF4dVOFVgLSg2fb9jVTgQalfk9Q3SuiMzPHqU/ZqmcQi4
-	 cE4ORak6XbpeiikH8IaKmUGvKNsTqtOccTpvZdws4AhDq3TIGpLa1OagKPmtaebhZK
-	 2/EfkXxN3nlkkLZMT5U6M2xg3y7NPWMuN2vaF2wLw8Q9G74YqKTBb4Zkp0uz5WQ4C/
-	 mbJ+BGkcLp/lPBD3QC7oQn045wqLDu3/90mahMFV3JQoSXf3NJujR0DtJ6qKgAeGqU
-	 JYr+XRhorEhXQ==
-Date: Wed, 23 Dec 2026 12:34:01 -0800
+	b=TjmwpnCdqjy1fSvE8txAMAMbsXwhopo3PKY+NNvR55j1yMZ+K3e+Rsd/YFLB6pTbL
+	 9RffroZHXtYdq7FJ6Qf4vnFV34g7mDUPUCozsM4exqtD3RS0XvcUD31ZzK4a99ImUZ
+	 mvRVq9IbcaVSmsmIP0wHSw39+5saITQisWUqwCG2OnNLG6gp5oaEmu+2rX9tRYBUSP
+	 NltLWCVmNmiNIP9OpQnjclr3bLV9CLIza69jMGZM4VjcmQCShNt23I5sOYDpMwVQGF
+	 PgereEkCdzeziPAWR+A8OXFXnEJZFH9Kik2mdDeubm1UTmUQIs+Kb1MrVRZy7T4rf8
+	 JhmFXqwOTdkQA==
+Date: Wed, 23 Dec 2026 12:52:49 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Shreesh Adiga <16567adigashreesh@gmail.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH] lib/crc: arm64: Replace rev64+ext with tbl for reversing
- bytes
-Message-ID: <20261223203401.GG6642@quark>
-References: <20261220133943.1347593-1-16567adigashreesh@gmail.com>
+To: Laveesh Bansal <laveeshb@laveeshbansal.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Milan Broz <gmazyland@gmail.com>, dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
+Message-ID: <20261223205249.GH6642@quark>
+References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,39 +61,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261220133943.1347593-1-16567adigashreesh@gmail.com>
+In-Reply-To: <cover.1798010647.git.laveeshb@laveeshbansal.com>
 
-On Sun, Dec 20, 2026 at 07:09:42PM +0530, Shreesh Adiga wrote:
-> Load the bswap_mask vector with contents [0xf, 0xe, ... 1, 0] and use
-> tbl with bswap_mask like x86 does with pshufb for reversing the bytes
-> of a vector to perform equivalent of rev64+ext.
+On Wed, Dec 23, 2026 at 09:28:33AM -0800, Laveesh Bansal wrote:
+> The block ciphers under CRYPTO_USER_API_ENABLE_OBSOLETE have no user in
+> the kernel. This patch series removes Anubis, Khazad, SEED, TEA, XTEA
+> and XETA. As there will be no obsolete ciphers left, the last patch in
+> this series removes the option itself.
 > 
-> This improves performance for 4kB input size and observed around 15-20%
-> speedup on Cortex-X925, X4, A720 cores using userspace benchmark
-> for the same logic.
+> I found no program that uses them. dm-crypt accepts any cipher the kernel
+> has so volumes using them are possible.
+> 
+> I found one report from 2023 of an Anubis volume. Details are in the
+> notes of patch 1.
+> 
+> Debian, Ubuntu, Fedora, RHEL, SUSE, Arch, Alpine, CachyOS, Chimera and
+> Gentoo's distribution kernel turn the option off. Azure Linux, Photon
+> and Manjaro do not build the ciphers.
+> 
+> Oracle's UEK, NixOS, Void, Deepin and Armbian do build them.
+> 
+> I built each patch with allmodconfig on arm64 and x86_64. I booted both
+> architectures before and after the series with KASAN, lockdep and the
+> crypto self-tests. I did not see any reports. Afterwards AF_ALG (with
+> af_alg_restrict=0) and dm-crypt no longer find the removed ciphers.
+> 
+> I used an LLM for research, the initial code, tests and reviews.
+> 
+> Laveesh Bansal (5):
+>   crypto: anubis - Remove the Anubis cipher
+>   crypto: khazad - Remove the Khazad cipher
+>   crypto: seed - Remove the SEED cipher
+>   crypto: tea - Remove the TEA, XTEA and XETA ciphers
+>   crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
 
-Could you clarify whether these results are for the p64 path, the p8
-path, or both?  It would also be helpful to test smaller input sizes
-such as 16, 64, 255, and 512 bytes, since this adds prologue overhead on
-every call.  If you can run a kernel on that hardware,
-CONFIG_CRC_BENCHMARK in crc_kunit benchmarks a full range of sizes.
+Thanks.  This seems to have been sent out against cryptodev/master.  We
+are in the merge window now, so it will need to be rebased against
+mainline and resent.  No hurry, since it cannot be applied until after
+v7.5-rc1 anyway.
 
-> +	// bswap_mask = {0xf, 0xe, ..., 0x0}, the tbl indices for reversing
-> +	// the bytes of a vector. The first 16 bytes of .Lbyteshift_table are
-> +	// {0xff, 0xfe, ..., 0xf0}, so load from that and clear high nibble.
-> +	adr_l		byteshift_ptr, .Lbyteshift_table
-> +	movi		v8.16b, #0xf
-> +	ld1		{bswap_mask.16b}, [byteshift_ptr]
-> +	and		bswap_mask.16b, bswap_mask.16b, v8.16b
+Commit 1 mentions that the cipher was marked as obsolete since September
+2020, but the other commits don't mention that even though it applies to
+them too.  I think it would be worth mentioning in all of them.
 
-Since crc_t10dif_pmull is expanded twice, movi + and adds 16 bytes of
-.text to save 16 bytes of .rodata, while adding extra instructions and
-latency to every call.  Did you consider storing a dedicated 16-byte
-.Lbswap_mask constant instead, or did reusing .Lbyteshift_table measure
-better due to cache footprint?
+Some of these ciphers also have an insufficient block size and/or key
+size, which might be worth mentioning too (though, sufficient sizes are
+not by themselves a sufficient reason to keep a cipher).
 
-Also, if you keep reusing .Lbyteshift_table, please update the comment
-above .Lbyteshift_table to mention that its first 16 bytes are also used
-to construct bswap_mask.
+Anyway, besides those nits this looks good unless the dm-crypt or
+cryptsetup folks have concerns.
+
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+
+Interestingly, I found an use of XTEA in fs/fuse/file.c, but it uses a
+local implementation so it is unaffected by this series.  (No surprise
+there -- there are many examples of people avoiding the crypto API due
+to it being unreliable and difficult to use.)  That code is outdated of
+course, and it probably should be replaced with SipHash.
 
 - Eric
