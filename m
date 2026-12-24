@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798092663;
-	b=KCer/DTZIYq756XEAqE1k7HMq7GvaKGUA/zVCzueOSCEfaw/FYp8mtpGVQKjktv4CuHL
-	 93Ai+hgX9XOtcrjn0b/UNLVK8Q+OTjt1hWnTtlGYNDZ32jd6ReeD+PNZox01DQSkkJtjc
-	 WAIkt/OyuCLaIEMJVrHEC/wkDRdG44VmU8/tGIJ+R9gmPP/MgZ0HXwdWDagIvo1ZA8Kb3
-	 6PpXe/AA2nZAE6OqlRMwV3Xz1yE90PocWei5WEUoeo57zrEMfuubXHSKTB8zFDJ8bKptB
-	 /RVDtsraIvioaPj/bL95NOeI26Sq+SsY6CJdPwJJZrIA13LamPu6A59Gtj4848U27Ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798092663;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798111746;
+	b=o0H5fzRKrGVKTOtW0LyDrpDunlK2R3EACzRdffDEHxS+i17TvZHE0ZiMupU3D8V+vKlP
+	 f0AGViMUnKPldxPLSM6AQW+cjooduEWsYgkf8hlH+JNmr1h3VHmZ2w3K5h6qT65iCn70H
+	 Sj80EJhM9aehXZ3POodkORk9ePklYujFCo8778HZm7FL2SSQc2qoBrd+PMbRnNtkj+J8s
+	 PWvlhosieWlgwCZlWRD4//y9QIDMKVeRfzm4WmF15ZyfdH2GLD9oJAIEM/PNUxX5TwUGs
+	 tqLxr2DEelVPvtflihyzsAOKFtFNjxQWnyEAIBsfG782L19vP8kJcG3UPDmcEh3jXzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798111746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XFO7LvSwUyzWeRynBSrWOfzUbBGaDBG9yxNW1VZhGzk=;
-	b=BYXH9Ky693igGUgl5V+3MzAQC4xdNUVeEjoDboE/t4IOomZp3uszu2vVSYJ7Ifdfi68A
-	 5o/8/mAjQ8NQq0BZH+FthQDtXodi/JBYgKZVRuUGtMrBtZUhvC2yYI/U1RI+ij4kTRrme
-	 aZOkur4S/YZPZ5mjDUqzSROZpeoAMDm0END6HhdbHXY2zF/4Oroe3uoNCvjqLQlXjvwqu
-	 rlIZzA/oHe31KfQhkJf+KlQXrTxTvncVAVUOww3X5I6bFFYwzhLf8yfLbnEwbuc8tP+yA
-	 95jR8eZ1U1kHmkXfNilpaNHHFA1AUV82j/ydF8aQa74YWpBcedekHeLuf1KuaGKJZ3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
+	b=aDeMkR6+W2ZQj7jcwn3zeag8EGuGW8/z1RHJD/mYbYS3srtBorCLIBM/MKRCrHBr9bUn
+	 fMFxDns5o8hQK5ZVLmJt5M6w+9v/OZtLLNIxL8Uu9Y/rGteG2vV1htDVsCVT+eZRR9vRN
+	 xahIwHivZqicdvWAqAiAJZv26qNk3cUYF6sFciCHx1tJbh6hythv1U3mhP4urhSbsgN/j
+	 u37G90ToxCkyaEcHBurQKgl+qcXtT6Ys9LCxAT8bKOUQde29NFHc09g3aTzqMG9ioG8jb
+	 S8lSHOmQz8ASBVHLbrIVRTF/iAZYmVdb1sSgYjtr1qmx4QQ1aKYkABIP8gCjErtQbiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvVbv8J9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qn0b9d2E;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB1F606A31A
-	for <linux-crypto@vger.kernel.org>; Thu, 24 Dec 2026 06:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB1F606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AE6606A320
+	for <linux-crypto@vger.kernel.org>; Thu, 24 Dec 2026 11:29:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AE6606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yvVbv8J9
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so356514566b.0
-        for <linux-crypto@vger.kernel.org>; Wed, 23 Dec 2026 22:11:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798092661; cv=none;
-        d=google.com; s=arc-20260327;
-        b=M4ZU4fjn20tfaZNa50w/6ev0EaPR0Qjo0pTiOtmsfkvTL7SGteciXXR93xGBC8W2a4
-         JkGsqvVf8rtFFhQHE/gM07el6rCOyxwZbjvzD+VWVPYoQC0KEk1V0JAXxaT6NZ+xr5eC
-         uvvGiDjyk8CuEQ2tI5/zsbtfgnqsnx0B9uMHtGJNEy4KiG4DiKKrcRpoXoQ1awISmZFr
-         QuSq5HqBtZWuVPabanEdIjKJrdSdPnjhsUe5jmbA00054e4XHOg9/XGsOjaQQR3HIofn
-         o1nB9K5ki1pY61RTu/P7pTyNYBRyqgd96xY/eMECCWRml+0giGp29MqOfyFzQjKBo+FA
-         +ncw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=XFO7LvSwUyzWeRynBSrWOfzUbBGaDBG9yxNW1VZhGzk=;
-        fh=04H4FoBGQgDDoNBgvCoQ++yrdLnoqee543AfP5PyI50=;
-        b=WM7lEkQ92GQt9bWVo3aUij7173rkyn59NaA6iPOEycZ53BuAVhgBH5i5PifU7VvR0m
-         N8PFgimi6Ev1PtZwtIZihS8jxpNn2v4qES7Y2mGvrn12icUlCiaKJhdsqvnuT7cVOyi9
-         gaZjpEfpLkRZPm//F8c4rlnHmbiWpp+/heSQ9wG5ft/WcZjIaFFPO+1/RPIlVfyBwjFq
-         LXrBNF6mc9cdgoyObIxBTzK5ynbGAvLgfNOqCrr1bGjCfQxFwM6unIJPbEhgwYaCi8+W
-         jAJDf++5Xdf7FNwm55vHgb5BKUzYGaMUI+QtlsYNUrpfkJwhf2O5Iupu5dVqBkHgHOCP
-         Q2xg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qn0b9d2E
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so24226945e9.2
+        for <linux-crypto@vger.kernel.org>; Thu, 24 Dec 2026 03:29:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798092661; x=1798697461; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XFO7LvSwUyzWeRynBSrWOfzUbBGaDBG9yxNW1VZhGzk=;
-        b=yvVbv8J9xbNc8Za3vogl+fZZdjdZCJgyq8pxwm3rEx+kr5NthN5HqQny+sd8BlRz72
-         +qo9S+qEyOBANe9cQ6+3g+vHkTfHRxW4oCgxaWSzMS0toVv8aBMoHKAJ6GobuHln0gSg
-         AmDE0SdzLuJAaG6CQMUtLt477ncYC+53Rx6+agKmDUg6VP5oe8+tZlPTKa7IHUZRvn3d
-         /mDEtwDPu3y1QEpgohBJSEV7v/smkWcobbF73z6IDteOuPN6+8Tutb7uVEVodfAM61rp
-         7w0BxSf3mzLJWM6KF4LENXD4TSiCWRPf5mhdElDqH7YHclL3s4aK6hQ3h3qNg19H742L
-         1Lcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798092661; x=1798697461;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798111744; x=1798716544; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XFO7LvSwUyzWeRynBSrWOfzUbBGaDBG9yxNW1VZhGzk=;
-        b=TGEu5NkWvJAssAKY9xstBTEAKRihEhn5Keb5ZsBJCaV3d/LPV3TstqfB9jibrrfKdR
-         GZOx2h0P0Z8ML55x7KP6dV3o5PuCpiswCUmFaqm59ofXlCCtqSpznEyS9mDAT5ETc/oF
-         luJldAEIeVHX7xi0cwYXGhuXQIyLy/LguM1t8U+dcSnrwNRdSyLTpjEhtmxb5TUhkKLf
-         e6U5mIc4n8YsHnGvJs3LVtRAThidxQFY8ugpKPfV492rLTDT4tOjOGyMoK5M3adbhstJ
-         500uXsDNK8XV6Gna8z38Br5vxdYgebk0fAKz3M33RIUOTxLYlOizUDl/FnDDwLgC+maW
-         CCLw==
-X-Forwarded-Encrypted: i=1; AL+hErF1rmSgfNSalQyho8ilygec85lpGEC32Q5gfywY/snkEA2jZVitG1TTES2s6CZNjtbXaMNbE64W9fhtdOw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHubnyntV/yFwsGA3ArFxwYMoXxevox4VlOVI4hcDe/vJdUWnqQ
-	T0XkJOare8aW5pvA9dn2g92+A5AJWYD3aL9K7RQGIJv1G2CN2cmu5ohq8nD8g2xUW4+3hgJnAZ/
-	rxGcIxnX4OrHeM9jhuILQrAzId37ErVk=
-X-Gm-Gg: AZFdTZfoaqhgybYrvtJih0AJigGWK+hbBy6/uyg/uBG4lCBVg0/xZNIBiC/6hE4iFjY
-	mxFeKyhy/2j7DdULionc3O/YS66uS2FuBTld3AJnHesosq9HVN8LWlE/A83H7WZvXpTzqDSanUw
-	OonvU1MiiuC0ezuKsXC/0LhMcKv+14dUyPydxA3zDitlzmAnRJmEgkADJ4bujTEoThvMv5LiRO7
-	n9j0rqteKj3XF/AcjI5bfZ/E6nBx4Ik8S4cUxXtbWvCEf6kUEZ/WqRJKcrBMYLpI6ev4GU8Z+mb
-	FhqLvPTO6KYDoX3F7GgqwEUlmGIIBTfPJk1V9meNvkQU54DVb0RGqY/YI+9OSvNYOR5yB8pHkbj
-	PBsPT0zeqxwg5tquhNbZWHo/+IjdqjR3I58iOl8jM0w7UgAZQ9L/3Yohu7w==
-X-Received: by 2002:a17:907:d301:b0:c55:90dd:4ab0 with SMTP id
- a640c23a62f3a-c59ea5fd70cmr495704966b.1.1798092661060; Wed, 23 Dec 2026
- 22:11:01 -0800 (PST)
+        bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
+        b=qn0b9d2Esl1jVRv7o5h51C/rd4b+jW89JzIMl1BrjzxM4gPBp4TNTYIShgez5LMeyJ
+         FurQTeN50fcEgvXoRmG7Gvjsc6ujvBiuHDVZzF0DA8+nI7T/0L7gat11XjUCdN0KHSKK
+         Ggi1AncKUMZeD4NV+lZTkhKK0mc3u4XWDiaPmIwXwB29OOtqOdWWgiRJxSVilWQcT1Rd
+         JrNvCYjANDCmDZm/eZn6OD4VrINQTQ9w5rjBQ7kEx5FXIkmB+IRY2/eBzgaOpC5hXyT+
+         JzZ9a7gx1op0Vx1dvsJnEE6ZFA9lXzpmt5qmUN4B1bZpg2mghoSKvAsTlWOjLo0cCfDl
+         PuTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798111744; x=1798716544;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
+        b=tPoKiNt6kx0sls033DnGseDSX87ReWMvmWq2i7RDLdMz7OLtf/qW1mUzJhdbU1XMKj
+         XlTJXUri67qU8OACnMjfxig+J4ZjDjzcRPorD7RFcVGzcMIsVZBpzf3fz8ACoE5vkyew
+         5SPXu+TJ5/ISi1ce6KuvHEjTitb7CW8dTzkoHltquYYW0p7ynrd/5reKXQeZyqoT+4tL
+         T92kqVPNT6uRZ8nfEXSM7+NSPLDrw5G+tkPzXOjWi5Fpnec9d0Kp5rISrkfN2zXgManB
+         wpPllO9j5WUuEQVPAWlZEdRvEPUMY5zZM88mj7AJS/7KQeLPgeuMIodHu+qnJy7OlRwi
+         VoLw==
+X-Forwarded-Encrypted: i=1; AL+hErFLCR1P57FkJmyzXRTU5+JIN3YR2HV98EiW6uLZBtCBgmFUfga7zFcjXZemSC958ErDnpr9xvRXyUGGnU0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHR1aZ96Z6CyB3IOxaWgQGBv//Mb+KGo9KjVIjmCffBo8G84U31
+	C74eAvKilnJ9Lzvg6oBDf/hOY04p8NZCj5O8+q/ZooNJ8PKPbl2eQW3R
+X-Gm-Gg: AZFdTZcICYM+4rf2Dz6YnM64lpsPyvV6Ce3H+CjCf4evOj5S2GViFZnMFYzp9L+SU1c
+	7uDCCfD7jUsBJfhBKwcFg7HfCRI54Yw93baWAtjpuu0SYAELqtWKBaY/y7YHhduBebmTftOXMXM
+	Fypa3dsFKZk8kAgwn/q6W6cCnzZ3nUNtvEpkzHlbQMzfBXvk6od/Y8GGCGD319bwHHHFBNCbgRT
+	VQPXq+rx2FfwfCKQDD/LrdleRnBQJjZlEyQaQQZnSPxnlaBP++9SBUPbZcesQIY9gXgjqhlr/Pr
+	zv4pNvHhyCQcRrOb/TCn7riSrbH4ymgCidibYxYcXfpUWBQ2UWDunbUGf7YpjNslk2gNn+Ab7hW
+	KDNLahr9wvPBeWeqR1nPzWkQ6nEzDbE6AJr6ijD3eDENzs5iY2AVrgCWua6MG9D8idPVFi7WtEM
+	cc4RzY8J3AVIQ/bK5hcRgfZP1PZXws8yzA+SlqtUXXNp8yIyG7KeOFsOIMWHVDDDDpXe6BRLRa2
+	OxlPywwOhR4ZKhVQtn1XcIVyr4U5Pm/UJ+u9nlR7/BzYZWyGgZpaWUgPJXkl71OjrQQItsgFS5Z
+	QQYOB8x84U8U0Y29uI9BFnRCWYItvZXhazeZKtbgGE1ybODc7fkq3hZb4ef5BW4fRGuSmjWANY4
+	=
+X-Received: by 2002:a05:600c:a46:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bdcf8bff3bmr146224185e9.33.1798111744168;
+        Thu, 24 Dec 2026 03:29:04 -0800 (PST)
+Received: from [192.168.2.14] (85-70-151-113.rcd.o2.cz. [85.70.151.113])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm29588170f8f.27.2026.12.24.03.29.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Dec 2026 03:29:03 -0800 (PST)
+Message-ID: <a81845a6-a0ab-404e-ba7c-e8c317edfcb8@gmail.com>
+Date: Thu, 24 Dec 2026 12:29:02 +0100
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -104,73 +93,42 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220133943.1347593-1-16567adigashreesh@gmail.com> <20261223203401.GG6642@quark>
-In-Reply-To: <20261223203401.GG6642@quark>
-From: Shreesh Adiga <16567adigashreesh@gmail.com>
-Date: Thu, 24 Dec 2026 11:40:49 +0530
-X-Gm-Features: Aa3M54paJ5S7wmuZ9YflKDVx70cxPI1neFhUhBruFpFzTb1EuRkDUuD3P9Mv02M
-Message-ID: <CA+-x59ZhefHq_B7fZzfN0=MNJzUmRcKC9ta7ZPp4LCmSBbUNjg@mail.gmail.com>
-Subject: Re: [PATCH] lib/crc: arm64: Replace rev64+ext with tbl for reversing bytes
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Ard Biesheuvel <ardb@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-crypto@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
+To: Eric Biggers <ebiggers@kernel.org>,
+ Laveesh Bansal <laveeshb@laveeshbansal.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
+ Ard Biesheuvel <ardb@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
+ <20261223205249.GH6642@quark>
+Content-Language: en-US
+From: Milan Broz <gmazyland@gmail.com>
+In-Reply-To: <20261223205249.GH6642@quark>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Eric,
+On 12/23/26 9:52 PM, Eric Biggers wrote:
 
-On Thu, Dec 24, 2026 at 2:04=E2=80=AFAM Eric Biggers <ebiggers@kernel.org> =
-wrote:
->
-> On Sun, Dec 20, 2026 at 07:09:42PM +0530, Shreesh Adiga wrote:
-> > Load the bswap_mask vector with contents [0xf, 0xe, ... 1, 0] and use
-> > tbl with bswap_mask like x86 does with pshufb for reversing the bytes
-> > of a vector to perform equivalent of rev64+ext.
-> >
-> > This improves performance for 4kB input size and observed around 15-20%
-> > speedup on Cortex-X925, X4, A720 cores using userspace benchmark
-> > for the same logic.
->
-> Could you clarify whether these results are for the p64 path, the p8
-> path, or both?  It would also be helpful to test smaller input sizes
-> such as 16, 64, 255, and 512 bytes, since this adds prologue overhead on
-> every call.  If you can run a kernel on that hardware,
-> CONFIG_CRC_BENCHMARK in crc_kunit benchmarks a full range of sizes.
-The speedup seems to hold for p64, for p8 it is lesser (around 5%).
-The 16 byte case seems to be slightly slower given it only uses tbl
-once, 64 bytes and above seems to be better with tbl.
-Given that it is based on a C implementation which doesn't map to same
-asm, it might not be exactly accurate.
-I only have an Android device without root access, so can't run custom
-kernel to try the crc_kunit accurately :(
+...
+>> Laveesh Bansal (5):
+>>    crypto: anubis - Remove the Anubis cipher
+>>    crypto: khazad - Remove the Khazad cipher
+>>    crypto: seed - Remove the SEED cipher
+>>    crypto: tea - Remove the TEA, XTEA and XETA ciphers
+>>    crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
 
-> > +     // bswap_mask =3D {0xf, 0xe, ..., 0x0}, the tbl indices for rever=
-sing
-> > +     // the bytes of a vector. The first 16 bytes of .Lbyteshift_table=
- are
-> > +     // {0xff, 0xfe, ..., 0xf0}, so load from that and clear high nibb=
-le.
-> > +     adr_l           byteshift_ptr, .Lbyteshift_table
-> > +     movi            v8.16b, #0xf
-> > +     ld1             {bswap_mask.16b}, [byteshift_ptr]
-> > +     and             bswap_mask.16b, bswap_mask.16b, v8.16b
->
-> Since crc_t10dif_pmull is expanded twice, movi + and adds 16 bytes of
-> .text to save 16 bytes of .rodata, while adding extra instructions and
-> latency to every call.  Did you consider storing a dedicated 16-byte
-> .Lbswap_mask constant instead, or did reusing .Lbyteshift_table measure
-> better due to cache footprint?
-I observed that we have 96 bytes of fold constants and 32 bytes of the
-byteshift_table. So I thought we could reuse it instead of adding
-another table which is only used once. I didn't really observe any
-measurable difference in both approaches given that it is done only
-once at startup and amounts to a couple of clock cycles only, even for
-small 16b cases.
+...
 
-At this point I think for reducing latency we can use another
-dedicated 16b .Lbswap_mask storage and avoid movi + and. Kindly let me
-know your thoughts on whether that is sufficient or if we should move
-loading bswap_mask inside the 128b loop only.
+> Anyway, besides those nits this looks good unless the dm-crypt or
+> cryptsetup folks have concerns.
 
-Thanks,
-Shreesh
+For cryptsetup, I think these can be removed.
+
+It would be nice if we kept the possibility of compiling an out-of-tree
+cipher module (and I know it is possible today) if anyone needs it for some
+special applications (or experiments).
+But for mainline, remove it (if there is no other internal kernel user).
+
+Milan
+
