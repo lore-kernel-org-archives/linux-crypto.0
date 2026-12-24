@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798111746;
-	b=o0H5fzRKrGVKTOtW0LyDrpDunlK2R3EACzRdffDEHxS+i17TvZHE0ZiMupU3D8V+vKlP
-	 f0AGViMUnKPldxPLSM6AQW+cjooduEWsYgkf8hlH+JNmr1h3VHmZ2w3K5h6qT65iCn70H
-	 Sj80EJhM9aehXZ3POodkORk9ePklYujFCo8778HZm7FL2SSQc2qoBrd+PMbRnNtkj+J8s
-	 PWvlhosieWlgwCZlWRD4//y9QIDMKVeRfzm4WmF15ZyfdH2GLD9oJAIEM/PNUxX5TwUGs
-	 tqLxr2DEelVPvtflihyzsAOKFtFNjxQWnyEAIBsfG782L19vP8kJcG3UPDmcEh3jXzA==
+	t=1798122267;
+	b=SF7rSi2Nn03jQj7VCDXdlC/GI9RBZkSBR9LmSZt1sOX+dnCCKXDFycCjcEYGtkn0Mbxj
+	 93BZkWueSkN+l4/3uLVUooGhFgBuzhPJbPBZt33p5+/OWydwV1yp/6HJiLRqJ6b8TZBjy
+	 ATcDzDqG56bAPWCfrZ0hgjP8NaFFBJ3vrz1+mVz1fcT5jSiJQB8C1NctZBl7sv+zyIzBS
+	 BB81DfAMYqiInzLivrZ6XwHfmbA9Vc40AjJjAkuLl5mt9dFyzspzipZlsn5zXe/ZZmP5p
+	 VWIb6/dGxF20qwS7dBwsUpQtPnPhtp420saQw4MAr7w4QuWIlLh5PElcHoAoGk7zrNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798111746;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798122267;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
-	b=aDeMkR6+W2ZQj7jcwn3zeag8EGuGW8/z1RHJD/mYbYS3srtBorCLIBM/MKRCrHBr9bUn
-	 fMFxDns5o8hQK5ZVLmJt5M6w+9v/OZtLLNIxL8Uu9Y/rGteG2vV1htDVsCVT+eZRR9vRN
-	 xahIwHivZqicdvWAqAiAJZv26qNk3cUYF6sFciCHx1tJbh6hythv1U3mhP4urhSbsgN/j
-	 u37G90ToxCkyaEcHBurQKgl+qcXtT6Ys9LCxAT8bKOUQde29NFHc09g3aTzqMG9ioG8jb
-	 S8lSHOmQz8ASBVHLbrIVRTF/iAZYmVdb1sSgYjtr1qmx4QQ1aKYkABIP8gCjErtQbiQ==
+	bh=XSCdY0LBRDIYJN1Nn7+U5JjzLJEsD6SdI5ieK6DGGLA=;
+	b=nbigK9ECV2zNRt+0VQGIzz3vn5Qd9NTOmjrMua8aJUEhBQaXxNn5VvLfH6GMRrD30iGD
+	 ZmwOHz4TcdsIJWoyaOittZSeYLVFz6WPtm+QAAErTv1sAyMfvstCT8aHFtHkUYvu0wLkt
+	 ORi/YjhYJeYgMEgdldTaXru9GW7e5Nm4YuF5u2Mfa7DIPoUyE6IDQm4vJPee4z7I4vye1
+	 UnC/gAVnBFqQy4VFqMssroch+3sG7HPNA2kIP99xm4f6S1T+4CWo85OoknC84OvpY+2Kg
+	 BMQsss6xOWqMDScPzY8A/CTxjQqd+eiz6Ctzq3yjhfanC1p/zVtogsCJPg4BGMSiC/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qn0b9d2E;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AdpqADfS;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6AE6606A320
-	for <linux-crypto@vger.kernel.org>; Thu, 24 Dec 2026 11:29:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AE6606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C749606A31F;
+	Thu, 24 Dec 2026 14:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C749606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qn0b9d2E
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so24226945e9.2
-        for <linux-crypto@vger.kernel.org>; Thu, 24 Dec 2026 03:29:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798111744; x=1798716544; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
-        b=qn0b9d2Esl1jVRv7o5h51C/rd4b+jW89JzIMl1BrjzxM4gPBp4TNTYIShgez5LMeyJ
-         FurQTeN50fcEgvXoRmG7Gvjsc6ujvBiuHDVZzF0DA8+nI7T/0L7gat11XjUCdN0KHSKK
-         Ggi1AncKUMZeD4NV+lZTkhKK0mc3u4XWDiaPmIwXwB29OOtqOdWWgiRJxSVilWQcT1Rd
-         JrNvCYjANDCmDZm/eZn6OD4VrINQTQ9w5rjBQ7kEx5FXIkmB+IRY2/eBzgaOpC5hXyT+
-         JzZ9a7gx1op0Vx1dvsJnEE6ZFA9lXzpmt5qmUN4B1bZpg2mghoSKvAsTlWOjLo0cCfDl
-         PuTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798111744; x=1798716544;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S06whaBBuHRZt5nW1qZ4+5Zkf+l/Gh7i6fjWDiS3uQE=;
-        b=tPoKiNt6kx0sls033DnGseDSX87ReWMvmWq2i7RDLdMz7OLtf/qW1mUzJhdbU1XMKj
-         XlTJXUri67qU8OACnMjfxig+J4ZjDjzcRPorD7RFcVGzcMIsVZBpzf3fz8ACoE5vkyew
-         5SPXu+TJ5/ISi1ce6KuvHEjTitb7CW8dTzkoHltquYYW0p7ynrd/5reKXQeZyqoT+4tL
-         T92kqVPNT6uRZ8nfEXSM7+NSPLDrw5G+tkPzXOjWi5Fpnec9d0Kp5rISrkfN2zXgManB
-         wpPllO9j5WUuEQVPAWlZEdRvEPUMY5zZM88mj7AJS/7KQeLPgeuMIodHu+qnJy7OlRwi
-         VoLw==
-X-Forwarded-Encrypted: i=1; AL+hErFLCR1P57FkJmyzXRTU5+JIN3YR2HV98EiW6uLZBtCBgmFUfga7zFcjXZemSC958ErDnpr9xvRXyUGGnU0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHR1aZ96Z6CyB3IOxaWgQGBv//Mb+KGo9KjVIjmCffBo8G84U31
-	C74eAvKilnJ9Lzvg6oBDf/hOY04p8NZCj5O8+q/ZooNJ8PKPbl2eQW3R
-X-Gm-Gg: AZFdTZcICYM+4rf2Dz6YnM64lpsPyvV6Ce3H+CjCf4evOj5S2GViFZnMFYzp9L+SU1c
-	7uDCCfD7jUsBJfhBKwcFg7HfCRI54Yw93baWAtjpuu0SYAELqtWKBaY/y7YHhduBebmTftOXMXM
-	Fypa3dsFKZk8kAgwn/q6W6cCnzZ3nUNtvEpkzHlbQMzfBXvk6od/Y8GGCGD319bwHHHFBNCbgRT
-	VQPXq+rx2FfwfCKQDD/LrdleRnBQJjZlEyQaQQZnSPxnlaBP++9SBUPbZcesQIY9gXgjqhlr/Pr
-	zv4pNvHhyCQcRrOb/TCn7riSrbH4ymgCidibYxYcXfpUWBQ2UWDunbUGf7YpjNslk2gNn+Ab7hW
-	KDNLahr9wvPBeWeqR1nPzWkQ6nEzDbE6AJr6ijD3eDENzs5iY2AVrgCWua6MG9D8idPVFi7WtEM
-	cc4RzY8J3AVIQ/bK5hcRgfZP1PZXws8yzA+SlqtUXXNp8yIyG7KeOFsOIMWHVDDDDpXe6BRLRa2
-	OxlPywwOhR4ZKhVQtn1XcIVyr4U5Pm/UJ+u9nlR7/BzYZWyGgZpaWUgPJXkl71OjrQQItsgFS5Z
-	QQYOB8x84U8U0Y29uI9BFnRCWYItvZXhazeZKtbgGE1ybODc7fkq3hZb4ef5BW4fRGuSmjWANY4
-	=
-X-Received: by 2002:a05:600c:a46:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bdcf8bff3bmr146224185e9.33.1798111744168;
-        Thu, 24 Dec 2026 03:29:04 -0800 (PST)
-Received: from [192.168.2.14] (85-70-151-113.rcd.o2.cz. [85.70.151.113])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm29588170f8f.27.2026.12.24.03.29.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 03:29:03 -0800 (PST)
-Message-ID: <a81845a6-a0ab-404e-ba7c-e8c317edfcb8@gmail.com>
-Date: Thu, 24 Dec 2026 12:29:02 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=AdpqADfS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798122263; x=1798381463;
+	bh=XSCdY0LBRDIYJN1Nn7+U5JjzLJEsD6SdI5ieK6DGGLA=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=AdpqADfS6wrkZ4NAzWafGaBwlD7aylUAnJ7z260geqqgwHzy7fMTfKjSpFsRPnGSr
+	 Dz3U4SpVoGK6tYSzIFg8VRGcm1qewW9qXWC/bfGLl2VVCVtjquM1UP4y3G25sMgVyG
+	 IsT7+ehi0ijKGJM+gN2RLeNQG2z7qFPyRtnqUk+y6GkQ32piTY4pHgpTPuFahmWW5x
+	 Mb7DkU+c3dkE6TGRz2OXXyvfEjT38mmog8bbLDxJ71XWAYRmIzKpWaq991YS4buOaB
+	 cQbK6PQbOP9aHJNNFMaFWGI0ZcIRn4gE10uPuqp0lBsZFn04pyEfpajW+nBqDS1EKz
+	 BlGTnGsBVv1fw==
+Date: Thu, 24 Dec 2026 14:24:17 +0000
+To: David Howells <dhowells@redhat.com>, Mimi Zohar <zohar@linux.ibm.com>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH 0/2] pkcs7/ima: Fix ML-DSA modsign blacklist fail-open and digest export
+Message-ID: <20261224142355.3088919-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 8d74bb7752b8f065149a68de30c95509580c20f6
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -93,42 +61,41 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/5] crypto: Remove the obsolete block ciphers
-To: Eric Biggers <ebiggers@kernel.org>,
- Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, linux-crypto@vger.kernel.org,
- Ard Biesheuvel <ardb@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <cover.1798010647.git.laveeshb@laveeshbansal.com>
- <20261223205249.GH6642@quark>
-Content-Language: en-US
-From: Milan Broz <gmazyland@gmail.com>
-In-Reply-To: <20261223205249.GH6642@quark>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/23/26 9:52 PM, Eric Biggers wrote:
+Hi,
 
-...
->> Laveesh Bansal (5):
->>    crypto: anubis - Remove the Anubis cipher
->>    crypto: khazad - Remove the Khazad cipher
->>    crypto: seed - Remove the SEED cipher
->>    crypto: tea - Remove the TEA, XTEA and XETA ciphers
->>    crypto: Kconfig - Remove CRYPTO_USER_API_ENABLE_OBSOLETE
+Commit f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself") repurposed sinfo->sig->m from "digest of the
+content" to "data to be verified" for signature algorithms that digest
+the data themselves, such as ML-DSA.  pkcs7_get_digest() still assumed
+the old meaning, which breaks it for ML-DSA modsigns in two
+complementary ways:
 
-...
+  1. With authenticatedAttrs, it returns the re-tagged signedAttrs blob
+     instead of the content digest (patch 1).
 
-> Anyway, besides those nits this looks good unless the dm-crypt or
-> cryptsetup folks have concerns.
+  2. Without authenticatedAttrs, it returns -EINVAL.
+     ima_collect_modsig() ignores the return code, so
+     ima_check_blacklist() calls is_binary_blacklisted(NULL, 0) and
+     hash-based revocation fails open: a module whose file hash is on
+     the system blacklist passes the check (patch 2).
 
-For cryptsetup, I think these can be removed.
+The patches are independent: each fixes one of the two cases and neither
+depends on the other to apply or to help.  Together they cover both
+failure modes -- with patch 1, the signedAttrs case stops reaching the
+fallback in patch 2 at all; with patch 2, the no-attrs case is checked
+even though patch 1 cannot produce a digest there.  They can also be
+routed separately -- patch 1 through keyrings/crypto, patch 2 through
+integrity.
 
-It would be nice if we kept the possibility of compiling an out-of-tree
-cipher module (and I know it is possible today) if anyone needs it for some
-special applications (or experiments).
-But for mainline, remove it (if there is no other internal kernel user).
+Base-commit: 86d355d34e65
 
-Milan
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ security/integrity/ima/ima_appraise.c | 11 +++++++++++
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+
+--=20
+2.51.2
 
