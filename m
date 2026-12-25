@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.77.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798198029;
-	b=Xdu/qG7fhSqwV6nvd8wMXIYsdGi90WwMpFTIhNuAtSsbUz+c5s5qTCF+5mN8uoQ/LsCD
-	 ahYgeo0uJPiX6rejcHT6RzYlbJIL57LrW5ODQR7VTQuyjNKc6P91iZNhV9P61EsBcNj/r
-	 /GaeHODE6x05YIs6uuAKIr+F4cIOKz2OSPIFKbg6iTh0hiP1naQ+5FqX9r3MEaov/x7jB
-	 gSoC+6T1quxgpAAsklQR6dG4H8WShRy1xaDWea4YKn7XSzTkLPbTjgYr49+6VS11h2qiN
-	 b4/UUJe9eW2Psrk5GyF/RqQyewrqZzhL1G++Gpl261lddFwJWsHGz1Dy+ffrUNnHJ6A==
+	t=1798201965;
+	b=e0q4ofOb1PieTMrKVUlawPOLzu30f3JUDHysp31ReJuD8wfnofSJbfTZWlYQfARcE3/+
+	 9gfOgtAkCdCquXLUWW6C0pqPZpwcy6isk0sbo+HNTs9hObuhgk/CesRL50evHK0Ud3ZLZ
+	 ekOLitguS6oGMx/usQD2TMxyZEp3M6qBZEMsGoPV46Baxb0n6IPi6kpKM4iZDvxxk15xA
+	 2UyhiAVfl3FjYn8r+6TIoWrWq945y5dqn+GwwudM2loZig9uboajW5dGY7ytAthE0/RPI
+	 Fkmefh1DtU7KHlb3jcokQTvCg0xGgt87pfhjW8wmKQtSRIRl/GYFK32q0k5Rv9+L5TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798198029;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5PzkcqRWdSJl9+wo1DhwLGmA7K62r5NtCxqWimzszAU=;
-	b=USapaYbyMiVNjk/4FUC2XOw979xs/4JwxNRXrAmdsI37q/zbzJFsBLsSgI3mPgy+yKey
-	 taHr4AHmSo38RKDSn1FNLj2M5QFInl8GxssZBmMu/W8b/144Y+7mADFoIMuz2wqeKA0qg
-	 wbhvvKQW+UZZGv6meRgzxgT4ltUK7kW6c3yimQhJ9llDiv1E4nyFY79dbFOJVJGBvmQLP
-	 MJmbT2rrSk1VxmfuQMS2JdD9dsIQD17P8137BMvl5kKa/OLLszCRTz657+VXLGbiCC1ib
-	 U+GtVhewYjYtn6nES9HRyhUf9sL9a7HuZz9Tw1waSron5IVyU48jhk0pZviFya0Sgyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798201965;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-Id:References:In-Reply-To:Mime-Version:X-Mailer:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=44AVK5uaj2Lagxtz/vG8xA7EKV/05mmaEJ1KJCI8llY=;
+	b=vEcStj7qr+GsO+4sg2rnWRR/ATWnjQCyxhWN1oxiwLpYH61V4OtGm5L2ggQ/4qTgB2gt
+	 DDbIerMhfhXP04ECHV+hpThUEMekCHo1crsg9nXFKCOWN5qbVMK9pxaYSTs196RciVnD1
+	 P14Uz1JG5nl0vUT2ZbsSgw8SwZDxZZwQFiOrQWO9+U/KHmZSJb0/RnPaS/GK9kbV2QzkT
+	 8RyOBhggnw5O8HoSUE5qlyfBtSo39N8fL3GwXq6pFFny/mIw4gmXaAqD2ic3U7jipZMCh
+	 aB6yZTCHab6VvY0b6rFFxGgitOiMIyWxYrbM4HXbtesyu+jJPX1XGWsIP7AEZ79vwIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=J8rbrxob;
-	arc=none smtp.remote-ip=185.70.43.102
-Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
+	dmarc=pass header.from=email.cz;
+	spf=pass smtp.mailfrom=email.cz;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=d0BuBwuU;
+	arc=none smtp.remote-ip=77.75.77.23
+Received: from mxc.seznam.cz (mxc.seznam.cz [77.75.77.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AEB606A31A;
-	Fri, 25 Dec 2026 11:27:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7AEB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F2B606A31A;
+	Fri, 25 Dec 2026 12:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F2B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=J8rbrxob
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798198026; x=1798457226;
-	bh=5PzkcqRWdSJl9+wo1DhwLGmA7K62r5NtCxqWimzszAU=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=J8rbrxobxbx4TxRb8VjCHuEsFV/9KUxT8gQKbdIngKKIqqoUTG/oaUpfuWUPMLfsD
-	 t0XRRFrv50nuZZa52JuaEj87nM7n37+Q8e+APm+pvwykStNkVBg3FXoflucg7Q8cLa
-	 ADX9JTw0/oxw1VE7+RSQH50j97liuE0XzvYYvDzC+HZxBbBaqPd04sPVJYFZtHefqD
-	 gj3TFYVKX638TYmsSPreQEo9CLPV9KL1gDcxkcFZ6JtwYRsYU3mBPuslkSeQzeTCWI
-	 NfFFPS+quwqKmkvN4pL3DDdq8fQ7L6Uk/S8zzHfxrdI66a7HumEdFlCjaFMic89lLA
-	 iKCDunvEbkLCg==
-Date: Fri, 25 Dec 2026 11:26:59 +0000
-To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v3 1/2] pkcs7: Fix digest export for ML-DSA signatures
-Message-ID: <20261225112638.3254756-1-rc4d5a@protonmail.com>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: 287729bf76f48f91e962f26cc553acdd1f3d99ea
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=d0BuBwuU
+Received: from email.seznam.cz
+	by smtpc-mxc-6cd498db94-s8jmp
+	(smtpc-mxc-6cd498db94-s8jmp [2a02:598:96:8a00::1200:597])
+	id 4e51b29ab0a500304edf3c82;
+	Fri, 25 Dec 2026 13:31:47 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1798201907; bh=44AVK5uaj2Lagxtz/vG8xA7EKV/05mmaEJ1KJCI8llY=;
+	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=d0BuBwuUkifUYse3nx0wNaQEeRVA/LwLcXZ/+QCGsjZuDN3Mdt5ln4egpVl1KK5CV
+	 3PdGo5TuYtdwC4DG+EhJ3zZylDf3sS+dh/WGU0Hjegfl8z/7dm+cqp796v7DkfAMvE
+	 K9NzKEmSsAaEK8W1zNvnortLTZfak37K1w3uID1jeRh6gFLOgg57OpHfI74dSnjNrC
+	 j9OAzaFa+kapQUXaU78ilT4b1H1LnRQ4huYMdT79Itd5uqI7pP0PDsNofWGGO+8h9C
+	 YYPpbMNpOCjCwFYGlihmvtU93QcwIfNuBYLJIjWoM8FZk7N4hP2AmL1+j7EZWnbVWT
+	 l4BpYWS41MFJQ==
+Received: from 184-143.ktuo.cz (184-143.ktuo.cz [82.144.143.184])
+	by email.seznam.cz (szn-email-ebox-5.1.48) with HTTP;
+	Fri, 25 Dec 2026 13:31:31 +0100 (CET)
+From: "Tomas Paukrt" <tomaspaukrt@email.cz>
+To: "Eric Biggers" <ebiggers@kernel.org>
+Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Frank Li" <Frank.Li@nxp.com>,
+	"Sascha Hauer" <s.hauer@pengutronix.de>,
+	"Pengutronix Kernel Team" <kernel@pengutronix.de>,
+	"Fabio Estevam" <festevam@gmail.com>,
+	"Radu Solea" <radu.solea@nxp.com>,
+	"Franck LENORMAND" <franck.lenormand@nxp.com>,
+	"Leonard Crestez" <cdleonard@gmail.com>,
+	"Marek Vasut" <marex@denx.de>,
+	<linux-crypto@vger.kernel.org>,
+	<imx@lists.linux.dev>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: =?utf-8?q?Re=3A_=5BPATCH_v2_6/7=5D_crypto=3A_mxs-dcp_-_Keep_the_s?=
+	=?utf-8?q?tate_of_a_hash_in_the_request?=
+Date: Fri, 25 Dec 2026 13:31:30 +0100 (CET)
+Message-Id: <}j.Zswl.10M0COO36{J.1hBc8Y@seznam.cz>
+References: <20261220190011.313877-1-tomaspaukrt@email.cz>
+	<20261220190011.313877-7-tomaspaukrt@email.cz>
+	<20261220194742.GA6798@quark>
+	<1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
+	<20261222211847.GC1103432@google.com>
+In-Reply-To: <20261222211847.GC1103432@google.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,86 +85,32 @@ List-Subscribe: <mailto:linux-crypto+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0 (szn-mime-2.2.28)
+X-Mailer: szn-email-ebox-5.1.48
+Content-Type: text/plain;
+	charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-pkcs7_get_digest() hands callers the digest of a message's content.
-Its only in-tree caller, ima_collect_modsig(), checks module hashes
-against the binary blacklist with it.
+Hi Eric,
 
-Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
-digestion it wants itself"), ->m holds the data to be verified for
-signature algorithms that digest the data themselves, such as ML-DSA,
-rather than a content digest: the raw content when the message has no
-authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
-pkcs7_get_digest() consequently returns -EINVAL in the former case
-("No digest available") and the signedAttrs blob in the latter, which
-is not a digest of the content.
+You are right, and I was wrong about digest(). I had only tested it from=
 
-With authenticatedAttrs, pkcs7_digest() has already verified the
-messageDigest attribute against the digest it computed over the
-content, so return the attribute value in that case: it is the content
-digest under the signer's digest algorithm.  Without authenticatedAttrs
-there is no content digest, and -EINVAL is still returned as before.
+one thread. When a thread and a timer in softirq context both call
+digest() on the same tfm, about 1 % of the digests on my i.MX6ULL board
+are wrong, and all of the calls return 0. The mutex in atomic context
+and the broken export() / import() are real as well.
 
-For algorithms that don't take the data directly, the exported digest
-is unchanged.
+So the first patch of v3 will remove the current hashes, with Cc stable.=
 
-Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
-n it wants itself")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
----
-v3:
- - Resending unchanged together with a reworked patch 2/2.
 
-v2:
- - Resending unchanged together with a reworked patch 2/2.
+I would still like to add them back with a new implementation, as the
+last patch of the series, so it can be left out if it is not wanted. It
+keeps the state of a hash in the request, has no mutex, and
+export() / import() work. The same test gives no wrong digests with it.
 
-Verified dynamically in QEMU against the current tree with a
-detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
-pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
-under the signer's sha256 instead of the content's sha256.  With this
-change applied, it returns the 32-byte sha256 content digest instead.
-The certificate in the message verifies.
+It can also speed up IPsec, although it is not used there by default.
+With AES and HMAC in hardware, my board receives about 70 Mbit/s. With
+only AES in hardware it is 53, and with everything in software 47. When
+sending, the gain is smaller.
 
-AI Disclosure: An AI assistant was used to assist with the analysis
-and testing. I have verified the issue, the fix, and the test results
-myself and take responsibility for this contribution, per
-Documentation/process/coding-assistants.rst.
-
- crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
-/pkcs7_verify.c
-index dc9b69478a52..1a44b70ed9d3 100644
---- i/crypto/asymmetric_keys/pkcs7_verify.c
-+++ w/crypto/asymmetric_keys/pkcs7_verify.c
-@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
-t u8 **buf, u32 *len,
- =09=09=09=09 * intermediate digest. */
- =09}
-=20
--=09*buf =3D sinfo->sig->m;
--=09*len =3D sinfo->sig->m_size;
-+=09/*
-+=09 * For a signature algorithm that digests the data itself (e.g.
-+=09 * ML-DSA), ->m holds the signed data rather than a digest of the
-+=09 * content.  With authenticatedAttrs, the content digest has already
-+=09 * been checked against the messageDigest attribute, so return that
-+=09 * instead of the signed data.
-+=09 */
-+=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
-+=09=09*buf =3D sinfo->msgdigest;
-+=09=09*len =3D sinfo->msgdigest_len;
-+=09} else {
-+=09=09*buf =3D sinfo->sig->m;
-+=09=09*len =3D sinfo->sig->m_size;
-+=09}
-=20
- =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
- =09=09=09 sinfo->sig->hash_algo);
---=20
-2.51.2
-
+Tomas
