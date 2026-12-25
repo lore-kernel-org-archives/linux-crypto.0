@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798203129;
-	b=j7Fbnc5+3nkbRv5jdo/fp7GjLHEffYo4cCpUe6wsurxd9kKCHluiFmOInWXZWXIsIYcG
-	 P6CPq76hWs7on7lpXISf2UBTczSngm7XBAb+W5VErGBsw2XVpuC92EhV81c0DmCXbj61L
-	 MMzszdn3libTrW5PpIP6xCelY1gmCpOTZD+WzIfH29vIRrn18T5EQbkqCuoyF613Sp72q
-	 9sW16Xdgp8N32fZKD4SWs+VYL0KL19j7cKHCVZOiryef3lSfmXnOV13SYAylMnKin7oOP
-	 YW2BKnh//wNYuQpru+aVWmaLirnLSsy8bAOy35u+p5tdbrJROxAPCemU2CwTcQi8lUA==
+	t=1798203128;
+	b=hZJnMoYffY9Ud9vHx9ud8NB2ckrzJUgdSxNPqBRUMVUHTEB31c9koiTQLo/2d39r73Ky
+	 JFaTRhjFAEIQQADOLLL+EWgNz3uhGgN+Cm+geY08frZjXCISkIfzT2tByCcrZ7i7WPLDS
+	 aMvZPVaJ2qDivwKsps2eZKHx9Ik/hcuIBthrOk+PhnhWi/rx+RsxoYJiFZddbwoPxorHA
+	 wrsYP011x324YJAkPUIyrl2xjSx3fTdkuJ8Rt+vC+WwKqCbj/PsknodwsqYwSSeOcq4gy
+	 3XNabOVOqYwv1ZAyWA2Lra5SATDK6VNGw/ig7HHE5NCoUQ7Crf2fhuNIsx5MfVqMgqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798203129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798203128;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YB55iAyOaETaHJEy2zCNEKtd9JhiORafdxeZ0VPN3rc=;
-	b=eecECz9x/2HmMC88Wc1GLN2WtVFVGeb5qiZnAY+RXn/OFyyav8DiWfBRdXY/QO20mu9g
-	 TVbj0YLUBRJ+UaG9W8xY57OmNiVZBEnunWGyp/86w3zTc00Q6CThBQov+Quk1PHGC3SAL
-	 P/N1vu6y6aeFv9C3wOYSFmTdT1o8pRJBaOHfUFNtxWoCfeBZo9zvn72RZi7+HYCRYfs64
-	 k6kT84nxQTxFmP2HNleaiybidr1xsa0jjxy6FKHjAq3OGjGl67qrItLZuASRF+ABipweF
-	 VPTfGXxDtMF0CKwNzb7OFKOlZ2Y9IyefZwNFvM5T7HDeQZaF5icJ4+zN/GWOmYwrHCA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=oG8gN3/KlEnU/Z0uMXOyeDCivg4cJib3SzKGLTP3flc=;
+	b=wa76xUvQcG5gKNFTIhNQRnE632A7v15sQlOdc1Y88OBrYksybajLCtaHwyJWz8LyewQe
+	 y1IR1jLRicOzPPMEQwEd0IevbogHhY2TWs3E7hFqPmauHZPBrnV5wQ18RQPUWxcQY3Lxk
+	 I6+6kBxRDvs8QS/dN9WXEpy304BuEHTF2PTS9I6mOXl6ZBGGYSlLV2dXTq9eqPhFyaoSH
+	 67M0Q1weMH76RL8XAhmjz/NJG4Dc/9I/EI0rKbPbmBNP46FxG5SMmKkT7DYMifDVEFlID
+	 H1P80oGgBuaQQJWDekMDXIdHWdAmx55OxfMTEKwZ544YYHAIE6nRNMRMFqLOzinif4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=email.cz;
 	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lPfUqYx9;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=kF6J3JRH;
 	arc=none smtp.remote-ip=77.75.76.210
 Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947B0606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB47606A31F;
 	Fri, 25 Dec 2026 12:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947B0606A320
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CB47606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=lPfUqYx9
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=kF6J3JRH
 Received: from email.seznam.cz
 	by smtpc-mxd-6d8fb8bb44-lmf29
 	(smtpc-mxd-6d8fb8bb44-lmf29 [2a02:598:96:8a00::1200:713])
-	id 3178391dcf8c8bb731f6b705;
-	Fri, 25 Dec 2026 13:51:36 +0100 (CET)
+	id 1215db4dece169e7129b5555;
+	Fri, 25 Dec 2026 13:51:19 +0100 (CET)
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1798203096; bh=YB55iAyOaETaHJEy2zCNEKtd9JhiORafdxeZ0VPN3rc=;
+	t=1798203079; bh=oG8gN3/KlEnU/Z0uMXOyeDCivg4cJib3SzKGLTP3flc=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	b=lPfUqYx93EGa7OyD3G+f0ADIkwcR0viAOjE8g8eAemOdkPiZLIwpgXOMGJBukQn74
-	 m0oxNYz7Nl4iO9flKYB5hz9EEsRRfYxGTjFuSxKqnNTmchSjvBbtp/ysemtTDcAp3y
-	 EfJxoYeHjSAnVGB8FfkTN00xibVb/qvKljVu8yhByzPR5vlPBnU5NBlJbL3XumokKw
-	 KNfMBWrL3EaO8HaoJ2L2QxqH/wSLODvDyUfwJZn7I7y+l8zbF9EvoIlUy7fzi70xGf
-	 Ke3s1JTpRrcnlj8QdJ/2YAZAeggl1ZzfEC/nMOAsuNwVCnDGJ8VubzUAnpayNvI18y
-	 bd0lz1SYx4Gig==
+	b=kF6J3JRHfEAq6a8pDHAQtDtYYRrtJZ2I6R9lNRBEOSEEZT+3o9rxM5uPVYi13ZqCS
+	 0EVZBoEhJe6xr88kU7Faa8VUr/FHE7KHKiXoHk8ilUUIVSG8IJgqMAVFsOV/4iwpkE
+	 VUQlJAZhODgW0FoZS3EuG6PWZI4qPuCY8vZNBjwJvMso1E/DJ5pgUUyrkCevP+DPbJ
+	 /Y9O8w++GUCEOJTboyB29NZsEfUO1QIGVYRz8p2a7KB4+zcYmxEUIYEcviFqEjiFJb
+	 z3mqBiLkrISzy3Tg7TN8GHsbKXFjKBMwQDWcel29wx4W0v0wjOXLB+wGOmKS9utkIj
+	 DrZc+QuCe907Q==
 Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
 	by smtpd-relay-5dfd47847-bx6cb (szn-email-smtpd/2.1.9) with ESMTPSA
-	id cdfbe1d9-2802-48db-9177-5fc07adff6da;
-	Fri, 25 Dec 2026 13:51:30 +0100
+	id 2afa0755-0192-49cb-a910-1db4c8444eac;
+	Fri, 25 Dec 2026 13:51:19 +0100
 From: Tomas Paukrt <tomaspaukrt@email.cz>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>
@@ -68,14 +67,11 @@ Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
 	linux-crypto@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/6] crypto: mxs-dcp - Remove the broken hashes
-Date: Fri, 25 Dec 2026 13:48:32 +0100
-Message-ID: <20261225124926.3025114-2-tomaspaukrt@email.cz>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/6] crypto: mxs-dcp - Fixes and faster request processing
+Date: Fri, 25 Dec 2026 13:48:31 +0100
+Message-ID: <20261225124926.3025114-1-tomaspaukrt@email.cz>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225124926.3025114-1-tomaspaukrt@email.cz>
-References: <20261225124926.3025114-1-tomaspaukrt@email.cz>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -87,592 +83,177 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The state of a hash is kept in the hardware and in the context of the
-transform, and partial blocks are collected in a bounce buffer that is
-shared by all requests. The hashes of concurrent requests are therefore
-mixed up, and the driver returns wrong digests without any error. This
-includes digest(), if the requests use the same transform: with a thread
-and a timer hashing at the same time, about 1 % of the digests were
-wrong on i.MX6ULL.
+Hello,
 
-Moreover, update(), final() and digest() take a mutex even in atomic
-context, and export() and import() do not carry the state of the hash.
+this series fixes several bugs of the i.MX DCP driver and removes most
+of the overhead that the driver adds to each request.
 
-This cannot be fixed by a small patch, so remove the hashes. The
-software implementations (CRYPTO_SHA1 and CRYPTO_SHA256) are used
-instead, so they have to be enabled if the hashes are needed.
+Patches 1 to 3 are fixes:
 
-Suggested-by: Eric Biggers <ebiggers@kernel.org>
-Fixes: 15b59e7c3733 ("crypto: mxs - Add Freescale MXS DCP driver")
-Cc: stable@vger.kernel.org # v6.12+: e06ab2e9fb09: crypto: mxs-dcp - Fix softirq locking and completion
-Cc: stable@vger.kernel.org # v6.12+: fbdcf4044e21: crypto: mxs-dcp - initialize queues before requesting IRQs
-Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
----
- drivers/crypto/Kconfig   |   1 -
- drivers/crypto/mxs-dcp.c | 454 +--------------------------------------
- 2 files changed, 3 insertions(+), 452 deletions(-)
+ - Patch 1 removes the hashes, as they return wrong digests for
+   concurrent requests.
+ - Patch 2 fixes a wrong CBC output IV of requests whose length is a
+   multiple of the bounce buffer size and whose data ends at the end of
+   a scatterlist entry that is not the last one.
+ - Patch 3 does not allow unbinding the device through sysfs, as the
+   transforms that exist at that time keep using the freed device.
 
-diff --git a/drivers/crypto/Kconfig b/drivers/crypto/Kconfig
-index 62322731e3c7..ffadde5f0e40 100644
---- a/drivers/crypto/Kconfig
-+++ b/drivers/crypto/Kconfig
-@@ -470,7 +470,6 @@ config CRYPTO_DEV_MXS_DCP
- 	select CRYPTO_ECB
- 	select CRYPTO_AES
- 	select CRYPTO_SKCIPHER
--	select CRYPTO_HASH
- 	help
- 	  The Freescale i.MX23/i.MX28 has SHA1/SHA256 and AES128 CBC/ECB
- 	  co-processor on the die.
-diff --git a/drivers/crypto/mxs-dcp.c b/drivers/crypto/mxs-dcp.c
-index b0e21aaeaac0..ac021eccf051 100644
---- a/drivers/crypto/mxs-dcp.c
-+++ b/drivers/crypto/mxs-dcp.c
-@@ -18,32 +18,14 @@
- #include <soc/fsl/dcp.h>
- 
- #include <crypto/aes.h>
--#include <crypto/sha1.h>
--#include <crypto/sha2.h>
--#include <crypto/internal/hash.h>
- #include <crypto/internal/skcipher.h>
- #include <crypto/scatterwalk.h>
- 
- #define DCP_MAX_CHANS	4
- #define DCP_BUF_SZ	PAGE_SIZE
--#define DCP_SHA_PAY_SZ  64
- 
- #define DCP_ALIGNMENT	64
- 
--/*
-- * Null hashes to align with hw behavior on imx6sl and ull
-- * these are flipped for consistency with hw output
-- */
--static const uint8_t sha1_null_hash[] =
--	"\x09\x07\xd8\xaf\x90\x18\x60\x95\xef\xbf"
--	"\x55\x32\x0d\x4b\x6b\x5e\xee\xa3\x39\xda";
--
--static const uint8_t sha256_null_hash[] =
--	"\x55\xb8\x52\x78\x1b\x99\x95\xa4"
--	"\x4c\x93\x9b\x64\xe4\x41\xae\x27"
--	"\x24\xb9\x6f\x99\xc8\xf4\xfb\x9a"
--	"\x14\x1c\xfc\x98\x42\xc4\xb0\xe3";
--
- /* DCP DMA descriptor. */
- struct dcp_dma_desc {
- 	uint32_t	next_cmd_addr;
-@@ -60,8 +42,6 @@ struct dcp_dma_desc {
- struct dcp_coherent_block {
- 	uint8_t			aes_in_buf[DCP_BUF_SZ];
- 	uint8_t			aes_out_buf[DCP_BUF_SZ];
--	uint8_t			sha_in_buf[DCP_BUF_SZ];
--	uint8_t			sha_out_buf[DCP_SHA_PAY_SZ];
- 
- 	uint8_t			aes_key[2 * AES_KEYSIZE_128];
- 
-@@ -84,7 +64,6 @@ struct dcp {
- };
- 
- enum dcp_chan {
--	DCP_CHAN_HASH_SHA	= 0,
- 	DCP_CHAN_CRYPTO		= 2,
- };
- 
-@@ -93,11 +72,6 @@ struct dcp_async_ctx {
- 	enum dcp_chan	chan;
- 	uint32_t	fill;
- 
--	/* SHA Hash-specific context */
--	struct mutex			mutex;
--	uint32_t			alg;
--	unsigned int			hot:1;
--
- 	/* Crypto-specific context */
- 	struct crypto_skcipher		*fallback;
- 	unsigned int			key_len;
-@@ -111,16 +85,6 @@ struct dcp_aes_req_ctx {
- 	struct skcipher_request fallback_req;	// keep at the end
- };
- 
--struct dcp_sha_req_ctx {
--	unsigned int	init:1;
--	unsigned int	fini:1;
--};
--
--struct dcp_export_state {
--	struct dcp_sha_req_ctx req_ctx;
--	struct dcp_async_ctx async_ctx;
--};
--
- /*
-  * There can even be only one instance of the MXS DCP due to the
-  * design of Linux Crypto API.
-@@ -601,322 +565,6 @@ static int mxs_dcp_paes_init_tfm(struct crypto_skcipher *tfm)
- 	return 0;
- }
- 
--/*
-- * Hashing (SHA1/SHA256)
-- */
--static int mxs_dcp_run_sha(struct ahash_request *req)
--{
--	struct dcp *sdcp = global_sdcp;
--	int ret;
--
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct dcp_dma_desc *desc = &sdcp->coh->desc[actx->chan];
--
--	dma_addr_t digest_phys = 0;
--	dma_addr_t buf_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_in_buf,
--					     DCP_BUF_SZ, DMA_TO_DEVICE);
--
--	ret = dma_mapping_error(sdcp->dev, buf_phys);
--	if (ret)
--		return ret;
--
--	/* Fill in the DMA descriptor. */
--	desc->control0 = MXS_DCP_CONTROL0_DECR_SEMAPHORE |
--		    MXS_DCP_CONTROL0_INTERRUPT |
--		    MXS_DCP_CONTROL0_ENABLE_HASH;
--	if (rctx->init)
--		desc->control0 |= MXS_DCP_CONTROL0_HASH_INIT;
--
--	desc->control1 = actx->alg;
--	desc->next_cmd_addr = 0;
--	desc->source = buf_phys;
--	desc->destination = 0;
--	desc->size = actx->fill;
--	desc->payload = 0;
--	desc->status = 0;
--
--	/*
--	 * Align driver with hw behavior when generating null hashes
--	 */
--	if (rctx->init && rctx->fini && desc->size == 0) {
--		struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--		const uint8_t *sha_buf =
--			(actx->alg == MXS_DCP_CONTROL1_HASH_SELECT_SHA1) ?
--			sha1_null_hash : sha256_null_hash;
--		memcpy(sdcp->coh->sha_out_buf, sha_buf, halg->digestsize);
--		ret = 0;
--		goto done_run;
--	}
--
--	/* Set HASH_TERM bit for last transfer block. */
--	if (rctx->fini) {
--		digest_phys = dma_map_single(sdcp->dev, sdcp->coh->sha_out_buf,
--					     DCP_SHA_PAY_SZ, DMA_FROM_DEVICE);
--		ret = dma_mapping_error(sdcp->dev, digest_phys);
--		if (ret)
--			goto done_run;
--
--		desc->control0 |= MXS_DCP_CONTROL0_HASH_TERM;
--		desc->payload = digest_phys;
--	}
--
--	ret = mxs_dcp_start_dma(actx);
--
--	if (rctx->fini)
--		dma_unmap_single(sdcp->dev, digest_phys, DCP_SHA_PAY_SZ,
--				 DMA_FROM_DEVICE);
--
--done_run:
--	dma_unmap_single(sdcp->dev, buf_phys, DCP_BUF_SZ, DMA_TO_DEVICE);
--
--	return ret;
--}
--
--static int dcp_sha_req_to_buf(struct crypto_async_request *arq)
--{
--	struct dcp *sdcp = global_sdcp;
--
--	struct ahash_request *req = ahash_request_cast(arq);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--
--	uint8_t *in_buf = sdcp->coh->sha_in_buf;
--	uint8_t *out_buf = sdcp->coh->sha_out_buf;
--
--	struct scatterlist *src;
--
--	unsigned int i, len, clen, oft = 0;
--	int ret;
--
--	int fin = rctx->fini;
--	if (fin)
--		rctx->fini = 0;
--
--	src = req->src;
--	len = req->nbytes;
--
--	while (len) {
--		if (actx->fill + len > DCP_BUF_SZ)
--			clen = DCP_BUF_SZ - actx->fill;
--		else
--			clen = len;
--
--		scatterwalk_map_and_copy(in_buf + actx->fill, src, oft, clen,
--					 0);
--
--		len -= clen;
--		oft += clen;
--		actx->fill += clen;
--
--		/*
--		 * If we filled the buffer and still have some
--		 * more data, submit the buffer.
--		 */
--		if (len && actx->fill == DCP_BUF_SZ) {
--			ret = mxs_dcp_run_sha(req);
--			if (ret)
--				return ret;
--			actx->fill = 0;
--			rctx->init = 0;
--		}
--	}
--
--	if (fin) {
--		rctx->fini = 1;
--
--		/* Submit whatever is left. */
--		if (!req->result)
--			return -EINVAL;
--
--		ret = mxs_dcp_run_sha(req);
--		if (ret)
--			return ret;
--
--		actx->fill = 0;
--
--		/* For some reason the result is flipped */
--		for (i = 0; i < halg->digestsize; i++)
--			req->result[i] = out_buf[halg->digestsize - i - 1];
--	}
--
--	return 0;
--}
--
--static int dcp_chan_thread_sha(void *data)
--{
--	struct dcp *sdcp = global_sdcp;
--	const int chan = DCP_CHAN_HASH_SHA;
--
--	struct crypto_async_request *backlog;
--	struct crypto_async_request *arq;
--	int ret;
--
--	while (!kthread_should_stop()) {
--		set_current_state(TASK_INTERRUPTIBLE);
--
--		spin_lock_bh(&sdcp->lock[chan]);
--		backlog = crypto_get_backlog(&sdcp->queue[chan]);
--		arq = crypto_dequeue_request(&sdcp->queue[chan]);
--		spin_unlock_bh(&sdcp->lock[chan]);
--
--		if (!backlog && !arq) {
--			schedule();
--			continue;
--		}
--
--		set_current_state(TASK_RUNNING);
--
--		if (backlog) {
--			local_bh_disable();
--			crypto_request_complete(backlog, -EINPROGRESS);
--			local_bh_enable();
--		}
--
--		if (arq) {
--			ret = dcp_sha_req_to_buf(arq);
--			local_bh_disable();
--			crypto_request_complete(arq, ret);
--			local_bh_enable();
--		}
--	}
--
--	return 0;
--}
--
--static int dcp_sha_init(struct ahash_request *req)
--{
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--
--	struct hash_alg_common *halg = crypto_hash_alg_common(tfm);
--
--	/*
--	 * Start hashing session. The code below only inits the
--	 * hashing session context, nothing more.
--	 */
--	memset(actx, 0, sizeof(*actx));
--
--	if (strcmp(halg->base.cra_name, "sha1") == 0)
--		actx->alg = MXS_DCP_CONTROL1_HASH_SELECT_SHA1;
--	else
--		actx->alg = MXS_DCP_CONTROL1_HASH_SELECT_SHA256;
--
--	actx->fill = 0;
--	actx->hot = 0;
--	actx->chan = DCP_CHAN_HASH_SHA;
--
--	mutex_init(&actx->mutex);
--
--	return 0;
--}
--
--static int dcp_sha_update_fx(struct ahash_request *req, int fini)
--{
--	struct dcp *sdcp = global_sdcp;
--
--	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--
--	int ret;
--
--	/*
--	 * Ignore requests that have no data in them and are not
--	 * the trailing requests in the stream of requests.
--	 */
--	if (!req->nbytes && !fini)
--		return 0;
--
--	mutex_lock(&actx->mutex);
--
--	rctx->fini = fini;
--
--	if (!actx->hot) {
--		actx->hot = 1;
--		rctx->init = 1;
--	}
--
--	spin_lock_bh(&sdcp->lock[actx->chan]);
--	ret = crypto_enqueue_request(&sdcp->queue[actx->chan], &req->base);
--	spin_unlock_bh(&sdcp->lock[actx->chan]);
--
--	wake_up_process(sdcp->thread[actx->chan]);
--	mutex_unlock(&actx->mutex);
--
--	return ret;
--}
--
--static int dcp_sha_update(struct ahash_request *req)
--{
--	return dcp_sha_update_fx(req, 0);
--}
--
--static int dcp_sha_final(struct ahash_request *req)
--{
--	ahash_request_set_crypt(req, NULL, req->result, 0);
--	req->nbytes = 0;
--	return dcp_sha_update_fx(req, 1);
--}
--
--static int dcp_sha_finup(struct ahash_request *req)
--{
--	return dcp_sha_update_fx(req, 1);
--}
--
--static int dcp_sha_digest(struct ahash_request *req)
--{
--	int ret;
--
--	ret = dcp_sha_init(req);
--	if (ret)
--		return ret;
--
--	return dcp_sha_finup(req);
--}
--
--static int dcp_sha_import(struct ahash_request *req, const void *in)
--{
--	struct dcp_sha_req_ctx *rctx = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx = crypto_ahash_ctx(tfm);
--	const struct dcp_export_state *export = in;
--
--	memset(rctx, 0, sizeof(struct dcp_sha_req_ctx));
--	memset(actx, 0, sizeof(struct dcp_async_ctx));
--	memcpy(rctx, &export->req_ctx, sizeof(struct dcp_sha_req_ctx));
--	memcpy(actx, &export->async_ctx, sizeof(struct dcp_async_ctx));
--
--	return 0;
--}
--
--static int dcp_sha_export(struct ahash_request *req, void *out)
--{
--	struct dcp_sha_req_ctx *rctx_state = ahash_request_ctx(req);
--	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct dcp_async_ctx *actx_state = crypto_ahash_ctx(tfm);
--	struct dcp_export_state *export = out;
--
--	memcpy(&export->req_ctx, rctx_state, sizeof(struct dcp_sha_req_ctx));
--	memcpy(&export->async_ctx, actx_state, sizeof(struct dcp_async_ctx));
--
--	return 0;
--}
--
--static int dcp_sha_cra_init(struct crypto_tfm *tfm)
--{
--	crypto_ahash_set_reqsize(__crypto_ahash_cast(tfm),
--				 sizeof(struct dcp_sha_req_ctx));
--	return 0;
--}
--
--static void dcp_sha_cra_exit(struct crypto_tfm *tfm)
--{
--}
--
- /* AES 128 ECB and AES 128 CBC */
- static struct skcipher_alg dcp_aes_algs[] = {
- 	{
-@@ -992,58 +640,6 @@ static struct skcipher_alg dcp_aes_algs[] = {
- 	},
- };
- 
--/* SHA1 */
--static struct ahash_alg dcp_sha1_alg = {
--	.init	= dcp_sha_init,
--	.update	= dcp_sha_update,
--	.final	= dcp_sha_final,
--	.finup	= dcp_sha_finup,
--	.digest	= dcp_sha_digest,
--	.import = dcp_sha_import,
--	.export = dcp_sha_export,
--	.halg	= {
--		.digestsize	= SHA1_DIGEST_SIZE,
--		.statesize	= sizeof(struct dcp_export_state),
--		.base		= {
--			.cra_name		= "sha1",
--			.cra_driver_name	= "sha1-dcp",
--			.cra_priority		= 400,
--			.cra_flags		= CRYPTO_ALG_ASYNC,
--			.cra_blocksize		= SHA1_BLOCK_SIZE,
--			.cra_ctxsize		= sizeof(struct dcp_async_ctx),
--			.cra_module		= THIS_MODULE,
--			.cra_init		= dcp_sha_cra_init,
--			.cra_exit		= dcp_sha_cra_exit,
--		},
--	},
--};
--
--/* SHA256 */
--static struct ahash_alg dcp_sha256_alg = {
--	.init	= dcp_sha_init,
--	.update	= dcp_sha_update,
--	.final	= dcp_sha_final,
--	.finup	= dcp_sha_finup,
--	.digest	= dcp_sha_digest,
--	.import = dcp_sha_import,
--	.export = dcp_sha_export,
--	.halg	= {
--		.digestsize	= SHA256_DIGEST_SIZE,
--		.statesize	= sizeof(struct dcp_export_state),
--		.base		= {
--			.cra_name		= "sha256",
--			.cra_driver_name	= "sha256-dcp",
--			.cra_priority		= 400,
--			.cra_flags		= CRYPTO_ALG_ASYNC,
--			.cra_blocksize		= SHA256_BLOCK_SIZE,
--			.cra_ctxsize		= sizeof(struct dcp_async_ctx),
--			.cra_module		= THIS_MODULE,
--			.cra_init		= dcp_sha_cra_init,
--			.cra_exit		= dcp_sha_cra_exit,
--		},
--	},
--};
--
- static irqreturn_t mxs_dcp_irq(int irq, void *context)
- {
- 	struct dcp *sdcp = context;
-@@ -1157,21 +753,13 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, sdcp);
- 
--	/* Create the SHA and AES handler threads. */
--	sdcp->thread[DCP_CHAN_HASH_SHA] = kthread_run(dcp_chan_thread_sha,
--						      NULL, "mxs_dcp_chan/sha");
--	if (IS_ERR(sdcp->thread[DCP_CHAN_HASH_SHA])) {
--		dev_err(dev, "Error starting SHA thread!\n");
--		ret = PTR_ERR(sdcp->thread[DCP_CHAN_HASH_SHA]);
--		return ret;
--	}
--
-+	/* Create the AES handler thread. */
- 	sdcp->thread[DCP_CHAN_CRYPTO] = kthread_run(dcp_chan_thread_aes,
- 						    NULL, "mxs_dcp_chan/aes");
- 	if (IS_ERR(sdcp->thread[DCP_CHAN_CRYPTO])) {
--		dev_err(dev, "Error starting SHA thread!\n");
-+		dev_err(dev, "Error starting AES thread!\n");
- 		ret = PTR_ERR(sdcp->thread[DCP_CHAN_CRYPTO]);
--		goto err_destroy_sha_thread;
-+		return ret;
- 	}
- 
- 	/* Register the various crypto algorithms. */
-@@ -1187,40 +775,11 @@ static int mxs_dcp_probe(struct platform_device *pdev)
- 		}
- 	}
- 
--	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1) {
--		ret = crypto_register_ahash(&dcp_sha1_alg);
--		if (ret) {
--			dev_err(dev, "Failed to register %s hash!\n",
--				dcp_sha1_alg.halg.base.cra_name);
--			goto err_unregister_aes;
--		}
--	}
--
--	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA256) {
--		ret = crypto_register_ahash(&dcp_sha256_alg);
--		if (ret) {
--			dev_err(dev, "Failed to register %s hash!\n",
--				dcp_sha256_alg.halg.base.cra_name);
--			goto err_unregister_sha1;
--		}
--	}
--
- 	return 0;
- 
--err_unregister_sha1:
--	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1)
--		crypto_unregister_ahash(&dcp_sha1_alg);
--
--err_unregister_aes:
--	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128)
--		crypto_unregister_skciphers(dcp_aes_algs, ARRAY_SIZE(dcp_aes_algs));
--
- err_destroy_aes_thread:
- 	kthread_stop(sdcp->thread[DCP_CHAN_CRYPTO]);
- 
--err_destroy_sha_thread:
--	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
--
- 	return ret;
- }
- 
-@@ -1228,16 +787,9 @@ static void mxs_dcp_remove(struct platform_device *pdev)
- {
- 	struct dcp *sdcp = platform_get_drvdata(pdev);
- 
--	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA256)
--		crypto_unregister_ahash(&dcp_sha256_alg);
--
--	if (sdcp->caps & MXS_DCP_CAPABILITY1_SHA1)
--		crypto_unregister_ahash(&dcp_sha1_alg);
--
- 	if (sdcp->caps & MXS_DCP_CAPABILITY1_AES128)
- 		crypto_unregister_skciphers(dcp_aes_algs, ARRAY_SIZE(dcp_aes_algs));
- 
--	kthread_stop(sdcp->thread[DCP_CHAN_HASH_SHA]);
- 	kthread_stop(sdcp->thread[DCP_CHAN_CRYPTO]);
- 
- 	platform_set_drvdata(pdev, NULL);
+Patches 4 and 5 speed up the AES path. The buffers are no longer mapped
+and unmapped for each transfer, and the requests are started from the
+context of the caller and completed from a BH work item instead of the
+kernel thread.
+
+Patch 6 adds the hashes again with a new implementation, which keeps the
+state of a hash in the request, using the context switching of the
+hardware. The hashes of concurrent requests are correct with it, there
+is no mutex, and export() and import() carry the state of the hash, so
+the hmac template can be used on top of the driver. Patches 1 to 5 do
+not depend on it, so it can be left out if the hashes are not wanted.
+
+Results on i.MX6ULL (single Cortex-A7), software, current driver and the
+series:
+
+                                      software  current   series
+  cbc(aes), 1424 B requests [MB/s]        17.7     23.0     39.4
+  sha256, 1424 B requests [MB/s]          25.8     34.6     61.7
+  IPsec ESP, board sends [Mbit/s]         25.5     24.4     29.2
+  IPsec ESP, board receives [Mbit/s]      46.6     24.9     53.0
+
+The first two lines are measured by a kernel module with 8 requests in
+flight. The IPsec lines are iperf3 with one TCP stream over 100 Mbit/s
+Ethernet, transport mode, AES-128-CBC with HMAC-SHA256. The HMAC is
+calculated by hmac-sha256-lib, which is the default. With
+hmac(sha256-dcp), which needs patch 6 and has to be instantiated by this
+name first, the board sends 32.7 Mbit/s and receives 69.9 Mbit/s.
+
+The series was tested on an i.MX6ULL board with v7.4-rc1:
+
+ - the crypto self-tests including the full tests,
+ - a test module comparing random requests with the software
+   implementation, after each patch,
+ - concurrent digests on one transform from threads and softirq context,
+ - IPsec traffic, also for one hour together with the test module,
+ - injected errors and timeouts, also with a transfer that is still
+   running after the timeout,
+ - injected failures of the reset,
+ - stopping the device under load the way remove() does it,
+ - requests after a resume from hibernation,
+ - lockdep, DMA-API debugging and KFENCE.
+
+Changes in v3, from the review by Eric Biggers:
+
+ - Patch 1 is new. It removes the current hashes and is meant for
+   stable. Patch 6 adds the new implementation, as in v2. It also
+   contains the check for the software fallback (patch 2 of v2).
+
+Changes in v3, from the review by Sashiko:
+
+ - Patch 5: After a failed reset, no result is trusted until a reset
+   succeeds. A transfer that finished after the failed reset could
+   complete a new request with wrong data.
+ - Patch 6: The copies of the hash state and of the digest on the stack
+   are cleared.
+
+Other changes in v3:
+
+ - Patch 5: It contains the reset after a timeout (patch 7 of v2). The
+   message of that patch was wrong. After an error, a channel works
+   again as soon as its error status is cleared, which the current
+   driver does before each transfer. So an error no longer resets the
+   block, and it fails only the requests of its channel.
+ - Patch 5: The block is not reset while a transfer is still in
+   progress, as this can hang the system. The reset is tried again
+   later.
+ - Patch 5: Requests are refused after a failed probe instead of using
+   a NULL pointer.
+ - Patch 6: The hashes are not registered on i.MX23, where the layout of
+   the context is different, and the context switching stays disabled
+   there.
+ - Patch 6: A hash that cannot be registered no longer makes the probe
+   fail.
+ - Patch 6: The digests are correct also after a resume from
+   hibernation.
+ - Patch 6: The hashes are registered without copies and without
+   CRYPTO_ALG_DUP_FIRST, as the device can no longer be unbound.
+ - Patches 2 and 3: Added the stable tag.
+
+Changes in v2, with the patch numbers of v2:
+
+ - Patch 2: The hashes are registered also when their software
+   implementation is built as a module, as the core loads it when it
+   allocates the fallback. Because of this change, I dropped the
+   Reviewed-by tag of Frank Li.
+ - Patch 3 is new.
+
+Changes in v2, from the review by Frank Li:
+
+ - Patch 1: Added the Reviewed-by tag.
+ - Patch 4: Added measurements to the commit message.
+ - Patch 5: DCP_TIMEOUT is now DCP_TIMEOUT_MS, the value in
+   milliseconds.
+
+Changes in v2, from the review by Sashiko:
+
+ - Patch 5: The status of the interrupts is read, cleared and passed to
+   the work item under a lock, as both interrupt lines share it. The
+   interrupts are requested after the reset of the block. When the
+   device goes away, new requests are refused, the interrupts, the
+   timers and the work item are stopped before the block is reset, the
+   transfer in progress is allowed to finish and the requests that are
+   left are failed. The first transfer of a request is started before
+   the second one is prepared.
+ - Patch 6: The hash algorithms are registered with
+   CRYPTO_ALG_DUP_FIRST, so the core does not use the copies in the
+   memory of the device. Messages of 512 MB or more are passed to the
+   software fallback instead of being rejected with -EOVERFLOW, and so
+   are empty messages. The commit message no longer claims that
+   requests with virtual addresses work: updates of such requests give
+   wrong digests because of a bug of the core, for which I sent a
+   separate patch [1].
+ - Patch 7: All channels are checked before any transfer is started,
+   so nothing is started right before the reset, and the first error is
+   reported. The channels are disabled while the driver waits for the
+   transfer in progress. The block is reset under the lock of the
+   interrupt status, so no interrupt of an aborted transfer is taken for
+   an interrupt of a new one.
+
+Not changed, with the current patch numbers:
+
+ - Patch 4: On ARMv5 (i.MX23, i.MX28) coherent memory is neither cached
+   nor buffered, so I tried input buffers allocated with
+   dma_alloc_noncoherent() and synchronized for the length of each
+   transfer. On i.MX6ULL this takes 8 to 19 % more CPU time per 1424 B
+   request and 30 to 45 % more per 4096 B request, so the series keeps
+   the coherent input buffers. I have no i.MX23 or i.MX28 board to
+   measure it there. With the coherent memory mapped on i.MX6ULL the way
+   ARMv5 maps it, the patch is still faster than the code before it, and
+   the non-coherent input buffers are still slower.
+ - Patch 5: The lock is still held while the data is copied to and from
+   the bounce buffers. All SoCs with the DCP have a single core, and
+   copying outside of the lock would need the kernel thread back.
+ - Patch 5: The driver still waits up to 1 ms for the transfer in
+   progress with the lock held. This only happens after a timeout, and a
+   reset during a transfer can hang the system.
+
+v2: https://lore.kernel.org/linux-crypto/20261220190011.313877-1-tomaspaukrt@email.cz/
+v1: https://lore.kernel.org/linux-crypto/20261213231310.397182-1-tomaspaukrt@email.cz/
+
+[1] https://lore.kernel.org/linux-crypto/20261214055008.542404-1-tomaspaukrt@email.cz/
+
+Tomas Paukrt (6):
+  crypto: mxs-dcp - Remove the broken hashes
+  crypto: mxs-dcp - Do not submit an empty bounce buffer
+  crypto: mxs-dcp - Do not allow unbinding the device
+  crypto: mxs-dcp - Do not map the bounce buffers for each transfer
+  crypto: mxs-dcp - Process the requests without a kernel thread
+  crypto: mxs-dcp - Add a new implementation of the hashes
+
+ drivers/crypto/Kconfig   |    4 +
+ drivers/crypto/mxs-dcp.c | 1497 +++++++++++++++++++++++---------------
+ 2 files changed, 899 insertions(+), 602 deletions(-)
+
+
+base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
 -- 
 2.43.0
 
