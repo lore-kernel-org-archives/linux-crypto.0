@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798244858;
-	b=pjpJtq6KmVB+QycTHj/qMTJ4wEBQEDLoTjW3I+VG30Xr6gNccnnBdadjNmu5mR9Ti6GL
-	 1/HS9JiQzSvXTV+9jlewUTAUGGyeM2WN4t8Gp7EWCOOhBu58LsVDInliGam8eHC1yjvua
-	 hSmkmEbyF+peFtvCo+/Vn7pa/4l4I5zC0xBV5faoXBfAXngqrSO99yb5x4N7C/2jJF9Ju
-	 VZXupZJhJT5q8zsO/MV9Bq60qLl+rD86wEH3U4ezmkjE/N6ynwoZlEBRoNHSBkIsmAuad
-	 lnitrzxD0Ixi9XTz1YoS8zrmMXkaa4za9glZ3DNqmDH1LPApePMnI5O/uvAy88MMJJg==
+	t=1798245674;
+	b=0b1ow7WwemxAR6Njw4wEgl5J732sTED39oM/cyyXoAvnVTmmzh5PZLKgMyQdvhVslGFA
+	 rmxqd1hRx/1GOrh8Q9otouJrzDvoJ4PfW8NkL78x/sP9uZ29cnz/zZn703OnZJSVxR30N
+	 ZEgE+Ub7wOsjZo7vW2UmATJEMGmTgXqfTemWbkTNjA8a9htoQhpmhd52WcgBOKxofgo6y
+	 9I41WwtZm6+xuRAka6bHytlzj1YblXeAAjFDVbRQNyAqYFqGEURiIl+GxyYElRKScw6iI
+	 QI3NXEqE4ZXFKwayUSDmnNxRF2RPha58vnBrZBP4Q0qsPHgs5Nlw1PVC+ykfxr+7/sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798244858;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ILSmGhqYDtYh9v3xD6L4QG0Hy574z4tqwIxdkzFeDqU=;
-	b=n9Nn38CdpPohZidwd6EV14QGihEgO2wKuhrcYCeJKWvDvZoe/S210gVNtAMrHUVH5pC/
-	 ASa1uxl+RmZBXSm+QUUEirobB2mvseSYYaycXl2146EYvs7sOA+tuvcNZk4/aDDpIg35e
-	 vic16hJv2LFG9i+G+FjvslwXUuWcMJHEWKUIZSGPZlwH/vBqsuRWH52JZ2b4X+ltOswtV
-	 AGfj/QF19C9zRg5OoVjNBfDhdSf6luPm+NP96VxPN/M3dKSXJYa5YXhK/566Xub2SfsuS
-	 Sljo06+mQlR29IVMtBhV59bSAEsQDYbIinGODOnUz8oF1JWULbbkfC/OfWNlN2BBCQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798245674;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ETCS/hLxMV7sMTaaXEoluvk6h8eHiyGYC4tNMu5imr0=;
+	b=HX00AvhiJcIGn6188oVo9pKtwPgjrQNysbknFAEkL/viV0O4P4xuja4oGYf/5SYQBueo
+	 ytucfoclgwl4s91bfzo3LK6ZFLZoQ8TevTJaDeTHOw/C6uTx3On1IyeEyUex49jxdrKI+
+	 rO0ASrU3OFEap9lG9HQmypQg21n/4JzAliGxqEVHv6AxiF6VgMNhX+u0vFuYad1E/ulSA
+	 t93Qf5eSseGUvkQX/4fwwfObCKQjADKHJkJIoTek0kMNBx9SYT1H2dyNmEOP2VnXNWm1s
+	 80dmDaIA47d6AYeGzVzeW27BwJldOEaZImGbLg2lFuWbAeXGbt6SGAsoeLDerdbYrmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWhgidVk;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2ZTLCtb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E3D606A324
-	for <linux-crypto@vger.kernel.org>; Sat, 26 Dec 2026 00:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E3D606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2644606A31A
+	for <linux-crypto@vger.kernel.org>; Sat, 26 Dec 2026 00:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWhgidVk
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d03109f4cso1863664eec.0
-        for <linux-crypto@vger.kernel.org>; Fri, 25 Dec 2026 16:27:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798244857; x=1798849657; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ILSmGhqYDtYh9v3xD6L4QG0Hy574z4tqwIxdkzFeDqU=;
-        b=rWhgidVklHq8HXYdKWhoLbJrOTja/gb6FX8RbrDtfmj+h/6u4Cr1NVvQX+1a5LOAfl
-         g8+7i8yp4xt5ZXTIFwvEYphRiO+8MQRFvK2ZOp1OuhHvZsBrUVpU5/bHJJg1zNt3SS8W
-         bODVXYYIc3EtiUE4AbTMcFNhmFYRdyYmhIsUrFjXztesILo6TZKtmIPrsymt2xz586nn
-         W+O28m4BEJ4bF0YIyvzlNPMctXEA8jfGO499fLdIAHy1s0xWOPGxPYKGZkJVkpmB/ErE
-         sWqR4WE+3yJnQYcU7P1FTSVONMSZVtbMRIOraMAhkJpWigH6DVu5Mf3ucTPF/4XMYuR/
-         1vBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798244857; x=1798849657;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ILSmGhqYDtYh9v3xD6L4QG0Hy574z4tqwIxdkzFeDqU=;
-        b=ulRlUALnzqCEtobHUWgMXPoohPBjVgvPouYmQkTLazUMXiyoQokkVcm/63bN2LP3AS
-         trFuxgsGpymrEz5HHluOv6ev9osEZ04wJ43CSzVa6EnuImxBSXzu1HnAyqkVyHmQNQW8
-         ybmSd2WTRl8jBZu+Hliv8fcvS1RqZkY6YJnDh/MfcahrpqtmZEhaKyL6aD/uSglVCtN8
-         Ibp8GmaSqy3RgUYNMgr3VbXIrL68sIye1c52zRodrgBH67LXmIuBSUoUa471t4TSvi+h
-         OfEVv+i4xUokQqEryVxPNDisfGEN9GFU/Xb4XFLlsTQgDcMDCINMU1+vIRXki51XFlwY
-         Rrvw==
-X-Gm-Message-State: AB4q+uFYQGGTvyLTTEYG29j8IXkORSkkf6smOK0Qt4F4Al23Vm156iMb
-	4poDFxuw1hf5Ot7bkJ27mV7k0BX+PlyTA7/1a1DCPS0aF93tI2y/T/fC
-X-Gm-Gg: AZFdTZeIPlFiodByqYy6ZzaKDrpWnslCClezGQR+dBmeTDHoODZze+ONYWDNDNdN0vo
-	mpe3W6MqqSfqyTPp2e2sljTGVyp1hQse/3kqi4tzkxvvTFbXgsgPWXU9MLzO5gUKabRGrpm/Y0S
-	10eEU6NhA7xkbXHxXe76dp4LfAjMrkGhldfKKGD74KAueKAOmuhLDCveW+fMcxUlt5dqS9nPpfK
-	34/ZVNW3MnfzfIjb3M/dn774sklTrIQKKqMDrs5XVvs0ON3T8OAiG3icqxyZ9F18GxQ8OVxI7UW
-	ePz8zrk4MAD3uw4dfTD8+NTVyR99d/SNCv61K7o1cywzWD8ivd3OhmLYNAnXdTZWfep+2xzl5wk
-	DXd+KkNjEdGnhP1ZeJqX7w/kLFRDiXysD9KmLAHIS8XRgvyernuU36uFvOBMVg+NnxJbzbqE/je
-	rvRa+/ZL570ka8gL2g7+JcBA/3TLfPJ8z6MGlj7+wUcGHfV6Nxw4P8X0ZqYVnj6AFq2vJO6QfrM
-	t7dAmglDh0SW3PiDbP3m3/zujkmcUFvG1tawu4u/SZFwdpuGUirtCHcyE0xmwHNvigJ0X+FWs2C
-	dmWqFVDjTpVQxSPAZ2Qh5sVRfAqN5CVi/LUrlHNh2i//XZUfONb+gzM6JRH81VdL7s8TInhMCLT
-	MOpLGU3d7b8YSzeE6wzc1pZjKXN0sTkKmE7CtI3YwK1DdPLjLlVugYnatEy0VqKa+98AMjvT0IQ
-	W5fABDgJlRwKss1X9R2uSFNGUhiOT7it+z/uzuCKLMckbT3qUtYYxtfURVJZA=
-X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38b182068a6mr20206434eec.9.1798244856642;
-        Fri, 25 Dec 2026 16:27:36 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm2396755eec.26.2026.12.25.16.27.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:27:36 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	James Hsiao <jhsiao@amcc.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Christian Lamparter <chunkeey@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b2ZTLCtb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 522F91F000D9;
+	Sat, 26 Dec 2026 00:41:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798245673;
+	bh=ETCS/hLxMV7sMTaaXEoluvk6h8eHiyGYC4tNMu5imr0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=b2ZTLCtbGdFyVVz5A9wNCEnF1fvyeZPQV4OFW3Rm8wa478aR2DyN26RYjegFkFfFW
+	 hE0U42cAQo/tokXu9gHJpRAbQbJfU56TS8O22i5G3uvNZJXbKtGiVEJpKKFX65lKJa
+	 leQ5rh2kor4XQczpiy1Fe/mAf/CM+9rAxwNUb/GA9KHhsslCpxYYst5aXwyIRovaxE
+	 5bYbxcRnieC0WlsC2MlmOLQIehsO6K+T67VYsF4PDoAhNxri2+5XT94wkSaaKatQQv
+	 4PHtERn+kHDxp9U9ISzIEQWkQWJmnG6AbW33w76+XfEj60BvWUaYkOhP0zReEgQaVJ
+	 3Nw37iKMUTh3Q==
+Message-ID: <sashiko-outbox-288562@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 5/7] crypto: amcc - fix the DMA mappings of the
+ source and destination
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Rosen Penev" <rosenp@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>, "James Hsiao" <jhsiao@amcc.com>, "Christian
+ Lamparter" <chunkeey@gmail.com>
 Cc: linux-crypto@vger.kernel.org
-Subject: [PATCH v4 7/7] crypto: amcc - wipe the SA key material when freeing it
-Date: Fri, 25 Dec 2026 16:27:23 -0800
-Message-ID: <20261226002723.794376-8-rosenp@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261226002723.794376-1-rosenp@gmail.com>
+In-Reply-To: <20261226002723.794376-6-rosenp@gmail.com>
 References: <20261226002723.794376-1-rosenp@gmail.com>
+ <20261226002723.794376-6-rosenp@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -101,37 +63,109 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 26 Dec 2026 00:41:12 +0000
 
-The inbound and outbound SAs of a transform hold the AES key, and for
-GCM the hash key derived from it, but crypto4xx_free_sa() releases
-them with plain kfree(). The key stays in freed memory both on rekey
-and when the transform is destroyed.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] crypto: amcc: premature DMA map and dcache sync before ring
+  checks
+- [Low] crypto: amcc: dst map error path in crypto4xx_build_pd() omits
+  SKIP_CPU_SYNC
+--
 
-Free them with kfree_sensitive() instead.
+commit f06970f6d803359773c0c15cdbb3e8a0e1d2a9b6
+Author: Rosen Penev <rosenp@gmail.com>
 
-Fixes: 049359d65527 ("crypto: amcc - Add crypt4xx driver")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
----
- drivers/crypto/amcc/crypto4xx_core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+crypto: amcc - fix the DMA mappings of the source and destination
 
-diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/crypto4xx_core.c
-index ab15dccd4530..a852b5964e50 100644
---- a/drivers/crypto/amcc/crypto4xx_core.c
-+++ b/drivers/crypto/amcc/crypto4xx_core.c
-@@ -150,9 +150,9 @@ int crypto4xx_alloc_sa(struct crypto4xx_ctx *ctx, u32 size)
- 
- void crypto4xx_free_sa(struct crypto4xx_ctx *ctx)
- {
--	kfree(ctx->sa_in);
-+	kfree_sensitive(ctx->sa_in);
- 	ctx->sa_in = NULL;
--	kfree(ctx->sa_out);
-+	kfree_sensitive(ctx->sa_out);
- 	ctx->sa_out = NULL;
- 	ctx->sa_len = 0;
- }
--- 
-2.56.1
+This commit converts crypto4xx_build_pd() to map the source with dma_map_sg=
+()
+and the destination with DMA_FROM_DEVICE before reserving ring descriptors,
+storing the mappings in pd_uinfo so completions and error paths unmap what
+was mapped.
 
+> diff --git a/drivers/crypto/amcc/crypto4xx_core.c b/drivers/crypto/amcc/c=
+rypto4xx_core.c
+> index 31f544f806cf4..e70a44252fdef 100644
+> --- a/drivers/crypto/amcc/crypto4xx_core.c
+> +++ b/drivers/crypto/amcc/crypto4xx_core.c
+
+[ ... ]
+
+> @@ -702,6 +723,27 @@ int crypto4xx_build_pd(struct crypto_async_request *=
+req,
+>  		}
+>  	}
+> =20
+> +	/*
+> +	 * Map the buffers before reserving any descriptors, so a mapping
+> +	 * failure has nothing to give back to the rings.
+> +	 */
+> +	nmapped =3D dma_map_sg(dev->core_dev->device, src, src_nents,
+> +			     DMA_TO_DEVICE);
+> +	if (!nmapped)
+> +		return -ENOMEM;
+> +	num_gd =3D nmapped =3D=3D 1 ? 0 : nmapped;
+> +
+> +	if (!num_sd) {
+> +		dst_len =3D min(datalen, dst->length);
+> +		dst_dma =3D dma_map_page(dev->core_dev->device, sg_page(dst),
+> +				       dst->offset, dst_len, DMA_FROM_DEVICE);
+> +		if (dma_mapping_error(dev->core_dev->device, dst_dma)) {
+> +			dma_unmap_sg(dev->core_dev->device, src, src_nents,
+> +				     DMA_TO_DEVICE);
+> +			return -ENOMEM;
+> +		}
+> +	}
+
+[Severity: Low]
+Should this error path call crypto4xx_unmap(dev, src, src_nents, 0, 0,
+DMA_ATTR_SKIP_CPU_SYNC) instead of dma_unmap_sg()?
+
+Without DMA_ATTR_SKIP_CPU_SYNC, non-coherent 4xx DMA ops clean the source
+from the dcache a second time even though the engine never saw it.  This al=
+so
+duplicates crypto4xx_unmap() and contradicts the commit message's statement
+that the source is always unmapped with DMA_ATTR_SKIP_CPU_SYNC.
+
+[ ... ]
+
+> @@ -729,25 +771,23 @@ int crypto4xx_build_pd(struct crypto_async_request =
+*req,
+>  			((PPC4XX_NUM_PD * 15) / 16);
+> =20
+>  		if (is_busy) {
+> -			spin_unlock_irqrestore(&dev->core_dev->lock, flags);
+> -			return -EBUSY;
+> +			rc =3D -EBUSY;
+> +			goto err_unlock;
+>  		}
+>  	}
+> =20
+> +	rc =3D -EAGAIN;
+>  	if (num_gd) {
+>  		fst_gd =3D crypto4xx_get_n_gd(dev, num_gd);
+> -		if (fst_gd =3D=3D ERING_WAS_FULL) {
+> -			spin_unlock_irqrestore(&dev->core_dev->lock, flags);
+> -			return -EAGAIN;
+> -		}
+> +		if (fst_gd =3D=3D ERING_WAS_FULL)
+> +			goto err_unlock;
+>  	}
+
+[Severity: Medium]
+Does mapping src and dst before checking ring availability add full-buffer
+dcache maintenance to every -EBUSY and -EAGAIN rejection?
+
+On non-coherent PPC4xx, dma_map_sg() cleans src and dma_map_page()
+invalidates or flushes dst before dev->core_dev->lock is acquired.
+Previously these rejections returned before any DMA mapping.
+
+Passing DMA_ATTR_SKIP_CPU_SYNC in err_unlock avoids a second sync on unmap,
+but cannot undo the map-time cache maintenance.  Under ring saturation, each
+rejected or retried request burns cache-maintenance cycles and evicts
+in-place buffers from L1 dcache, degrading throughput.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226002723.7943=
+76-1-rosenp@gmail.com?part=3D5
