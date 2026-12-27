@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414762;
-	b=LRl2I0IE3uRLYIhDt85TZ+Iri7Na25/uAqMgBylQ39nZFcj1ja1w4unPUvZOXtjXSoEv
-	 MnIL2UJ1iqY/PIg6EN87YiDmsAjo3q7rQALz2NTFgicAe5eoyx1fxr6Z4UJmFzQ7apyTh
-	 QBmtgZgZqRuihS8piLX2ubL2Hf2YJVOsqQPVV+NKazdHox+gkTdF6rmlAlBR669GsRUCp
-	 hr5Uvzbt/8IFdZHV4z/BOrvH4JrvZN1vCf0YIkZ+eJgptx3y8jEJyW3mMr03ZJj4ooIu5
-	 a72P1/eyLZZiMLMCb4sgVrDit55qTV9mi/JTL3NSR86GP+249jYmQmm+u4iYHO9fSDw==
+	t=1798415149;
+	b=HdXtOoIPsAaBYYvueVN8puhGVocCcMj2H9y7KUFx4EkEUTJLawXnY2/3UP8BVog2asf0
+	 nffvMxIq1sQHYnAxX/Cd562pf42HitL5MzhqVErYfTQBLNAlnV+8nHBtV9pPz0aulBJGC
+	 C5+HCB5JKJI8TS+iBuppKpozH9uEm1bdHDXXxA2njqZhldZI2mwUSamjmORIx+Dk37i7g
+	 OLTLwEGNFkyw6ZnfIj97lQ4G+J0I7QCKppX4X5ABqNZ0M/cZ0oa01RieLp4KSxZWQrYwd
+	 H/oZ8Lr/Nx5QVHKCJzlrpBEAx19xlcd1R/tke13zYLrvHT03y12FAty+Wj/wJnaiF3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YcpYcJVXm2cHG4mzQ4vSUh4i7ZtVo6mgf5fBSnKF1xc=;
-	b=PtrFsWRQpP+xGuiG/OIDcbUQ4pFAq2hDJMYSbE6Qh7nwKG4ghf3bNKCSC3HSEwsn+s8Z
-	 a3PTsyrkK+dc8RPmNzU713DEVV4xM9QwcIbinSjASPsECV6mi5EuhfJRWh030C2euAtpn
-	 5huID21HIu1i1kDfnkXwx4hgol3Jwsum7iiTj3zJOVJoslEMEMKjPhC0MlBvatILK9+4s
-	 8vv74XO/0+8mjIeJgAXA5llRTfbm8VvnHitWERjR1xsG7UC6eW6Xk6BY7ZaSmcuyy7DR0
-	 0GvXZzS6IyfYQKEI/9TH3CJUEZ0pgFLJBiiNHXGIgOkTn1MH/k5o411ppDdUNleMfjQ==
+	bh=dDnZOoPv+pggU0goGaMoTxIyx/tzC48j38EFcWHMKrA=;
+	b=oDQ0Z0aTNx4I1bAV1BNe9o/caL3N8JfDcI8Fkk5XE98x3xjJBSIKr/O0caSF1rpM7uj2
+	 1EGNyAqRDutvAO1mhYV/Nnj0loB+bcOX0A1NOTtiMY+k2+h7OiFlnr6mlCX0RoR6K3fGL
+	 bg2qDI0Ndt+MWdXwWT28GX6KbsCXCnELaepl/DMawj5cvJ3jTEQIyLporX5RFxZmYNnhI
+	 kllctUW8HYND/MgFXS6VY3fJaIC7of/PS1SWcF729Z/vMtu3zL264yfoGrbMrGxUytnLP
+	 WvH+hvUyLDSnSwvGQv3d2u3yWP7kVVBp+/bbl/SinGXauNfUsqyxvzo02Tjr6uHA8yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIbUhae6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNCaais6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A4A2606A31F
-	for <linux-crypto@vger.kernel.org>; Sun, 27 Dec 2026 23:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2B0606A31F
+	for <linux-crypto@vger.kernel.org>; Sun, 27 Dec 2026 23:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIbUhae6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C9531F000DA;
-	Sun, 27 Dec 2026 23:39:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNCaais6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C71A71F000D9;
+	Sun, 27 Dec 2026 23:45:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798414761;
-	bh=YcpYcJVXm2cHG4mzQ4vSUh4i7ZtVo6mgf5fBSnKF1xc=;
+	s=k20260515; t=1798415149;
+	bh=dDnZOoPv+pggU0goGaMoTxIyx/tzC48j38EFcWHMKrA=;
 	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=eIbUhae67iGq/tECAqP7j2yiceGsPAk/nt2nmpIi3bzIloC/XE4FJ5iA7nDafAuw9
-	 g3pfCkRrjNR5VBqYu9WETT8LDmXgNt3OZveg7vgCwal2d1kEW/InZ/wZamBPacz/2T
-	 OP52ZozdohgpdjuA14wv/2C/iCjQWv/E0hpwnlaZprVfDUH+rERHqwlEUhU6s6joWB
-	 fZiFEw+M+HdCjFTTmwFZT5XDTnuf+nmgYM1TfxM0oGFPZpHh5+6QZ6F6uWEzM5/Ex+
-	 AwOW7tYGZBGYCyXZ6mS5A0T10yNyuzLMK8mz9pkTTxOSycJ3t1a3UxfONB7nckh5+G
-	 I5LBEGrxdJLHw==
-Message-ID: <sashiko-outbox-289879@kernel.org>
+	b=SNCaais6xFgxG1Ki6x6OaqfE+VU8nmk8zYHXMoIHt8GGK8RZ8eLu2BRanJY711HO3
+	 hESNawSRkkI3RsESjUGXPFdNKV6g4KhC5wd/HRXW2iT71f2lgnj2aMcDrfxmvgFFa1
+	 JwNi50QR1j8E5D9/PSWidWskrpgjW2DG6sddGanI3mQMSFeLKDn8yso0sia6XQFwzz
+	 0pR8l8kTSH7x6GsDwUFVnf3oCTcMS/+k+7q6nH4aUP3xpDAqFQ2JEx9LJfxHX9F5B9
+	 eml9B0DaHauacKawuhBdID+OwoJa823hsoTaYZsuahidpDtsRe+GJSePa6oOtDIU2l
+	 sugWmtgjYoMbA==
+Message-ID: <sashiko-outbox-289886@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH crypto 3/3] crypto: x86 - fold GHASH and POLYVAL tails
- into the last reduction
+Subject: Re: [PATCH crypto 2/3] crypto: x86 - process eight GHASH blocks at
+ a time with PCLMUL and AVX
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jason A. Donenfeld" <Jason@zx2c4.com>, "Eric Biggers" <ebiggers@kernel.org>, "Ard
  Biesheuvel" <ardb@kernel.org>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261227233104.250660-4-Jason@zx2c4.com>
+In-Reply-To: <20261227233104.250660-3-Jason@zx2c4.com>
 References: <20261227233104.250660-1-Jason@zx2c4.com>
- <20261227233104.250660-4-Jason@zx2c4.com>
+ <20261227233104.250660-3-Jason@zx2c4.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -61,55 +61,108 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 27 Dec 2026 23:39:21 +0000
+Date: Sun, 27 Dec 2026 23:45:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] crypto: undeclared test_buf and TEST_BUF_LEN break
-  GHASH/POLYVAL KUnit tests
+- [Medium] crypto: x86: mixed SSE and VEX instructions in
+  ghash_blocks_pclmul_avx()
 --
 
-commit bfc0a44073ee1e4e8cb574c9820861d08d93d36c
+commit 62ab11c02e11b39635f8053a7860ad8c0faeb9e2
 Author: Jason A. Donenfeld <Jason@zx2c4.com>
 
-crypto: x86 - fold GHASH and POLYVAL tails into the last reduction
+crypto: x86 - process eight GHASH blocks at a time with PCLMUL and AVX
 
-This commit changes the x86 AVX GHASH and POLYVAL assembly routines to
-accept a byte length and fold a final partial block into the last
-reduction, and adds KUnit tests exercising partial-stride inputs.
+This commit adds an 8-way AVX and PCLMUL GHASH path by sharing the POLYVAL
+assembly code and byte-reversing each input block before XORing it with the
+accumulator.
 
-> diff --git a/lib/crypto/tests/ghash_kunit.c b/lib/crypto/tests/ghash_kuni=
-t.c
-> index 4d7aa79b3cb2a..792f4207e54bf 100644
-> --- a/lib/crypto/tests/ghash_kunit.c
-> +++ b/lib/crypto/tests/ghash_kunit.c
-> @@ -58,6 +58,31 @@ static void test_ghash_allones_key_and_message(struct =
-kunit *test)
->  			   sizeof(hash));
->  }
+> diff --git a/lib/crypto/x86/polyval-pclmul-avx.S b/lib/crypto/x86/polyval=
+-pclmul-avx.S
+> index 7f739465ad35f..7c42eebf9187b 100644
+> --- a/lib/crypto/x86/polyval-pclmul-avx.S
+> +++ b/lib/crypto/x86/polyval-pclmul-avx.S
+
+[ ... ]
+
+> @@ -48,8 +49,21 @@
+>  .Lgstar:
+>  	.quad 0xc200000000000000, 0xc200000000000000
 > =20
-> +/* Test the one-shot interface with doing the update interface a single =
-byte at
-> + * a time. The input data is always right next to the unmapped guard pag=
-e, to
-> + * make sure that ghash() isn't reading too much, and to test alignments.
-> + */
-> +static void test_ghash_partial_stride(struct kunit *test)
-> +{
-> +	u8 expected[GHASH_BLOCK_SIZE], actual[GHASH_BLOCK_SIZE];
-> +	const size_t max_len =3D 16 * GHASH_BLOCK_SIZE;
-> +	u8 *end =3D test_buf + TEST_BUF_LEN;
+> +.section .rodata.cst16.bswap_mask, "aM", @progbits, 16
+> +.align 16
+> +.Lbswap_mask:
+> +	.octa 0x000102030405060708090a0b0c0d0e0f
+> +
+>  .text
+> =20
+> +/* GHASH uses the same powers and accumulator in POLYVAL representation.=
+ */
+> +.macro load_msg offset
+> +	movups \offset(MSG), %xmm0
+> +	.if .Lghash
+> +	vpshufb BSWAP, %xmm0, %xmm0
+> +	.endif
+> +.endm
+> +
+>  /*
+>   * Performs schoolbook1_iteration on two lists of 128-bit polynomials of=
+ length
+>   * count pointed to by MSG and KEY_POWERS.
+> @@ -85,14 +99,23 @@
+>   * extra multiplication of SUM and h^8.
+>   */
+>  .macro schoolbook1_iteration i xor_sum
+> -	movups (16*\i)(MSG), %xmm0
+> +	load_msg (16*\i)
+>  	.if (\i =3D=3D 0 && \xor_sum =3D=3D 1)
+>  		pxor SUM, %xmm0
+>  	.endif
+> -	vpclmulqdq $0x01, (16*\i)(KEY_POWERS), %xmm0, %xmm2
+> -	vpclmulqdq $0x00, (16*\i)(KEY_POWERS), %xmm0, %xmm1
+> -	vpclmulqdq $0x10, (16*\i)(KEY_POWERS), %xmm0, %xmm3
+> -	vpclmulqdq $0x11, (16*\i)(KEY_POWERS), %xmm0, %xmm4
+> +	.if .Lghash
+> +	movups (16*\i)(KEY_POWERS), %xmm5
+> +	mul_add %xmm5
+> +	.else
+> +	mul_add (16*\i)(KEY_POWERS)
+> +	.endif
+> +.endm
+> +
+> +.macro mul_add key
+> +	vpclmulqdq $0x01, \key, %xmm0, %xmm2
+> +	vpclmulqdq $0x00, \key, %xmm0, %xmm1
+> +	vpclmulqdq $0x10, \key, %xmm0, %xmm3
+> +	vpclmulqdq $0x11, \key, %xmm0, %xmm4
+>  	vpxor %xmm2, MI, MI
+>  	vpxor %xmm1, LO, LO
+>  	vpxor %xmm4, HI, HI
 
 [Severity: Medium]
-Are test_buf and TEST_BUF_LEN declared anywhere?  Neither identifier exists
-in the tree, so building with CONFIG_CRYPTO_LIB_GHASH_KUNIT_TEST or
-CONFIG_CRYPTO_LIB_POLYVAL_KUNIT_TEST enabled fails to compile.
+Does mixing legacy SSE moves with VEX instructions in
+ghash_blocks_pclmul_avx() cause AVX-SSE transition stalls?
 
-test_polyval_partial_stride() in lib/crypto/tests/polyval_kunit.c has the
-same reference.  Both tests could allocate their guarded buffer with
-alloc_guarded_buf(test, max_len) from lib/crypto/tests/test-utils.h and set
-end to buf + max_len.
+When userspace runs 256-bit AVX code (such as glibc memcpy) before entering
+kernel GHASH, kernel_fpu_begin_mask() saves user XSTATE via os_xsave()
+without executing vzeroupper, leaving the upper 128-bit YMM lanes dirty.
+
+Here load_msg pairs legacy movups with vpshufb, schoolbook1_iteration adds
+movups into %xmm5 before vpclmulqdq, and hash_blocks loads BSWAP with movaps
+after vmovdqa (alongside existing pxor, pshufd, and pclmulqdq).  Since %xmm5
+and BSWAP are never written by VEX, their upper YMM halves stay dirty.
+
+Unlike the pure-SSE ghash_blocks_pclmul() this replaces, alternating SSE and
+VEX with dirty upper YMM state causes four ~70-cycle stalls per 16-byte blo=
+ck
+on Intel Sandy Bridge through Broadwell, and adds YMM5 false dependencies
+plus FP-to-integer domain crossing overhead on Skylake and newer CPUs.
+
+Using VEX-128 integer instructions throughout polyval-pclmul-avx.S (vmovdqu,
+vmovdqa, vpxor, vpshufd, vpclmulqdq) would avoid these stalls and match the
+other AVX assembly in lib/crypto/x86/.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261227233104.2506=
-60-1-Jason@zx2c4.com?part=3D3
+60-1-Jason@zx2c4.com?part=3D2
