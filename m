@@ -1,101 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798370416;
-	b=uzODY+t06EdVXJxfn6dKJD6F+OF3SkF39q5SkEEv5iog2pGfFPVtz+Le97ybiGzqo1rE
-	 uFcS7ZHZ8Cl7CybPERMvTbrvsaA5+/Ueg9qs0XnKdjCKbUVUkThyg9OuXBWerBxCevJPq
-	 BIns4u7KNtVrtesnIBIg47/SKxrnMbW06t/hs8gmrvKfwRSUxwH0KMVCM4SHeWDzmktJG
-	 lzGXFnh+n/s45zlqTJKA+PT73ZBYQEJXr284MJO6DsPlakJSdX0oknL58ZvTUgWPVpYpC
-	 1WBaccd3kAzAlpj7aHSIYJm2Fa0HHTi46Lw/sEMb46PreyKf/5f0iscQy1N0qUS2n4Q==
+	t=1798370419;
+	b=zqyx+NULKyYdVSfWCSbap1p2/cK6Dx89SBVFo7lYqMjREDmUKAw5qFR6N1ZAlwRmawbB
+	 8mnqIx95sE0K8x94oqpZ2Qp5KTrVMS4PCyeVOhwtjVCdoLhiAn5bvgXSDbBLfkoyvW4U9
+	 xP64Z/LFnaaE2OQlpo5IbZ6KtX33tBLJjG9QybSVo47Z0NTkDmrHOReScKdvuwnlXcpUu
+	 K0CN70f5JVA9H/cbvTZnw/Qh0kpPOg7UeMuh7PavwvAFg9A03Z8t3u1Lr8BeUH3m752cE
+	 /lAfP/12ZUEpmadzFrKggjgI2eATcOwyU4331KzNc9y7afd9kn7w1p/EIxYIum1wLAg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798370416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370419;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
-	b=eEYEzmX4UVYCoG6g1muU5symMkytRwK3Pv3hd4KM++WRyETiOA4NBeNKsgs+ldSitv+d
-	 rZ+JY66JFZOsDi5cIxhaWZ4TEtjevLO0j5wGjC8Ej7jfe1U04e5DaoD0n6/9gxE5uEg2H
-	 Z9/VH6LHkZ8Y4dy4Rw8n/RkPrmwav/MdYJmMJD4c7wbrgk4xDQPqDtV3i4H7c3zTB2QgH
-	 suwfHQlSwzKRMNEFOHu/gJQMmrm9Ljmf3bH99ZQSyq37k3rlDxJe0ua3XCJZevgYm9rSh
-	 +QMSz6ZEMcOJWvTCTB7qgZltV+fYoKSe71/bsMvmhtj5M12huw6EzPparsxEdF9HEiA==
+	bh=1KpgpJC/TVHwIcNpnyE/qjxDrUPwMF99XJQZmw1vjHw=;
+	b=liEr4qXfjw2t2iL9LxO/pJbicFp9BVPnW8MVaynhoAAOxtXKAoT0eAimYkTSVvGXNvQz
+	 U/kTvvtlh6s+AAyhziuhcv6YYrul8e+L3/4arrpUwKv5j+h1yUVKQA4ghXpXYnY4rAmUf
+	 eBbY1AOyLNrjdv3pdz+yWt7YpR/0X2d7f0E/cmm3mf856NYQARNu5YWYoHk6LxAew5OGW
+	 WT9t4e1HgJHGjwjg/T+8raPm0Wn7elkYFfrUJ4UJWPbBDD6gjf99b+qwamwTocH9/AOJt
+	 bn0UwySbvn1zLOMF9ueyv27TkBaCFPhtfodkmlRx/b+KoBLgZWDeecloxovUnKp/QCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kmnyqb+5;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKyIZIVy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
 Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB1F606A324
-	for <linux-crypto@vger.kernel.org>; Sun, 27 Dec 2026 11:20:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB1F606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDEE606A31A
+	for <linux-crypto@vger.kernel.org>; Sun, 27 Dec 2026 11:20:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EDEE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kmnyqb+5
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c4c09c0cf6so16774271fa.3
-        for <linux-crypto@vger.kernel.org>; Sun, 27 Dec 2026 03:20:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798370414; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LKyIZIVy
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c29300ebadso35902191fa.3
+        for <linux-crypto@vger.kernel.org>; Sun, 27 Dec 2026 03:20:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798370418; cv=none;
         d=google.com; s=arc-20260327;
-        b=DxBY5HlgJx51bFhFcD956tRoHruewxuM7sfjXEPVAg9CeT+e/kt+I6RS6ZRf23V8jL
-         1hpHLtmSby2EAgxsTPRSnX9iov9neOjK0aoznIGMlG52GGhcuNrZ51RnYYyisenWbidb
-         c6kUkOEsVG9ZIZCk7VzEoDK2+kZPw7jkRNjXfBMwiLLSp5ax5wLnUsjpUcATczQR9RqN
-         7HLmWwK6rOzMVaj6pM9+C49vgS34vuwbJ4JObroZQ1p7gXjZ9q30Rfy/gdMD0Z0vJ1o8
-         KtCjQX4G/iVz5wOzOY6dYW8qlpWm+eAnG0rMynch8Zr8xEgTqqKSQEotoUMAGmrV6X+u
-         rxUw==
+        b=PS68Ly+EAIx+vEuQ1NeDVgK9jPNqktATmwah37hHcXJ3Y0DwhPJ11yPUBTkSXKqQN8
+         Kl9TzIAuFBQzYu3uatfMwNC0DhGOG2QUfOfbLZ9es/j+/10TtbjavjLaUj/N7OU1ayGm
+         FOQCxJ7zTHyXA33tIbfsJOIrHsqzUFBFMNrP5LnqYooc27cv4D29XX/vujZnYazb3HP2
+         nqoCkE9yr++rV4rYM5JpCIi1SA82CL/slZedNppDekRlvY+ApFt7PJE5kb35iAyIVXIL
+         k3nQAidW4vRG9Bpycvdaz+HnU/hB9gOJC33JRit8lgrL+I3ATSBKVh6zgeIJNAb9uYqo
+         O92g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
-        fh=VLA4PDGZQhBCRaBUvXzB3l0Ic0GbISKrXgIYjVewhmA=;
-        b=NUlzg6urWbjIUdVGoewVRMMadDasi/9Sc8mSc63woClYOTNMJynZKREWTq83FVoFzq
-         MPZTfYxVKr36xkONxZVftg5HcfdEHPuvKAgBk/XttRJ/Ifkjani3lHwUFH3VrcJE259b
-         6rT4uae1XozSzNouHAAkZexcQSv9G1fs+L+aXfsf8x2ETDCIqZIPDau4NHPagnTFzDjO
-         kuSSUQ0AuVthIQeVJB/ZOoSY4YlNS8QrhLjRM6CBwfcP4GXlFX/lI4qy5EADjAOeXsrR
-         BCiIg8W4RaCE5Z1SAE8P9PmyDn+MnLUOF+smooa60psNl8S1QrI72uK5CyfjY8xmNizU
-         6aBA==;
+        bh=1KpgpJC/TVHwIcNpnyE/qjxDrUPwMF99XJQZmw1vjHw=;
+        fh=l7iYGoPCl7dcf9aUXrrxm6DvlAn/Y6Q71NJ+aNUIp/8=;
+        b=OgJ0EdEplZQMF6Ih4u/yZa40q7QJjEn+OJzNta+A2ZTbBTaB1eGwai+xWtrz07pdQd
+         xHTX+yFrd0BvF9LinOgD1i4s4kF0M+bzid0JtmsCCBX6O3PllDLO/OV5skCsdPL8K81Z
+         Ercsey6jADvrIKr+cGm8Jgonv0M5Gs0cxKsJ9QdBohooS9LpqDOva6+hZBPUIWSpzUoO
+         STWUCNZ5BwS5gqg5Aa59BJLDflA6G8AU0IPmgp5yUpjmZ/UvF/AGCLl3WEIZJRBwEhe4
+         nLvjhoewBaj/78xbzOTX17+6VW4x7J5B0B6O9aPx6shKClsaZpz/8q326yOzGL8ptpfp
+         Gsbg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370414; x=1798975214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798370418; x=1798975218; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
-        b=kmnyqb+5UynT9ovX7xNN07XrvDSMmdSIt0wbUOKQ1ZKWN8D5m0K/dr7WRQFY4M/4Yg
-         rp8Q3CDbGC2tqHlvNBJfpxrxLkLKp0j3v4gKXQeIYI4qmWeyqiCg/OndZoHsBIp5rLnJ
-         HSv7VgUcbXF7ZHOOGHUfGvO5nNe4O3PJVmfwbF1B5a0ODCv9knZ+akQC1Mw+F9NTT3Lr
-         vDvDLRgju0IJFJa+EDoi4Io+5r29ZuaNya5IJQQ3CcbefYIgcMwwX5R5q7us6CmSUlik
-         op3JMuCl+mI/MsPu98hSa7Non3qM/bpOYD48magU6B0N2tj7qUThgLJDUJdAB3nvck6e
-         vvoQ==
+        bh=1KpgpJC/TVHwIcNpnyE/qjxDrUPwMF99XJQZmw1vjHw=;
+        b=LKyIZIVyqMu5uBLiNVaBDXD58GW8MS6SihtHV3fQETynbIEPUiMcjrRb4RYraOLC7c
+         Os5Xo+Lz3OCbNmK0AEdO2uP/EhTMrcm603a3aITLYZHXaA6CszoXHoTn8vvCdk6ra/bp
+         9izMPmvrjTBBYzmBt8WihQQ8ALUEuZ6I9BhO1hYbnsUjETZqnBhq+fqWEd721gOpTZXs
+         Ko+naWKEfUkXHqe/DvazYM9kpfv28Qn+xzyEZsHqTkwntcgJjTcSZ34pYelEi1iCjjnC
+         W9jBkxFCVj4DHLbad9UxjNZl4JKnBKrIijgTuEV0/wHm3aFRu9UGfVFg780drcz79EIZ
+         1QaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370414; x=1798975214;
+        d=1e100.net; s=20260707; t=1798370418; x=1798975218;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Otsp1X+UZf7sOQSMsSIVl1ghi/+cqebhYami9ZvP/lk=;
-        b=Gh6ftvFfgG87M3qwz1iPd6/1Oocdid0pVGt3rrI45y/7HYBGqNNKOflTTwldyR3hvG
-         AQOQ4KB0LeG4MIe/iDIaIuWtOX+a8yDVdpFLluR0oNJnV25LCmBVZhTeeP2gI5/uxnxW
-         FqyZvoyPhHUZIKbYHe/GjbC38NAm1nbCw7QqVzYn5abejFNQfa/K3+QnKjQ6HN+ihmvm
-         a1YXq/MyVm5FgfHr5bVdANHlcjkIuUSrhsIGM0LLTkrezkdkJewE6XTX4szRqw+K0Nbq
-         cghw47D/ebwl0QWWu0h8OOq3K43KLCEkm7SB5VIe8h3TE7MV1NCeHeKL/1myvC8F5LMt
-         Mu3A==
-X-Forwarded-Encrypted: i=1; AL+hErHRwKSl87U/Oi2tyA7FrtSIIfH++hO92ARsuFqkF7tNlCFONbtS30M56Rcl4GP7j+7Gc3pFJfgFfcWE/+8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeTfx6Lspf4d6ksy1uNWtcZAfOmcJW7NoN1W84r39E0lmTDNYw
-	gkGpXe/WbaPEnf+/umpkmEf/20XRgQQt0Ay7gwyn4i9aVUgjfgonofoyljpCYa5NiN5Hq3G8mRI
-	gK0DAQWrf5izv0bkXXRsSH0eLlUFgmjo=
-X-Gm-Gg: AZFdTZdRE5vino/ILX6j1xHWacwNA9SVdRyAzEA3oI99d3uT7AjCAMI9dFm8ZHHtunV
-	5ErNhUpXQTroZC3ClEMC1+udcStMfZAS1X/ysIpd6924bNeYSeb/i+qaBFFTUJ1SujfmeOkCv3/
-	qs7KIlQLy/J/g3YbYb+BJrDuLstlqzSI/dCEPZZtgwb7cEtH1ESfnKC6qkoPgtUqfOvo19RfKJZ
-	j3tq0bY66UA9wMiYpl8bv6Ud7ZtZKWJ1sllIQ5Rc21u/wFzRo0lAAX3wnfrkA4dEw06B18C4HPv
-	zN9z1LQmJeqlCE+LsO7hzXblHlogX1F4B6p6Pi+FwDuLAcaFVNbLxwK5DIKVItzltNBXRwAwVlf
-	cUkviEUXtC7Wq5llWx7ySmoF+JM7ndkweZQ844qtoCwGSkrJ+Ojk85NE3TXLMw/Ie11F6t6s8Q/
-	Sgwn8=
-X-Received: by 2002:a05:6512:10ca:b0:5c5:8575:6e45 with SMTP id
- 2adb3069b0e04-5c5a3cfed20mr3618378e87.33.1798370413831; Sun, 27 Dec 2026
- 03:20:13 -0800 (PST)
+        bh=1KpgpJC/TVHwIcNpnyE/qjxDrUPwMF99XJQZmw1vjHw=;
+        b=cSVvk5n9TRZlfHvH19C7Z+CRR3U06Ru3E1kcYD/iXQAfVII/L2uR/FjiPmfJODvPdi
+         AQaO4o0+kCOKalf8HZlYfUIXkhQEjBrjr+fKL4udLDh8IyiUgm99zQEjGIncqxIarNDh
+         OiEnT0aqnKzNChqyY54s6qFGMqFEGgRJ76hCxbJaJCLc3O+vH9GEB4aHq7+JjMs/sYPk
+         Il4LOOp+0LmFNBMeacxAnis7VYI14zLLNNKbgGJ++vqBLD42jvlsifUMx9yUrqQ6lYvI
+         /H5BTZbiKRwV71MhfMgNvBh+361X3xfXdcz4UG7nHGhp5y34bMqo2JKef0f2Fnd5/M3a
+         ddmw==
+X-Forwarded-Encrypted: i=1; AL+hErHJeJxUOZ2pn610B1/rkrSu7iZ9uQob9576qCBdF7GOtFAeMNbJBKEmMuZ99MbbIw0QpqEEpbemvdJzIq4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2A/sUSDJ2TjVKL18yd0VXy8ZQ7eA/UWMeKcfe5VTqTC1imCX9
+	slZF0H34qI1IILl/+ONitnW1Z7bL32blJTyibiJE8A5953mjk4GLTOlyZm+hHKndCwqylKuaLBB
+	4fnHGQHfEzeUadmTwEOQmsClCuhT8IYA=
+X-Gm-Gg: AZFdTZcvSZUUIlc/E1bIqS6EIIaIqdCvHjJRXDojr3tNJuxrTeueemGVuuhAo04x9UJ
+	VjsVZRMQSNM/NuWVbVRKVFOHb3mOM/ka71y6VFjeP9ky5LbCGPdRVjlAayGuZMF3g04c3iVEyCu
+	PDTMsAeXyg19GjRCOZcuzdnh6PYAAQhpm0SOiBzNy6KmUpXGCsIzQuDU/QqTEfevNq2gRUpT7Sj
+	vZuNv0d9YZ3WGOZ6TD8M+muauWmdHZgi19clbfYfD4Aakbvrl1oORb4l+1VdGZ/F5lyg6HPMQeJ
+	o0FBz56WpTYppWWg/J3ONs84GSLGG0M085nCKP5aUBpC7XLKSDnW3Wmh5OBZlsnQBJX/P48eP3x
+	BsuaxeVYcdUpTDsdr0dH9IRH46p9ouoBTEoy0jdnR9YPHI0vamKYpbP+0PUSOEJowVvEsdeqCOY
+	4Ow4w=
+X-Received: by 2002:a05:6512:3042:b0:5c3:a80f:ba1a with SMTP id
+ 2adb3069b0e04-5c5a3d00d2cmr3812194e87.23.1798370417487; Sun, 27 Dec 2026
+ 03:20:17 -0800 (PST)
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -106,14 +106,13 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261221064238.7333-1-kanchanapsridhar2026@gmail.com>
- <20261221064238.7333-5-kanchanapsridhar2026@gmail.com> <sashiko-outbox-283876@kernel.org>
-In-Reply-To: <sashiko-outbox-283876@kernel.org>
+ <20261221064238.7333-9-kanchanapsridhar2026@gmail.com> <sashiko-outbox-283880@kernel.org>
+In-Reply-To: <sashiko-outbox-283880@kernel.org>
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 27 Dec 2026 03:20:01 -0800
-X-Gm-Features: Aa3M54pE67CKlbsOLuxFp4ZU1r-lb2rliokqJHU7szUrdH7SVgxn_Z_foH7eNSg
-Message-ID: <CACpmpoeq=sSPxGYeig11cxRkYwXKh2ZAdmdw8F4LLgBcvQk4wQ@mail.gmail.com>
-Subject: Re: [PATCH v8 04/10] mm: zswap: Batched objcg charging/referencing
- and pool referencing
+Date: Sun, 27 Dec 2026 03:20:05 -0800
+X-Gm-Features: Aa3M54o5hsR58fKfEQeYtbYs-CrLBGa4rzASo0ujPZRqqItDKDX5cCcytnQsV1s
+Message-ID: <CACpmpofyE+B1zE6EXx7eBieiwV=s1AYS=zb_gaLLE3vxsdnJsw@mail.gmail.com>
+Subject: Re: [PATCH v8 08/10] crypto: acomp - Add trivial segmentation wrapper
 To: sashiko-reviews@lists.linux.dev
 Cc: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
 	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
@@ -126,112 +125,169 @@ Content-Transfer-Encoding: quoted-printable
 
 On Mon, Dec 21, 2026 at 10:43=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
 >
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm: memcg: obj_cgroup_charge_zswap_many() splits batch into
->   two page charges
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] crypto: acomp: crypto_acomp_decompress() bypasses unit_size
+>   -ENOSYS check
+> - [Low] crypto: acomp: unreachable unit_size check in
+>   crypto_acomp_compress()
+> - [Low] crypto: acomp: missing header docs for unit_size dst sg->length
+>   contract
 > --
 >
-> commit 3fc2617b940ffc283bc5ad70bf59401fb6ec9be0
+> commit 390048f460d23ec1d6fa681163e19fabad09e563
 > Author: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 >
-> mm: zswap: Batched objcg charging/referencing and pool referencing
+> crypto: acomp - Add trivial segmentation wrapper
 >
-> This commit batches pool referencing, objcg referencing, zswap atomic
-> counters, and objcg zswap charging in zswap_store_pages() by introducing
-> obj_cgroup_charge_zswap_many().
+> This commit adds a single-segment wrapper in crypto_acomp_compress() so
+> existing compression algorithms without native segmentation support can
+> accept a single-unit req->unit_size request and report the output length
+> or errno via req->dst->length.  It also marks the fast-path helpers
+> __always_inline and adds a unit_size check in crypto_acomp_decompress().
 >
-> > diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-> > index f077e59a339fb..13bbbaf5b75f9 100644
-> > --- a/mm/memcontrol.c
-> > +++ b/mm/memcontrol.c
+> > diff --git a/crypto/acompress.c b/crypto/acompress.c
+> > index c8b4b8589769e..738e7fcdc955e 100644
+> > --- a/crypto/acompress.c
+> > +++ b/crypto/acompress.c
 >
 > [ ... ]
 >
-> > @@ -6367,16 +6373,26 @@ void obj_cgroup_charge_zswap(struct obj_cgroup =
-*objcg, size_t size)
+> > @@ -269,20 +277,68 @@ static int acomp_do_req_chain(struct acomp_req *r=
+eq, bool comp)
+>
+> [ ... ]
+>
+> > +static inline int crypto_acomp_init_dst_lengths(struct acomp_req *req)
+> > +{
+> > +     struct scatterlist *sg =3D req->dst;
+> > +     unsigned int rem =3D req->slen;
+> > +
+> > +     while (sg && rem) {
+> > +             sg->length =3D req->unit_size;
+> > +             rem -=3D min(rem, req->unit_size);
+> > +             sg =3D sg_next(sg);
+> > +     }
+> > +
+> > +     return unlikely(rem) ? -EINVAL : 0;
+> > +}
+> > +
+> >  int crypto_acomp_compress(struct acomp_req *req)
+> >  {
+> >       struct crypto_acomp *tfm =3D crypto_acomp_reqtfm(req);
 > >
-> >       VM_WARN_ON_ONCE(!(current->flags & PF_MEMALLOC));
+> > +     if (likely(req->unit_size && (req->unit_size =3D=3D req->slen) &&
+> > +                acomp_request_issg(req) && req->dst &&
+> > +                !crypto_acomp_req_seg(tfm) && !acomp_is_async(tfm))) {
+> > +             int err;
+> > +
+> > +             req->dst->length =3D req->unit_size;
+> > +             err =3D tfm->compress(req);
+> > +             req->dst->length =3D unlikely(err) ? err : req->dlen;
+> > +             return err;
+> > +     }
+>
+> [Severity: Low]
+> Should the req->unit_size contract for req->dst be documented in the
+> kernel-doc for acomp_request_set_unit_size() and crypto_acomp_compress()
+> in include/crypto/acompress.h?
+>
+> Unlike normal scatterlist APIs where sg->length is caller-owned,
+> crypto_acomp_compress() overwrites each destination sg->length with
+> req->unit_size on entry, writes req->dlen or a negative errno back on
+> completion, and rejects virtual or NULL destinations with -EINVAL.
+>
+> The commit message notes these requirements, but callers reading only
+> include/crypto/acompress.h could pass undersized destination buffers or
+> misinterpret req->dst->length.
+
+Thanks for this suggestion. I have documented this in acompress.h.
+
+>
+> > +     if (unlikely(req->unit_size && (acomp_request_isvirt(req) || !req=
+->dst)))
+> > +             return -EINVAL;
+> > +
+> >       if (acomp_req_on_stack(req) && acomp_is_async(tfm))
+> >               return -EAGAIN;
+> > +
+> > +     if (req->unit_size && acomp_request_issg(req)) {
+> > +             int err =3D crypto_acomp_init_dst_lengths(req);
+> > +
+> > +             if (unlikely(err))
+> > +                     return err;
+> > +
+> > +             if (crypto_acomp_req_seg(tfm))
+> > +                     return tfm->compress(req);
+> > +
+> > +             if (unlikely(req->slen > req->unit_size))
+> > +                     return -ENOSYS;
+> > +
+> > +             return acomp_do_req_chain(req, true);
+> > +     }
+> > +
+> > +     if (unlikely(req->unit_size && (req->slen > req->unit_size)))
+> > +             return -ENOSYS;
+>
+> [Severity: Low]
+> Is the second req->unit_size check here unreachable?
+>
+> The earlier check returns -EINVAL when req->unit_size is non-zero and
+> acomp_request_isvirt(req) is true, which is the exact negation of
+> acomp_request_issg(req).  That makes && acomp_request_issg(req) redundant=
+,
+> and every path in that block returns, so req->unit_size is always zero he=
+re.
+>
+
+I would like to keep the second req->unit_size check as a guard before
+the code falls through to crypto_acomp_req_virt(tfm) or
+acomp_do_req_chain(). In case this procedure is modified in future, it
+helps to directly codify the intent here that the next two lines do
+not handle this case.
+
+> [ ... ]
+>
+> > @@ -293,8 +349,13 @@ int crypto_acomp_decompress(struct acomp_req *req)
 > >
-> > -     /* PF_MEMALLOC context, charging must succeed */
-> > -     if (obj_cgroup_charge(objcg, GFP_KERNEL, size))
-> > +     /*
-> > +      * PF_MEMALLOC context, charging must succeed. Charge whole pages
-> > +      * directly and pass only the sub-page remainder to obj_cgroup_ch=
-arge()
-> > +      * to preserve the per-CPU obj_stock byte cache (which is u16-bou=
-nded
-> > +      * on 64KiB base-page kernels).
-> > +      */
-> > +     nr_whole_pages =3D size >> PAGE_SHIFT;
-> > +     rem =3D size & (PAGE_SIZE - 1);
-> > +     if (nr_whole_pages &&
-> > +         obj_cgroup_charge_pages(objcg, GFP_KERNEL, nr_whole_pages))
-> > +             VM_WARN_ON_ONCE(1);
-> > +     if (rem && obj_cgroup_charge(objcg, GFP_KERNEL, rem))
-> >               VM_WARN_ON_ONCE(1);
+> >       if (acomp_req_on_stack(req) && acomp_is_async(tfm))
+> >               return -EAGAIN;
+> > +
+> >       if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
+> > -             return crypto_acomp_reqtfm(req)->decompress(req);
+> > +             return tfm->decompress(req);
+> > +
+> > +     if (unlikely(req->unit_size))
+> > +             return -ENOSYS;
+> > +
+> >       return acomp_do_req_chain(req, false);
+> >  }
 >
 > [Severity: Medium]
-> Does splitting the batch into separate obj_cgroup_charge_pages() and
-> obj_cgroup_charge() calls defeat the charging batching here?
+> Does the early return for crypto_acomp_req_virt(tfm) ||
+> acomp_request_issg(req) bypass the req->unit_size check below?
 >
-> When nr_whole_pages >=3D 1 and rem > 0, obj_cgroup_charge() misses
-> consume_obj_stock() with probability rem / PAGE_SIZE and issues a second
-> obj_cgroup_charge_pages() call.  Under PF_MEMALLOC reclaim,
-> try_charge_memcg() skips restocking memcg_stock.
+> Segmented batch decompression uses scatterlists, so acomp_request_issg()
+> is true and multi-segment requests with req->dlen > req->unit_size on
+> algorithms without CRYPTO_ALG_REQ_SEG go straight to tfm->decompress() as
+> a single unsegmented stream instead of returning -ENOSYS.
 >
-> For 4-page batches in the 2:1 to 4:1 compression range
-> (nr_whole_pages =3D=3D 1), that averages 1 + rem / PAGE_SIZE hierarchical
-> page_counter_charge() calls per batch, matching the unbatched baseline
-> and leaving atomic contention on memcg->memory.usage unchanged.
+> Virtual-address requests with non-zero req->unit_size also behave
+> inconsistently, running on CRYPTO_ALG_REQ_VIRT algorithms while returning
+> -ENOSYS on others instead of -EINVAL.
 >
-> In addition, on 4KiB base-page kernels, incompressible order-0 pages
-> (size =3D=3D PAGE_SIZE, rem =3D=3D 0) now bypass consume_obj_stock() comp=
-letely
-> instead of consuming cached bytes on-CPU when obj_stock holds at least
-> PAGE_SIZE bytes.
+> Note that zswap_acomp_req_init() sets req->unit_size =3D PAGE_SIZE for as=
+ync
+> decompression, so moving an unconditional check above the early return
+> would break zswap; either leave decomp.req->unit_size at 0 in zswap or
+> validate virtual buffers, crypto_acomp_req_seg(tfm), and req->dlen first.
+
+crypto_acomp doesn't handle decompression batching yet. I also do not
+want to add latency to the existing decompression path. I have set the
+req->unit_size to 0 for the async decomp req in zswap.
+
+
 >
-> Checking consume_obj_stock(objcg, rem) first and, on a miss, charging
-> nr_whole_pages + 1 pages in one obj_cgroup_charge_pages() call followed b=
-y
-> refill_obj_stock(objcg, PAGE_SIZE - rem, false) would cap each batch to a=
-t
-> most one page charge while keeping obj_stock within u16 on 64KiB kernels.
->
-
-Good catch - thank you for the detailed analysis!
-
-You're right on both counts: splitting the batch into separate
-obj_cgroup_charge_pages() and obj_cgroup_charge() calls could still
-trigger two hierarchical page_counter_charge() calls when rem misses
-obj_stock, and it caused order-0 incompressible pages (size =3D=3D PAGE_SIZ=
-E)
-to bypass consume_obj_stock() on 4KiB kernels.
-
-In the next version, I'll drop the split in obj_cgroup_charge_zswap_many()
-and call obj_cgroup_charge(objcg, GFP_KERNEL, size) directly, while
-guarding the consume_obj_stock() fast path inside obj_cgroup_charge()
-against the stock->nr_bytes[] bound (OBJ_STOCK_MAX_BYTES: U16_MAX for
-PAGE_SHIFT <=3D 16, UINT_MAX otherwise), which is more along the lines
-of what Yosry suggested (I think):
-
-  - On 4KiB kernels, batches up to U16_MAX (including order-0
-    incompressible pages and typical multi-page batches) hit
-    consume_obj_stock() first, and on a miss __obj_cgroup_charge()
-    issues a single PAGE_ALIGN(size) page charge and refills the
-    sub-page remainder into obj_stock.
-  - When size > OBJ_STOCK_MAX_BYTES (e.g. multi-page batches on 64KiB
-    kernels), obj_cgroup_charge() skips the guaranteed-miss stock
-    lookup, issues a single obj_cgroup_charge_pages() call via
-    __obj_cgroup_charge(), and refills remainder <=3D PAGE_SIZE - 1
-    (within u16) into obj_stock.
-
-This caps every batch to at most one obj_cgroup_charge_pages() call
-while keeping obj_cgroup_charge() simple for generic callers (avoiding a
-rem-consumption rollback path on -ENOMEM) and keeping the handling
-centralized in obj_cgroup_charge() as also suggested.
-
-
 > --
 > Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221064238.73=
-33-1-kanchanapsridhar2026@gmail.com?part=3D4
+33-1-kanchanapsridhar2026@gmail.com?part=3D8
