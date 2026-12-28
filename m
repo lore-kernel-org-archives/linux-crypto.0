@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798455451;
-	b=1ADVNMde/wdfvRfgAhBItYwECl1kOvxoIGpExiPSn+ATcARbccJc9TWGjPwNfWCZ4NqM
-	 Qkg7tJSL/TxOMM3GvpJY5KksD5viwL7WiGaEbyKMWCA/8aZebci21+jjpu8w+8AWP2vb7
-	 X6JfBiPGPOMdI8dAAmDoMwpH7Aeixn0st8Sko+G5a69pPrYO2KRa3CMfKemuOB6JQlsWb
-	 Dd7fHHx6DkoFJFth3+7u+htBWdcVHIP/d7D54i3U5Kc176MyYti+Xo/o83OCRCRregKkb
-	 TgMbqJyp+Jw024B299DMZvCipCtyuWLYsSz6UUAdEeS7xE1HQkf90nYar9NJDjQF9Yg==
+	t=1798455457;
+	b=dFUdNCDR5XltK9mulRVHizpfBU7SJZnSiT8m/j+jR3Kq1N3UgX9waOg33PG6pRz2ZHYj
+	 xLdlgY9kwPw07YfZ4jaiV+QhcUWcTrSfmTw15TjPUWEmesOuvSMFzV3nugZqj5VGFboBt
+	 y3StqYMMqt1t0/p6fDQvn4a8Irzu6j+GDS3PGsl3Ao0hKaqlvVGjvCwqfd4fuZ+uqblTl
+	 zls2curDiIM9JojUYlsADu2ut695eOF/ENeClDEc980WBT0RqyS2oc/fSaWMR7Y4P4ltd
+	 1CPa4a0whf5JMC0Q/74aSyhTXwcirgvfCo3Awhxys1uvSdGHRP7DFcoEb5nSbbsWzCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455457;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:Date:Subject:
@@ -27,57 +27,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=+Uuy3eTOwLkp5kJ9BBSrb9GNaOfG+5RxwYhHYFxRcu4=;
-	b=Tv/8E8/KtPv8OEgeGmt+rTnSK8SgqDhNNAEs6h5sxbnN71AFbDiKd6GYeey+Ovjg0x53
-	 p1vH32ToPqOf2xZ2qcdwXuxyrlTaBBAn88tjZTznsjqFq20Tt7A8zDLLSM+cTgOhBuc9h
-	 08PBfuOpqzkyBfSj5uuXwmrmwJPqCnhTtgbSpEb4/DFuJNtohvyXkC5KGHEMEL5+dKcWd
-	 MRPwGxsFqiPKZyRyjXde6I+JVJgjeNgpgeSUEPAwXXOvPrUtNz+l47Z4YZ6JN4JNKu9mA
-	 1nylr4lcMKvh52tlyrRYIRck1vITMo0pOipCOl+9pgkN/NLkq0d4q1mHuMSTnb4Yo5w==
+	bh=V+SmbF8EZ54GL5Up7LD6ACIHWYQIH6JBU9wbyoinSFQ=;
+	b=sIbTES+zLSO5vAsc3ublFTqjLr7HNyclsGWqfmoPmyTbkVS6r9I2cSYb8p0RBYbuImGg
+	 k1RRSpxXTAp95hWTF2DnlvlrwBmFMDMEmrjwJ4zjsE5vfTtfEQwcvveWP4BOdlgDrtK/1
+	 G+VuYQH0yfAROxpQ4zT/ycGF1q/L6/cT3QLX5oqbej9hxC7IkKXBFM/oiEgVjJTGpJqGH
+	 2VwCI9j0Y3SxUWXrONm+d7mKdHhCNYdtY+nAyRQe2bnkalzFoPfUKEfslS+LS+DO0FikG
+	 b/v/3Xc4k2Emj8y3qtkcsVKjuyGR2mAa56GV15etB772cSRJqSPcEag1cPsX4+4iESQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=U4cGvDWK;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eQZETOmw;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=b0FtAGtS;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=MLRa4wS4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42455606A68F;
-	Mon, 28 Dec 2026 10:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42455606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EA2606A31F;
+	Mon, 28 Dec 2026 10:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98EA2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=U4cGvDWK;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eQZETOmw
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BS9MHj42527284;
-	Mon, 28 Dec 2026 04:57:28 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=b0FtAGtS;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=MLRa4wS4
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oVt84054457;
+	Mon, 28 Dec 2026 04:57:34 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=+Uuy3eTOwLkp5kJ9BBSrb9GNaOfG+5RxwYhHYFxRc
-	u4=; b=U4cGvDWKLcXVHa7dQkiGWJlHLcftNwsDWB0oAWrkTAnt9ozWagTdeFVC0
-	hSeRJCdp4xCDLKQ9A8J7wZkkG7y82AMkjD2eXquYdXfO/tDA3j+ggp/jno2991CV
-	w8nIZ2+FdZY0eXKs5oBtpRXwAkIUcWXZN1vFakwIQ3tqusfHBEZcl0ZmSAXMogd5
-	Z+SYzb+RGWqiA1dQy5Uf0eoh021zxLuhNeFtWSX3D67auNmCQcfO32nSaiVe3Auh
-	w4c87GPT1M0Bd4OyPcrSEKCQjASZvwxYkqAF9TSBmLDpf7gB2QdCROvOnXoaIbEG
-	tOCG6yTZs3fiygfsWlDESpv0OJkTg==
-Received: from mw6pr02cu001.outbound.protection.outlook.com (mail-westus2azon11012045.outbound.protection.outlook.com [52.101.48.45])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jun31rbhn-1
+	proofpoint-05-2026; bh=V+SmbF8EZ54GL5Up7LD6ACIHWYQIH6JBU9wbyoinS
+	FQ=; b=b0FtAGtSwm5CbCjBDAAZ2v2iNO9snKFFVMZfFNFlgheNE7TI7/9dlhUiH
+	gQvKxlv+bBnkvVe2XvSLAK9O/yBMP7U+825tEzJl1R3PzIUYmKlZtJNhn0R0uiWi
+	2f+ou8RXD0EHeiPe2zn1Oe1gM1lrCHGkWWhzi1dvGw9NkTqU5ZyeQqqkrlUWbC4k
+	BPzRotVVOg+fdDNu6hzAIIrSPFU/++moxTXy0D+8T1GZP7awUaJ1TW1n4sUZ9GMk
+	GDDNME4XIqiDpHmjj6pXXkNNZvhdz382NCR0+Lkf/a6r13V6VQCauszKW5geSkUt
+	TqbEC78hLfujyZ/d52Jnwzr5K6j4w==
+Received: from cy7pr03cu001.outbound.protection.outlook.com (mail-westcentralusazon11010026.outbound.protection.outlook.com [40.93.198.26])
+	by m0384305.ppops.net (PPS) with ESMTPS id 4ju0dsceyv-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 04:57:28 -0600 (CST)
+	Mon, 28 Dec 2026 04:57:33 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ljcXc1BeZDqgDSmnX6f7m3uzC3eFXSYfXpy/ziX2onTBgSagYKEQUW2LpeRNz63otPe1zwyJ9XUThm5o6SLD3mVAPtfBYyT5a/2AmY+EdseZ6sP2NywthTYBRfaZuh9dLrPsTWeq3As/K86pmNOy3/Iq6cv1vdTRdhQnuCEiLEiO+XZ/SLki/U28bmNFrae7Kpjz7sRkhqitPKbrX5QjpeJcbKVskFqbG57QQSgjv9vZN9/F19OkgaE+PPP4mNn2XI3nOs5ZP25WoGULF57EASiDDiEg23gJvtidPHv2zGlPGjMeIu+HeruGzAuN118IC4G3siWnUtrErSfRTwv4zw==
+ b=BwpxIA39Zky3a1rYIhFHSXELOneF3JDbxENOnngc0GkbB1G4DSrxS15Ds7M1qN8lyjo0NP15gK3F77j47Hmgx+pB1z2/GzxsIwfSn4l2YfvRlM3pJ64/791prd5uenBs3vZLKrvhFgP01XozRNoZJPv0cWLxTu41Sc8kbCHmPtcT5ILxJN1EnBY+k2tbbbIGRKW1fBEdWTyK0nVCShLgRA5oZ9zfGGj0Z4fxonUGrI/EoRw6vqcI72jAHbt4UeVcQhLecZWuAmOhldphCV0F9OY14UES8+OYm7Iawi01+oAYcq4opdEdLT5H8G85q7LcVCwa4D0IHQl6oP7Uvg3Tww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+Uuy3eTOwLkp5kJ9BBSrb9GNaOfG+5RxwYhHYFxRcu4=;
- b=wUmLvcTqFISFC/MqUSirVo2WekQlsnwtKNcRAfBh3vj4u8mjKFPzYF1ua0w0SEWuYYPS3qESUzeu0gA8bhtvFMWL+6Ofb2WVoITaph9N3ULq8f5M4msH+8dovSt/DlQkxlb9TlzjNwd8xHjfPVBtIKHWY4QO5VfEw1rOnPIEROSjxRCLNXcsTs0NpAcgnS64g6LWuEquIc9gMZUHeFEv5Li+w9RnYXxtaa5Aq4wcZY1MrgNIndKbcRqGx5ohN4/YvO1BG0w75lC4YZ3mMg9qHVJgx7aLOjCZwm6/JK4XWYkON6hU4W6uA5J3WlGhNvITcmNnDQpU4UnlS3ULAh+V7A==
+ bh=V+SmbF8EZ54GL5Up7LD6ACIHWYQIH6JBU9wbyoinSFQ=;
+ b=i9RTxR06Sjo6eszYkQW28ikh//8aYY2BU/5IezWGvq0PQ2xADhTatDbm7PgOjS6oB54cgS6Vqic/kRJVfp0CrAA7SLRlfZeXWcEp2Fy3Ge/1WkhZXmYGNO4w3FDFl4Mz2ZxoXiwXDcoG1OEnqBJEK6+YJdMlZMxaO6IbNwPXsEhJBO0c77edpaCL88YN2cWP9E+5/Zewy27v8v2hz5nYHNnwSfVox56DL57ToCXpjdj+Dcd0D0iu47xJMZbjIr0+VKc2S0/r5fCym5gQl+lZ4MNKTRC7G/nzS6ISCoY1o/j4Lr+31Jbltthh6qZ8vm8D7J4AMlt/ImUYtgUY0SsaPg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
@@ -85,17 +85,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+Uuy3eTOwLkp5kJ9BBSrb9GNaOfG+5RxwYhHYFxRcu4=;
- b=eQZETOmwXIERvaU2BKIoJw6HHqpTnP0/PI+wFknbjIYnoHnMZg2+AM6XOvVjqZZIR4Ti3dtdbNDaqC3nSF+ZyQ8AIXxUj9HeLICAeHKMfUMesuk3fwzE2UKzyglZF95gfk/pjfPiSUGvSFKDmGTmVhu2Nr2pTLH0EHHf1U8qKNA=
-Received: from CY3P220CA0007.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:fb::9) by
- PH7PR10MB6353.namprd10.prod.outlook.com (2603:10b6:510:1b4::7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Mon, 28 Dec 2026 10:57:20 +0000
-Received: from EA8PEPF0000000C.namprd05.prod.outlook.com
- (2603:10b6:930:fb:cafe::91) by CY3P220CA0007.outlook.office365.com
- (2603:10b6:930:fb::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 28 Dec 2026 10:57:19 +0000
+ bh=V+SmbF8EZ54GL5Up7LD6ACIHWYQIH6JBU9wbyoinSFQ=;
+ b=MLRa4wS4L8UmdyhNCA36hS5lN067W6r0zEKeYe9nTCsKArZPuOY0NWJR1YEIzHhpd9QLsAOLt85uATJ2V92uBL99c1e4QNIZsqW1s+kQwHGULZuQun2NZKZfB24v923f9rnIfuXEBv7R08vq/lD2mflj19NwXDW98GAVV2WfCZ0=
+Received: from MW4PR03CA0281.namprd03.prod.outlook.com (2603:10b6:303:b5::16)
+ by SN4PR10MB5606.namprd10.prod.outlook.com (2603:10b6:806:209::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 10:57:30 +0000
+Received: from EA8PEPF00000007.namprd05.prod.outlook.com
+ (2603:10b6:303:b5:cafe::1) by MW4PR03CA0281.outlook.office365.com
+ (2603:10b6:303:b5::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 10:57:30 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
@@ -103,28 +104,28 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.21.194 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
 Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- EA8PEPF0000000C.mail.protection.outlook.com (10.167.249.235) with Microsoft
+ EA8PEPF00000007.mail.protection.outlook.com (10.167.249.230) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 10:57:17 +0000
-Received: from DFLE208.ent.ti.com (10.64.6.66) by flwvzet200.ext.ti.com
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 10:57:29 +0000
+Received: from DFLE213.ent.ti.com (10.64.6.71) by flwvzet200.ext.ti.com
  (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 28 Dec
- 2026 04:56:40 -0600
-Received: from DFLE210.ent.ti.com (10.64.6.68) by DFLE208.ent.ti.com
- (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 04:56:57 -0600
+Received: from DFLE208.ent.ti.com (10.64.6.66) by DFLE213.ent.ti.com
+ (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 28 Dec
- 2026 04:56:40 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE210.ent.ti.com
- (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 04:56:57 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE208.ent.ti.com
+ (10.64.6.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 28 Dec 2026 04:56:40 -0600
+ Transport; Mon, 28 Dec 2026 04:56:57 -0600
 Received: from uda0497581-ant.dhcp.ti.com (uda0497581-ant.dhcp.ti.com [10.24.51.159])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BSAteVe2787198;
-	Mon, 28 Dec 2026 04:56:37 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BSAteVj2787198;
+	Mon, 28 Dec 2026 04:56:54 -0600
 From: Manorit Chawdhry <m-chawdhry@ti.com>
-Date: Mon, 28 Dec 2026 16:25:48 +0530
-Subject: [PATCH v3 17/25] crypto: sa2ul - validate scatterlist setup and
- unwind DMA mappings
+Date: Mon, 28 Dec 2026 16:25:53 +0530
+Subject: [PATCH v3 22/25] crypto: sa2ul - use synchronous fallbacks and
+ fixed request sizes
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -136,7 +137,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261228-b4-upstream-sa2ul-cleanup-v3-17-851e10a43d67@ti.com>
+Message-ID: <20261228-b4-upstream-sa2ul-cleanup-v3-22-851e10a43d67@ti.com>
 References: <20261228-b4-upstream-sa2ul-cleanup-v3-0-851e10a43d67@ti.com>
 In-Reply-To: <20261228-b4-upstream-sa2ul-cleanup-v3-0-851e10a43d67@ti.com>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
@@ -151,159 +152,471 @@ CC: Andrew Davis <afd@ti.com>, Pratham T <t-pratham@ti.com>,
         "Manorit
  Chawdhry" <m-chawdhry@ti.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798455340; l=2701;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798455340; l=14669;
  i=m-chawdhry@ti.com; s=20231127; h=from:subject:message-id;
- bh=zWxyf/nqf2CkJYyirEweF0rQshhOlmc1Zl784BxOcfA=;
- b=v7AmodFk/js+FPQoG+BmNyKhVp/m9YscbPV9FaE941rHs4PFQLdWkh8/UVzDaXWhtSjItuDKQ
- 17WXOc25yD2A593HVDm7WJkwcqmeJUgH1VI7BPduyZ8pOs/w1piuGvZ
+ bh=U/xIS7HNQMRMow6wRYkxEAdJW6EgaB7jrubqYNxV0CE=;
+ b=dfAXLutlftXBIV2QbAC+Lk+YpSsDw5SrfS1cFpCJYT1qLk/MUT10b3B6749MIcEc7UTU7Gc/6
+ Ky0RI/g1exaAvF5QNClBcUUxC0WlWAIbZUBaj0C694lB7TFlzjFvkXT
 X-Developer-Key: i=m-chawdhry@ti.com; a=ed25519;
  pk=fsr6Tm39TvsTgfyfFQLk+nnqIz2sBA1PthfqqfiiYSs=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA8PEPF0000000C:EE_|PH7PR10MB6353:EE_
-X-MS-Office365-Filtering-Correlation-Id: b825cfdb-4ecf-4cfb-cc7b-08df64d156dd
+X-MS-TrafficTypeDiagnostic: EA8PEPF00000007:EE_|SN4PR10MB5606:EE_
+X-MS-Office365-Filtering-Correlation-Id: 13f1ca06-e9fa-46ae-5a86-08df64d15dcc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|261223233116899003|82310400026|36860700016|23010399003|1800799024|56012099006|261009223027099003|22082099003|18002099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|376014|261223233116899003|82310400026|18002099003|22082099003|10067099003|261026121527099003|261021123027099003|261021121427099003|261022075727099003|261102130727099003|261102123227099003|261009223027099003|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	M3YEqDr8N+NEdm0Rudqpkv+X/p0xoS9eNJ0cV+l7Rl75vu370crbzN1cCyggPLFtsTgJkHkUIcqK1yTaQAsIzOHZgnuHbso5p/jURCQBb016AsWQfeQS+BsvC7szi0A/rK3g46exNk4XG2M5YlE2VY0Pzcyp6GUJbuomHBDdyRqqCzeyUf37tvkX3N/+NYmzkTjP/gHBsEuK6Fu34B4CtChYWvB/ZcvKT1GZjbEvj3PWMf8m6GAtJV5WSUaT4O1cbd7vSaVUOkuMrwjnx47g+WiT8BgQ0q1AEiNP4BpYTlSrsFkvbCw/I3Gc3syGnu9U/dWXZB1ua0ihI+eKeACg8vx9vjmPzbO4SqvtEDOGx0T6MT4+An23+gRntInJw/MYmMI3csBPOFdogVneYeMQd11I3DeerBSERV0Y051BGARoMSsXyjQj0FFPaRCgcLzD+PiDINk9+U3C68bMGaFPssCH4eh6KZq02DOS+W8E+mJcJ2wScR3nykdM3D6IasRZHXIAY/J1YuEKZ3zzdDL/4ig0llAdiVfJi381jqyOkCy41gQ3Vzt7f2nrNVlZA2EPyftseGJiXlB9BaZ5WAIIVPSBBzjbifp5e62P9b/ijMIyt8nizbby7dlKWWMSPOzd6FtxFooZAoM/FEQ6i78UbnaMWuRVvaBFhiMrc1WiEvyGYgdZwbEeQPxn+6VERa3Ciz80gSmTQ2/90Mp76Wn4dQ==
+	+0Zl0cBLA81t1YU2QwaPh4BSklN1A6MFJIdZY2arNbR+P89fDKWK6HGjAQ/lTo8tReWYqovlfWoYXG77yyvKgRgOxm8ktTEWUYRiaSWNBXetJFKbwd0LtKtWWmpIh9SDHaKu5VBCQ9CrPSg7LzxSwblxMZR+llhcdMkcD3z0BORYJglWfoeU/uzZ2c+b6+6XqiWbLKMpadAlJp7KhWu5Q8RlVldNVeDrP6smGWRh2nNnZD4vBNrQBLvSJIb2BV3qT7kxfY5oUGGJ8LFaHavnYnRNziWGjbGnUgQjr8AtbFUBC7yPu+z1Sc73YPfn1OPUrK63UtWxxvZnYcfbfSw33XgPAgGaVAUiSNfLqGlLwO8xCyLbMshnYQ1kZgBvHip5dxJb7XZDfyylra8w7mIMdkvI6LR9j0JoHTUiyLaGB/yHoDo3ZYbYL/Ua563JwydlTrlNrAfD6veIil7j3UkYhHx/styEZe60GMXAy7GfGTQ/2aCFmA30mGDcg0xZciYWMNT3quDJx//ZA3+fSPbcfMLR5Z3y3VPCsYtqmb1ImNMkY+RnXs7UkIuqrg7/oWLZFomvK7xNBGyAxH9DRdkRiITAkfnCnmLCjqyljl7w447+iE42bM29x9H+5VwzwFf0uLGBq0n/ccopGBeMNvFzCmsEJ/xu+JjWw6pd7JByj4LLO5JH4o6nfV6MaxQmYb2ggjdwYgHNWXuoSXnXjPKlVA==
 X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(82310400026)(36860700016)(23010399003)(1800799024)(56012099006)(261009223027099003)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:sk;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(261223233116899003)(82310400026)(18002099003)(22082099003)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022075727099003)(261102130727099003)(261102123227099003)(261009223027099003)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	aegNPZ1vnskL5+txhoGo7A1lqV00kIqHazKKAKiQmYxw+46PmseLa0wHf0eAKhzDF8TNC/mRlxoLo6gnDECRlueLIXE7KVMqzNY1QfOfCJItFfUklq+OOGfAydeQ9BSlbQTYzz5GVQ+7WHH0Ccg3H+zLg8/6Wumb1UYE1JrtBTk3Eb2KxChadxeVbBLQBngkzPB73DL7fIBzHNzWHTSanDXfWBiXba94ppQxU6KMeiQswKzLcV5FkCRjB71lOrOVq6i9iN0GwGKxMfEEbLpfZUiiiWfiQ4b0VtP/eRpYxu9S+EIAGmYoAtz3zJ7+3GDwRvqimDUAq9iwMTl2J2qAg6dbA0awrKkpb5oJMngosPFKwSdiecrNdP6R6wGMlv961f6Da2USr2JzodscGP8iWFKZNK6TppPyUO9g9jeYKWiC7BBDJPfMNzOaIprTtCpQ
+	zHenDQsbkNX8AeXydzzlFwnXN2xUshgysUIJwu3R+qs9OlKAv6gtHJtL4eIFpS0mMTxVFY9EJAm7oCbT5qlBSwJdhEW9gy55pCmygMd5YQZYC2Ww+7jdElxl7itUdaAf2BcmcqO9g2e3EanX1WG4KGzF/RGe1OclX2wlsD1+iAEUONBtPE9IQs9DqzF/j6whjUO5+r1OocgwBlDde0AvkZCEbd3e+v1azKe2I9oTBLqwm+WWuz4miiYaZtyXUvj2xI20hdeHqvZ+wYn/NluvT+V8bjSaXEGo4Op1UyCl31ypoZX93G/OGlaJHeT696m0QGiq46yrxfYqqxWiNtiexn/4kVccu68+oID0KipCrooKCtA2ayUXamLLAQvtpXNPumKBcj7x/m2cuQwlnqPFXKiDbMlAAg5Mjn5D4181r5DavyRiWMKix7Hs9IeonFnb
 X-Exchange-RoutingPolicyChecked:
-	OKrHhij6z+3vfhJD08lh6xqtV85/SwFnimFKVHn6Cz/d96hwlm9uzGMtw32vkt1+RyC3xkeyTlfJbNFOPZPOPHen86PC4Kd6kHLDB4bCIBLqYJDoH5XWVXQ/OVSUN5fj6f9XUL3D3BjE47vyL55T/gmbik7+l5Y2DtBmfPmpueTXVX+aRHJAkojl29B2s0LwR5aCdV/P9Hr8WfQFNSLa8QaQIruHxJoDcjpAwHvf7ip9ZKwEd1OXJiYRqGxxPSSdomyLoFz/C47kH3PUZljKExZ8C3ydVZx6PY2o7i8JDJ8+IkS2lBPNwQE2NUmXjo00NRe5/opU84SfRLsRPxC7iQ==
+	nSDl2taAmyxlCzaTzxYRwykUbmQx0pHRU2/TsFBwzw77I98rpgoRpJwSTUnPpG9j6Gti+772ld4Pg0jr9934U2msmMM3vsR2As+IMQgqKR7HBmC0vM2vqeggSvKp600yxAxGe5VcihZIfPR9ygYf74MEKL9fTxedc30OPVDBRKM5fXw/9ljh6VQfjt2euTvHUaqq3Y6WvUJsX4OQQXqtIpMtzwQiVta036yJ9E3X63gaMRVHbNqFXtmnfuQoDMydh734TJyCqluezwzNwQ4UwolyrLojWOFtYO94dyOXkwVXWwqN/Znw/YvE9ZrcpVoZ1b6JSIWI6ctDxnqHYrxiOA==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:57:17.6842
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:57:29.3176
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b825cfdb-4ecf-4cfb-cc7b-08df64d156dd
+X-MS-Exchange-CrossTenant-Network-Message-Id: 13f1ca06-e9fa-46ae-5a86-08df64d15dcc
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	EA8PEPF0000000C.namprd05.prod.outlook.com
+	EA8PEPF00000007.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB6353
-X-Proofpoint-ORIG-GUID: 67NLdNOh8uDrmBxBBhJiTxBZ7zU2QqCT
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX4E4g5DEZyZfO
- +nhzQNpCCn5RXG+AfBVQgOAwOvNyRETcRmqdFmr3UGlwqd6TGYuD6ufFkqyzmV3XXYQD4WzkTFA
- 4bcM1XIH5V8l81W3staRG9mNqGRZkVw=
-X-Authority-Analysis: v=2.4 cv=bdb+w+PB c=1 sm=1 tr=0 ts=6b324098 cx=c_pps
- a=klJJBKWT8dzIbr5yswcz1A==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR10MB5606
+X-Proofpoint-ORIG-GUID: _t4_WnpSYhDH0M0z59_bLjeGz7qROWHk
+X-Proofpoint-GUID: _t4_WnpSYhDH0M0z59_bLjeGz7qROWHk
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX/fy/WqZdIZ6i
+ ucwgECylmBB4yUpy3iviiCi74gIoaJaLDp/YXIyn8zBtMvRW08qTRWgGfyB08srqkQZOR5rt4+R
+ kmwR6mloOh2mTruzsV3QPmamAqGicD4=
+X-Authority-Analysis: v=2.4 cv=JcEpPkKV c=1 sm=1 tr=0 ts=6b32409e cx=c_pps
+ a=Ygqo7cOtIQGOrOEccxCoSQ==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=gO1vWkAQAl3rybz1DQOp:22 a=sozttTNsAAAA:8 a=TRi9WvQs3auZSyPd90oA:9
+ a=taLDd7a_hP9WKsMzeGRc:22 a=sozttTNsAAAA:8 a=nRq_4veAmY2V1hAKaIIA:9
  a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: 67NLdNOh8uDrmBxBBhJiTxBZ7zU2QqCT
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX0XELjm84N6Kq
- Chc7WXWMYbsxqCeEif2VDPVHe3nUZS6Bqm999P+GUgNZZWDV3EvSIBpZrEITIu9MJ2UQKmSHZd/
- hIx1zYCDzJfz8+MJY1yLWkAuqZHA7grGD9VEX0CmkJugVQ14fh07kF+1Bswl9BpVu9fa64w9CrJ
- qusv1nzp5nZhE/hl7QCGV07g3d83AkVqxd8i7qHGTVJCvQqvNBRVGeKHQ9Iva1C+IqbZTBRCoPr
- LbbMbC+twOlbHx6lZfspS+hDkQoxy6cmzrvO3XmZeLvG+KEOhQTI+Mo5R0bJgjBiEPVleyqpXg8
- 1QT8WylAOlckuqcuJY+Lk5McgxyNid2IQLtOWX3GY4zL8qSuhK8h2tutDcBrA5KD1jKOCiPW84R
- OgAQ5dtKmAGq7yU8Mj7Hj1AqpEE9Y6c81+IzIqWEx8loxxIRhC4cUAfC3FznB8nBPyzjTUxDqRx
- OKStHwBLWOvKvq/uXXg==
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfX5ydnz9uq+B7t
+ l8livkbfGcVFwFdjvtaAvQZfux4QkHTekiTqNPjY/JapJ8q7GT1oFfnsw2eaMZuS/l7ln54m69n
+ FQdovPyJvcoc3Xk0GdfUq/FZ8YVqdMnJeZvIivZGcyiPTqNnPPrJdmEgRjeqTkJ/aecuhY8lEJ+
+ PKiceCPcn36ySXFHVIifBLTSEWWRd4t2zMlcY4SbcyC1Xql6E6vxQxHbS8XPnwN+YEw78lPz5d2
+ 504QwV9iiS2Ze1N26ObUQlYA91tEwHkqbBP9Oi0HxgqOniybTHYmgVSN9kLDbseYV2pbyascTny
+ wbE2uOPgfoexn2cKusPrCQGh3Z493pIBhyd5hgwufCfEqX30mZx228UncRIL0P/XWCMPiMJhEEk
+ fNkL4iTb3CQBOHpR8yr8FGK4olcoL3gqRnrcoqGJIpv4Q6wSGoPWTVq4fCwnmbxmCqaypGuTtq1
+ mDj3F7NJBCaPUrLjrFw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 adultscore=0 spamscore=0 impostorscore=0 suspectscore=0
+ impostorscore=0 phishscore=0 bulkscore=0 spamscore=0 priorityscore=1501
+ suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280042
 
-Do not continue with an unsplit scatterlist or pass invalid entry counts
-to the DMA API when request preparation fails. Check source and
-destination lengths before mapping, stop on split failures, and route
-partial setup through common cleanup so all mappings and split lists are
-released before returning an error.
+To move away from crypto_*_set_reqsize(), use synchronous skcipher
+fallbacks with stack requests to avoid reserving fallback storage in
+each hardware request.
 
-Fixes: 7694b6ca649f ("crypto: sa2ul - Add crypto driver")
+On arm64, native HMAC authenc requests need 448 bytes for SHA1 and 488
+bytes for SHA256, exceeding crypto_alloc_sync_aead()'s 384-byte limit.
+Since the sa2ul driver registers these authenc requests, keep ordinary
+AEAD fallbacks with dynamically sized request storage.
+
+For the other requests, start using cra_reqsize, keeping its embedded
+fallback request for incremental hashing.
+
+Also, while at it, switch hash transform callbacks to init_tfm and
+exit_tfm.
+
 Signed-off-by: Manorit Chawdhry <m-chawdhry@ti.com>
 ---
- drivers/crypto/sa2ul.c | 32 ++++++++++++++++++--------------
- 1 file changed, 18 insertions(+), 14 deletions(-)
+ drivers/crypto/sa2ul.c | 129 ++++++++++++++++++++++++-------------------------
+ drivers/crypto/sa2ul.h |   2 +-
+ 2 files changed, 64 insertions(+), 67 deletions(-)
 
 diff --git a/drivers/crypto/sa2ul.c b/drivers/crypto/sa2ul.c
-index 205a67a1f761..bdc55e90819e 100644
+index 929de357a9f9..0867b53de49c 100644
 --- a/drivers/crypto/sa2ul.c
 +++ b/drivers/crypto/sa2ul.c
-@@ -1069,6 +1069,10 @@ static int sa_run(struct sa_req *req)
- 	 */
- 	src = req->src;
- 	sg_nents = sg_nents_for_len(src, req->size);
-+	if (sg_nents < 0) {
-+		ret = sg_nents;
-+		goto err_cleanup;
-+	}
+@@ -758,7 +758,7 @@ static int sa_init_ctx_info(struct sa_ctx_info *ctx,
+ 	return err;
+ }
  
- 	split_size = req->size;
+-static void sa_cipher_cra_exit(struct crypto_skcipher *tfm)
++static void sa_cipher_exit_tfm(struct crypto_skcipher *tfm)
+ {
+ 	struct sa_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 	struct sa_crypto_data *data = dev_get_drvdata(sa_k3_dev);
+@@ -770,15 +770,15 @@ static void sa_cipher_cra_exit(struct crypto_skcipher *tfm)
+ 	sa_free_ctx_info(&ctx->enc, data);
+ 	sa_free_ctx_info(&ctx->dec, data);
  
-@@ -1084,7 +1088,7 @@ static int sa_run(struct sa_req *req)
- 		mapped_sg->sgt.orig_nents = src_nents;
- 		ret = dma_map_sgtable(ddev, &mapped_sg->sgt, dir_src, 0);
- 		if (ret) {
--			kfree(rxd);
-+			sa_free_sa_rx_data(rxd);
- 			return ret;
- 		}
+-	crypto_free_skcipher(ctx->fallback.skcipher);
++	crypto_free_sync_skcipher(ctx->fallback.skcipher);
+ }
  
-@@ -1095,7 +1099,7 @@ static int sa_run(struct sa_req *req)
- 		mapped_sg->sgt.orig_nents = sg_nents;
- 		ret = dma_map_sgtable(ddev, &mapped_sg->sgt, dir_src, 0);
- 		if (ret) {
--			kfree(rxd);
-+			sa_free_sa_rx_data(rxd);
- 			return ret;
- 		}
+-static int sa_cipher_cra_init(struct crypto_skcipher *tfm)
++static int sa_cipher_init_tfm(struct crypto_skcipher *tfm)
+ {
+ 	struct sa_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+ 	struct sa_crypto_data *data = dev_get_drvdata(sa_k3_dev);
+ 	const char *name = crypto_tfm_alg_name(&tfm->base);
+-	struct crypto_skcipher *child;
++	struct crypto_sync_skcipher *child;
+ 	int ret;
  
-@@ -1104,12 +1108,10 @@ static int sa_run(struct sa_req *req)
+ 	memzero_explicit(ctx, sizeof(*ctx));
+@@ -791,7 +791,7 @@ static int sa_cipher_cra_init(struct crypto_skcipher *tfm)
+ 	if (ret)
+ 		goto ctx_dec_err;
  
- 		ret = sg_split(mapped_sg->sgt.sgl, mapped_sg->sgt.nents, 0, 1,
- 			       &split_size, &src, &src_nents, gfp_flags);
--		if (ret) {
--			src_nents = mapped_sg->sgt.nents;
--			src = mapped_sg->sgt.sgl;
--		} else {
--			mapped_sg->split_sg = src;
--		}
-+		if (ret)
-+			goto err_cleanup;
-+
-+		mapped_sg->split_sg = src;
+-	child = crypto_alloc_skcipher(name, 0, CRYPTO_ALG_NEED_FALLBACK);
++	child = crypto_alloc_sync_skcipher(name, 0, CRYPTO_ALG_NEED_FALLBACK);
+ 	if (IS_ERR(child)) {
+ 		dev_err(sa_k3_dev, "Error allocating fallback algo %s\n", name);
+ 		ret = PTR_ERR(child);
+@@ -799,8 +799,6 @@ static int sa_cipher_cra_init(struct crypto_skcipher *tfm)
  	}
  
- 	dma_sync_sgtable_for_device(ddev, &mapped_sg->sgt, DMA_TO_DEVICE);
-@@ -1119,6 +1121,10 @@ static int sa_run(struct sa_req *req)
- 		dst = src;
- 	} else {
- 		dst_nents = sg_nents_for_len(req->dst, req->size);
-+		if (dst_nents < 0) {
-+			ret = dst_nents;
-+			goto err_cleanup;
-+		}
- 		mapped_sg = &rxd->mapped_sg[1];
+ 	ctx->fallback.skcipher = child;
+-	crypto_skcipher_set_reqsize(tfm, crypto_skcipher_reqsize(child) +
+-					 sizeof(struct skcipher_request));
  
- 		if (dst_nents == 1 && split_size <= req->dst->length) {
-@@ -1151,12 +1157,10 @@ static int sa_run(struct sa_req *req)
- 			ret = sg_split(mapped_sg->sgt.sgl, mapped_sg->sgt.nents,
- 				       0, 1, &split_size, &dst, &dst_nents,
- 				       gfp_flags);
--			if (ret) {
--				dst_nents = mapped_sg->sgt.nents;
--				dst = mapped_sg->sgt.sgl;
--			} else {
--				mapped_sg->split_sg = dst;
--			}
-+			if (ret)
-+				goto err_cleanup;
-+
-+			mapped_sg->split_sg = dst;
- 		}
+ 	dev_dbg(sa_k3_dev, "%s(0x%p) sc-ids(0x%x(%pad), 0x%x(%pad))\n",
+ 		__func__, tfm, ctx->enc.sc_id, &ctx->enc.sc_phys,
+@@ -817,7 +815,7 @@ static int sa_cipher_setkey(struct crypto_skcipher *tfm, const u8 *key,
+ 			    unsigned int keylen, struct algo_data *ad)
+ {
+ 	struct sa_tfm_ctx *ctx = crypto_skcipher_ctx(tfm);
+-	struct crypto_skcipher *child = ctx->fallback.skcipher;
++	struct crypto_sync_skcipher *child = ctx->fallback.skcipher;
+ 	int cmdl_len;
+ 	struct sa_cmdl_cfg cfg;
+ 	int ret;
+@@ -833,10 +831,10 @@ static int sa_cipher_setkey(struct crypto_skcipher *tfm, const u8 *key,
+ 	cfg.enc_eng_id = ad->enc_eng.eng_id;
+ 	cfg.iv_size = crypto_skcipher_ivsize(tfm);
+ 
+-	crypto_skcipher_clear_flags(child, CRYPTO_TFM_REQ_MASK);
+-	crypto_skcipher_set_flags(child, tfm->base.crt_flags &
++	crypto_sync_skcipher_clear_flags(child, CRYPTO_TFM_REQ_MASK);
++	crypto_sync_skcipher_set_flags(child, tfm->base.crt_flags &
+ 					 CRYPTO_TFM_REQ_MASK);
+-	ret = crypto_skcipher_setkey(child, key, keylen);
++	ret = crypto_sync_skcipher_setkey(child, key, keylen);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1242,18 +1240,16 @@ static int sa_cipher_run(struct skcipher_request *req, u8 *iv, int enc)
+ 	if (!req->cryptlen || req->cryptlen > SA_MAX_DATA_SZ ||
+ 	    (req->cryptlen >= SA_UNSAFE_DATA_SZ_MIN &&
+ 	     req->cryptlen <= SA_UNSAFE_DATA_SZ_MAX)) {
+-		struct skcipher_request *subreq = skcipher_request_ctx(req);
++		SYNC_SKCIPHER_REQUEST_ON_STACK(subreq, ctx->fallback.skcipher);
++		int ret;
+ 
+-		skcipher_request_set_tfm(subreq, ctx->fallback.skcipher);
+-		skcipher_request_set_callback(subreq, req->base.flags,
+-					      req->base.complete,
+-					      req->base.data);
++		skcipher_request_set_callback(subreq, req->base.flags, NULL, NULL);
+ 		skcipher_request_set_crypt(subreq, req->src, req->dst,
+ 					   req->cryptlen, req->iv);
+-		if (enc)
+-			return crypto_skcipher_encrypt(subreq);
+-		else
+-			return crypto_skcipher_decrypt(subreq);
++		ret = enc ? crypto_skcipher_encrypt(subreq) :
++			    crypto_skcipher_decrypt(subreq);
++		skcipher_request_zero(subreq);
++		return ret;
  	}
  
+ 	sa_req.size = req->cryptlen;
+@@ -1384,9 +1380,9 @@ static int sa_sha_setup(struct sa_tfm_ctx *ctx, struct  algo_data *ad)
+ 	return -EINVAL;
+ }
+ 
+-static int sa_sha_cra_init_alg(struct crypto_tfm *tfm, const char *alg_base)
++static int sa_sha_init_tfm(struct crypto_ahash *tfm, const char *alg_base)
+ {
+-	struct sa_tfm_ctx *ctx = crypto_tfm_ctx(tfm);
++	struct sa_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	struct sa_crypto_data *data = dev_get_drvdata(sa_k3_dev);
+ 	int ret;
+ 
+@@ -1413,10 +1409,6 @@ static int sa_sha_cra_init_alg(struct crypto_tfm *tfm, const char *alg_base)
+ 		__func__, tfm, ctx->enc.sc_id, &ctx->enc.sc_phys,
+ 		ctx->dec.sc_id, &ctx->dec.sc_phys);
+ 
+-	crypto_ahash_set_reqsize(__crypto_ahash_cast(tfm),
+-				 sizeof(struct sa_sha_req_ctx) +
+-				 crypto_ahash_reqsize(ctx->fallback.ahash));
+-
+ 	return 0;
+ 
+ err_free_ctx:
+@@ -1424,9 +1416,9 @@ static int sa_sha_cra_init_alg(struct crypto_tfm *tfm, const char *alg_base)
+ 	return ret;
+ }
+ 
+-static void sa_sha_cra_exit(struct crypto_tfm *tfm)
++static void sa_sha_exit_tfm(struct crypto_ahash *tfm)
+ {
+-	struct sa_tfm_ctx *ctx = crypto_tfm_ctx(tfm);
++	struct sa_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	struct sa_crypto_data *data = dev_get_drvdata(sa_k3_dev);
+ 
+ 	dev_dbg(sa_k3_dev, "%s(0x%p) sc-ids(0x%x(%pad), 0x%x(%pad))\n",
+@@ -1435,8 +1427,7 @@ static void sa_sha_cra_exit(struct crypto_tfm *tfm)
+ 
+ 	crypto_free_ahash(ctx->fallback.ahash);
+ 
+-	if (crypto_tfm_alg_type(tfm) == CRYPTO_ALG_TYPE_AHASH)
+-		sa_free_ctx_info(&ctx->enc, data);
++	sa_free_ctx_info(&ctx->enc, data);
+ }
+ 
+ static int sa_sha_init(struct ahash_request *req)
+@@ -1507,13 +1498,13 @@ static int sa_sha_export(struct ahash_request *req, void *out)
+ 	return crypto_ahash_export(subreq, out);
+ }
+ 
+-static int sa_sha1_cra_init(struct crypto_tfm *tfm)
++static int sa_sha1_init_tfm(struct crypto_ahash *tfm)
+ {
+ 	struct algo_data ad = { 0 };
+-	struct sa_tfm_ctx *ctx = crypto_tfm_ctx(tfm);
++	struct sa_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	int ret = 0;
+ 
+-	ret = sa_sha_cra_init_alg(tfm, "sha1");
++	ret = sa_sha_init_tfm(tfm, "sha1");
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1522,18 +1513,18 @@ static int sa_sha1_cra_init(struct crypto_tfm *tfm)
+ 
+ 	ret = sa_sha_setup(ctx, &ad);
+ 	if (ret)
+-		sa_sha_cra_exit(tfm);
++		sa_sha_exit_tfm(tfm);
+ 
+ 	return ret;
+ }
+ 
+-static int sa_sha256_cra_init(struct crypto_tfm *tfm)
++static int sa_sha256_init_tfm(struct crypto_ahash *tfm)
+ {
+ 	struct algo_data ad = { 0 };
+-	struct sa_tfm_ctx *ctx = crypto_tfm_ctx(tfm);
++	struct sa_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	int ret = 0;
+ 
+-	ret = sa_sha_cra_init_alg(tfm, "sha256");
++	ret = sa_sha_init_tfm(tfm, "sha256");
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1542,18 +1533,18 @@ static int sa_sha256_cra_init(struct crypto_tfm *tfm)
+ 
+ 	ret = sa_sha_setup(ctx, &ad);
+ 	if (ret)
+-		sa_sha_cra_exit(tfm);
++		sa_sha_exit_tfm(tfm);
+ 
+ 	return ret;
+ }
+ 
+-static int sa_sha512_cra_init(struct crypto_tfm *tfm)
++static int sa_sha512_init_tfm(struct crypto_ahash *tfm)
+ {
+ 	struct algo_data ad = { 0 };
+-	struct sa_tfm_ctx *ctx = crypto_tfm_ctx(tfm);
++	struct sa_tfm_ctx *ctx = crypto_ahash_ctx(tfm);
+ 	int ret = 0;
+ 
+-	ret = sa_sha_cra_init_alg(tfm, "sha512");
++	ret = sa_sha_init_tfm(tfm, "sha512");
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1562,7 +1553,7 @@ static int sa_sha512_cra_init(struct crypto_tfm *tfm)
+ 
+ 	ret = sa_sha_setup(ctx, &ad);
+ 	if (ret)
+-		sa_sha_cra_exit(tfm);
++		sa_sha_exit_tfm(tfm);
+ 
+ 	return ret;
+ }
+@@ -1610,7 +1601,7 @@ static void sa_aead_dma_in_callback(void *data,
+ 	aead_request_complete(req, err);
+ }
+ 
+-static int sa_cra_init_aead(struct crypto_aead *tfm, const char *fallback)
++static int sa_aead_init_tfm(struct crypto_aead *tfm, const char *fallback)
+ {
+ 	struct sa_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 	struct sa_crypto_data *data = dev_get_drvdata(sa_k3_dev);
+@@ -1652,17 +1643,17 @@ static int sa_cra_init_aead(struct crypto_aead *tfm, const char *fallback)
+ 	return ret;
+ }
+ 
+-static int sa_cra_init_aead_sha1(struct crypto_aead *tfm)
++static int sa_aead_sha1_init_tfm(struct crypto_aead *tfm)
+ {
+-	return sa_cra_init_aead(tfm, "authenc(hmac(sha1),cbc(aes))");
++	return sa_aead_init_tfm(tfm, "authenc(hmac(sha1),cbc(aes))");
+ }
+ 
+-static int sa_cra_init_aead_sha256(struct crypto_aead *tfm)
++static int sa_aead_sha256_init_tfm(struct crypto_aead *tfm)
+ {
+-	return sa_cra_init_aead(tfm, "authenc(hmac(sha256),cbc(aes))");
++	return sa_aead_init_tfm(tfm, "authenc(hmac(sha256),cbc(aes))");
+ }
+ 
+-static void sa_exit_tfm_aead(struct crypto_aead *tfm)
++static void sa_aead_exit_tfm(struct crypto_aead *tfm)
+ {
+ 	struct sa_tfm_ctx *ctx = crypto_aead_ctx(tfm);
+ 	struct sa_crypto_data *data = dev_get_drvdata(sa_k3_dev);
+@@ -1853,8 +1844,8 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 			.base.cra_blocksize	= AES_BLOCK_SIZE,
+ 			.base.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
+ 			.base.cra_module	= THIS_MODULE,
+-			.init			= sa_cipher_cra_init,
+-			.exit			= sa_cipher_cra_exit,
++			.init			= sa_cipher_init_tfm,
++			.exit			= sa_cipher_exit_tfm,
+ 			.min_keysize		= AES_MIN_KEY_SIZE,
+ 			.max_keysize		= AES_MAX_KEY_SIZE,
+ 			.ivsize			= AES_BLOCK_SIZE,
+@@ -1876,8 +1867,8 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 			.base.cra_blocksize	= AES_BLOCK_SIZE,
+ 			.base.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
+ 			.base.cra_module	= THIS_MODULE,
+-			.init			= sa_cipher_cra_init,
+-			.exit			= sa_cipher_cra_exit,
++			.init			= sa_cipher_init_tfm,
++			.exit			= sa_cipher_exit_tfm,
+ 			.min_keysize		= AES_MIN_KEY_SIZE,
+ 			.max_keysize		= AES_MAX_KEY_SIZE,
+ 			.setkey			= sa_aes_ecb_setkey,
+@@ -1898,8 +1889,8 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 			.base.cra_blocksize	= DES_BLOCK_SIZE,
+ 			.base.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
+ 			.base.cra_module	= THIS_MODULE,
+-			.init			= sa_cipher_cra_init,
+-			.exit			= sa_cipher_cra_exit,
++			.init			= sa_cipher_init_tfm,
++			.exit			= sa_cipher_exit_tfm,
+ 			.min_keysize		= 3 * DES_KEY_SIZE,
+ 			.max_keysize		= 3 * DES_KEY_SIZE,
+ 			.ivsize			= DES_BLOCK_SIZE,
+@@ -1921,8 +1912,8 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 			.base.cra_blocksize	= DES_BLOCK_SIZE,
+ 			.base.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
+ 			.base.cra_module	= THIS_MODULE,
+-			.init			= sa_cipher_cra_init,
+-			.exit			= sa_cipher_cra_exit,
++			.init			= sa_cipher_init_tfm,
++			.exit			= sa_cipher_exit_tfm,
+ 			.min_keysize		= 3 * DES_KEY_SIZE,
+ 			.max_keysize		= 3 * DES_KEY_SIZE,
+ 			.setkey			= sa_3des_ecb_setkey,
+@@ -1943,13 +1934,15 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 				.cra_blocksize	= SHA1_BLOCK_SIZE,
+ 				.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
++				.cra_reqsize	= sizeof(struct sa_sha_req_ctx) +
++						  MAX_SYNC_HASH_REQSIZE,
+ 				.cra_module	= THIS_MODULE,
+-				.cra_init	= sa_sha1_cra_init,
+-				.cra_exit	= sa_sha_cra_exit,
+ 			},
+ 			.halg.digestsize	= SHA1_DIGEST_SIZE,
+ 			.halg.statesize		= sizeof(struct sa_sha_req_ctx) +
+ 						  sizeof(struct sha1_state),
++			.init_tfm		= sa_sha1_init_tfm,
++			.exit_tfm		= sa_sha_exit_tfm,
+ 			.init			= sa_sha_init,
+ 			.update			= sa_sha_update,
+ 			.final			= sa_sha_final,
+@@ -1972,13 +1965,15 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 				.cra_blocksize	= SHA256_BLOCK_SIZE,
+ 				.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
++				.cra_reqsize	= sizeof(struct sa_sha_req_ctx) +
++						  MAX_SYNC_HASH_REQSIZE,
+ 				.cra_module	= THIS_MODULE,
+-				.cra_init	= sa_sha256_cra_init,
+-				.cra_exit	= sa_sha_cra_exit,
+ 			},
+ 			.halg.digestsize	= SHA256_DIGEST_SIZE,
+ 			.halg.statesize		= sizeof(struct sa_sha_req_ctx) +
+ 						  sizeof(struct sha256_state),
++			.init_tfm		= sa_sha256_init_tfm,
++			.exit_tfm		= sa_sha_exit_tfm,
+ 			.init			= sa_sha_init,
+ 			.update			= sa_sha_update,
+ 			.final			= sa_sha_final,
+@@ -2001,13 +1996,15 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 						  CRYPTO_ALG_NEED_FALLBACK,
+ 				.cra_blocksize	= SHA512_BLOCK_SIZE,
+ 				.cra_ctxsize	= sizeof(struct sa_tfm_ctx),
++				.cra_reqsize	= sizeof(struct sa_sha_req_ctx) +
++						  MAX_SYNC_HASH_REQSIZE,
+ 				.cra_module	= THIS_MODULE,
+-				.cra_init	= sa_sha512_cra_init,
+-				.cra_exit	= sa_sha_cra_exit,
+ 			},
+ 			.halg.digestsize	= SHA512_DIGEST_SIZE,
+ 			.halg.statesize		= sizeof(struct sa_sha_req_ctx) +
+ 						  sizeof(struct sha512_state),
++			.init_tfm		= sa_sha512_init_tfm,
++			.exit_tfm		= sa_sha_exit_tfm,
+ 			.init			= sa_sha_init,
+ 			.update			= sa_sha_update,
+ 			.final			= sa_sha_final,
+@@ -2036,8 +2033,8 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 			.ivsize = AES_BLOCK_SIZE,
+ 			.maxauthsize = SHA1_DIGEST_SIZE,
+ 
+-			.init = sa_cra_init_aead_sha1,
+-			.exit = sa_exit_tfm_aead,
++			.init = sa_aead_sha1_init_tfm,
++			.exit = sa_aead_exit_tfm,
+ 			.setkey = sa_aead_cbc_sha1_setkey,
+ 			.setauthsize = sa_aead_setauthsize,
+ 			.encrypt = sa_aead_encrypt,
+@@ -2064,8 +2061,8 @@ static struct sa_alg_tmpl sa_algs[] = {
+ 			.ivsize = AES_BLOCK_SIZE,
+ 			.maxauthsize = SHA256_DIGEST_SIZE,
+ 
+-			.init = sa_cra_init_aead_sha256,
+-			.exit = sa_exit_tfm_aead,
++			.init = sa_aead_sha256_init_tfm,
++			.exit = sa_aead_exit_tfm,
+ 			.setkey = sa_aead_cbc_sha256_setkey,
+ 			.setauthsize = sa_aead_setauthsize,
+ 			.encrypt = sa_aead_encrypt,
+diff --git a/drivers/crypto/sa2ul.h b/drivers/crypto/sa2ul.h
+index 869e43dadce7..7a5ba53ce3e0 100644
+--- a/drivers/crypto/sa2ul.h
++++ b/drivers/crypto/sa2ul.h
+@@ -241,7 +241,7 @@ struct sa_tfm_ctx {
+ 	int iv_idx;
+ 	/* for fallback */
+ 	union {
+-		struct crypto_skcipher		*skcipher;
++		struct crypto_sync_skcipher	*skcipher;
+ 		struct crypto_ahash		*ahash;
+ 		struct crypto_aead		*aead;
+ 	} fallback;
 
 -- 
 2.43.0
