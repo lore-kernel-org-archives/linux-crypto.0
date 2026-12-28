@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497347;
-	b=YPHzppU16+QM9SplNLSNDHEB2xyv3y7gw0GMn9SeHKDLeZafAX55Xd/KR6t9jtT+U8P2
-	 AMaeUwctjTXh8w3k7mQjZzv3GEVXIDL3ypsrFxpx61ElIt43QKp/R7uk0//LTmyBwinV+
-	 Bn/YCYIfGf8uANRQqjfudaBhssYunabxNvjBC3l9NyTW1wT6W3MkuahX+pUdwVHL3ONnq
-	 hbDwOklBmWgmeqJ1klEJx2lj3++XaeNlE98sGAl1iBxe++w4oIOFqrFnL+mNE8cwMFzqY
-	 aEcnHIZu7TXAmLbbm/ijaBRV+ov/T9K0fdgXQlkj2dS0M07LsVfdfMMzc+qXbiqq0GQ==
+	t=1798497364;
+	b=2qqZWpBIuILoTDgQJoLgCKwDUAdqtMEFzOf2/pbLmI1zQJru4aaz+zka1P7glwiMHR7r
+	 /Zmn2WWuGcvpuQsxOCoa/ZC2B3vCYHN7YBrSGbFQvuAPTXzdJqkpMQu3qLQFTGRnZ1Bku
+	 ejRBPacN6gWNuEB/9hS3Pb4GDGZllwe/QcjN4akp1BmbWZhAtYWtb1H/3sWWQspbKR/D5
+	 W9mNkIhCA8EXlp44ff8JE9ooULQ8/TD/RHCpY4OyusDZ8r0aQPE9MiUwMgaFQbwGVpxId
+	 XyGOOdZyMLe8rT7Yk3sMo1EP8hy4g1olsQpQ61WfZZ6ZrTRJXxA6/jzq/sXnN/bdnZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497364;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=22xeLEVKSwgSBWx3406qoxDUDXadp/qelRQBRGebiwU=;
-	b=LRzBdAJaFN5pQP9euD/MTmkqPbhx1F0oaUf+M36FCjybBbsLOMYb/pdXOMxF7j7Jh5WV
-	 lfEKtSpzzQfvBWltk/PjvHVcNPLySZ+9RkfToEiaotZpEdUnSt/eftOgFcwKEtSgt0fv1
-	 YiqugJjbBAYQ7YGfdc65WtsVYFbPGDHYfZ9VvWn8yO9R+8zPxW6uySMghn8JrldWbUtvM
-	 16wnsTNDfo2CcODKs+ztReSs/MThw0MBcO+KhdAREzF+M9BS2yWokiO7SBx/4vNy60blB
-	 /mbyTFk/zDC2oa3iSDvDwQFwAUByLTFXUZD+6psam4v0W01In/0RRy699VpMn4gbSkQ==
+	bh=RKCnfTSti7z4vfJJhSomVfCxe/vCGSAwjCkcnvgGUEw=;
+	b=dnG1MV0fUj6Ws77IaH513215l0RrCPipGWmIFUi9qZ7sUjqgMKjcxdawo7N3sM4xtbua
+	 /0XeTwGka9hEVYBgAoh6uSobB3dgl66POikcMgBOfnElEj1Ky8VkoXhm67pK1ll5R/+Bu
+	 lpp7f3Loz96sROnd5g+MQ8wKsaSRPo4n9bZ6JEV0JfQlcABye/jR02OYz1IFpbyz8++2p
+	 1SB/lKu3N7AmncvolAEpQbdH3bf8ojA18yj7E3/PSV7yAEqjfzD05mBvIvHX2AA4N8xbq
+	 EjXkHfrj4ETvmmFfYOVcVeuk+QjQzZgIJUbkh2ooHF5y0Gidy9o1snL+7FGcNuXKnMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACgVSzCT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVaZpQTs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B01606A31F;
-	Mon, 28 Dec 2026 22:35:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B10606A31F;
+	Mon, 28 Dec 2026 22:36:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACgVSzCT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F2E51F000D9;
-	Mon, 28 Dec 2026 22:35:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVaZpQTs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BFB1F000D9;
+	Mon, 28 Dec 2026 22:36:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798497347;
-	bh=22xeLEVKSwgSBWx3406qoxDUDXadp/qelRQBRGebiwU=;
+	s=k20260515; t=1798497364;
+	bh=RKCnfTSti7z4vfJJhSomVfCxe/vCGSAwjCkcnvgGUEw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ACgVSzCT6iFlcxNxhb0J1GQI3BQGxKHrcdkQNQuyuzjU1ccDQJl6O+OxcZsjb8MAa
-	 Zt7w5XL0Sp0Dt5fnC45ChnWy41KETZ/uUzuvLsN/Vzv2hW6YkGhXc+WAnqzvg0IzPV
-	 IdkVlpP/nNPrx7kINkd8CIy2/q6fgLEqWOYaEFqlQIPn7tYZLJgU6iCTypVvqA2x5i
-	 yIwjGR6yGDhNUNhyzfN3uJ1AtEQTlcv9oNVwYfyQft2h8I4GsHVNMFZS+8u2f90jI3
-	 4y3iBbI5Z+Azptix/V6vflshVqex2asVtYKPUEozMlnirH9XyPBKw7UHRkKjUwaJmH
-	 sPL9pVI9qhh+w==
-Message-ID: <sashiko-outbox-290933@kernel.org>
+	b=hVaZpQTscXxqDeWW+viArLo2sRM9QT8Hceyo4OruHpMLDDgZqs/kYxpkW6Ihc/5/x
+	 APV4esNn/10AP2XCGGgwdAB+pgM/3gEMwmHuhpSDzurNODi0UkJl6QslCpSlBxXLWY
+	 4KnZLHPUdFdJ9fSJEvIdRysuP2ognNxu/iJo2YhuXRDrS5BGLzerRXRtcOypv4y7T8
+	 XRmfy8yspcGTczU2SpXQ84zc+h9KfxZQApCFEy3VSoa+GLpOgoEss6uY7yZBBv7UrY
+	 8XCv+2C9QP7ncbAr75eYR3DpP9cAt6fKtyUXxIUrk4w/W/k3u1rKyMBBnjhQ7Voki2
+	 7m4LeEStCiDRw==
+Message-ID: <sashiko-outbox-290936@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 16/40] lib/crypto: arm64/aes-ccm: Migrate optimized code
+Subject: Re: [PATCH 21/40] lib/crypto: arm/aes-ecb: Migrate optimized code
  into library
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Eric Biggers" <ebiggers@kernel.org>, linux-crypto@vger.kernel.org
@@ -53,9 +53,9 @@ Cc: "Ard Biesheuvel" <ardb@kernel.org>, "Jason A . Donenfeld" <Jason@zx2c4.com>,
  Dengler" <dengler@linux.ibm.com>, "Heiko Carstens" <hca@linux.ibm.com>, "Vasily
  Gorbik" <gor@linux.ibm.com>, "Alexander Gordeev" <agordeev@linux.ibm.com>, "Christian
  Borntraeger" <borntraeger@linux.ibm.com>
-In-Reply-To: <20261228222145.1157409-17-ebiggers@kernel.org>
+In-Reply-To: <20261228222145.1157409-22-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
- <20261228222145.1157409-17-ebiggers@kernel.org>
+ <20261228222145.1157409-22-ebiggers@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -67,61 +67,59 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 22:35:46 +0000
+Date: Mon, 28 Dec 2026 22:36:03 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] crypto: arm64 ccm-aes-lib priority 410 shadows hardware
-  offload drivers
+- [Medium] crypto: aes: priority 500 on ARM overrides HW AES-ECB offload
+  drivers
 --
 
-commit 811001c92228b9ac30c5cd8b5e334bc2f3359140
+commit bdee98ba2bcccea49042a062abe3cadaa56273a1
 Author: Eric Biggers <ebiggers@kernel.org>
 
-lib/crypto: arm64/aes-ccm: Migrate optimized code into library
+lib/crypto: arm/aes-ecb: Migrate optimized code into library
 
-This commit moves the arm64 ARMv8 Crypto Extensions AES-CCM implementation
-into lib/crypto/arm64/, removes the standalone aes-ce-ccm module, and
-re-enables ccm-aes-lib in crypto/aes.c on arm64.
+This commit replaces the 32-bit ARM ecb-aes-ce and ecb-aes-neonbs skcipher
+implementations with AES-ECB library hooks in lib/crypto/arm/aes.h and rais=
+es
+ecb-aes-lib's priority to 500 on ARM.
 
 > diff --git a/crypto/aes.c b/crypto/aes.c
-> index 5ca03c3ec9208..da6749e51ffed 100644
+> index 6acce3c3cd201..6f420219e3a88 100644
 > --- a/crypto/aes.c
 > +++ b/crypto/aes.c
-> @@ -1262,7 +1262,6 @@ static struct aead_alg aead_algs[] =3D {
->  	 */
->  #if IS_ENABLED(CONFIG_CRYPTO_CCM) && \
->  	!(IS_ENABLED(CONFIG_ARM) || \
-> -	  IS_ENABLED(CONFIG_ARM64) || \
->  	  IS_ENABLED(CONFIG_PPC) || \
->  	  IS_ENABLED(CONFIG_S390))
+> @@ -631,7 +631,8 @@ static struct skcipher_alg skcipher_algs[] =3D {
 >  	{
-> @@ -1272,7 +1271,8 @@ static struct aead_alg aead_algs[] =3D {
->  		 * 10 above ccm_base(ctr-aes-lib,cbcmac-aes-lib), which averages
->  		 * ctr-aes-lib (500 or 110) and cbcmac-aes-lib (300).
->  		 */
-> -		.base.cra_priority =3D (IS_ENABLED(CONFIG_RISCV) ||
-> +		.base.cra_priority =3D (IS_ENABLED(CONFIG_ARM64) ||
-> +				      IS_ENABLED(CONFIG_RISCV) ||
+>  		.base.cra_name =3D "ecb(aes)",
+>  		.base.cra_driver_name =3D "ecb-aes-lib",
+> -		.base.cra_priority =3D (IS_ENABLED(CONFIG_ARM64) ||
+> +		.base.cra_priority =3D (IS_ENABLED(CONFIG_ARM) ||
+> +				      IS_ENABLED(CONFIG_ARM64) ||
+>  				      IS_ENABLED(CONFIG_RISCV) ||
 >  				      IS_ENABLED(CONFIG_SPARC) ||
->  				      IS_ENABLED(CONFIG_X86)) ? 410 : 215,
->  		.base.cra_blocksize =3D 1,
+>  				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
 
 [Severity: Medium]
-Does giving ccm-aes-lib a static cra_priority of 410 on arm64 shadow
-hardware offload drivers, especially on CPUs without ARMv8 AES Crypto
-Extensions?
+Does setting ecb-aes-lib's priority unconditionally to 500 on CONFIG_ARM
+override 32-bit ARM hardware AES-ECB offload drivers when NEON or AES-CE is
+unavailable?
 
-Previously, ccm-aes-ce registered at priority 300 and only when
-cpu_have_named_feature(AES) was true.  Now ccm-aes-lib unconditionally
-uses priority 410 on arm64, even when have_aes is disabled and
-aes_ccm_{en,de}crypt_update_arch() fall back to two-pass NEON or generic C.
+In lib/crypto/arm/aes.h, the ARM ECB hooks are only built under
+CONFIG_KERNEL_MODE_NEON and fall back to scalar AES when aes_neon_usable()
+is false.  Previously, ecb-aes-lib had priority 110 on ARM while ecb-aes-ce
+(300) and ecb-aes-neonbs (250) registered only when supported by the CPU.
 
-Because crypto_alg_mod_lookup() picks the highest-priority registered
-ccm(aes) driver, this silently overrides arm64 hardware offload drivers
-with priority <=3D 400 (such as ccree at 400 in arm64 defconfig, or
-ccm-aes-dthev2 at 299 on non-CE SoCs) with software fallback execution.
+On non-NEON 32-bit ARM systems or CONFIG_KERNEL_MODE_NEON=3Dn builds with a
+hardware crypto engine such as ecb-aes-dcp (priority 400), ecb(aes) now
+silently selects scalar software AES over hardware offload.  ARMv7 systems
+without AES-CE also switch from hardware offload to bit-sliced NEON.
+
+Consider setting ecb-aes-lib's priority based on CONFIG_KERNEL_MODE_NEON and
+runtime CPU feature availability instead of hardcoding 500 for all CONFIG_A=
+RM
+builds.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228222145.1157=
-409-1-ebiggers@kernel.org?part=3D16
+409-1-ebiggers@kernel.org?part=3D21
