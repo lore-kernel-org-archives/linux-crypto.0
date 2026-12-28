@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798496537;
-	b=AWqz9Cfpr8WJBPDL9IXM62imvflMajBf70NcwVA904sR2Yk+CtJNHI5QCcV0FkQy2DtA
-	 Mmp2P5Na7KGseL8BPL1A/SlSGG4rz/59ZDTjciFlLftYVHuC1IUaTb/kBRylMEQYBdcli
-	 +4d3XUqS3VUbIiaYqYLCvrZxFKxpAik01U1hr5mOYOL+uHRh25jEjZ/AOXjSDFi64x/un
-	 RWcHE0o1YNarvX+RrbVf14OytV2ULsj74z9F9fIINDwcUDPRGsd4vzaivZ9/CfDfiWasE
-	 7tQ0qtai5NshfaRNeftcwz2mabN2/F+yl07fl93JXRes8uJC6vOs9+jsYSPcllWhh5A==
+	b=w0bj79WuZk2h9o0RS6JtKStfJ08H5ooVie5h8aUIVgxEY8X+CkuuZ/wkN6sDmaH88pxj
+	 YJtUlHkqj8/fmfW2ucL0jXCEHQ+QI4k8P9J2eTWxm8fxK+3ykbEVoz0Fvx7ZjudEn1YN6
+	 pssD44eZDGIXAg0T7ANZMBmazH/F9L/e3aq4SroRmidX5WhrvTGDk5X9G9pEWtuIld56u
+	 JWRLNcB+uHZ0RV0qt8UkWzpsSl2LPhSkF9w+g1/9e4KoBjG8XtLptTGsfr2EHXKgHgPes
+	 L8WSCXKh8ECKyk+TPFRGRu+jHKp2Y6uPGMfdlFxXH3EkfRK0wIx8iCDk3qNgWDp+CsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798496537;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
-	b=hgTJx+W0r+hyaJwkH3nJrSUKS+YWxPPvrpqIMJaqlldErPjhS5wZgHX5xiZxc1VEEo3D
-	 KXLwKDC2H77QptOBNO/x/RHbPEtmvcKgTPlY3nyWxVtZHGCK6Bk63NtYkMK3aaDLovBvS
-	 tBEy2+iXK6tBCRiR9HAkLXctNb0HdQpN8lfud1HTpVgc9KfOM8KCUiOqEHVT70plvXwin
-	 6HgGbSBindEvJvv1f33ELPGO8cdHOaLCSlgYH8xPpDhHl5O9hor+J0XUN85KLVY5F4YEI
-	 1RI4oZeDNOrPCTgR8pHx/go7lnVRal1xcZ6AIEO50WNpvaWEGkl+VVg2vgGR6wy/JVg==
+	bh=EI8xtO76HzES0iidHBaOd/ahXGUkvigUJP0XP7YNnpw=;
+	b=Jt8v9RmunD/6RKlvDhX35Q4C7UXqH/2U6oD6q+tj29XGEPZF15LcL/GqO6xksXy2ZaBf
+	 c1N0OCkKzzjr+C/sZraN7fzA9soF2aiLY2T4Vj19vNdwavaUN5NnkUXoDpzxwPPrwY+mD
+	 s/29AAP+TTMEKaXig+0Th5lyRsvd197tm9xF0sAd6pBuW9R6wKn4XWcDUDEA1xu5q/JuE
+	 dVEgDcsXq3Wrt50ypQmjIPokXuUbd80xzfDwV8BMcU3jAYlUm1iwh015Kc3TdkT8Ak5QR
+	 RrV6CCD8Xf8nsOnHXXzjxeI4i9Uvv5cv19kq7iadnmD/fZrJvWRhq2riXCDKeLEQj/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DA3606A68B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4900606A692;
 	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9684B1F000DD;
-	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21EEE1F000D9;
+	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798496537;
-	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
+	bh=EI8xtO76HzES0iidHBaOd/ahXGUkvigUJP0XP7YNnpw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a95TteGD9MJxiPchSRGZAygqVJXHSLfEiIDH84zU1oD79KJxYNZa2i4k5qypU+62m
-	 UxBf3CxeDq4C4sAPsEB3LJ1583WLpwSJA6q8mB1CgLSY0lvTdH9nuXwbl+YVSVi6vl
-	 aBsOMjCUisvin3EdGiTlit2dXduJdUGxPxbmY7vuQCNdmg0qiPvbKSBGwmE2BWqyRM
-	 Xy1C0JqSo5YgMD0UhFKAJ5gaj21DEOvk/9DelD2SNTAreaBHjKfXjogd1KOBszzoqR
-	 jJrriZDRvliqsbIrwvaSE0qGteLvW6C3+7DNhetyP+fDmHn+/qsKRvdZ+S+XvGGtI9
-	 8nNP7cHlRXoDA==
+	b=hRODPLqfuJLf99c3B4Jh8/WTSFz5LBotaiLq69M1hKEmMZssbfo0+iYI74zEZ2V+g
+	 EtHL4RwkbK1wILWzxYF7ymKQrFx5dkFyxhf6yP+/i2TxgoejetiToJ0vQYq6cG/iht
+	 CBgLLeGLzXbvzInmPU6IAEcGpqD/PWWOGfAQUu7BLuyIJLcdAgpJKSEafp/acpKl09
+	 XsmP2qpdHhXTv8r8xPYzh9tDh9YA2urIT7gNcaK5TvdTI/Lx62tkXRVsE2X6SR4Py6
+	 bc65P5sKNGyUiDqJ8X0wHDO964DniU7DZ050Vh7ivDKPGDvCWxLroT3AjoMR7u8LPj
+	 7S0b7xO5VrubA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 07/40] lib/crypto: aes-ccm: Add architecture hooks for stitched implementations
-Date: Mon, 28 Dec 2026 14:21:10 -0800
-Message-ID: <20261228222145.1157409-8-ebiggers@kernel.org>
+Subject: [PATCH 08/40] crypto: arm64/aes-neonbs - Use 32-bit registers for 'int rounds'
+Date: Mon, 28 Dec 2026 14:21:11 -0800
+Message-ID: <20261228222145.1157409-9-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -70,120 +70,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-arch/arm64/crypto/ has a "stitched" implementation of AES-CCM that does
-the AES-CBC-MAC and AES-CTR steps together.  To allow the library to use
-that code, add aes_ccm_encrypt_update_arch() and
-aes_ccm_decrypt_update_arch() hooks to lib/crypto/aes.c.  They are very
-similar to the AES-GCM update hooks.
+Per AAPCS64, the upper 32 bits of registers holding 32-bit integer
+arguments are unspecified.  Use 32-bit registers when operating on
+'int rounds' in aes-neonbs-core.S.
 
-For now no one-shot hooks are provided.  Those are worth it for AES-GCM
-to get every last bit of performance; however, AES-CCM is not used as
-much, and only one architecture (arm64) optimizes AES-CCM specially
-anyway.  The update hooks are good enough to preserve the main benefit
-of arm64's stitched AES-CCM assembly code.
+In practice, this bug was very unlikely to be hit with the existing
+callers in aes-neonbs-glue.c.  On arm64, 32-bit loads and arithmetic
+instructions zero the upper 32 bits of the destination register.
+'rounds' is always a small positive 32-bit integer, never narrowed from
+a 64-bit value, and has no adjacent struct field to coalesce into a
+64-bit load.  Still, the assembly should comply with the ABI.
+
+'blocks' has the same bug.  Later commits will fix that separately.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- lib/crypto/aes.c | 72 ++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 61 insertions(+), 11 deletions(-)
+ arch/arm64/crypto/aes-neonbs-core.S | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/lib/crypto/aes.c b/lib/crypto/aes.c
-index 82410ed593f0e..50870703ce1c3 100644
---- a/lib/crypto/aes.c
-+++ b/lib/crypto/aes.c
-@@ -1855,6 +1855,45 @@ static inline void aes_gcm_fips_test(void)
- #endif /* !CONFIG_CRYPTO_LIB_AES_GCM */
+diff --git a/arch/arm64/crypto/aes-neonbs-core.S b/arch/arm64/crypto/aes-neonbs-core.S
+index ba1f981a5464d..74c7db2d76101 100644
+--- a/arch/arm64/crypto/aes-neonbs-core.S
++++ b/arch/arm64/crypto/aes-neonbs-core.S
+@@ -20,7 +20,7 @@
  
- #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CCM)
-+/*
-+ * Hooks for optimized AES-CCM implementations, overridable by the architecture.
-+ * They are called with len > 0 && len % AES_BLOCK_SIZE == 0.  I.e. they aren't
-+ * expected to handle empty inputs or partial blocks, as those cases are handled
-+ * by non-arch-specific code instead.
-+ *
-+ * mac is the CBC-MAC accumulator, unencrypted on both entry and exit.  For each
-+ * plaintext block, encrypt mac and XOR the block into it.
-+ *
-+ * ctr is the big-endian counter block for the first block to process and must
-+ * be advanced past the processed blocks.  Incrementing only the low 64 bits of
-+ * ctr without carry suffices, as CCM's counter field is at most 8 bytes.
-+ *
-+ * Returning false causes the fallback implementation to be used instead.  In
-+ * that case, mac and ctr must be left unmodified.
-+ *
-+ * These hooks are used only for en/decrypted data.  For the associated data
-+ * aes_cbcmac_blocks() is called instead, so aes_cbcmac_blocks_arch() should be
-+ * implemented too.
-+ */
-+#ifndef aes_ccm_encrypt_update_arch
-+static bool aes_ccm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
-+					u8 mac[AES_BLOCK_SIZE],
-+					u8 ctr[AES_BLOCK_SIZE],
-+					const struct aes_enckey *key)
-+{
-+	return false;
-+}
-+#endif
-+#ifndef aes_ccm_decrypt_update_arch
-+static bool aes_ccm_decrypt_update_arch(u8 *dst, const u8 *src, size_t len,
-+					u8 mac[AES_BLOCK_SIZE],
-+					u8 ctr[AES_BLOCK_SIZE],
-+					const struct aes_enckey *key)
-+{
-+	return false;
-+}
-+#endif
-+
- int aes_ccm_preparekey(struct aes_ccm_key *key, const u8 *in_key,
- 		       size_t key_len, size_t authtag_len)
- {
-@@ -2004,7 +2043,7 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
- 						 size_t len, bool enc)
- {
- 	size_t partial_len = ctx->partial_len;
--	size_t n, nblocks;
-+	size_t n;
+ 	.text
  
- 	if (unlikely(len == 0))
- 		return;
-@@ -2049,16 +2088,27 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+-	rounds		.req	x11
++	rounds		.req	w11
+ 	bskey		.req	x12
  
- 	if (len >= AES_BLOCK_SIZE) {
- 		n = round_down(len, AES_BLOCK_SIZE);
--		nblocks = len / AES_BLOCK_SIZE;
--		if (enc)
--			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
--					  nblocks, /* enc_before= */ true,
--					  /* enc_after= */ false);
--		aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
--		if (!enc)
--			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
--					  nblocks, /* enc_before= */ true,
--					  /* enc_after= */ false);
-+		if (enc) {
-+			if (unlikely(!aes_ccm_encrypt_update_arch(
-+				    dst, src, n, ctx->mac, ctx->ctr,
-+				    &ctx->key->aes))) {
-+				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
-+						  n / AES_BLOCK_SIZE,
-+						  /* enc_before= */ true,
-+						  /* enc_after= */ false);
-+				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
-+			}
-+		} else {
-+			if (unlikely(!aes_ccm_decrypt_update_arch(
-+				    dst, src, n, ctx->mac, ctx->ctr,
-+				    &ctx->key->aes))) {
-+				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
-+				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
-+						  n / AES_BLOCK_SIZE,
-+						  /* enc_before= */ true,
-+						  /* enc_after= */ false);
-+			}
-+		}
- 		dst += n;
- 		src += n;
- 		len -= n;
+ 	.macro		in_bs_ch, b0, b1, b2, b3, b4, b5, b6, b7
+@@ -395,7 +395,7 @@ SYM_FUNC_START(aesbs_convert_key)
+ 	movi		v15.16b, #0x80
+ 	ldr		q16, M0
+ 
+-	sub		x2, x2, #1
++	sub		w2, w2, #1
+ 	str		q7, [x0], #16		// save round 0 key
+ 
+ .Lkey_loop:
+@@ -415,7 +415,7 @@ SYM_FUNC_START(aesbs_convert_key)
+ 	not		v5.16b, v5.16b
+ 	not		v6.16b, v6.16b
+ 
+-	subs		x2, x2, #1
++	subs		w2, w2, #1
+ 	stp		q0, q1, [x0], #128
+ 	stp		q2, q3, [x0, #-96]
+ 	stp		q4, q5, [x0, #-64]
+@@ -493,7 +493,7 @@ SYM_FUNC_END(aesbs_encrypt8)
+ 
+ 	.align		4
+ SYM_FUNC_START_LOCAL(aesbs_decrypt8)
+-	lsl		x9, rounds, #7
++	lsl		w9, rounds, #7
+ 	add		bskey, bskey, x9
+ 
+ 	ldr		q9, [bskey, #-112]!		// round 0 key
+@@ -568,7 +568,7 @@ SYM_FUNC_END(aesbs_decrypt8)
+ 	mov		x19, x0
+ 	mov		x20, x1
+ 	mov		x21, x2
+-	mov		x22, x3
++	mov		w22, w3
+ 	mov		x23, x4
+ 
+ 99:	mov		x5, #1
+@@ -594,7 +594,7 @@ SYM_FUNC_END(aesbs_decrypt8)
+ 	ld1		{v7.16b}, [x20], #16
+ 
+ 0:	mov		bskey, x21
+-	mov		rounds, x22
++	mov		rounds, w22
+ 	bl		\do8
+ 
+ 	st1		{\o0\().16b}, [x19], #16
+@@ -641,7 +641,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
+ 	mov		x19, x0
+ 	mov		x20, x1
+ 	mov		x21, x2
+-	mov		x22, x3
++	mov		w22, w3
+ 	mov		x23, x4
+ 	mov		x24, x5
+ 
+@@ -675,7 +675,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
+ 	ld1		{v7.16b}, [x20]
+ 
+ 0:	mov		bskey, x21
+-	mov		rounds, x22
++	mov		rounds, w22
+ 	bl		aesbs_decrypt8
+ 
+ 	ld1		{v24.16b}, [x24]		// load IV
+@@ -764,7 +764,7 @@ SYM_FUNC_START_LOCAL(__xts_crypt8)
+ 	stp		q16, q17, [x6]
+ 
+ 	mov		bskey, x2
+-	mov		rounds, x3
++	mov		rounds, w3
+ 	br		x16
+ SYM_FUNC_END(__xts_crypt8)
+ 
+@@ -838,7 +838,7 @@ SYM_FUNC_START(aesbs_ctr_encrypt)
+ 	next_ctr	v7
+ 
+ 	mov		bskey, x2
+-	mov		rounds, x3
++	mov		rounds, w3
+ 	bl		aesbs_encrypt8
+ 
+ 	ld1		{ v8.16b-v11.16b}, [x1], #64
 -- 
 2.98.0
 
