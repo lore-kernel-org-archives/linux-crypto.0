@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496536;
-	b=a6pRTp5dNodhEMNZODN/5ORFpHI4Cl5/VZpomyIN2upxpMCvpuKi7aILnJ451Z4BOM61
-	 j5dO7YeqK7J/AyTg19yaCHv8HTcvx0QEC/4uMJSRe8w9jHZ9v88Kt36M3efkp/tPY3WQi
-	 TEr6Il+gTpnT8H3xbMrMjQcn1lSHSIjYyb7aeRqtTuk4D3riUIEa4UaWRENFWNfTaH73V
-	 rHSwBok01OPXmmsgvqzKCbVH6t3PiRA/DsVVp8i/T1Y0cVUkKdj8CNq5i4OfCNvbY+myf
-	 8fRzcgMTtTpvCSA5ZRPNUBl1+TUU9CCXdjQ4fb/prqir348UgIO5RU0zeV6cArMm5KA==
+	t=1798496537;
+	b=AWqz9Cfpr8WJBPDL9IXM62imvflMajBf70NcwVA904sR2Yk+CtJNHI5QCcV0FkQy2DtA
+	 Mmp2P5Na7KGseL8BPL1A/SlSGG4rz/59ZDTjciFlLftYVHuC1IUaTb/kBRylMEQYBdcli
+	 +4d3XUqS3VUbIiaYqYLCvrZxFKxpAik01U1hr5mOYOL+uHRh25jEjZ/AOXjSDFi64x/un
+	 RWcHE0o1YNarvX+RrbVf14OytV2ULsj74z9F9fIINDwcUDPRGsd4vzaivZ9/CfDfiWasE
+	 7tQ0qtai5NshfaRNeftcwz2mabN2/F+yl07fl93JXRes8uJC6vOs9+jsYSPcllWhh5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496537;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=KnDdZzZujWQwWfiUv7oG4cHSqr8sSrElYHSzzqr3IbE=;
-	b=o2BvvF51iyMGRyrGluuW00ptbWgsPbmx7890A6cLFmSl7noSFH2s4NsqkKBg9y0X3meX
-	 T72i1ePcl4Kgg9pxam9nfZMQEOw2j5y8XiL/uCIPMUM2t/Dnvh83dDMp3sKS5N4orti8U
-	 7Gsc4DzDnNjAClPgycT0pksRmX/RE0u3Z1S0FsIQ13/36XUinAha7pr038V4gMP5kHcFt
-	 0Il/SuBTJsFA+DF0O7eGrJmXE0C0rwh4BCDCN8VrnnBdgu7llPuF0rAa89vn2vLzvv8jp
-	 AnQHwzgK3mgPqvmhVmqMek9iJKAjUdinhYoLdO4BNL2HzZ3/DVufVAvtpfYFvuTljRA==
+	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
+	b=hgTJx+W0r+hyaJwkH3nJrSUKS+YWxPPvrpqIMJaqlldErPjhS5wZgHX5xiZxc1VEEo3D
+	 KXLwKDC2H77QptOBNO/x/RHbPEtmvcKgTPlY3nyWxVtZHGCK6Bk63NtYkMK3aaDLovBvS
+	 tBEy2+iXK6tBCRiR9HAkLXctNb0HdQpN8lfud1HTpVgc9KfOM8KCUiOqEHVT70plvXwin
+	 6HgGbSBindEvJvv1f33ELPGO8cdHOaLCSlgYH8xPpDhHl5O9hor+J0XUN85KLVY5F4YEI
+	 1RI4oZeDNOrPCTgR8pHx/go7lnVRal1xcZ6AIEO50WNpvaWEGkl+VVg2vgGR6wy/JVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnOELOS4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA9F606A686;
-	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DA3606A68B;
+	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnOELOS4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18ECF1F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9684B1F000DD;
 	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496536;
-	bh=KnDdZzZujWQwWfiUv7oG4cHSqr8sSrElYHSzzqr3IbE=;
+	s=k20260515; t=1798496537;
+	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DnOELOS4H1voQZvbwXW+03UDZOzvhcUndsKY1p3uyj/9racJEZEv24TYhHKZyE/h9
-	 QyhVOKbkPAizWvb2gihkX5/UDfsg28MZE5j2SyozCLGxdgy2AemZUckrN5elDee1+V
-	 L6NTfM+4b+hVRheZ+0oYISQnYKZ6SfNGBKhcwuXTwmv47OPN8qBuDvU3+ZjcokZy93
-	 vseLX4QHUrQ8LKTSd53NqCQrMHk9fYVdBw+OxChs2lyIfBvuyYsJlw2c/XrprF/6XH
-	 96TnWgCE+omhvDKJD/8bGewt73AqkH3446czCyTwBvlPS4ySDCH7Olwj/fFnv9tBrs
-	 5fbJtQ6J7sBGA==
+	b=a95TteGD9MJxiPchSRGZAygqVJXHSLfEiIDH84zU1oD79KJxYNZa2i4k5qypU+62m
+	 UxBf3CxeDq4C4sAPsEB3LJ1583WLpwSJA6q8mB1CgLSY0lvTdH9nuXwbl+YVSVi6vl
+	 aBsOMjCUisvin3EdGiTlit2dXduJdUGxPxbmY7vuQCNdmg0qiPvbKSBGwmE2BWqyRM
+	 Xy1C0JqSo5YgMD0UhFKAJ5gaj21DEOvk/9DelD2SNTAreaBHjKfXjogd1KOBszzoqR
+	 jJrriZDRvliqsbIrwvaSE0qGteLvW6C3+7DNhetyP+fDmHn+/qsKRvdZ+S+XvGGtI9
+	 8nNP7cHlRXoDA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 06/40] lib/crypto: aes-ccm: Keep CBC-MAC accumulator unencrypted
-Date: Mon, 28 Dec 2026 14:21:09 -0800
-Message-ID: <20261228222145.1157409-7-ebiggers@kernel.org>
+Subject: [PATCH 07/40] lib/crypto: aes-ccm: Add architecture hooks for stitched implementations
+Date: Mon, 28 Dec 2026 14:21:10 -0800
+Message-ID: <20261228222145.1157409-8-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -70,222 +70,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Change the AES-CCM library to leave the CBC-MAC accumulator unencrypted
-on block boundaries rather than encrypting it immediately.
+arch/arm64/crypto/ has a "stitched" implementation of AES-CCM that does
+the AES-CBC-MAC and AES-CTR steps together.  To allow the library to use
+that code, add aes_ccm_encrypt_update_arch() and
+aes_ccm_decrypt_update_arch() hooks to lib/crypto/aes.c.  They are very
+similar to the AES-GCM update hooks.
 
-This prepares for stitched implementations such as arm64's, which
-process AES-CTR and CBC-MAC in parallel.  Because decryption cannot
-encrypt the current CBC-MAC block until AES-CTR produces the plaintext,
-the parallel loop instead encrypts the previous CBC-MAC block alongside
-the current counter block.  This leaves the CBC-MAC block unencrypted on
-block boundaries.
-
-This change also slightly simplifies the generic code.
+For now no one-shot hooks are provided.  Those are worth it for AES-GCM
+to get every last bit of performance; however, AES-CCM is not used as
+much, and only one architecture (arm64) optimizes AES-CCM specially
+anyway.  The update hooks are good enough to preserve the main benefit
+of arm64's stitched AES-CCM assembly code.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- include/crypto/aes-ccm.h | 11 ++++---
- lib/crypto/aes.c         | 66 +++++++++++++++++++++-------------------
- 2 files changed, 41 insertions(+), 36 deletions(-)
+ lib/crypto/aes.c | 72 ++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 61 insertions(+), 11 deletions(-)
 
-diff --git a/include/crypto/aes-ccm.h b/include/crypto/aes-ccm.h
-index c52982dd91d2c..cd33844a24898 100644
---- a/include/crypto/aes-ccm.h
-+++ b/include/crypto/aes-ccm.h
-@@ -38,9 +38,10 @@ struct aes_ccm_ctx {
- 	 */
- 	const struct aes_ccm_key *key;
- 	/*
--	 * The current CBC-MAC chaining value.  When not on a block boundary,
--	 * the partial block has been XOR'ed into this.  The number of partial
--	 * bytes is 'partial_len'.
-+	 * The current CBC-MAC chaining value.  When partial_len == 0, this
-+	 * holds a full block awaiting encryption.  Otherwise, the previous
-+	 * block has already been encrypted and the first 'partial_len' bytes of
-+	 * the current block have been XOR'ed into the result.
- 	 */
- 	u8 mac[AES_BLOCK_SIZE] __aligned(__alignof__(__be64));
- 	/* The current counter, a 128-bit big endian value */
-@@ -55,8 +56,8 @@ struct aes_ccm_ctx {
- 	u64 data_remaining;
- 	/* Current partial block length, 0 <= partial_len < AES_BLOCK_SIZE */
- 	u32 partial_len;
--	/* True if associated data padding has been done */
--	bool ad_padded;
-+	/* True once en/decrypted data processing has started */
-+	bool data_started;
- };
- 
- /**
 diff --git a/lib/crypto/aes.c b/lib/crypto/aes.c
-index dc045a31c70de..82410ed593f0e 100644
+index 82410ed593f0e..50870703ce1c3 100644
 --- a/lib/crypto/aes.c
 +++ b/lib/crypto/aes.c
-@@ -1895,7 +1895,7 @@ int aes_ccm_init(struct aes_ccm_ctx *ctx, u64 data_len, u64 ad_len,
- 	ctx->key = key;
- 	ctx->ad_remaining = ad_len;
- 	ctx->data_remaining = data_len;
--	ctx->ad_padded = false;
-+	ctx->data_started = false;
+@@ -1855,6 +1855,45 @@ static inline void aes_gcm_fips_test(void)
+ #endif /* !CONFIG_CRYPTO_LIB_AES_GCM */
  
- 	/*
- 	 * Initialize the zero-th counter block to:
-@@ -1916,19 +1916,18 @@ int aes_ccm_init(struct aes_ccm_ctx *ctx, u64 data_len, u64 ad_len,
- 
- 	/*
- 	 * Generate S_0 by encrypting the counter (this is used to encrypt the
--	 * auth tag later), and encrypt the zero-th CBC-MAC block.
-+	 * auth tag later).  Then increment the counter from 0 to 1.
- 	 */
- 	aes_encrypt(&key->aes, ctx->s0, ctx->ctr);
--	aes_encrypt(&key->aes, ctx->mac, ctx->mac);
--
--	/* Increment the counter from 0 to 1. */
- 	ctx->ctr[15] = 1;
- 
- 	if (ad_len) {
- 		/*
--		 * Update CBC-MAC with the associated data length, represented
--		 * using either 2, 6, or 10 bytes depending on the length.
-+		 * Encrypt the zero-th CBC-MAC block.  Then update CBC-MAC with
-+		 * the associated data length, represented using either 2, 6, or
-+		 * 10 bytes depending on the length.
- 		 */
-+		aes_encrypt(&key->aes, ctx->mac, ctx->mac);
- 		if (likely(ad_len < 0xff00)) {
- 			*(__be16 *)&ctx->mac[0] ^= cpu_to_be16(ad_len);
- 			ctx->partial_len = 2;
-@@ -1948,6 +1947,7 @@ int aes_ccm_init(struct aes_ccm_ctx *ctx, u64 data_len, u64 ad_len,
- 			ctx->partial_len = 10;
- 		}
- 	} else {
-+		/* Leave the zero-th CBC-MAC block unencrypted in ctx->mac. */
- 		ctx->partial_len = 0;
- 	}
- 	return 0;
-@@ -1957,10 +1957,12 @@ EXPORT_SYMBOL_GPL(aes_ccm_init);
- void aes_ccm_auth_update(struct aes_ccm_ctx *ctx, const u8 *ad, size_t len)
+ #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CCM)
++/*
++ * Hooks for optimized AES-CCM implementations, overridable by the architecture.
++ * They are called with len > 0 && len % AES_BLOCK_SIZE == 0.  I.e. they aren't
++ * expected to handle empty inputs or partial blocks, as those cases are handled
++ * by non-arch-specific code instead.
++ *
++ * mac is the CBC-MAC accumulator, unencrypted on both entry and exit.  For each
++ * plaintext block, encrypt mac and XOR the block into it.
++ *
++ * ctr is the big-endian counter block for the first block to process and must
++ * be advanced past the processed blocks.  Incrementing only the low 64 bits of
++ * ctr without carry suffices, as CCM's counter field is at most 8 bytes.
++ *
++ * Returning false causes the fallback implementation to be used instead.  In
++ * that case, mac and ctr must be left unmodified.
++ *
++ * These hooks are used only for en/decrypted data.  For the associated data
++ * aes_cbcmac_blocks() is called instead, so aes_cbcmac_blocks_arch() should be
++ * implemented too.
++ */
++#ifndef aes_ccm_encrypt_update_arch
++static bool aes_ccm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					u8 mac[AES_BLOCK_SIZE],
++					u8 ctr[AES_BLOCK_SIZE],
++					const struct aes_enckey *key)
++{
++	return false;
++}
++#endif
++#ifndef aes_ccm_decrypt_update_arch
++static bool aes_ccm_decrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					u8 mac[AES_BLOCK_SIZE],
++					u8 ctr[AES_BLOCK_SIZE],
++					const struct aes_enckey *key)
++{
++	return false;
++}
++#endif
++
+ int aes_ccm_preparekey(struct aes_ccm_key *key, const u8 *in_key,
+ 		       size_t key_len, size_t authtag_len)
+ {
+@@ -2004,7 +2043,7 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 						 size_t len, bool enc)
  {
  	size_t partial_len = ctx->partial_len;
--	bool enc_before = false;
- 	size_t nblocks;
+-	size_t n, nblocks;
++	size_t n;
  
--	WARN_ON_ONCE(ctx->ad_padded);
-+	WARN_ON_ONCE(ctx->data_started);
-+
-+	if (unlikely(len == 0))
-+		return;
- 
- 	/*
- 	 * We could warn on len > ad_remaining here, but underflow will be
-@@ -1976,21 +1978,20 @@ void aes_ccm_auth_update(struct aes_ccm_ctx *ctx, const u8 *ad, size_t len)
- 		ad += n;
- 		len -= n;
- 		partial_len += n;
--		if (partial_len < AES_BLOCK_SIZE) {
--			ctx->partial_len = partial_len;
-+		if (len == 0) {
-+			ctx->partial_len = partial_len % AES_BLOCK_SIZE;
- 			return;
- 		}
--		enc_before = true;
- 	}
- 
- 	nblocks = len / AES_BLOCK_SIZE;
- 	len %= AES_BLOCK_SIZE;
- 	if (nblocks == 0) {
--		if (enc_before)
--			aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
-+		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
- 	} else {
- 		aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, ad, nblocks,
--				  enc_before, /* enc_after= */ true);
-+				  /* enc_before= */ true,
-+				  /* enc_after= */ len != 0);
- 		ad += nblocks * AES_BLOCK_SIZE;
- 	}
- 	crypto_xor(ctx->mac, ad, len);
-@@ -2017,10 +2018,14 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
- 	 */
- 	ctx->data_remaining -= len;
- 
--	if (!ctx->ad_padded) {
--		ctx->ad_padded = true;
--		if (partial_len)
--			aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
-+	if (!ctx->data_started) {
-+		/*
-+		 * On the first data update, finish the associated data phase by
-+		 * treating ctx->mac as a full block awaiting encryption.  If
-+		 * the last associated data block was partial, this implicitly
-+		 * zero-pads it.  Ignore any leftover partial_len.
-+		 */
-+		ctx->data_started = true;
- 	} else if (partial_len) {
- 		/*
- 		 * The previous call ended on a non-block-aligned data_len, so
-@@ -2040,7 +2045,6 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
- 			ctx->partial_len = partial_len;
- 			return;
- 		}
--		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
- 	}
+ 	if (unlikely(len == 0))
+ 		return;
+@@ -2049,16 +2088,27 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
  
  	if (len >= AES_BLOCK_SIZE) {
-@@ -2048,13 +2052,13 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
- 		nblocks = len / AES_BLOCK_SIZE;
- 		if (enc)
- 			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
--					  nblocks, /* enc_before= */ false,
--					  /* enc_after= */ true);
-+					  nblocks, /* enc_before= */ true,
-+					  /* enc_after= */ false);
- 		aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
- 		if (!enc)
- 			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
--					  nblocks, /* enc_before= */ false,
--					  /* enc_after= */ true);
-+					  nblocks, /* enc_before= */ true,
-+					  /* enc_after= */ false);
+ 		n = round_down(len, AES_BLOCK_SIZE);
+-		nblocks = len / AES_BLOCK_SIZE;
+-		if (enc)
+-			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
+-					  nblocks, /* enc_before= */ true,
+-					  /* enc_after= */ false);
+-		aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
+-		if (!enc)
+-			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
+-					  nblocks, /* enc_before= */ true,
+-					  /* enc_after= */ false);
++		if (enc) {
++			if (unlikely(!aes_ccm_encrypt_update_arch(
++				    dst, src, n, ctx->mac, ctx->ctr,
++				    &ctx->key->aes))) {
++				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
++						  n / AES_BLOCK_SIZE,
++						  /* enc_before= */ true,
++						  /* enc_after= */ false);
++				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
++			}
++		} else {
++			if (unlikely(!aes_ccm_decrypt_update_arch(
++				    dst, src, n, ctx->mac, ctx->ctr,
++				    &ctx->key->aes))) {
++				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
++				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
++						  n / AES_BLOCK_SIZE,
++						  /* enc_before= */ true,
++						  /* enc_after= */ false);
++			}
++		}
  		dst += n;
  		src += n;
  		len -= n;
-@@ -2062,10 +2066,12 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
- 
- 	if (len) {
- 		/*
--		 * Ending on a non-block aligned data_len.  Generate the next
--		 * keystream block, use the needed portion of it, and leave it
--		 * cached in ctx->keystream in case this isn't the final call.
-+		 * Ending on a non-block-aligned data_len.  Encrypt the pending
-+		 * block in ctx->mac.  Then generate the next keystream block,
-+		 * use the needed portion of it, and leave it cached in
-+		 * ctx->keystream in case this isn't the final call.
- 		 */
-+		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
- 		aes_encrypt(&ctx->key->aes, ctx->keystream, ctx->ctr);
- 		inc_be128_ctr(ctx->ctr);
- 		if (enc)
-@@ -2095,8 +2101,7 @@ void aes_ccm_encrypt_final(struct aes_ccm_ctx *ctx, u8 *authtag)
- {
- 	WARN_ON_ONCE(ctx->ad_remaining != 0);
- 	WARN_ON_ONCE(ctx->data_remaining != 0);
--	if (ctx->partial_len)
--		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
-+	aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
- 	crypto_xor_cpy(authtag, ctx->mac, ctx->s0, ctx->key->authtag_len);
- 	aes_ccm_zeroize_ctx(ctx);
- }
-@@ -2112,8 +2117,7 @@ int aes_ccm_decrypt_final(struct aes_ccm_ctx *ctx, const u8 *authtag)
- 		goto out;
- 	}
- 
--	if (ctx->partial_len)
--		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
-+	aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
- 	crypto_xor(ctx->mac, ctx->s0, ctx->key->authtag_len);
- 	err = crypto_memneq(ctx->mac, authtag, ctx->key->authtag_len) ?
- 		      -EBADMSG :
 -- 
 2.98.0
 
