@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496534;
-	b=uaiRKTaLDwK+5zL+dMSeBmrIx45zr6dNSD7EPKz8qStunlj+2KX5l88D6gc5srFBuqhD
-	 38zOCCMHzM7GQ2KI2ncH14IaqyFOmpne2se4ms1CzocIV9GaObc4vNrS3rtM+ki/DB+E+
-	 3JdsJpQgIoWeVXh2M7N/mnG5o2WWuKapODlEq88SmtqxPgWiN/jTPSDF0MFhnpxxq9HHJ
-	 ogKCJTCUI0gtI9Ma1vaBp327SGUUPpSp/3MTKeZVO77Xohi4khNCL/Sv3a7RwLSNKZ7bC
-	 +FEyZ3W/JtwrCEi+84hQRW9dQ10o03dQFBWMAZowqohv0ARG8hL2X/3T2qIK/ttHpiA==
+	t=1798496535;
+	b=ldboNsgSaMQxm3C5s+yBmL58of9wncR1u2POBil4aL2dZnGXUpvdkvpv+vzip6Xtv0Dx
+	 9p7ekC8eMcCaKxxSiE97oVhuJgbNG+74MoAUQaPyw/MgR0c+PnY/e8OTQvacEbixrX5GP
+	 A6nXlUKFgflNg2Ptk905H136YIWmw7EcW61Og9iQrveftPTzxbdtY6xw//ABQXW0ZUpjL
+	 w3w7URQ2llwL5pTCL81/5JoIUou9jHVPcoG72Pl3rj/X/50MVBLGKNnwGoe7GUKxTTTu3
+	 +ZIVLQJfSoyYKpRd3l10KkLGDSUvyD/F7Q7N+I4cCO/0Tcs4UNkOCMmpDaYB2YM5EtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0yeuT+2/OecwWkrd/ku+HsvdYCuEV/PkaiNt78Ll/UU=;
-	b=sNmp3ifgWLMvPtKuSUxesYhYgKIugbQqLx3loka6UX9JjjjugNJkS6xv6XvEZrO1IfSt
-	 UrtQyurnn5AsipycGfaLp6rC2ttLiGZhDUjaTorH2Uve0Fz7ywjuoo+nbZCF0hmZAJFnk
-	 sItI0rrstQtZaKdasNymn2tlPP+V2sB8mnZC/SBHZPgdZSba75XvbAavfn8GckC8HQxkb
-	 hrlHdZ/VOP/9NX4p4DjkJQnq9XouQrm8Y4Sp6bGax/paEyhag+H7cQ+2/1l808gCcJ//b
-	 Izo9b9Q9nAuauYtCilGk+i+3zYIrrdBBCQuBRqVAFrVpn6b5BIqA7vPbtUTXHoZYt5Q==
+	bh=7/bWEHkTbrQJTLfSHTkxoy4j8JR898SUKjW6qxGEppI=;
+	b=4fMa+iTIzwH637R9rpH2qbfrZiqu5G/AAH9c1FkYSlsxQnA/J+lMDLsFf390IYWUp0Fs
+	 gGIKEKM0Odq3rHmIPpNhP4xKunNVzAUzWeRkZMorGMZh90fScFygtRVZ9K/AA8vfsuvUH
+	 vQSfHXTbexcOYTpr96ndD8VfqwV6e42RZrdWBULBDsBEAZnzJEzAVuagDRmT1qqLfYs46
+	 5wK/AB2C+CGCyzIhk49RjhpWUOIF0yCv/1ZuQcjCBTpXCo7BZwzQw0ydUPoVxq1+przMd
+	 F4y18gPSLj2OPoB7qVoP4WL5wbNWZCjZpaiRa8b3WQ68IIcCc1peItwfKgZf9JzyOnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6Bs2W3G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1RqD9PT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1DA606A68E;
-	Mon, 28 Dec 2026 22:22:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49AF3606A696;
+	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6Bs2W3G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82F51F000D9;
-	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1RqD9PT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78DE41F000DA;
+	Mon, 28 Dec 2026 22:22:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798496534;
-	bh=0yeuT+2/OecwWkrd/ku+HsvdYCuEV/PkaiNt78Ll/UU=;
+	bh=7/bWEHkTbrQJTLfSHTkxoy4j8JR898SUKjW6qxGEppI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y6Bs2W3GscXM1kpX0rO8PSGoJAG1IoAH8FXTMjICMENHkAUAdW6rKoW9bTDGIHCl2
-	 TMhAhHORtYuxMtzJoC+lnIPc/+WTh0DGhc285hR1AcGsAmuYuUxDyJxrsGd+Zs3BmH
-	 GKEFE5H155zEsKizkoC6GVo4ateJxm97/2eNSIkLmOnvOYNjTLNQbNIjdj1GTSo9Xc
-	 xk5dakob2yaKRcf8/vMq2sBkvJ3C48Ks15QikO02OwAYnq4I283G9vM1zcF2BP/9wz
-	 EWls0sHckQ/2cblbnWrN1aIAw3mPujR3qioxe/OS0ro+qMlCBlsEQ6TRf3csGczHx/
-	 TrS6fa32ENbIA==
+	b=j1RqD9PTM7DWP1eolJenHKKd4vdMsfpjYykQk5y8sAweAMMSPykXeGrJt4yzjOkDv
+	 IhCCp3AT7aT79xE9TcCUjECsrNhn34KIZYE43MJfD69I8Jgj+TZmQaaiewzZeIjoWS
+	 mWf5ClX8EhgfXcgcmwMZFBMknO3bvMvCYE8OMTyYgdoNrO/ccdDI+CN1zIEk4w9gYY
+	 xxAgp4e94+8aZhug6xRvI79NwqTnpOg8JfD8Dl++u/mXUA67OSTWL0MakKP9ZsIx/H
+	 tOvNVblA8Od6xGP1NgznDNZ4mXCDZprFRZj0nP3Qykf3t+QttDJkCOm6m0r2hZ5TVQ
+	 TnldDPiUYV9iw==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -54,9 +54,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 02/40] crypto: arm/ghash-ce - Disable on big-endian kernels
-Date: Mon, 28 Dec 2026 14:21:05 -0800
-Message-ID: <20261228222145.1157409-3-ebiggers@kernel.org>
+Subject: [PATCH 03/40] crypto: powerpc/p10-aes-gcm - Avoid TOC-relative loads in assembly
+Date: Mon, 28 Dec 2026 14:21:06 -0800
+Message-ID: <20261228222145.1157409-4-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -71,44 +71,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-arch/arm/crypto/ghash-ce-core.S has two big-endian bugs:
+aes-gcm-p10.S loads the vpermxor control vector 'permx' using
+TOC-relative relocations permx@toc@ha and permx@toc@l against r2.  This
+is broken when CONFIG_PPC_KERNEL_PCREL=y:
 
-- gcm_aes_setkey() expands the AES round keys as CPU-endian u32 words,
-  whereas aes_encrypt loads them using vld1.8 rather than vld1.32.  On
-  big-endian kernels this loads each round key word with its bytes
-  reversed and produces wrong AES-GCM output.
+- When built as a module, loading aes-gcm-p10-crypto.ko fails with
+  -ENOEXEC because arch/powerpc/kernel/module_64.c omits R_PPC64_TOC16*
+  relocation handling.
 
-- ghash_update loads the optional head block using vld1.64 rather than
-  vld1.8 before unconditionally running vrev64.8 on it.  On big-endian
-  kernels, the two byte-swaps cancel out and produce wrong GHASH output
-  whenever a head block is passed.  This affects split AAD in AES-GCM,
-  and in older kernels it also affects standalone GHASH.
+- When built into vmlinux, the linker resolves the relocations, but r2
+  is no longer a TOC pointer.  The kernel poisons r2 with -1 at boot and
+  exception entry, and C code may use it as a caller-saved register.  So
+  an AES-GCM call with cryptlen >= 64 reads from a bogus address,
+  typically causing a kernel page fault or loading garbage data.
 
-For stable backports, just disable CRYPTO_GHASH_ARM_CE on big-endian
-kernels so that a working implementation is used instead.  A later
-commit migrating this code into lib/crypto/ will fix this to be
-endian-independent.
+This went unnoticed because CONFIG_PPC_KERNEL_PCREL defaults to n and
+requires CONFIG_POWER10_CPU=y, whereas distro kernels typically target
+POWER8 or POWER9.
 
-Fixes: b575b5a1e625 ("ARM: 9286/1: crypto: Implement fused AES-CTR/GHASH version of GCM")
+Replace the TOC-relative loads with PC-relative loads using 'bcl 20, 31,
+$+4', preserving LR in gcm_update where SAVE_REGS is not used.  Also
+drop the mismatched SYM_DATA_START_LOCAL(PERMX) / SYM_DATA_END(permx)
+wrappers and rename permx to the local label .Lpermx.
+
+Tested in QEMU with CONFIG_POWER10_CPU=y and CONFIG_PPC_KERNEL_PCREL=y.
+
+Fixes: 7aa747edcb26 ("crypto: powerpc/p10-aes-gcm - Re-write AES/GCM stitched implementation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- arch/arm/crypto/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/powerpc/crypto/aes-gcm-p10.S | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm/crypto/Kconfig b/arch/arm/crypto/Kconfig
-index f884b8b2fd933..b3819016b8b45 100644
---- a/arch/arm/crypto/Kconfig
-+++ b/arch/arm/crypto/Kconfig
-@@ -4,7 +4,7 @@ menu "Accelerated Cryptographic Algorithms for CPU (arm)"
+diff --git a/arch/powerpc/crypto/aes-gcm-p10.S b/arch/powerpc/crypto/aes-gcm-p10.S
+index 89f50eef35121..17f0444d0b565 100644
+--- a/arch/powerpc/crypto/aes-gcm-p10.S
++++ b/arch/powerpc/crypto/aes-gcm-p10.S
+@@ -598,8 +598,12 @@ SYM_FUNC_START(gcm_update)
+ 	li	10, 80
+ 	lxvd2x	5+32, 10, 4	# Hh
  
- config CRYPTO_GHASH_ARM_CE
- 	tristate "AEAD cipher: AES in GCM mode (ARMv8 Crypto Extensions)"
--	depends on KERNEL_MODE_NEON
-+	depends on KERNEL_MODE_NEON && !CPU_BIG_ENDIAN
- 	select CRYPTO_AEAD
- 	select CRYPTO_LIB_AES
- 	select CRYPTO_LIB_GF128MUL
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	mflr	0
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	mtlr	0
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 
+ 	li	9, 64
+@@ -666,8 +670,10 @@ SYM_FUNC_START(aes_p10_gcm_encrypt)
+ 	vspltisb 22, 1
+ 	vsldoi	31, 31, 22,1	# counter 1
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 	li	11, 0
+ 
+@@ -944,8 +950,10 @@ SYM_FUNC_START(aes_p10_gcm_decrypt)
+ 	vspltisb 22, 1
+ 	vsldoi	31, 31, 22,1	# counter 1
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 	li	11, 0
+ 
+@@ -1228,9 +1236,7 @@ __Invalid_msg_len:
+ 	blr
+ SYM_FUNC_END(aes_gcm_out)
+ 
+-SYM_DATA_START_LOCAL(PERMX)
+ .align 4
+ # for vector permute and xor
+-permx:
++.Lpermx:
+ .long 0x4c5d6e7f, 0x08192a3b, 0xc4d5e6f7, 0x8091a2b3
+-SYM_DATA_END(permx)
 -- 
 2.98.0
 
