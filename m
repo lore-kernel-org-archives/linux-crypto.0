@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496533;
-	b=fmF5IEaPgWF4g9zApXnsj6bmhStCPo/lubtYcAJXPPkWCZOYOqInKehos3qUp4fBOBUx
-	 wTI+3lbcwYxrJNlLZ6RT4+YWO8Pr+VlIqTGCun0w/LOzYvA77gr68Ix/54skn/Yc2npLO
-	 fyMEF4m09nb3fGrbLfygVoys36lyzjCrGCnaBeoy++laMNurdJRSgdUzwPecBDc7k11rh
-	 J9uTbfWtdMzsIH04zjw5HyDrzKO5T7GKVe+vvl51OMnbnQ3zHAFcK//c03Lw1+D1bjmuT
-	 yYYC6AQ0cUWXGhtF4XorX3Zq+w3ux7BJ9dWvBCSd2wgjzWjZAnzVdyjngVKFLfBBc1w==
+	t=1798496534;
+	b=fIK20m8/IL/NkguKtlrhKnv7j5oSgxoKsWlQCC/gCj/yU4a/Y6Cw1acupqzCmuLEh5O6
+	 5U2ArpNPinL/QpYf9j4Zptgxl68idJ/+1aLzcMo1/Cj4gkmXpmQ//BNuWWqAJBD8v79Nf
+	 gzTjIrujIIx2ZcVbOtiaDpYiP0hyZPyMQF+4GO917tsNIKpau+X1mNbXE3PWubZ+rSt03
+	 YXfOSMGFyvq5coe8kOtydQk2OosHPNz+ibQ5qGfAx5I+YjZ5Fbv60JNAIq+07umCTf5jP
+	 c2HXUPKIwqDUF6+kAa252jr8kQk9qu/0hN5GMuivGZ6HyfULBLWSeZQeFF2udazCxQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496534;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c5g2CUkfh1v0ER5Ue/HGdqa8TlDCt95kCswYJW8wotA=;
-	b=JwDNh7kif5sRCqK8ecljWRfIbHA+A52GHtwfNVsR+Yrch314eVwTlQ3UDs3vte+Kpcmn
-	 eexuwINxfILZZ9Z4v4kNcPRY88eWFaySodOn1naqsIk+hsDdllgXlQyBsDEJ0s3abZjZ0
-	 5Akhih0caEcZMlSURj1yC8iZyM3r0U+bBc3BJMLlHQ1KhsRpt+6pUC0lXOEwMAVZvcpRk
-	 oURU6M1HE/N8EIvYtUyEEZtrPeMZMcuTUJfNfIwNmVtponD/CHQOW6N3jSP5lQvbZkljk
-	 cT69Lmbh60M8X2czb02gg111u4W3K4QidI48jB+r39XoY6c2qqpi5ZRT8kSlTbeHmog==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=SaCskmUeuM+3PPMx+qGMVG5dMWe1OFwsyOQ6wv/hWFk=;
+	b=YO5Ltqh+dEpLToyjRo7qcDyA6pQnHzYroTLWWVpR08q5+z5sr46kkWImIIkLsQZqGGE4
+	 Rc7MgmAIg3s5JsDSunN/jF3tB++YAsE15O1aPLe4N9NEyjg0mDS43WbJ660nJMSLQo8zZ
+	 /oDY20JV2vb4cWQxUdI0MLdpLc/6ijIOx4Rpll1z2nZ4RoaFVcTORZdEZA8xzTVwJijvA
+	 +T5vhvqwCQ8y/tOptXgt18DdiHYYxDxDvoiQ9XmHyA4+Aitjuph4V13HlFzOaKp7PIinH
+	 27GxneccUOzB1dZnVCkSzYLX8tKN5kgttEid2VvXS/s3DEgwJqFRWXeyMXxYAayd5/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEM2BVqd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NpfsYmR/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE88606A31F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA9C2606A683;
 	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEM2BVqd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82651F000D9;
-	Mon, 28 Dec 2026 22:22:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpfsYmR/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639C71F000DB;
+	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798496533;
-	bh=c5g2CUkfh1v0ER5Ue/HGdqa8TlDCt95kCswYJW8wotA=;
-	h=From:To:Cc:Subject:Date;
-	b=HEM2BVqdxV6kdas7c8PHE/Jozc/E7xsvAD56QaFMeonTsAxUbxJUl2lgpwkGVCvr7
-	 aX3lhx6OS3+fs5ON/vCrcDO+uyqyB77ZmnXuoocQAhZrztpBEmNxqVnhI+pDlAQTje
-	 owUuHU/XQp4eLjwiswlIcLAIeM9Hv/g5qONYyQPfeN/8fjn0+fqHoLuuQdQe65LW5a
-	 HbRNZSaSTIGV63wkgQ9Dv0MVESWcdXaZGRCJkmmBGf9DrF2Ovw043S0Nt8y5zk9Nxr
-	 44/y6Q/Vr/S8/il94EWsJxBkM1qAvPMJ+tuIY2HfiAZhPHyZNArKJpSWo6CtVVHgUw
-	 /9RXrtur2lalg==
+	bh=SaCskmUeuM+3PPMx+qGMVG5dMWe1OFwsyOQ6wv/hWFk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NpfsYmR/umaTYRiPaNjxtmJb3wry5aZ5qaHLVZh7S4REu+kcDOmWM+0LA+WPckE8c
+	 eRTKeAluqmqzykP/6KAjqRn8jV+c1ZH5ZR29fAUxdFojs5Z7iJdy/1qHJKxDEZFXNe
+	 44/xzXYGN9dZcdk8+OT9chRie9ercW0+YWGVbrU+5B2f1Y4DNXhouE8EPDHRJwvd/+
+	 6bnZpLTKyissLK3Ur0AFQxBBc3D9Kp5bJK4BqcReeDV5Urm1fYXsjwmO4RsADfg6Sy
+	 5v3DILuUXq4yGmvtq0OgPQEaNNACKzsrzSwHcADPr8Davi/bjRee6XO7as1ACuTkxZ
+	 D9VGvbIlm1s5g==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -52,11 +52,14 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 00/40] Migrate remaining arch-optimized AES modes into lib/crypto/
-Date: Mon, 28 Dec 2026 14:21:03 -0800
-Message-ID: <20261228222145.1157409-1-ebiggers@kernel.org>
+	Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 01/40] crypto: aes - Prioritize library modes over template instances
+Date: Mon, 28 Dec 2026 14:21:04 -0800
+Message-ID: <20261228222145.1157409-2-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
+References: <20261228222145.1157409-1-ebiggers@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -68,312 +71,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patchset applies to mainline commit ec4bfec84a86f.  It is targeting
-libcrypto-next for 7.6.  It can also be retrieved from:
+The "*-aes-lib" crypto_skcipher and crypto_aead algorithms directly
+implement various AES modes without using the corresponding template.
+Currently, several of these algorithms have the same priority as the
+underlying algorithms (or in some cases, even lower).  This specifically
+affects: "cts", "xts", "gcm", "rfc4106", and "ccm".
 
-    git fetch https://git.kernel.org/pub/scm/linux/kernel/git/ebiggers/linux.git aes-migrate-remaining-v1
+This makes them tie (or lose to) the template instances if those get
+instantiated too.  That's undesirable since it can make the less
+efficient template instances be used instead of the proper direct
+implementation of the modes.
 
-(Sorry for the very long patchset!  However, sending all this out will
-get Sashiko to review the patches, and it helps ensure the different
-architectures are handled consistently.  Patches 1-4 are resends of
-already-applied prerequisites, included so the series applies cleanly.)
+Of course, normally the existence of the direct implementations blocks
+the templates from being instantiated.  However, it's still possible for
+it to happen, e.g. via a user requesting "xts(ecb-aes-lib)".
 
-This series migrates all remaining architecture-optimized AES mode and
-GHASH implementations from arch/{arm64,arm,s390,powerpc}/crypto/ into
-libaes and libgf128hash, removing ~4500 lines of code.
+Fix this by bumping up the priorities of the direct algorithm
+implementations to be above that of the underlying algorithms.
 
-This completes the work started by the x86, riscv, and sparc migrations.
+Fixes: 20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
+Fixes: 8ca62072faa1 ("crypto: aes - Add GCM support using library")
+Fixes: f70ad727d1d6 ("crypto: aes - Add CCM support using library")
+Cc: stable@vger.kernel.org
+Acked-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ crypto/aes.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-Previously, optimized AES modes on arm64, arm, s390, and powerpc existed
-only as arch/*/crypto/ skcipher and aead drivers gated by arch-specific
-Kconfig options.  As a result:
-
-- Direct libaes callers fell back to generic or single-block AES.
-
-- Kernels without the arch Kconfig symbols silently ran unoptimized
-  code.
-
-- The architectures duplicated traditional crypto API integration,
-  scatterlist walking, partial blocks, CTS, RFC4106, and fallback logic.
-
-After this series:
-
-- All clear-key AES modes and GHASH implementations live in lib/crypto/.
-
-- In-kernel users can start using the simpler and easier-to-use library
-  APIs without regressing performance compared to crypto_skcipher /
-  crypto_aead.  For some planned conversions, see patches 14-33 of
-  https://lore.kernel.org/linux-crypto/20260707053503.209874-1-ebiggers@kernel.org/T/#u
-
-- crypto/aes.c provides the traditional crypto API registrations on all
-  architectures with fixed priorities, similar to the hash algorithms.
-  Existing crypto_skcipher and crypto_aead users immediately benefit
-  from avoiding skcipher_walk on linear inputs and from direct
-  cts(cbc(aes)), ccm(aes), gcm(aes), and rfc4106(gcm(aes)), whereas
-  before those often went through inefficient templates.
-
-- arch/arm/crypto/ and arch/powerpc/crypto/ are removed completely.
-
-Notable changes as part of the migration:
-
-  Common:
-  - Allow architecture AES-XTS hooks to skip tweak writeback on final
-    chunks, keeping single-shot fast paths on s390 MSA10 and POWER8+.
-  - Add stitched AES-CCM data update hooks (for arm64) by keeping the
-    CBC-MAC accumulator unencrypted on block boundaries.
-
-  arm64:
-  - Speed up standalone GHASH in libgf128hash using 64-bit PMULL instead
-    of 8-bit ASIMD.
-  - Hash AAD in the same kernel-mode NEON section as payload and tag in
-    one-shot AES-GCM, reducing NEON transitions.
-  - On CPUs without AES instructions, convert bit-sliced NEON keys on
-    demand into per-CPU buffers instead of bloating struct aes_enckey by
-    1.7 KiB on all arm64 CPUs.
-  - Keep the stitched CE AES-CCM full-block loop while delegating AAD,
-    partial blocks, and tag finalization to lib/crypto/aes.c.
-  - Use lib/crypto/aes.c for XTS ciphertext stealing instead of custom
-    assembly (in-kernel XTS users operate on whole blocks).
-  - Remove the dedicated essiv(cbc(aes),sha256) implementations in favor
-    of crypto/essiv.c (which still uses accelerated AES-CBC and SHA-256).
-  - Fix AAPCS64 32-bit 'int rounds' and length handling.
-  - Fix AES-GCM 32-bit bit-length overflows.
-
-  arm:
-  - Accelerate single-block AES with CE, also speeding up CMAC, XCBC,
-    and CCM.
-  - Speed up standalone GHASH in libgf128hash using 64-bit PMULL.
-  - Fix 64-bit PMULL GHASH and AES-GCM on big-endian kernels.
-  - On CPUs without AES instructions, convert bit-sliced NEON keys on
-    demand into per-CPU buffers instead of bloating struct aes_enckey by
-    1.7 KiB on all arm CPUs.
-  - Use lib/crypto/aes.c for XTS ciphertext stealing instead of custom
-    assembly (in-kernel XTS users operate on whole blocks).
-  - Fix AES-GCM 32-bit bit-length overflows.
-  - Fix the missing HWCAP2_AES check in AES-GCM.
-
-  s390:
-  - Replace the semaphore-locked 4 KiB CTR page with a lockless 512-byte
-    stack buffer, eliminating lock contention and single-block fallbacks.
-  - Keep MSA10 CPACF_KM_XTS_*_FULL for single-chunk whole-block requests
-    such as disk sectors, and use MSA4 CPACF_KM_XTS_* for multi-chunk
-    and CTS requests (avoiding the old fallback skcipher).
-  - Encrypt initial MSA4 XTS tweaks with KM instead of PCC.
-  - Speed up contiguous AES-GCM (and add direct rfc4106(gcm(aes))) by
-    reusing precomputed H via CPACF_KMA_HS in a single cpacf_kma() call.
-  - Keep nonlinear AES-GCM accelerated using cpacf_kma() for full blocks
-    and CPACF KIMD/KM via lib/crypto/aes.c for AAD, tails, and tags.
-  - Fix AES-GCM 32-bit bit-length overflows.
-
-  powerpc:
-  - Keep the stitched Power10 AES-GCM full-block loop (replacing divdu
-    with shifts) while delegating partial-block handling to
-    lib/crypto/aes.c.
-  - Speed up Power10 AES-GCM on short and medium messages by
-    precomputing the 13-entry GHASH key table per key instead of per
-    request.
-  - Handle < 64-byte Power10 AES-GCM messages directly in libaes instead
-    of via a fallback crypto_aead.
-  - Eliminate Power10 AES-GCM's per-request kmalloc() for multi-segment
-    AAD.
-  - Reuse the existing POWER8 AES and GHASH perlasm instead of duplicate
-    Power10 copies that used no Power10 instructions.
-  - Advance POWER8 CTR counters in O(1) instead of per-block
-    crypto_inc().
-  - Keep POWER8 XTS's single-call fast path up to 4 KiB.
-  - Build GHASH H^1 in C without entering VSX.
-  - Bound preemption-disabled VSX sections to 4 KiB in AES modes and
-    GHASH.
-  - Preserve 32-bit e500 SPE ECB/CBC/CTR/XTS in lib/crypto/powerpc/.
-  - Fix the Power10 AES-GCM 32-bit bit-length overflow.
-
-The removed arch-specific Kconfig options are superseded by CRYPTO_AES
-plus the standard mode options for crypto API users, or CRYPTO_LIB_* for
-library users.  Arch-optimized code is now enabled automatically.
-
-All migrated implementations are now directly exercised by the KUnit
-suites in lib/crypto/tests/, including randomized multi-chunk,
-alignment, and buffer-guard tests.
-
-Almost everything has been tested in QEMU.  A known gap is that QEMU
-still does not support the MSA10 CPACF_KM_XTS_*_FULL, MSA4
-CPACF_KIMD_GHASH, or MSA8 CPACF_KMA_GCM_AES_* instructions.  Until that
-is fixed, someone will need to test those on a real z/Architecture
-mainframe (or else that code will need to be dropped as untestable).
-
-Eric Biggers (40):
-  crypto: aes - Prioritize library modes over template instances
-  crypto: arm/ghash-ce - Disable on big-endian kernels
-  crypto: powerpc/p10-aes-gcm - Avoid TOC-relative loads in assembly
-  lib/crypto: tests: Add long-length incremental AEAD and skcipher tests
-  lib/crypto: aes-xts: Pass flags to indicate whether more chunks follow
-  lib/crypto: aes-ccm: Keep CBC-MAC accumulator unencrypted
-  lib/crypto: aes-ccm: Add architecture hooks for stitched
-    implementations
-  crypto: arm64/aes-neonbs - Use 32-bit registers for 'int rounds'
-  crypto: arm64/ghash-ce - Use 32-bit register for 'int rounds'
-  crypto: arm64/aes - Remove dedicated essiv(cbc(aes),sha256)
-    implementations
-  lib/crypto: arm64/aes: Move aes-neonbs-core.S into library
-  lib/crypto: arm64/aes-ecb: Migrate optimized code into library
-  lib/crypto: arm64/aes-cbc: Migrate optimized code into library
-  lib/crypto: arm64/aes-ctr: Migrate optimized code into library
-  lib/crypto: arm64/aes-xts: Migrate optimized code into library
-  lib/crypto: arm64/aes-ccm: Migrate optimized code into library
-  lib/crypto: arm64/gf128hash: Add 64-bit PMULL accelerated GHASH
-  lib/crypto: arm64/aes-gcm: Migrate optimized code into library
-  lib/crypto: arm/aes: Move aes-ce-core.S and aes-neonbs-core.S into
-    library
-  lib/crypto: arm/aes: Add CE key expansion and single-block AES
-  lib/crypto: arm/aes-ecb: Migrate optimized code into library
-  lib/crypto: arm/aes-cbc: Migrate optimized code into library
-  lib/crypto: arm/aes-ctr: Migrate optimized code into library
-  lib/crypto: arm/aes-xts: Migrate optimized code into library
-  lib/crypto: arm/gf128hash: Add 64-bit PMULL accelerated GHASH
-  lib/crypto: arm/aes-gcm: Migrate optimized code into library
-  lib/crypto: s390/aes-ecb: Migrate optimized code into library
-  lib/crypto: s390/aes-cbc: Migrate optimized code into library
-  lib/crypto: s390/aes-ctr: Migrate optimized code into library
-  lib/crypto: s390/aes-xts: Migrate optimized code into library
-  lib/crypto: s390/aes-gcm: Migrate optimized code into library
-  lib/crypto: powerpc/aes: Split SPE code into aes-spe.h
-  lib/crypto: powerpc/aes-ecb: Migrate optimized code into library
-  lib/crypto: powerpc/aes-cbc: Migrate optimized code into library
-  lib/crypto: powerpc/aes-ctr: Migrate optimized code into library
-  lib/crypto: powerpc/aes-xts: Migrate optimized code into library
-  lib/crypto: powerpc/gf128hash: Precompute Power10 GHASH key table
-  lib/crypto: powerpc/gf128hash: Limit VSX sections to 4 KiB
-  lib/crypto: powerpc/aes-gcm: Migrate optimized code into library
-  crypto: aes - Drop obsolete per-architecture priority adjustments
-
- Documentation/filesystems/fscrypt.rst         |    6 -
- MAINTAINERS                                   |   11 +-
- arch/arm/Kbuild                               |    1 -
- arch/arm/configs/exynos_defconfig             |    1 -
- arch/arm/configs/milbeaut_m10v_defconfig      |    3 -
- arch/arm/configs/multi_v7_defconfig           |    3 -
- arch/arm/configs/omap2plus_defconfig          |    3 +-
- arch/arm/crypto/.gitignore                    |    5 -
- arch/arm/crypto/Kconfig                       |   63 -
- arch/arm/crypto/Makefile                      |   13 -
- arch/arm/crypto/aes-ce-glue.c                 |  648 ----------
- arch/arm/crypto/aes-neonbs-glue.c             |  414 -------
- arch/arm/crypto/ghash-ce-glue.c               |  446 -------
- arch/arm64/configs/defconfig                  |    7 +-
- arch/arm64/crypto/Kconfig                     |   84 --
- arch/arm64/crypto/Makefile                    |   15 -
- arch/arm64/crypto/aes-ce-ccm-core.S           |  142 ---
- arch/arm64/crypto/aes-ce-ccm-glue.c           |  324 -----
- arch/arm64/crypto/aes-glue-ce.c               |    2 -
- arch/arm64/crypto/aes-glue-neon.c             |    1 -
- arch/arm64/crypto/aes-glue.c                  |  726 -----------
- arch/arm64/crypto/aes-neonbs-glue.c           |  464 -------
- arch/arm64/crypto/ghash-ce-glue.c             |  400 ------
- arch/powerpc/Kbuild                           |    1 -
- arch/powerpc/configs/powernv_defconfig        |    2 +-
- arch/powerpc/configs/ppc64_defconfig          |    3 +-
- arch/powerpc/crypto/.gitignore                |    5 -
- arch/powerpc/crypto/Kconfig                   |   65 -
- arch/powerpc/crypto/Makefile                  |   35 -
- arch/powerpc/crypto/aes-gcm-p10-glue.c        |  512 --------
- arch/powerpc/crypto/aes-spe-glue.c            |  445 -------
- arch/powerpc/crypto/aes_cbc.c                 |  137 ---
- arch/powerpc/crypto/aes_ctr.c                 |  153 ---
- arch/powerpc/crypto/aes_xts.c                 |  166 ---
- arch/powerpc/crypto/aesp10-ppc.pl             |  585 ---------
- arch/powerpc/crypto/aesp8-ppc.h               |    7 -
- arch/powerpc/crypto/ghashp10-ppc.pl           |  370 ------
- arch/powerpc/crypto/vmx.c                     |   53 -
- arch/s390/configs/debug_defconfig             |    1 -
- arch/s390/configs/defconfig                   |    1 -
- arch/s390/crypto/Kconfig                      |   20 -
- arch/s390/crypto/Makefile                     |    1 -
- arch/s390/crypto/aes_s390.c                   | 1069 -----------------
- crypto/Kconfig                                |    6 -
- crypto/aes.c                                  |   97 +-
- include/crypto/aes-ccm.h                      |   11 +-
- include/crypto/aes-xts.h                      |   56 +-
- include/crypto/aes.h                          |  111 --
- include/crypto/gf128hash.h                    |   42 +-
- lib/crypto/Makefile                           |   27 +-
- lib/crypto/aes.c                              |  197 ++-
- .../crypto => lib/crypto/arm}/aes-ce-core.S   |  151 +--
- .../crypto/arm/aes-ce-gcm.S                   |  234 ++--
- .../crypto/arm}/aes-neonbs-core.S             |   57 +-
- lib/crypto/arm/aes.h                          |  897 +++++++++++++-
- lib/crypto/arm/gf128hash.h                    |   72 +-
- lib/crypto/arm/ghash-ce-core.S                |  202 ++++
- lib/crypto/arm64/aes-ce-ccm.S                 |   99 ++
- .../crypto/arm64/aes-ce-gcm.S                 |  205 +---
- lib/crypto/arm64/aes-ce.S                     |    3 -
- lib/crypto/arm64/aes-modes.S                  |  275 ++---
- lib/crypto/arm64/aes-neon.S                   |    5 -
- .../crypto/arm64}/aes-neonbs-core.S           |   73 +-
- lib/crypto/arm64/aes.h                        |  868 ++++++++++++-
- lib/crypto/arm64/gf128hash.h                  |   66 +-
- lib/crypto/arm64/ghash-ce-core.S              |  176 +++
- lib/crypto/gf128hash.c                        |   16 -
- .../crypto/powerpc}/aes-gcm-p10.S             |  490 ++------
- lib/crypto/powerpc/aes-spe.h                  |  263 ++++
- lib/crypto/powerpc/aes.h                      |  392 ++++--
- lib/crypto/powerpc/aesp8-ppc.pl               |    1 -
- lib/crypto/powerpc/gf128hash.h                |  107 +-
- lib/crypto/powerpc/ghashp8-ppc.pl             |   49 -
- .../crypto/powerpc}/ppc-xlate.pl              |    0
- lib/crypto/riscv/aes.h                        |   21 +-
- lib/crypto/s390/aes.h                         |  512 +++++++-
- lib/crypto/s390/gf128hash.h                   |    2 +-
- lib/crypto/sparc/aes.h                        |   24 +-
- lib/crypto/tests/aead-test-template.h         |  146 +++
- lib/crypto/tests/aes_cbc_cts_kunit.c          |    5 +-
- lib/crypto/tests/aes_cbc_kunit.c              |    4 +-
- lib/crypto/tests/aes_ctr_kunit.c              |    4 +-
- lib/crypto/tests/aes_ecb_kunit.c              |    4 +-
- lib/crypto/tests/aes_xctr_kunit.c             |    2 +-
- lib/crypto/tests/aes_xts_kunit.c              |    2 +
- lib/crypto/tests/skcipher-test-template.h     |  678 +++++++----
- lib/crypto/x86/aes.h                          |   20 +-
- 87 files changed, 4787 insertions(+), 9298 deletions(-)
- delete mode 100644 arch/arm/crypto/.gitignore
- delete mode 100644 arch/arm/crypto/Kconfig
- delete mode 100644 arch/arm/crypto/Makefile
- delete mode 100644 arch/arm/crypto/aes-ce-glue.c
- delete mode 100644 arch/arm/crypto/aes-neonbs-glue.c
- delete mode 100644 arch/arm/crypto/ghash-ce-glue.c
- delete mode 100644 arch/arm64/crypto/aes-ce-ccm-core.S
- delete mode 100644 arch/arm64/crypto/aes-ce-ccm-glue.c
- delete mode 100644 arch/arm64/crypto/aes-glue-ce.c
- delete mode 100644 arch/arm64/crypto/aes-glue-neon.c
- delete mode 100644 arch/arm64/crypto/aes-glue.c
- delete mode 100644 arch/arm64/crypto/aes-neonbs-glue.c
- delete mode 100644 arch/arm64/crypto/ghash-ce-glue.c
- delete mode 100644 arch/powerpc/crypto/.gitignore
- delete mode 100644 arch/powerpc/crypto/Kconfig
- delete mode 100644 arch/powerpc/crypto/Makefile
- delete mode 100644 arch/powerpc/crypto/aes-gcm-p10-glue.c
- delete mode 100644 arch/powerpc/crypto/aes-spe-glue.c
- delete mode 100644 arch/powerpc/crypto/aes_cbc.c
- delete mode 100644 arch/powerpc/crypto/aes_ctr.c
- delete mode 100644 arch/powerpc/crypto/aes_xts.c
- delete mode 100644 arch/powerpc/crypto/aesp10-ppc.pl
- delete mode 100644 arch/powerpc/crypto/aesp8-ppc.h
- delete mode 100644 arch/powerpc/crypto/ghashp10-ppc.pl
- delete mode 100644 arch/powerpc/crypto/vmx.c
- delete mode 100644 arch/s390/crypto/aes_s390.c
- rename {arch/arm/crypto => lib/crypto/arm}/aes-ce-core.S (87%)
- rename arch/arm/crypto/ghash-ce-core.S => lib/crypto/arm/aes-ce-gcm.S (67%)
- rename {arch/arm/crypto => lib/crypto/arm}/aes-neonbs-core.S (95%)
- create mode 100644 lib/crypto/arm/ghash-ce-core.S
- create mode 100644 lib/crypto/arm64/aes-ce-ccm.S
- rename arch/arm64/crypto/ghash-ce-core.S => lib/crypto/arm64/aes-ce-gcm.S (67%)
- rename {arch/arm64/crypto => lib/crypto/arm64}/aes-neonbs-core.S (93%)
- create mode 100644 lib/crypto/arm64/ghash-ce-core.S
- rename {arch/powerpc/crypto => lib/crypto/powerpc}/aes-gcm-p10.S (65%)
- create mode 100644 lib/crypto/powerpc/aes-spe.h
- rename {arch/powerpc/crypto => lib/crypto/powerpc}/ppc-xlate.pl (100%)
-
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+diff --git a/crypto/aes.c b/crypto/aes.c
+index 2d884ff8c6945..71f4bf9f31c79 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -672,9 +672,10 @@ static struct skcipher_alg skcipher_algs[] = {
+ 	{
+ 		.base.cra_name = "cts(cbc(aes))",
+ 		.base.cra_driver_name = "cts-cbc-aes-lib",
++		/* 10 above cts(cbc-aes-lib) */
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_SPARC) ||
+-				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
+ 		.base.cra_blocksize = AES_BLOCK_SIZE,
+ 		.base.cra_ctxsize = sizeof(struct aes_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -726,9 +727,10 @@ static struct skcipher_alg skcipher_algs[] = {
+ 	{
+ 		.base.cra_name = "xts(aes)",
+ 		.base.cra_driver_name = "xts-aes-lib",
++		/* 10 above xts(ecb-aes-lib) */
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_SPARC) ||
+-				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
+ 		.base.cra_blocksize = AES_BLOCK_SIZE,
+ 		.base.cra_ctxsize = sizeof(struct aes_xts_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -1209,7 +1211,10 @@ static struct aead_alg aead_algs[] = {
+ 	{
+ 		.base.cra_name = "gcm(aes)",
+ 		.base.cra_driver_name = "gcm-aes-lib",
+-		.base.cra_priority = IS_ENABLED(CONFIG_X86) ? 500 : 110,
++		/* 10 above gcm_base(ctr-aes-lib,ghash-lib) */
++		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
++				      IS_ENABLED(CONFIG_SPARC) ||
++				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_gcm_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -1224,7 +1229,10 @@ static struct aead_alg aead_algs[] = {
+ 	{
+ 		.base.cra_name = "rfc4106(gcm(aes))",
+ 		.base.cra_driver_name = "rfc4106-gcm-aes-lib",
+-		.base.cra_priority = IS_ENABLED(CONFIG_X86) ? 500 : 110,
++		/* 10 above rfc4106(gcm-aes-lib) */
++		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
++				      IS_ENABLED(CONFIG_SPARC) ||
++				      IS_ENABLED(CONFIG_X86)) ? 520 : 130,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_rfc4106_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -1251,7 +1259,13 @@ static struct aead_alg aead_algs[] = {
+ 	{
+ 		.base.cra_name = "ccm(aes)",
+ 		.base.cra_driver_name = "ccm-aes-lib",
+-		.base.cra_priority = 110,
++		/*
++		 * 10 above ccm_base(ctr-aes-lib,cbcmac-aes-lib), which averages
++		 * ctr-aes-lib (500 or 110) and cbcmac-aes-lib (300).
++		 */
++		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
++				      IS_ENABLED(CONFIG_SPARC) ||
++				      IS_ENABLED(CONFIG_X86)) ? 410 : 215,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_ccm_key),
+ 		.base.cra_module = THIS_MODULE,
 -- 
 2.98.0
 
