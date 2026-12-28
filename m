@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496537;
-	b=w0bj79WuZk2h9o0RS6JtKStfJ08H5ooVie5h8aUIVgxEY8X+CkuuZ/wkN6sDmaH88pxj
-	 YJtUlHkqj8/fmfW2ucL0jXCEHQ+QI4k8P9J2eTWxm8fxK+3ykbEVoz0Fvx7ZjudEn1YN6
-	 pssD44eZDGIXAg0T7ANZMBmazH/F9L/e3aq4SroRmidX5WhrvTGDk5X9G9pEWtuIld56u
-	 JWRLNcB+uHZ0RV0qt8UkWzpsSl2LPhSkF9w+g1/9e4KoBjG8XtLptTGsfr2EHXKgHgPes
-	 L8WSCXKh8ECKyk+TPFRGRu+jHKp2Y6uPGMfdlFxXH3EkfRK0wIx8iCDk3qNgWDp+CsA==
+	t=1798496538;
+	b=zxYHoNbvIRU6Lu+tgej44QSxT1EuYPC6SWGOCKlvTS8Y93hGoeE8Tx8fN0+p2a/E9k97
+	 nkiR9jVGWQlktzOvZaPOGzOAjE1qhAINek8tyiJzTnKvY7E8MfAgGK1B+y5m7wjHi9yO3
+	 IUNMhtC7vNyxnzLfAjJeN2ZP0upjhDA4aKcxnrp4WplC09BVyvzJCVPyyLOfQpGmorJeh
+	 S7+wF6w8p6jj3IawUN3NvXcnVtdywXUG5gxLL3siAqZ0f0HBQt+CGwTykWE5J2fSOcJLM
+	 vL2VxAwSGjbY7B5RfN/UTAtr5f9QIfxN19KGNsJJ/Cn/qLWjk4xTRQLmVNU1lhXLzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EI8xtO76HzES0iidHBaOd/ahXGUkvigUJP0XP7YNnpw=;
-	b=Jt8v9RmunD/6RKlvDhX35Q4C7UXqH/2U6oD6q+tj29XGEPZF15LcL/GqO6xksXy2ZaBf
-	 c1N0OCkKzzjr+C/sZraN7fzA9soF2aiLY2T4Vj19vNdwavaUN5NnkUXoDpzxwPPrwY+mD
-	 s/29AAP+TTMEKaXig+0Th5lyRsvd197tm9xF0sAd6pBuW9R6wKn4XWcDUDEA1xu5q/JuE
-	 dVEgDcsXq3Wrt50ypQmjIPokXuUbd80xzfDwV8BMcU3jAYlUm1iwh015Kc3TdkT8Ak5QR
-	 RrV6CCD8Xf8nsOnHXXzjxeI4i9Uvv5cv19kq7iadnmD/fZrJvWRhq2riXCDKeLEQj/g==
+	bh=BDJHGAirZlaCap8N9dBecfS4tz+BKcFOonCqDPvISR4=;
+	b=BwQtafOuOMKAU6nKWBV6Piyw0mZJe9b7xtayyvDiKKxVfp95UvbcxGSNVfSeDDb+y8/v
+	 c3T5zD3LAJa0y4WnFOVEHWUJIO4ZZXVIXVK6Do9gz+s4AmbH1e0BDkpckx9XzBjBlqeAH
+	 qnd050Zvj8BCyFB6WiFp86tcZ+kiIsRl+vCpC3Wjq7slMDS+/aroEx7BF+R+p6mVQf2GG
+	 sr5sfVJG/f7+NalnJTdcUdde6SfWeGIppviw8cFr0MSFeHwneNE6URSbMHo73H7E5WQvF
+	 0i2zgfRjza8AJkloFnGQow1DqzayVoB5zV9LcXTqnYWO318MN6xyfwdvFQqSBKLHldA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWY4uT3w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4900606A692;
-	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB94606A687;
+	Mon, 28 Dec 2026 22:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hRODPLqf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21EEE1F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWY4uT3w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7A91F000DA;
 	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496537;
-	bh=EI8xtO76HzES0iidHBaOd/ahXGUkvigUJP0XP7YNnpw=;
+	s=k20260515; t=1798496538;
+	bh=BDJHGAirZlaCap8N9dBecfS4tz+BKcFOonCqDPvISR4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hRODPLqfuJLf99c3B4Jh8/WTSFz5LBotaiLq69M1hKEmMZssbfo0+iYI74zEZ2V+g
-	 EtHL4RwkbK1wILWzxYF7ymKQrFx5dkFyxhf6yP+/i2TxgoejetiToJ0vQYq6cG/iht
-	 CBgLLeGLzXbvzInmPU6IAEcGpqD/PWWOGfAQUu7BLuyIJLcdAgpJKSEafp/acpKl09
-	 XsmP2qpdHhXTv8r8xPYzh9tDh9YA2urIT7gNcaK5TvdTI/Lx62tkXRVsE2X6SR4Py6
-	 bc65P5sKNGyUiDqJ8X0wHDO964DniU7DZ050Vh7ivDKPGDvCWxLroT3AjoMR7u8LPj
-	 7S0b7xO5VrubA==
+	b=PWY4uT3wt8hUWv7L1tigaSR3pB9s+xExKx4c/iOCnYlrBVUAjoFjTC65vzHBnfOmD
+	 jBmAT0QysWXJF+DcVwZ6h0Sox4gSco01ivjvgXXPYpstZWoaHC+ebt2EFerzThO1BK
+	 B/yMnrOZlAClb6IrDjn9nJDxmsvLHGm10V80IrkS75F88N3f5cAwfJRRiRfyF6sv4U
+	 L1EMwef7gBV0yRR0pdnkwI9m0mS+fmXsEVtqWTlw2j7P+5fVo+mYy1B5vxNvroyBtg
+	 fy/s93OYTP72SQtK9Ut2Bs2pS4WR8W8HO7SDRhDPP5mL6ScVz1k1mF/x9DIz4RkVGv
+	 SQrTjaBGu0gwg==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 08/40] crypto: arm64/aes-neonbs - Use 32-bit registers for 'int rounds'
-Date: Mon, 28 Dec 2026 14:21:11 -0800
-Message-ID: <20261228222145.1157409-9-ebiggers@kernel.org>
+Subject: [PATCH 09/40] crypto: arm64/ghash-ce - Use 32-bit register for 'int rounds'
+Date: Mon, 28 Dec 2026 14:21:12 -0800
+Message-ID: <20261228222145.1157409-10-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -71,117 +71,73 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 Per AAPCS64, the upper 32 bits of registers holding 32-bit integer
-arguments are unspecified.  Use 32-bit registers when operating on
-'int rounds' in aes-neonbs-core.S.
+arguments are unspecified.  Zero-extend 'int rounds' in load_round_keys
+rather than relying on the upper 32 bits of x7 being zero, and use w7
+consistently in enc_block and pmull_gcm_enc_4x.
 
 In practice, this bug was very unlikely to be hit with the existing
-callers in aes-neonbs-glue.c.  On arm64, 32-bit loads and arithmetic
-instructions zero the upper 32 bits of the destination register.
-'rounds' is always a small positive 32-bit integer, never narrowed from
-a 64-bit value, and has no adjacent struct field to coalesce into a
-64-bit load.  Still, the assembly should comply with the ABI.
+callers in ghash-ce-glue.c.  On arm64, 32-bit loads zero the upper 32
+bits of the destination register.  'rounds' is always loaded directly
+from the u32 field ctx->aes_key.nrounds, with no adjacent field accessed
+that a compiler might coalesce into a 64-bit load.  Still, the assembly
+should comply with the ABI.
 
-'blocks' has the same bug.  Later commits will fix that separately.
+'bytes' has the same bug.  A later commit will fix that separately.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- arch/arm64/crypto/aes-neonbs-core.S | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ arch/arm64/crypto/ghash-ce-core.S | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/arch/arm64/crypto/aes-neonbs-core.S b/arch/arm64/crypto/aes-neonbs-core.S
-index ba1f981a5464d..74c7db2d76101 100644
---- a/arch/arm64/crypto/aes-neonbs-core.S
-+++ b/arch/arm64/crypto/aes-neonbs-core.S
-@@ -20,7 +20,7 @@
+diff --git a/arch/arm64/crypto/ghash-ce-core.S b/arch/arm64/crypto/ghash-ce-core.S
+index ba350d57fc766..68b2de8009e75 100644
+--- a/arch/arm64/crypto/ghash-ce-core.S
++++ b/arch/arm64/crypto/ghash-ce-core.S
+@@ -203,7 +203,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
+ 	add		\tmp, \rk, #64
+ 	ld1		{K0.4s-K3.4s}, [\rk]
+ 	ld1		{K4.4s-K5.4s}, [\tmp]
+-	add		\tmp, \rk, \rounds, lsl #4
++	add		\tmp, \rk, \rounds, uxtw #4
+ 	sub		\tmp, \tmp, #32
+ 	ld1		{KK.4s-KM.4s}, [\tmp]
+ 	.endm
+@@ -254,7 +254,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
+ 	.macro		pmull_gcm_do_crypt, enc
+ 	frame_push	1
  
- 	.text
+-	load_round_keys	x7, x6, x8
++	load_round_keys	w7, x6, x8
  
--	rounds		.req	x11
-+	rounds		.req	w11
- 	bskey		.req	x12
+ 	ld1		{SHASH.2d}, [x3], #16
+ 	ld1		{HH.2d-HH4.2d}, [x3]
+@@ -354,7 +354,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
+ 	ld1		{KS0.16b}, [x5]
+ 	mov		KS0.s[3], w11
  
- 	.macro		in_bs_ch, b0, b1, b2, b3, b4, b5, b6, b7
-@@ -395,7 +395,7 @@ SYM_FUNC_START(aesbs_convert_key)
- 	movi		v15.16b, #0x80
- 	ldr		q16, M0
+-	enc_block	KS0, x7, x6, x12
++	enc_block	KS0, w7, x6, x12
  
--	sub		x2, x2, #1
-+	sub		w2, w2, #1
- 	str		q7, [x0], #16		// save round 0 key
+ 	ext		XL.16b, XL.16b, XL.16b, #8
+ 	rev64		XL.16b, XL.16b
+@@ -538,7 +538,7 @@ SYM_FUNC_START_LOCAL(pmull_gcm_enc_4x)
+ 	enc_qround	KS0, KS1, KS2, KS3, \key
+ 	.endr
  
- .Lkey_loop:
-@@ -415,7 +415,7 @@ SYM_FUNC_START(aesbs_convert_key)
- 	not		v5.16b, v5.16b
- 	not		v6.16b, v6.16b
+-	tbnz		x7, #2, .Lnot128
++	tbnz		w7, #2, .Lnot128
+ 	.subsection	1
+ .Lnot128:
+ 	ld1		{K8.4s-K9.4s}, [x10], #32
+@@ -549,7 +549,7 @@ SYM_FUNC_START_LOCAL(pmull_gcm_enc_4x)
+ 	.irp		key, K8, K9
+ 	enc_qround	KS0, KS1, KS2, KS3, \key
+ 	.endr
+-	tbz		x7, #1, .Lout192
++	tbz		w7, #1, .Lout192
+ 	b		.Lout256
+ 	.previous
  
--	subs		x2, x2, #1
-+	subs		w2, w2, #1
- 	stp		q0, q1, [x0], #128
- 	stp		q2, q3, [x0, #-96]
- 	stp		q4, q5, [x0, #-64]
-@@ -493,7 +493,7 @@ SYM_FUNC_END(aesbs_encrypt8)
- 
- 	.align		4
- SYM_FUNC_START_LOCAL(aesbs_decrypt8)
--	lsl		x9, rounds, #7
-+	lsl		w9, rounds, #7
- 	add		bskey, bskey, x9
- 
- 	ldr		q9, [bskey, #-112]!		// round 0 key
-@@ -568,7 +568,7 @@ SYM_FUNC_END(aesbs_decrypt8)
- 	mov		x19, x0
- 	mov		x20, x1
- 	mov		x21, x2
--	mov		x22, x3
-+	mov		w22, w3
- 	mov		x23, x4
- 
- 99:	mov		x5, #1
-@@ -594,7 +594,7 @@ SYM_FUNC_END(aesbs_decrypt8)
- 	ld1		{v7.16b}, [x20], #16
- 
- 0:	mov		bskey, x21
--	mov		rounds, x22
-+	mov		rounds, w22
- 	bl		\do8
- 
- 	st1		{\o0\().16b}, [x19], #16
-@@ -641,7 +641,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
- 	mov		x19, x0
- 	mov		x20, x1
- 	mov		x21, x2
--	mov		x22, x3
-+	mov		w22, w3
- 	mov		x23, x4
- 	mov		x24, x5
- 
-@@ -675,7 +675,7 @@ SYM_FUNC_START(aesbs_cbc_decrypt)
- 	ld1		{v7.16b}, [x20]
- 
- 0:	mov		bskey, x21
--	mov		rounds, x22
-+	mov		rounds, w22
- 	bl		aesbs_decrypt8
- 
- 	ld1		{v24.16b}, [x24]		// load IV
-@@ -764,7 +764,7 @@ SYM_FUNC_START_LOCAL(__xts_crypt8)
- 	stp		q16, q17, [x6]
- 
- 	mov		bskey, x2
--	mov		rounds, x3
-+	mov		rounds, w3
- 	br		x16
- SYM_FUNC_END(__xts_crypt8)
- 
-@@ -838,7 +838,7 @@ SYM_FUNC_START(aesbs_ctr_encrypt)
- 	next_ctr	v7
- 
- 	mov		bskey, x2
--	mov		rounds, x3
-+	mov		rounds, w3
- 	bl		aesbs_encrypt8
- 
- 	ld1		{ v8.16b-v11.16b}, [x1], #64
 -- 
 2.98.0
 
