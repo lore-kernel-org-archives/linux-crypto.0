@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798485155;
-	b=da9dDUYbElCIW+L+cIncvJYEtOKAFcj42C5tcQOtiqFLZnRmEVFQgQNbqekv22imIB6s
-	 1S1TkjAIJPstZJnsFwIxN1Z00RpJpMir124c6pwPN4ObHmQlqSRKUI4VyyBxuKyQyF+kA
-	 Xxofy1NGLfYY3QFkurHlsAsOYZMBM/i8cr8sNRIa9frqUowRnX8Jojz9vMA2FoW+l5VZQ
-	 UDRqEAfK019w6J+qoRDk2ynwJ0kVGB0NHCGZvmcsu/CVJ16UnCGvhlU7DaOpC7n/yR8/7
-	 sXRW4SAdsdLtQdH9gC/LUaHhMns3Xa9NAD9vge2UemFlfD1bYUqfLFFvc7w0Yavb7ig==
+	t=1798485854;
+	b=jaN/v2MpUPaj7B9FpCrMlSrO4U7oRA9x1UeTjvmpTKgZij6IB4h8lwjiKw8a0ZpCIaPZ
+	 1imFXY9u0iAzon5seAHpihpN5Q1pDDUsWtX8v8huGkaInfevJCYkH/G9YLdEJyhgYiwGV
+	 fCB6IScD5zN1XZnE4QzgRCFpwe2DXCIQ6oOxWUSxXhPAezD4P6iQshYt23I+5XrEnQ+bJ
+	 xVTJw8d2StcJuZyV1hKAzVS9rPJtjqIimQywbobTZdUQmthDdMGSOBByCYhbWv0xgFpjB
+	 1YAM6QGc4lRjdb+dlg8A8LlET5aYMrqfzkJrx8WfpRy+uHnGrzA9CMBOz3ZKBol6MDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798485155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485854;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oU/U584/CTCiWsLNz0V0OuStObNf2GBp3aEK6ag/5gw=;
-	b=wNR1qCMV+kst9rl0VUiR+KWRG14j4cIswbDuDJKVgUx3UC9CO6EXiSinybLkSAKrf3c/
-	 JHqMssI9MHpLixE88K3Xq3BoS4y+HTf00kGB04RKy02CQCj3X+vBSbqOdwniCV7kxYtj+
-	 7CUgquAlBVCzoqrxFMfMFIWdUY19wlN7AMRDPZtsrY8cztwuhluFGYuP7kD2RZHm6wfWq
-	 4N9JSGizr7JFR+XBQp8BMUfak8tarxrwqygX/YMSuDr/lP3CbZhvFs1NuCCoaRURleDbk
-	 tzwKEhcBYk/7PvZ42qXIOIXshS7XiovRbJ0PrAWV3e94jdtqBI/DHNC4qIJUz+SuooQ==
+	bh=ys5YNOkEXn5XPm/gA8bgTrAUH4yhe8Wk1tAZqB9iYx8=;
+	b=gWQPrs1JnE04Wf3fw8BFPs9cyKsNVrSbegZrq8xoT1sJmz+Sm4gk5wQ7jYMk3KyLQzzY
+	 o6Rh+zEoNUg59fC75ITIZtrFQ69Aqlp+Bw7CsMwFSeacRB3p/y7UHzGyrxcZ/4egdEK5C
+	 4O1I94K+4SuYMMhHOYTR3uJ04e7T97sZeN+9mJNXc+kC0hVacw8CIeRhj2vt9nOVVkcMe
+	 SCO+DQtBiKY3IO6hIJUliGIuE7SluZ9bX3+6x/OLkyYXc5LtHQGtBUWe0W889+gF+WzDm
+	 PcwJ8qjUU6TBjs/zCpv/66B5yOOCL7OhaC8MQt8NOKAnYDByprxsINAix/qB+YKDkJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okKBDOPS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsfYvoOe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A192B606A31F;
-	Mon, 28 Dec 2026 19:12:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B657606A683;
+	Mon, 28 Dec 2026 19:24:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okKBDOPS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A691F000D9;
-	Mon, 28 Dec 2026 19:12:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CsfYvoOe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEC151F000DA;
+	Mon, 28 Dec 2026 19:24:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798485155;
-	bh=oU/U584/CTCiWsLNz0V0OuStObNf2GBp3aEK6ag/5gw=;
+	s=k20260515; t=1798485854;
+	bh=ys5YNOkEXn5XPm/gA8bgTrAUH4yhe8Wk1tAZqB9iYx8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=okKBDOPSj54BVun/NDPIbncDTXNJNjJkymuc2oMOfRFAX/v0ZFS4nZLw1alKUB8Vc
-	 W7gre8JjULFVpSGV99902LIbXmaOM/QFlku9D44zb9qQQF+s9aChgkMFSWHCYWqptu
-	 p68J2BvfnIxrEfhGEVvsWBm93ZVtP3/afdCn4s3oszcVqHp8am3RlDSc/8NwNPuiUk
-	 GaK+FsZEC09ilmi49aJgskFLfm2e4YCB7Nodn6a6UGIO6ljaxGAWca9NfUzHth6yWa
-	 QPdOSSdDnxrZHWvQP7VJkewABTs704OTMHvKnsVY8YH6m3vn4XHRUvOR6Dj/BxO9gl
-	 6OvDkxKMQ3mlQ==
-Date: Mon, 28 Dec 2026 11:12:33 -0800
+	b=CsfYvoOeZGM0lbIdJz8uFbkhHt4VarnmS7WQfYgbmubuunV44UYjgJB5ewoyvV+oG
+	 h62cxaUuGXf2Np9K0a1GikIjRWa6dJSAiPTtaxo2asD6Heap4/NzNEhbB2aExHGd2e
+	 8ENv6NbEqHlbhaaGfkZ7nK1Xlsl06kVkpM1FtUTgef2VTO5iwdqnK083QGpSXbv6jZ
+	 YBHFX1GKqdE28AgMzACF1G32kHxqWOoSMBL7e//zP63k41MNXd8nBXiYcpfhmfS0YI
+	 Prx5ASYH4LfzCq8J0a3IX//Rm+URpnso6hHomBl3X9ay52CQ1ico39PmTeZ5D4pG4H
+	 OaFegk8HKa2+A==
+Date: Mon, 28 Dec 2026 11:24:12 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: Arash <arash.razban68@gmail.com>
-Cc: Jason@zx2c4.com, ardb@kernel.org, linux-crypto@vger.kernel.org,
-	linux-riscv@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH RESEND] lib/crypto: curve25519: Hide the swap mask from
- compilers
-Message-ID: <20261228191233.GI2550@sol>
-References: <20261228142707.1709-1-arash.razban68@gmail.com>
- <20261228182559.GE2550@sol>
- <CAN=8Me8HWQXsWnceCUSzmHXBop8cuN_QyGVJzSX+zm_7KinvJQ@mail.gmail.com>
+To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+Cc: linux-crypto@vger.kernel.org, Jason@zx2c4.com, ardb@kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, tytso@mit.edu, herbert@gondor.apana.org.au,
+	yuanzhu@bytedance.com, cuiyunhui@bytedance.com, davem@davemloft.net
+Subject: Re: [RFC PATCH 2/5] lib/crypto: riscv/chacha: Use Zbb for
+ single-block ChaCha20
+Message-ID: <20261228192412.GJ2550@sol>
+References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+ <20261228085016.2822-9-zhangzhanpeng.jasper@bytedance.com>
+ <20261228184053.GG2550@sol>
+ <20261228185941.GH2550@sol>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,54 +65,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAN=8Me8HWQXsWnceCUSzmHXBop8cuN_QyGVJzSX+zm_7KinvJQ@mail.gmail.com>
+In-Reply-To: <20261228185941.GH2550@sol>
 
-On Mon, Dec 28, 2026 at 08:00:57PM +0100, Arash wrote:
-> > Did you also consider the other secret-dependent masks in the same
-> > files?
+On Mon, Dec 28, 2026 at 10:59:41AM -0800, Eric Biggers wrote:
+> On Mon, Dec 28, 2026 at 10:40:53AM -0800, Eric Biggers wrote:
+> > On Mon, Dec 28, 2026 at 04:50:19PM +0800, Zhanpeng Zhang wrote:
+> > > The kernel RNG calls chacha20_block() directly.  It bypasses the
+> > > stream cipher implementation and needs the block function built in
+> > > even when CRYPTO_LIB_CHACHA is disabled or built as a module.
+> > > 
+> > > Add CRYPTO_LIB_RISCV_ZBB as a hidden build condition independent of
+> > > the stream cipher.  Enable it on RV64 when RISCV_ISA_ZBB and
+> > > TOOLCHAIN_HAS_ZBB are set and KMSAN is disabled.
+> > > 
+> > > Compile the existing block code a second time with Zbb and a fixed
+> > > count of 20 rounds so the compiler can use roriw.  Exclude this
+> > > object from LTO and keep the dispatcher in the generic object.
+> > > Use the generic path until alternatives enable both Zbb and Zkt.
+> > > 
+> > > Add a KUnit test that compares the output and final state with
+> > > chacha_block_generic(), including counter wrap.  Offset the output
+> > > by one byte from a four-byte boundary to exercise unaligned stores.
+> > > 
+> > > Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+> > 
+> > None of the other architecture-optimized ChaCha20 code is wired up to
+> > this function, so this feels out of place.
+> > 
 > 
-> Only partly.  I have now checked both with GCC 13.4.0, 14.2.0, 15.2.0
-> and 16.2.0, and Clang 21.1.8 and 23.1.8, at -O2 and -Os, on v7.4 with
-> the applied patch.
+> Also, this patch (and patches 4 and 5) are entirely because the kernel
+> is being compiled for a target that does not have a rotate instruction.
 > 
-> >   * lib/crypto/curve25519-fiat32.c:102-106: cmovznz32() computes t =
-> >     -!!t; and (t&nz) | ((~t)&z) on the borrow bit x48 in fe_freeze().
+> This makes it broken compared to all the other common architectures.
 > 
-> This one is affected, but only with GCC 16.2.0.  fe_freeze() gets 2
-> branches on the borrow bit at -O2 and 3 at -Os, on riscv32, 32-bit
-> powerpc and big-endian ppc64.  On arm it emits conditional instructions,
-> and on i386 it stays a mask.  On riscv32 (-O2):
+> I'm tired of this.  This has been going on for years and still isn't
+> fixed.  Same with byte-reverals.
 > 
->     srli  t2,a6,0x1f
->     li    t4,0
->     beqz  t2,1f
->     lui   t4,0x2000
->     addi  t4,t4,-1
->   1:
+> There's no excuse anymore.  It isn't a workable approach for the
+> kernel's target instruction set to not include Zbb and then expect
+> runtime code patching to paper over it.  It provides core functionality
+> such as rotations and byte-reversals that are used nearly everywhere.
 > 
-> Adding OPTIMIZER_HIDE_VAR(t) right after "t = -!!t;" removes these
-> branches on all tested targets.
-> 
-> Because the borrow is 0 only when the value before the final subtraction
-> is at least p, the branches go the same way for almost every key, so it
-> looks like hardening rather than a practical key leak.  However, it does
-> mean that "no conditional branch depends on the scalar any more" in my
-> commit message does not hold for GCC 16.2.0 on riscv32 (I had only
-> checked the 32-bit file with GCC 14.2.0).
-> 
-> >   * lib/crypto/curve25519-hacl64.c:694-716: format_fcontract_trim()
-> >     builds mask from u64_gte_mask() and u64_eq_mask(), each returning
-> >     bit - 1.
-> 
-> No branches here on riscv64, arm64 or x86_64 with any of the tested
-> GCC or Clang versions.
-> 
-> Would you like a follow-up patch that adds OPTIMIZER_HIDE_VAR() to
-> cmovznz32(), and to format_fcontract_trim() as a precaution?
-> 
-> Best regards,
-> Arash
+> Provide a kconfig option that makes the kernel run only on processors
+> with Zbb, and make that option enable Zbb in the compiler -march flag.
+> Then all rotations and byte-reversals in the kernel will use the proper
+> instructions, generated automatically by the compiler.  There is no need
+> to change all kernel code to work around broken targets.
 
-Yes, please go ahead.  Thanks!
+Looks like this is already being worked on at
+https://lore.kernel.org/linux-riscv/20251210-profiles-v1-0-315a6ff2ca5a@gmail.com/
+See patches 6 and 10 in particular.
+
+Please help with that.  It is not worth considering temporary
+workarounds.
 
 - Eric
