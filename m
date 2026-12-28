@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471837;
-	b=x+HIJYD+HqwAuK/i8SGyN9ZykYPRq0tHmUeMyYN8sl9RGyRzToOUqb2ERbvdsPqSOjZD
-	 N1Ce3qQ9N88swtZs5U5kXBlSM5jGcZTPOnCGrRkblREeG5p+ACGxa42Aa7LomZ1AKeaNE
-	 rjRxBAOXFqYdxk24XkFKudu5VNs8tbuaQzeDUWAde1+ufQKUFQ8mRqq5etbhkpMJ6PnTQ
-	 vXWfbEX3VtcrxMvrSIxkaCSx3pS7aukKdGGi4oNSIDHGV9a/tUPcYn5omTDF1AkHVXHkY
-	 v1vrE1RA/30I3+Yo9uMyToYZkY1aNPuhsLRm/6+qH7iqExDMjIP1P+fZfdXyljHPSxQ==
+	t=1798476483;
+	b=kGbXrJiy4mEyxspX/4M8/LJy9PT2SDa/MSlmcOMkfFdhmg5CQvYjM2+qLyzRDYqJ77HT
+	 Iv1O79QN1GLpP9Kc80moXRXHmub2/K9kSgm5VJtmG8yXY0+k0vJQF1yVo97TrSc/gbN/P
+	 IERoEhBZTzWf4jIQhRezOIPRI495SQrsjCMIP/Rx5X3jVlHamU5ZE7aUy/PP/+B0uNOzY
+	 JnN18GOdAUcgfumXAmwnRUM00Wptsv3nthgMhjqlyTaXtozx2C6ImjZDXsyHIJmPL2kdy
+	 CUan7o0I+/oI5WjSfdMuIe4K/fpDPWblS+AO3kBkaLCFQzA0+obzz7/GQVgXPoAjykQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471837;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
-	b=xZqPvr5SAFP+zrm8qutuM7l1yNUiWbiEbiHLPWWGWcomBXQDb3GKUWmdBZLX4GFCpGmR
-	 RMS6cTfc7og37N70RRkIqZY76N1MyDxiWBkP3FfcBv7uk7+U+7tSEv/uFrCp+QBZ/YQpA
-	 barPb/DSI6iKHFhrc/MSvOe09JayjLfh929JhIC1ncm8KrU7eOH16F02+QW0yhBasaGwW
-	 5nWcHCbwV+TY9wjbbdslESvFAJ6zWg63u2aG3+D0H1NWb305JhszvXs1zbVQcEzLMt3Wq
-	 qFgJrvtF0xnP3nAJCOWnUvuaIJy2xLNvRlEIokKbJxuLMocRa9fkBkdXWZ9J1LIH1ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476483;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/yhCBhVaFq9JwVGYgqg9zXs/OERAPsgpr14z5Eokr+g=;
+	b=mwYt9WHHyz+AcGGxjpkGtSNKPc5xRXEsdXBH73DFh/deUbMuc5j17qwzbEDLShSSgzU/
+	 VEuSglFCkj5FRWHd7O5V2+k8nfJocgVEXJ3VMt5NmYBoDLfgJbKTFD72zLK6x93vM/1cL
+	 C7XjHy33uVYPFCxgdfaGUG4Ide4iqkIwTVq0J/xa80pKntYhmwCRBlJ4nwtGOQ6HEvL8W
+	 vNNdGZc6uqYRT2Rx5eb347ZxB+nhCKj0CBkCTaHk0viHW2gCzVw1sx2l+YIN9y8XLc30D
+	 19Q+ryp76pNCj63bR188tWfNNAtTs9tY7QULszPn05A60ZLhZiP6hcOChFUP6XZ7xDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=zx2c4.com;
+	spf=pass smtp.mailfrom=zx2c4.com;
+	dkim=pass header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20210105 header.b=ByB8l3Qq;
+	arc=none smtp.remote-ip=209.85.210.225
+Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 644A7606A335;
-	Mon, 28 Dec 2026 15:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 644A7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE62C606A31F
+	for <linux-crypto@vger.kernel.org>; Mon, 28 Dec 2026 16:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE62C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=zx2c4.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zx2c4.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=I8H714R7
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w;
-	Mon, 28 Dec 2026 15:30:34 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228153034euoutp020017fea392b04f297d89405bc6e6de79~1dJrNB4G61428814288euoutp02w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798471834;
-	bh=pIiVDxZ0Ky9sTiFvTNJOqvNiNsgTuOfTMy0lRKkizwM=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=I8H714R76Rd0NjLkjQ4nyrXZKiNy/ihDkEgQM/7lEijWA4+fKzMeb3DPYQev3W2vH
-	 Ba0JL/cv4MsRmYwppJRdRS5KTtRvx3UHd2slB6NBNtglLWGUlkQwsJBkMG9rRDooqV
-	 4U4XVsEIvn4jnvPL2/CB+xeEDYhozFVVfzTN6JFo=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113~1dJqdFXBA2124921249eucas1p1Y;
-	Mon, 28 Dec 2026 15:30:33 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228153031eusmtip17721d89d6f7ffe33bef8b6e5adacc00c~1dJogy9bl2546225462eusmtip1x;
-	Mon, 28 Dec 2026 15:30:31 +0000 (GMT)
-Message-ID: <6cb8cee1-ab47-4b11-ab32-40cbfaa8756b@samsung.com>
-Date: Mon, 28 Dec 2026 16:30:31 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=zx2c4.com header.i=@zx2c4.com header.a=rsa-sha256 header.s=20210105 header.b=ByB8l3Qq
+Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so2578397b3a.2
+        for <linux-crypto@vger.kernel.org>; Mon, 28 Dec 2026 08:48:02 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798476482; x=1799081282;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:dkim-signature
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/yhCBhVaFq9JwVGYgqg9zXs/OERAPsgpr14z5Eokr+g=;
+        b=otbRmVAX//7Y9huka3X2mQ3W68i7XD4PH3CWwe78bAWhqHbNNgLWNNUuIMYGrPfACh
+         TC4t8RyV9LeBB4J+T7vomu2FpBFv0JAaRrciSoSHw454GlQ4dwg82np37izi/jWvKPRu
+         pd5/u14KpUQiUlGbaEJRGP6+kaIg+h/o8ADT6/yFQ4rNQQba10x80NAm8z5TR9w4hU/n
+         Q/voJY0Jy+00UEZU96ZQtlnTJ/7cYVO/ufIRurLAc8fN9Ta9P7Vl9BLAF0OJnS1Gd07v
+         +yOsXRTV42cCV3HSNshZRnN+D9GdX6tK3Yqgq18j15mW8biDJ+Z4xucc30Ca1ne9Ghik
+         DMyw==
+X-Forwarded-Encrypted: i=1; AL+hErHugiscFdsyixFD2KaykuPbwU8fKnJYFDOJjyuldMdBvIUpBYdlbxIQJvQvPbSyU571EJuTNTjizZsada8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmZUS0BZCqJ20zOhrm0H6qWNfH0XblA6Kd3hKj2BT2Jxm5mxeP
+	qowTBIzUR621CSpx91H5YENLbCNlKpopLGSpif76IcESySE3X8FPD3+NkrhnCwdOSc4phCVWZ5Y
+	9HBR30c6Hs9Nds+SBPAYevVecu+WhLZpFKYNKsunkdHlQQsw=
+X-Gm-Gg: AZFdTZfoQhFI3qgKvK1k7Cz/jfMEqY5geACz5Jh8nvCSUYe7C1O/ekpW22cqq41FRzi
+	zB9x8+m4vyoKlcl3giRjADCnIgHghAy+l2dXsBe7m7Oa+mbwttIqz1O21RUp7+IRbTjDGkZliOv
+	UqNYDRVLZr/I49cXCpp8qcPiTEYo79u258QaS7cMOBwZf+Np/6+NZ6hkkTdgZiIX02VOHV/AYJf
+	eVUnwykHYkNV/jitHQzvCjWUewtGpZgx9W0dxAT0WTovPlMAxUHVnuU7+YPtIBA6PJ/0s+pdCAF
+	b5BCFYr833zcNo0UUhNO2AWaZziexSdlEr5ZB9Y7NyfbpnQKKyDBmQRPXtgctnXWlFnT6z8XVGk
+	Wv+i2SqAZYCWm
+X-Received: by 2002:a17:90b:2fc6:b0:3b1:bee2:223d with SMTP id 98e67ed59e1d1-3bbbb7bd990mr16096227a91.53.1798476481775;
+        Mon, 28 Dec 2026 08:48:01 -0800 (PST)
+Received: from zx2c4.com (mail.zx2c4.com. [104.131.123.232])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9b090ce67sm18420361a91.1.2026.12.28.08.48.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:48:01 -0800 (PST)
+X-Relaying-Domain: zx2c4.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=zx2c4.com; s=20210105;
+	t=1798476477;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/yhCBhVaFq9JwVGYgqg9zXs/OERAPsgpr14z5Eokr+g=;
+	b=ByB8l3Qq6BH+i1Q+3HWC51OususVbAV6VhO3IKiLuJ/RgtIWb0AMFXDEgs4eWmWKVdQV0h
+	pp2pHGUkataP1X97RyLOKn+ayzsQuvDRrzWS+reHRC7O49KKJkt0WrbLJ/mS3LsJVned7I
+	zblfLXq7awuRudcd/tHhgdxQu++Z1ik=
+Received: 
+	by mail.zx2c4.com (OpenSMTPD) with ESMTPSA id fa18c0e0 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Mon, 28 Dec 2026 16:47:57 +0000 (UTC)
+Date: Mon, 28 Dec 2026 17:47:55 +0100
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-crypto@vger.kernel.org
+Subject: Re: [PATCH crypto 0/3] crypto: x86 - faster GHASH
+Message-ID: <azKSu4edRnlUhF71@zx2c4.com>
+References: <20261227233104.250660-1-Jason@zx2c4.com>
+ <20261228011804.GA13437@sol>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -64,145 +95,38 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/18] lib/lz4: stop forking upstream LZ4, vendor it
- instead
-To: Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers
-	<ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt
-	<justinstitt@google.com>, Richard Henderson <richard.henderson@linaro.org>,
-	Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, Thomas Bogendoerfer
-	<tsbogend@alpha.franken.de>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, Helge Deller <deller@gmx.de>, Heiko
-	Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, Alexander
-	Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>, Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Andrew
-	Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org,
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org, Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>, Gao Xiang
-	<xiang@kernel.org>, Juhyung Park <qkrwngud825@gmail.com>, Chao Yu
-	<chao@kernel.org>, Jaegeuk Kim <jaegeuk@kernel.org>, Eric Biggers
-	<ebiggers@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, David
-	Laight <david.laight.linux@gmail.com>, Sungguk <sungguk.na@samsung.com>,
-	Jaehoon Chung <jh80.chung@samsung.com>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org,
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org,
-	linux-mm@kvack.org, linux-doc@vger.kernel.org, Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261228153033eucas1p1fb359db808c51480ad3a5ed07c8bc113
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
-X-EPHeader: CA
-X-CMS-RootMailID: 20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3
-References: <CGME20261210210434eucas1p1e165b4d5f8128a98ec8fdf044fc54af3@eucas1p1.samsung.com>
-	<20261210-lz4-vendor-upstream-v4-0-3e06db958eee@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228011804.GA13437@sol>
 
+Hi Eric,
 
+On Sun, Dec 27, 2026 at 05:18:04PM -0800, Eric Biggers wrote:
+> Looks like you need to rebase.  I already did the first two and a lot
+> more too.
 
-On 12/10/26 22:04, Michal Wilczynski wrote:
-> The in-kernel LZ4 is a fork. The decompressor was last synced with
-> upstream v1.8.3 in 2018 and the compressor with v1.7.3 in 2017, both by
-> hand. Upstream has made over 600 commits against lib/ since, and the gap
-> is maintained one cherry-pick at a time.
-> 
-> That has left real bugs in place: for example, the forked
-> LZ4_decompress_fast() has no bounds checks on its input, so corrupted
-> input reads past its end and before the output buffer.
-> 
-> This series vendors the upstream sources unmodified and adapts them at
-> build time, so a re-sync becomes a directory copy:
-> 
->   upstream/lz4.c, upstream/lz4.h    verbatim upstream sources
->   upstream/lz4hc.c, upstream/lz4hc.h
->   lz4_deps.h                        the build environment
->   lz4_kernel_api.h                  hands the LZ4 names back
->   freestanding/                     ISO C headers -nostdinc drops
->   lz4_compress.c                    the kernel's entry points
->   lz4_decompress.c
->   lz4hc_compress.c
-> 
-> 
-> ---
-> Michal Wilczynski (17):
->       lib/decompress_unlz4: use LZ4_decompress_safe() before boot
->       lib/lz4: remove LZ4_decompress_fast() and its variants
->       lib/lz4: add lz4hc_mem_compress()
->       zram: lz4/lz4hc: size the streams by the library's constants
->       f2fs: size the lz4hc context by the compression level
->       lib/lz4: import upstream LZ4 sources verbatim
->       lib/lz4: take upstream's larger in-place decompression margin
->       lib/lz4: take upstream's rename of the local variable current
->       lib/lz4: take upstream's lz4hc pattern analysis rework
->       lib/lz4: take upstream's lz4hc hash chain search without a dictionary
->       lib/lz4: add the build environment for the vendored sources
->       arch: boot: put the LZ4 freestanding headers on the decompressor path
->       lib/lz4: switch the compressor to the vendored sources
->       lib/lz4: switch the HC compressor to the vendored sources
->       lib/lz4: switch the decompressor to the vendored sources
->       lib/lz4: replace lz4_kernel_api.h's prototypes with <linux/lz4.h>
->       MAINTAINERS: add an entry for the LZ4 compression library
-> 
-> S. Biplab Raut (1):
->       lib/lz4: add KUnit tests for compression and decompression
-> 
->  Documentation/filesystems/f2fs.rst   |    2 +
->  MAINTAINERS                          |   10 +
->  arch/alpha/boot/compressed/Makefile  |    3 +
->  arch/arm/boot/compressed/Makefile    |    3 +
->  arch/mips/boot/compressed/Makefile   |    4 +
->  arch/parisc/boot/compressed/Makefile |    3 +
->  arch/s390/boot/Makefile              |    3 +
->  arch/x86/boot/compressed/Makefile    |    3 +
->  drivers/block/zram/backend_lz4.c     |    6 +-
->  drivers/block/zram/backend_lz4hc.c   |   13 +-
->  fs/f2fs/compress.c                   |    2 +-
->  include/linux/lz4.h                  |  261 +--
->  lib/Kconfig                          |   15 +
->  lib/decompress_unlz4.c               |   22 +-
->  lib/lz4/.kunitconfig                 |    5 +
->  lib/lz4/Makefile                     |   17 +-
->  lib/lz4/freestanding/limits.h        |   14 +
->  lib/lz4/freestanding/stddef.h        |   15 +
->  lib/lz4/freestanding/stdint.h        |   14 +
->  lib/lz4/freestanding/string.h        |   14 +
->  lib/lz4/lz4_compress.c               |  946 +----------
->  lib/lz4/lz4_decompress.c             |  724 +--------
->  lib/lz4/lz4_deps.h                   |  119 ++
->  lib/lz4/lz4_kernel_api.h             |   34 +
->  lib/lz4/lz4defs.h                    |  247 ---
->  lib/lz4/lz4hc_compress.c             |  799 +--------
->  lib/lz4/tests/Makefile               |    2 +
->  lib/lz4/tests/lz4_kunit.c            |  912 +++++++++++
->  lib/lz4/upstream/lz4.c               | 2955 ++++++++++++++++++++++++++++++++++
->  lib/lz4/upstream/lz4.h               |  873 ++++++++++
->  lib/lz4/upstream/lz4hc.c             | 2348 +++++++++++++++++++++++++++
->  lib/lz4/upstream/lz4hc.h             |  402 +++++
->  32 files changed, 8038 insertions(+), 2752 deletions(-)
-> ---
-> base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-> change-id: 20260904-lz4-vendor-upstream-4bc2202d0ffc
-> 
-> Best regards,
+Oh zoinks, sorry. Don't know how I forgot to do this.
 
-Hi,
+> The processing of partial blocks at the end could use some more work,
+> though in AES-GCM / AES-GMAC it's partially optimized already.
 
-Upstream LZ4 has released v1.12.0, which contains the four upstream
-commits patches 7-10 carry. When I'm back on 7 January I'll send v5,
-rebased on v7.5-rc1 and importing v1.12.0 directly, so those four
-patches go away.
+I'll rebase that last patch and see.
 
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+> I assume you really meant something like "AES128(key[0:16],
+> GHASH(key[16:32], pad(message)))", which is a nonstandard construction.
+> If you have a nonce available it would be better to just use the
+> standard AES-GMAC which is a special case of AES-GCM.
+
+Sort of unusual maybe, but also seems to be a very well understand
+trick, proofs written, etc. The 12-byte aes-gcm nonce isn't suitable for
+my purposes, and anyway, I don't have a super good place to put it.
+AES-CMAC could work but is a lot slower. In anycase, the use case here
+isn't exactly cryptographic in nature. It's an anti-DoS networking
+trick, and hence very heuristic, rather than something that needs real
+crypto. It certainly falls outside of the typical "security analysis"
+purview. But I do need it to be as fast as possible. So I'm inclined to
+make the simplest thing out of what we already have available. Polyval
+would be faster, of course, but I don't want to rely on that being
+around, whereas ghash and aes will necessarily be there.
+
+Jason
