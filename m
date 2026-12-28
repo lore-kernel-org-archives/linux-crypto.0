@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798496538;
-	b=zxYHoNbvIRU6Lu+tgej44QSxT1EuYPC6SWGOCKlvTS8Y93hGoeE8Tx8fN0+p2a/E9k97
-	 nkiR9jVGWQlktzOvZaPOGzOAjE1qhAINek8tyiJzTnKvY7E8MfAgGK1B+y5m7wjHi9yO3
-	 IUNMhtC7vNyxnzLfAjJeN2ZP0upjhDA4aKcxnrp4WplC09BVyvzJCVPyyLOfQpGmorJeh
-	 S7+wF6w8p6jj3IawUN3NvXcnVtdywXUG5gxLL3siAqZ0f0HBQt+CGwTykWE5J2fSOcJLM
-	 vL2VxAwSGjbY7B5RfN/UTAtr5f9QIfxN19KGNsJJ/Cn/qLWjk4xTRQLmVNU1lhXLzpQ==
+	b=lo+9V/4sZVi6PZTMLByKdcE8y6WFhEix1LvT8gls9X7JyEr6BtphJ3+T9LEkye1INa6J
+	 UIOlGF1LNQcT4aP1r66lAKWAWZKWlZjdRiTh76hPbP5biik0W+3Eq7cdVjvbgTSPbxR9y
+	 czlsvsR9pTWC6U7L/+IJr2fORC5G4zA2HmbUUaDNqgAvVWwK9mmawuwLkQaPsG5o9u3qh
+	 maYJBsWpLcLJ3KU0Cj6e9zUxhKWRUqNvU4diIGSKF3fsd/ZD3/S0aq/xsviQlRzajVw5c
+	 qT6cHoz2Je+dk0/AXEgw1biuMq+g7O4IhPwI1Dbif/ZlXePeqW+EjpkG7GrVSJf/qww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798496538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BDJHGAirZlaCap8N9dBecfS4tz+BKcFOonCqDPvISR4=;
-	b=BwQtafOuOMKAU6nKWBV6Piyw0mZJe9b7xtayyvDiKKxVfp95UvbcxGSNVfSeDDb+y8/v
-	 c3T5zD3LAJa0y4WnFOVEHWUJIO4ZZXVIXVK6Do9gz+s4AmbH1e0BDkpckx9XzBjBlqeAH
-	 qnd050Zvj8BCyFB6WiFp86tcZ+kiIsRl+vCpC3Wjq7slMDS+/aroEx7BF+R+p6mVQf2GG
-	 sr5sfVJG/f7+NalnJTdcUdde6SfWeGIppviw8cFr0MSFeHwneNE6URSbMHo73H7E5WQvF
-	 0i2zgfRjza8AJkloFnGQow1DqzayVoB5zV9LcXTqnYWO318MN6xyfwdvFQqSBKLHldA==
+	bh=Nz9Co68b9/e4qwg63L+GuqChAW3TWaEIYKdZQlP296c=;
+	b=ZgIBMEWOWTMtbmxYRsZCU0nfykVy6ha20pyGSZ3BuPDj1W8wD0BLxP1EaMYvlGHaEJ1A
+	 Kd4MGV1BOwmy1NoQXtYpOjsxq/sscM7/zaK9qBwcsGNtSP8Lvpowx1eS0SjnNC5BmllFZ
+	 gmjHUcRNrZAhfNQ9Mtcx+KY9oxtLwc5RyvEqLhCXM6L6kKReh8bNSQZvcUySaFmbH6jrt
+	 o8UWWmVFMDvoSu8PVX6A1EkXCdNd36ojhfCn8o0SsRbdeI5bDxgbMiUE/sSxvmDbrMT7n
+	 60+TsSs6O8zWffCr2hjBIZ3Ju6yI6sNdcIPXRsupbDV6R+sGmlbKvRKnbbhKctSKWNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWY4uT3w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gINrQrRk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CB94606A687;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5B4606A682;
 	Mon, 28 Dec 2026 22:22:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWY4uT3w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7A91F000DA;
-	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gINrQrRk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E581F000DB;
+	Mon, 28 Dec 2026 22:22:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798496538;
-	bh=BDJHGAirZlaCap8N9dBecfS4tz+BKcFOonCqDPvISR4=;
+	bh=Nz9Co68b9/e4qwg63L+GuqChAW3TWaEIYKdZQlP296c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PWY4uT3wt8hUWv7L1tigaSR3pB9s+xExKx4c/iOCnYlrBVUAjoFjTC65vzHBnfOmD
-	 jBmAT0QysWXJF+DcVwZ6h0Sox4gSco01ivjvgXXPYpstZWoaHC+ebt2EFerzThO1BK
-	 B/yMnrOZlAClb6IrDjn9nJDxmsvLHGm10V80IrkS75F88N3f5cAwfJRRiRfyF6sv4U
-	 L1EMwef7gBV0yRR0pdnkwI9m0mS+fmXsEVtqWTlw2j7P+5fVo+mYy1B5vxNvroyBtg
-	 fy/s93OYTP72SQtK9Ut2Bs2pS4WR8W8HO7SDRhDPP5mL6ScVz1k1mF/x9DIz4RkVGv
-	 SQrTjaBGu0gwg==
+	b=gINrQrRkMu4vv5WuEqhk1XtnDf7VJHgjU1JrbQqAz/4UicanBti2Cavvz/i311qML
+	 saVMxunfTSc5P0NMFl5KT2xYRCHgAwldTv6VOt2dflfCDUJ+pTfyxvdo8S8uCp8RUE
+	 PXJ7ze9Ohyyb3tKV3SYbpYrW/KS+Y6CsrgfJWOtEhEOTRI+UbkPuni1frQbImdZmIw
+	 2SreGE7q5JdTw4aLGCgzbljLExp0vyqfN+0MZH1JHz4oBiPU5D33QUreZM+UhUxQSG
+	 O2X3lmiVdRVpFn0IC1DHmcbNSAZoSvjImTYToz01vdighWqSStkdm7H+M2akStoYhS
+	 gIPnBFO+eIxYg==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -53,9 +53,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 09/40] crypto: arm64/ghash-ce - Use 32-bit register for 'int rounds'
-Date: Mon, 28 Dec 2026 14:21:12 -0800
-Message-ID: <20261228222145.1157409-10-ebiggers@kernel.org>
+Subject: [PATCH 10/40] crypto: arm64/aes - Remove dedicated essiv(cbc(aes),sha256) implementations
+Date: Mon, 28 Dec 2026 14:21:13 -0800
+Message-ID: <20261228222145.1157409-11-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -70,74 +70,314 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Per AAPCS64, the upper 32 bits of registers holding 32-bit integer
-arguments are unspecified.  Zero-extend 'int rounds' in load_round_keys
-rather than relying on the upper 32 bits of x7 being zero, and use w7
-consistently in enc_block and pmull_gcm_enc_4x.
+Remove the dedicated "essiv(cbc(aes),sha256)" implementations from
+arch/arm64/crypto/ and lib/crypto/arm64/aes-modes.S.
 
-In practice, this bug was very unlikely to be hit with the existing
-callers in ghash-ce-glue.c.  On arm64, 32-bit loads zero the upper 32
-bits of the destination register.  'rounds' is always loaded directly
-from the u32 field ctx->aes_key.nrounds, with no adjacent field accessed
-that a compiler might coalesce into a 64-bit load.  Still, the assembly
-should comply with the ABI.
+This prepares for migrating the remaining arm64 AES modes into
+lib/crypto/.  lib/crypto/ doesn't support ESSIV directly, so there would
+be nowhere for the arm64 ESSIV code to go.  Adding ESSIV with
+architecture-optimized hooks to lib/crypto/ doesn't make too much sense
+either: ESSIV is a legacy mode kept only for backwards compatibility
+with dm-crypt and fscrypt (where both almost always use XTS instead),
+and it's just a sequential composition of other algorithms.
 
-'bytes' has the same bug.  A later commit will fix that separately.
+The generic ESSIV template in crypto/essiv.c already provides
+"essiv(cbc(aes),sha256)" by composing the accelerated "cbc(aes)", "aes",
+and "sha256" algorithms.  Alternatively, it could be implemented by
+composing the library functions.  Arm64 is the only CPU architecture
+with dedicated ESSIV code, and it provides no algorithmic advantage or
+unique functionality over that composition.  Per message it just saves
+one kernel-mode NEON section and two indirect calls over essiv.c, or
+just one kernel-mode NEON section over composing the library functions.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- arch/arm64/crypto/ghash-ce-core.S | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ arch/arm64/crypto/Kconfig    |  2 -
+ arch/arm64/crypto/aes-glue.c | 87 ------------------------------------
+ include/crypto/aes.h         | 14 ------
+ lib/crypto/arm64/aes-modes.S | 28 +-----------
+ lib/crypto/arm64/aes.h       |  4 --
+ 5 files changed, 1 insertion(+), 134 deletions(-)
 
-diff --git a/arch/arm64/crypto/ghash-ce-core.S b/arch/arm64/crypto/ghash-ce-core.S
-index ba350d57fc766..68b2de8009e75 100644
---- a/arch/arm64/crypto/ghash-ce-core.S
-+++ b/arch/arm64/crypto/ghash-ce-core.S
-@@ -203,7 +203,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
- 	add		\tmp, \rk, #64
- 	ld1		{K0.4s-K3.4s}, [\rk]
- 	ld1		{K4.4s-K5.4s}, [\tmp]
--	add		\tmp, \rk, \rounds, lsl #4
-+	add		\tmp, \rk, \rounds, uxtw #4
- 	sub		\tmp, \tmp, #32
- 	ld1		{KK.4s-KM.4s}, [\tmp]
- 	.endm
-@@ -254,7 +254,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
- 	.macro		pmull_gcm_do_crypt, enc
- 	frame_push	1
+diff --git a/arch/arm64/crypto/Kconfig b/arch/arm64/crypto/Kconfig
+index 0ac0fbfea10cb..207caaad7d1ac 100644
+--- a/arch/arm64/crypto/Kconfig
++++ b/arch/arm64/crypto/Kconfig
+@@ -19,7 +19,6 @@ config CRYPTO_AES_ARM64_CE_BLK
+ 	depends on KERNEL_MODE_NEON
+ 	select CRYPTO_SKCIPHER
+ 	select CRYPTO_LIB_AES
+-	select CRYPTO_LIB_SHA256
+ 	help
+ 	  Length-preserving ciphers: AES cipher algorithms (FIPS-197)
+ 	  with block cipher modes:
+@@ -37,7 +36,6 @@ config CRYPTO_AES_ARM64_NEON_BLK
+ 	depends on KERNEL_MODE_NEON
+ 	select CRYPTO_SKCIPHER
+ 	select CRYPTO_LIB_AES
+-	select CRYPTO_LIB_SHA256
+ 	help
+ 	  Length-preserving ciphers: AES cipher algorithms (FIPS-197)
+ 	  with block cipher modes:
+diff --git a/arch/arm64/crypto/aes-glue.c b/arch/arm64/crypto/aes-glue.c
+index 85497cfe76d8f..46a9cdfb88a6e 100644
+--- a/arch/arm64/crypto/aes-glue.c
++++ b/arch/arm64/crypto/aes-glue.c
+@@ -9,7 +9,6 @@
+ #include <crypto/ctr.h>
+ #include <crypto/internal/skcipher.h>
+ #include <crypto/scatterwalk.h>
+-#include <crypto/sha2.h>
+ #include <crypto/utils.h>
+ #include <crypto/xts.h>
+ #include <linux/cpufeature.h>
+@@ -30,8 +29,6 @@
+ #define aes_cbc_decrypt		ce_aes_cbc_decrypt
+ #define aes_cbc_cts_encrypt	ce_aes_cbc_cts_encrypt
+ #define aes_cbc_cts_decrypt	ce_aes_cbc_cts_decrypt
+-#define aes_essiv_cbc_encrypt	ce_aes_essiv_cbc_encrypt
+-#define aes_essiv_cbc_decrypt	ce_aes_essiv_cbc_decrypt
+ #define aes_ctr_encrypt		ce_aes_ctr_encrypt
+ #define aes_xctr_encrypt	ce_aes_xctr_encrypt
+ #define aes_xts_encrypt		ce_aes_xts_encrypt
+@@ -46,8 +43,6 @@ MODULE_DESCRIPTION("AES-ECB/CBC/CTR/XTS/XCTR using ARMv8 Crypto Extensions");
+ #define aes_cbc_decrypt		neon_aes_cbc_decrypt
+ #define aes_cbc_cts_encrypt	neon_aes_cbc_cts_encrypt
+ #define aes_cbc_cts_decrypt	neon_aes_cbc_cts_decrypt
+-#define aes_essiv_cbc_encrypt	neon_aes_essiv_cbc_encrypt
+-#define aes_essiv_cbc_decrypt	neon_aes_essiv_cbc_decrypt
+ #define aes_ctr_encrypt		neon_aes_ctr_encrypt
+ #define aes_xctr_encrypt	neon_aes_xctr_encrypt
+ #define aes_xts_encrypt		neon_aes_xts_encrypt
+@@ -62,7 +57,6 @@ MODULE_ALIAS_CRYPTO("xts(aes)");
+ MODULE_ALIAS_CRYPTO("xctr(aes)");
+ #endif
+ MODULE_ALIAS_CRYPTO("cts(cbc(aes))");
+-MODULE_ALIAS_CRYPTO("essiv(cbc(aes),sha256)");
  
--	load_round_keys	x7, x6, x8
-+	load_round_keys	w7, x6, x8
+ MODULE_AUTHOR("Ard Biesheuvel <ard.biesheuvel@linaro.org>");
+ MODULE_IMPORT_NS("CRYPTO_INTERNAL");
+@@ -73,11 +67,6 @@ struct crypto_aes_xts_ctx {
+ 	struct crypto_aes_ctx __aligned(8) key2;
+ };
  
- 	ld1		{SHASH.2d}, [x3], #16
- 	ld1		{HH.2d-HH4.2d}, [x3]
-@@ -354,7 +354,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
- 	ld1		{KS0.16b}, [x5]
- 	mov		KS0.s[3], w11
+-struct crypto_aes_essiv_cbc_ctx {
+-	struct crypto_aes_ctx key1;
+-	struct crypto_aes_ctx __aligned(8) key2;
+-};
+-
+ static int skcipher_aes_setkey(struct crypto_skcipher *tfm, const u8 *in_key,
+ 			       unsigned int key_len)
+ {
+@@ -103,23 +92,6 @@ static int __maybe_unused xts_set_key(struct crypto_skcipher *tfm,
+ 	return ret;
+ }
  
--	enc_block	KS0, x7, x6, x12
-+	enc_block	KS0, w7, x6, x12
+-static int __maybe_unused essiv_cbc_set_key(struct crypto_skcipher *tfm,
+-					    const u8 *in_key,
+-					    unsigned int key_len)
+-{
+-	struct crypto_aes_essiv_cbc_ctx *ctx = crypto_skcipher_ctx(tfm);
+-	u8 digest[SHA256_DIGEST_SIZE];
+-	int ret;
+-
+-	ret = aes_expandkey(&ctx->key1, in_key, key_len);
+-	if (ret)
+-		return ret;
+-
+-	sha256(in_key, key_len, digest);
+-
+-	return aes_expandkey(&ctx->key2, digest, sizeof(digest));
+-}
+-
+ static int __maybe_unused ecb_encrypt(struct skcipher_request *req)
+ {
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+@@ -326,50 +298,6 @@ static int cts_cbc_decrypt(struct skcipher_request *req)
+ 	return skcipher_walk_done(&walk, 0);
+ }
  
- 	ext		XL.16b, XL.16b, XL.16b, #8
- 	rev64		XL.16b, XL.16b
-@@ -538,7 +538,7 @@ SYM_FUNC_START_LOCAL(pmull_gcm_enc_4x)
- 	enc_qround	KS0, KS1, KS2, KS3, \key
- 	.endr
+-static int __maybe_unused essiv_cbc_encrypt(struct skcipher_request *req)
+-{
+-	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+-	struct crypto_aes_essiv_cbc_ctx *ctx = crypto_skcipher_ctx(tfm);
+-	int err, rounds = 6 + ctx->key1.key_length / 4;
+-	struct skcipher_walk walk;
+-	unsigned int blocks;
+-
+-	err = skcipher_walk_virt(&walk, req, false);
+-
+-	blocks = walk.nbytes / AES_BLOCK_SIZE;
+-	if (blocks) {
+-		scoped_ksimd()
+-			aes_essiv_cbc_encrypt(walk.dst.virt.addr,
+-					      walk.src.virt.addr,
+-					      ctx->key1.key_enc, rounds, blocks,
+-					      req->iv, ctx->key2.key_enc);
+-		err = skcipher_walk_done(&walk, walk.nbytes % AES_BLOCK_SIZE);
+-	}
+-	return err ?: cbc_encrypt_walk(req, &walk);
+-}
+-
+-static int __maybe_unused essiv_cbc_decrypt(struct skcipher_request *req)
+-{
+-	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+-	struct crypto_aes_essiv_cbc_ctx *ctx = crypto_skcipher_ctx(tfm);
+-	int err, rounds = 6 + ctx->key1.key_length / 4;
+-	struct skcipher_walk walk;
+-	unsigned int blocks;
+-
+-	err = skcipher_walk_virt(&walk, req, false);
+-
+-	blocks = walk.nbytes / AES_BLOCK_SIZE;
+-	if (blocks) {
+-		scoped_ksimd()
+-			aes_essiv_cbc_decrypt(walk.dst.virt.addr,
+-					      walk.src.virt.addr,
+-					      ctx->key1.key_dec, rounds, blocks,
+-					      req->iv, ctx->key2.key_enc);
+-		err = skcipher_walk_done(&walk, walk.nbytes % AES_BLOCK_SIZE);
+-	}
+-	return err ?: cbc_decrypt_walk(req, &walk);
+-}
+-
+ static int __maybe_unused xctr_encrypt(struct skcipher_request *req)
+ {
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(req);
+@@ -691,21 +619,6 @@ static struct skcipher_alg aes_algs[] = { {
+ 	.setkey		= skcipher_aes_setkey,
+ 	.encrypt	= cts_cbc_encrypt,
+ 	.decrypt	= cts_cbc_decrypt,
+-}, {
+-	.base = {
+-		.cra_name		= "essiv(cbc(aes),sha256)",
+-		.cra_driver_name	= "essiv-cbc-aes-sha256-" MODE,
+-		.cra_priority		= PRIO + 1,
+-		.cra_blocksize		= AES_BLOCK_SIZE,
+-		.cra_ctxsize		= sizeof(struct crypto_aes_essiv_cbc_ctx),
+-		.cra_module		= THIS_MODULE,
+-	},
+-	.min_keysize	= AES_MIN_KEY_SIZE,
+-	.max_keysize	= AES_MAX_KEY_SIZE,
+-	.ivsize		= AES_BLOCK_SIZE,
+-	.setkey		= essiv_cbc_set_key,
+-	.encrypt	= essiv_cbc_encrypt,
+-	.decrypt	= essiv_cbc_decrypt,
+ } };
  
--	tbnz		x7, #2, .Lnot128
-+	tbnz		w7, #2, .Lnot128
- 	.subsection	1
- .Lnot128:
- 	ld1		{K8.4s-K9.4s}, [x10], #32
-@@ -549,7 +549,7 @@ SYM_FUNC_START_LOCAL(pmull_gcm_enc_4x)
- 	.irp		key, K8, K9
- 	enc_qround	KS0, KS1, KS2, KS3, \key
- 	.endr
--	tbz		x7, #1, .Lout192
-+	tbz		w7, #1, .Lout192
- 	b		.Lout256
- 	.previous
+ static void aes_exit(void)
+diff --git a/include/crypto/aes.h b/include/crypto/aes.h
+index a62cf6ef96c99..caaee0bda9e43 100644
+--- a/include/crypto/aes.h
++++ b/include/crypto/aes.h
+@@ -223,14 +223,6 @@ asmlinkage void neon_aes_xts_encrypt(u8 out[], u8 const in[], u32 const rk1[],
+ asmlinkage void neon_aes_xts_decrypt(u8 out[], u8 const in[], u32 const rk1[],
+ 				     int rounds, int bytes, u32 const rk2[],
+ 				     u8 iv[], int first);
+-asmlinkage void neon_aes_essiv_cbc_encrypt(u8 out[], u8 const in[],
+-					   u32 const rk1[], int rounds,
+-					   int blocks, u8 iv[],
+-					   u32 const rk2[]);
+-asmlinkage void neon_aes_essiv_cbc_decrypt(u8 out[], u8 const in[],
+-					   u32 const rk1[], int rounds,
+-					   int blocks, u8 iv[],
+-					   u32 const rk2[]);
  
+ asmlinkage void ce_aes_ecb_encrypt(u8 out[], u8 const in[], u32 const rk[],
+ 				   int rounds, int blocks);
+@@ -255,12 +247,6 @@ asmlinkage void ce_aes_xts_encrypt(u8 out[], u8 const in[], u32 const rk1[],
+ asmlinkage void ce_aes_xts_decrypt(u8 out[], u8 const in[], u32 const rk1[],
+ 				   int rounds, int bytes, u32 const rk2[],
+ 				   u8 iv[], int first);
+-asmlinkage void ce_aes_essiv_cbc_encrypt(u8 out[], u8 const in[],
+-					 u32 const rk1[], int rounds,
+-					 int blocks, u8 iv[], u32 const rk2[]);
+-asmlinkage void ce_aes_essiv_cbc_decrypt(u8 out[], u8 const in[],
+-					 u32 const rk1[], int rounds,
+-					 int blocks, u8 iv[], u32 const rk2[]);
+ asmlinkage void ce_aes_mac_update(u8 const in[], u32 const rk[], int rounds,
+ 				  size_t blocks, u8 dg[], int enc_before,
+ 				  int enc_after);
+diff --git a/lib/crypto/arm64/aes-modes.S b/lib/crypto/arm64/aes-modes.S
+index 10e537317eaf4..73816b357a352 100644
+--- a/lib/crypto/arm64/aes-modes.S
++++ b/lib/crypto/arm64/aes-modes.S
+@@ -116,23 +116,8 @@ AES_FUNC_END(aes_ecb_decrypt)
+ 	 *		   int blocks, u8 iv[])
+ 	 * aes_cbc_decrypt(u8 out[], u8 const in[], u8 const rk[], int rounds,
+ 	 *		   int blocks, u8 iv[])
+-	 * aes_essiv_cbc_encrypt(u8 out[], u8 const in[], u32 const rk1[],
+-	 *			 int rounds, int blocks, u8 iv[],
+-	 *			 u32 const rk2[]);
+-	 * aes_essiv_cbc_decrypt(u8 out[], u8 const in[], u32 const rk1[],
+-	 *			 int rounds, int blocks, u8 iv[],
+-	 *			 u32 const rk2[]);
+ 	 */
+ 
+-AES_FUNC_START(aes_essiv_cbc_encrypt)
+-	ld1		{v4.16b}, [x5]			/* get iv */
+-
+-	mov		w8, #14				/* AES-256: 14 rounds */
+-	enc_prepare	w8, x6, x7
+-	encrypt_block	v4, w8, x6, x7, w9
+-	enc_switch_key	w3, x2, x6
+-	b		.Lcbcencloop4x
+-
+ AES_FUNC_START(aes_cbc_encrypt)
+ 	ld1		{v4.16b}, [x5]			/* get iv */
+ 	enc_prepare	w3, x2, x6
+@@ -166,20 +151,10 @@ AES_FUNC_START(aes_cbc_encrypt)
+ 	st1		{v4.16b}, [x5]			/* return iv */
+ 	ret
+ AES_FUNC_END(aes_cbc_encrypt)
+-AES_FUNC_END(aes_essiv_cbc_encrypt)
+-
+-AES_FUNC_START(aes_essiv_cbc_decrypt)
+-	ld1		{cbciv.16b}, [x5]		/* get iv */
+-
+-	mov		w8, #14				/* AES-256: 14 rounds */
+-	enc_prepare	w8, x6, x7
+-	encrypt_block	cbciv, w8, x6, x7, w9
+-	b		.Lessivcbcdecstart
+ 
+ AES_FUNC_START(aes_cbc_decrypt)
+-	ld1		{cbciv.16b}, [x5]		/* get iv */
+-.Lessivcbcdecstart:
+ 	frame_push	0
++	ld1		{cbciv.16b}, [x5]		/* get iv */
+ 	dec_prepare	w3, x2, x6
+ 
+ .LcbcdecloopNx:
+@@ -232,7 +207,6 @@ ST5(	st1		{v4.16b}, [x0], #16		)
+ 	frame_pop
+ 	ret
+ AES_FUNC_END(aes_cbc_decrypt)
+-AES_FUNC_END(aes_essiv_cbc_decrypt)
+ 
+ 
+ 	/*
+diff --git a/lib/crypto/arm64/aes.h b/lib/crypto/arm64/aes.h
+index 9e9e45a6f7874..b8efad0c9d0cc 100644
+--- a/lib/crypto/arm64/aes.h
++++ b/lib/crypto/arm64/aes.h
+@@ -139,8 +139,6 @@ EXPORT_SYMBOL_NS_GPL(neon_aes_ctr_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(neon_aes_xctr_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(neon_aes_xts_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(neon_aes_xts_decrypt, "CRYPTO_INTERNAL");
+-EXPORT_SYMBOL_NS_GPL(neon_aes_essiv_cbc_encrypt, "CRYPTO_INTERNAL");
+-EXPORT_SYMBOL_NS_GPL(neon_aes_essiv_cbc_decrypt, "CRYPTO_INTERNAL");
+ 
+ EXPORT_SYMBOL_NS_GPL(ce_aes_ecb_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(ce_aes_ecb_decrypt, "CRYPTO_INTERNAL");
+@@ -152,8 +150,6 @@ EXPORT_SYMBOL_NS_GPL(ce_aes_ctr_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(ce_aes_xctr_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(ce_aes_xts_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(ce_aes_xts_decrypt, "CRYPTO_INTERNAL");
+-EXPORT_SYMBOL_NS_GPL(ce_aes_essiv_cbc_encrypt, "CRYPTO_INTERNAL");
+-EXPORT_SYMBOL_NS_GPL(ce_aes_essiv_cbc_decrypt, "CRYPTO_INTERNAL");
+ #if IS_MODULE(CONFIG_CRYPTO_AES_ARM64_CE_CCM)
+ EXPORT_SYMBOL_NS_GPL(ce_aes_mac_update, "CRYPTO_INTERNAL");
+ #endif
 -- 
 2.98.0
 
