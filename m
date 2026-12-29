@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526734;
-	b=OPs/HF6g28j9uxHaqOcdfy66tk0t8pGoPayiBdnoAuWUuhTNw0217GAhq1D+0Wr6+Djg
-	 YKlbdzczpqci3Cgq7vwGt4kYFs7bXmcv231q4Q1G/4gSTyDNVJ80mn6F7VDmPkcwndrkk
-	 FVxhQNEgIFCsTdLTmFAlz57hORnU8aWxKnVyZ+mikEamUvBnvH++uORcPvJAZmVGyPQWu
-	 vn4D+FPy7ODldGRx9ucR36zG4lUf04f5ChSgjDyEiDlwIB/JPtFqO9j4j7lwpYY+bpPDJ
-	 UHJtnFPRKO6v+V9+eNuWqvDx2HSd1MQ4eWUFI+pc9ugqI8unxiql9XpXiVZ91XoRrsg==
+	t=1798533746;
+	b=pzXoQZL9ciqXzoadBSwp3FTiJo9AUxLPU2pr3wzDjY8beDs6qHn8yw8m6k1vKoLkvy3U
+	 k/QiG125lw+sGI//KVxwmXFOMu8GxQS6MjeeqTYE+rvC9oSxrgjgTISwRkx8kKaqSQtZR
+	 /23s8k5MXKFalAHgbUwdLlld9t8AOSonZlDW1Jf/r2za9cyi3ipsRO1iRl8H3vE8gzNDS
+	 pFEJjub4Gc5m9Ibw5iaKeIlipn2AtGB5SUL9/6Jz4d/UD9Vug+LVnSzjk5dwblmtO3uDG
+	 kw82OI05b1JVOiDXZkSDS0XeRxomKchT3zt7iSy8tNlB1sMhDanVDaINlN7eL3go64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533746;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=j9RO8nsixiDiCvb0FTTbrvPgoqGM3CBkYcYsOrBnKDU=;
-	b=wnFVU0bfPgarUG6Pg3uIyi3tp7x67BFs70eiwZSi1SOApyoPWBgRtutQQsq40b/aCFc7
-	 c5O6ER5QRp2s5EZs+PxewU4oW6/hgsoC24TlXtWUKNMgPxQEpWtA6Y8zl86yD1dZ7qaU2
-	 lVHpzxVShJFHRpoGo7PP2qSopdcYV5X7sK0ZIsLeEiYWygjEvDum4jbRQ/gZefJtYLZf/
-	 7QKjW5IT1kkBuTJppysqov+l2lLkEiP8ow8HGZXLCN66Hwk9HWzb3V4FdyxK3foFIagZw
-	 Pe61hJiHv/VP/UUQBKjyjyFxyFi5zF32AX+WrR2EhZJ5EpOh126bbVrzA6LHhAjCtLA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eZmfTsPmeTLz5rJjKcx6CFW9LQB/2hAqhXA0nQuzLgQ=;
+	b=tAJ9GHvCKTIYWYX1/umAWln5wbvhPDhufQG3FZQ7352Gmef039fuGmkds14w/0dr6AfB
+	 jXnwB2z6bTrzUc5p1EaehlDLkzT1uC/R9Kb9KlNpP3m27ffmxXBwzNWltNkpHtC0og7FZ
+	 LcltdlANFiYFHydBM0PQN4BsFvN+vLb4o1nkxqI9L4ICS3DoA1iBHWiVYYnHhsh+Vsyr0
+	 GW6vWWQuSGZWbwM6FYZRTFbZHtNRncwE8ImMPkI0cFtelEBYGE8FWXQ07MW1bDSGI1i2V
+	 yFNa/qdf+Wacx643ATcyvy1E6Y5VQnfrYiCMEkcsWwa/RihAVk0eEUE/ZnRJKZQSqKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J0nBpUW7;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HEDSAaJZ;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369EF606A31F
-	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 06:45:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369EF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACAB606A335
+	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 08:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EACAB606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=J0nBpUW7
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so53408935e9.3
-        for <linux-crypto@vger.kernel.org>; Mon, 28 Dec 2026 22:45:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HEDSAaJZ
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f157907a7dso1722942f8f.2
+        for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 00:42:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798526731; x=1799131531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j9RO8nsixiDiCvb0FTTbrvPgoqGM3CBkYcYsOrBnKDU=;
-        b=J0nBpUW7t46EQ9Bek1yru5Abx79pD74rH5qkWCu2Pj+sdcy3nUdexYy2rz0X/CppYq
-         /XL1XDILg8dGaJVxEI8MUYE4QlKBU0C7+GceWuZ6RWyixoW7b1fjFc9khQerX+m8yqQu
-         A4OASEW6k5qGMog70YI070YCYPIQaazPdcLHttdn2Meq3QR1Wyo10U9rQcafopidu07W
-         hfjXOU644QR8I46qJv5253yhEuB70nXOU6Md4Lo9f7JX50qBUAZOE3R/qrIG+ZFRQI8q
-         DnrPv+4b6Af1dKuTdwEbvOj6xG5g60Ngon1Z586y1tpDjWfWNmS/2Le+E3g1aEdT/46D
-         mzCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798526731; x=1799131531;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=baylibre.com; s=google; t=1798533744; x=1799138544; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j9RO8nsixiDiCvb0FTTbrvPgoqGM3CBkYcYsOrBnKDU=;
-        b=XBpL7G8lxG5t62VJxoFumNRAgjNFOf2prdD3y2UsNquB2hQRMCnwNxcLYP16nWPlBU
-         sZaUu67wy6A3xRxapWGpqtx7+zm9gqSRQjeQYWmWK/91VNNsY9acZ3NlPKwVcaZHAsxe
-         jXDFAJF5ufrFudKk1PSIdRcz0/MrVJPf0tt03pdxe7Z1S1UDHu8ZiItblugEyyI4DRpq
-         BfVrZrtO3PmFtpycb9eRcXoGbOERzox+e1uOlVo8XCwutPLaZdVuLRYO5ma1l1C19AmS
-         Bqd6/e11QmmwSjlqFiFTBGz1Bwa5xepmBz38RSd/9IBYzBtGBWEtA4s0ohnb78UsEhmb
-         Bj4w==
-X-Forwarded-Encrypted: i=1; AL+hErEdMpQz9scEAgvqy9vgEOik9xYPBNHzuLGeYbTFrKyMJkg7IOBuqg4SpnccCF5hEJqSqpLGocX0XbKSHCk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWMPgVFSumrrgJcdKLnbkBxdAAadNyoT12Mk/t8LX+T69Op18q
-	WUwDo89iz4teeNQvz/w9C4vlUWETcm/Ngpc6C/gk9udXaxwrx7b2Jygs8mKdK2rT4QI=
-X-Gm-Gg: AZFdTZcdBhv8ScGaQnYryBOlk5tWLNheL6HsGRv20K5yWBs3J0GKf2aOnBt6B6IeYS/
-	s7FDfw3cVl7LkQthTP46Pn/d0jkV6MQbw+NFMxJorgCiNTMAAbOdm7XJCiociuekjVMHgCsA4S/
-	vbf2iRuT5L+oS1NrUTistWNoc30CvBeJLCnArj+18baXMs679M4lxajFvC/xglE6g7nCaWj0cou
-	Jlmb8eQ6CriUPHIA4Hq03ekEqJUhGU5iOzpcxfeJwHkY1NE1L4sRhe+zVbV2HZAqUSEFW/0ab/F
-	V0poDOtJ5EDqD68J9TJCNsRIbbRmi//GIbqMmq6cO+9kk8slYlVJWZjkVsIU7b+65PMXdgSbDXq
-	a7OybLiE75eOggUiaBTzCyFYWqN6zDzv8ya8Yr+kUmO34QljoHfogMj4CPmgSKew9dz/CBTp/Ub
-	vbdf27lFYWv9759fhu+fc1SYXcbXabZbDmc9ld9eXoH/t2JZ+H05vw9E3MrKqEvrUiYlh8kfAwn
-	AI8vc6wV7ZV2ONZKfwEtBIaSPFmj9lo4vVhwqkmPCfBKE+it9JJrqKACaz2Pdck99aLuy1xPXly
-	5xwRciao/TMMDn3zyEmmwKc41Qas62bR/CZAWDAgJzNz3NPMKnqLXGQ485BVGzln37MJiNQWsRl
-	FUHzVkKYX4dKjlSSZm34avJt+
-X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr307649815e9.9.1798526731300;
-        Mon, 28 Dec 2026 22:45:31 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f? ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm32477017f8f.3.2026.12.28.22.45.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 22:45:30 -0800 (PST)
-Message-ID: <5d60cd39-9f13-44c7-8936-4d9ec1ef91f7@baylibre.com>
-Date: Tue, 29 Dec 2026 07:45:30 +0100
+        bh=eZmfTsPmeTLz5rJjKcx6CFW9LQB/2hAqhXA0nQuzLgQ=;
+        b=HEDSAaJZBhEY0/AlS3WO9oTwQbg98DKJtZfCUhoHaieAFnWUSz+dd4vv1Q6BKYqWMB
+         3otzWEM8XO6YXWQj0/dg45RSIj/QWpYqWEaUFT9Buiq+4rv3T7PcETK8Xyi+GP7m9BuE
+         nN/4p2OJyEN91d7ZOZlDI4znRuN5uineWa/7pNxA0HdewluhV/3TCMbANmpmctpoHlTl
+         kToOwTo9ioG6KO5aPfo2hs8c5GQOIiUbjn2YdEAXvMJg3H/L1mRguEe0ajxj5Q3o8qLy
+         wc+pWGdg6lpxY+Jj1NI2tyNXKijIVtZ9gDtFdqpyl22MiyzgL8hKLyCBWHz8UKUDKs6B
+         w/0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533744; x=1799138544;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eZmfTsPmeTLz5rJjKcx6CFW9LQB/2hAqhXA0nQuzLgQ=;
+        b=kGDOlEpCSL6x63S4oteJcEBwlK3e+rvnkNbFCkNcQiSMN/t4PXxLld6LMtBjHt2Uu7
+         SUCwNrkRrfo2TH5qhcBy71nq56JzfokVEpRrdXOmBa08cN3lbd3YYe0nw1m120iukNeT
+         cP0ViGDABmQeBq6IWEG5yxdZIshX9fU6eag9a3x1mw5cRQxLzm5FPjJUDL4njii6dSMQ
+         RDdyVFEksN5f0Sd8p1HDxO+E++1z2Bn0tj2mO+Dwi5tVx3eRZw/j7CgtQjnetQMGrAL/
+         0lic86NaNnUeAsmyn5RbZYgJ3vWh9RJ7iUIx1ETnKXeS0GAkMlBoAXDupvh/gk7pFUIv
+         1A7Q==
+X-Forwarded-Encrypted: i=1; AL+hErF2/o2Z9HmjVgEDHh6CLxJQJVgeQH8+hcBPfYF740ViojU3AZLxMlUaXSbQCdEUukV4odUc3nGeiHoiwEw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAZa7y9tpkjz7b9BTEVvqLFUexth2ZEJFzVMXbBMVvsEWv3nK4
+	/Pk6/zxGpmwmYwZeC/wY+0XStG28+dXVb/NjuJcO302U68kYYLkkZ3Vkc59eeqkDXRo=
+X-Gm-Gg: AZFdTZf8Gu9qONLbe2eFhJPTHiwLs3OufVdL6dav/1xzsDshjzNC0YsV6nN7LNs4qMj
+	c/sm+Na7HHCQQv0qDuB+4bYQXrl0ZcCarm+Hvz+yKtsN1a2ABnXDJ8/b7JYfEdNxFToEzLgchR2
+	qQRufKbJA6OADUDQv2Z6edwlXuWBfq8v4B9BVvlM3aHwQkNCf0sZJ2Fqewrb6hegsCrtRvrIExq
+	l8p7q9yAE4GpYAcjz38NLsHwKEKURRkyck/XvYenX27wq340pMJhnRHxbvIdkKqxMm2JmirLUV/
+	62pfz73vtFeNjVzthceqGc/Lu3NLB3Y1GKeE6wxThjibSrQC/+DSkTjFFENLSV3ePr4VwA3NgU1
+	P41ijrKzqtv+y1r7m9yLpOhgvKM7S7QbFWHVfxKOajNjMh3tBSJoz3hFQHohR4tjc3ZGjCEOW/m
+	M6bX1R8pq5xAKrfqEQu+GCnn4NdqumlRt4Tg8UsIlMBwbyNDDfBrip+XkCgfSzTOffoZvQWPDvE
+	6FMYZfjMDf5f4zZcOTS40gQDGWiQee0SuF0ZDysTrugC607Rg/XGfSI+YWq5cHRoB7OGVd4xBKp
+	E4nw+7faZghem9QoRzAom3QYjqw0DRXJlvCyaQjZqmDppnidUG7OHOpmxBK78BCB4JkmLQ==
+X-Received: by 2002:a05:6000:26c6:b0:4f1:5b2b:5a33 with SMTP id ffacd0b85a97d-4f15b2b5e73mr17879798f8f.6.1798533744426;
+        Tue, 29 Dec 2026 00:42:24 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm39350605f8f.36.2026.12.29.00.42.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:42:24 -0800 (PST)
+From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Iuliana Prodan <iuliana.prodan@nxp.com>,
+	Chenghai Huang <huangchenghai2@huawei.com>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] crypto: omap-sham - resume the device before preparing the request
+Date: Tue, 29 Dec 2026 09:42:24 +0100
+Message-ID: <20261229084222.252318-6-jmhautbois@baylibre.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261229084222.252318-5-jmhautbois@baylibre.com>
+References: <20261229084222.252318-5-jmhautbois@baylibre.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -91,69 +102,52 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
-Subject: Re: [PATCH 2/2] crypto: engine - do not wake the pump only to go idle
-To: sashiko-reviews@lists.linux.dev, Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Iuliana Prodan <iuliana.prodan@nxp.com>,
- Chenghai Huang <huangchenghai2@huawei.com>, linux-crypto@vger.kernel.org
-References: <20261209165444.627291-4-jmhautbois@baylibre.com>
- <20261209165444.627291-6-jmhautbois@baylibre.com>
- <sashiko-outbox-259268@kernel.org>
-Content-Language: en-GB
-In-Reply-To: <sashiko-outbox-259268@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 09/12/2026 18:24, sashiko-bot@kernel.org wrote:
-> [ ... ]
->
->> @@ -55,7 +56,17 @@ static void crypto_finalize_request(struct crypto_engine *engine,
->>  	lockdep_assert_in_softirq();
->>  	crypto_request_complete(req, err);
->>  
->> -	kthread_queue_work(engine->kworker, &engine->pump_requests);
->> +	if (!engine->retry_support) {
->> +		spin_lock_irqsave(&engine->queue_lock, flags);
->> +		/* Nothing to start: go idle here instead of waking the pump for it */
->> +		idle = !engine->cur_req && !crypto_queue_len(&engine->queue);
->> +		if (idle)
->> +			engine->busy = false;
->> +		spin_unlock_irqrestore(&engine->queue_lock, flags);
->> +	}
->> +
->> +	if (!idle)
->> +		kthread_queue_work(engine->kworker, &engine->pump_requests);
->>  }
->
-> [Severity: Medium]
-> Can clearing engine->cur_req be folded into this post-completion
-> engine->queue_lock section to avoid a second spin_lock_irqsave() on every
-> non-retry completion?
->
-> Under queued workloads where crypto_queue_len(&engine->queue) is non-zero,
-> idle is false and kthread_queue_work() still runs, so this regression adds
-> extra lock contention against crypto_transfer_request() with no wakeup
-> savings.
->
-> Both crypto_transfer_request() and crypto_engine_stop() check engine->busy
-> rather than engine->cur_req, and crypto_pump_requests() returns immediately
-> while engine->cur_req is set, so engine->cur_req does not need to be cleared
-> before crypto_request_complete().
+If the runtime resume fails, the request never goes through
+omap_sham_finish_req(): what omap_sham_prepare_request() allocated is
+leaked, and the flags left in dd->flags can make a later request free
+memory it does not own.
 
-Right. Only crypto_finalize_request() and the pump use cur_req, and a
-pump that runs before the reset just returns: finalize then sees the
-queued request and wakes it again.
+Resume the device first, so that nothing is allocated if it fails.
 
-> Also, waking the pump whenever !idle still queues pump_requests if a
-> concurrent pump run set engine->cur_req during crypto_request_complete()
-> while the queue is empty.  Clearing engine->cur_req here and only waking the
-> pump when !engine->cur_req && crypto_queue_len(&engine->queue) avoids both.
+crypto_engine stops after such a failure today, which hides the bug.
+Reproduced on a BeagleBoard-X15 with crypto_engine fixed.
 
-Agreed, it saves a lock round trip on every completion and that extra
-wakeup. I'll do it in v2, after testing it again on S905X and under
-QEMU.
+Fixes: 133c3d434d91 ("crypto: omap-sham - convert to use crypto engine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+---
+ drivers/crypto/omap-sham.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Jean-Michel
+diff --git a/drivers/crypto/omap-sham.c b/drivers/crypto/omap-sham.c
+index ef9fd1fcef22..235ad40aaac8 100644
+--- a/drivers/crypto/omap-sham.c
++++ b/drivers/crypto/omap-sham.c
+@@ -1066,16 +1066,18 @@ static int omap_sham_hash_one_req(struct crypto_engine *engine, void *areq)
+ 	dev_dbg(dd->dev, "hash-one: op: %u, total: %u, digcnt: %zd, final: %d",
+ 		ctx->op, ctx->total, ctx->digcnt, final);
+ 
+-	err = omap_sham_prepare_request(engine, areq);
+-	if (err)
+-		return err;
+-
+ 	err = pm_runtime_resume_and_get(dd->dev);
+ 	if (err < 0) {
+ 		dev_err(dd->dev, "failed to get sync: %d\n", err);
+ 		return err;
+ 	}
+ 
++	err = omap_sham_prepare_request(engine, areq);
++	if (err) {
++		pm_runtime_put_autosuspend(dd->dev);
++		return err;
++	}
++
+ 	dd->err = 0;
+ 	dd->req = req;
+ 
+-- 
+2.47.3
 
