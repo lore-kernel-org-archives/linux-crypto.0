@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798512256;
-	b=rFzwvD8Zlk/Y19DdYDPgUxpcQIMjmQh3Ntq0oNY+lNFz7TkmR1rXZrL+mkV918yDZqDg
-	 Tch7mi/He1I1wWcxuGUsokmcKPpJlPB7rpM9WZyGA9a2gLNf98kfVIUNlWUrX5Zh346tk
-	 Ji8Mz3BnBhKIOBo6CRA56t4KCUTjGuFKI9kBn1ktBQuzDSYDhoA34Mw0/tmj0iv8821L8
-	 ZFgJdX5rfVn0Yf5ptcpBUxvGZRge1OYDIxxZvtdfhmSh4L9zE3GJtPPm5cCNZQVXDLD4G
-	 8FHw1NKCrOm35D2GCvP9K7z9KDlmIIhZM1fR/eTCOEGHxxFRweX0R71KftjW2ka/yTQ==
+	t=1798512542;
+	b=ZqopT/MwSNoX9dG/PlJhgabniC/URsQsPwsJzzJXQZzFLkZPpU3g0ooTDkyon+LWzjMC
+	 PXt5+tEeXDg8e6PbHjwGxzU/911qOCBVb1rv8AcvB4aMMCpUOayE4pfTco0U8OWVq6eCe
+	 YS0OGFi0OE5Ijsk+4PWE0Hq+zecOgNJLkE/nZjpfoPKYyt3qnaxBzejjwa7l/MkKHoQJu
+	 T/nlxSTJfIY8kKkYVqCF0qXULvAMtlISBofVTGeCqjEUdPH2ELOJbDxbTk2Ev3gSNKxKH
+	 c55fGso6X8VODOwSgB6ftB4QHcvHeQVMpQKJajXDJYyB9dWX2TYkjWANeiBsFnKB3yA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512542;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Mime-Version:
-	 In-Reply-To:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:From:
+	 Mime-Version:References:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BP5eaF5vwqo2+/s6CNSH2GNAfKQkSld5Sgj1aX7I1qs=;
-	b=mDjHtFx68hK3fDH0TaE7tcGf3gvxg2p9ygugDgucxDQ6kvkLV1NFPw4wOozaNqULRllP
-	 YhdwnG0EC8thCIZcaogeA1TDU1g4GmZH6MxvzbP6mXH5Wxlhumf8hfEt1DJADUxcvdY4z
-	 uYk6R7PTtegtPkiJWDE9gCUsGFLIRigfhx7SW4vjXDwnVVInCnOfgHB73kczFM+/fQyuE
-	 UNsDyqQlHJuBAzSAiwnUcXZkH5IUPDsMj25Yyjxm/ESJE/wk9RgDuRP6qkyJ3R/izpB4+
-	 BaMJivBBVWiec01vicI+06pkSeFgsuHSA4+qpMzjpYRyruaCTR0xf51EhtzRIxNQzDA==
+	bh=088Lun1C9egGX8/k6nOT/gn1DOcz2MUvPcp2STqAol8=;
+	b=LMamMchQixDReTLYtmowBsf+bhaz3w7xY9qJYrcwA5V6y8hrlc/szUPiOsJFGH4UwCF7
+	 4V+qPpzeRCP7mCy8R0HtKFN9uKKCZy8JdSjWyh1zW0zswojY3YMPZ41XqXDMhf2CMhVsU
+	 1IdRBSJX/UhYADoVqN6AnW8TZGDnqtSMyjBTu0QZTrQBKLLJoCCzRsl5d77QWzMF1TuF5
+	 r/FUF8UQI2ZjqaYK2GDkKww/PZSzYgkkar6WrAZU9VuKKmlmbGSdA1A84JOjUwt9NVBTy
+	 9/3enPl6kaWGltxBuoCMCPYqZKyd1Vl25M0QKcktOGzbf6negeCQ7GR2o+hLP5JmKzg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EI4UV9kE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BOuoPqIl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32E14606A31F
-	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 02:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32E14606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F27606A335
+	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 02:49:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F27606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=EI4UV9kE
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b9149a795dso50394097b3.0
-        for <linux-crypto@vger.kernel.org>; Mon, 28 Dec 2026 18:44:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798512255; cv=none;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BOuoPqIl
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b8fc7740fcso52478367b3.2
+        for <linux-crypto@vger.kernel.org>; Mon, 28 Dec 2026 18:49:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798512541; cv=none;
         d=google.com; s=arc-20260327;
-        b=IQVUZI2MbLJRQcGC+aubttEtZlD1ekz+r8RVwsxg9AGgpZ/11pcS5zZp/K6mwokd08
-         kZmcD1a4wWyyKCTrOjZKc+Gp+R3THjueJvWBJ+3DpMucSmDGR9DZe7guhUToSCPw/FvM
-         h5M8kbvE660kyX4hMOnTr5Jy9/Y6jc+cfU99YXq1EacirSSumbWvWbc/zrhk/0rOXZxJ
-         rSgt049m7oUC6HBBIjrHo+pj9yJXa47MH2k/dn4vcxdykwm4Ash4IcyXkvmeJ3bDZplI
-         yC5y3XMEjZnLW7dUhTqE5OjpKov+V9tCipv6XRti60mUQ4uedveMlTh1uTim18zIw9CI
-         CaFQ==
+        b=h4s/0WtO+WiD2+pEFXt7m0uKeclHHwlp0GqQmiV14kPeqLTkBxsPT+Xs1D9ajzvbv7
+         +KBOUYj5L7XexozjN46Ll2LZPa0oYlrd6oRwiyCdc+cGdrZOCI+6UIRqlQbO/un5veGo
+         NcpKH+oJofGpNtYMT9vX5rzBsOkjWKWj89qZ3lVeraISjeW5uuMO+1QqkRBZ1KUQKwLd
+         fWg5hrThxMWxnVF+dsfi4gHTOAQig0Fzqq0Ik9DAefzcTygqmK+NmCmI12K2rrk7ueC0
+         pMSTRzj2JZ0xQSR5ANAjpdSN9MHssqtYOBGWvG0YT2kZmkmLf4Q8BAGGjBPkFWZ1ajhx
+         yjtg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:mime-version:from:dkim-signature;
-        bh=BP5eaF5vwqo2+/s6CNSH2GNAfKQkSld5Sgj1aX7I1qs=;
+         :mime-version:from:in-reply-to:dkim-signature;
+        bh=088Lun1C9egGX8/k6nOT/gn1DOcz2MUvPcp2STqAol8=;
         fh=PcBbEIA2V0lHPiUw22V7tSOYS3Jlp/yf1yWXMTMuJcA=;
-        b=ZYbmJvtyigcdHfTnsWRBfSnk/zTD47DGWyHPHbyOhyLNpQLPpXo7tHryzN53+plW0n
-         rad6kpROmII94e0Fkos74Dsw5BhTUwGsDYd1WCn8rH8VtYChLq6YNi3/xEUqCk75/c7D
-         1MmmDOpD1pOoXcrGpkzrUt/p6q6DUuL5mAX4B0yuiB5WtSg89ejRdLYklrYhM8tREIPx
-         Ou5/N4tBTOz7XvvAjq33g/NHbfDd3csK/vbHSceocBNaCQ5txYxE2nXgnA+eET/wWzYW
-         kHXMyD28ikhX6wjXESrvLsVkYVw/ok0vE1WE1eK9htOVk9zbokqjzSWD+j7hmyMecLOW
-         JTGg==;
+        b=H8fNp0rLHBnxkcVEU2i6rCK9nH93V1r3gSlH+xrAaTpXJpZ7MdoKmcArPyGUE1KNWh
+         bAbY6x8mE1mxrcmqwTsDkQB6GHpuYs8LGORrKyiFGAvLoQf9MnjlS6U61P2XAkh0GBjB
+         BmYECEzMOmT196IbKVoKgpTTT86oRnEDyl6OdX9PPMMcedyeEuwrbY0MjDdf0RZ6oS8x
+         T1W0aWTbhbvaF0KNhf7oKL1ORhtgl6Q/QMVvUSF5RZG2ahG/sYDsG4WV7nxR4iH+Qreg
+         Bmw7yAlRYM387ZqZnXE5Kp9Lc9YNqnoIr9sWsvmmXWbj9lNkM694AcB76Gm98LjyFCEr
+         2+rg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798512255; x=1799117055; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1798512541; x=1799117341; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:mime-version:from:from:to:cc:subject
+         :date:references:mime-version:from:in-reply-to:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=BP5eaF5vwqo2+/s6CNSH2GNAfKQkSld5Sgj1aX7I1qs=;
-        b=EI4UV9kEbiz9jhy4RuVQjIgpcEa+XUF1FEWzIFNx5lavnNOlFdUSmbG6Yk/OgMizgJ
-         /9mhk49TbbgPvaGyzQuh7JJ9Dg5wNZWunJvTOe6C2tD4dDOSqOt6wPzKCI6ls23Ch8hD
-         tAX4QrLIl1ZlXqkEnfJLLdGxxOS9IR31ptZE3dYGvv7Oo1qA5Nlg4Wg2HNUX2QBvQveE
-         DEzqgRt9aJ1rZaarpoaBqujQnZeFNiekBF+F9mQ0o7bfyokJgMGppoee7FV2vRMAEbjU
-         5K4E/aoZKJ3o4gCSjrejV9BjWLFxU3wlNHpAmjm+Lahn5CuhO/dsjD41sPFF3fs0ozj0
-         c1dA==
+        bh=088Lun1C9egGX8/k6nOT/gn1DOcz2MUvPcp2STqAol8=;
+        b=BOuoPqIl654ZnhhXCsQn+LCj+MhGfoLC4WCVr6XDYeFbZlwx0xiowfajCngIANLVb4
+         FUu2/gVuOmy46LlyIFXwbJ44g0DOmNYOSIY99b6wgz1Y5CmTXEF/Fva5K/rXGy9M8HEg
+         zQq5M3waZUq2kJFeMQvjbcfHyOj6JzYjq0rKUGYzviICCS0FRr107NG40fABcitGdNgl
+         S6ba2fIIPc6ONrt6qoNaUZLjhypXLLMjQ0BUnt4MLtg94fVrM7iYGnXJyYz1lhvav20F
+         W02GFWqIJoMnmKRZXZbHM7DaKLdXeVFpJ+jEda0fvBMkD8npD8bFH0uaigUr3oQeP37r
+         pGGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798512255; x=1799117055;
+        d=1e100.net; s=20260707; t=1798512541; x=1799117341;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:mime-version:from:x-gm-gg
+         :date:references:mime-version:from:in-reply-to:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BP5eaF5vwqo2+/s6CNSH2GNAfKQkSld5Sgj1aX7I1qs=;
-        b=Url3Er5TPqj65cuL5iWJZ+zY8dY+JSIx+OeEGr0Eidw9k+7cP8HfHwkZ5SzaD8ejnw
-         9ngpHZRaPuBYXFod91O3bfw0cAMPQMurogW3vUoRJC39CtntK0CowMr3ZGTcut+OyYYH
-         HtjfczGD+KLo3m8ReTIVuAOiJ6SiGsNpXi4ta8UfkB8rjmbz5uR9FtwzKlz8d7sRadDO
-         IlCUWA4Y8FiKXZaNmXP/HIvwrE8/4gRJT5GXneK5mxRoqybpbgiVjkT8QmgmBxoOrC0O
-         EW6H5UXtAwdtn/gEjM9J+kScaU32O9UVExl6zp3w54Vc3gUVVcUOx6HwZKPuLeKEwjLV
-         1EKQ==
-X-Gm-Message-State: AB4q+uHGfCg5qhpz3iOMWGrTosE9G/7K7tonK8MYQ/21DVWTU8Ar4DMz
-	EhOGLT5vyHTF3BH4s9f2dHHnR7JnnKUXjk3E/LlC5gFzbUezXg1GCLQoUJAab3MscK6Q2qX4Rh8
-	JH8Z456beHvwIeRWuP8caQun977n+q0kiDV4IM1rx0Q==
-X-Gm-Gg: AZFdTZdIEH+IqZJcCNYOSMY8/0ydtbcfdWpzWg+HuWvLraauublVIfZBFcumavM9neE
-	1hPslyztDDBMyTIBd7kRETgoJBVlJ8DdU0T8IwkfSvSLogICAMyHLDok9CrD0WiY2IPt9HlxZW2
-	yx69s6sPYxkAcb1SVKBrxouQY+DaLvYJFDUtnqdsVtYOYPZ75Co0ZWOTPj6a0Y1uU6wWU1uWFGb
-	wpJ+KpTW1+qNXupnEJPd0N7xUDoREMMKMaaLQ4I3ltrUeaHdXKa/HU7pcXck13cbPQonkQG74pG
-	u5oeGjcoNig0+auaDEbhp9DnzvkTr8/T+DBkj5U5V3nMPQUeIApZXkTtXLg6eRKoguvjQXF6azo
-	bjZFVvII6Z2jvnij4pwT3ZAqRpH+Hcklg8+4Vk7w8e+S5jRI03483O79tZzg=
-X-Received: by 2002:a05:690c:c512:b0:8b9:45d8:e098 with SMTP id
- 00721157ae682-8b945d8e90fmr35450097b3.19.1798512255082; Mon, 28 Dec 2026
- 18:44:15 -0800 (PST)
+        bh=088Lun1C9egGX8/k6nOT/gn1DOcz2MUvPcp2STqAol8=;
+        b=MJ+Ih0TNOVBf64TyWee83gRDtPwHyNuCckp1DbaCJvnXQqL9qwkpLAZFrkjcaWJr3f
+         2FkbcUzqnOy5OtRP/n5yvBYDbazZbpeU5p1KC25ZZC7GzJn0nhHOPtbRJK8y9znZ6fFq
+         rkR9X/mq4srXACLLyZ8fYOCjtt+MJHJdf5IJNu1DFiEemiQmul0On1OwnJVK2CfgHn4s
+         Tqk1cDvfSxqR+NyryQd9tuGvJk85bpliCzmYCNQ5vUlak+hqYcbJhzWBZi6YQGokib9W
+         KHDM+9SzADo9TqW+ndq5qVj+m5OpvexTspZt5t2pY/aYIepp+0aLVF/Yx0X5qWNf5Gyt
+         JVRg==
+X-Gm-Message-State: AB4q+uGRK5NuA5rwKd0OLPXUuZfjXFREdzRDky/81IF5thv1q9F0BcYh
+	TSPtNEEKaJwgbfYcPWqSE3Yx5T3eSv5Lw1qEz/DmH+uqPgLYPJ0EgwEtLXXQNLqm4kYecnlYivZ
+	RPUCSXVc3xtJ5qbMQURkP3TidJZjFf+/dtI0Z6shosA==
+X-Gm-Gg: AZFdTZcmLNcw/eEovV3WFKUWwtIUQqYTO9qSkSFec0A2PGNODf4FotsWUYNyPZ8ChD7
+	2e/NhsmkHimxaFpyCnETBNJRYXolz8iScirTgkGRYdLYB47oY8r8E5URNy+fIjConhvREBSH44Y
+	MEiyv6t5/FcyifIQkyCJGv3SOwvXc2Bb/ypd8813war+kM0VGtw0bBJGz/Mn4VYts1flE6vUOh1
+	MOXLr6AaruIiPzx7GGC1tMYEd0DrHqg4q1oX0jAr2zn405qKimp5ZzeIbfpW357YByv3VUrsutP
+	0NByxnczqJk1z/VxQSJJanWXHqDdEGl9prQQkg9LV74HA+Eze8fEj7lyFBa5fcb44m+9sANryh2
+	TEoTc9W2g/enfTr6a0S9NHXb7BWogyxtIqup77rs23etEf6bEF1tbk9AeFRM=
+X-Received: by 2002:a05:690c:a85c:20b0:8b8:d680:ffbe with SMTP id
+ 00721157ae682-8b919399903mr43621647b3.68.1798512540930; Mon, 28 Dec 2026
+ 18:49:00 -0800 (PST)
 Received: from 44278815321 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 02:44:14 +0000
+ Tue, 29 Dec 2026 02:48:58 +0000
+In-Reply-To: <20261228192412.GJ2550@sol>
 From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
@@ -106,13 +107,14 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-In-Reply-To: <20261228183443.GF2550@sol>
-References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com> <20261228183443.GF2550@sol>
-Date: Tue, 29 Dec 2026 02:44:14 +0000
-X-Gm-Features: Aa3M54oocKfV9-z_zsmCW58FTam_HQYrKznfqhsT3_hgLVDhBILAG2gqBrJSDDs
-Message-ID: <CACnXVncWoEQexdG=JRrN1Vh2-w8ZtiPNctS+jzL0wfFqU4SCMQ@mail.gmail.com>
-Subject: Re: [RFC PATCH 0/5] riscv: Use Zbb and carry-less multiply in scalar
- crypto paths
+References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+ <20261228085016.2822-9-zhangzhanpeng.jasper@bytedance.com>
+ <20261228184053.GG2550@sol> <20261228185941.GH2550@sol> <20261228192412.GJ2550@sol>
+Date: Tue, 29 Dec 2026 02:48:58 +0000
+X-Gm-Features: Aa3M54rIQj4gguLLRIC9fOCTw5dRJHhSIVqSBFQ39_vl6A5SBNtbFw-0GlddaZw
+Message-ID: <CACnXVnc6VkKjKYSsR=rB==dqgiYWhzMr60MjwZf2Nu32PiCsog@mail.gmail.com>
+Subject: Re: [RFC PATCH 2/5] lib/crypto: riscv/chacha: Use Zbb for
+ single-block ChaCha20
 To: Eric Biggers <ebiggers@kernel.org>
 Cc: linux-crypto <linux-crypto@vger.kernel.org>, Jason@zx2c4.com, ardb <ardb@kernel.org>, 
 	linux-riscv <linux-riscv@lists.infradead.org>, 
@@ -125,22 +127,19 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Eric,
 
-> > RV64 CPUs can support the vector extension without providing the
-> > vector crypto instructions for GHASH or SHA-256. RVA23, for example,
-> > requires V but leaves those instructions optional.
+> Looks like this is already being worked on at
+> https://lore.kernel.org/linux-riscv/20251210-profiles-v1-0-315a6ff2ca5a@g=
+mail.com/
+> See patches 6 and 10 in particular.
 >
-> Yes, and that's a bug in RVA23. =C2=A0Vector crypto needs to be required.
-> The RISC-V people need to get their act together and stop the pointless
-> fragmentation into two completely different cryptography extensions.
->
+> Please help with that. =C2=A0It is not worth considering temporary
+> workarounds.
 
-Yes, I understand your concern about fragmentation. I'll see if
-there's anything I can do to help address this at the RISC-V
-profile level.
+Thanks for your advice and pointing me to Charlie's series.
+I missed it when preparing this RFC.
 
-Unfortunately, there are already CPUs out there with scalar
-crypto extensions but without vector crypto. For now, I'm focusing
-on making better use of what's available on existing hardware.
+I agree that enabling Zbb in -march is a better approach. The
+benefits would extend well beyond the crypto code.
 
-Thanks,
+Regards,
 Zhanpeng
