@@ -1,67 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499556;
-	b=ROADwDAug2q1KDA0aX0zfiX7KLXCecAeAW7s1kFC+D7hfwDMlUXtuVpQ2AMKSF2JyfQ9
-	 5D6CrIw5digVvvofwrwvPeBWAKCdoLrx6UuYbGJYGVH+VAhvFm5bL7S6jgybSKBSjbYLg
-	 YEkTOQUHIUc2UrH2qCbqC/8+fNW/0SL6RiEAqxYdiR8/0sHPCGUvTXR9chbHWNNP75+Pa
-	 wEY1F9m/gKkZSic72jtKC2pQe3t/3GADvyDC9L7RI6TK1AF+uirk07K6fT+e+yH9tmnlX
-	 VvWPOIGxT6xCFLmIUcLikHNVHIfy89f7tKWjVqw/Ne6POURIQXLX+iGVcIS2Wu5nz+w==
+	t=1798503160;
+	b=CIPWBAmi9W0Im4Q9YpPNrpTC9QU6uNVBR4OnU39F2GK/s/4TdnhTQe5qhRH1nnUsbllt
+	 kP1Rw51ePHv5Ow5CdpKVsKPocqoLqzJAaL7mjS6PZpN5Yz0qHKQXV7jWrZi2JGONGXa8E
+	 SZV9SNHs2TP6yxtl/qpIiaAnelDM1ZYGmVzyC9M73ecPNglgy3C06NWXC7ayyeselPiYW
+	 VO1CDnOzXSSjXyiXI0mduhNlZtCerTNRm3toFAIYQC/v2QVQ1eyLrlXk6dy0tRagIgp6C
+	 6KBZm4ekKE/yQsUOF82nb0CNuLRz1xYEztbKfCntkrriH0xCpkZTu2uyjTtdvnn8c1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798503160;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
-	b=wCyaKs6eBUkWc28yjgi/s5P+D2ozFZOO/xNXQOWButRbklaZBW2iHYT06O88CKoM4yRZ
-	 FnmKfAb3AfIjspxuWXbI07sCaeRBTQEN+h+Aq4QnjlB1sc/VtfEsi4jVqbSO+p7ILjAmy
-	 s/tWNO2qtCN38G3RdoEQEc8AOdAE/5/1DuPXxO1ZsdCpb7wcPv0Kt2AGUzMZZkNlj93iI
-	 /nnUpG7UZJ8v6KNseGbBFurKoObMe8WJe959q/vm+E9va+qIZ9CodoNih4R6g4UlAR2hr
-	 lwc54KOxIy5a24yztWnp3zeQh1lrJkkzTRB4tMc3ctVCjNkXVJ1DwcFzgbHo322ysOQ==
+	bh=qZTAFh3fPNlN+Lj/Pka2kFjeWdsturaaj7YEzCvHuY0=;
+	b=pNcKNPchuYkiPDRupLj9t+EYubBZ2q3+DDpnp4ncWOtz8gpWr4qHDprZQIIfPh+iRTIP
+	 pyef6iMmDx/FEtBSEpB/sII+nLqMFJjO4yAJ+tBwAYm8nTmF5GrZZNSh9XAKKXuCxBhnG
+	 bu/x6B4tEqzBDmnhuU3wznv5MmFzjzbshXW8/82bUnRnJHJ+URCi5de3W8IeWmkvW+EMJ
+	 JfQmg+fZfdQQDLYZrwgbG0lRioU6mbhZdev3ImdefLY14jKVv3Q+S/ZFyFCPNByv+FTTO
+	 OLH1D68Sg7IwxMwHiXhJzZNrbl3E/ISTQ65WC2bUZ8MllNXjZQAH12J1VwzeFMIf4hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sqi318f6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3626D606A31F;
-	Mon, 28 Dec 2026 23:12:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C017606A31F
+	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 00:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C5B1F000DA;
-	Mon, 28 Dec 2026 23:12:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sqi318f6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565141F000D9;
+	Tue, 29 Dec 2026 00:12:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499555;
-	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
+	s=k20260515; t=1798503159;
+	bh=qZTAFh3fPNlN+Lj/Pka2kFjeWdsturaaj7YEzCvHuY0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OTc2ux8T94xtTYXoYBIoMnQKfD7xdfGnjjzH4tgpSgKQeNBYLBbFXIiwyxl9KAZ7B
-	 oP4mfVnaR3MlpLENwPYUnkBMOzf7jnAXUTPcP7gf7hBADE2u583n2/GmvydZ5kP9sU
-	 de6hRtxyrFeoPodlXn2VxtBSXO4FlmaDWfN9AfcLaaSvVeF/uAGejdC3xLTdFP0nT7
-	 JAuDTWHkqoDrwiPFQJ06cWzwQKBRcvDe7UVe1oGQlucgbIlRxxDqnrY05g4F34e0RY
-	 dwKqS3z4plvtrIJHar/30vW3fwdiCxbkvmkAbX+muCq4wl1iLcoV9ZRqptUus8DMG1
-	 FD28CGIhMNKdQ==
-Date: Mon, 28 Dec 2026 15:12:28 -0800
+	b=Sqi318f6ljq480I039mQHsdc4JsnPRvKVGFAZ+/peIVscfEArFoeS9XapnApbXsia
+	 qt7r6vGorgjVCDj1rxIbFGphjKyJZIaTaYEV1Mm7SasqLMwF7c+oZDfVRjFo7JeU70
+	 q5yZzIB0iPqg0Vm8dEQJs7XnjS2D/vPl5K9R9KqSDnwqZh1ip49Km5BfaT/q6fEl1y
+	 MhXaNma6sqYV4qIwclJ0/ca2l3Z4Oq7sDBGUC4kiFODj0b2q5DGpSzGswJue8IWwUP
+	 rTA8cBrctCkUeN0UUABf0UWby5egsnm55AaUzFdXLCz15fRv2nYx44bNs2fYexMii5
+	 xoSiSE2MQoV+A==
+Date: Mon, 28 Dec 2026 16:12:37 -0800
 From: Eric Biggers <ebiggers@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Jason A . Donenfeld" <Jason@zx2c4.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
-	linux-crypto@vger.kernel.org,
-	=?us-ascii?B?PT9VVEYtOD9xP0JyZW5vPTIwTGVpdD1DMz1BM28/PQ==?= <leitao@debian.org>,
-	Nayna Jain <nayna@linux.ibm.com>,
-	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
-	Harald Freudenberger <freude@linux.ibm.com>,
-	Holger Dengler <dengler@linux.ibm.com>,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
- lib/crypto/
-Message-ID: <20261228231228.GL2550@sol>
-References: <20261228222145.1157409-1-ebiggers@kernel.org>
- <sashiko-outbox-290954@kernel.org>
+To: Arash Razban <arash.razban68@gmail.com>
+Cc: Jason@zx2c4.com, ardb@kernel.org, linux-crypto@vger.kernel.org,
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v2] lib/crypto: curve25519: Hide remaining secret masks
+ from compilers
+Message-ID: <20261229001237.GN2550@sol>
+References: <6b32cb8d.877f6ce7.27b06c.6c17@mx.google.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -73,64 +59,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-290954@kernel.org>
+In-Reply-To: <6b32cb8d.877f6ce7.27b06c.6c17@mx.google.com>
 
-On Mon, Dec 28, 2026 at 10:43:19PM +0000, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 40-patch series:
+On Mon, Dec 28, 2026 at 12:50:21PM -0800, Arash Razban wrote:
+> Two more places in the generic X25519 code can get conditional branches
+> that depend on the result of the scalar multiplication.  This happens
+> when the compiler sees that a mask is either 0 or all ones, and has no
+> conditional move instruction to use.
 > 
-> - Patches 2-7, 10-12, 14, 17-20, 27-32, and 36-39: no issues found.
-> - Patch 1 ("crypto: aes - Prioritize library modes over template..."): 2
->   potential issues (1 Medium, 1 Low)
-> - Patch 8 ("crypto: arm64/aes-neonbs - Use 32-bit registers for..."): 1
->   potential issue (1 Low)
-> - Patch 9 ("crypto: arm64/ghash-ce - Use 32-bit register for 'in..."): 1
->   potential issue (1 Low)
-> - Patch 13 ("lib/crypto: arm64/aes-cbc: Migrate optimized code in..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 15 ("lib/crypto: arm64/aes-xts: Migrate optimized code in..."):
->   1 potential issue (1 Medium)
-> - Patch 16 ("lib/crypto: arm64/aes-ccm: Migrate optimized code in..."):
->   1 potential issue (1 Medium)
-> - Patch 21 ("lib/crypto: arm/aes-ecb: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 22 ("lib/crypto: arm/aes-cbc: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 23 ("lib/crypto: arm/aes-ctr: Migrate optimized code into..."):
->   1 potential issue (1 Medium)
-> - Patch 24 ("lib/crypto: arm/aes-xts: Migrate optimized code into..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 25 ("lib/crypto: arm/gf128hash: Add 64-bit PMULL accelera..."):
->   1 potential issue (1 Low)
-> - Patch 26 ("lib/crypto: arm/aes-gcm: Migrate optimized code into..."):
->   2 potential issues (1 Medium, 1 Low)
-> - Patch 33 ("lib/crypto: powerpc/aes-ecb: Migrate optimized code..."): 1
->   potential issue (1 Medium)
-> - Patch 34 ("lib/crypto: powerpc/aes-cbc: Migrate optimized code..."): 3
->   potential issues (1 High, 2 Medium)
-> - Patch 35 ("lib/crypto: powerpc/aes-ctr: Migrate optimized code..."): 1
->   potential issue (1 Medium)
-> - Patch 40 ("crypto: aes - Drop obsolete per-architecture priorit..."):
->   1 potential issue (1 Medium)
+> cmovznz32() in curve25519-fiat32.c turns the borrow of the last
+> subtraction in fe_freeze() into a mask.  GCC 16.2.0 compiles it to
+> branches on riscv32, 32-bit powerpc, big-endian ppc64 and s390x with
+> -march=z10.  On riscv32 there are 2 branches at -O2 and 3 at -Os.  This
+> is one of them at -O2, with one unrelated instruction left out:
 > 
-> Detailed reviews have been sent as separate replies to patches 1, 8, 9,
-> 13, 15, 16, 21-26, 33-35, and 40.
+> 	srli	t2,a6,0x1f
+> 	li	t4,0
+> 	beqz	t2,1f
+> 	lui	t4,0x2000
+> 	addi	t4,t4,-1
+> 1:
+> 
+> format_fcontract_trim() in curve25519-hacl64.c combines five masks from
+> u64_gte_mask() and u64_eq_mask().  Clang 21.1.8 and 23.1.8 compile them
+> to 3 branches on s390x with -march=z10.
+> 
+> Both places belong to the last reduction modulo p = 2^255 - 19.  For a
+> random result, the chance that one of these branches changes direction
+> is below 2^-46, so they go the same way for practically every key.
+> 
+> Use OPTIMIZER_HIDE_VAR() on the masks in cmovznz32(), u64_eq_mask() and
+> u64_gte_mask().  Hiding only the combined mask in
+> format_fcontract_trim() is not enough.  The compiler then still knows
+> that each of the five masks is either 0 or all ones, and compiles the
+> ANDs between them to the same 3 branches.
+> 
+> lib/crypto/x86/curve25519.h has copies of the two functions, eq_mask()
+> and gte_mask(), which store_felem() uses in the same way.  None of the
+> compilers tested creates branches there, but nothing prevents it.  Hide
+> their return values as well.
+> 
+> With this change, no conditional branch in the three files depends on
+> the scalar or the point in any build tested: riscv32, riscv64, arm64,
+> x86_64 and s390x (z10), with GCC 13.4.0, 14.2.0, 15.2.0 and 16.2.0 and
+> Clang 21.1.8 and 23.1.8.  An emulator tracked all values derived from
+> them.  On powerpc only the machine code was inspected, and the branches
+> are gone there too.  The curve25519 KUnit tests pass in QEMU on riscv32,
+> riscv64, x86_64 (generic and BMI2/ADX code) and s390x.
+> 
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Arash Razban <arash.razban68@gmail.com>
 
-11 of the 21 findings are for the static algorithm priorities, which are
-intentional and fix a lot of cases where drivers/crypto/ was incorrectly
-overriding working and faster code.  It can be revisited if needed, but
-for the already-migrated code it's been working well so far.  Sashiko
-also often overlooks cases where drivers/crypto/ couldn't have been used
-anyway, for various reasons like incompatible flags or algorithms.
-
-The rest is mostly a combination of known low-impact tradeoffs and some
-minor things that are worth fixing (though some belong as follow-ups).
-
-powerpc not supporting VSX in softirq context is a pre-existing issue in
-the kernel's powerpc support.
-
-The powerpc AES-CBC alignment finding, which was the only High finding,
-is the only really interesting one.  It looks to be a pre-existing bug
-that affects OpenSSL too, and it's well-hidden from the tests...  If it
-needs fixing, which it probably does, it will be a separate bugfix.
+Applied to libcrypto-fixes
 
 - Eric
