@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544549;
-	b=hrxw+Zgax697xTPb2h+IkGshBojLUXs9hXfpSacfOr1WogqfwwUbriSrt7k0M7ct4lQ7
-	 VmXnZm+TyKRxBAL/xz2a7JS9IDsypsR1KxFLQ1OSWfArna0nFIvTOXl+JRal7oRojIupc
-	 Cez1iGZY+IEXBMzh2XiE8k9qFFT4oB5WM1GlUNuH7mJSFpF0j/uw1kItJuMOnRThFVVyA
-	 /1rrAwDiTGwRZQtNS/PxKfr8SV2r1aFYmwdkeqlGN1JxeCixZKVIZR04ukEV6kxYszE5T
-	 TlsKxQtkk+94KnboRzfwqM5HcWWHPnSELNSP4JVHRcJaMu3refnzbOFPZwOeajWKH2g==
+	t=1798547218;
+	b=WEotz08KOuu+s9Lwaacb54TE36HnMLgwX2zHkz5+BrThMVi0JzcgFSs0VKj1VFSyL2ag
+	 B8V1y+aVHJ8/sLtXqtV2nhMNc+TOBnVrq3beMHaP3ZDa+0B5asnAnbMx3B+o6fQ6DyNv0
+	 nA8E8gJovM4MUX7XYuZevwhzp8wOHg+ixDkXzFrnY8xkjgQpG1YP4W8DhbicV5ZhsaJdw
+	 8BqjLnKxbipyEB0/T1S3GPT9YnmxtYE5jiDQKesjfEx+aezWcZ9qrsIYMUTPRlBDiyiA4
+	 ZoTVR4kk+pjkTKWtqLNZxSBbE+tj3pAE2ds5G6N0Eer8/G/G1XuDMXXm8xt29QEDZYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544549;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=DRRzkpQ9zEl6/npOmyZcwWpnjpDdzbTCoM2AjYDU6tE=;
-	b=NoVeqj0iKDN/wHGoSbpXU5ifnBqSIzGceTkTcVVtNeKMF0DTDGWkqMpu1m5RL3g8lrnE
-	 uooLPSPBeSm6l4QoyblgTe1ri+DF+3hb7yzP/Tz4ocBD7Ipa7ycXv1GUX0Z/4nJmmMzpY
-	 3mnERRZmUt5acyux8uu4hC4SZkATQ2cm48oXrOAwzWFzgbq5/FXwyp2oRp5cM47cFrt6F
-	 OIZ5TfHbsf0mBm0PR2xTzaDC7n6cCcNfCUku4+Wtpk+19QD3/j4A6NpYSz7ONpRCINLBM
-	 DUpa2vn590zdXsiTEABtRRY44XPzu7EoK3f60KFenqEChgHSWXsNeIp8MfTR5B6H67A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547218;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=;
+	b=YbVKoWmWUoljCDg5VnTL8esR7UhfnuFZysKqhThRSw3zZ1Xlmrj5oDa1ji+vpO61ippO
+	 aOU57Y+WT2nU9E7+gMsmYUCTZlmMiUcss8qaUjJA39ZBovlL5bkWabPFdJwoHgqi6Qold
+	 G+cvT66jZwf6oZCsr7XpJsiM1w6osMzvMuiSofWF6vN2HCWKdEA1ftrafhZHsTH4PEjhU
+	 FEjxoXFhgCHiPNbPSlkyhEhcxPEDTPtlMnlNApBZKSgubkdHWeJoUCh4Pq8VZDLLr4xiq
+	 ZzYXu2oFM9z6xJ1euKr4Iqme6hlbYjy1RyBN+wv9ad2hipbUQj/efalt34xDlLW8PIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giLP95JA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9;
+	arc=none smtp.remote-ip=57.103.66.186
+Received: from outbound.pv.icloud.com (pv-2005b-snip4-5.eps.apple.com [57.103.66.186])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A859C606A31F
-	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 11:42:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0870606A330
+	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 12:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0870606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giLP95JA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235F31F000D9;
-	Tue, 29 Dec 2026 11:42:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544549;
-	bh=DRRzkpQ9zEl6/npOmyZcwWpnjpDdzbTCoM2AjYDU6tE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=giLP95JAgyH+DEt2V6fBxZ7MW1zdM5V0pCXAwXun9s3VBADrv/nKkmZVWqGC2c0Qs
-	 Tz/ds2VKN0WAIHDRe2m1s0z5KNBpuxgELJSasPzcGlobG9NXtJv5mOez3Ysdgcnhsw
-	 JfNulNhGXF7/bb4rwi4NCNn7hglB6qjrljUE9sv3dhf/l8fW4vsqWUlp8Frdng5usK
-	 /omN6fMrvnC8DrQcAzaXKTndcOkFKeOEeNz4BS2r1Rtm63qZGSopJZOD9fRCt26Bql
-	 KZ1eeA65F00en6OuBdlr+6lCWe2BNdduVbfXrlQk9NrW/Hw0K79m1i4xrBGPhrhZgs
-	 iHyHjJf1Zvfew==
-Message-ID: <sashiko-outbox-291436@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: af_alg: account skcipher TX pages to memory
- cgroups
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Shawn Shao" <shawnq1@163.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261229113145.3637415-1-shawnq1@163.com>
-References: <20261229113145.3637415-1-shawnq1@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id AA0F6180012F;
+	Tue, 29 Dec 2026 12:26:53 +0000 (UTC)
+X-ICL-RepId: 01a2c1c4-8c98-7487-9abb-aaffbee78167
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798547217; x=1830083217; bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=R6P3bCQ9Lbqvxfhax0WIHa+7s0Y18zwObVqPMzeNdXH0kz0EZx3gXWDNmH+CEZeD75lEd2I70n/rgajPNcScmxzEQGFiEioUo9wlcgQFV1FMSafpBhSUKVkplYJFzxfKkjloWzLMTNNJIGJjEosRMlx3zxVnzqWBQ/V1ru2DygGsILJz+ODmOvwNODcv8oPJ/+ExD1FqDEFDiyogZL17mgEtRaM0ww9ape4LblvAMakBfsG3/yE8juUcb4xA00GJrcsXI+FBENHi5n6sp0GoCCUNoNyMYOKiiRTDLh/53F5369iF7oLfz1tPMww6vOp02jB2I39bGn9F88danIkg3w==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id 278F118001CC;
+	Tue, 29 Dec 2026 12:26:49 +0000 (UTC)
+Message-ID: <239f0120-249f-4d7d-ba19-42368cde57bb@dxdmail.cc>
+Date: Tue, 29 Dec 2026 13:26:46 +0100
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,46 +56,81 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 11:42:28 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 2/6] ufs: host: Add ICE clock scaling during UFS clock
+ changes
+To: Abhinaba Rakshit <abhinaba.rakshit@oss.qualcomm.com>,
+ Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+ Harshal Dev <harshal.dev@oss.qualcomm.com>,
+ Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261113-enable-ice-clock-scaling-v13-0-258dc817bd63@oss.qualcomm.com>
+ <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Info-Out: v=2.4 cv=Fc2iV5+6 c=1 sm=1 tr=0 ts=6b33a710
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=FseGFa0Ubrda8wqeEFuV:22 a=0NB-3GSlFr1h2OzbEROb:22 a=LUqkXZ1-qN3Q8gImyZwA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX1MON91P6Q42M
+ LjdlokpX70TaNsEewWGOVzf7bpgZp5beuDcBMpNWcuCWxbu/P4iw15KnUvsg9AuuU8pZlXmoUmK
+ /3PBVumL2H4ex1lGizePPAYij32G9AM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4BKG8BanumVa
+ ULSkcYJHI/6+oG8DOasUNReQGTHumfZtXPFLTEovEtOx5uuFiZjqfD+ixx1v28g3HXK4QuFecyb
+ LcDPOU1wrnIbUEgj2pb6F7pl3KOsY4bS3NpUBvidqrvhTnBRl2mupKUX6CiQ9AEwIY1TG8p1yFf
+ 9L3VNK4zniLHqsQs5zZA5QADDpOnrAalJygDLDj2KE27X/kG4tqeDjUOOAajTRXZhPd268Ddxb3
+ 6b2rSF8UCkJqwHOWdM1YAqHkzG3zRVhIRdnTFnbE6dSYr3Jb6tE7B6XpJrNG30XK4ZoKk1WSwS3
+ WYasZpeWA2wFCYfZo8KLV2uTzyzdjHpBw0JZj0EYCYleFyvR7gar/IqH6IwU80=
+X-Proofpoint-ORIG-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
+X-JNJ: AAAAAAABwvBR7rT/zvVDoPuFg72C4w8vhOZuy+Lo7rDiaCyjKW/tpVi7SMaay1QzZKtl0s
+ XV/vOXbi48KjWrlU9wYGmkSqcYtgcX1ChHRZvUWFt1v7ez8ruzalREeYMYHCnWsb0wF1bu
+ WLpZiF6d4/0GVWTcQ4RF7DiDvbMPdBbazdwBVCherXaSgJHLWRrDv22btovOQp1wHy05nF
+ vDZ2xRc7N2/0Bdadyjx8fsS5yUWNP6r7UJWPLa78PoiQaIa8JdJbf8w+pBSRcAunUmAEe0
+ 2VbOKyzX11hK+r1mOEwRacG14LWQuoUiUDT+ciruSIJI10BV4WnhNZPLW0khwGnfsc70x4
+ 1W56s3IDLuBm9QB08Ff0T7eJ0+EV/Jf+gBSi/A/EuA1fAywhtFb4oVQJb69ab2mYHsrzJo
+ FBkwOnVdAymqJ0vj5av8T3C+NE9h19JQspHYHHXYJ8PjOIh8oxOo/GfpV6wjqQ9BKCkdgW
+ UiMOuWZ7ojKfnO6JZjkgOhT8H+o3FxhYTmo++15K8szkoLOySN8Slf1Us4FAyb56RoF7Zo
+ hEiSeee9rz1Cc91gFN9ipTZVoS4MG84rsVDW9slJf1md5grTp3SxsAvTwHfayxSfix1P/a
+ CEFJAkffNE34SZxSVl3Nyh7Vdyce/RAFh4cf9GUOAb7jRd2mxzlfe/MyoB4T4bjLjUdAXE
+ 5ddxFLM8xptXHC0ulQtAY2m6YdAI9HxlZ0ie7DxcX4gmH6lvYi3F+YJtjv8GB1iVjrKq4A
+ aBWkNB4SfCzhfonIEBap3BuXS3zsDwfs0jvAUrDy+rMeObxYYDie0w3v8iGZW0BnYz9VxD
+ rmYvIvyaL6q16HmVQTrg4UmRLSSJVKTKILjMId4RQU3WvQ7De8Kn2/8Ucp947TjXrR9bmK
+ lDbw3An+2Gcd4VH3zSusQn5fa4x/S7u8FkVBx1R7AcTNvnVoXtkBVSDoHGd1zmFfVzy21P
+ HjqEhI6RRCZ+jt7GPCgZHd37E+NtImLg8cRRs7gFrZi1jzGh92QjAyZZoMCayPquDJK6QI
+ jzje3C4eZUtrIVrJGmAwFyNqo8af9/AJwbiunVsb0xwi2r4it6+fHrNd+OA1y6PCG/2m19
+ KxCe18ZYBYQS43Col1w1f8e21WTHHj+rsJ8s3Jlf7p9DosOEhaK0tzCNJRrekUPXqrIEqL
+ n5G+1fsCXnuBE4FPDH1qqCFLpFz80zzcI+zuY4RSghguI0gerkIV1lvQ0nYkRu2If8euhy
+ Z0wVhCp1yKPMg+Jd8EbCIeWOufr2bM0FEZjf7RJDU/rEogkP7L0aP3gM8RmXB/qdv0ubTR
+ EUwxaFklqTzoaEZjegLzzI7BkcuypHugYuRpY8OsH/GymPcDwdH+ktLzv0VwQ5bhN/kK46
+ by2HAZKfVW/kajCt52bbY61kUahlMLVr8g3WUKUh6mvl3NmrCR+6SA2DItRb9eQ3kMDs5X
+ KHaXE9w/nhN3M2+RzxHP2Str0PHIdfBMmhgCbs328+9Vw3pLSaC8Zt35o=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: af_alg: Fixes trailer cites wrong commit ffdd2bc37895
---
+Hi Abhinaba,
 
-commit 8291ecd15ef0183bc61ff168a1b7cff83c7d8157
-Author: Shawn Shao <shawnq1@163.com>
+I tested this together with patch 1 on the Samsung Galaxy Tab S9 (SM8550), with
+an OPP table for its ICE. The ICE clock was at 19.2 MHz before. Reading from
+the UFS went from 300 MB/s to 1.5 GB/s.
 
-> crypto: af_alg: account skcipher TX pages to memory cgroups
->
-> AF_ALG skcipher sendmsg() allocates pages for TX scatterlists with
-> GFP_KERNEL.  A process can retain these pages with MSG_MORE, but the pages
-> are not charged to its memory cgroup.  This lets an unprivileged caller
-> bypass memory.max through the allowed AF_ALG skcipher interface.
->
-> Use GFP_KERNEL_ACCOUNT for the pages so memory cgroups account the retain=
-ed
-> TX data.
->
-> Fixes: ffdd2bc37895 ("crypto: af_alg - Remove zero-copy support from skci=
-pher and aead")
-> Signed-off-by: Shawn Shao <shawnq1@163.com>
+Tested-by: Nizat Mikayilli <nacht@dxdmail.cc> # Samsung Galaxy Tab S9
 
-[Severity: Low]
-Does the Fixes: tag point to the right commit?  Commit ffdd2bc37895
-("crypto: af_alg - Remove zero-copy support from skcipher and aead") only
-removed the zero-copy branch and unindented the existing
-alloc_page(GFP_KERNEL) path, which can mislead stable backport tracking.
+I'll send the table for the SM8550 when the series is merged.
 
-The unaccounted TX page allocations go back to:
-
-  Fixes: 8ff590903d5f ("crypto: algif_skcipher - User-space interface for s=
-kcipher operations")
-  Fixes: 400c40cf78da ("crypto: algif - add AEAD support")
-
-(or 2d97591ef43d ("crypto: af_alg - consolidation of duplicate code") for
-the consolidated helper).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229113145.3637=
-415-1-shawnq1@163.com?part=3D1
+Best regards,
+Nizat
