@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543956;
-	b=jBQTOghTk9LQmp4UVnQ4k70hb8NLr4QCnLU/97d860OoHHtVhLH5ji9WAmskb/gwtQ/+
-	 1bxXoip/NVLYj1bInzDo4640MBXO52JA+cnJesaoZKNElxxeJbNNEvDFS/qFwjg7a7NQ1
-	 +OFTOJelbH7aYY/IJpiNm4/D8LnKJrl2PSNXo/KNFaWfBWDEFDLwn47e2rFihn7Fgd/1G
-	 2CHcGin/kp94rV4ZqKIgONq0vvA8DVqFLKSkjJIU4Shn7tn8W9I/JvofIo4BiCsarRYyi
-	 yHUs2AwKBYCSaaCD4ihQpc6ZvMvKHc0HgaNYdhRQ72+cdLXfZjCCNaJFzvleXQevGxw==
+	t=1798544549;
+	b=hrxw+Zgax697xTPb2h+IkGshBojLUXs9hXfpSacfOr1WogqfwwUbriSrt7k0M7ct4lQ7
+	 VmXnZm+TyKRxBAL/xz2a7JS9IDsypsR1KxFLQ1OSWfArna0nFIvTOXl+JRal7oRojIupc
+	 Cez1iGZY+IEXBMzh2XiE8k9qFFT4oB5WM1GlUNuH7mJSFpF0j/uw1kItJuMOnRThFVVyA
+	 /1rrAwDiTGwRZQtNS/PxKfr8SV2r1aFYmwdkeqlGN1JxeCixZKVIZR04ukEV6kxYszE5T
+	 TlsKxQtkk+94KnboRzfwqM5HcWWHPnSELNSP4JVHRcJaMu3refnzbOFPZwOeajWKH2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543956;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=xjBWRI3JBhsHQJyYajSfzpYz7JvyHuEzutFf2FEtH6w=;
-	b=aNUX9hT4+CFv+f5DoZPNLEHBbfGplbWVyzxDPbmMC7ZyRy2ZX3cCF+aivi4iMkTwVpwN
-	 L59mAWlvhNSVbJ6jMfsR2IlTY4KHqqa2FcvwYo3ndoLyIpvnDgRid4te6J7nuPkQ7mX7v
-	 LuE2hX7MZsr3nvUqwunR86Ydw+rA4eUI/uptPPo3xfrJhiKm2f7d+C+xCC4z08XP9Hr1E
-	 BV7mUOUEEeVdZ4OWx+MQDgNska7TvqGvWZp6E0cf7B81jPq2++3hztyDKyCa0PWFjD8rd
-	 I6DkAouK74ZQhy0bzHHiI/P50hneF98SfUCm7hIcXzjc4tvBSCOI18EeMA9SxC25myQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544549;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=DRRzkpQ9zEl6/npOmyZcwWpnjpDdzbTCoM2AjYDU6tE=;
+	b=NoVeqj0iKDN/wHGoSbpXU5ifnBqSIzGceTkTcVVtNeKMF0DTDGWkqMpu1m5RL3g8lrnE
+	 uooLPSPBeSm6l4QoyblgTe1ri+DF+3hb7yzP/Tz4ocBD7Ipa7ycXv1GUX0Z/4nJmmMzpY
+	 3mnERRZmUt5acyux8uu4hC4SZkATQ2cm48oXrOAwzWFzgbq5/FXwyp2oRp5cM47cFrt6F
+	 OIZ5TfHbsf0mBm0PR2xTzaDC7n6cCcNfCUku4+Wtpk+19QD3/j4A6NpYSz7ONpRCINLBM
+	 DUpa2vn590zdXsiTEABtRRY44XPzu7EoK3f60KFenqEChgHSWXsNeIp8MfTR5B6H67A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yz+x2Mnh;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giLP95JA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 145FD606A68E
-	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 11:32:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 145FD606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A859C606A31F
+	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 11:42:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yz+x2Mnh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=xj
-	BWRI3JBhsHQJyYajSfzpYz7JvyHuEzutFf2FEtH6w=; b=Yz+x2MnhU7DcQr6HXT
-	b/4nGtNefdcamqyCPoFv55rWYKkPtb7bhHBbprhsRDyqJT40RKDn27AGuh3qkj/g
-	gUvGEB55QEDuDh0j390kKGgofl0pqQ3K74U0Ppeq02HSbUhPA6R5R88OTVwxBaCJ
-	9O3Uq+UL19vVPRBtEbuURWBnE=
-Received: from shaos.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wB3fJUhmjNr6AnIRA--.17781S2;
-	Tue, 29 Dec 2026 19:31:46 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org
-Subject: [PATCH] crypto: af_alg: account skcipher TX pages to memory cgroups
-Date: Tue, 29 Dec 2026 11:31:44 +0000
-Message-Id: <20261229113145.3637415-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=giLP95JA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235F31F000D9;
+	Tue, 29 Dec 2026 11:42:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798544549;
+	bh=DRRzkpQ9zEl6/npOmyZcwWpnjpDdzbTCoM2AjYDU6tE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=giLP95JAgyH+DEt2V6fBxZ7MW1zdM5V0pCXAwXun9s3VBADrv/nKkmZVWqGC2c0Qs
+	 Tz/ds2VKN0WAIHDRe2m1s0z5KNBpuxgELJSasPzcGlobG9NXtJv5mOez3Ysdgcnhsw
+	 JfNulNhGXF7/bb4rwi4NCNn7hglB6qjrljUE9sv3dhf/l8fW4vsqWUlp8Frdng5usK
+	 /omN6fMrvnC8DrQcAzaXKTndcOkFKeOEeNz4BS2r1Rtm63qZGSopJZOD9fRCt26Bql
+	 KZ1eeA65F00en6OuBdlr+6lCWe2BNdduVbfXrlQk9NrW/Hw0K79m1i4xrBGPhrhZgs
+	 iHyHjJf1Zvfew==
+Message-ID: <sashiko-outbox-291436@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] crypto: af_alg: account skcipher TX pages to memory
+ cgroups
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shawn Shao" <shawnq1@163.com>, "Herbert Xu" <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261229113145.3637415-1-shawnq1@163.com>
+References: <20261229113145.3637415-1-shawnq1@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -59,47 +60,46 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wB3fJUhmjNr6AnIRA--.17781S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw45KryDGr4kurWrKry8Xwb_yoW8GFykp3
-	93tr1UAFZ5t347ZrWIqas8Ww4xA395GrZ0kFWxXFyYy3srWryUKrW2ya1UAF4fAr93Gayr
-	JrWq9w42gF4qvFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UhZ2-UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbCzwJWZGszmiIBVgAA3I
+Date: Tue, 29 Dec 2026 11:42:28 +0000
 
-AF_ALG skcipher sendmsg() allocates pages for TX scatterlists with
-GFP_KERNEL.  A process can retain these pages with MSG_MORE, but the pages
-are not charged to its memory cgroup.  This lets an unprivileged caller
-bypass memory.max through the allowed AF_ALG skcipher interface.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] crypto: af_alg: Fixes trailer cites wrong commit ffdd2bc37895
+--
 
-Use GFP_KERNEL_ACCOUNT for the pages so memory cgroups account the retained
-TX data.
+commit 8291ecd15ef0183bc61ff168a1b7cff83c7d8157
+Author: Shawn Shao <shawnq1@163.com>
 
-Fixes: ffdd2bc37895 ("crypto: af_alg - Remove zero-copy support from skcipher and aead")
-Signed-off-by: Shawn Shao <shawnq1@163.com>
+> crypto: af_alg: account skcipher TX pages to memory cgroups
+>
+> AF_ALG skcipher sendmsg() allocates pages for TX scatterlists with
+> GFP_KERNEL.  A process can retain these pages with MSG_MORE, but the pages
+> are not charged to its memory cgroup.  This lets an unprivileged caller
+> bypass memory.max through the allowed AF_ALG skcipher interface.
+>
+> Use GFP_KERNEL_ACCOUNT for the pages so memory cgroups account the retain=
+ed
+> TX data.
+>
+> Fixes: ffdd2bc37895 ("crypto: af_alg - Remove zero-copy support from skci=
+pher and aead")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
 
----
-Tested: full x86-64 bzImage builds; QEMU baseline and patched runs with the
-        same UID 1000 workload and a 16 MiB cgroup-v2 memory limit;
-        git apply --check; scripts/checkpatch.pl --no-tree --strict.
-        Baseline retained 48 MiB with no cgroup OOM event; the patched run
-        reached the 16 MiB limit and recorded one cgroup OOM kill.
-Reproducer and logs: https://gist.github.com/shaos26/e4378304afb9095b2598a068d31b5c8f
+[Severity: Low]
+Does the Fixes: tag point to the right commit?  Commit ffdd2bc37895
+("crypto: af_alg - Remove zero-copy support from skcipher and aead") only
+removed the zero-copy branch and unindented the existing
+alloc_page(GFP_KERNEL) path, which can mislead stable backport tracking.
 
- crypto/af_alg.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The unaccounted TX page allocations go back to:
 
-diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-index 097e20abc9871..3ba606d3eb16c 100644
---- a/crypto/af_alg.c
-+++ b/crypto/af_alg.c
-@@ -1085,7 +1085,7 @@ int af_alg_sendmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 
- 			plen = min_t(size_t, len, PAGE_SIZE);
- 
--			pg = alloc_page(GFP_KERNEL);
-+			pg = alloc_page(GFP_KERNEL_ACCOUNT);
- 			if (!pg) {
- 				err = -ENOMEM;
- 				goto unlock;
+  Fixes: 8ff590903d5f ("crypto: algif_skcipher - User-space interface for s=
+kcipher operations")
+  Fixes: 400c40cf78da ("crypto: algif - add AEAD support")
 
+(or 2d97591ef43d ("crypto: af_alg - consolidation of duplicate code") for
+the consolidated helper).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229113145.3637=
+415-1-shawnq1@163.com?part=3D1
