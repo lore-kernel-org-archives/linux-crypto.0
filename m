@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519727;
-	b=NwX590QmuPY5KSGRoTaQqX+Ka/gF4bdoHPEg5CqvhvwK0XkzkDjUnxf5hsZhyMwOXbW6
-	 qh++G/Yheviz+zq0iRmgGG3IBv9U3QWmrmSNgr6KiCcWwt60H6NW6lpqEN4nJoZekNU5u
-	 KcHpvU9PsbYLqbdh/zcS/wSsPc7SyBl57aliymbY+ykMPUBJok3tALhuiCyzVmEYJQ8Yz
-	 RJM7JEAlqqAnrVMo7a9achvgqgtKJLjzWDRBvnRQ2NUfbqSptJVhxP2zNe4bSybcbeGYQ
-	 3Zjr9/fjdSks/7A3I9rCxBg/y7tVkJsiSA2jrbFUZXUZoijnL2QFZ5XCAsbHZWVJ8bg==
+	t=1798520353;
+	b=5i4m3kSqPFFa5YQgFfqKSncySbh28edZGxuJZVrfN+2ytnY55QP7ChWRN7z6C4soPAl0
+	 3uHX62iPkVZt7zyQktf2azURJMpIC2QpN0O4m06E/5j8yV3Xk/ddIxRWcJbNblzIjpveM
+	 KaY4bcr0ONJkktNQj62HIEUgOfzlwzRd8rV5ryVZ2WnpWqk13CxeCn2hlpgCT7GjVwv8z
+	 nXka60qaNvCZPTDYK4HrMorBn758MoHoZ/TKCNvmMH7qxuPdcQGgfI2X1q0tf+J+mCy+8
+	 j/ja6EEdysxvKgYNG0gfij+sw558Y8bfMi+1x6icNMyaHlexT+H6y+ezFmHoyreUKgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=7LN33YX+KbDr9AO/f6MoFfyHUswks4vp64pDdqTrrKU=;
-	b=aIbzbek6gAP+2JK6Rep3vAUseMJVraS1woOLoS73w2pJetLU4eiLDGgX06sI1VG/tC83
-	 TR3lDUAscgtYq4aP66/o9qQSChqUH5Wt+qOq/9p7GCSc0C2K/OiRhXN9En4Az4dySGDuW
-	 IVlIJM1fdg15hs3WQqa8c8QV5UtnkOMe/NLyJIseBYtCbCveug8xLV9H7MOJd9sYxkghj
-	 +x4U2ELy+nVcMhMeYxeFvKZqqrQCyekH4A1cilOc6JIfAo5hdBsvypN3t1ds/XIbRFDOF
-	 3e80TN0TQn1r6dLXsPmyam/6FaHsLQ9TJ0U6K8JUkpQkk+wEncnYW4gZuxba0HXF0hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798520353;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=01DZVXwuQi+tbRKSu+XfKg9JpZJ0sVda+aQe/EWeEEU=;
+	b=jQK0t0Tf7tbJlHD3L2AfMh1FzSs7/GgWyM/c7Xzxx2cTw2fkrntthtqZTQ2poogz14dM
+	 bskdPYvD1sXo+TrBepMYBXAWriLCNUe1yhLElpRnCVvJbuJJ5L57zd2BnD512ivwU6A8l
+	 Xz0l9QdcUXjOVheHZ6LrGYHWHeGAHYpSw5eGkl6aB6TsP5gOAeOU5hlxHl55DFHXnS11I
+	 jIIOlpJcuPd99LPGiUYxzTp1H4TuuKEzO7noxMpDn0/rhTen65qWp/zAmHeEGfkM1V8kw
+	 /IarIGD4UazEejOPxrhm8lBZEVsAnEq0Z7qtgYBuhhG90HVrer8oXDKsrO0F+MWpuKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NYw3N9df;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awQBrgYF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECBD606A31F
-	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 04:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CECBD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C98606A31F
+	for <linux-crypto@vger.kernel.org>; Tue, 29 Dec 2026 04:59:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NYw3N9df
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so3868113b3a.0
-        for <linux-crypto@vger.kernel.org>; Mon, 28 Dec 2026 20:48:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798519726; x=1799124526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7LN33YX+KbDr9AO/f6MoFfyHUswks4vp64pDdqTrrKU=;
-        b=NYw3N9dfRKSTIGO1QTTMtDFAO0IiBHTLsdLY7e9r25JFLoFjTrC5632nhpLHKhbuLV
-         l6INv2vCHigi/f0QYfDkJKhZCMgaVYjRsdYMW1ZEXUbM8PeWkbxo019uGNUjRIbnqNTA
-         aRFzdCcVGE5wvOp8Q16+FsHKz4D3a50unVWBm0nv91LClwB202yhTNrdFI/cyscJyJ7c
-         09QNe/8ykhslGyJk24U+bcJQFwRa6Ag7/u7Mky42yXNcDdnwL8Ub4BotF+Y94id2ttw6
-         4Z/3nPMEz6e9+2lZSjpdxQWoIEVr3LVgH9w1aOKjP7iXO3HgsaU30I3rZlECMrERRdb9
-         /J9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798519726; x=1799124526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7LN33YX+KbDr9AO/f6MoFfyHUswks4vp64pDdqTrrKU=;
-        b=wg0IUrmxOlsVOWI2MgkrZTyeCHHlY8Vs+UFwlYufkpk0YLjJtUcwT2hFGDQsTOK4nQ
-         Jor0mbMc0LPJERxv/lvP8Q1QloulizCZ+E5FizJbi1oKJYDhoSWN4hC8kBCNTwKul7pn
-         8HMbHfICmpz6OdfV1KEbc4yCIYOOpfifmEHd/1Q2VPuVwaAtJz06DqKJ197Y4XCljAIq
-         OtUTPKXcsrweh6HQIWn7esURajInU++VIpRp6AK7fLJa4+de8QNzJ67GK90C+oDIx1Av
-         vIvasZB9QZO9lvmrAP2DoCg+5ta5wtGU15KDqBu5w1IdwbFoL4GHC2DuzvygujnuvZey
-         tZag==
-X-Gm-Message-State: AB4q+uFCVYn6Y0+iiAa/mOeDsEk6HLsl+S+BF7LnIuSa1SkxE6pZBFzI
-	Vj9SGHXiKXdWkfbj2FZtHGz1vCS/nNX3135sDxJlY6VtAS9ddBueklbZ
-X-Gm-Gg: AZFdTZfkhs3mnPaBYIA55oSQ7KbU1Cd0aosXVLgwrNZ1dnEX1fCyQVluDqn5kodSGgD
-	Kjs5TAoqcmwx4jB2FJgyybAjq3p9mdQWUcUR9l4gHGhpja9UpWBIqarfZbIYKcgPu0PMuYcVBTY
-	Fr3rN7C1S3M3MaUXQyUwGW29m/7x4pTs//yGd/6mG+4PwF0LkKMMHuo9eRcYBKsZZFTGND9Vbw6
-	CFru1AStU+PJVsvF1pH3neQr56l4pV0vqUTuJbJq6bx9GjMOsAh8c3J7A3h6V8i/0/6oO10XeRD
-	gD9m3jjv3oV9IyvA3Ne/ht20jbC/HxwMIkIm12HCTwI2c04wo2qrEkUYo4zTKfoPPFayVYWw79n
-	osFDe8FDTIbaj1jXKrpWeEY3wpjau+gtH0Fa4DOeB2LiVCqH/vCbaGbwZX+LsgdXsL8JNB+NgtY
-	3Dl5c7oqRLWXAZ+14mcp8jGXMPu+Y0PpJ3cjd8NMpk89F1fOyJ0kKNjM47ky81Tr+zfRV7K4h1D
-	taTWfoluVRud+cYN2RSXDRDpOdWVO8HKKNgljpXrJragiS6/zMj2KDOT4ozCldW3ybeHrmzfuLO
-	Hwsmh+1dnA0iW2wXNrDXTINUspr1E4+9iOFJD+PHOWKds2Pj0VP7CfZUF0v5gNuNWnoO9nheuQ=
-	=
-X-Received: by 2002:a05:6a00:8012:b0:8e2:75e1:4799 with SMTP id d2e1a72fcca58-8f274e38bbdmr16649998b3a.47.1798519726039;
-        Mon, 28 Dec 2026 20:48:46 -0800 (PST)
-Received: from dell (p79656a1e.kngwnt01.ap.so-net.ne.jp. [121.101.106.30])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462928c5sm21414526b3a.51.2026.12.28.20.48.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 20:48:45 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Antoine Tenart <atenart@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] crypto: safexcel - disable ring IRQs before destroying workqueues
-Date: Tue, 29 Dec 2026 12:48:35 +0800
-Message-ID: <20261229044835.2617900-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awQBrgYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1A021F000DA;
+	Tue, 29 Dec 2026 04:59:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798520352;
+	bh=01DZVXwuQi+tbRKSu+XfKg9JpZJ0sVda+aQe/EWeEEU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=awQBrgYF/i5Uuw4tIhu3GPmYYZ7HSbVEy5ZzygPrRpeiBjzjZnTxAaNC5xEcF0r2h
+	 NXx/ckv3+3sirbJpYGvpqG+kwIs6TDZsUFvE73s3vxuLzQn3X32RwtzHMTFxC369eW
+	 3EAghk1fnzPQiojHv7f+o99bFmFMisxrF+iDYnhm0JgxscK6rSj5mkcJ53ZO4cM+fU
+	 s9yZro7oLB6QF5wcLjOhJ/5oraGhnZzZqK6f+PyyZcNPC4fVNhrRJ2Px8O7YoEa6vA
+	 6lSbQmoHWjfL+T2Lh6sRzZzXfz2CuVgAcM5MHwFBF7g3opt4z4SbjMB6RLZirEoCDI
+	 JDNi/OiB9X9vg==
+Message-ID: <sashiko-outbox-291164@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] crypto: safexcel - disable ring IRQs before destroying
+ workqueues
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuansheng Yang" <0xbeac@gmail.com>, "Antoine Tenart" <atenart@kernel.org>, "Herbert
+ Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org
+In-Reply-To: <20261229044835.2617900-1-0xbeac@gmail.com>
+References: <20261229044835.2617900-1-0xbeac@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -96,98 +61,118 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 04:59:12 +0000
 
-safexcel_request_ring_irq() registers per-ring threaded IRQ handlers via
-devm_request_threaded_irq(), and safexcel_irq_ring_thread() queues work
-onto priv->ring[ring].workqueue. Because the IRQs are devm-managed, they
-are not freed until after the remove callback returns.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] crypto: safexcel: single-loop teardown leaves cross-ring
+  workqueue UAF
+- [High] crypto: safexcel: ring reset before quiescing allows DMA to
+  address 0
+--
 
-safexcel_remove() disables clocks and destroys the ring workqueues without
-disabling or synchronizing the ring IRQs first, allowing an active ring
-IRQ thread to queue work onto a freed workqueue:
+commit 61ab0a2518cc37a1c556a8fbe74973f5e798ecb6
+Author: Yuansheng Yang <0xbeac@gmail.com>
 
-  BUG: KASAN: slab-use-after-free in __queue_work
-  queue_work_on
-  safexcel_irq_ring_thread
-  irq_thread_fn
+crypto: safexcel - disable ring IRQs before destroying workqueues
 
-safexcel_pci_remove() destroys the ring workqueues even before resetting
-the hardware rings and without clearing IRQ affinity hints.
+This commit disables ring IRQs and clears their affinity hints before
+destroying the ring workqueues in the probe error path and both remove
+paths. It also moves hardware ring reset before the teardown loop in
+safexcel_pci_remove() and defers clock disablement until after the loop in
+safexcel_remove().
 
-Reset the rings, disable each ring IRQ, clear its affinity hint, and
-destroy the workqueue before disabling clocks in both remove paths. Also
-disable each requested ring IRQ before destroying workqueues in the
-safexcel_probe_generic() error path.
+> diff --git a/drivers/crypto/inside-secure/safexcel.c b/drivers/crypto/ins=
+ide-secure/safexcel.c
+> index c8b559bf084fc..02611fe58e25a 100644
+> --- a/drivers/crypto/inside-secure/safexcel.c
+> +++ b/drivers/crypto/inside-secure/safexcel.c
 
-Fixes: 1b44c5a60c13 ("crypto: inside-secure - add SafeXcel EIP197 crypto engine driver")
-Fixes: 625f269a5a7a ("crypto: inside-secure - add support for PCI based FPGA development board")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested with `make W=1 drivers/crypto/inside-secure/safexcel.o`
-  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN QEMU
-  guest using an out-of-tree DT overlay test module with mocked MMIO, and
-  verified 10/10 iterations pass cleanly with this patch applied. Not
-  tested on physical EIP97/EIP197 hardware.
+[ ... ]
 
- drivers/crypto/inside-secure/safexcel.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+> @@ -1803,13 +1805,14 @@ static void safexcel_remove(struct platform_devic=
+e *pdev)
+>  	safexcel_unregister_algorithms(priv);
+>  	safexcel_hw_reset_rings(priv);
+> =20
+> -	clk_disable_unprepare(priv->reg_clk);
+> -	clk_disable_unprepare(priv->clk);
+> -
+>  	for (i =3D 0; i < priv->config.rings; i++) {
+> +		disable_irq(priv->ring[i].irq);
+>  		irq_set_affinity_hint(priv->ring[i].irq, NULL);
+>  		destroy_workqueue(priv->ring[i].workqueue);
+>  	}
+> +
+> +	clk_disable_unprepare(priv->reg_clk);
+> +	clk_disable_unprepare(priv->clk);
+>  }
 
-diff --git a/drivers/crypto/inside-secure/safexcel.c b/drivers/crypto/inside-secure/safexcel.c
-index c8b559bf0..02611fe58 100644
---- a/drivers/crypto/inside-secure/safexcel.c
-+++ b/drivers/crypto/inside-secure/safexcel.c
-@@ -1698,8 +1698,10 @@ static int safexcel_probe_generic(void *pdev,
- 
- err_cleanup_rings:
- 	for (i = 0; i < priv->config.rings; i++) {
--		if (priv->ring[i].irq)
-+		if (priv->ring[i].irq) {
-+			disable_irq(priv->ring[i].irq);
- 			irq_set_affinity_hint(priv->ring[i].irq, NULL);
-+		}
- 		if (priv->ring[i].workqueue)
- 			destroy_workqueue(priv->ring[i].workqueue);
- 	}
-@@ -1803,13 +1805,14 @@ static void safexcel_remove(struct platform_device *pdev)
- 	safexcel_unregister_algorithms(priv);
- 	safexcel_hw_reset_rings(priv);
- 
--	clk_disable_unprepare(priv->reg_clk);
--	clk_disable_unprepare(priv->clk);
--
- 	for (i = 0; i < priv->config.rings; i++) {
-+		disable_irq(priv->ring[i].irq);
- 		irq_set_affinity_hint(priv->ring[i].irq, NULL);
- 		destroy_workqueue(priv->ring[i].workqueue);
- 	}
-+
-+	clk_disable_unprepare(priv->reg_clk);
-+	clk_disable_unprepare(priv->clk);
- }
- 
- static const struct safexcel_priv_data eip97ies_mrvl_data = {
-@@ -1969,11 +1972,13 @@ static void safexcel_pci_remove(struct pci_dev *pdev)
- 	int i;
- 
- 	safexcel_unregister_algorithms(priv);
-+	safexcel_hw_reset_rings(priv);
- 
--	for (i = 0; i < priv->config.rings; i++)
-+	for (i = 0; i < priv->config.rings; i++) {
-+		disable_irq(priv->ring[i].irq);
-+		irq_set_affinity_hint(priv->ring[i].irq, NULL);
- 		destroy_workqueue(priv->ring[i].workqueue);
--
--	safexcel_hw_reset_rings(priv);
-+	}
- }
- 
- static const struct pci_device_id safexcel_pci_ids[] = {
+[Severity: High]
+Can this single loop still trigger a workqueue use-after-free when multiple
+rings are in use?
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+Once iteration i =3D 0 destroys priv->ring[0].workqueue, higher-indexed ring
+IRQs are still enabled. On a TRC cache invalidation completion,
+safexcel_handle_inv_result() selects a new ring across all rings via
+safexcel_select_ring() and queues work onto that ring's workqueue:
 
+CPU0 (safexcel_remove)            CPU1 (ring 1 IRQ thread)
+disable_irq(ring[0].irq)
+destroy_workqueue(ring[0].wq)
+                                  safexcel_irq_ring_thread(..., ring=3D1)
+                                    safexcel_handle_result_descriptor()
+                                      safexcel_handle_inv_result()
+                                        ring =3D safexcel_select_ring() // 0
+                                        queue_work(ring[0].wq, ...)
+                                          <-- use-after-free
+disable_irq(ring[1].irq)
+
+This hits the same slab-use-after-free in __queue_work() that the patch
+aims to fix. safexcel_pci_remove() and the err_cleanup_rings path in
+safexcel_probe_generic() share this single-loop teardown.
+
+Disabling all ring IRQs and clearing their affinity hints in a first loop
+before destroying any workqueue in a second loop would close this window.
+
+[ ... ]
+
+> @@ -1969,11 +1972,13 @@ static void safexcel_pci_remove(struct pci_dev *p=
+dev)
+>  	int i;
+> =20
+>  	safexcel_unregister_algorithms(priv);
+> +	safexcel_hw_reset_rings(priv);
+> =20
+> -	for (i =3D 0; i < priv->config.rings; i++)
+> +	for (i =3D 0; i < priv->config.rings; i++) {
+> +		disable_irq(priv->ring[i].irq);
+> +		irq_set_affinity_hint(priv->ring[i].irq, NULL);
+>  		destroy_workqueue(priv->ring[i].workqueue);
+> -
+> -	safexcel_hw_reset_rings(priv);
+> +	}
+>  }
+
+[Severity: High]
+Does moving safexcel_hw_reset_rings() before the teardown loop allow the
+hardware to DMA to address 0?
+
+safexcel_hw_reset_rings() zeroes the CDR and RDR ring base addresses without
+masking ring interrupts or disabling the DFE/DSE ring threads. When
+destroy_workqueue() then drains pending safexcel_dequeue_work() items,
+safexcel_dequeue() maps scatterlists and rings EIP197_HIA_xDR_PREP_COUNT
+with zeroed ring base addresses.
+
+That triggers hardware DMA to address 0, causing IOMMU faults or host memory
+corruption when no IOMMU is active, and leaks the DMA mappings because the
+ring IRQ was already disabled before the drain. safexcel_remove() has the
+same ordering while keeping clocks enabled across the loop.
+
+Disabling the ring IRQs and destroying the workqueues while the ring buffers
+remain programmed, then resetting and disabling the hardware rings before
+turning off clocks, would avoid this regression.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229044835.2617=
+900-1-0xbeac@gmail.com?part=3D1
