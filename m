@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645546;
-	b=VjzD5zppwSZKmHIIp99UnmayR5m6AY8ZAVmVauegjp9pv0+CbU1FzDkECDBmcooe5u2q
-	 ePKntXCb4ngk4anfB98xqogzi1BmIUxIURgxFeq5Evbujbnwwbrt9yjSCmsvjsef+Uayg
-	 hQwMYHVAw9EfRWmCFQ9ZGnLmv+gvtoKk5pOvtgLwj75pQbBp6tGq7Vlg+Nxwvi9nn57iI
-	 t1dBwFJWgcCaLwDiKSIfWNe3LBbI2A7GVpFvJYfEamUJaKvi70BMi8pfdjRRvLW5fX7Iq
-	 e5/gtPv2ysMKlQ4g6spV4URKNq7tRDeyqqLdSlB5o2t/2jLtUOIVMoM6ch1NDCDYBBA==
+	t=1798645754;
+	b=plvLlNsYq9i1nRSXed8RKXfknyB7sjtgufpjQwrY2zbvQBt3U+d2f2nnwlaF2LwEhumB
+	 /9r2AYrhKdn3gUSl9PEjrDzB/GL4ccJFo1WkzznOKfvDZFf1qE14CIrXdWXZbKp7XLiVz
+	 n6zh+k9k7MqvqPd2Qn7/bAaVrLPMcYG40rxWB+PHDXBBojudAZOumBqUXdl68YBrZgT3T
+	 C3iFL8FHMyAUty00yHs+oAXzteEEZFt0Bgx0KvOeYJzAqbgaC0XJofdVxLwkvbGQh99Rd
+	 +hOPxSNggVhMhZxFDhoR3tt7clzofiX2wgNlVErPiDOqh6xF05lErdXB/s66g43QKHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645754;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Bdidgrkv58vtGPgYRgiawy2u2AUcrdY3mUNZUkhnNRM=;
-	b=JmRACns4tMYU8wLT8YUY2w8SuF2UHf3eg1jDvVpxdBsh3ndE7ZLC54qntai6MiVzHYqy
-	 faoZBID4RkZQ5QWG3n3oydXG6Z9efWbIy6npDxg6k3dPWUeN4N3f3Y40Q3BjInJxTpang
-	 uAY5SOHva9+rOV0uR3wZeaqK8ZEtZDZUwLnKX6xjY08sf4H2yy8oRVQ0fM8Jr21ISWi55
-	 Ar064PTaYef2d/WcoiHL+UABsYiicURDDcYN8Sz+tTk+/6123KtBpWhe192oIk2wm1CE0
-	 wqkGwkhtlxMzhZEQO1yDH3ErG2i/bR+0ie5wZliiMkRgtOnYAkR23mz0Rr4NLLPyKUQ==
+	bh=Q6ebNZ0RY+lysSSvoLAMitKNd4SgkdfKG8M8t1dgUQo=;
+	b=k+5IOFQu62KI9RgyF42Wf+SJSlhX84massB5ss5oCvCuY9opSaGDU/+WI9qlkZGr1WTg
+	 21eZDweq0bM3X9YIQ7ab2NnvNAvu3/R2h/e1fgtY5Kd9tw66sGKU59Rq33miyxkLYlrtQ
+	 7oQ8+y890VXsa/0VF04wv75AIrzYk/Kj7roHUY9DDCK4bXgxQtZjQoAKX5DyLhbYMalHG
+	 xOq3uhZG9ywVCGKcESZrxThiEECcjAtEswn7UwRB2BLQ1LWovZa3ri6cIUoSz0DjAhekE
+	 n5154fGATN89sA72QA3MSr+egfNFutyekJAUiqWY5/mHw3AP0RR3C4rWe4M9uXbA91A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M95D5Hp8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTgKmZ28;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46AA5606A31F
-	for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 15:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA1F606A31F
+	for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 15:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M95D5Hp8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E20E1F000D9;
-	Wed, 30 Dec 2026 15:45:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTgKmZ28
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0971F000D9;
+	Wed, 30 Dec 2026 15:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645545;
-	bh=Bdidgrkv58vtGPgYRgiawy2u2AUcrdY3mUNZUkhnNRM=;
+	s=k20260515; t=1798645753;
+	bh=Q6ebNZ0RY+lysSSvoLAMitKNd4SgkdfKG8M8t1dgUQo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M95D5Hp8OgEj3LSrw6hVtzNTrn0yVESzMjis8ltMrqGJWRh1trqWHsxpf9vZ2KgR8
-	 YoNE9eURo7q4DixCcetnFRy/bEpGKY6+W0IOWYA6/6O6pzYu7saWCeMi9eL6k7gz+Y
-	 NHqh6r7tf5lS6LE7e0W/GNYx7E2ip6J75uW5k2XwC6A1gVlBv2uzQsGECwJnhcntvX
-	 vBK0Zw7rns3WYkoSvzOUZt8VlUEuUy9S93SANid3+PopwSWtViVywu5h0gnjUXpLbN
-	 /rHgFyJEqXH5FW1/DbZwr9LoXp3UxZpGt3f53wJcJzlaHtWlc+IKtoopE4MQc0Kb0S
-	 tZAa4nyPrLHXQ==
-Message-ID: <sashiko-outbox-293000@kernel.org>
+	b=gTgKmZ28ubxyEdXvreLZYxx7JJ21aH96cYblGOC8FZtSjbsn8EcbB68S8ilCliWCf
+	 Cszss8WzsTKEXn/o6g9JooFeM1nVDUgy6Lryb1Idlhv3QDfKt8Am0PcMl5rX5IFkH4
+	 TSA0NVckKnugonyFbDAuJXTONp3sEZAd/+0NZFT6oLerNWTiMy7qfZkJ/HrU9jkM8T
+	 R600ufNPVmoQGWUfjTeGuJ4o8063aTe1SM7kzqr9zw7CleL6tG1xDC/q42BHeTazwv
+	 2/GXQukWzpkq/aINnCDsr2z51f7h11uyr2UnW/lzq8FcheoSkTnJdg3MJ0UVUfLssz
+	 F6fDoJ1Kmagrg==
+Message-ID: <sashiko-outbox-293019@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in
- aspeed_acry_remove()
+Subject: Re: [PATCH] crypto: atmel - free IRQ before tasklet_kill() on
+ remove and probe error
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuansheng Yang" <0xbeac@gmail.com>, "Neal Liu" <neal_liu@aspeedtech.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Joel
- Stanley" <joel@jms.id.au>, "Andrew Jeffery" <andrew@codeconstruct.com.au>
-Cc: "Ryan Chen" <ryan_chen@aspeedtech.com>, "Billy Tsai" <billy_tsai@aspeedtech.com>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261230153458.1757591-1-0xbeac@gmail.com>
-References: <20261230153458.1757591-1-0xbeac@gmail.com>
+To: "Yuansheng Yang" <0xbeac@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>, "Nicolas Ferre" <nicolas.ferre@microchip.com>, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
+Cc: "Corentin Labbe" <clabbe.montjoie@gmail.com>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261230153518.1757883-1-0xbeac@gmail.com>
+References: <20261230153518.1757883-1-0xbeac@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -62,80 +62,74 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 15:45:44 +0000
+Date: Wed, 30 Dec 2026 15:49:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] crypto: aspeed: freeing IRQ before crypto_engine_exit() breaks
-  remove()
+- [Medium] crypto: atmel: devm_free_irq() before masking HW IRQs and
+  quiescing tasks
 --
 
-commit 833da994779eb3432a4f2c0574d86868b42fd8ad
+commit 2dd2907130d57f262b5890e308f80715a52bd3a4
 Author: Yuansheng Yang <0xbeac@gmail.com>
 
-crypto: aspeed - free IRQ before tasklet_kill() in aspeed_acry_remove()
+crypto: atmel - free IRQ before tasklet_kill() on remove and probe error
 
-This commit moves devm_request_irq() to the end of aspeed_acry_probe()
-and adds devm_free_irq() and tasklet_kill() before crypto_engine_exit()
-in aspeed_acry_remove().
+This commit moves devm_request_irq() after DMA and buffer initialization
+in atmel-aes, atmel-sha, and atmel-tdes, and calls devm_free_irq() before
+tasklet_kill() and cleanup in their remove and probe error paths.
 
-> diff --git a/drivers/crypto/aspeed/aspeed-acry.c b/drivers/crypto/aspeed/=
-aspeed-acry.c
-> index 7ef7013aeb7db..9ab089259490f 100644
-> --- a/drivers/crypto/aspeed/aspeed-acry.c
-> +++ b/drivers/crypto/aspeed/aspeed-acry.c
+> diff --git a/drivers/crypto/atmel-aes.c b/drivers/crypto/atmel-aes.c
+> index a321dcfcf561d..9ade9f429f56b 100644
+> --- a/drivers/crypto/atmel-aes.c
+> +++ b/drivers/crypto/atmel-aes.c
 
 [ ... ]
 
-> @@ -793,8 +795,9 @@ static void aspeed_acry_remove(struct platform_device=
+> @@ -2437,6 +2439,7 @@ static void atmel_aes_remove(struct platform_device=
  *pdev)
->  	struct aspeed_acry_dev *acry_dev =3D platform_get_drvdata(pdev);
 > =20
->  	aspeed_acry_unregister(acry_dev);
-> -	crypto_engine_exit(acry_dev->crypt_engine_rsa);
-> +	devm_free_irq(&pdev->dev, acry_dev->irq, acry_dev);
->  	tasklet_kill(&acry_dev->done_task);
-> +	crypto_engine_exit(acry_dev->crypt_engine_rsa);
->  }
+>  	atmel_aes_unregister_algs(aes_dd);
+> =20
+> +	devm_free_irq(&pdev->dev, aes_dd->irq, aes_dd);
+>  	tasklet_kill(&aes_dd->done_task);
+>  	tasklet_kill(&aes_dd->queue_task);
 
-[Severity: High]
-Can calling devm_free_irq() and tasklet_kill() before crypto_engine_exit()
-break teardown when an RSA request is in-flight or queued?
+[Severity: Medium]
+Can freeing the IRQ before masking hardware interrupts and quiescing
+tasklets and DMA leave a level-high interrupt asserted with no handler?
 
-aspeed_acry_unregister() only unregisters the algorithm for new lookups;
-it does not drain requests already executing on hardware or queued in
-acry_dev->crypt_engine_rsa.  Those requests only complete through
-aspeed_acry_irq() -> done_task -> crypto_finalize_akcipher_request().
+atmel_aes_unregister_algs() does not wait for in-flight or queued
+requests in aes_dd->queue.  An active transfer or a queued request
+started by queue_task before tasklet_kill() completes can enable iclk
+and unmask AES_IER after devm_free_irq() has removed the handler:
 
-Because engine->kworker is still running until crypto_engine_exit(), it
-can also dequeue a pending request and trigger hardware DMA after the IRQ
-has already been freed:
-
-CPU0 (remove)                     CPU1 (kworker)
-aspeed_acry_remove()
-  aspeed_acry_unregister()
+CPU0                                  CPU1
+atmel_aes_remove()
+  atmel_aes_unregister_algs()
   devm_free_irq()
-  tasklet_kill(...)
-                                  crypto_pump_requests()
-                                    aspeed_acry_rsa_trigger()
-                                      /* starts DMA, no IRQ handler */
-  crypto_engine_exit()
-    crypto_engine_stop()          <-- stalls 10s, returns -EBUSY
-  /* kworker leaked; devres frees buf_addr, crypto_engine, acry_dev */
+                                      atmel_aes_queue_task()
+                                        ...
+                                        clk_enable(dd->iclk)
+                                        atmel_aes_write(dd, AES_IER, ...)
+                                        <HW asserts IRQ>  <-- unhandled
+  tasklet_kill(&aes_dd->done_task)
+  tasklet_kill(&aes_dd->queue_task)
+devres clk_unprepare()                <-- WARN(enable_count > 0)
 
-With completions cut off, engine->busy stays true, so crypto_engine_stop()
-stalls for 10 seconds and returns -EBUSY without clearing engine->running.
-crypto_engine_exit() then returns early and skips kthread_destroy_worker().
+Because these blocks use level-high shared interrupts (IRQ_TYPE_LEVEL_HIGH),
+an unmasked interrupt with no handler causes an unhandled IRQ storm that
+disables the shared IRQ line for other devices.
 
-When aspeed_acry_remove() returns, devres frees acry_dev->buf_addr before
-gating the clock, along with struct crypto_engine and acry_dev, leaving
-active DMA, a leaked kworker use-after-free, and hung RSA callers.
+Without the completion path to call clk_disable(dd->iclk), devres cleanup
+of devm_clk_get_prepared() also hits WARN(core->enable_count > 0) in
+clk_core_unprepare() (and atmel-tdes leaks the enabled/prepared clock).
 
-Keeping crypto_engine_exit() before devm_free_irq() and tasklet_kill()
-(and clearing ASPEED_ACRY_INT_MASK and ASPEED_ACRY_TRIGGER before freeing
-the IRQ) lets in-flight requests drain while the IRQ and tasklet are still
-active.
+The same ordering issue applies to atmel_sha_remove() (where
+atmel_sha_dma_callback() also unmasks SHA_INT_DATARDY before DMA stops),
+atmel_tdes_remove(), and the err_algs paths.  Masking interrupts (or
+resetting the block) and quiescing tasklets/DMA first would avoid this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230153458.1757=
-591-1-0xbeac@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230153518.1757=
+883-1-0xbeac@gmail.com?part=3D1
