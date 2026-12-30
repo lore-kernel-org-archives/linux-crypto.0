@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.57
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798594455;
-	b=xl/w50yln90+cvReysCGh3MnLRmk0K24wbSU1CuND1BeDdbogEHWQgLecIHLfGZn76lI
-	 eKxVw06MibON0KaINfnycBYXT8RjEJox7Ti/QSUQA4K5THXgtbOi9M1CHV8Xjd/9E01kY
-	 VIkbNoJJ1mTEgk36Oozn1+gWx86aW9UCrF0gl9SzZmBcMLYD6VQWuVO6+SDY23gr/3AUK
-	 a0sre/HAMwFSZvqztldENINsXfnYZMKN0yAkHOIku78y4F5W6JLFll3RBBW+3ja0uA/1p
-	 Z5OveE7O0BWQ8cPBmVJK9xtWWSZ76EzNeVSJCqEu1khAoM5jY4kBmc58ocF6uwtO/OA==
+	t=1798594514;
+	b=DL+FeoiCtezxJw/6Pa4zY98ohtimbTDGcbHWJWF4iT+ZGYzwx0ACgfxN9IVazZH79FIB
+	 nvXVL1acxanm4ng3rSy2Rq56PUMeXgq+W/Tui6SAiCMr5jXudTWZK+XvL2uW0psJ13Kzr
+	 sUW6QM2oh59IWqd0oaP2SuhBmFhCzGLkkEJK/AdPLdnG5eqJvPToF5MEb8tP22rQIwNY0
+	 MjzLWL4dsm6c6ggKMIVT9vjJ5cXn9a54szhqaFi1p8t/HIwKMRQB7w5Zn8jdzzF6kY808
+	 K9AsRGGtvu6pJSHM0+o/h8cm2A7SQS8mltVJJ7sgenSCx35yP/x1ynKZ7jkXXjwM5Hw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594514;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
@@ -26,53 +26,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=bD3KG+t00bW9XocU6NxLr/8qe2rIVI2HeWnsimXPUBo=;
-	b=1YyoRlIDDR84f9BFypMrWHfq3eVTuk0thqGNIlm4JEJXLf1XtfRLC785wGGQNfMfNYTE
-	 KoNA8ArZv5Q7vJqAEflP62kC9bG8vkVVxgwFb1NlPqwQ4TL0TbCCpww1yOPeaRGLSBDxk
-	 v6Hzfd4iSzaLNWVV0yvShhXfEDuKcoFTuHhtVebgjgHBCMiwtt52l3CeZCmNk+eLQQ8j9
-	 gucWTBUuTJwz9iBR9UnpFXRFUNVtqhrUfP+Fektd8op7UziQU+MGkxzUG1tWBjaxUBSHA
-	 s0wihgpwiyL3BmUgNtSxK6laU5cKt+Zzapc5exBA6ColE8IyqIke2WRX8mNtkfPxi+A==
+	bh=wXPAu/FmWL4HaVb2F4+44XwVJ8Ag1oTMWoP59e0Gagg=;
+	b=4E4Nh7FBZnR3hDGBP748ZuzKjrY30tNAQtFV0pbS83wfYn5HUAS3tZfoMNBknQeL2vY2
+	 MaLM37B6nAAjDDL94AR+GnRfVnteJGvGsCMi1+CeHHyByon+bffbnalvLhUelmxADfFzf
+	 YXRNjaYiYB5JilaxWZ+T/vGWf26GsKas6uc30lW4W8qd9BV0cqOEeiErdjYgSmxJCUhea
+	 s5SPkQB/UyViRQlGTOmXAKHLm9jFA4wlTCbT3EN0PTgtmjN1jIggsaHp0aj7kE2SpgIdy
+	 KAyssAIdVZiwSw9UrlR4e3iwDCWhVHqWY9AmXhavwg+i9/OekVunzZl31/FD9rUkesw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z6vp2J6c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.32
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010032.outbound.protection.outlook.com [52.101.61.32])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mIEXS18p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.57
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012057.outbound.protection.outlook.com [40.107.209.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B52606A31F;
-	Wed, 30 Dec 2026 01:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B52606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CC9606A685;
+	Wed, 30 Dec 2026 01:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48CC9606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z6vp2J6c
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=mIEXS18p
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vPdUNdXK4M4kSQ3pAx7WlUhN6gjfC+UQvO3MWAg43pIg+xq3MSADqIblOXGowrpNtccijt/bcNQjHhrgomAjZ9BGf7auWUFuJwckOZdQKxVG+p1Y/vqan5/nl3tt7AySSYIWiQUfuKnOJwHZrxdOBAQUxpdeacpHUDILnLgtaXsq4sWfB3c9UAhJQ3pHJWj06ChgFPAWelO3UOowjWDBpaxzibf37Hg++izXM4oYPpVnIYRvMNBSXXMtT+miMLqxxF/koyqSYPlXSHBvqGGNBzq0xLdbK2UPWB9Vj4iBW2OBp+ZMt9LlFHoQUikTEubvXH6aV+nA7jXhD+YQ9g6iXg==
+ b=IkfprcJO2zWTCcsvDG5Z2wCzOGS4A5Fu6RlcCjy1oFtgllf5SqfCGye83DUqU1IChlZvKnB9po1FVgc5KPYGr6sY5EoukjPY9JR2bYaMoA01EwtNCIypFVdFhKJvZ1EX5m57iJN1blahqhP61gm15BfA+WryZZqvVQUGxVJ1oNvvi8yzcXIlZ6eW47MyX0D32HZYfAqkkJTKLk3xIcW3hjoS63kK+2fmHSmUoL11ORY1tvg5uYwAqE3qFBftt4b+VkDctBh7PNBHwMIHY6qISE3AA6Wnn9b9LMcF84DRrNFl+sHIQBsXLE7ZWQdtz8ejNb8hJNAFcq+i6lbM4+oWiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=bD3KG+t00bW9XocU6NxLr/8qe2rIVI2HeWnsimXPUBo=;
- b=gyiak6Iji+gEhyWrtxG3rfQCiVg0qPePgDoY4XesIHtGfWUANxBE5Gm9ecQyIkw4Avhf04af8aJREMkqnushT9HqIkP8QPE5z9D1ApOGabqDTxkx92co2Th8f8nPf/+4+/yK6WGt9756W0gKLbLbjtHzxcSMKGWyI4UqID7/l3C+QYzrV6VCGzzL7j128VEKWSreBH7NUlEUllGMCRuthgYBt2h4NbGkZy1JVqYo2q5/Oqw/WdfSap/bScP5q7cydTAu4aftmq7AxCFXt9aSJk46/+LZCM9uV3elw599FtTUKBc8XfYvBR8q3xfjv1sTZbYrGzdrLHn0WK1h53AdLQ==
+ bh=wXPAu/FmWL4HaVb2F4+44XwVJ8Ag1oTMWoP59e0Gagg=;
+ b=K71NoNWUg6e5OolCPIgEu3KmUQ7Of9D/iSx2VCPEFRXiO+H54A/eiGbvM/wYD2axyDUrfUPUWgf/h/U9AU7V5DxIGlQRCRCWo3n7UkrUdYCWKTy3cxVdn/lxykyBs6pN+jmViJvKFm8MsDRHl9/PWqkFHEAK+eRf7Gjlt/5TXfjYJK/IeJcCfwD7jqvcsvqjwtjb+V7SbolZqnn8p7ITQJs9nZ1EADmATa1IqzazWF4aQOnLwGPxBdnKT86pkj18IYjKF+jyvJ7bQVXq17V4aHVFeGMseuUbDur20ZWMoTrTnwrtXrmfnHoYI1J/4Lr9kggKGolYPVJPNj5XaX/Pzw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=bD3KG+t00bW9XocU6NxLr/8qe2rIVI2HeWnsimXPUBo=;
- b=Z6vp2J6ca0/anSAp7ibo7e1x9dx9uLwpmoENXMz1VI2ISNeiUV3awxGxJysnYe4GN5HLY8f0L3h1NO8pF42b96+GYRTlK5dfZDP5M7z5ll5Tv1Mosy8cyWtzUPNA6GNUxhulXqf0r7J6ftrkc66tyOX9QOTb9gID3LL8HtR5USI=
-Received: from CH0PR03CA0314.namprd03.prod.outlook.com (2603:10b6:610:118::29)
- by FT1PR12MB628874.namprd12.prod.outlook.com (2603:10b6:170:a::23) with
+ bh=wXPAu/FmWL4HaVb2F4+44XwVJ8Ag1oTMWoP59e0Gagg=;
+ b=mIEXS18pRk5p03Ci8n26I5toxO0uw2rJnvUB3NjyeFwbCLbO32IYUrzgR21QdL4ehAueXMFyc3Ry11Z5IDXjWI0mgyo3tGMT8YHhz5Gz0ERUkd3qh4TzSxKV+Nn8ECsRU+F2BfxAIIMIg8Q55jgBSOhd/RIMI8UDfDznMH+EZZs=
+Received: from CH5P222CA0018.NAMP222.PROD.OUTLOOK.COM (2603:10b6:610:1ee::29)
+ by SJ0PR12MB8165.namprd12.prod.outlook.com (2603:10b6:a03:4e4::6) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
- 2026 01:34:08 +0000
-Received: from DSM2EPF0000000F.namprd02.prod.outlook.com
- (2603:10b6:610:118:cafe::a9) by CH0PR03CA0314.outlook.office365.com
- (2603:10b6:610:118::29) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 01:35:05 +0000
+Received: from DSM2EPF0000000E.namprd02.prod.outlook.com
+ (2603:10b6:610:1ee:cafe::1f) by CH5P222CA0018.outlook.office365.com
+ (2603:10b6:610:1ee::29) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Wed, 30
- Dec 2026 01:34:08 +0000
+ Dec 2026 01:35:05 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,13 +80,13 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
 Received: from satlexmb10.amd.com (165.204.84.17) by
- DSM2EPF0000000F.mail.protection.outlook.com (10.167.23.9) with Microsoft SMTP
+ DSM2EPF0000000E.mail.protection.outlook.com (10.167.23.8) with Microsoft SMTP
  Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.7 via Frontend Transport; Wed, 30 Dec 2026 01:34:08 +0000
+ 15.21.779.7 via Frontend Transport; Wed, 30 Dec 2026 01:35:05 +0000
 Received: from aiemdee (10.180.168.240) by satlexmb10.amd.com (10.181.42.219)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 29 Dec
- 2026 19:33:50 -0600
+ 2026 19:34:47 -0600
 From: Alexey Kardashevskiy <aik@amd.com>
 To: <x86@kernel.org>
 CC: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
@@ -117,9 +117,9 @@ CC: <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
 	<ackerleytng@google.com>, Fuad Tabba <tabba@google.com>, "Xu Yilun"
 	<yilun.xu@linux.intel.com>, Alexey Kardashevskiy <aik@amd.com>,
 	<aik@ozlabs.ru>
-Subject: [PATCH kernel v2 4/5] crypto/ccp/tio: Let KVM create and destroy the SEV-TIO host TSM
-Date: Wed, 30 Dec 2026 12:30:36 +1100
-Message-ID: <20261230013037.2314048-5-aik@amd.com>
+Subject: [PATCH kernel v2 5/5] crypto/ccp/tio: Move the SEV-TIO host TSM to drivers/tsm/amd as a module
+Date: Wed, 30 Dec 2026 12:30:37 +1100
+Message-ID: <20261230013037.2314048-6-aik@amd.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261230013037.2314048-1-aik@amd.com>
 References: <20261230013037.2314048-1-aik@amd.com>
@@ -138,370 +138,304 @@ X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb10.amd.com
  (10.181.42.219)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DSM2EPF0000000F:EE_|FT1PR12MB628874:EE_
-X-MS-Office365-Filtering-Correlation-Id: c1ebf311-6fa3-44c2-af38-08df6614ffb9
+X-MS-TrafficTypeDiagnostic: DSM2EPF0000000E:EE_|SJ0PR12MB8165:EE_
+X-MS-Office365-Filtering-Correlation-Id: 30d09a29-bbb8-4ac4-9c49-08df6615217a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|7416014|82310400026|261223233116899003|18002099003|22082099003|261026135527099003|10067099003|261021130227099003|261021133027099003|261021135927099003|261021121427099003|261021123027099003|261009223027099003|261022113327099003|261022115727099003|261022075727099003|261026130827099003|261026121527099003|261102130727099003|261028144727099003|261102123227099003|261022105027099003|261026140227099003|6133799003|11063799006|5023799004|56012099006;
+	BCL:0;ARA:13230040|36860700016|261223233116899003|23010399003|1800799024|7416014|376014|82310400026|18002099003|22082099003|10067099003|261009223027099003|261009221227099003|261021123027099003|261102130727099003|261102123227099003|261022075727099003|261022105027099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003|5023799004|11063799006|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	ojSkyXWPdc4zwW+/wVRgUKCIyolWg6YPkz19Wh3BV5ibIMyf+vN8j5vX0sn864sfpMDEvqKqdGsD1zRV/xzY0FDF1ByjDD/tP0befH8P6U7ZXdU0YylW9b1n2qMCVOPM+dtZXpoIJfR+hZADgFshx+mpN3r+N7sYEr7AdY/gH9rgEj+UyymdK7GzoBzySOaxzdvYdDvDb2/dohYuSTAExVN3XDeRFL6DAlBhv4th5xOTETTxDKChf2NEp2DLPHbnw2WL14ksh0wjR0m4QtuxEoj1anDQFa5BBSTq37WF1s6j1+EjH6ADNQqxcXvOQT3acZ/SqyAXkFvpf73jwETKq0OqGSZOU91W5IzhNxoMnyqM5X3v5Q5KLB2QuH86Y12JO0dppf3L6UtrYXeKsTD5mNlMxT7AV/ToyWfY5cIKABqayYNXYPzDcpDk1ir8hAV/2qaPTmX6382YQNhyH3ZyCL0vBdjJIxnahlmrdLEBkRCnBgSg6T/AwsvMY1bsvxdB585NNTl1mJx8j22yazQbxwuLl4DMIWxzpNZqqZEjKo9a1KJscz6tDLjZJEwiHCJ/bLWYoG8uCDTtp5y6Yu/vbUZi7ow9OH6ViyjAUPXrfUXTifJnluuS5JbDpcLARA3vDsUsE2JiAvWvyBtPXUaz3PZ5GzP+KGljxk8jE+5+KCheN8qUVSm7wI2WYpgIVSCP+AUPtTF+Hwoqqz11fxgPGA==
+	6eWtyLcV+QfoeWtWncPv5RJYgIXYmmFbcw+atZhJRhbHNLhIRsQunDAM5lHF5kxQLINDZGdLzXYbhwNVSF7d/tw0zAOeieYJ9looJUjHkKTGqSEhyNyJlT4t5M5bDzmfejw1aBB45z+dtwn1FaBhZ3ge46BtBc21HSoFE9f9Fq6+TKUAPuT2+KFYMn/ND1PS7Ed41TOClBI8ZH3/rwMxlgsYwaQDu/0UnzYogOhhZ8UweuI8jTNsH2EANIGx0dkdTKdWNRuYN25zUw6EfQ632pouETZlOmk3vQ7VRc4qN4P5copDCVORfes95pjck6NFAXnaIYrxjVJ9DkH6oQAuljFuF1aZcjldXxeT/LN+Jz+u/OfVRNou+VhRoeMENXFEiNov4S9YigX9Jph/HpvH9Gjix6HHYDOqcQQ/r4tAO2t2t95AYjbe5VTMRW7iM0kdENzQauBksBc0wzitt+/Ge05YCGWH87CShGHHTShBQVrsz/2HJr1M5Wk9kd/7sx8NMRiAS3y7DkjC6KFFkxWtvK2shgrimbYP+jwYch1z9TpXEE29nU8oKhOcPAob6x9eaLtJF4mbMDs7eIF72jiMXuTgt19O4eYwkS7UD7e19g5c+qMp/5vl4s0HKo9allWqNk+3VemCe5+h3LkA4vzffnXyJkOt28joXpxHS3dRDkRaPviTLJsG6uHfonjiLzq6Px7DjtJTiWFiB3px2fcMhg==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(7416014)(82310400026)(261223233116899003)(18002099003)(22082099003)(261026135527099003)(10067099003)(261021130227099003)(261021133027099003)(261021135927099003)(261021121427099003)(261021123027099003)(261009223027099003)(261022113327099003)(261022115727099003)(261022075727099003)(261026130827099003)(261026121527099003)(261102130727099003)(261028144727099003)(261102123227099003)(261022105027099003)(261026140227099003)(6133799003)(11063799006)(5023799004)(56012099006);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(261223233116899003)(23010399003)(1800799024)(7416014)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261009223027099003)(261009221227099003)(261021123027099003)(261102130727099003)(261102123227099003)(261022075727099003)(261022105027099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003)(5023799004)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	on4ALLMUzA6V4OeLNcRo6PUjmXO3tWALH7rm6Z8n0iAO+xMD2USA3Aj55EHY2rV1EnA4AZ4xpd3H8edz8++/0oj7Ip3XP4ZNmlBW6Q/Xd5A+Y87OEXB0+ru2vc8jNTB08Ek9blLdu5CL6m8FhAk1x1GWJIysA8Z2Dp7w6g/fMKEEbpvh+PmmoXHyK7K/rq/25XPJouKQ3D4xDQlMjragb4FxRXxCWXQQ3513qqmrxLO4m7+0keQRWmDpbD8uO5ziBRJ9Tz2+5Hdox/T1keQfypgmoNn2BIbBIaiPdgflm7Pmy/eFXr1jKG2w14x9m1lTUUsu+DLzj+toNZENL3/dMSMHM1/GgORYsj9kmuyru1bwK5Ylgk01cJ4AtWPSgjoxJtdPmxIOEpO5fqNFCUqa8ttSKODkmqj1dH+glPEnuSMxK5aJ0Ixbd5tIJHG4T76g
+	A7SfeJYyc9GT1asTT7F8vUNBCw5t6r2WJCzPUVAjxEnBk2LzJr0xZjgu0IVPRtFocT06aKJHIwyODcSZsRK271TUlTszXlakYs1Hx+5U2khxxqep1TXeS9GKSFSP6N8DgumxSUG5JnmlgDMWv2cQC32I9j6684TxCMrGmZ91j/tPw5uUZ0B2unlXwVWE+WuqB/2mOJdGTMhwWfJ222QrHCa1TfFFv1FDYR49UP3+zs9FsXbBBV00qZ871MeoDAfe182fUQWbGpjImgOBTJ3XSvymTOSCY6aSJl8Gp8ZaEfUkRvNcTSHLVOIB7k+nR2kbdLvW7or1ReZX8hZo8Up1CtyLc+GKBVBrjOSsRsQN+WicK8Wgzty2G6GxWhW4fRSf1KnxkrTGuRqxXGBtEyRbNhLHZlSLbaAasPUX08Phb7RCDW3YvVH4rjPmRb/uzTZV
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 01:34:08.4897
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 01:35:05.1168
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c1ebf311-6fa3-44c2-af38-08df6614ffb9
+X-MS-Exchange-CrossTenant-Network-Message-Id: 30d09a29-bbb8-4ac4-9c49-08df6615217a
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	DSM2EPF0000000F.namprd02.prod.outlook.com
+	DSM2EPF0000000E.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB628874
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8165
 
-At the moment the TIO feature is enabled when SNP is enabled. Which
-works fine as long as it is the same module but these are quite
-distinct, require separation with bits moving the new attestation
-subsystem.
+Move the SEV-TIO host TSM sources (sev-dev-tio.c, sev-dev-tsm.c and their
+headers) out of crypto/ccp to drivers/tsm/amd/ and build them
+as a separate module, sev-tio-host, instead of linking the objects into
+CCP. The CCP module does not know about the TSM anymore.
 
-Separate the TIO code from the rest of the CCP driver.
+The new module calls the CCP exports.
 
-Replace locked helpers (where lock is sev_cmd_mutex) with unlocked
-helpers. Make __snp_alloc_firmware_pages, __snp_free_firmware_pages
-and __sev_do_cmd_locked static again as they are not needed now.
-
-Add sev_tio_host_mutex to serialize the TSM setup.
-
-Instead of carrying sev_device around (which KVM cannot do), add
-sev_get_device() to allow the TIO setup code find the CCP device.
-
-For the time being let KVM trigger the TIO setup, just like it does
-so for SNP.
+sev_tio_host_init() and sev_tio_host_uninit() are exported by the module,
+KVM calls them as before. The module also tries to create the TSM device
+when it is loaded, and destroys it when it is unloaded. The state of the
+host TSM is the driver data of the TSM device, the module finds it there,
+it does not keep it in a global.
 
 Signed-off-by: Alexey Kardashevskiy <aik@amd.com>
 ---
- arch/x86/include/asm/sev.h       |  9 +++++
- drivers/crypto/ccp/sev-dev-tio.h |  2 +-
- drivers/crypto/ccp/sev-dev.h     |  8 +---
- arch/x86/kvm/svm/sev.c           |  4 ++
- drivers/crypto/ccp/sev-dev-tio.c | 14 +++----
- drivers/crypto/ccp/sev-dev-tsm.c | 39 ++++++++++++++++----
- drivers/crypto/ccp/sev-dev.c     | 32 ++++++++++------
- 7 files changed, 73 insertions(+), 35 deletions(-)
+ drivers/Kconfig                                              |  2 ++
+ drivers/tsm/Kconfig                                          |  6 +++++
+ drivers/tsm/amd/Kconfig                                      | 12 +++++++++
+ drivers/Makefile                                             |  1 +
+ drivers/crypto/ccp/Makefile                                  |  4 ---
+ drivers/tsm/Makefile                                         |  2 ++
+ drivers/tsm/amd/Makefile                                     |  3 +++
+ arch/x86/include/asm/sev.h                                   | 12 +++++++--
+ drivers/{crypto/ccp/sev-dev-tio.h => tsm/amd/sev-host.h}     |  2 +-
+ drivers/crypto/ccp/sev-dev.c                                 |  3 ++-
+ drivers/{crypto/ccp/sev-dev-tio.c => tsm/amd/sev-host-psp.c} |  5 ++--
+ drivers/{crypto/ccp/sev-dev-tsm.c => tsm/amd/sev-host.c}     | 27 +++++++++++++++++---
+ MAINTAINERS                                                  |  3 +--
+ 13 files changed, 66 insertions(+), 16 deletions(-)
 
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index 53b21efd02f64..fa06920ac22b1 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -145,6 +145,8 @@ source "drivers/vfio/Kconfig"
+ 
+ source "drivers/attestation/Kconfig"
+ 
++source "drivers/tsm/Kconfig"
++
+ source "drivers/virt/Kconfig"
+ 
+ source "drivers/virtio/Kconfig"
+diff --git a/drivers/tsm/Kconfig b/drivers/tsm/Kconfig
+new file mode 100644
+index 0000000000000..da7e88488c14d
+--- /dev/null
++++ b/drivers/tsm/Kconfig
+@@ -0,0 +1,6 @@
++# SPDX-License-Identifier: GPL-2.0-only
++menu "Trusted Security Module (TSM) drivers"
++
++source "drivers/tsm/amd/Kconfig"
++
++endmenu
+diff --git a/drivers/tsm/amd/Kconfig b/drivers/tsm/amd/Kconfig
+new file mode 100644
+index 0000000000000..76040144512c4
+--- /dev/null
++++ b/drivers/tsm/amd/Kconfig
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config AMD_SEV_TIO_HOST
++	tristate "AMD SEV-TIO host TSM driver"
++	depends on CRYPTO_DEV_CCP_DD && CRYPTO_DEV_SP_PSP
++	depends on PCI_TSM
++	default CRYPTO_DEV_CCP_DD
++	help
++	  Host side PCI TSM backend for AMD SEV-TIO. It sets up IDE streams
++	  and connects, locks and unlocks TDISP capable devices using the
++	  SEV-TIO commands of the PSP, via the ccp driver.
++
++	  If you choose 'M' here, this module will be called sev-tio-host.
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 4b47155977311..98bed586494f1 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -160,6 +160,7 @@ obj-$(CONFIG_RPMSG)		+= rpmsg/
+ obj-$(CONFIG_SOUNDWIRE)		+= soundwire/
+ 
+ obj-$(CONFIG_ATTESTATION)	+= attestation/
++obj-$(CONFIG_TSM)		+= tsm/
+ 
+ # Virtualization drivers
+ obj-y				+= virt/
+diff --git a/drivers/crypto/ccp/Makefile b/drivers/crypto/ccp/Makefile
+index 0424e08561ef1..a9626b30044ae 100644
+--- a/drivers/crypto/ccp/Makefile
++++ b/drivers/crypto/ccp/Makefile
+@@ -16,10 +16,6 @@ ccp-$(CONFIG_CRYPTO_DEV_SP_PSP) += psp-dev.o \
+                                    hsti.o \
+                                    sfs.o
+ 
+-ifeq ($(CONFIG_PCI_TSM),y)
+-ccp-$(CONFIG_CRYPTO_DEV_SP_PSP) += sev-dev-tsm.o sev-dev-tio.o
+-endif
+-
+ obj-$(CONFIG_CRYPTO_DEV_CCP_CRYPTO) += ccp-crypto.o
+ ccp-crypto-objs := ccp-crypto-main.o \
+ 		   ccp-crypto-aes.o \
+diff --git a/drivers/tsm/Makefile b/drivers/tsm/Makefile
+new file mode 100644
+index 0000000000000..dd1a8958874a3
+--- /dev/null
++++ b/drivers/tsm/Makefile
+@@ -0,0 +1,2 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-y += amd/
+diff --git a/drivers/tsm/amd/Makefile b/drivers/tsm/amd/Makefile
+new file mode 100644
+index 0000000000000..359284a9c8399
+--- /dev/null
++++ b/drivers/tsm/amd/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_AMD_SEV_TIO_HOST) += sev-tio-host.o
++sev-tio-host-y := sev-host.o sev-host-psp.o
 diff --git a/arch/x86/include/asm/sev.h b/arch/x86/include/asm/sev.h
-index c7ea9845351e3..e86a4fba7cff1 100644
+index e86a4fba7cff1..d5805b88de3a0 100644
 --- a/arch/x86/include/asm/sev.h
 +++ b/arch/x86/include/asm/sev.h
-@@ -687,4 +687,13 @@ static inline void snp_enable_rmpopt(void) {}
+@@ -687,8 +687,16 @@ static inline void snp_enable_rmpopt(void) {}
  static inline void snp_shutdown(void) {}
  #endif
  
-+#if IS_ENABLED(CONFIG_PCI_TSM) && IS_ENABLED(CONFIG_CRYPTO_DEV_SP_PSP)
-+/* Exported by ccp, called by KVM when SEV-SNP is initialized and before the PSP is shut down */
-+void sev_tio_host_init(void);
-+void sev_tio_host_uninit(void);
-+#else
-+static inline void sev_tio_host_init(void) { }
-+static inline void sev_tio_host_uninit(void) { }
-+#endif
+-#if IS_ENABLED(CONFIG_PCI_TSM) && IS_ENABLED(CONFIG_CRYPTO_DEV_SP_PSP)
+-/* Exported by ccp, called by KVM when SEV-SNP is initialized and before the PSP is shut down */
++struct device;
 +
- #endif
-diff --git a/drivers/crypto/ccp/sev-dev-tio.h b/drivers/crypto/ccp/sev-dev-tio.h
-index ac10835612aaa..5105dee02390e 100644
---- a/drivers/crypto/ccp/sev-dev-tio.h
-+++ b/drivers/crypto/ccp/sev-dev-tio.h
-@@ -117,7 +117,7 @@ struct tio_host {
- 
- #define tsm_dev_to_tio_host(tsmdev)	((struct tio_host *)dev_get_drvdata(&(tsmdev)->dev))
- 
--int sev_tio_init_locked(struct sev_tio_status *t);
-+int sev_tio_init(struct sev_tio_status *t);
- int sev_tio_continue(struct tio_dsm_data *dev_data);
- 
- int sev_tio_dev_create(struct tio_dsm_data *dev_data, u16 device_id, u16 root_port_id,
-diff --git a/drivers/crypto/ccp/sev-dev.h b/drivers/crypto/ccp/sev-dev.h
-index 137424f3c5cac..affb7a7419156 100644
---- a/drivers/crypto/ccp/sev-dev.h
-+++ b/drivers/crypto/ccp/sev-dev.h
-@@ -69,18 +69,12 @@ struct sev_device {
- int sev_dev_init(struct psp_device *psp);
- void sev_dev_destroy(struct psp_device *psp);
- 
--int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret);
--
- void sev_pci_init(void);
- void sev_pci_exit(void);
- 
- struct page *snp_alloc_hv_fixed_pages(unsigned int num_2mb_pages);
- void snp_free_hv_fixed_pages(struct page *page);
- 
--void sev_tsm_init_locked(struct sev_device *sev);
--void sev_tsm_uninit(struct sev_device *sev);
--
--struct page *__snp_alloc_firmware_pages(gfp_t gfp_mask, int order, bool locked);
--void __snp_free_firmware_pages(struct page *page, int order, bool locked);
++/* Exported by ccp: the PSP device */
 +struct device *sev_get_device(void);
- 
- #endif /* __SEV_DEV_H */
-diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-index b90c5f14c1ac9..ae246914c9734 100644
---- a/arch/x86/kvm/svm/sev.c
-+++ b/arch/x86/kvm/svm/sev.c
-@@ -3231,6 +3231,9 @@ void __init sev_hardware_setup(void)
- 			snp_supported_policy_bits = sev_get_snp_policy_bits() &
- 						    KVM_SNP_POLICY_MASK_VALID;
- 			nr_ciphertext_hiding_asids = init_args.max_snp_asid;
 +
-+			/* SEV-TIO is optional, ignore the result */
-+			sev_tio_host_init();
- 		}
- 
- 		/*
-@@ -3299,6 +3302,7 @@ void sev_hardware_unsetup(void)
- 	misc_cg_set_capacity(MISC_CG_RES_SEV, 0);
- 	misc_cg_set_capacity(MISC_CG_RES_SEV_ES, 0);
- 
-+	sev_tio_host_uninit();
- 	sev_platform_shutdown();
- }
- 
-diff --git a/drivers/crypto/ccp/sev-dev-tio.c b/drivers/crypto/ccp/sev-dev-tio.c
-index 63acddc02be70..2bd90a2e7d3bc 100644
---- a/drivers/crypto/ccp/sev-dev-tio.c
-+++ b/drivers/crypto/ccp/sev-dev-tio.c
-@@ -701,7 +701,7 @@ static int spdm_ctrl_alloc(struct tio_dsm_data *dev_data)
- 	return ret;
- }
- 
--int sev_tio_init_locked(struct sev_tio_status *t)
-+int sev_tio_init(struct sev_tio_status *t)
- {
- 	struct sev_tio_status *tio_status;
- 	struct sev_data_tio_status data_status = {
-@@ -709,14 +709,12 @@ int sev_tio_init_locked(struct sev_tio_status *t)
- 	};
- 	int ret, psp_ret;
- 
--	struct page *page = __snp_alloc_firmware_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
--						       0, true);
--	tio_status = page ? page_address(page) : NULL;
-+	tio_status = snp_alloc_firmware_page(GFP_KERNEL_ACCOUNT | __GFP_ZERO);
- 	if (!tio_status)
- 		return -ENOMEM;
- 
- 	data_status.status_paddr = __psp_pa(tio_status);
--	ret = __sev_do_cmd_locked(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
-+	ret = sev_do_cmd(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
- 	if (ret)
- 		goto free_exit;
- 
-@@ -738,18 +736,18 @@ int sev_tio_init_locked(struct sev_tio_status *t)
- 
- 	struct sev_data_tio_init ti = { .length = sizeof(ti) };
- 
--	ret = __sev_do_cmd_locked(SEV_CMD_TIO_INIT, &ti, &psp_ret);
-+	ret = sev_do_cmd(SEV_CMD_TIO_INIT, &ti, &psp_ret);
- 	if (ret)
- 		goto free_exit;
- 
--	ret = __sev_do_cmd_locked(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
-+	ret = sev_do_cmd(SEV_CMD_TIO_STATUS, &data_status, &psp_ret);
- 	if (ret)
- 		goto free_exit;
- 
- 	memcpy(t, tio_status, sizeof(*t));
- 
- free_exit:
--	__snp_free_firmware_pages(page, 0, true);
-+	snp_free_firmware_page(tio_status);
- 	return ret;
- }
- 
-diff --git a/drivers/crypto/ccp/sev-dev-tsm.c b/drivers/crypto/ccp/sev-dev-tsm.c
-index a178d86a4daca..263682e3ee8a5 100644
---- a/drivers/crypto/ccp/sev-dev-tsm.c
-+++ b/drivers/crypto/ccp/sev-dev-tsm.c
-@@ -341,6 +341,9 @@ static const struct pci_tsm_ops sev_tsm_ops = {
- 	.disconnect = dsm_disconnect,
- };
- 
-+/* Serializes sev_tio_host_init() and sev_tio_host_uninit() */
-+static DEFINE_MUTEX(sev_tio_host_mutex);
-+
- static int match_sev_tio_tsm(struct device *dev, const void *data)
- {
- 	struct tsm_dev *tsmdev = container_of(dev, struct tsm_dev, dev);
-@@ -356,33 +359,46 @@ static struct tsm_dev *sev_tio_find_tsm(struct device *psp)
- 	return dev ? container_of(dev, struct tsm_dev, dev) : NULL;
- }
- 
--void sev_tsm_init_locked(struct sev_device *sev)
 +/*
-+ * Called by KVM after SEV-SNP is initialized. Creates the TSM device, does nothing
-+ * if it exists already. Returns -ENODEV if there is no SEV-TIO.
++ * Exported by the SEV-TIO host module (sev-tio-host), called by KVM when SEV-SNP
++ * is initialized for a guest and before the PSP is shut down.
 + */
-+void sev_tio_host_init(void)
- {
- 	struct tio_host *host __free(kfree) = kzalloc_obj(*host);
- 	struct sev_tio_status *t;
- 	struct tsm_dev *tsmdev;
-+	struct device *dev;
- 	int ret;
++#if IS_REACHABLE(CONFIG_AMD_SEV_TIO_HOST)
+ void sev_tio_host_init(void);
+ void sev_tio_host_uninit(void);
+ #else
+diff --git a/drivers/crypto/ccp/sev-dev-tio.h b/drivers/tsm/amd/sev-host.h
+similarity index 99%
+rename from drivers/crypto/ccp/sev-dev-tio.h
+rename to drivers/tsm/amd/sev-host.h
+index 5105dee02390e..ea0a53165769d 100644
+--- a/drivers/crypto/ccp/sev-dev-tio.h
++++ b/drivers/tsm/amd/sev-host.h
+@@ -5,7 +5,7 @@
+ #include <linux/pci-tsm.h>
+ #include <linux/pci-ide.h>
+ #include <linux/tsm.h>
+-#include <uapi/linux/psp-sev.h>
++#include <linux/psp-sev.h>
  
- 	if (!host)
- 		return;
- 
- 	t = &host->status;
--	tsmdev = sev_tio_find_tsm(sev->dev);
-+	guard(mutex)(&sev_tio_host_mutex);
-+
-+	dev = sev_get_device();
-+	if (!dev)
-+		return;
-+
-+	tsmdev = sev_tio_find_tsm(dev);
- 	if (WARN_ON(tsmdev)) {
- 		put_device(&tsmdev->dev);
- 		return;
- 	}
- 
- 	t = &host->status;
--	ret = sev_tio_init_locked(t);
-+	ret = sev_tio_init(t);
- 	if (ret) {
- 		pr_warn("SEV-TIO STATUS failed with %d\n", ret);
- 		goto error_exit;
- 	}
- 
--	tsmdev = tsm_register(sev->dev, &sev_tsm_ops);
--	if (IS_ERR(tsmdev))
-+	tsmdev = tsm_register(dev, &sev_tsm_ops);
-+	if (IS_ERR(tsmdev)) {
-+		ret = PTR_ERR(tsmdev);
- 		goto error_exit;
-+	}
- 
- 	dev_set_drvdata(&tsmdev->dev, no_free_ptr(host));
- 
-@@ -402,13 +418,21 @@ void sev_tsm_init_locked(struct sev_device *sev)
- 	pr_err("Failed to enable SEV-TIO: ret=%d en=%d initdone=%d SEV=%d\n",
- 	       ret, t->tio_en, t->tio_init_done, boot_cpu_has(X86_FEATURE_SEV));
- }
-+EXPORT_SYMBOL_GPL(sev_tio_host_init);
- 
--void sev_tsm_uninit(struct sev_device *sev)
-+/* Called by KVM before the PSP is shut down */
-+void sev_tio_host_uninit(void)
- {
-+	struct device *dev = sev_get_device();
- 	struct tsm_dev *tsmdev;
- 	struct tio_host *host;
- 
--	tsmdev = sev_tio_find_tsm(sev->dev);
-+	guard(mutex)(&sev_tio_host_mutex);
-+
-+	if (!dev)
-+		return;
-+
-+	tsmdev = sev_tio_find_tsm(dev);
- 	if (!tsmdev)
- 		return;
- 
-@@ -418,3 +442,4 @@ void sev_tsm_uninit(struct sev_device *sev)
- 	put_device(&tsmdev->dev);
- 	kfree(host);
- }
-+EXPORT_SYMBOL_GPL(sev_tio_host_uninit);
+ struct sla_addr_t {
+ 	union {
 diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
-index 2916d6ce78605..327d312a8017b 100644
+index 327d312a8017b..1a611c40d908d 100644
 --- a/drivers/crypto/ccp/sev-dev.c
 +++ b/drivers/crypto/ccp/sev-dev.c
-@@ -390,6 +390,12 @@ static int sev_write_init_ex_file_if_required(int cmd_id)
- 	return sev_write_init_ex_file();
- }
- 
-+/*
-+ * snp_reclaim_pages() needs __sev_do_cmd_locked(), and __sev_do_cmd_locked()
-+ * needs snp_reclaim_pages(), so a forward declaration is needed.
-+ */
-+static int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret);
-+
- int snp_reclaim_pages(unsigned long paddr, unsigned int npages, bool locked)
- {
- 	int ret, err, i;
-@@ -450,7 +456,7 @@ static int rmp_mark_pages_firmware(unsigned long paddr, unsigned int npages, boo
- 	return rc;
- }
- 
--struct page *__snp_alloc_firmware_pages(gfp_t gfp_mask, int order, bool locked)
-+static struct page *__snp_alloc_firmware_pages(gfp_t gfp_mask, int order, bool locked)
- {
- 	unsigned long npages = 1ul << order, paddr;
- 	struct sev_device *sev;
-@@ -485,7 +491,7 @@ void *snp_alloc_firmware_page(gfp_t gfp_mask)
- }
- EXPORT_SYMBOL_GPL(snp_alloc_firmware_page);
- 
--void __snp_free_firmware_pages(struct page *page, int order, bool locked)
-+static void __snp_free_firmware_pages(struct page *page, int order, bool locked)
- {
- 	struct sev_device *sev = psp_master->sev_data;
- 	unsigned long paddr, npages = 1ul << order;
-@@ -855,7 +861,7 @@ static int snp_reclaim_cmd_buf(int cmd, void *cmd_buf)
- 	return 0;
- }
- 
--int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret)
-+static int __sev_do_cmd_locked(int cmd, void *data, int *psp_ret)
- {
- 	struct cmd_buf_desc desc_list[CMD_BUF_DESC_MAX] = {0};
- 	struct psp_device *psp = psp_master;
-@@ -1035,6 +1041,17 @@ int sev_do_cmd(int cmd, void *data, int *psp_ret)
+@@ -1041,7 +1041,7 @@ int sev_do_cmd(int cmd, void *data, int *psp_ret)
  }
  EXPORT_SYMBOL_GPL(sev_do_cmd);
  
-+/* Returns the PSP device, to be the parent of the SEV-TIO host TSM device */
-+struct device *sev_get_device(void)
-+{
-+	struct psp_device *psp = psp_master;
-+
-+	if (!psp || !psp->sev_data)
-+		return NULL;
-+
-+	return ((struct sev_device *)psp->sev_data)->dev;
-+}
-+
+-/* Returns the PSP device, to be the parent of the SEV-TIO host TSM device */
++/* Returns the PSP device, for the SEV-TIO host module to be the parent of the TSM device */
+ struct device *sev_get_device(void)
+ {
+ 	struct psp_device *psp = psp_master;
+@@ -1051,6 +1051,7 @@ struct device *sev_get_device(void)
+ 
+ 	return ((struct sev_device *)psp->sev_data)->dev;
+ }
++EXPORT_SYMBOL_GPL(sev_get_device);
+ 
  static int __sev_init_locked(int *error)
  {
- 	struct sev_data_init data;
-@@ -1652,9 +1669,6 @@ static int __sev_snp_init_locked(int *error, unsigned int max_snp_asid)
- 	atomic_notifier_chain_register(&panic_notifier_list,
- 				       &snp_panic_notifier);
+diff --git a/drivers/crypto/ccp/sev-dev-tio.c b/drivers/tsm/amd/sev-host-psp.c
+similarity index 99%
+rename from drivers/crypto/ccp/sev-dev-tio.c
+rename to drivers/tsm/amd/sev-host-psp.c
+index 2bd90a2e7d3bc..0db33f5d802e0 100644
+--- a/drivers/crypto/ccp/sev-dev-tio.c
++++ b/drivers/tsm/amd/sev-host-psp.c
+@@ -11,8 +11,7 @@
+ #include <asm/sev-common.h>
+ #include <asm/sev.h>
+ #include <asm/page.h>
+-#include "sev-dev.h"
+-#include "sev-dev-tio.h"
++#include "sev-host.h"
  
--	if (data.tio_en)
--		sev_tsm_init_locked(sev);
--
- 	sev_es_tmr_size = SNP_TMR_SIZE;
+ #define to_tio_status(dev_data)	\
+ 		(&tsm_dev_to_tio_host(container_of((dev_data), \
+@@ -98,7 +97,7 @@ struct spdm_dobj_hdr_resp {
+ 	u8 reserved2[5];
+ } __packed;
  
- 	snp_enable_rmpopt();
-@@ -2933,12 +2947,6 @@ static void __sev_firmware_shutdown(struct sev_device *sev, bool panic)
+-/* Defined in sev-dev-tio.h so sev-dev-tsm.c can read types of blobs */
++/* Defined in sev-host.h so sev-host.c can read types of blobs */
+ struct spdm_dobj_hdr_cert;
+ struct spdm_dobj_hdr_meas;
+ struct spdm_dobj_hdr_report;
+diff --git a/drivers/crypto/ccp/sev-dev-tsm.c b/drivers/tsm/amd/sev-host.c
+similarity index 94%
+rename from drivers/crypto/ccp/sev-dev-tsm.c
+rename to drivers/tsm/amd/sev-host.c
+index 263682e3ee8a5..9aa9f45838e2e 100644
+--- a/drivers/crypto/ccp/sev-dev-tsm.c
++++ b/drivers/tsm/amd/sev-host.c
+@@ -9,11 +9,13 @@
+ #include <linux/bitfield.h>
+ #include <linux/module.h>
  
- static void sev_firmware_shutdown(struct sev_device *sev)
++#include <linux/psp.h>
++#include <linux/psp-sev.h>
++
+ #include <asm/sev-common.h>
+ #include <asm/sev.h>
+ 
+-#include "sev-dev.h"
+-#include "sev-dev-tio.h"
++#include "sev-host.h"
+ 
+ MODULE_IMPORT_NS("PCI_IDE");
+ 
+@@ -420,7 +422,7 @@ void sev_tio_host_init(void)
+ }
+ EXPORT_SYMBOL_GPL(sev_tio_host_init);
+ 
+-/* Called by KVM before the PSP is shut down */
++/* Called by KVM before the PSP is shut down and when the module is unloaded */
+ void sev_tio_host_uninit(void)
  {
--	/*
--	 * Calling without sev_cmd_mutex held as TSM will likely try disconnecting
--	 * IDE and this ends up calling sev_do_cmd() which locks sev_cmd_mutex.
--	 */
--	sev_tsm_uninit(sev);
--
- 	/*
- 	 * Remove the sysfs interface before taking the sev_cmd_mutex.
- 	 * sysfs_remove_group() waits for in-flight _show()/_store() handlers
+ 	struct device *dev = sev_get_device();
+@@ -443,3 +445,22 @@ void sev_tio_host_uninit(void)
+ 	kfree(host);
+ }
+ EXPORT_SYMBOL_GPL(sev_tio_host_uninit);
++
++static int __init sev_tio_host_mod_init(void)
++{
++	/* SEV-SNP might have been initialized already, KVM will do if not */
++	sev_tio_host_init();
++
++	return 0;
++}
++
++static void __exit sev_tio_host_mod_exit(void)
++{
++	sev_tio_host_uninit();
++}
++
++module_init(sev_tio_host_mod_init);
++module_exit(sev_tio_host_mod_exit);
++
++MODULE_DESCRIPTION("AMD SEV-TIO host TSM driver");
++MODULE_LICENSE("GPL");
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e1bffcecea65c..4c1c2cf0bbdfc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -28545,9 +28545,8 @@ F:	Documentation/ABI/testing/configfs-tsm-report
+ F:	Documentation/driver-api/attestation.rst
+ F:	Documentation/driver-api/pci/tsm.rst
+ F:	drivers/attestation/
+-F:	drivers/crypto/ccp/sev-dev-tio.*
+-F:	drivers/crypto/ccp/sev-dev-tsm.c
+ F:	drivers/pci/tsm.c
++F:	drivers/tsm/
+ F:	drivers/virt/coco/tsm-core.c
+ F:	include/linux/*tsm*.h
+ F:	samples/tsm-mr/
 -- 
 2.55.0
 
