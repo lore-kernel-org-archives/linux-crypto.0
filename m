@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653128;
-	b=rXUwDhtWKlg1yBwKiH9h02MFE2qtBb/rNQyAQBXK3flhJGbmat/SdyKTY4fSOHydolFY
-	 3Bp9OK7RfZdjQSe81rRBJgh/c9B3l66/W91AgyV3Id4Ru9ZhgKuX8l2IIAWMMJHBGwbZa
-	 zwvxT/yZqhbIn0FPoa6UAmvvqmT6GPn6tq1vqWT46Cag1/CFmQ+f+In3rtlG8Lus5xYev
-	 CCLDiZnOXuWVu64DkcZVADaYIWktzKKNrQBX6jYjoOW0cBNY20QT0rqXUQlSfOMu/vpgs
-	 hBJeCgrWImE9IKkL6kr3QF9Qf2P8QYBPrFeEw6hwmVIRUoQ9fqmKb9CzEYOEgiQojFA==
+	t=1798653804;
+	b=3p7AAuWeC1LAG8fHtmL/Jx247JIwdJBjLBvr/MwdQxepZlhhCaMmdjP1d3q5zlIz1YpO
+	 610lkZb6eulihUpx6uYmhrieEq2bhJ5v3pF9kCqJnfLMLjH7lvgilW0B56Vk3RmAzQFGP
+	 CHtG5/b5x7Gnx61YqJY62sOFU/TDtlE8s2+VmrooI+Mw+OiOlBOa+y7X9yAl6ZgRhff3H
+	 8PcttqjZfsOVzhoQzPjshnOMDjHlSSbqwvCkuzRfhaOOos3sQOtiOzqtDDWhBvv2BEDbK
+	 UuGgK+/Yu2VJeDoeVy010R0KPR0nib3Jcal4/nDHHGwKGywnOXrRIq21tZAWGb2UdlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8yZ3JQn9UoU2hB49YMdnq6LvLEEelY18YhMgfk9q1Xw=;
-	b=XSrZy4Qg/a7rij4Usfr6Hk3P4KVpSPdmrspjaLIJIP23+Kq1sHSqEfVFUyxWRMjO43Od
-	 su0jR6Ybw+AU3pa7r40NKGQvzk5RZLKBvgklXSly7ssT5aeEsUhLI9NRS07r4iP2OLuUw
-	 L3RQtNfr/xPtXT2Fx2NS+JnkpuHVnnJPKYtclRqxWKlSSyOYeFLs2jeeabSoMetaodNIy
-	 pJxo5wkNNFd+r6yk6aGLG4hdboTgxhOq0C1TxtW4Pkkpb548NeCpwZ9XUysl2PGPHt4Mj
-	 Yh8+dwh9Qj9d8SUyPbvZQkH/MSpzsh1vqgDkbNAqqVgvqX/1IxMIaCWwZYetCFdQXrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653804;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=bZM8NNM0Q403ByWxXPYS4E2jCcnX6QtrtO4MA7SI/5Y=;
+	b=b2L6HjrDEKzclHPWnUB/cYUo1/Zxm+eAD8NlELj88istsvSkWH/1UOwyK/WH3tbZkR/b
+	 GdWDJF9o53Qp4NT0QlCH+ZvaSY7UV3wpJTUybYDL+h7MbcDT6oEQQTTRrHZxxxEye0/S5
+	 0fhlCvHx+qeS6tymuJ5iGpoqijZwGYXjdPmSsjGQzboQIIDfd7M2fDJA6ulib1FPaBNxC
+	 A8r5xsYuWlJzt7vK293ZOPSO0qs9jb3zwgmuk/uOnF1kAqeI8CwCk7AzF71NTay4Zwkqg
+	 iAvoa/oSaI5d3mzStgUjVHafE4M7D62DouN1/XdPyNlwF9iI4LdYqM6TWQxnJLaM6dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jl++OOJb;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vysy4hFD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8610B606A684
-	for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 17:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8610B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104A7606A31F
+	for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 18:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jl++OOJb
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cc758830601so5289861a12.2
-        for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 09:52:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798653128; x=1799257928; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8yZ3JQn9UoU2hB49YMdnq6LvLEEelY18YhMgfk9q1Xw=;
-        b=jl++OOJbfTHCJvjT+C2xcuxLAH5NFULRt1iwzJUwuBmbc/RFagFzqNQrrIuPoy2ynG
-         ZdT3LBapJUffo85niOxon+lhcGVWaLXFaH5tqmmm5ihzXN8b8PNWSDXfA1xcuV2ny+nF
-         S4dV4+DT1nGMBd/6iffukCFx68uFy//ZtcXF4ncbDTOLHuOAC4WCtrsoXwHwN4qczOUr
-         xQCfATY8ADooIM6AHifkh4uN4UxtD7YlsAY7xlSRiZJWCyzBGFw5FKBKD0KTZtnS9bgq
-         jd0pg/KvLUdJ1BBeygNRW1tC6wL8xI46E8KxYedJAlz80ACoYtRlddDTRLz7sEeS0625
-         SFKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798653128; x=1799257928;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8yZ3JQn9UoU2hB49YMdnq6LvLEEelY18YhMgfk9q1Xw=;
-        b=Wr3BPTttKQjYG4Soyd4ctGxeu3F4hUkrqi4+Z1gqUuszZMUZO2hZjixbS2Zsd7d/FI
-         CQZdoKzN2Z1CULos1SDHWVrafx84KzsqWJJ2myPy71ztsLAvhAlOebOIvB6VHr6LC5G9
-         E8D/ZUi0Qhee0CIAACMWZ9mu0TYHQUFhkux9PZhq1YAWKS4Kc/CjfjXXPixESeiqBMnm
-         DHHWRh0sO+EszKQ2hGuCQNRPd04DSdj3le9kqWY7WpbChp7AJ3baxx27wxjXX1S0q+46
-         rd66SwvEhzhtN+VcjoOfK6rJf0tB5LI5Wi+zaOFmgHQsJDQ2zOuLABJNJBcPqpsrnqcp
-         wOjg==
-X-Forwarded-Encrypted: i=1; AL+hErHI7yKvL/5EvACnNGiPpa9JBHCdop+HEek1ICKYsqOT8CaT2cMXiNNMwi/dZOiie9hz0HuDNKKwiUNgvwc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkUjIWoSpc49cS1oHDtazHRPEi5K535d7BGZ8bpVMM2iT7y/Kr
-	aF0x/NkJKe4+m7mHXkMrHnDUCbgc9DrCyL78vOrrkKj2X4uKNvD/kgFS
-X-Gm-Gg: AZFdTZe2UpEFXPuzkkeMLelKv3qC8kaw7cg1kgtl3HXE6Oe6LaYaerEOJvoniSrBZE2
-	pR2TsOieyBsg0Sna7cahN1L4ESJl3QZb1v/89CAue5Uy0E1CGXw42+7CQKAjo3KKiy1GZENsNZ3
-	W+8Cp1NrmpDOToesPcdb3B8pvVVIVxx+i9l2J2+jaheKDKyH5gaTFdRkDUR7wUKAgpfPZ0/QXcn
-	OIZxxRkODUqXKQmeNiNRVUYQ/krpWxdoIdSqsXWaeeeFvDSmg8jzqNUBDZDxrSQFnUT13UybanZ
-	qTV21kM4/pM9jQnmZ3GubW6ohctxpgQBGpZQzKmu9PP0OtzmH6H/DGlTO+OTUfnCs0YHEJApBZC
-	pbjvebPATh13J/ECrXK8H4afqT04AHkF+zxnAfoQCNQwE+BAT97XQneO2kBih5ptcnmdrwzvh7D
-	MwHoE3Ak7+5CmBEd+vV5+H41ynO64lSRqsq43tj+m0GhYqeT+XA6tgzHTEcz3tCqVvkgxTiYkge
-	KG1VTdrrZ9sPwyNiREq/rrjA+lewt8fI9WYwGBDeRtpuK+Cs/VHHCoU/9yo2w/dLhOmexFVpOfD
-	7qRltC5gClwJGfM+ifPcFYVoI8LS3lLGgkU=
-X-Received: by 2002:a05:6a21:e081:b0:42e:e47:ee28 with SMTP id adf61e73a8af0-430dd41c110mr24189551637.30.1798653127720;
-        Wed, 30 Dec 2026 09:52:07 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm23761849a12.11.2026.12.30.09.52.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:52:07 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: linux-samsung-soc@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] crypto: s5p-sss - free IRQ before killing tasklets and disabling clocks
-Date: Thu, 31 Dec 2026 01:52:02 +0800
-Message-ID: <20261230175202.1827173-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vysy4hFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8BA1F000CE;
+	Wed, 30 Dec 2026 18:03:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798653803;
+	bh=bZM8NNM0Q403ByWxXPYS4E2jCcnX6QtrtO4MA7SI/5Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Vysy4hFDtmx8cZ66zZLgcILLvizVsUA07qT4e5UPE45vraDEw7UBDeadIf+h13E6M
+	 K5edJI6CB1SivJ5b3TYTP2uAHeGg+oDpK7fhJMFhKPq8RXP3wXjZi4LaWaU+KnmHGk
+	 MXdnnmmh1xOB9xuMJK1q6nWT8q0dUIk5pDG1cZYFWqoUE7SnO5HhvI/+4L8fGZKwY7
+	 N5qa2i4og43JwLOE7+Pmd45s4Y56jm7clHznTBNiYBDoZYSdW/z58uU5OcQfyXKv7Z
+	 gm1DCzZQEJGzEeBzwG+B+PXMOexUDq9TYWkOUw68RmARE67Jrnda/R476z3u10bacl
+	 9u865Nt1G7AUA==
+Message-ID: <sashiko-outbox-293163@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] crypto: s5p-sss - free IRQ before killing tasklets and
+ disabling clocks
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuansheng Yang" <0xbeac@gmail.com>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Vladimir
+ Zapolskiy" <vz@mleia.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org
+In-Reply-To: <20261230175202.1827173-1-0xbeac@gmail.com>
+References: <20261230175202.1827173-1-0xbeac@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -98,70 +62,64 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 18:03:23 +0000
 
-s5p_aes_probe() registers s5p_aes_interrupt() with
-devm_request_threaded_irq(), so the interrupt remains active until
-devres_release_all() runs after s5p_aes_remove() or a failed
-s5p_aes_probe() returns.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] crypto: s5p-sss: redundant devm IRQ wrapper with manual
+  devm_free_irq()
+--
 
-Both s5p_aes_remove() and s5p_aes_probe()'s error paths call
-tasklet_kill() and clk_disable_unprepare() while s5p_aes_interrupt() can
-still run. An interrupt arriving after tasklet_kill() or clock shutdown
-can access unclocked registers and re-schedule pdata->tasklet or
-pdata->hash_tasklet, allowing the tasklet to run after devres frees
-pdata and unmaps ioaddr.
+commit 7f2aa40d3201f3fca4dc7f58b126b36265cfebe0
+Author: Yuansheng Yang <0xbeac@gmail.com>
 
-Unregister both algorithm sets first and call devm_free_irq() before
-tasklet_kill() and clk_disable_unprepare() in s5p_aes_remove() and on
-s5p_aes_probe()'s err_algs rollback path.
+crypto: s5p-sss - free IRQ before killing tasklets and disabling clocks
 
-Fixes: a49e490c7a8a ("crypto: s5p-sss - add S5PV210 advanced crypto engine support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Notes:
-  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
-  CONFIG_CRYPTO_DEV_S5P=y/m, CONFIG_CRYPTO_DEV_EXYNOS_HASH=y, make W=1,
-  0 warnings). Reproduced pre-fix KASAN slab-use-after-free in
-  s5p_hash_tasklet_cb and verified 10/10 clean iterations post-fix in
-  QEMU with a DT-overlay harness; not tested on physical hardware.
+This commit calls devm_free_irq() before killing tasklets and disabling
+clocks in s5p_aes_remove() and on the err_algs rollback path of
+s5p_aes_probe(), moving tasklet_kill() after algorithm unregistration in
+s5p_aes_remove().
 
- drivers/crypto/s5p-sss.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
+> index 43b148277fe43..7dcbf92eda03b 100644
+> --- a/drivers/crypto/s5p-sss.c
+> +++ b/drivers/crypto/s5p-sss.c
+> @@ -2271,6 +2271,7 @@ static int s5p_aes_probe(struct platform_device *pd=
+ev)
+> =20
+>  err_algs:
+>  	crypto_unregister_skciphers(algs, i);
+> +	devm_free_irq(dev, pdata->irq_fc, pdata);
+>  	tasklet_kill(&pdata->tasklet);
+>  	tasklet_kill(&pdata->hash_tasklet);
+> =20
+> @@ -2289,8 +2290,6 @@ static void s5p_aes_remove(struct platform_device *=
+pdev)
+>  	struct s5p_aes_dev *pdata =3D platform_get_drvdata(pdev);
+> =20
+>  	crypto_unregister_skciphers(algs, ARRAY_SIZE(algs));
+> -
+> -	tasklet_kill(&pdata->tasklet);
+>  	if (pdata->use_hash) {
+>  		crypto_unregister_ahashes(algs_sha1_md5_sha256,
+>  					  ARRAY_SIZE(algs_sha1_md5_sha256));
+> @@ -2298,6 +2297,9 @@ static void s5p_aes_remove(struct platform_device *=
+pdev)
+>  		pdata->res->end -=3D 0x300;
+>  		pdata->use_hash =3D false;
+>  	}
+> +
+> +	devm_free_irq(&pdev->dev, pdata->irq_fc, pdata);
 
-diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
-index 43b1482..7dcbf92 100644
---- a/drivers/crypto/s5p-sss.c
-+++ b/drivers/crypto/s5p-sss.c
-@@ -2271,6 +2271,7 @@ err_hash:
- 
- err_algs:
- 	crypto_unregister_skciphers(algs, i);
-+	devm_free_irq(dev, pdata->irq_fc, pdata);
- 	tasklet_kill(&pdata->tasklet);
- 	tasklet_kill(&pdata->hash_tasklet);
- 
-@@ -2289,8 +2290,6 @@ static void s5p_aes_remove(struct platform_device *pdev)
- 	struct s5p_aes_dev *pdata = platform_get_drvdata(pdev);
- 
- 	crypto_unregister_skciphers(algs, ARRAY_SIZE(algs));
--
--	tasklet_kill(&pdata->tasklet);
- 	if (pdata->use_hash) {
- 		crypto_unregister_ahashes(algs_sha1_md5_sha256,
- 					  ARRAY_SIZE(algs_sha1_md5_sha256));
-@@ -2298,6 +2297,9 @@ static void s5p_aes_remove(struct platform_device *pdev)
- 		pdata->res->end -= 0x300;
- 		pdata->use_hash = false;
- 	}
-+
-+	devm_free_irq(&pdev->dev, pdata->irq_fc, pdata);
-+	tasklet_kill(&pdata->tasklet);
- 	tasklet_kill(&pdata->hash_tasklet);
- 
- 	clk_disable_unprepare(pdata->pclk);
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+[Severity: Low]
+Should s5p_aes_probe() switch to plain request_threaded_irq() and
+free_irq()?
 
+With devm_free_irq() in both err_algs (which err_hash falls through to)
+and s5p_aes_remove(), every exit path after devm_request_threaded_irq()
+now frees the IRQ manually.  Automatic devres release is never reached, so
+the devm wrapper only adds unnecessary allocation and lookup overhead.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230175202.1827=
+173-1-0xbeac@gmail.com?part=3D1
