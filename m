@@ -1,94 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696430;
-	b=XORFBFGywkodaentI5IJNHmwk9EIkAARBL2cKET6OKLgMlhSsq3sHmTnf3bE4We6jhyT
-	 9BXyl4WitkmCGoW3JGGxXQl8EHtyxCkwr6wMCJmLcVdB56JBPSUzIKsB+zvHe8UEXkK/X
-	 paX2Oj7odE24OU8/LPwHZviG0r2jIBYedlMV5Vw6diDk+asnwSp1ylcf0Dw0mCHKm2CnX
-	 CIny6rhYRwyXzq4wrx72RItGAzthESzrzevR8YCpQ3/VVKBfjJemun+ghQFjD8vqfyFDX
-	 /lndjgberwWZCVpk8Z7UA/2q98M6FPb9UlfICHiOj/6mVYa7iSxNJ+WU64HM+ETJvYw==
+	t=1798697485;
+	b=0eS6DsJlwqvsSr/k2Pk1EVDVxN9q1+J6ye1bpMuP4FXyxMGugKM/dH3mH9JrkHyUVnfC
+	 UratClX+8SjPhOmD05yZjSlP/HL3+EabM0dh63RIvXUijwtWimgVdjTpKpw3mLVweV4+y
+	 tCCC1wRVN09+fAb87QqpYWLmVi3gzi6q8SbeBNX+I2p0LPoDkfUci4NPNG0OUaDtbuKK9
+	 wyNOscOhNGDoKaS3sR6GpzQEVGXH49tsFldKfjQAppDFhpF5a47wKAMBs2DnE1n2SM+dr
+	 gs3aZWb7oq/nShd7ALipR7JeSk0RzS0Q79HCGuv8WRZI5u7EhVqVO0z3pVp0P+uU28w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VTx5gxntbKKfsoVfjEDtGrAwr6b+cGwh35byvV/btpk=;
-	b=D2rE9jpD/2qa+xDLOWilvtAVosZJTtgEUtNyTgotnK7aBfVmn2LixfeOpBkI14aQYOUD
-	 U7EJI0aan1/QURhgMColzydRft55W69rVN3Xegu+CgKT0FjsBQ+fIXnqSA1c9uV7N2Bln
-	 JfpUw3EHJxRu5hNatHWKc/qCId1h2ob3U3d49zvbehff82679MthqIoBwKHxDPiRRndp8
-	 3r8pKA/ukGliAwspdUgnigND0N8gD0Wbsom46ADBQd244EAcL5kXFY5XBwamZABqWvd8d
-	 fhIAz3bAtvUR1bu1BMDwXwkGWut7HijwlA+kWoU/RBzleLOlOIepzfY8PG6wOCtL7mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798697485;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JRy/jMMir3kXcxoRcf5bMpLGZc6LbWCPzMD+bEvNm0g=;
+	b=W5IGH9n8465hO73raBy1k3J4nuSKPs1WwLPHv4iqvgnXHofj6jItLyuy8u4/J79H5ild
+	 4SZlSUWqudljwef1iTSm2uxmL+jmXNxoZHZlEZeRuCeu7tSZrZkbJW+ifx0Z8V57vpLi+
+	 tqyZqpEAAgszPLjKdi2AzbktyPbNnRqVV9vQ48Wk794n1eSc8HzB3zFT3/dOVvFV/3S02
+	 0pNsSCDa0pVP+n4o3Gee9iAq77+vHwsZf4fUKUCFCZg6FCRiAcMOhe775XgZ/+rwntajF
+	 iiN49qeglTkFAWULq1falGO90PFsZdCx7HbcSrgkhsRyyNENoU3bOe/Eo20Aq5vlIeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVaMaypu;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FasopO7n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75B53606A683
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 05:53:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75B53606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CE0606A697
+	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 06:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eVaMaypu
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so11819654eec.1
-        for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 21:53:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696429; x=1799301229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VTx5gxntbKKfsoVfjEDtGrAwr6b+cGwh35byvV/btpk=;
-        b=eVaMaypudMKB6Lz2m+i6VOFhDpc6c21qj0kT0gFuQy6FzNjIPoIHFBMEsRmcUz2Za9
-         UaYgzkFsdaU/PBMy8KJhd9rnED6WJeOXzZ/L+HlEdPZi/p3UM6VorMaoZ3F9R6brCF/m
-         Mb+JhohP1u9K0+kM9w1h9GWv9wvYfDpTTi0I0zy8zpblWsktetC4FmFMzf7oXlcdutUu
-         Yk8GkJi7+XqbMLmvjWwAKGM3y3RV7tpmHX3TCXr52COXFFYz86HFqNxWJicqZtKi2amG
-         a5tu34Xxc7TQIvpFIHYS0Pvy5GEZxAYg4VLoJebgsqk8d1+EZiu9T8yBvNeWw2WguWnt
-         Wqpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696429; x=1799301229;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VTx5gxntbKKfsoVfjEDtGrAwr6b+cGwh35byvV/btpk=;
-        b=v1Pcahm2qsN7BwBXrm10w1EOUlYFf4df16KC9mziQ6U3oJJNrcFy8V2hCPFaAjb+DZ
-         GuZH5dP2lHVAYBoS5y7EmHB6s7hKjxFzs0GJ1eezirGr3N5kVYOiAJwDVUHfX+7rrzC/
-         LZekUc7MHMASYYlHbf2N72gblQz6TG0YE1ndplvRpsK0Gk8UQUXiAysQlHZU6cipak5v
-         pzWne0N/AH3xbHOAefXinERCJ+Xscu6FGbE3aNZp9QxV9qATd/blpx4XfVqr7XPZ9RGu
-         IHz4/wNKZ6bChVWSOWq4dZ+eqm5fs5u54cKk9+Y6Dsuxzu/wAur92Yk6PVTtBHsX61Af
-         J84A==
-X-Forwarded-Encrypted: i=1; AL+hErGLtXED6upiL5YOZgd568nTflXicpiRIpc9kC7vMnE8RAqYHO0McHRcKrIFndiPx95h0ZL3xN35TGfOzsE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH0VGJB0LVAcvi1hyJ/Ki/5XFk8e0+F8boZHLM3HrrQfkM+GmH2
-	6UrX7crwCMS4gPsw1FJJq8EENLF3ReI20InpUmnC6OWsNt0zdOBx1G5C
-X-Gm-Gg: AZFdTZe70fMYBQE9Ifw/oBQaRM0SI3MHf0eudSm3+/YhClYDXaWOvY6p+u5IKn8WPqE
-	1I59fwlvAe/X3V4qLvC421eKHvW6cqX+FXtJmVwKh35ikPfnuIUBrdQ6qGA/HvWe1GSG1/k95K8
-	YZY2r3B/Yvjf3DE50D6vDtOyTO20i7npqPJAr2cYnBfvckpj8vQye1L0YV8F+o1Dern/n1J+N6g
-	PbZ8mcN9Uao7Q6yHbql2embUqh7QmUk+lhXwJcAIeRy7IKZ4ca9B74xNNYSa946msiiNSbtfFF3
-	nTCsHp5cGeX0fyV8+Xn5T12bPFaQKZCe1jC1ssk2AzbEHGdH4sPWbfxW3kfaZmL3gMQWEk840fO
-	J6fvOfTrF1kYenZVVNhjQiXOPc9T5uIRPMDvpDnvOOCITGauh/Z21Hn2j4q64YgiwD0VHzfZA+t
-	5em30Fy6knfr9qrMTQmB82x6XQ+ZG0il3kKamT4T3rquNZKH/LY2jhSRL+TyLv+SCP6hHwwy4hM
-	yQgI+igwEUdq2yPx+hS45gURIrgr40tEQOadq5N6GK//QfGBlti0PBRoetI0Z0xK9GjmuLm2lUk
-	XMmdRTmWNiFfpvQzvkX3VtrWKcQ6jz3M5eNS
-X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr30946326eec.23.1798696428484;
-        Wed, 30 Dec 2026 21:53:48 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm115782264c88.8.2026.12.30.21.53.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:53:48 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: linux-samsung-soc@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] crypto: s5p-sss - free IRQ before killing tasklets and disabling clocks
-Date: Thu, 31 Dec 2026 13:53:41 +0800
-Message-ID: <20261231055341.2178003-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FasopO7n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF4D31F000DA;
+	Thu, 31 Dec 2026 06:11:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798697485;
+	bh=JRy/jMMir3kXcxoRcf5bMpLGZc6LbWCPzMD+bEvNm0g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FasopO7nfVP1b42v0Je+j5OfG0sfCVBjihkGmUoOz+vjjl6BHeh38q8kjl/OtpOrT
+	 K4r9z2F58hotYjJV5PNqMg74gJRiCaCVqDA89NfgUk9hgoeT4uBn4ClRLWKqtS8jHm
+	 gE4vEJkeOE9pPAG8utTDBSkST24oohQSrcagvuTbEYqvKUWYLD9LnwYRuEbLXywM73
+	 sc9Tobsf2bIIP9yBXxqkPMc4DSqt8uGYaFK+TOf9q7qAwp41nbB6n4ASJA0oeqk8RT
+	 OQQLt2phdsFyPk0jmn3YnZjzcNko39j/pdk+6jf+kVfVlD+MFxtKyIbHuBg8RuZ3mc
+	 qEomHgp4+/Paw==
+Message-ID: <sashiko-outbox-293623@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] crypto: atmel - quiesce hardware and free IRQ on
+ remove and probe error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuansheng Yang" <0xbeac@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>, "Nicolas Ferre" <nicolas.ferre@microchip.com>, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>, "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
+Cc: "Corentin Labbe" <clabbe.montjoie@gmail.com>, linux-crypto@vger.kernel.org
+In-Reply-To: <20261231055319.2177693-1-0xbeac@gmail.com>
+References: <20261231055319.2177693-1-0xbeac@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -98,94 +62,318 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 31 Dec 2026 06:11:24 +0000
 
-s5p_aes_probe() registers s5p_aes_interrupt() with
-devm_request_threaded_irq(), so the interrupt remains active until
-devres_release_all() runs after s5p_aes_remove() or a failed
-s5p_aes_probe() returns.
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [High] crypto: atmel-sha - -ESHUTDOWN on stopping wedges atmel-aes
+  authenc
+- [Medium] crypto: atmel: early -ESHUTDOWN in dma_start() bypasses
+  complete()
+- [Medium] crypto: atmel: authenc_schedule() ignores -ESHUTDOWN and
+  wedges AES
+- [Medium] crypto: atmel: post-unlock tasklet_schedule() races with
+  quiesce()
+- [Medium] crypto: atmel: quiesce() misses in-flight handle_queue()
+  callers
+- [Medium] crypto: atmel: lockless stopping check races with
+  terminate_sync()
+- [Medium] crypto: atmel: quiesce() timeout abandons requests and DMA
+  maps
+- [Medium] crypto: atmel: quiesce() *_FLAGS_BUSY check can underflow
+  iclk
+- [Medium] crypto: atmel: quiesce() polling loop and late stopping
+  starve remove
+- [Medium] crypto: atmel: dmaengine_terminate_sync() is unsynced on
+  at_xdmac/hdmac
+- [Medium] crypto: atmel - missing stopping guards in SHA/TDES DMA and
+  PDC paths
+--
 
-Both s5p_aes_remove() and s5p_aes_probe()'s error paths call
-tasklet_kill() and clk_disable_unprepare() while s5p_aes_interrupt() can
-still run. An interrupt arriving after tasklet_kill() or clock shutdown
-can access unclocked registers and re-schedule pdata->tasklet or
-pdata->hash_tasklet, allowing the tasklet to run after devres frees
-pdata and unmaps ioaddr.
+commit 3db42371141afaafb47fff80943c8d6cf8d5d547
+Author: Yuansheng Yang <0xbeac@gmail.com>
 
-Switch to plain request_threaded_irq() and free_irq(), unregister both
-algorithm sets first, and call free_irq() before tasklet_kill() and
-clk_disable_unprepare() in s5p_aes_remove() and on s5p_aes_probe()'s
-err_algs rollback path.
+crypto: atmel - quiesce hardware and free IRQ on remove and probe error
 
-This issue was found with an experimental static analysis tool we are
-developing and confirmed by manual code review.
+This commit switches atmel-aes, atmel-sha, and atmel-tdes from
+devm_request_irq() to request_irq()/free_irq() after DMA and buffer setup,
+serializes clearing *_FLAGS_BUSY under dd->lock after clk_disable(), and
+adds atmel_{aes,sha,tdes}_quiesce() helpers to drain requests, stop
+tasklets and DMA, reset hardware, and free the shared IRQ on remove and
+probe failure.
 
-Fixes: a49e490c7a8a ("crypto: s5p-sss - add S5PV210 advanced crypto engine support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Changes in v2:
-- Switch from devm_request_threaded_irq()/devm_free_irq() to plain
-  request_threaded_irq()/free_irq() since every exit path after
-  requesting the IRQ now frees it explicitly.
-- Note how the issue was discovered in the commit message.
+> diff --git a/drivers/crypto/atmel-aes.c b/drivers/crypto/atmel-aes.c
+> index a321dcfcf561d..b65945a5c9718 100644
+> --- a/drivers/crypto/atmel-aes.c
+> +++ b/drivers/crypto/atmel-aes.c
 
-v1: https://lore.kernel.org/r/20261230175202.1827173-1-0xbeac@gmail.com
+[ ... ]
 
-Notes:
-  Compile-tested on x86_64 gcc 15.2.0 (CONFIG_COMPILE_TEST=y,
-  CONFIG_CRYPTO_DEV_S5P=y/m, CONFIG_CRYPTO_DEV_EXYNOS_HASH=y, make W=1,
-  0 warnings). Reproduced pre-fix KASAN slab-use-after-free in
-  s5p_hash_tasklet_cb and verified 10/10 clean iterations with v2 in
-  QEMU with a DT-overlay harness; not tested on physical hardware.
+> @@ -534,8 +537,12 @@ static inline int atmel_aes_complete(struct atmel_ae=
+s_dev *dd, int err)
+>  			atmel_aes_ctr_update_req_iv(dd);
+>  	}
+> =20
+> -	if (dd->is_async)
+> -		crypto_request_complete(dd->areq, err);
+> +	spin_lock_irqsave(&dd->lock, flags);
+> +	dd->flags &=3D ~AES_FLAGS_BUSY;
+> +	spin_unlock_irqrestore(&dd->lock, flags);
+> +
+> +	if (is_async)
+> +		crypto_request_complete(areq, err);
+> =20
+>  	tasklet_schedule(&dd->queue_task);
 
- drivers/crypto/s5p-sss.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+[Severity: Medium]
+Can tasklet_schedule(&dd->queue_task) here race with atmel_aes_quiesce()
+and run on a freed aes_dd?
 
-diff --git a/drivers/crypto/s5p-sss.c b/drivers/crypto/s5p-sss.c
-index 43b1482..04eb716 100644
---- a/drivers/crypto/s5p-sss.c
-+++ b/drivers/crypto/s5p-sss.c
-@@ -2229,9 +2229,8 @@ static int s5p_aes_probe(struct platform_device *pdev)
- 		     (unsigned long)pdata);
- 	crypto_init_queue(&pdata->hash_queue, SSS_HASH_QUEUE_LENGTH);
- 
--	err = devm_request_threaded_irq(dev, pdata->irq_fc, NULL,
--					s5p_aes_interrupt, IRQF_ONESHOT,
--					pdev->name, pdata);
-+	err = request_threaded_irq(pdata->irq_fc, NULL, s5p_aes_interrupt,
-+				   IRQF_ONESHOT, pdev->name, pdata);
- 	if (err < 0) {
- 		dev_warn(dev, "feed control interrupt is not available.\n");
- 		goto err_irq;
-@@ -2271,6 +2270,7 @@ err_hash:
- 
- err_algs:
- 	crypto_unregister_skciphers(algs, i);
-+	free_irq(pdata->irq_fc, pdata);
- 	tasklet_kill(&pdata->tasklet);
- 	tasklet_kill(&pdata->hash_tasklet);
- 
-@@ -2289,8 +2289,6 @@ static void s5p_aes_remove(struct platform_device *pdev)
- 	struct s5p_aes_dev *pdata = platform_get_drvdata(pdev);
- 
- 	crypto_unregister_skciphers(algs, ARRAY_SIZE(algs));
--
--	tasklet_kill(&pdata->tasklet);
- 	if (pdata->use_hash) {
- 		crypto_unregister_ahashes(algs_sha1_md5_sha256,
- 					  ARRAY_SIZE(algs_sha1_md5_sha256));
-@@ -2298,6 +2296,9 @@ static void s5p_aes_remove(struct platform_device *pdev)
- 		pdata->res->end -= 0x300;
- 		pdata->use_hash = false;
- 	}
-+
-+	free_irq(pdata->irq_fc, pdata);
-+	tasklet_kill(&pdata->tasklet);
- 	tasklet_kill(&pdata->hash_tasklet);
- 
- 	clk_disable_unprepare(pdata->pclk);
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+Clearing AES_FLAGS_BUSY and dropping dd->lock before
+crypto_request_complete() and tasklet_schedule() lets atmel_aes_quiesce()
+observe an idle device and complete teardown while a process-context caller
+(or atmel-sha's tasklet in atmel_aes_authenc_final()) is still in
+atmel_aes_complete():
 
+CPU0                              CPU1
+atmel_aes_complete()
+  spin_lock_irqsave(&dd->lock)
+  dd->flags &=3D ~AES_FLAGS_BUSY
+  spin_unlock_irqrestore(...)
+                                  atmel_aes_quiesce()
+                                    sees idle, sets stopping =3D true
+                                    tasklet_kill(&dd->queue_task)
+                                  atmel_aes_remove() -> devm frees dd
+  crypto_request_complete(...)
+  tasklet_schedule(&dd->queue_task)  <-- use-after-free
+
+atmel_sha_complete() and the error path in atmel_tdes_handle_queue() have
+the same post-unlock tasklet_schedule(&dd->queue_task) window.
+
+[ ... ]
+
+> @@ -841,6 +848,9 @@ static int atmel_aes_dma_start(struct atmel_aes_dev *=
+dd,
+>  	u32 maxburst;
+>  	int err;
+> =20
+> +	if (READ_ONCE(dd->stopping))
+> +		return -ESHUTDOWN;
+> +
+>  	switch (dd->ctx->block_size) {
+
+[Severity: Medium]
+Should this jump to exit to call atmel_aes_complete(dd, -ESHUTDOWN)
+instead of returning directly?
+
+All callers of atmel_aes_dma_start() (and atmel_sha_dma_start(), which has
+the same early return) rely on it calling atmel_*_complete() on error.
+Returning -ESHUTDOWN directly leaves *_FLAGS_BUSY set, dd->iclk enabled,
+and async callers uncompleted; from atmel_aes_authenc_transfer(), it also
+skips atmel_sha_authenc_abort(), leaving atmel-sha permanently busy.
+
+[Severity: Medium]
+Does this lockless READ_ONCE(dd->stopping) check have a TOCTOU race with
+dmaengine_terminate_sync() in atmel_aes_quiesce()?
+
+Multi-fragment CTR transfers re-enter atmel_aes_dma_start() from
+atmel_aes_dma_callback() -> atmel_aes_ctr_transfer(), which can submit a
+new descriptor to dst.chan while quiesce is already synchronizing it:
+
+CPU0                              CPU1
+atmel_aes_dma_callback()
+  atmel_aes_ctr_transfer()
+    atmel_aes_dma_start()
+      READ_ONCE(dd->stopping) =3D=3D 0
+                                  atmel_aes_quiesce()
+                                    WRITE_ONCE(dd->stopping, true)
+                                    dmaengine_terminate_async(dst.chan)
+                                    dmaengine_synchronize(dst.chan)
+      dmaengine_submit(dst.chan)
+      dma_async_issue_pending(...)  <-- active DMA after terminate
+                                    dmaengine_terminate_sync(src.chan)
+                                  dma_release_channel(dst.chan)
+
+dst.chan is never re-terminated before dma_release_channel() and
+free_pages(dd->buf), leaving DMA active on freed memory.
+atmel_sha_dma_start() has the same lockless TOCTOU window against
+dmaengine_terminate_sync(sha_dd->dma_lch_in.chan).
+
+[ ... ]
+
+> @@ -899,6 +911,10 @@ static int atmel_aes_handle_queue(struct atmel_aes_d=
+ev *dd,
+>  	int err, ret =3D 0;
+> =20
+>  	spin_lock_irqsave(&dd->lock, flags);
+> +	if (dd->stopping) {
+> +		spin_unlock_irqrestore(&dd->lock, flags);
+> +		return new_areq ? -ESHUTDOWN : 0;
+> +	}
+>  	if (new_areq)
+>  		ret =3D crypto_enqueue_request(&dd->queue, new_areq);
+
+[Severity: Medium]
+How does atmel_aes_quiesce() synchronize with process-context callers that
+already passed this dd->stopping check and dropped dd->lock?
+
+Once handle_queue() drops dd->lock to call ctx->start(dd), neither
+synchronize_irq(), tasklet_kill(), nor dmaengine_terminate_sync() waits
+for that thread.  If quiesce times out and remove() tears down DMA
+channels, bounce buffers, MMIO mappings, and dd, the preempted caller can
+resume into ctx->start(dd) (and likewise in atmel-sha and atmel-tdes),
+causing a use-after-free and DMA submissions on released channels.
+
+[ ... ]
+
+> @@ -2195,6 +2216,53 @@ static irqreturn_t atmel_aes_irq(int irq, void *de=
+v_id)
+>  	return IRQ_NONE;
+>  }
+> =20
+> +static void atmel_aes_quiesce(struct atmel_aes_dev *aes_dd)
+> +{
+> +	unsigned long flags;
+> +	unsigned int limit =3D 500;
+> +	bool timed_out;
+> +	int clk_err;
+> +
+> +	spin_lock_irqsave(&aes_dd->lock, flags);
+> +	while ((crypto_queue_len(&aes_dd->queue) ||
+> +		(aes_dd->flags & AES_FLAGS_BUSY)) && limit--) {
+> +		spin_unlock_irqrestore(&aes_dd->lock, flags);
+> +		msleep(20);
+> +		spin_lock_irqsave(&aes_dd->lock, flags);
+> +	}
+> +	timed_out =3D crypto_queue_len(&aes_dd->queue) ||
+> +		    (aes_dd->flags & AES_FLAGS_BUSY);
+> +	WRITE_ONCE(aes_dd->stopping, true);
+> +	spin_unlock_irqrestore(&aes_dd->lock, flags);
+
+[Severity: Medium]
+Can already-open tfms starve this 10-second polling loop into timing out?
+
+crypto_unregister_*() only unlists algorithms for new allocations, while
+existing tfms cache dd and keep submitting to atmel_*_handle_queue() as
+long as dd->stopping is false.  Rejecting new external requests under
+dd->lock before waiting (while letting queue_task drain queued items) and
+waiting with wait_for_completion_timeout() instead of an open-coded
+msleep(20) spinlock loop would avoid both the 10-second starvation and
+the 20ms polling stall across all three drivers.
+
+[ ... ]
+
+> +	synchronize_irq(aes_dd->irq);
+> +	tasklet_kill(&aes_dd->done_task);
+> +	tasklet_kill(&aes_dd->queue_task);
+> +	dmaengine_terminate_sync(aes_dd->dst.chan);
+> +	dmaengine_terminate_sync(aes_dd->src.chan);
+> +	tasklet_kill(&aes_dd->queue_task);
+
+[Severity: Medium]
+When quiesce times out (or a DMA callback or done_task returns early on
+stopping), what completes the active and queued requests and unmaps DMA?
+
+Nothing dequeues remaining requests from dd->queue or completes the active
+request with -ESHUTDOWN, leaving waiting callers hung permanently.
+Terminating DMA/PDC also skips atmel_aes_unmap() (and the equivalents in
+atmel-sha and atmel-tdes), leaking DMA scatterlist mappings, leaving
+in-place truncated sg->length values unrestored, and skipping
+atmel_sha_authenc_abort() when AES_FLAGS_OWN_SHA is set.
+
+[Severity: Medium]
+Does dmaengine_terminate_sync() actually synchronize DMA completion
+callbacks on Atmel/Microchip SoCs?
+
+Every in-tree DTSI for these crypto blocks binds DMA to at_xdmac or
+at_hdmac, and neither driver implements .device_synchronize (nor kills its
+completion tasklet in terminate_all or free_chan_resources), making
+dmaengine_synchronize() a no-op.  An already-queued or running DMA
+completion tasklet can execute atmel_{aes,sha,tdes}_dma_callback() or
+atmel_sha_dma_callback2() after dmaengine_terminate_sync() returns, racing
+with tasklet_kill(), SWRST, clk_disable(), buffer cleanup, and devm free.
+
+[ ... ]
+
+> +	if (aes_dd->flags & AES_FLAGS_BUSY) {
+> +		aes_dd->flags &=3D ~AES_FLAGS_BUSY;
+> +		clk_disable(aes_dd->iclk);
+> +	}
+> +}
+
+[Severity: Medium]
+Can this unlocked AES_FLAGS_BUSY check underflow aes_dd->iclk (and
+likewise in atmel_sha_quiesce() and atmel_tdes_quiesce())?
+
+*_FLAGS_BUSY does not strictly bracket the clock enable lifetime:
+handle_queue() sets it before atmel_*_hw_init() enables iclk, and
+atmel_*_complete() / atmel_tdes_finish_req() disables iclk before clearing
+*_FLAGS_BUSY.  In atmel_sha_authenc_start(), a failing atmel_sha_hw_init()
+also leaves SHA_FLAGS_BUSY set even though iclk was never enabled, so
+quiesce will underflow the clock enable (and prepare in atmel-tdes) count.
+
+> diff --git a/drivers/crypto/atmel-sha.c b/drivers/crypto/atmel-sha.c
+> index d7f5c1b7c91de..2cc2baf91f2e7 100644
+> --- a/drivers/crypto/atmel-sha.c
+> +++ b/drivers/crypto/atmel-sha.c
+
+[ ... ]
+
+> @@ -1055,6 +1064,10 @@ static int atmel_sha_handle_queue(struct atmel_sha=
+_dev *dd,
+>  	int err =3D 0, ret =3D 0;
+> =20
+>  	spin_lock_irqsave(&dd->lock, flags);
+> +	if (dd->stopping) {
+> +		spin_unlock_irqrestore(&dd->lock, flags);
+> +		return req ? -ESHUTDOWN : 0;
+> +	}
+>  	if (req)
+>  		ret =3D ahash_enqueue_request(&dd->queue, req);
+
+[Severity: High]
+Can returning -ESHUTDOWN here permanently wedge atmel-aes when
+CONFIG_CRYPTO_DEV_ATMEL_AUTHENC is enabled?
+
+atmel_aes_authenc_start() enables aes_dd->iclk with AES_FLAGS_BUSY set and
+directly returns atmel_sha_authenc_schedule(), relying on its callback
+atmel_aes_authenc_init() to call atmel_aes_complete() on failure.  When
+sha_dd->stopping is set during atmel_sha_remove(), atmel_sha_handle_queue()
+returns -ESHUTDOWN without invoking that callback, leaving AES_FLAGS_BUSY
+permanently set, aes_dd->iclk enabled, and async AEAD callers uncompleted.
+
+[Severity: Medium]
+Should atmel_sha_authenc_schedule() invoke cb(aes_dev, err, false) when
+atmel_sha_handle_queue() returns -ESHUTDOWN, matching its !dd (-ENODEV)
+path?
+
+Otherwise, -ESHUTDOWN bypasses atmel_aes_authenc_init() and
+atmel_aes_complete(), leaving AES_FLAGS_BUSY stuck set and aes_dd->iclk
+enabled so all subsequent AES requests stall.
+
+[ ... ]
+
+> @@ -1445,6 +1516,9 @@ static int atmel_sha_dma_start(struct atmel_sha_dev=
+ *dd,
+>  	unsigned int sg_len;
+>  	int err;
+> =20
+> +	if (READ_ONCE(dd->stopping))
+> +		return -ESHUTDOWN;
+> +
+>  	dd->resume =3D resume;
+
+[Severity: Medium]
+Why is the dd->stopping guard added only to atmel_sha_dma_start() (used
+only by HMAC) and atmel_aes_dma_start()?
+
+Standard SHA DMA and PDC transfers use atmel_sha_xmit_dma() and
+atmel_sha_xmit_pdc(), and DES/TDES transfers use atmel_tdes_crypt_dma()
+and atmel_tdes_crypt_pdc(), none of which check dd->stopping.  An
+in-flight handle_queue() caller that already dropped dd->lock before
+quiesce timed out can still submit DMA descriptors or enable PDC after
+stopping is set and the hardware is reset.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231055319.2177=
+693-1-0xbeac@gmail.com?part=3D1
