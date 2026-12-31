@@ -1,101 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696311;
-	b=UKORX5q+OGk6hRjMnMyL8W3ac5sl661canD2FHZPAp3aQp3p6ynw+PQNhp7kv4730i0g
-	 jk4J+/e17O9iiMyR7cAU5oZdX1dtPDAaf0CkjWx/bEQtAqtYjUWFscmUN0TOE8rFRr6z3
-	 PJ68NVP5kuvGop/NGFEU1eQDm22qWBuWzqI7od+/OBB1X2uR82M8nhv6jAsUlgLwCqwxH
-	 bNqi1THYRIMVhYYnOyD8JiSxq8KlJ5efdmJ1isRqnW3iJi8fLRZUsWNd2YNOvoLMcakB2
-	 Qb5vsJcMzZhnc+NOxpp3p6r+M2Y0uTDHblQ+oOAAqf4hEZYygRYE0118v6TWQVfZQqw==
+	t=1798696321;
+	b=XyoFTFiFVkS7Z26+n/c99keK1jAjkiNlNK4jPlNRoh14pJqIfkjcqeMwJh7Jaw67qayG
+	 MBnMY9yW8kgzj5TN1FacB+FRI2+aUxtbLR4RVfJCzIu0KzmZ8Hm9FNXEv+K9w/BbJJSLw
+	 O8RPDujPLMyDSZH/rehYfqRc2uF1V9kkpQweRRPuVTE/5i6SdmtBPBLdRl0AZO+zKz+UX
+	 p9u20X5gWqxQ0tkKWXaF4I8smultRVTUX7cU8AdDnkP8oBOPnmL5XRyOXzOeQ6slgasEm
+	 dIJF0begcXZ7hAzRZ4pBJCRuayzxVUsja53FwXSSxm6dVtYLscZwHGIbCsX+jGfaR4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696321;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
-	b=3apyrmCIOB9ezUbvzc5F+NL01imnxIM8+UnmvzNfeDnvSdPtdIXpNwE+HEOfJjD0KWC7
-	 oLMh7QQ5yeYdu56zazHyDst181wkh9cTiiC6JXlT9PVzoEk8x2Taf1YB4Ed46y0lP8wJO
-	 0Fg9LMSMtzpDiZK9MrmU3739FIlAj/yLXob9I0p/O5bsNSc0uC/b0do5WuBD/VpktNRNo
-	 aOOem3wbF5b4xJJp4LyNCYHUS7fW2M0tcmQwUYz0HUNj8y1Hvb8SaXkHfuvxQ7CvcmYQ5
-	 V/4FtaS/N1uZUGYrPIDqbmSyWRbZDBdHtwBY8wjvyPsHwCKx9vVRHRbKidSRAC0oTyg==
+	bh=aBIO8XP8xmdkvivVJcAOW0ku6mN6eMEKNTcSuaO5LAY=;
+	b=z03ApCHp0x1j61w/PanpRQTg0gdOMPsJvm6YqM7DonI8efUidh2cnH+GW0YIK1926z5H
+	 QxfCGlC9+Oeer+U7IjObOYHBCl5EUBfBBuoq+VQVJwBmwLH77YoER+o5h1HNc7a61HrFB
+	 d/9J4FSrg5HsqTOYQsflokl7KtwaurKE2GSSKHwq8Q0sZ6wJRwaaz40g2dq7bvQT2d12u
+	 ODCQWzr9Z3hQ22B4uX8glKAS5BtGbDhAtWjBr7R86Q9hBNLSBB+Ot4cveblWGkR5YBZ1K
+	 N4JmIVPCAnRu3Sbckdb8WHCmpHMdDn66l/7NdcxJxt4/QRcRh4Snwpvnmw+/b8h2Eqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIcfsagm;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcyk1XVR;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC20606A31F
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 05:51:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC20606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1A2606A685
+	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 05:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1A2606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIcfsagm
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bca557f9adso1343095a91.1
-        for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 21:51:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcyk1XVR
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso3794653a91.1
+        for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 21:52:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696311; x=1799301111; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798696321; x=1799301121; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
-        b=ZIcfsagmRccxYUIKTTlCsD8n9VHxwCgxxp66xRRVH66RhxBMfqePGTT0DtWE9nKFIS
-         UXOHT2ALbIr4NG+wEGh3Gyi3eSzB6yvkEAQRZh+e8NNH/zmAPfW7gN6P4D0G9zfpEiXt
-         hHaYd2cfgiRNQasILo3sB6q/cr3rVWhRwN3+ghdNfWiYb5Cuo1ARu0Ku8HDzrCmy+fOa
-         HqDHzHetsEUVS12RN60Q6ZCV6+b+FUffnLqTcDS3woxmtHnRHPmszeIErGnFKtCSWbM2
-         E7lBO6e9g8HbUjVbqpYjaKwELpnNqZuaOKp9//PcPaO+g6tBlDAvsu9/t2uAjq76QSc3
-         /5GA==
+        bh=aBIO8XP8xmdkvivVJcAOW0ku6mN6eMEKNTcSuaO5LAY=;
+        b=zcyk1XVRauYPTM3HGNkkChlw9/mc+6hhsIdoF5eM7XpiHmT/J8BFRck8JXwmjaNRV4
+         STH/18SKLh/kwcFuDPbqmp205/UD1IW13ubKdy3SYfQQsxKtKK+2bde6B/BeSP53torf
+         bejN9DaZoAZgG0GeIN4YaLsMRuC567kvWkYVLkU4WcLNL24LNWYy8kt/p05enSElhQGF
+         bXmZ4Zrd+3o0XRgWHTlnYaUb5JzFvOwsTWv5Tm90JpiTnlepvXAi62RuzwtYyFb6xg/n
+         tPCGEsahvFQ3qJc1/onDkhsVmKZLwTOvsPqIBpI0aEe3WRlV8bghEWRJW3LtXX4EQczL
+         OBPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696311; x=1799301111;
+        d=1e100.net; s=20260707; t=1798696321; x=1799301121;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
-        b=mAzaZU5Dv55WD2XmXYgVK68IBT7EtRFEq1LXXenv35bdLjbkdH8tgosm+zrOvhKoPU
-         CtuBv48oHEzCNmAAoO7HvXPb5D4eDCdtJ6Hw+qNFBXhfHi+DcQGJo4VFXruKFbCCj3j8
-         QhH59M8HJix8LxcA7sJCKwwMChDHIeoEbsFsicxJz5lkb1MC9766PF5Guw/JqDjaX24r
-         wcxI8tg0PLe9inxkBzyBxMHEErqyTo3E8h8WsbU4HEqnB7lXVi9iSLzwIb2/CvlraRzB
-         KxVSttw1M1hTn0kuYbb0vQ3OdqMW2uoG5L47UeyMxuUizKBAm9NPkQwvr+QOorxqc2dQ
-         NGUw==
-X-Forwarded-Encrypted: i=1; AL+hErHm3lRiCt/SsQS8oRuOx4MAfeWDWFLjaEdu+GHiFgpFbJ5wZNGiAaVm1VUUcbOFhj9EiwM/Pg6vp3N0OFk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHR7ZkRkGlapSyAe+jLxHKm18sATn/haD+34dXV9VcKgi4QRLYh
-	e8BpjjHnalJj4foZ9Ri7me5t0gDvA1tPO9D16V/LGlWdZDGHjQbytmvr
-X-Gm-Gg: AZFdTZeWe4tDEVCaghSfWvlVyHyXFVFdxo0HSxZMr+f3qGXOkLjFRp4bsPDDgnwCtdC
-	RmnYLt6Kt0lMHSbKbrtmcsAqs/763v9q4S7ecLBIe6qnfwoFdSVKG7G6eaRm8Bu7T1exVB7W2Il
-	9XqIHk0TryOXtdoUcE9N/D15WGjdzXYDR7XRkBwMi0SmY78SqFr0EEvRGUT4tpb5R/AH/rIlHbD
-	YRGUEXvL97MsDjLZuonszDvJ/67oTpuJFbKcQpyTamKq7K9JlaaZvwm0V9W6vqoUwq1Q1ZrRQyf
-	fiGrb5RztcMfRvBtt2VarbkphtB7Olw99SQdqAOlH6vySIuI+AMBczNnMuet4KcmOE9SwOgizwV
-	+4P6qYF96evMzZKJmFDBoBdqdCS4FK7kBBOsEKcJXSlpQkrl0M7FlAAu7nR5Uv7yCXeiumL2b6X
-	yBN9UhtqYYZi9gcNO9u09dKPTedLaOjAu5TzYjKJT/y5iWrauG+PUf+lhIfbZXq7BVn4QJ+6I6P
-	G8GsQ33BoeMXGqcl7zWTWCDvFkEgBhBZF+tsyLJdi4szK9+n0ZWayW3E6zJiDQPpbuWLqcvmiiN
-	1jsEqDt9RdJdIUH2jO3J2G9aU4YAO7kMAJc=
-X-Received: by 2002:a17:90a:c097:b0:3bb:b5bc:ef80 with SMTP id 98e67ed59e1d1-3bbbb450b1bmr15362663a91.14.1798696310685;
-        Wed, 30 Dec 2026 21:51:50 -0800 (PST)
+        bh=aBIO8XP8xmdkvivVJcAOW0ku6mN6eMEKNTcSuaO5LAY=;
+        b=ZUP1G127A0SK3GZ9vnvixYIllhVTa8rIfeCVSp8OV9D8sxOH2SyqoOcMEU0Gmnyk0I
+         waCuFRDEGmoPsv6eX/61vRRqP8Nrs2/dc1BModbAbf2iBmVMQkJNuJiKisWgcKr5uMKc
+         195W3UTAI33YQ+0p5I82/TAAhEQxZak0OrNP7ekTnU8nCFrlcOLktua4OlOpU+rLNHCA
+         NNzfZwssXUwcbayQ8KzEcCAcHedpMAQZoVuOwzuj31ssbzEMZzV4c8By30kAkhyKslC2
+         7JST4mt4p2PK1qK7+izRhwtyDDxAT9RECqbit1DRok0oeeLKy5ukqh2I7wga6id6zHQ3
+         D5oQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMs2UqhzPa563RzZEFzG23vOtBRfb8SPI1twUi6DyEh/uU4vdEQPpMA4IiKhV29khm6YTjZufaM2NZ32k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcgm9xdxNsYhOBDXidYGDWWa0Q7ptKAkjgJ+7dSp0Ifih+UQoP
+	wS/q8+GqvTi+E0aAtsgVdcTBbLDdV4OboJzmwaz/BMCM2YzLNz7fhFHU
+X-Gm-Gg: AZFdTZc3sVLXh8JMf6VZnl9tzNBuiauX1n9fAj1g7RiAPLK7J3v2KDrxvsC753EJ7ZT
+	KBhzS98oYg2pKh51EMs4DwCM2esBBENbevV4VZOQQeB+TUdnlNOsRx8tt90OIGjcWs/6QnLkY2M
+	lNEPid14pVout424ssfz1ebgy0S+AT+2PsmVIWg6lpoJcivOaLnPWMoOWfi/yyyXHPeuOVGnZRW
+	N88SOLuaQQ0jDm4ydKuW8aSLwVdspYCSPSrQgomdSx9EkJj5NshiAdX7CJlqMph//+qh7iFAWQx
+	TI6Voo/wqJ9mVRl8RCOvNYFuS7l8Nyy7LX/v2Maqi1ZFs7gVgDfDnglG128mpSP5Bo8M/4SPkKx
+	d7V00nUETM96nhv88m+ORsutVIuStXOxVCE8B+L3WWPpdRHwmMUzRH6dbQ39/mCy/ksDelXN6+p
+	dua+ZnM2PM+1htv2sn6Deh/qQYnGoIurZnDyFWW50yfspZV5zMgi71wNWpahlcX0qneobXXm7gm
+	7c038qnAAOwFXreOlLkkCpjeV8UGeQGamMc3NwA022It5/lCnY0RDlE1wm4ubmmkeyCoXaEW+Df
+	uPxzUNBmNB/9nczDsQ67HLrmlAWEA7z+w4c=
+X-Received: by 2002:a17:90a:d2ce:b0:3bb:758c:9d51 with SMTP id 98e67ed59e1d1-3bbbae9fa73mr21119327a91.6.1798696320639;
+        Wed, 30 Dec 2026 21:52:00 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm63618791a91.0.2026.12.30.21.51.45
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9c27e43c6sm62095671a91.12.2026.12.30.21.51.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:51:50 -0800 (PST)
+        Wed, 30 Dec 2026 21:52:00 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: Neal Liu <neal_liu@aspeedtech.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S. Miller" <davem@davemloft.net>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	linux-aspeed@lists.ozlabs.org,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Corentin Labbe <clabbe.montjoie@gmail.com>,
 	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_acry_remove()
-Date: Thu, 31 Dec 2026 13:51:43 +0800
-Message-ID: <20261231055143.2176681-1-0xbeac@gmail.com>
+Subject: Re: [PATCH] crypto: atmel - free IRQ before tasklet_kill() on remove and probe error
+Date: Thu, 31 Dec 2026 13:51:54 +0800
+Message-ID: <20261231055154.2176781-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-293000@kernel.org>
-References: <20261230153458.1757591-1-0xbeac@gmail.com> <sashiko-outbox-293000@kernel.org>
+In-Reply-To: <sashiko-outbox-293019@kernel.org>
+References: <20261230153518.1757883-1-0xbeac@gmail.com> <sashiko-outbox-293019@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -111,22 +109,36 @@ Hi,
 
 Thanks for the review. The finding is valid:
 
-> - [High] crypto: aspeed: freeing IRQ before crypto_engine_exit() breaks
->   remove()
+> - [Medium] crypto: atmel: devm_free_irq() before masking HW IRQs and
+>   quiescing tasks
 
-Agreed. aspeed_acry_unregister() only stops new algorithm lookups and
-does not drain queued or in-flight RSA requests in
-acry_dev->crypt_engine_rsa. Freeing acry_dev->irq and killing done_task
-before crypto_engine_exit() prevents active requests from calling
-crypto_finalize_akcipher_request(), causing crypto_engine_stop() to
-stall for 10 seconds, return -EBUSY, and leak engine->kworker across
-devres teardown.
+Agreed. Unregistering the algorithms does not drain active or queued
+requests in aes_dd/sha_dd/tdes_dd->queue, so detaching the shared
+level-high IRQ before quiescing tasklets, DMA callbacks (such as
+atmel_sha_dma_callback() unmasking SHA_INT_DATARDY), and hardware
+interrupt masks can leave an unmasked interrupt asserted with no handler
+and leave iclk enabled across devres clk_unprepare() (or leaked in
+atmel-tdes).
 
-In v2, I will keep crypto_engine_exit(acry_dev->crypt_engine_rsa) before
-clearing ASPEED_ACRY_INT_MASK and ASPEED_ACRY_TRIGGER, freeing the IRQ,
-and calling tasklet_kill(&acry_dev->done_task), and switch from
-devm_request_irq()/devm_free_irq() to plain request_irq() and
-free_irq().
+In v2, I will switch all three drivers to plain request_irq()/free_irq(),
+serialize clearing AES_FLAGS_BUSY/SHA_FLAGS_BUSY under dd->lock after
+clk_disable() (matching atmel-tdes), and add a shared
+atmel_{aes,sha,tdes}_quiesce() helper used by both remove() and err_algs
+that:
+1. Drains in-flight and queued requests while the IRQ, DMA, and tasklets
+   are still active, then marks stopping under dd->lock so handle_queue()
+   rejects any further starts and the ISR/tasklets/DMA callbacks do not
+   re-arm work, start new DMA, or unmask interrupts.
+2. Runs synchronize_irq(), kills both done_task and queue_task (fixing
+   the inverted kill order in atmel-sha), terminates DMA channels with
+   dmaengine_terminate_sync(), and kills any tasklet that a pre-stopping
+   DMA callback may have scheduled (queue_task in AES/SHA, done_task in
+   TDES).
+3. With iclk enabled, masks all hardware interrupts (*_IDR = ~0U),
+   disables PDC when !has_dma, resets the block (*_CR_SWRST), flushes
+   the posted writel_relaxed() via an *_IMR readback, and only then
+   calls free_irq() before disabling iclk.
+4. Balances iclk disable if a timeout still left *_FLAGS_BUSY set.
 
 Thanks,
 Yuansheng
