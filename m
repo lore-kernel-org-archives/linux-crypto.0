@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703619;
-	b=4FDDf/UycOumFKxIjcBTmZz3jgLBXG0duM304YauP/BXnl9WolOllNv6j4ke36IhY91w
-	 AMHioumIESYvFSrrST7ugk0Lh7HfAxwtmYhgiqttUug+KnrL1peXjMbmkuAVe3obGZrwj
-	 5+u7cQTEbmmxsZ1w9+nxADK7EiijytuXCSptFn33WQ5t93+Ga7eV8M1i863rmqoOGeF+1
-	 g9MoC4pCz3Vd2hmE1PtqesVKRByBFtJ/+2LwYPauq/nwqeZvjHD/48PByIg0wdFahZhOl
-	 FeMOqSv/0yf0GcnXlblNOEyUSPM/DUDcsSku8eClxhdQgCudoqQv9SgvPtl5CJZAtaw==
+	t=1798707691;
+	b=IFb9iJVPK7u1qDmHrzElYJ3FHhG53vyvVhn2ixWDyrz9A+V2Mq+kSLixnKkVUUZNSNJC
+	 oexs6lVOw/9syhoYx/0gFhF37gIA2OO8RTEI1SExA4h3kUR2q4xYNGF92YWw0TPCo7Lwb
+	 dcVbnWy+dXlP6NTTAo3IYl0WKyKn4asShPyRz5rlDjx2L8LQUdhiGqanTISMqSZVuNAy1
+	 9dpeiIPjSyG1dTlY1AOWcfajfR0Ov40Cb2fxWbQMxgrNDBP2FUsotn9TnC90jxgPOUdTI
+	 pyq/UD37vuixhb12zy3jVmHBlyOmilpQHClIlJ42FYQAPUHsXq96m0aBIShpQaO9abA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703619;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=olxAgyirgYPWpVQ4PHt0z9MC80CYOfvhy7/7Rp3nvYw=;
-	b=I3cEpf0xIcHuUTSFuR3AbhEiXXkvWXxTDyQ22QaaACXX6MLG7rOm3FBkw2sKx2tOnjAO
-	 9PHDAPvYtetLtkTS3vO/x2jM8vaX87kJoeXXn4HW1vsagtDCxOoWf4y2rhXld4ZUdDvEO
-	 QmilqnqidbtPe8Iv6IzTn6wiT+WGJWC5UwZTMk1PN5z5TkpuSOPIrhgPhH7XO1I5G3xl8
-	 1l2gx1Mghp8slYS4Bo+RHxpokJ9EWUlPTsVyXsjQfe8JpjRzsuUwJGL95Iz/0ki+uwUZq
-	 4OvpY+7QUtja2P+C4pQKkoEj1dLSD/gpQqDWLLRkC/EGELnUHAbpCpd5P+aPZxqoR/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707691;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=LSQ/pNjqbtGYh1XCV0Ff/K8rLigJQsCQxPJbfRY/DNk=;
+	b=sVBOj8akqHCARBPZeXKTQOA791wbdWXGhlnegMjXANFD2cacnfW+2BPplQ1BHprarheX
+	 daxNc4aJoLX7MXoT2yOFRm8JJvgLYVJSin3WkYd2IZhcag52qQYLsnH3mq9QVDdzNlKBC
+	 0lbLOWhyr6c8/oXqNuNy82t1vFW13haOZxVo5jr83kk7qN3SjSp5WFFtDT7sDv4CrHtxb
+	 1tEhgKOaZ9ZbwbA8NvMNp0gNEL0Y2aZP+paIVozdlk01OaopsqdDIg8bGABrmk4jxPnM6
+	 0YqcEQmjKFYpN1oVFj4FQqwMQwpUG00hM5f8fY6npyekCRk7T/ubJ2FzeM8/dQIm0jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iO2oEHhA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.65
+Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FE2606A683
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 07:53:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iO2oEHhA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A26A1F000DA;
-	Thu, 31 Dec 2026 07:53:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798703619;
-	bh=olxAgyirgYPWpVQ4PHt0z9MC80CYOfvhy7/7Rp3nvYw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iO2oEHhAs45SWc497GuQ2hUeW7NbyWM5DRGQzpmyvIG0QN1qw1wuPeRb6xXC3r915
-	 zHOWckBHGMi0mInOprpV/ld9/hiidEbhug1Fss+lVFa0g1Mb0PiWT4YbkLTLkM7mK/
-	 CcmR0J8qW4VdOIPxbwgHo3yB8M0+wi4mxjoIFTR55liEL8gjcxiwN6xee8Ztacy7oC
-	 saYSpZqPR9RhAh80JtSrp69anyDQIwXJnvLgA79QIqkRLZbhnIIB7KR9VvV9EU3sZQ
-	 bO2P/2JyjAd5Bw72mhGaUMHmul2c6KTu5hVINRKi36i11MdikIUueB9NEdq2JyVVMI
-	 +noV7cBl7Awcw==
-Message-ID: <sashiko-outbox-293692@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on
- remove and probe error
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuansheng Yang" <0xbeac@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Nicolas Ferre" <nicolas.ferre@microchip.com>, "Alexandre
- Belloni" <alexandre.belloni@bootlin.com>, "Claudiu Beznea" <claudiu.beznea@tuxon.dev>
-Cc: "Corentin Labbe" <clabbe.montjoie@gmail.com>, linux-crypto@vger.kernel.org
-In-Reply-To: <20261231073653.2236148-1-0xbeac@gmail.com>
-References: <20261231073653.2236148-1-0xbeac@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6188D606A683
+	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 09:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6188D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-523a019c58fso523949fac.0
+        for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 01:01:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798707690; x=1799312490;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LSQ/pNjqbtGYh1XCV0Ff/K8rLigJQsCQxPJbfRY/DNk=;
+        b=olXneF7xNqv0/Doq7OcJ5cu0jJz0Z8eed/C4Xa8eOQI2CHdvRttL1OHb96Xet7+mTq
+         r/zYZ29WFUynbi6HzBciudBzHt2+9RWYXmVRU4mcINlr+KXqjS6jQKW18Gbux+yUBDwe
+         9ERgMGETA961vLSU46gyy6oRU/Q+R8CUm3ytXCpNW9yM7HOUjf0V3CknIuBNIgfyhr4h
+         ESqmr7x8okjsFr8HJE72/qkZXAGLwWcNxRCLcO6Vngm4gefy7fRGuDl9YEDD1/Nf15IX
+         Z+dqmp+spTAFga6uxbuZp2EszW3SLoivb1keEv17Rm6j0CywFNKjx87Q/kYybvu1HVBP
+         +wQw==
+X-Forwarded-Encrypted: i=1; AL+hErG51uI7jCuObHHy9POWAq/yo5vofttoU8+29pglYvk2DGD17p85ut12i8wzm9WOKS2HFFr4o8dElxH2jsw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCS2qkOfBDK+deowVnpdDKrQJ/0zTWtQh0A2bzqpXVlTO7kH6H
+	/jD/m/QUkln3+J811EqZqKpF/TgGUBJhoaolIzVB3Vz9kWTcsMt+K5JQ9ecs1+hoj7mqSqHrcaQ
+	XN5J8PDtIohuloi9mVfcHXRyHILJcF1Eo+B6fcj4FQuEmw7yGKxB8C8loOqY=
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,216 +58,153 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 07:53:38 +0000
+X-Received: by 2002:a05:6808:660c:b0:599:db03:f533 with SMTP id
+ 5614622812f47-599db03f820mr253591b6e.15.1798707690444; Thu, 31 Dec 2026
+ 01:01:30 -0800 (PST)
+Date: Thu, 31 Dec 2026 01:01:30 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b3619ea.2d87765f.1a89df.0022.GAE@google.com>
+Subject: [syzbot] [mm?] KMSAN: uninit-value in sw842_decompress (3)
+From: syzbot <syzbot+c57728cc946747c9f5fd@syzkaller.appspotmail.com>
+To: davem@davemloft.net, haren@us.ibm.com, herbert@gondor.apana.org.au, 
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] crypto: atmel: premature quiesce_done in DMA callbacks and
-  untracked TX DMA
-- [Medium] crypto: atmel: hot-path spin_lock_irqsave proliferation on
-  dd->lock
-- [Medium] crypto: atmel-tdes: unsynchronized DMA terminate in
-  atmel_tdes_crypt_dma()
-- [Medium] crypto: atmel-aes: sleep-in-atomic terminate_sync in
-  atmel_aes_dma_start()
---
+Hello,
 
-commit fdfac7b779f658638abdc32f15071b5b61d7a1f2
-Author: Yuansheng Yang <0xbeac@gmail.com>
+syzbot found the following issue on:
 
-crypto: atmel - quiesce hardware and free IRQ on remove and probe error
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=140f51ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
+dashboard link: https://syzkaller.appspot.com/bug?extid=c57728cc946747c9f5fd
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-This patch switches atmel-aes, atmel-sha, and atmel-tdes to plain
-request_irq()/free_irq() after DMA and buffer setup, and adds
-atmel_{aes,sha,tdes}_quiesce() to drain active and queued requests via a
-completion before masking interrupts, resetting the hardware, freeing the
-IRQ, and killing tasklets.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-> diff --git a/drivers/crypto/atmel-aes.c b/drivers/crypto/atmel-aes.c
-> index a321dcfcf561d..d86de33193a1f 100644
-> --- a/drivers/crypto/atmel-aes.c
-> +++ b/drivers/crypto/atmel-aes.c
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/dc93d7dc8743/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/e63cc7dc2670/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/28639e7c025c/bzImage-a79543c1.xz
 
-[ ... ]
+AI-generated root cause summary:
+KMSAN reports an uninitialized-value read in `sw842_decompress()`
+(`lib/842/842_decompress.c:306`) on the 5-bit opcode `op` loaded by
+`next_bits(&p, &op, OP_BITS)` at line 300, whose origin points directly to
+`alloc_zpdesc()` (`mm/zsmalloc.c:299`) inside `zs_store() -> alloc_zspage()`
+with no intermediate `__msan_memcpy` origin chain. Static audit ruled out the
+obvious hypotheses: `mm/zsmalloc.c` is KMSAN-instrumented (not excluded in
+`mm/Makefile`), `obj_write()` and `zs_obj_read_sg_begin()` use matching offset
+and `ZsHugePage()` calculations, `zs_store()` holds `zspage_read_lock()` across
+`obj_write()` on reused zspages (and new zspages are not yet published or
+movable), `__zs_compact()` and `zs_page_migrate()` hold
+`zspage_write_trylock()`, `zswap_store_page()` handle/xarray lifecycle is
+consistent, and `lib/842/842_decompress.c` bit-reader helpers properly bound
+reads against `p->ilen`. Because the verified code paths appear sound, the exact
+trigger that left the byte read by `next_bits()` with the original untouched
+`alloc_zpdesc()` KMSAN poison/origin remains inconclusive (potentially an
+elusive race, state corruption, or KMSAN metadata-propagation edge case not
+captured in the report).
 
-> @@ -534,10 +574,22 @@ static inline int atmel_aes_complete(struct atmel_a=
-es_dev *dd, int err)
->  			atmel_aes_ctr_update_req_iv(dd);
->  	}
-> =20
-> -	if (dd->is_async)
-> -		crypto_request_complete(dd->areq, err);
-> +	spin_lock_irqsave(&dd->lock, flags);
-> +	dd->flags &=3D ~AES_FLAGS_BUSY;
-> +	if (crypto_queue_len(&dd->queue))
-> +		tasklet_schedule(&dd->queue_task);
-> +	if (is_async)
-> +		dd->active++;
-> +	else
-> +		done =3D atmel_aes_is_quiesced(dd);
-> +	spin_unlock_irqrestore(&dd->lock, flags);
-> =20
-> -	tasklet_schedule(&dd->queue_task);
-> +	if (is_async) {
-> +		crypto_request_complete(areq, err);
-> +		atmel_aes_put_active(dd);
-> +	} else if (done) {
-> +		complete(&dd->quiesce_done);
-> +	}
-> =20
->  	return err;
->  }
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c57728cc946747c9f5fd
 
-[Severity: Medium]
-Does tracking dd->active under spin_lock_irqsave(&dd->lock) add avoidable
-hot-path locking overhead across all three drivers?
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c57728cc946747c9f5fd@syzkaller.appspotmail.com
 
-In atmel-aes, an async DMA request with K transfers goes from one dd->lock
-acquisition to 4 + 2K IRQ-disabling lock pairs across handle_queue(),
-complete(), dma_start(), and dma_callback().  atmel-sha and atmel-tdes
-incur the same per-request and per-DMA-chunk locking, with atmel-sha's
-slow path adding two extra lock cycles per 256-byte SHA_BUFFER_LEN chunk.
+=====================================================
+BUG: KMSAN: uninit-value in sw842_decompress+0x78f/0x1860 lib/842/842_decompress.c:306
+ sw842_decompress+0x78f/0x1860 lib/842/842_decompress.c:306
+ crypto842_sdecompress+0x46/0x60 crypto/842.c:53
+ scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
+ scomp_acomp_decompress+0x30/0x40 crypto/scompress.c:286
+ crypto_acomp_decompress+0x598/0xe10 crypto/acompress.c:297
+ __zswap_decompress+0x388/0x910 mm/zswap.c:996
+ zswap_decompress+0x336/0x470 mm/zswap.c:1034
+ zswap_load+0x1b3/0x6c0 mm/zswap.c:1771
+ swap_read_folio+0x9d5/0x13d0 mm/page_io.c:513
+ swapin_sync+0x1b1/0x210 mm/swap_state.c:768
+ do_swap_page+0x13e7/0x8a70 mm/memory.c:5118
+ handle_pte_fault mm/memory.c:6775 [inline]
+ __handle_mm_fault mm/memory.c:6924 [inline]
+ handle_mm_fault+0x3256/0x7760 mm/memory.c:7091
+ do_user_addr_fault+0x181f/0x2610 arch/x86/mm/fault.c:1343
+ handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+ exc_page_fault+0x70/0xb0 arch/x86/mm/fault.c:1536
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:595
 
-In addition, active and stopping sit at the tail of struct
-atmel_{aes,sha,tdes}_dev away from lock and flags, pulling an extra
-cacheline under dd->lock on each update.  Using percpu_ref, or an atomic_t
-counter checked only when unlikely(READ_ONCE(dd->stopping)), would avoid
-acquiring dd->lock on the data path solely for teardown tracking.
+Uninit was stored to memory at:
+ next_bits+0xabe/0xd90 lib/842/842_decompress.c:118
+ sw842_decompress+0x1bc/0x1860 lib/842/842_decompress.c:300
+ crypto842_sdecompress+0x46/0x60 crypto/842.c:53
+ scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
+ scomp_acomp_decompress+0x30/0x40 crypto/scompress.c:286
+ crypto_acomp_decompress+0x598/0xe10 crypto/acompress.c:297
+ __zswap_decompress+0x388/0x910 mm/zswap.c:996
+ zswap_decompress+0x336/0x470 mm/zswap.c:1034
+ zswap_load+0x1b3/0x6c0 mm/zswap.c:1771
+ swap_read_folio+0x9d5/0x13d0 mm/page_io.c:513
+ swapin_sync+0x1b1/0x210 mm/swap_state.c:768
+ do_swap_page+0x13e7/0x8a70 mm/memory.c:5118
+ handle_pte_fault mm/memory.c:6775 [inline]
+ __handle_mm_fault mm/memory.c:6924 [inline]
+ handle_mm_fault+0x3256/0x7760 mm/memory.c:7091
+ do_user_addr_fault+0x181f/0x2610 arch/x86/mm/fault.c:1343
+ handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+ exc_page_fault+0x70/0xb0 arch/x86/mm/fault.c:1536
+ asm_exc_page_fault+0x2b/0x30 arch/x86/include/asm/idtentry.h:595
 
-[ ... ]
+Uninit was created at:
+ __alloc_frozen_pages_noprof+0x801/0x1160 mm/page_alloc.c:5606
+ __alloc_pages_noprof mm/page_alloc.c:5617 [inline]
+ alloc_pages_node_noprof+0x96/0x190 mm/page_alloc.c:5631
+ alloc_zpdesc mm/zsmalloc.c:299 [inline]
+ alloc_zspage+0x28e/0x1820 mm/zsmalloc.c:1048
+ zs_store+0x8ba/0x1fc0 mm/zsmalloc.c:1341
+ zswap_compress mm/zswap.c:950 [inline]
+ zswap_store_page mm/zswap.c:1550 [inline]
+ zswap_store+0x2888/0x4340 mm/zswap.c:1663
+ swap_writeout+0x720/0x1230 mm/page_io.c:249
+ pageout mm/vmscan.c:619 [inline]
+ shrink_folio_list+0x7264/0x9bd0 mm/vmscan.c:1857
+ evict_folios mm/vmscan.c:5451 [inline]
+ evict_folio_lists+0x47d4/0x6ef0 mm/vmscan.c:5630
+ try_to_shrink_lruvec+0x14b6/0x4000 mm/vmscan.c:5685
+ shrink_one+0x545/0xc40 mm/vmscan.c:5750
+ shrink_many mm/vmscan.c:5816 [inline]
+ lru_gen_shrink_node mm/vmscan.c:5903 [inline]
+ shrink_node+0xa246/0xb2e0 mm/vmscan.c:6928
+ kswapd_shrink_node mm/vmscan.c:7720 [inline]
+ balance_pgdat mm/vmscan.c:7891 [inline]
+ kswapd+0x4f2b/0x7800 mm/vmscan.c:8166
+ kthread+0x54b/0x600 kernel/kthread.c:436
+ ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
-> @@ -874,7 +936,8 @@ static int atmel_aes_dma_start(struct atmel_aes_dev *=
-dd,
-> =20
->  output_transfer_stop:
->  	dmaengine_terminate_sync(dd->dst.chan);
-> -unmap:
-> +drop_active:
-> +	atmel_aes_put_active(dd);
->  	atmel_aes_unmap(dd);
->  exit:
->  	return atmel_aes_complete(dd, err);
->  }
+CPU: 0 UID: 0 PID: 5240 Comm: dhcpcd Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
 
-[Severity: Medium]
-Can this error path sleep in atomic context and underflow dd->active?
 
-atmel_aes_dma_start() runs in softirq/tasklet context (for example
-atmel_aes_queue_task() -> atmel_aes_handle_queue() -> atmel_aes_start())
-and from inside atmel_aes_dma_callback() on dd->dst.chan itself via
-atmel_aes_ctr_transfer().  If the second atmel_aes_dma_transfer_start()
-fails after DMA_DEV_TO_MEM was issued, dmaengine_terminate_sync() calls
-dmaengine_synchronize(), which unconditionally invokes might_sleep() and
-must not be called from atomic context or from a completion callback on
-the same channel.
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Because at_xdmac and at_hdmac do not implement .device_synchronize,
-dmaengine_terminate_sync() also does not wait for an already-running or
-queued atmel_aes_dma_callback().  If that callback runs alongside
-drop_active:, dd->active is decremented twice and underflows to UINT_MAX,
-permanently deadlocking atmel_aes_quiesce(), alongside double
-atmel_aes_unmap() and double atmel_aes_complete().
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-[ ... ]
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-> @@ -887,6 +950,7 @@ static void atmel_aes_dma_callback(void *data)
->  	atmel_aes_unmap(dd);
->  	dd->is_async =3D true;
->  	(void)dd->resume(dd);
-> +	atmel_aes_put_active(dd);
->  }
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-[Severity: Medium]
-Can signaling quiesce_done from inside atmel_aes_dma_callback() race with
-the DMA controller tasklet and dma_release_channel()?
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-Neither at_xdmac nor at_hdmac implements .device_synchronize, so
-dma_release_channel() does not wait for the DMA tasklet to finish.  In
-at_xdmac_tasklet(), the callback runs before descriptors are spliced back
-onto atchan->free_descs_list, while at_xdmac_free_chan_resources() walks
-and frees that list without locking or killing atchan->tasklet:
-
-CPU0 (remove)                     CPU1 (at_xdmac_tasklet)
-atmel_aes_quiesce()
-  wait_for_completion(...)
-                                  dmaengine_desc_get_callback_invoke()
-                                    atmel_aes_dma_callback()
-                                      atmel_aes_put_active()
-                                        complete(&dd->quiesce_done)
-atmel_aes_dma_cleanup()
-  dma_release_channel(...)
-    at_xdmac_free_chan_resources()
-      /* walks free_descs_list */
-                                  list_splice_tail_init(...,
-                                    &atchan->free_descs_list)
-                                    <-- list corruption / UAF
-
-The same callback-signaling race affects atmel_sha_dma_callback(),
-atmel_sha_dma_callback2(), and atmel_tdes_dma_callback(); on module
-unload, remove() can also unmap driver text while the callback CPU is
-still unwinding atmel_*_put_active().
-
-Separately, TX DMA transfers in atmel_aes_dma_transfer_start()
-(DMA_MEM_TO_DEV sets callback =3D NULL) and atmel_tdes_crypt_dma() (in_desc
-has no callback) are not tracked by dd->active, so the TX channel can
-still be active when dma_release_channel() runs, racing with
-at_xdmac_free_chan_resources() or hitting BUG_ON(atc_chan_is_enabled()) in
-atc_free_chan_resources().
-
-[ ... ]
-
-> diff --git a/drivers/crypto/atmel-tdes.c b/drivers/crypto/atmel-tdes.c
-> index 562bff776a8a1..f8aec6e043aaf 100644
-> --- a/drivers/crypto/atmel-tdes.c
-> +++ b/drivers/crypto/atmel-tdes.c
-
-[ ... ]
-
-> @@ -403,10 +444,25 @@ static int atmel_tdes_crypt_dma(struct atmel_tdes_d=
-ev *dd,
-> =20
->  	dmaengine_desc_set_callback(out_desc, atmel_tdes_dma_callback, NULL, dd=
-);
-> =20
-> -	dmaengine_submit(out_desc);
-> +	spin_lock_irqsave(&dd->lock, flags);
-> +	dd->active++;
-> +	spin_unlock_irqrestore(&dd->lock, flags);
-> +
-> +	cookie =3D dmaengine_submit(out_desc);
-> +	err =3D dma_submit_error(cookie);
-> +	if (err) {
-> +		atmel_tdes_put_active(dd);
-> +		return err;
-> +	}
->  	dma_async_issue_pending(dd->dma_lch_out.chan);
-> =20
-> -	dmaengine_submit(in_desc);
-> +	cookie =3D dmaengine_submit(in_desc);
-> +	err =3D dma_submit_error(cookie);
-> +	if (err) {
-> +		dmaengine_terminate_async(dd->dma_lch_out.chan);
-> +		atmel_tdes_put_active(dd);
-> +		return err;
-> +	}
->  	dma_async_issue_pending(dd->dma_lch_in.chan);
-> =20
->  	return 0;
-
-[Severity: Medium]
-Can calling dmaengine_terminate_async() and atmel_tdes_put_active() here
-unmap active DMA buffers and underflow dd->active?
-
-out_desc is issued before in_desc is submitted.  If dma_submit_error()
-triggers on in_desc, dmaengine_terminate_async() does not guarantee that
-the transfer or atmel_tdes_dma_callback() has finished before
-atmel_tdes_crypt_start() unmaps dd->out_sg and completes the request.
-
-If atmel_tdes_dma_callback() runs concurrently or was already queued, it
-schedules done_task spuriously and decrements dd->active a second time,
-underflowing it to UINT_MAX and permanently deadlocking
-atmel_tdes_quiesce().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231073653.2236=
-148-1-0xbeac@gmail.com?part=3D1
+If you want to undo deduplication, reply with:
+#syz undup
