@@ -1,100 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798739961;
-	b=ndIT9tJOxNPp3yG/RqSMv0CSz4MnGpV6xmDlVjZ+R84SZmm2i0Hm9zht/tRYKiSM/N+m
-	 Q8fyynzVVnW/vcgeFNtToaqXhJpd1xjFoYgg4xZePnuzwSMLCQ+5cxnC6xeBdHixBvUKq
-	 4tfalEQvBVowMtzKHnorppuP/GEJ93U7Ny3acUdEGR/afmjynnRs7OMH3HHMHS1NnT1/9
-	 0s4LWtY2PAHQgMomUhiCkgw048OgNQEpGekXZBHKYhA2DvGmQGm2zYAHMHi1+Caem/qpY
-	 WT1oY0FySZ6uao2zxYqBPabqQVAN63insBlmPgJeMQZkVV42YncZkNXNIwrEvyAX6lg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739961;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798745678;
+	b=b21SrZlwzJhN7sjaqHuQB2qi/q/bpTOtP7rimTOAHMcLSy+C8ALlwG+xjfsxMu5YMPsU
+	 6jAHNjgEvVUHdVGIrthpcdCn0hKMmlhOtwy/CJXDobL7lH9gUoXU71hLmr0Nt+QZKpJ3j
+	 7CSq9gnl1soMg957n7yxJ6bcbDcOKoc5ItitkpWL44y9FZCgGbYnGr7vwMWqZbNvjkMMm
+	 OXxoit/ZUi83di90kOiPV44ojRclsG1RYh+uj7u3juJySc1JMlqzPLCQjJvDiDkGSgoQx
+	 Yu3MpLjSqcagI9YFgdQFOPnpNHMCfEQczVq5he4Vtw0XYBfPpeGfJbRD2Kc+1ZYIwSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
-	b=c0GBTtxdxpgEGYHCnKs9h1SD+4vdsKYWS+s5uqPIKvjscuu1/5knBpZDDn6K0q+YIinN
-	 5F05EZViXzKZfw53w0Z4aT+7aJbgbtmkM/i+7slCkG4zQhLKzpxtQuFeh3vnXBErP0uG9
-	 9JHTJtpYidcw87md/iBeHP+9FqOM7TB5gYES6ODDvuVO7Q7N3lmEH2GHFOizn888tKYHx
-	 RUFOveD4kOEf6dXh6gJy2tRuhT94YgGuRELsTv4bWEh+fcbc8MS3clfdpZn8GlJWyLVdT
-	 vh4b0BlyLm8WIAogGTqO0NFFNfddYCrcxd2HAHwQSr1KQK13mq9AH0ASQZeaU9uiW3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1ompMM2sdC1FowuqMSVEaq/MJx109v4fCvGxG78BE6M=;
+	b=KDwz7OI1/7ITwghA0jFLPGePfkv/WyU9ggfAcxA5YiAg9itgSl18ZjCRgJiuKff6Qr9T
+	 hJQXUbRLeqdZ7243k91Evy/lranNiORowzAJp43py2tMsEHYZLIf1MyZNVVpSZoc8AO41
+	 fzt7KGP48rVtRePqlq224QHjQiwkzZVxl8ZtZSOqm0A/1VyutrHUPswB0Y2lOjjYnsApV
+	 ogGcdo3BCHSTx3vyVXB2wLKZwS0X4hf3sMSnYr9vN3OOIuW4XE+kF8gx14YjQufDioFJ8
+	 e/EX82FG8dj+oHYcstXyHJ2Xcy7uys/Zw/6SupFF3fGaLrzaECjgjqnX+dXymGXhJoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0TyDl9ND;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owVAO6Pg;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D12606A683
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 17:59:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D12606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59930606A31F
+	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 19:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59930606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0TyDl9ND
-Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-681d486a0c6so2830131d50.0
-        for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 09:59:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798739960; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l1jzLZ5F1WYDSyk+8MqI+3nevM4vCWYmTlFlvI4dgkTi3ZBuT343prY0Su4YABViEF
-         IJ9fNyH2wi1bv128AbhBVNiTRUzibuKDXICLjfme7YL1Iids377PJmdKWBXJms8CThcE
-         KIsiCqqJCzj/QB5JuAfqwJNGP5RKnuoGqqqIJQqmzIH6GpEvqUDNsPyuODMBzLt5z5b8
-         JrdtsjOSEwB12bfZuv9FrERINWAUqu5xg5b3Q6HQU7Ru7k8EJu7uILQNnZZCFWTRpe4R
-         Y5XQvZQoUKRVmDAG/8bDXgsrQAC+TsjGNgUGstPYkvy5sS5s80niWhJ/HGKt0352xbtl
-         Sr1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
-        fh=sLhQFniNFVMn33W2JoZ2HA7mIEAsWtEDQ/cIEVsjwxI=;
-        b=jGlw473q1D2yf5jjnjhv0aGwjj8Y04shMg81T3am4N6VL2GuqZa/P+oVaXXw0dtVWW
-         2hSHm4YKlfrH2FkZhb/7t1j/Wn82qAuzEd4/2kNAfWRc+KF29pXbrUxapIA/M0YniAo3
-         1hgb3e7ZBI9OSBZALVdPaSGRH6hVK0WIbnt4yM7Z3jjvQxI3wSl4iNsydgiQSJAJicND
-         Ps2grIehQO1J/RrkrUb9aLRHsPjAg3yqHtUENLDKjdtd9OKSVzJvx7b+lVEVwcfjexd9
-         0nJZxuuJ6dFlsNiUOhrUUIGmYCE3xn3eOR3VD0RUjsCcyCK0b4wl2cIL7N5+e6seesq/
-         B+yQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=owVAO6Pg
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so7997505eec.0
+        for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 11:34:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739960; x=1799344760; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
-        b=0TyDl9NDM9c/lMvWjTQeWF4pd5olQf9VkMeDp350oZU3wZfdgpkYFSmnuOJ5BL8wZq
-         07MhymzPf7nSTY0oKl/hh49sHtuvOWY/2RJI5FeUGpElwmjf0X4c5/O+7tVUM38i1X6R
-         YepesB6xZMFs0gln7+xcAa4XFAJRyXEiewmBe2wBfY5v0U2PAuhXMFVmyI+QHYYYnWO5
-         QjcQxb7fjYyd6SuJ8BzQbU6XNCDe8w8wH5hVilCeRZVUukgPRez/D6IJnOJ7K6b7GsbM
-         q4LjkPgBNgOkI2kE7XqAEUmpk621p0owNTDk3f0xzPE3KmKBa2w7fzyRLtoqrAp6iDb6
-         Ys2g==
+        d=gmail.com; s=20260707; t=1798745677; x=1799350477; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1ompMM2sdC1FowuqMSVEaq/MJx109v4fCvGxG78BE6M=;
+        b=owVAO6PglCIISMLnFPgdkJz51UdcJ+FydxCbRyMr9dhbqbdX/gn/8WtdhED0ry8B9u
+         qmEovwnrnqSOxqjwjVpzD4TH+J1kLwdDSRUr1o4bywgm4EwhJJtjs4+bNVM4FlyhgtPV
+         Wdwb1uys9nVD08QVN6CTiu+qTS95qIj7dXzWz+P92uH1eY9q+KEaFvpWpfH15YbbL6TY
+         w3H9tRsdVqHsxAkgL4QFGSSafYGy4DzWml7Tx8VTl8HsRoDe9e1TJAoIfguDp3Cw3a1U
+         Va5JFYmfN8PUwpNxPmEsORA3ZrknZCIwuEOkKmU9V+Bg3n2zt7JAj+V4v1JeOY4XscIG
+         oXgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739960; x=1799344760;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ijyS+xjPxO5NEsCAY4T8DZGegt1/Y57O/H6ZCegmAUc=;
-        b=si7OadUrxp+2h3INf3msdtO+YLjOMND1brIDK7BPpOpXkm2NylDhM8AmJxMi2xiy6V
-         j2/ZnkExujnXGPbJ+eieRfRMZdSSXiVKwkEzn2gXoNS4L0HOW96fRkaoeXYz5P98tDy/
-         dHPlofskqZOhpwAy/85rpIG4dTQW8kuQzXoXSQcbuUcNJojdSVa9hS8kia1OTDz1Rl2X
-         cAIfcgtthuJzQpxcXy9B6RGArwLlpxfh78msxD50BI9uM5nfJ2Utda4pQ9a0Hz1tbbEG
-         WM+wByRJDtBmArE9NZAr0ICvo8k7rPSIShvG78CZz8zE9WDvhpYRy1TsIlpkeFV8GEWj
-         IEnQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjk0s1eHGTBL+bQChNPgYrIWa0Kv8Jt7buJPJKQ/7kydl7g9ZfhJJBwmQNaJNQvF5qKzp/6rJJCZb+R+Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7uCn0xIgZkSkhyyq2XFrz4+ZN72KgkVE79tChCu2ozbumARj0
-	2qqpBDPcNsG4Duf+H//YybWQZrImVEMqD/IYLwj8QYOQSAZkHvXb4ntAasGPDY7BD1yRaVhXWWG
-	KsHB0KOs4EazOlf8VURO7Gvr5bDfG2puPvSsx1DXGu7NZ
-X-Gm-Gg: AZFdTZfu8t1nB6aOw2GGzGee1Z98pxpI5gFkJoS1XoiWUUgzoKc8d6wHR6NdNls3yf6
-	SNhlvKBvVhA7Fed/1iKYO/UMRhu8X4LZhcxfbUTToyh65n60GzukskVrA//4/Wbusr4I6ZzhX0+
-	M+PahAFUqHxtZaKO9dQBY9a7T99TIWhsZUoq1dun3RzllXxRpfkcF4eoTxwQiLnCLcmGEZ8WgqP
-	IBtGLHVtZnTznv8mCQNBpx/r1L7/n4ss7GY93NzbJyJGwv7fjoJG+jZwyue9YzzBoiJcuHaFrxC
-	esV4Hm2AjuTHjJBdgKRaUs4JMbCjMJGSXnaG0YZ4PehW/kY2hnrPm8AWoLJ/TWxq4uJZQCwiv+E
-	SeA/kdE3wvyd8F+tXL1HhtBLWUDXWHHP/0pHk786DC5wQqaiT/rvTQSg=
-X-Received: by 2002:a05:690e:12c2:b0:681:d799:90fa with SMTP id
- 956f58d0204a3-6820eb7ec82mr7314504d50.83.1798739960381; Thu, 31 Dec 2026
- 09:59:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798745677; x=1799350477;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1ompMM2sdC1FowuqMSVEaq/MJx109v4fCvGxG78BE6M=;
+        b=jCjp5XKGiOlusjubWKZFhFnW6cMkA+/panLrSheUoPyAqTdQ03N6v+L0M2Uuidp+in
+         7a8fDE5tZVU+BWo1xDNDveFhuy3rex7mA68aFi8ia33NRc/HrKv6sK8ctwsyjrZfSCsO
+         PtesuFvG3lpu11vdGQqTfysGRu4vkF0QgbhzEJejaOnzlQzear34TnOoU8xihfynxe+T
+         vhla6EjriaIsEygybPn3rROOuh1I7uTNk9+eWLFzr18UJgHCW6o60casLdSPp/iq/gOW
+         h9v02/yHA802Xk9nLFzCRmOPP1kyIpnkB8MBgX3Z2sE5+aihum5L4b9SJaEQYHqC86Ue
+         0xBg==
+X-Forwarded-Encrypted: i=1; AL+hErF0mampjxXj39eG5dhZOSbPaRymDDQLchLUFzJJUF3CYkQKi0vo8QxOqVtk5ACjAO/+Ly4uDxN5/4bEQos=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUcULOb3IrxhfFGYLgr+pl+Cu5SJ7Gwj86IE6EQfDwC0m0omsZ
+	lpSwvFCJ4Za2o6GPIrFJ3t2VL/Lw2/ejVhE2Vo3xvgDXYNWxrPnaxraq
+X-Gm-Gg: AZFdTZcsoctQgdwYSISmjVou68OyjaplSTkXEKUBnBAGm7k+Yl2TUhTEDcVKeFXBCzp
+	clumhgKKqfHsnHTaDyNgHJwKWI0s9lYI5IYU/zPsVzbBtgwEcshtGGcRLEfKJIxWScoXIq0QaRY
+	NUz59EtxEPti1T4brxTrGvuLeESkspc6OCyr6XEosBkhI/pSFCnF2P/sqApI9ETPyVUBcuIS1Cj
+	5p0X4Prf0tM7Zm/t7b4OF9vYfNQJ6x7zt67eJ/TeUHkyq66Xw5lDQa2jNjEqTV+TlChJ/MIN1ii
+	MMU31SrSo7B+CdZEY1koRBPY/rK8Lc5msNC+ln1qyxfa1RSrBPL/NhR0/znfcKXBkAEeARTMYY1
+	ZMyq4QdK8bwg7VAsBftiwy5p6Cg8kaZznafrJegnEW6PMHXbwZ4g61gA/Sf64opY6zn8k56NPR3
+	cTAiSGyEND3Wbsjppu+5THyIHCMVKtkvu/0f+epfImNdzt+P8mYvNWgAbTv3owE+iR83PZCws4A
+	DiUy8jlCEAylOhR+LLlYU6dv6W8O+IXJY0n3AhqhNZbjgR2PNl/v6TIHEtDptLkWySdfLtGitCb
+	U+up9WXJ4WNR5EPmov0eUCtOT1IyKrw0vvijIi39I4w6C2dFT7JEHznwpdDWXr7Q+1CMFh/+
+X-Received: by 2002:a05:7301:607:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-38b27a6d4e2mr48971114eec.11.1798745677261;
+        Thu, 31 Dec 2026 11:34:37 -0800 (PST)
+Received: from raiz ([45.251.35.93])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm67206521eec.26.2026.12.31.11.34.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 11:34:36 -0800 (PST)
+From: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+To: herbert@gondor.apana.org.au
+Cc: davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+Subject: [PATCH 0/3] crypto: Fix and harden the NETLINK_CRYPTO
+Date: Fri,  1 Jan 2027 01:04:21 +0530
+Message-ID: <20261231193424.39466-1-raizudeen.kerneldev@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -104,49 +95,36 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230202921.2932-1-ryingp@gmail.com> <20261231093607.945029-1-maguicai@kylinos.cn>
-In-Reply-To: <20261231093607.945029-1-maguicai@kylinos.cn>
-From: "R. A. Yin" <ryingp@gmail.com>
-Date: Thu, 31 Dec 2026 09:59:07 -0800
-X-Gm-Features: Aa3M54qe5vrtfVMVL6W5pnWSrdkK4d5MFeUIPuBB8WqUjR0nfCZQw04MJ2qOfQg
-Message-ID: <CAJZZNz2SA51M3Jua=mYdKPoGVc0KnEyqABfBWsLwbwmcwu7w=g@mail.gmail.com>
-Subject: Re: [PATCH] pkcs7: Fix out-of-bounds read of indefinite length certificates
-To: Guicai Ma <maguicai@kylinos.cn>
-Cc: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
-	Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, 
-	linux-crypto@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 1:36=E2=80=AFAM Guicai Ma <maguicai@kylinos.cn> wro=
-te:
->
-> On Wed, Dec 30, 2026 at 12:29:21 -0800, R. A. Yin wrote:
-> > Drop the adjustment.  Well-formed indefinite length certificates are
-> > still accepted, as the length already covers them.
->
-> In lib/asn1_decoder.c, the constructed-type end ops subtract the 2-byte
-> EOC from len.  pkcs7.asn1 matches Certificate as ANY, and the ANY path
-> takes len from asn1_find_indefinite_length(), which leaves the EOC in
-> len.  No other callback under crypto/asymmetric_keys/ adds 2 bytes for
-> the EOC.
->
-> Tested on arm64 KVM (KASAN, UBSAN, PROVE_LOCKING, PKCS7_TEST_KEY), base
-> v7.4-22502-g19ccdec18fd37, using add_key("pkcs7_test", ...).  The
-> malformed message ends with an indefinite-length certificate missing
-> its signature; the unpatched kernel hits the 1-byte slab-out-of-bounds
-> read in asn1_ber_decoder() via x509_cert_parse().  With the patch,
-> add_key() returns -EBADMSG, and no KASAN, UBSAN or lockdep warnings
-> appear.  Signed messages with a self-signed certificate, in definite
-> and indefinite length forms, still pass pkcs7_verify() and stop at
-> -ENOKEY in the trust lookup.
->
-> Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-> Tested-by: Guicai Ma <maguicai@kylinos.cn>
+This series has three independent fixes for crypto/crypto_user.c, found
+during the review of NETLINK_CRYPTO configuration interface. The patches
+do not depend on each other.  
 
-Hi Guicai,
+Patch 1, Reject messages with type below CRYPTO_MSG_BASE. Such a type
+would index crypto_msg_min[] and crypto_dispatch[] out of bounds. It is
+unreachable today only because NLMSG_MIN_TYPE happens to equal
+CRYPTO_MSG_BASE.
 
-Thank you for the review, and for testing it on arm64.
+Patch 2, Account for netlink framing in the dump size estimate.
+CRYPTO_REPORT_MAXSIZE counts the payload structs only, so the per
+algorithm estimate is 28 bytes short of the real worst case record.
 
-R. A. Yin
+Patch 3, Require a priority attribute for UPDATEALG. Without one, the
+handler tears down every instance spawned from the target algorithm
+while updating nothing.
+
+Thanks,
+Mohamad Raizudeen
+
+Mohamad Raizudeen (3):
+  crypto: Reject messages with type below CRYPTO_MSG_BASE
+  crypto: Account for netlink framing in dump size estimate
+  crypto: Require a priority attribute for UPDATEALG
+
+ crypto/crypto_user.c | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+-- 
+2.53.0
+
