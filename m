@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709788;
-	b=VrYX/XHn6IM4Agmusr76nIuz+OccGUJ2u+kdfKvzdLUE4iMF2/+1GkUiP9ft9Njwxrk7
-	 muX5mpGX4l04q2swnCaPL+RcerTgdGieUcetdSEGtJCQEL9ON1TeR05XQIdLm14SAmc0v
-	 8ZQb23zoei6rtQof92ttZy6ilKKjn9VKCd5ncBjRHK8glsRVipU+i/hd4EXyj9wdpS0q7
-	 b31gG2Re6sauD/IzwJAcYgKyh7Y1gZF7ki8DbJemdJJtNEm/TUall1E7Nq8zeg/cvKd0o
-	 nw5rUOSYi3R5JXJ+s9ep7jJZNIielTr5fL4L0S3OSY3R6RAuez/0i+JENJjDedhsP1w==
+	t=1798710277;
+	b=P6c3On41G1YU54UuIQ9zPb5+nhQ+uugXTY0/hTadiK3xwaL2JviVMge02GI/w36LIhGU
+	 K/hkEoGsJzqAVEWSBni4wOBUMdeKUfB4Zi0RBsNk1wIctCqutmH7YBjX0GZ+R8aogfbna
+	 LFovwgFqhI6JEfVg6KE6tSHVuP3bcbGgDJaVPwJt9bIm/Yf30rdEaRxy2Hju5FyMSW9X8
+	 vzZMXNp2ht1PExOseggCrOAz63VLwX0G/uL6L3yUzx3unDwUk/cB7WW1WLEZPORtJdaJ9
+	 rdWikxuNY1DenQtX5a9FvQFRkwpH7fdR2LzXula9TEoCoil9D8GmhGPfrefVejWemUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709788;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RgACOu/83A+X51k+cFK0dDVz4FIEHCMkND/O5QDSyc4=;
-	b=IKPQy9WJcl3rkuz3Bt3qP4m6QbzJUBsdiv2vBcYT1QDmMfNNUarKcOYztqKUizXDsJj7
-	 IwbIaZk96jbXVgDbhLz6M971bYLMFxZrb7qEHssDJF7fMXhzVpclBlrcn7SA1tGDuHGbp
-	 1TGdRfiWUGM5gnsGyFxuvpvfahMSCUDB9Zf2BcXbn2TA+IaWWF6QrAMLn4isxl6iev1a4
-	 ExUBiIv16UavIKY4c7tyvKF4BFzAiTTq1yDehvFE0WtmkfDbTaQln51cioY8iCzzQ8hrm
-	 tsZ37bg2a7hUVI7ibG0HfU31rkIMlbKNaYmCzKtjp7pjZ9xfJ9oYdW7vuR/mtkyxDwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710277;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=SxdoJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=;
+	b=XrmotH4WNXz7pcHFM6u5zamyzpGkVgIIa63jktVXmxtCR6443IcjGelvYzYggLembQbn
+	 BvYYcjeNrErZc+mVZbuD0jKcY1oc5mJjON9DIuS2wRHyFY6IiFo47C6N/FTGf5jrVxn9R
+	 2ptaFLvQpgS4HUq+vG4Kmk3sbCY+b2YyWsI5EcOcIOaac3ThcswkAiFuCPfzHGXLqNmWv
+	 l1M7BJLyqE4wZAxzqleOKQ8z76QVHRje9COClhdSJeXQIt5OVV/7Hbiwn2yl4qfRy5qqj
+	 +7XDqxZvtHE0Cdj5QvP7v95OqPeo+QgoRG35aOxNONvOqmwND0zmrhEy5YJj7CbI3vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="WcIjvm+/";
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C726B606A689;
-	Thu, 31 Dec 2026 09:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C726B606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 9c92ca9204fd11f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:a4746a43-8ec9-432c-b635-bae1c7a342e8,IP:20,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:20
-X-CID-INFO: VERSION:1.3.19,REQID:a4746a43-8ec9-432c-b635-bae1c7a342e8,IP:20,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:20
-X-CID-META: VersionHash:7db8b62,CLOUDID:d65fc930e3d968f8989a312484964ba2,BulkI
-	D:2612311736133FDVYHD2,BulkQuantity:0,SF:17|19|66|78|81|82|83|102|127|136|
-	153|850|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil
-	,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,
-	DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9c92ca9204fd11f29a56ed5b684f684d-20261231
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(36.106.123.253)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1642601735; Thu, 31 Dec 2026 17:36:10 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: "R. A. Yin" <ryingp@gmail.com>
-Cc: David Howells <dhowells@redhat.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Ignat Korchagin <ignat@linux.win>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [PATCH] pkcs7: Fix out-of-bounds read of indefinite length certificates
-Date: Thu, 31 Dec 2026 04:36:07 -0500
-Message-ID: <20261231093607.945029-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261230202921.2932-1-ryingp@gmail.com>
-References: <20261230202921.2932-1-ryingp@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CBA606A31F;
+	Thu, 31 Dec 2026 09:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CBA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WcIjvm+/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Sx
+	doJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=; b=WcIjvm+/OdxrnTgqeR
+	EYxjHONMfxzFMHvekbataiPkAl3WSgvzsdFllMRyfoltz9n941MkVUSO9PdgKNdr
+	mqyFV1yEQHSIthWjyYc5fHl2GMfmveZOKtasASQSrGXIFhim7IdU5ZkH4RMLWzHC
+	YenMCzQGV+cPa1YIJLVqDUZKg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXH4XsIzZrE83GNQ--.24648S2;
+	Thu, 31 Dec 2026 17:44:12 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Dan Williams <djbw@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] async_tx: async_memcpy: Unmap buffers before CPU fallback and check errors
+Date: Thu, 31 Dec 2026 17:44:11 +0800
+Message-ID: <20261231094411.2932640-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -79,26 +63,102 @@ List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDXH4XsIzZrE83GNQ--.24648S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3CF18JFy8XFW7Ww4rZrb_yoW5Zryfpr
+	95Xa90kr4ftr4F9r4xXr4F9r1F9ws5A3y3AFZ7C34fC3s8XryktFW8CFWDtr97Jr17Gry0
+	qrWkAa1rCFWkKFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2wxsAGs2I+xl1gAA3a
 
-On Wed, Dec 30, 2026 at 12:29:21 -0800, R. A. Yin wrote:
-> Drop the adjustment.  Well-formed indefinite length certificates are
-> still accepted, as the length already covers them.
+In async_memcpy(), dma_map_page() return values are stored in
+unmap->addr[0] and unmap->addr[1] without checking dma_mapping_error(),
+and unmap->to_cnt / unmap->from_cnt are set unconditionally before the
+mappings succeed. If a mapping fails, an invalid DMA address is passed
+to device_prep_dma_memcpy() and later to dma_unmap_page().
 
-In lib/asn1_decoder.c, the constructed-type end ops subtract the 2-byte
-EOC from len.  pkcs7.asn1 matches Certificate as ANY, and the ANY path
-takes len from asn1_find_indefinite_length(), which leaves the EOC in
-len.  No other callback under crypto/asymmetric_keys/ adds 2 bytes for
-the EOC.
+In addition, when device_prep_dma_memcpy() returns NULL and execution
+falls back to CPU memcpy(), dmaengine_unmap_put(unmap) is called only
+after memcpy() returns. On non-coherent DMA devices or when bounce
+buffers are used, unmapping DMA_FROM_DEVICE after CPU writes can
+corrupt the destination page and violates the DMA API.
 
-Tested on arm64 KVM (KASAN, UBSAN, PROVE_LOCKING, PKCS7_TEST_KEY), base
-v7.4-22502-g19ccdec18fd37, using add_key("pkcs7_test", ...).  The
-malformed message ends with an indefinite-length certificate missing
-its signature; the unpatched kernel hits the 1-byte slab-out-of-bounds
-read in asn1_ber_decoder() via x509_cert_parse().  With the patch,
-add_key() returns -EBADMSG, and no KASAN, UBSAN or lockdep warnings
-appear.  Signed messages with a self-signed certificate, in definite
-and indefinite length forms, still pass pkcs7_verify() and stop at
--ENOKEY in the trust lookup.
+Set unmap->len before mapping, check dma_mapping_error() for both
+source and destination pages before recording their counts and
+preparing the DMA descriptor, and release the unmap data before
+kmap_atomic() / memcpy() in the synchronous fallback path.
 
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
+
+Fixes: 8971646294bd ("async_memcpy: convert to dmaengine_unmap_data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ crypto/async_tx/async_memcpy.c               |  21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
+index c538e30e9909..dbe82d0c8982 100644
+--- a/crypto/async_tx/async_memcpy.c
++++ b/crypto/async_tx/async_memcpy.c
+@@ -50,31 +50,42 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
+ 		if (submit->flags & ASYNC_TX_FENCE)
+ 			dma_prep_flags |= DMA_PREP_FENCE;
+ 
+-		unmap->to_cnt = 1;
++		unmap->len = len;
+ 		unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
+ 					      DMA_TO_DEVICE);
++		if (dma_mapping_error(device->dev, unmap->addr[0]))
++			goto sync_fallback;
++		unmap->to_cnt = 1;
++
++		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset,
++					      len, DMA_FROM_DEVICE);
++		if (dma_mapping_error(device->dev, unmap->addr[1]))
++			goto sync_fallback;
+ 		unmap->from_cnt = 1;
+-		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset, len,
+-					      DMA_FROM_DEVICE);
+-		unmap->len = len;
+ 
+ 		tx = device->device_prep_dma_memcpy(chan, unmap->addr[1],
+ 						    unmap->addr[0], len,
+ 						    dma_prep_flags);
+ 	}
+ 
++sync_fallback:
++
+ 	if (tx) {
+ 		pr_debug("%s: (async) len: %zu\n", __func__, len);
+ 
+ 		dma_set_unmap(tx, unmap);
+ 		async_tx_submit(chan, tx, submit);
++		dmaengine_unmap_put(unmap);
+ 	} else {
+ 		void *dest_buf, *src_buf;
++
+ 		pr_debug("%s: (sync) len: %zu\n", __func__, len);
+ 
+ 		/* wait for any prerequisite operations */
+ 		async_tx_quiesce(&submit->depend_tx);
+ 
++		dmaengine_unmap_put(unmap);
++
+ 		dest_buf = kmap_atomic(dest) + dest_offset;
+ 		src_buf = kmap_atomic(src) + src_offset;
+ 
+@@ -86,8 +97,6 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
+ 		async_tx_sync_epilog(submit);
+ 	}
+ 
+-	dmaengine_unmap_put(unmap);
+-
+ 	return tx;
+ }
+ EXPORT_SYMBOL_GPL(async_memcpy);
+
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
+
