@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746236;
-	b=OUgTqdFXU01c2GkNa9beTxR388ZYhwDTxxT3OSs6EURSuzr6eYK/WLJTSghOpzYQUnoI
-	 bmfHzT+9efgA7p73kZMg9hj/gL5o3JICFGa+VOpfRkEe3l14ZToZ8tV4qKuzBw7EdsGqZ
-	 yPar0+I/5FjenmCAeQJXSgDjNlo7zhVW4x+Y/evMyI1oW0JlM6nXmsqhiuzDVOhfTDnHL
-	 mhwPNf6y2yU27DMB2pyBVzc/dGIGCVK34Oh+zkdiNcEZ+5+DF0cmSKspx3f7+R4dTVamz
-	 SyUXTVH9nbfIm6ndX0WD160kJdI2hqoss24jS3pLvYz3iYobpWs8iitCDltn+u3ZTvw==
+	t=1798746375;
+	b=hSg+YBuUqmWiIL1f2Lf8Zpxvbf+lELt2z2UVCDJg95P44Z1DlgE5lcK2Q0eM0bzASC3N
+	 2cM2CjcPcvjQHc7PpGqFiVkl0kUL2z0HPs+3MNhI+VfQAEZTzRJBOjqkFHQps9mZeIXDe
+	 /Y1WDOEbuHQpOiRw3POigOQIdf+RfwpHRt3sgmi5zs9qdFWtfIFtHLJmuPkqnHqNvE+zr
+	 Od7slWkdEVxbXJceHDKuMWIoO7/W5VFWCak4KnkGoPHpM9VR9p9/uuBbfqblTGGlj2B50
+	 iylFbY3Jqb7Z/Z7GcjG4jkZZYf3iHi/XH6TL1U/l8KuzzJBtPW0510C8xqE8yfkCrpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746375;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SW0+3GNZ4nQ99cFTYVZIzCyhHOhWV0LIE+t+UkxcVJg=;
-	b=G3kL/YsRVBcRLVvHZhTnJ5AsDmhPadrIoOH7BkhFyzK6011r4UfGR735c09WkT3gEbsK
-	 lCrSrVAh2kelSxKbm5+km0rYD0v4hRZlY00Q9qdzyg5YaEBnQ+K75ZHvMQgPbLXHOylqr
-	 sDr9tpTLOrDZ+PlrC34DNTRhEAezeZATUfEHE/vz4u/G9SOjs42z8xFuEbXtP6gBYxH9m
-	 sS12DEA0TqEt7OWKTcYbfwxwvalYJjEVkkRfF0PMZKcnv9mkskzvKU7tsVtSNI8j8Eq1j
-	 8J2uJGt0f1npnjieRT2kBx7aRZbn2IHOPxWHnPWWzeM72EgFBn/3avCJa9bGBMBxSZA==
+	bh=/5v5IYbxznowM4N/hjQqoWNBAIsHLC238BsjhTvk66E=;
+	b=alSf5QLD0ZgocOV+zRw9J5fPZvjDnZpUOkG+lp/Kzuze0YuTti4grQKDPC0RQPaS5VUh
+	 X/UnAxbNPYA7yLFAIRZA67WAgORLq3KNj6ESXXkurow1MnqdlL0TpFl6/8IvlSe6Sdy3b
+	 cA37VJ0FqcxiD1UfvdhMUPhtFtNJ0yDEZf4BQyq+mdH0kgQI2UbxX6YvpJznESiAFgl1i
+	 itpWXLQVDbxmiKcKLCEVui6n7bqg/3tUIRqtibsXAJ002zTuMo0jc9CQkYUP+GU4KTD1r
+	 lFjmlt/5vCJDSlUUFZ+Nl8+fEqCsUjrJGNU2R1kuCyYRa8NsolS7ax9X/VolNNqZiaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCPfvTV8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDPisUlv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD233606A31F
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 19:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D55606A31F
+	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 19:46:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCPfvTV8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF221F000C4;
-	Thu, 31 Dec 2026 19:43:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDPisUlv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC241F000CA;
+	Thu, 31 Dec 2026 19:46:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746236;
-	bh=SW0+3GNZ4nQ99cFTYVZIzCyhHOhWV0LIE+t+UkxcVJg=;
+	s=k20260515; t=1798746374;
+	bh=/5v5IYbxznowM4N/hjQqoWNBAIsHLC238BsjhTvk66E=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aCPfvTV8Rh4Vucy7zeMDvcmHf8WuHXR5bDoKvPUBoZyTxHqBseUD5yH4RJ8XlVdDk
-	 IN7jEZPkJJrA5hcA5jqH+0zijRHyaA+Gqs189Uez/9NgR7aX5YGE2x155gZ3LObNYi
-	 TMFxXcRrv0L2BBOR27Hx51FZlMePaMpxvzCVGy+81GtX6WZ5gMST7yo979KLMNTqe8
-	 slGnIahWV15O6JXKL3grf2t9f8Tld+bkH45/nNlwdzro2+VO0V5Nc1PQpvK+CqYOGJ
-	 OMweQsWvRQUJPUaLlh0fzDJgjUDLe8ZrpS4Z0VWPpr18PoDTkLhWYL8+szsgswLDFW
-	 YC7JpkmSamj1w==
-Message-ID: <sashiko-outbox-294184@kernel.org>
+	b=CDPisUlvZGo9YFH86xCZ9A+CPwXzc09JQ7uxA7+Jrs36J6Co/IOw8OnLrG/EkpvnP
+	 BNO2ze9b9UwHdL/y8Y5Uy0I1AAmfny3PNvDegSxbta/p/Nb3Zo3XpDNUNbdkuORE6Z
+	 eV/moZPG2QluAyL0UHtJ3ebQPjwnIL2gsW95kwTI0FMEzTNiML3TbcoI9og4frPnjL
+	 D0x69wDgicm5F//9zPxV0OuCJ49vbveXHLSjKgVovElCN5KWyCWTn+ZHT89rUFQtgy
+	 qap3zK86xDhg9IDWh3f0zwTTUDyC24XtQj4ddJJEjeYjjNOVyD/ZtvYK5F/3DrsGPC
+	 hefPrMeEV41kg==
+Message-ID: <sashiko-outbox-294185@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/3] crypto: Require a priority attribute for UPDATEALG
+Subject: Re: [PATCH 2/3] crypto: Account for netlink framing in dump size
+ estimate
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mohamad Raizudeen" <raizudeen.kerneldev@gmail.com>, herbert@gondor.apana.org.au
 Cc: davem@davemloft.net, linux-crypto@vger.kernel.org
-In-Reply-To: <20261231193424.39466-4-raizudeen.kerneldev@gmail.com>
+In-Reply-To: <20261231193424.39466-3-raizudeen.kerneldev@gmail.com>
 References: <20261231193424.39466-1-raizudeen.kerneldev@gmail.com>
- <20261231193424.39466-4-raizudeen.kerneldev@gmail.com>
+ <20261231193424.39466-3-raizudeen.kerneldev@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-crypto@vger.kernel.org
@@ -60,36 +61,63 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 19:43:55 +0000
+Date: Thu, 31 Dec 2026 19:46:13 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] crypto: missing Fixes trailer for commit a38f7907b926
+- [Medium] crypto: crypto_user_rcv_msg() inflates whole-list
+  min_dump_alloc
 --
 
-commit ed93e51a4686aa0f8bb4ddc417cbb7908699f19e
+commit debf706ec8b85c0c1c040e1eecfe3785599c3bf4
 Author: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
 
-> crypto: Require a priority attribute for UPDATEALG
->
-> The only thing CRYPTO_MSG_UPDATEALG can change is the priority. But the
-> handler also accepts a message without a priority attribute, in that
-> case it still tears down every instance spawned from the target
-> algorithm while changing nothing at all, silently discarding custom
-> priorities set on those instances.
->
-> Reject UPDATEALG messages that do not include a priority attribute to
-> avoid removing spawned instances when there is no priority update to
-> apply.
->
-> Signed-off-by: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+crypto: Account for netlink framing in dump size estimate
 
-[Severity: Low]
-This fixes a bug in crypto_update_alg() that has been present since the
-userspace configuration API was introduced.  Should this include:
+This commit adds crypto_dump_recsize() to include netlink message and
+attribute headers in the per-algorithm dump size calculation and uses it
+in crypto_user_rcv_msg() when computing min_dump_alloc.
 
-  Fixes: a38f7907b926 ("crypto: Add userspace configuration API")
+> diff --git a/crypto/crypto_user.c b/crypto/crypto_user.c
+> index cf7c5382d27c2..da7db434eb67d 100644
+> --- a/crypto/crypto_user.c
+> +++ b/crypto/crypto_user.c
+
+[ ... ]
+
+> @@ -431,7 +444,7 @@ static int crypto_user_rcv_msg(struct sk_buff *skb, s=
+truct nlmsghdr *nlh,
+> =20
+>  		down_read(&crypto_alg_sem);
+>  		list_for_each_entry(alg, &crypto_alg_list, cra_list)
+> -			dump_alloc +=3D CRYPTO_REPORT_MAXSIZE;
+> +			dump_alloc +=3D crypto_dump_recsize();
+>  		up_read(&crypto_alg_sem);
+> =20
+>  		{
+
+[Severity: Medium]
+Can inflating min_dump_alloc here cause MSG_TRUNC regressions for
+CRYPTO_MSG_GETALG callers?
+
+netlink_dump() treats min_dump_alloc as a hard floor that overrides
+nlk->max_recvmsg_len, so the dump skb can exceed the caller's recvmsg()
+buffer.  Dumping 11 skciphers into a 4 KiB buffer now requests 4180 bytes,
+triggering MSG_TRUNC in netlink_recvmsg() and dropping trailing records.
+
+Because a single record is at most 380 bytes (well below NLMSG_GOODSIZE),
+summing the whole crypto_alg_list has been obsolete since commit
+0ac6b8fb23c7 ("crypto: user - support incremental algorithm dumps").
+
+Raising the per-algorithm estimate also lowers the threshold for blocking
+GFP_KERNEL skb allocations above PAGE_ALLOC_COSTLY_ORDER (order-4 at 86
+algorithms instead of 93, and order-5 at 172 instead of 186) with no
+smaller-order fallback, increasing the risk of -ENOBUFS under fragmentation.
+
+Leaving min_dump_alloc at 0 and removing the crypto_alg_list walk would let
+netlink_dump() start at NLMSG_GOODSIZE and scale to the caller's buffer size
+via nlk->max_recvmsg_len.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231193424.3946=
-6-1-raizudeen.kerneldev@gmail.com?part=3D3
+6-1-raizudeen.kerneldev@gmail.com?part=3D2
