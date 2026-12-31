@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696301;
-	b=jwjRtOAVLnhGkwzGpUm+kLHXwa1oYvsIJINDIHBzpr+wzI4f6GMX4qKyHwgREEJeHQ7j
-	 8lX7JswWop36vQzhcju2q60as7aiDCxaMvD2/OKxDrttLVMiCxcW8uFs4piu4y25tB85h
-	 1ColNJ2AEz8yzeJD1iIawRDTE0Nk5ol1ulYS7CuACyBTAa74IwKAErG3ZF3wyu1qCM5K0
-	 aJVNsmA0g8cHajJTe7jfp0/f59vYu3v2D/WrxxbmvGFWOqhDJeO+65a0yp9vyNxC451x5
-	 au4wPWQB2vH2motiZAI+CCTbyPAr9qc+UdoTnP6xCZTRP/squyUYTdjbHws8Pvf3Ffw==
+	t=1798696311;
+	b=UKORX5q+OGk6hRjMnMyL8W3ac5sl661canD2FHZPAp3aQp3p6ynw+PQNhp7kv4730i0g
+	 jk4J+/e17O9iiMyR7cAU5oZdX1dtPDAaf0CkjWx/bEQtAqtYjUWFscmUN0TOE8rFRr6z3
+	 PJ68NVP5kuvGop/NGFEU1eQDm22qWBuWzqI7od+/OBB1X2uR82M8nhv6jAsUlgLwCqwxH
+	 bNqi1THYRIMVhYYnOyD8JiSxq8KlJ5efdmJ1isRqnW3iJi8fLRZUsWNd2YNOvoLMcakB2
+	 Qb5vsJcMzZhnc+NOxpp3p6r+M2Y0uTDHblQ+oOAAqf4hEZYygRYE0118v6TWQVfZQqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696311;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
-	b=mtyjgHKjHctmkCWbIWeDwcgW9vGCgX+A5j3ANHnVOLtFsenG/lILtnBPkMLJ2izTb5pn
-	 gmP5os0pbyoPZHZTA3L8jqbH7hEE/PNFV6FX4OZwHX8MSyBNLWl4M1jtFvbOCfVQ6rEUT
-	 aWZQO+gRto7j/rTegfSud++pWTutaoM4GOf08o4BJTcEsZyhnqYuDKBT0UdHc36GEjy0d
-	 DX7EYv/s/8XNA94weHZVbMxnkmQLG7vN+yFNooLC0BIZnwQrkdAQ2k5lcHMZoh5rrf1vL
-	 wj2WZELBrjotyaTJEAZ6DMFCH7fAIR9yfWLnvQugzk+63K9vIMXrOnFcZ/KmdbiC+rQ==
+	bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
+	b=3apyrmCIOB9ezUbvzc5F+NL01imnxIM8+UnmvzNfeDnvSdPtdIXpNwE+HEOfJjD0KWC7
+	 oLMh7QQ5yeYdu56zazHyDst181wkh9cTiiC6JXlT9PVzoEk8x2Taf1YB4Ed46y0lP8wJO
+	 0Fg9LMSMtzpDiZK9MrmU3739FIlAj/yLXob9I0p/O5bsNSc0uC/b0do5WuBD/VpktNRNo
+	 aOOem3wbF5b4xJJp4LyNCYHUS7fW2M0tcmQwUYz0HUNj8y1Hvb8SaXkHfuvxQ7CvcmYQ5
+	 V/4FtaS/N1uZUGYrPIDqbmSyWRbZDBdHtwBY8wjvyPsHwCKx9vVRHRbKidSRAC0oTyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CookVV5Q;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIcfsagm;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C0F606A31F
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 05:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C0F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC20606A31F
+	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 05:51:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EC20606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CookVV5Q
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33fb4680717so15757070eec.1
-        for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 21:51:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIcfsagm
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bca557f9adso1343095a91.1
+        for <linux-crypto@vger.kernel.org>; Wed, 30 Dec 2026 21:51:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798696300; x=1799301100; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798696311; x=1799301111; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
-        b=CookVV5QuQUhFelAEIq0pF6N+CjCD8//2iLhW2y4t0f+K1VeMyahTW3ykOhYrWKY2h
-         taLdk4w+9vO69QGFIjO2rHKiZQ79d7Y6YgScgr+uiwslE7wkPgMMnSArNM2kbWdA2djS
-         dFKgy9GHCY9YKtDKFJBFhNOySqh70Y+oGYC4CgL5/XprCmeD47CQp4eOWtD6GgpAJHzq
-         U/vxE4p7BzrD8bfmWV6rHt6TAUgvzj+I+c+FatNxJNo/7bEwThi/dFdlj8rFCssgVrnP
-         pYvhQhkJWZSTZoQxvu9nSnfQolux+BRIH/h9hkkJVlV6xS1O3WPqEJ4LQPED/OwP6qAp
-         skAw==
+        bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
+        b=ZIcfsagmRccxYUIKTTlCsD8n9VHxwCgxxp66xRRVH66RhxBMfqePGTT0DtWE9nKFIS
+         UXOHT2ALbIr4NG+wEGh3Gyi3eSzB6yvkEAQRZh+e8NNH/zmAPfW7gN6P4D0G9zfpEiXt
+         hHaYd2cfgiRNQasILo3sB6q/cr3rVWhRwN3+ghdNfWiYb5Cuo1ARu0Ku8HDzrCmy+fOa
+         HqDHzHetsEUVS12RN60Q6ZCV6+b+FUffnLqTcDS3woxmtHnRHPmszeIErGnFKtCSWbM2
+         E7lBO6e9g8HbUjVbqpYjaKwELpnNqZuaOKp9//PcPaO+g6tBlDAvsu9/t2uAjq76QSc3
+         /5GA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696300; x=1799301100;
+        d=1e100.net; s=20260707; t=1798696311; x=1799301111;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zLoV1YjyRi/v2SRDg9rH8glWOqWVSvJIL+QToXRVoQw=;
-        b=xtdpTCgkvhj3tMu/tuBI1HR6JZubWrOAFdsIjcKQ71CfCTaCqYQai+SNn3iQdxcbSS
-         DFPXpXC2sGhQMsG9MWxsx/8qHOXDgMKOALyeo4gBE2TapgI6OP7WnV9ESUqLvjYV2Q8U
-         oz1V92C4u0W5jUExmAeGUUX1GHkkcbclvMuhbbVfBjxR1gkzmoanJSUr2X0Jz6qR24Y/
-         ITNqe58QTSF5TCj63UNSiVtwOQ7374k7dNT3XqhbTImvaGkrquUqdyzci13xY3aQmm5V
-         mUIWwTZ9a6e/p42rAFUtgmwweDLbPtBsp9YTsMHImG3XIsQTJvNlKFr6PunjGrZwRUVo
-         s9Kw==
-X-Forwarded-Encrypted: i=1; AL+hErH69ONZ5WJuHv1LcagxFnTj7CpbRnJqtj4c+m+zgIrl0gv+CNzQ/JBvGqpuiSPqAH4VVo4Q4hpEpjVLMhU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkhHBXi1NvKe9HxAv0PhU/IPzONbxVzRbCs8soaB5C2Mh1Lp6U
-	GA8CAmc9tbi+dKwu5sQz1hXMs62gerl5LS5oGX8QhMfEfYHNzS3Urk2s
-X-Gm-Gg: AZFdTZdnLxf4xSh9BKNxCjNkvfEY41DPRqEULjQFye4ZVQZY9ir/RYdvFoU0vgJQQLU
-	DDbmS9Vglwh/Tm8jfavEmHThk6RB0ReRQZTQigdAPAu/kyuez81BLC8/OgVNQNIg8to9pdqh1NP
-	Sy44xlY4XhLCoSvR0Lpv4XICWD3SKCm1YYPBRN416mEFLkPJnF7z6XF9fJnZUKAObW0athn2nX+
-	FFrAzjnRzXs6EgHgxpMQaoDHMtarBFeeZ6OLJyUa4QYwtN+9Gpe3kyn8EXiTn4FkRZ+TpUN0wTd
-	y8q31JGFPpT5Lwgw13PViR5xuzk9sL04x+Zefyhu+66aOgbh8UJv/mrhm+Ue68b1bo/EvxPWH2O
-	aSGOwc9+wsoS1sK5RYIF9hnpKRON5NxwbmEglEh6CebDTxnBOko/G/Re23MGsSsNXdy/PKKlbZF
-	0qtJ7YXRTTWRLYthJl5Sjsh+Rx5mOAAFjUMH7Pl5BUBcjymrIhp6J+y0CME/ExaNTwcHk7SE6wO
-	Zu30oVmcqgOxwyczTyYOGvRr/se1UTjRf4lPRUEh34jUpd7JvLj+XN2pFv1pJdqVfKUF+I+346t
-	k7h4DY4oaEX1ZHkgHacVkeJQIGsUUnjCVlw=
-X-Received: by 2002:a05:7300:2302:b0:377:678:2309 with SMTP id 5a478bee46e88-38b2790fa5fmr42575310eec.15.1798696299472;
-        Wed, 30 Dec 2026 21:51:39 -0800 (PST)
+        bh=RRCTGZOSQaLCzjxO/yX3A3daJQikVX76Hu63k/peOHA=;
+        b=mAzaZU5Dv55WD2XmXYgVK68IBT7EtRFEq1LXXenv35bdLjbkdH8tgosm+zrOvhKoPU
+         CtuBv48oHEzCNmAAoO7HvXPb5D4eDCdtJ6Hw+qNFBXhfHi+DcQGJo4VFXruKFbCCj3j8
+         QhH59M8HJix8LxcA7sJCKwwMChDHIeoEbsFsicxJz5lkb1MC9766PF5Guw/JqDjaX24r
+         wcxI8tg0PLe9inxkBzyBxMHEErqyTo3E8h8WsbU4HEqnB7lXVi9iSLzwIb2/CvlraRzB
+         KxVSttw1M1hTn0kuYbb0vQ3OdqMW2uoG5L47UeyMxuUizKBAm9NPkQwvr+QOorxqc2dQ
+         NGUw==
+X-Forwarded-Encrypted: i=1; AL+hErHm3lRiCt/SsQS8oRuOx4MAfeWDWFLjaEdu+GHiFgpFbJ5wZNGiAaVm1VUUcbOFhj9EiwM/Pg6vp3N0OFk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHR7ZkRkGlapSyAe+jLxHKm18sATn/haD+34dXV9VcKgi4QRLYh
+	e8BpjjHnalJj4foZ9Ri7me5t0gDvA1tPO9D16V/LGlWdZDGHjQbytmvr
+X-Gm-Gg: AZFdTZeWe4tDEVCaghSfWvlVyHyXFVFdxo0HSxZMr+f3qGXOkLjFRp4bsPDDgnwCtdC
+	RmnYLt6Kt0lMHSbKbrtmcsAqs/763v9q4S7ecLBIe6qnfwoFdSVKG7G6eaRm8Bu7T1exVB7W2Il
+	9XqIHk0TryOXtdoUcE9N/D15WGjdzXYDR7XRkBwMi0SmY78SqFr0EEvRGUT4tpb5R/AH/rIlHbD
+	YRGUEXvL97MsDjLZuonszDvJ/67oTpuJFbKcQpyTamKq7K9JlaaZvwm0V9W6vqoUwq1Q1ZrRQyf
+	fiGrb5RztcMfRvBtt2VarbkphtB7Olw99SQdqAOlH6vySIuI+AMBczNnMuet4KcmOE9SwOgizwV
+	+4P6qYF96evMzZKJmFDBoBdqdCS4FK7kBBOsEKcJXSlpQkrl0M7FlAAu7nR5Uv7yCXeiumL2b6X
+	yBN9UhtqYYZi9gcNO9u09dKPTedLaOjAu5TzYjKJT/y5iWrauG+PUf+lhIfbZXq7BVn4QJ+6I6P
+	G8GsQ33BoeMXGqcl7zWTWCDvFkEgBhBZF+tsyLJdi4szK9+n0ZWayW3E6zJiDQPpbuWLqcvmiiN
+	1jsEqDt9RdJdIUH2jO3J2G9aU4YAO7kMAJc=
+X-Received: by 2002:a17:90a:c097:b0:3bb:b5bc:ef80 with SMTP id 98e67ed59e1d1-3bbbb450b1bmr15362663a91.14.1798696310685;
+        Wed, 30 Dec 2026 21:51:50 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm90318100eec.3.2026.12.30.21.51.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm63618791a91.0.2026.12.30.21.51.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:51:39 -0800 (PST)
+        Wed, 30 Dec 2026 21:51:50 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Neal Liu <neal_liu@aspeedtech.com>,
@@ -90,12 +90,12 @@ Cc: Neal Liu <neal_liu@aspeedtech.com>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_hace_remove()
-Date: Thu, 31 Dec 2026 13:51:32 +0800
-Message-ID: <20261231055132.2176587-1-0xbeac@gmail.com>
+Subject: Re: [PATCH] crypto: aspeed - free IRQ before tasklet_kill() in aspeed_acry_remove()
+Date: Thu, 31 Dec 2026 13:51:43 +0800
+Message-ID: <20261231055143.2176681-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <sashiko-outbox-292995@kernel.org>
-References: <20261230153507.1757728-1-0xbeac@gmail.com> <sashiko-outbox-292995@kernel.org>
+In-Reply-To: <sashiko-outbox-293000@kernel.org>
+References: <20261230153458.1757591-1-0xbeac@gmail.com> <sashiko-outbox-293000@kernel.org>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -112,20 +112,21 @@ Hi,
 Thanks for the review. The finding is valid:
 
 > - [High] crypto: aspeed: freeing IRQ before crypto_engine_exit() breaks
->   teardown
+>   remove()
 
-Agreed. aspeed_hace_unregister() does not drain requests already queued
-or executing on crypt_engine_hash and crypt_engine_crypto, and both
-engines depend on aspeed_hace_irq() -> done_task to finalize requests
-and clear engine->busy. Freeing hace_dev->irq before
-crypto_engine_exit() stalls crypto_engine_stop() for 10 seconds per busy
-engine, skips kthread_destroy_worker(), and leaks streaming DMA mappings
-while devres tears down the buffers and device state.
+Agreed. aspeed_acry_unregister() only stops new algorithm lookups and
+does not drain queued or in-flight RSA requests in
+acry_dev->crypt_engine_rsa. Freeing acry_dev->irq and killing done_task
+before crypto_engine_exit() prevents active requests from calling
+crypto_finalize_akcipher_request(), causing crypto_engine_stop() to
+stall for 10 seconds, return -EBUSY, and leak engine->kworker across
+devres teardown.
 
-In v2, I will keep crypto_engine_exit() for both engines before
-free_irq(), tasklet_kill(), and clk_disable_unprepare(), and switch
-from devm_request_irq()/devm_free_irq() to plain request_irq() and
-free_irq() since aspeed_hace_remove() always frees the IRQ explicitly.
+In v2, I will keep crypto_engine_exit(acry_dev->crypt_engine_rsa) before
+clearing ASPEED_ACRY_INT_MASK and ASPEED_ACRY_TRIGGER, freeing the IRQ,
+and calling tasklet_kill(&acry_dev->done_task), and switch from
+devm_request_irq()/devm_free_irq() to plain request_irq() and
+free_irq().
 
 Thanks,
 Yuansheng
