@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746375;
-	b=hSg+YBuUqmWiIL1f2Lf8Zpxvbf+lELt2z2UVCDJg95P44Z1DlgE5lcK2Q0eM0bzASC3N
-	 2cM2CjcPcvjQHc7PpGqFiVkl0kUL2z0HPs+3MNhI+VfQAEZTzRJBOjqkFHQps9mZeIXDe
-	 /Y1WDOEbuHQpOiRw3POigOQIdf+RfwpHRt3sgmi5zs9qdFWtfIFtHLJmuPkqnHqNvE+zr
-	 Od7slWkdEVxbXJceHDKuMWIoO7/W5VFWCak4KnkGoPHpM9VR9p9/uuBbfqblTGGlj2B50
-	 iylFbY3Jqb7Z/Z7GcjG4jkZZYf3iHi/XH6TL1U/l8KuzzJBtPW0510C8xqE8yfkCrpA==
+	t=1798777778;
+	b=pnaR1Ap9eiWOPQeNHYNqvn1W3P6R+DNYdAMfrUe/zIWn4p483TYecW0MZaUDmzHvocuB
+	 RHb+ZvXAXlINo1qPoiX2ue/eQYrKAXQouGSd4HJElnT+AyHhQq5EdatAOsw+c2A8SrexL
+	 9XkZBEKBteSfMIJc4vFSh4GR54jb++/Xe/AKggkDLTLUDTipH3OstxX1ZG61PtA3HF/tw
+	 sUuIJH+Gh0JZ7VNuxc2lcEnxVLlGdr9XvndkyEwu5KK/sih9iwITcWC1zGpzqiw5D1BtJ
+	 C6Qhl5f7nf1WDLzz4mRi0gsHeaEG0/mxcBYJ8R8mpXKOF9HBTbCY1aKWsUOreKZYS4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746375;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=/5v5IYbxznowM4N/hjQqoWNBAIsHLC238BsjhTvk66E=;
-	b=alSf5QLD0ZgocOV+zRw9J5fPZvjDnZpUOkG+lp/Kzuze0YuTti4grQKDPC0RQPaS5VUh
-	 X/UnAxbNPYA7yLFAIRZA67WAgORLq3KNj6ESXXkurow1MnqdlL0TpFl6/8IvlSe6Sdy3b
-	 cA37VJ0FqcxiD1UfvdhMUPhtFtNJ0yDEZf4BQyq+mdH0kgQI2UbxX6YvpJznESiAFgl1i
-	 itpWXLQVDbxmiKcKLCEVui6n7bqg/3tUIRqtibsXAJ002zTuMo0jc9CQkYUP+GU4KTD1r
-	 lFjmlt/5vCJDSlUUFZ+Nl8+fEqCsUjrJGNU2R1kuCyYRa8NsolS7ax9X/VolNNqZiaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798777778;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
+	b=wY7KeyrAA+iPIUYfZ1AM3n0nMlHFDG7sDpXh2w06QjfPpJZvpOGqRK7o8v5vVMejJ3BR
+	 VIPpsp9ZhvaLt8YuHZMDdQfsIV800OV8EyTMC9QSUFVusa5SGfx1gOeeDuR4nEpqPa4t+
+	 3vGRrlDDa3B3HOCipEEE9VDxT/A3cL9cBNWVxoj9BoBTrl8ppZkscgvb44mSD6U04TsUg
+	 TihOkewIy75jbmsl/9EgCGxmr/Y8/ntaUYb9n71Bbdz7UcyzMZWvxCouaEMbeXsn9uL8A
+	 b7N9zoBQB0MhSZgcDRd9whqcbIG1R20+YAFYGIfu+S8r6hbgAnrDovZdjpSWhw6GMcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDPisUlv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdFPxnkY;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D55606A31F
-	for <linux-crypto@vger.kernel.org>; Thu, 31 Dec 2026 19:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51D2606A31F;
+	Fri,  1 Jan 2027 04:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B51D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CDPisUlv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BC241F000CA;
-	Thu, 31 Dec 2026 19:46:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746374;
-	bh=/5v5IYbxznowM4N/hjQqoWNBAIsHLC238BsjhTvk66E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=CDPisUlvZGo9YFH86xCZ9A+CPwXzc09JQ7uxA7+Jrs36J6Co/IOw8OnLrG/EkpvnP
-	 BNO2ze9b9UwHdL/y8Y5Uy0I1AAmfny3PNvDegSxbta/p/Nb3Zo3XpDNUNbdkuORE6Z
-	 eV/moZPG2QluAyL0UHtJ3ebQPjwnIL2gsW95kwTI0FMEzTNiML3TbcoI9og4frPnjL
-	 D0x69wDgicm5F//9zPxV0OuCJ49vbveXHLSjKgVovElCN5KWyCWTn+ZHT89rUFQtgy
-	 qap3zK86xDhg9IDWh3f0zwTTUDyC24XtQj4ddJJEjeYjjNOVyD/ZtvYK5F/3DrsGPC
-	 hefPrMeEV41kg==
-Message-ID: <sashiko-outbox-294185@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/3] crypto: Account for netlink framing in dump size
- estimate
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mohamad Raizudeen" <raizudeen.kerneldev@gmail.com>, herbert@gondor.apana.org.au
-Cc: davem@davemloft.net, linux-crypto@vger.kernel.org
-In-Reply-To: <20261231193424.39466-3-raizudeen.kerneldev@gmail.com>
-References: <20261231193424.39466-1-raizudeen.kerneldev@gmail.com>
- <20261231193424.39466-3-raizudeen.kerneldev@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bdFPxnkY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798777778; x=1830313778;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=qNJUkbETiVjOivUaP/rfeZjDssPttMUCYujp+a/kypc=;
+  b=bdFPxnkYKPm+G8QYFLdz4DXYLjX1JdRdga21VgCS4/3VKxUgdlhpChPw
+   L3DJBe8CyZf4QFuqMngBz1P7UipDg0oh7rwQB1GiTMMxHxF7rOf1YpbZv
+   /uDEN/vbUGeP6T9pHSSJ1JelSUL8JWYEJnlxIpAN25tADhqv70dtkSgkO
+   9gp/uhnKarOxu/FwPXmxZGkNZCqiEf9fjIf1XJ03KbRJ47Q85MA+2z2Lu
+   AfTQka30AsccPLWeYLawcuzfduaCifv/wLqRVEyU0zujGOGTr9PrG08je
+   HGQ5k12UP5cN0xGG6V9jtes6nVng5Q7WiDksCJwcZG6hrbc8ggxJYpwRE
+   g==;
+X-CSE-ConnectionGUID: jAOLsvdmQIqPRVnSmgOmAQ==
+X-CSE-MsgGUID: RKecfM03TKGAQPzCkf5suA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7631603"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7631603"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:29:37 -0800
+X-CSE-ConnectionGUID: hcly0fw+Q8qCMXyF1w8Z8g==
+X-CSE-MsgGUID: NaFTgbKkQEiB5z6ZVMXA4w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="20858436"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 20:29:35 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjUGi-000000000nn-1O4l;
+	Fri, 01 Jan 2027 04:29:32 +0000
+Date: Fri, 1 Jan 2027 05:29:29 +0100
+From: kernel test robot <lkp@intel.com>
+To: Yuansheng Yang <0xbeac@gmail.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: oe-kbuild-all@lists.linux.dev, netdev@vger.kernel.org,
+	Corentin Labbe <clabbe.montjoie@gmail.com>,
+	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on
+ remove and probe error
+Message-ID: <20270101052838.stZWbflG-lkp@intel.com>
+References: <20261231073653.2236148-1-0xbeac@gmail.com>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -61,63 +90,46 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 19:46:13 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231073653.2236148-1-0xbeac@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: crypto_user_rcv_msg() inflates whole-list
-  min_dump_alloc
+Hi Yuansheng,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on f69035c81d74357401522b7e4275fa6d7f482a85]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Yuansheng-Yang/crypto-atmel-quiesce-hardware-and-free-IRQ-on-remove-and-probe-error/20261231-153653
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20261231073653.2236148-1-0xbeac%40gmail.com
+patch subject: [PATCH v3] crypto: atmel - quiesce hardware and free IRQ on remove and probe error
+config: hexagon-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101052838.stZWbflG-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101052838.stZWbflG-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/crypto/atmel-aes.c:429:1-20: atmel_aes_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
 --
+>> drivers/crypto/atmel-sha.c:290:1-20: atmel_sha_is_quiesced() asserts &dd->lock is held but lacks __must_hold(&dd->lock) or __must_hold_shared(&dd->lock)
 
-commit debf706ec8b85c0c1c040e1eecfe3785599c3bf4
-Author: Mohamad Raizudeen <raizudeen.kerneldev@gmail.com>
+vim +429 drivers/crypto/atmel-aes.c
 
-crypto: Account for netlink framing in dump size estimate
+   426	
+   427	static bool atmel_aes_is_quiesced(struct atmel_aes_dev *dd)
+   428	{
+ > 429		lockdep_assert_held(&dd->lock);
+   430	
+   431		return dd->stopping && !dd->active &&
+   432		       !(dd->flags & AES_FLAGS_BUSY) &&
+   433		       !crypto_queue_len(&dd->queue);
+   434	}
+   435	
 
-This commit adds crypto_dump_recsize() to include netlink message and
-attribute headers in the per-algorithm dump size calculation and uses it
-in crypto_user_rcv_msg() when computing min_dump_alloc.
-
-> diff --git a/crypto/crypto_user.c b/crypto/crypto_user.c
-> index cf7c5382d27c2..da7db434eb67d 100644
-> --- a/crypto/crypto_user.c
-> +++ b/crypto/crypto_user.c
-
-[ ... ]
-
-> @@ -431,7 +444,7 @@ static int crypto_user_rcv_msg(struct sk_buff *skb, s=
-truct nlmsghdr *nlh,
-> =20
->  		down_read(&crypto_alg_sem);
->  		list_for_each_entry(alg, &crypto_alg_list, cra_list)
-> -			dump_alloc +=3D CRYPTO_REPORT_MAXSIZE;
-> +			dump_alloc +=3D crypto_dump_recsize();
->  		up_read(&crypto_alg_sem);
-> =20
->  		{
-
-[Severity: Medium]
-Can inflating min_dump_alloc here cause MSG_TRUNC regressions for
-CRYPTO_MSG_GETALG callers?
-
-netlink_dump() treats min_dump_alloc as a hard floor that overrides
-nlk->max_recvmsg_len, so the dump skb can exceed the caller's recvmsg()
-buffer.  Dumping 11 skciphers into a 4 KiB buffer now requests 4180 bytes,
-triggering MSG_TRUNC in netlink_recvmsg() and dropping trailing records.
-
-Because a single record is at most 380 bytes (well below NLMSG_GOODSIZE),
-summing the whole crypto_alg_list has been obsolete since commit
-0ac6b8fb23c7 ("crypto: user - support incremental algorithm dumps").
-
-Raising the per-algorithm estimate also lowers the threshold for blocking
-GFP_KERNEL skb allocations above PAGE_ALLOC_COSTLY_ORDER (order-4 at 86
-algorithms instead of 93, and order-5 at 172 instead of 186) with no
-smaller-order fallback, increasing the risk of -ENOBUFS under fragmentation.
-
-Leaving min_dump_alloc at 0 and removing the crypto_alg_list walk would let
-netlink_dump() start at NLMSG_GOODSIZE and scale to the caller's buffer size
-via nlk->max_recvmsg_len.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231193424.3946=
-6-1-raizudeen.kerneldev@gmail.com?part=3D2
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
