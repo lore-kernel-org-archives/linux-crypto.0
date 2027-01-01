@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813176;
-	b=w5SDvis2gSQ38O+9muj0lmbbmE0CvRqSp85/m1glab2ztuEfmNCZ7dNYWrB4q82ZFcIl
-	 /FAfO5163SPcIZfchErgDqrIxZuj1g7LNude0DBHMd+KYgzmnv608mIJBOzYAr5xmG+e6
-	 aFDipE6Y/6rF6WoHFRM0+8GJ4zfUKU6hn/u+0hCKSUp+GgMnPwXUx4YLeeo8njQZ+I156
-	 L4s0W0EPlkjMvAOastAvNElj8YHe3ulng9qGL3qge93X/ZGLukjLMt0sG6QjHPyrUV43F
-	 BUGkd8AnC6RlEnYvQ1usePyQVqJgHRLrLAIPM3eZURodxrBucevimBNqdOGb4EPrWxw==
+	t=1798820643;
+	b=ryGeETQBMoZFzgR1G7sDrZnwtC6mCZmGsN+ZYeakdJHk8+NxKTVAseMqtW/tZTTlFUaA
+	 alwpkWIOSOwd29CNaRSxOg3QiJfydz9d0a22wc4gIYO+NiFOO6ZGTT+5PWFaaWP+FXlsZ
+	 fW2ELpNvXZ3R1ODjJd40hoEAEhIenlWwuQ55U3Mc3JHqi3ls4dsNnIP9WStaGzXMAGi1E
+	 GTd1pAcWV1DOWSfRKgCPxbUpPNFqk3gY2U1kAoESUxFpxoepGMtiQ/ZtSZ6Wk8LJYQI0k
+	 yD8jG+QoNE+mmdPaljFepgUndPB4uHayoc88A9l6zysXvW3X10yudq90ct2JtXT5N8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813176;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=KsCIi1y/QPyNCM4m05+g++95DRQuPPhumIbqmyi1b7I=;
-	b=EgE9plTXx7TIDDEJ4QQHrsWpK0g1NiGj3eHWlGldO+Ltsj6XMdf9LeXBJLtrLOLZa6r2
-	 yiUdtsz1aMrA6W1IfStThsozJ172ihpbqmJ11tOWW0L1l4uSNi+1s1C1LRY+5ruE1zGeI
-	 QL5sTrBOmjzH2Ep8Vm1Y50WNkUQs6lSwhkJR5uX6Z+CEMRr3a9BHN7Ix6j+8Dm0KPNZkJ
-	 6uJFO9Rj/Eyso6yV8ayn8KG6DR3ir0kB48bpan6kqnQUXN+pWxU4ScTTwBElYkW0iIjkm
-	 UMVkHayfkM0T0ZyWVjdt2kxSnonrJkWID5XzOwFEUmvtevhtApy4u5siemZIZvpIj2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820643;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GYbhfVi0KOi/PJn+W5bh3B49RlF481XUdrDaVeHM6UU=;
+	b=Je7bp3sUMScbrLsZK4exYF2T5Do8A303vmxDh4sMEL/AE9GqYHLdsRreMazrmMCwL68U
+	 4fEr8DdsoOTloCtCt+rupbRV7aWWjO/PBLwiEys/I64dUve5kptFsukIJ3Sm3gRukB+T3
+	 nO2TM8Xx8bIRc/OamEnPMr9CXT+7omih0iubGx2V37Tx9ZKQ878D9zuHfBE80xH52cxTU
+	 N//nFz//XxkTMOcZz3ogKCndNiBfMpecTncVA0fpYPfsohdvFTfnApBeU01Fv12KLGswp
+	 QaPt//YdvmG82Qj1f0+tzjCdbiAlT/p0vePjgSznHztbthUaFdA6mOsInd4HYn7OnWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kkH/6QVg";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=abtQhksp;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF9C606A693
-	for <linux-crypto@vger.kernel.org>; Fri,  1 Jan 2027 14:19:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39699606A31F
+	for <linux-crypto@vger.kernel.org>; Fri,  1 Jan 2027 16:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39699606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kkH/6QVg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC6D1F000C4;
-	Fri,  1 Jan 2027 14:19:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798813176;
-	bh=KsCIi1y/QPyNCM4m05+g++95DRQuPPhumIbqmyi1b7I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kkH/6QVgi//+vNnBItHJ/7epB3Iw2ls/WbmpiBVvabLAIxv9h3v9bwI8xO7hFgTbq
-	 6OT3Puvolqf0YowRe5snl1ArUMr/doIFPBa6lPEtjlqoEfV8gSP3dAxQLxl77fU50X
-	 7P0CJhRHCLId0ZHw/GMC/filtV7wtMD6TIUjtfy9nJCKZqZROEw8aaorUOrZ6Akk2D
-	 svbSCi8unB2Ue4fpHk//qnpyqmfkcgBa5jotVzsPAqHBJZU0MX8HnSWO1uLueouwjn
-	 X82kXEhUIw5A221zh4FcBjwzTvbHwVEaWF8in/0Y+FeVWPdvAOJfg+yvTr92o8ttIC
-	 A7WC2yEnG2qkQ==
-Message-ID: <sashiko-outbox-294764@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] crypto: caam - check and unmap protected_key DMA
- mapping
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Junlin Li" <junlin_0118@163.com>, horia.geanta@nxp.com, pankaj.gupta@nxp.com, sahil.malhotra@nxp.com, herbert@gondor.apana.org.au, davem@davemloft.net
-Cc: meenakshi.aggarwal@nxp.com, gaurav.jain@nxp.com, linux-crypto@vger.kernel.org
-In-Reply-To: <20270101140705.3171874-1-junlin_0118@163.com>
-References: <20270101140705.3171874-1-junlin_0118@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=abtQhksp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798820641; x=1799079841;
+	bh=GYbhfVi0KOi/PJn+W5bh3B49RlF481XUdrDaVeHM6UU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=abtQhkspbohjKeBpDbOjnLwdBiAXcOD7CIJee5ZpI07NP9gR23mTrLlBmITMPzkkN
+	 3wCRUgPXk3D/BS4lxT7xBdBrkdbRIP+JBgB0aiuJv78lfgi8c1cpv2hVjI/XnAbDIf
+	 sWc8PmAfGnxUdxsH/taU0/KQStF96m2vBsUIfuaqm5cxYsVNrAC2GAQHCgZOuR7rmI
+	 teKZMMUzX7EJdlQW9/kIpL6Gm/osxMn31BKpC3jxmGmSM1HoOUuumA+8WLSYCwTNkn
+	 YCdYHb2qSyrG+riIeUDv5RLeEn8wA0k9FN7FASjgplojIVBdcqhE23+CbYmQGoA8xA
+	 MRquZsv279v6g==
+Date: Fri, 01 Jan 2027 16:23:55 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Gabriel Rondon <grondon@gmail.com>
+Subject: [PATCH v5 1/2] pkcs7: Fix digest export for ML-DSA signatures
+Message-ID: <20270101162336.93537-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: ec3361be8e177978c4a0db15f745a1038d47cc2c
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -60,87 +61,98 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 14:19:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] crypto: caam: dynamic protected_key DMA remap in
-  paes_skcipher_setkey()
-- [Low] crypto: caam: paes_skcipher_setkey() sets internal
-  CRYPTO_TFM_NEED_KEY flag
---
+pkcs7_get_digest() hands callers the digest of a message's content.
+Its only in-tree caller, ima_collect_modsig(), checks module hashes
+against the binary blacklist with it.
 
-commit b751d463be181b12a7c5cf773fda9a07e20016df
-Author: Junlin Li <junlin_0118@163.com>
+Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself"), ->m holds the data to be verified for
+signature algorithms that digest the data themselves, such as ML-DSA,
+rather than a content digest: the raw content when the message has no
+authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
+pkcs7_get_digest() consequently returns -EINVAL in the former case
+("No digest available") and the signedAttrs blob in the latter, which
+is not a digest of the content.
 
-crypto: caam - check and unmap protected_key DMA mapping
+With authenticatedAttrs, pkcs7_digest() has already verified the
+messageDigest attribute against the digest it computed over the
+content, so return the attribute value in that case: it is the content
+digest under the signer's digest algorithm.  Without authenticatedAttrs
+there is no content digest, and -EINVAL is still returned as before.
 
-This commit checks dma_mapping_error() when mapping ctx->protected_key in
-paes_skcipher_setkey(), tracks the mapped length in struct caam_ctx, and
-unmaps prior mappings on repeat setkey() calls and in caam_exit_common().
+For algorithms that don't take the data directly, the exported digest
+is unchanged.
 
-> diff --git a/drivers/crypto/caam/caamalg.c b/drivers/crypto/caam/caamalg.c
-> index ddbd60cf3b3c1..9c5fce197c55f 100644
-> --- a/drivers/crypto/caam/caamalg.c
-> +++ b/drivers/crypto/caam/caamalg.c
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+Tested-by: Gabriel Rondon <grondon@gmail.com>
+---
+v5:
+ - Added Gabriel Rondon's Tested-by tag: he independently tested this
+   patch with detached ML-DSA-44 messages (OpenSSL 4.1), with and
+   without authenticatedAttrs, and with ECDSA P-256 (unaffected, as
+   expected since the fix only changes behavior for signature
+   algorithms that digest the data directly).
+ - Independently re-ran my own verification against the current tree
+   as well, separately from Gabriel's testing.
 
-[ ... ]
+v4:
+ - Resending unchanged together with a reworked patch 2/2.
 
-> @@ -823,17 +826,29 @@ static int paes_skcipher_setkey(struct crypto_skcip=
-her *skcipher,
->  	dma_sync_single_for_device(jrdev, ctx->key_dma, keylen, DMA_TO_DEVICE);
->  	ctx->cdata.key_dma =3D ctx->key_dma;
-> =20
-> +	pkey_len =3D ctx->cdata.plain_keylen;
->  	if (pkey_info->key_enc_algo =3D=3D CAAM_ENC_ALGO_CCM)
-> -		ctx->protected_key_dma =3D dma_map_single(jrdev, ctx->protected_key,
-> -							ctx->cdata.plain_keylen +
-> -							CAAM_CCM_OVERHEAD,
-> -							DMA_FROM_DEVICE);
-> -	else
-> -		ctx->protected_key_dma =3D dma_map_single(jrdev, ctx->protected_key,
-> -							ctx->cdata.plain_keylen,
-> -							DMA_FROM_DEVICE);
-> +		pkey_len +=3D CAAM_CCM_OVERHEAD;
-> +
-> +	if (ctx->protected_key_dma_len) {
-> +		dma_unmap_single(jrdev, ctx->protected_key_dma,
-> +				 ctx->protected_key_dma_len, DMA_FROM_DEVICE);
-> +		ctx->protected_key_dma_len =3D 0;
-> +	}
-> +
-> +	dma_addr =3D dma_map_single(jrdev, ctx->protected_key, pkey_len,
-> +				  DMA_FROM_DEVICE);
+v3:
+ - Resending unchanged together with a reworked patch 2/2.
 
-[Severity: Low]
-Could ctx->protected_key be mapped once in caam_init_common() and unmapped
-in caam_exit_common() instead of unmapping and remapping on every
-paes_skcipher_setkey() call?
+v2:
+ - Resending unchanged together with a reworked patch 2/2.
 
-Commit bbf2234494af ("crypto: caam - fix DMA API leaks for multiple
-setkey() calls") already moved the other per-tfm DMA buffers (sh_desc_enc,
-sh_desc_dec, and key) into that single init/exit lifecycle.
+Verified dynamically in QEMU against the current tree with a
+detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
+pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
+under the signer's sha256 instead of the content's sha256.  With this
+change applied, it returns the 32-byte sha256 content digest instead.
+The certificate in the message verifies.
 
-Because the CPU never accesses ctx->protected_key, mapping it once at tfm
-init (with DMA cacheline separation, DMA_BIDIRECTIONAL, and
-DMA_ATTR_SKIP_CPU_SYNC) or using a per-request scratch buffer avoids
-protected_key_dma_len tracking, conditional unmapping, and rollback state.
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
 
-> +	if (dma_mapping_error(jrdev, dma_addr)) {
-> +		ctx->protected_key_dma =3D 0;
-> +		ctx->cdata.protected_key_dma =3D 0;
-> +		ctx->is_blob =3D false;
-> +		crypto_skcipher_set_flags(skcipher, CRYPTO_TFM_NEED_KEY);
-> +		return -ENOMEM;
-> +	}
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-[Severity: Low]
-Should paes_skcipher_setkey() set CRYPTO_TFM_NEED_KEY directly here?
-
-CRYPTO_TFM_NEED_KEY is managed by the crypto core, and
-crypto_skcipher_setkey() in crypto/skcipher.c already calls
-skcipher_set_needkey() whenever cipher->setkey() returns a non-zero error.
-
+diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
+/pkcs7_verify.c
+index dc9b69478a52..1a44b70ed9d3 100644
+--- i/crypto/asymmetric_keys/pkcs7_verify.c
++++ w/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
+t u8 **buf, u32 *len,
+ =09=09=09=09 * intermediate digest. */
+ =09}
+=20
+-=09*buf =3D sinfo->sig->m;
+-=09*len =3D sinfo->sig->m_size;
++=09/*
++=09 * For a signature algorithm that digests the data itself (e.g.
++=09 * ML-DSA), ->m holds the signed data rather than a digest of the
++=09 * content.  With authenticatedAttrs, the content digest has already
++=09 * been checked against the messageDigest attribute, so return that
++=09 * instead of the signed data.
++=09 */
++=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
++=09=09*buf =3D sinfo->msgdigest;
++=09=09*len =3D sinfo->msgdigest_len;
++=09} else {
++=09=09*buf =3D sinfo->sig->m;
++=09=09*len =3D sinfo->sig->m_size;
++=09}
+=20
+ =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+ =09=09=09 sinfo->sig->hash_algo);
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101140705.3171=
-874-1-junlin_0118@163.com?part=3D1
+2.51.2
+
