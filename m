@@ -1,58 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798882473;
-	b=UUomLzie+6FA4OyZRlhbB8ZDse6BeDYjkM+IqiacOEWE8Hj1rSZoHIRjEm3gSKL3anU/
-	 B8dk+RI3Jn49k5pZCHozWytFwGxR9Q+FvTaAt6VAWnbpkPrkCJdvJjZItfaClx02yCgFg
-	 0gTclHw5eVCu1HFuWX3BVLWzLLgO27e3bCfw+0jQ4Z/3VJ0UyF3XziqtMeFKTH6MNn02Q
-	 V+9dA7oPmVXLHsLVCvgIwrLDP68XNdT0QA03Oeya2JmD/wOwUQoJef07gKkv4Iq93COOK
-	 y6gXlOGIEWO8/vb+mmzQkBVxUTJOUpPVn/9/82Ueqz4Rzxc6/qIeANHB7S1kmk4CY8w==
+	t=1798886553;
+	b=MH1WdBxoST/MRakmtL8vIwZB/W9TlhkmCmGX6niHcUZZnF450ZSpyxYSiwVInCRGqMZu
+	 SE0VgZsHjK6BLok+TFGGd3mPBor02RH592KH/1gtgWkLoX4d06ygL0UuT0n8dWjEIKMpX
+	 4Den8gha4awX9+mdVlATVsiQTjkU+d8aR/KoCSPhYnqYVbq7fObkJxxvqzYpdFlbWVPbc
+	 2yx6kc8BgugRz1wH4+aAvPzB6VvbYyzgvKrNWEJQjm3+EMXA8uSpNpoLB9r4v/LjGkiKV
+	 bsxg8hOYOchapONJgR0+UkDRncQg2fRRrXAb8+4wlCq2KvQDLZsbccvldb0enuhQOAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798882473;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=RMxvUpfu/ASCqdGon9KL2bVdHa+jN/liMXy4FoB3B3w=;
-	b=SzZazYMhfAn6I3TEP4mMumr2hsaOqhuvwM8FufReEsK19R1bo2H5S2dAdzT8YIhdvS+b
-	 7X32AUO5SwzIe01jMjf0CCbxGjZUfT6NioTLQjEHBC3AZS00RkV0VD/x4LCamejFyLmNu
-	 3lDwAVnvnR1bvtkjXiFrYt6Jrrbr1uS4tgOL2JBAJvTGQYaXVCHWER1I1Z4ql8XVIgDSQ
-	 uFUimxfNX+E4IotIJOzvNIrSKsPLuGwJ8TFTAOsqJ1eFdHS+CaZBhAccfKvGTRARKKjqK
-	 f6xgZqMJ7JoHamP/q5jH99MZjCC30StAyshMbOx2Vo49w1rrzeZP8E0HQlL6YwLI/8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886553;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jSvchpQ/hOMbh/+BlpqbtVD9sWDGRZAUW1i0VdSzShg=;
+	b=qRP9pWYRVFUs8RCj3aJ8cOKsW7S8DiRr0TfM7G9WvQkURaVbvi/+Ann8TjqdAZQHK5YJ
+	 Ty4mx5HpgJydsEyJqsDZNfTyrUoIIJSAZc0Zk3SF8c4BEaS3BfY1IEeFtlqWBpTB8fcS6
+	 d5t0NU00vqzfSgZxsBVVtrWlz19x04P1PYWpEgWqDdl0B+RdVd8PL6P6w3A1lrY9wlkwB
+	 0rZFri8bUo4SB3ZM1CkG3CQuV1u9KyDpWsEgQyxCwbY6X4fVx/3RXtqXAgTkXLHjpHb+s
+	 TcUOU8+F1/feioQEArQLMMFhVwFqkumJ0ObVhVMJUp913dDU3xNCNIAYuMW5eQo0Dwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8V8lszP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=bo48otTU;
+	arc=none smtp.remote-ip=79.135.106.30
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D17E8606A31F;
-	Sat,  2 Jan 2027 09:34:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C25C606A683
+	for <linux-crypto@vger.kernel.org>; Sat,  2 Jan 2027 10:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C25C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8V8lszP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 033101F000C4;
-	Sat,  2 Jan 2027 09:34:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798882473;
-	bh=RMxvUpfu/ASCqdGon9KL2bVdHa+jN/liMXy4FoB3B3w=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K8V8lszP5glkSZax+DyDBd9xdKw4dSFP3+LKWo8ODxiGn4ZWA0G12wu7WqWX/7BF9
-	 2XZbVxta2NxMrVbcg7KZPtDS3xWriUYTAh+Y7P2E9pCMPj1dJcPSwY92swg0DLbUPS
-	 fyQjlStaTdF4NjYVoSo/e2sSEKShsTGcRBCEjahhya9BOQvy4CYs3jrRUO1whvf08d
-	 csuDaGKCy+XF1UVO/Slf7r4Ud0jYao8O/TVIFnRgu8UnuRB05qrNDxmWG+LsQ3zHXn
-	 UGY83KMNmU7hnxcRHMD7REXiOal4FXWSa2bSLY0xzlKfyFl77k5BlBD4LbCdGvA8Yz
-	 /6Jx5O9kX9ldg==
-Message-ID: <sashiko-outbox-295286@kernel.org>
-From: sashiko-bot@kernel.org
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=bo48otTU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798886550; x=1799145750;
+	bh=jSvchpQ/hOMbh/+BlpqbtVD9sWDGRZAUW1i0VdSzShg=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=bo48otTUSFsxCt8oH3FTJu8J/UyuZEBWjvxmzCs106/kQCo++LpHlIoCM+BtEMlUU
+	 TQN14tKImgGMwp25XvVYjhDxdr6tmR43JH/S1OKVUAqnkMy5MLVanHLa3RG24IQdHH
+	 dtOpOUnojTr+bj2B/riY0NzIGYWKyuGhpHobnBhLtTxhtxFteuJxFy4A2hr/YoXgMA
+	 ys50XWRWQTxS4saH0HqFaFFvSP97ZrcEbKouexmcXjyEXJQb8C2l9yVutThjiMi+y3
+	 U+FB6KgCi7L4Aj3nyaq488ZY73l5SxMMvE0NhPFv9RuP2yvUzHvHJms5jZW6wMQ/D6
+	 tpefsQ2I5aXEw==
+Date: Sat, 02 Jan 2027 10:42:22 +0000
+To: sashiko-bot@kernel.org
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>, Gabriel Rondon <grondon@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, sashiko-reviews@lists.linux.dev
 Subject: Re: [PATCH] pkcs7: Add KUnit tests for pkcs7_get_digest()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Gabriel Rondon" <grondon@gmail.com>, "David Howells" <dhowells@redhat.com>, "Lukas
- Wunner" <lukas@wunner.de>, "Ignat Korchagin" <ignat@linux.win>
-Cc: "Ryan Prinz" <rc4d5a@protonmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org
-In-Reply-To: <20270102092508.57830-1-grondon@gmail.com>
-References: <20270101162336.93537-1-rc4d5a@protonmail.com>
- <20270102092508.57830-1-grondon@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Message-ID: <20270102104149.333099-1-rc4d5a@protonmail.com>
+In-Reply-To: <sashiko-outbox-295286@kernel.org>
+References: <20270101162336.93537-1-rc4d5a@protonmail.com> <20270102092508.57830-1-grondon@gmail.com> <sashiko-outbox-295286@kernel.org>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: 85a21a5007eb56b3fbf9a04e62789d0c9dc1b47d
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -62,73 +64,22 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 02 Jan 2027 09:34:32 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] pkcs7: pkcs7_get_digest_mldsa_authattrs() fails
-  unconditionally without fix
---
+Sashiko's description matches pkcs7_get_digest() without my patch: it
+would return the 107-byte authenticatedAttributes blob in sig->m for
+ML-DSA, with no check for a separate digest.
 
-commit d712ff7a218457f0469bb6ae9912c4dfb786c503
-Author: Gabriel Rondon <grondon@gmail.com>
+Gabriel's patch is explicit that it goes on top of mine [1]. With both
+applied, pkcs7_get_digest() returns sinfo->msgdigest instead of sig->m
+for ML-DSA with authenticatedAttrs, which is the 32-byte content digest,
+not the 107-byte blob.
 
-pkcs7: Add KUnit tests for pkcs7_get_digest()
+With both patches applied, pkcs7_get_digest_mldsa_authattrs() takes the
+sinfo->msgdigest path, not sig->m.
 
-This commit adds KUnit tests for pkcs7_get_digest() covering detached
-ML-DSA-44 and ECDSA PKCS#7 messages with and without authenticated
-attributes, enabled via CONFIG_PKCS7_KUNIT_TEST.
+[1] https://lore.kernel.org/r/20270101162336.93537-1-rc4d5a@protonmail.com
 
-> diff --git a/crypto/asymmetric_keys/pkcs7_test.c b/crypto/asymmetric_keys=
-/pkcs7_test.c
-> new file mode 100644
-> index 0000000000000..c04650c7a94e6
-> --- /dev/null
-> +++ b/crypto/asymmetric_keys/pkcs7_test.c
+Ryan
 
-[ ... ]
-
-> +static void pkcs7_test_expect_content_digest(struct kunit *test,
-> +					     const u8 *msg, size_t msg_len)
-> +{
-> +	struct pkcs7_message *pkcs7 =3D pkcs7_test_parse(test, msg, msg_len);
-> +	enum hash_algo algo =3D HASH_ALGO__LAST;
-> +	u8 expected[SHA256_DIGEST_SIZE];
-> +	const u8 *digest =3D NULL;
-> +	u32 len =3D 0;
-> +
-> +	sha256(pkcs7_test_data, sizeof(pkcs7_test_data) - 1, expected);
-> +
-> +	KUNIT_ASSERT_EQ(test, pkcs7_get_digest(pkcs7, &digest, &len, &algo), 0);
-> +	KUNIT_EXPECT_EQ(test, algo, HASH_ALGO_SHA256);
-> +	KUNIT_ASSERT_EQ(test, len, SHA256_DIGEST_SIZE);
-> +	KUNIT_EXPECT_MEMEQ(test, digest, expected, SHA256_DIGEST_SIZE);
-> +}
-> +
-> +/*
-> + * ML-DSA signs the authenticatedAttrs themselves, but the caller must s=
-till get
-> + * the digest of the content.
-> + */
-> +static void pkcs7_get_digest_mldsa_authattrs(struct kunit *test)
-> +{
-> +	pkcs7_test_expect_content_digest(test, pkcs7_mldsa44_authattrs,
-> +					 sizeof(pkcs7_mldsa44_authattrs));
-> +}
-
-[Severity: Medium]
-Does pkcs7_get_digest_mldsa_authattrs() fail unconditionally on this tree?
-
-When sig->algo_takes_data is true for ML-DSA-44, pkcs7_digest() overwrites
-sig->m with the 107-byte DER authenticatedAttributes SET and sets
-sig->m_size to sinfo->authattrs_len while keeping sig->m_free true.
-pkcs7_get_digest() then returns those 107 bytes, failing the
-KUNIT_ASSERT_EQ(test, len, SHA256_DIGEST_SIZE) check.
-
-Because CONFIG_PKCS7_KUNIT_TEST defaults to KUNIT_ALL_TESTS, merging this
-commit without the prerequisite fix to pkcs7_get_digest() breaks KUnit
-runs out of the box and during git bisect.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270102092508.5783=
-0-1-grondon@gmail.com?part=3D1
