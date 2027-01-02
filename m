@@ -1,54 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798872399;
-	b=SwUyIYAsS8Q/WJSZwUa4piTl/YHl9PDcJH5jmEYXxtHYwFjeIQ/hCksmu19sQ0ceq5wh
-	 u4WrxxzSaJ9u73adKmrdBidDAN0G0JcOFvhKg6z7K2y6jPTik6Ge2WD0qhUe3LvW9tWrl
-	 lDQyl+XdjcR8z0dlvC57wqyJFiKMf0Cwu0Hott61ao/HwrA3yXWx4aGsPeVSQObKcboAW
-	 7NB14RczVvpqYzGbvwAf4nC4Xct7eOhff6a/L+W9BKc3lEbRrmA0huLj0/Q0MKQ/aNQ/c
-	 nVf+YhO394LcCUgvrf8MkShEjeQQeF1UF/wqnUHU5QleHmpMTbabKi3kSJK5oxmxziA==
+	t=1798874487;
+	b=J8wxR9bGBUDKX1QjU9JM1R58miiiWYbhGz+7HI3cUwrJbM0GvOgnGygU+lgHFvDdmLMe
+	 NO51Gtf6fRORLKkh2IM662yZwTewJCsVDRbO0HdsRZcYg1ldSuFLX3aMcexeidwlEotMO
+	 alJwnWYpWsp4bBSrFT+P+JYEnRbWH/mZ+kLWXXwnmFwf+9BloWUe21R9fB9NuHFydNtIK
+	 87UBMJm6mxl3mid2zx/N1lGFQCS2Tzfk5EJ064hG79aym8SmJA40ZnnOWVrI4poIWZ4sV
+	 ZIZ3J7NN0Y71f2dFeiV4yOI1g+IQRJ2m0ZAD+mxkUXQKStU5ziUSLcivaIMPPnMEDWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798872399;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=XrPrKq+9wqn+5glrkNDaOQZk4B0KEdLixwLn5vq+KiQ=;
-	b=lvOQ0ShBOPXJNWInbD+O5JQ0wse+QUBvkbnBK3Lk1fjZfUQc7FjqWD/PDXQbIY5lShW/
-	 Ky+fBb1SqNK2WPobTa1eR7+SBl/m4YRaQ71t/Vt+hhrLEYUA0apiIpDzdROgVQ+ly/ZxD
-	 3GoMDOvcPwVN+urBGrLAOYAHZEkY4l65iX8pIBEvPsYyFxEcQoMosVtOpa58aMZdm/hiv
-	 0GR+we1uCQ1ImY9cJCYjNTyhYf0PIR+8syY6A9v+2Pwsjc/vd6YL3PsAgGvNLRw5VVhvp
-	 JwoH53BZwB4YXDT6qN4XMLErv7oTAwQ1G0kB8vZJ06BzF9nF60vsMM8gKxGZUs3O16g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798874487;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Wx8bxMDAY6TpxgMVPgsMOJd5jS5uK5gBt+2UWnAEM6k=;
+	b=Ip2zVXbcV3BiFoDfwVM5aWrUtRH8Zt9BjFYu4veQQETImo0DHTYsDhsL92FvoERBthPn
+	 PsZ7yj+I6I9iFkJOy+aciqUW2U8fTy0vVY36/wr8wzK9W9fm6eroyE9el6z334qS7kTIg
+	 Jh9XEJ26IXhJb1NmVBfVJgCZiFOl72xqx7wrG8DBN68DmL8qD2VbxDRtIg9Cc4Orx1ye3
+	 eAiIKZXLqy3BOffzh6GsZcLESGU8CeEk0xFRQ/zFzX8YD1ad+LJEu2ZYBMwSv4hY+DQbi
+	 UcXvH4XdbSAkF4H8SRnhVIZmlkk13rUTtninbU/50Ugl8+zWNSfAIHN2/hgdZGNcTHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=faMJHt+b;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02089606A31F
-	for <linux-crypto@vger.kernel.org>; Sat,  2 Jan 2027 06:46:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02089606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-580350eb90aso1824474b6e.1
-        for <linux-crypto@vger.kernel.org>; Fri, 01 Jan 2027 22:46:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798872398; x=1799477198;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XrPrKq+9wqn+5glrkNDaOQZk4B0KEdLixwLn5vq+KiQ=;
-        b=xodslNjXYHoqERdtUfv5ZL3tbtcf6JamEpWYGyTa6Tc/iB6xvKZ0OWubCjgaway0IQ
-         +c1mZyvDh8RqdVHdxPI5Cm5/7Iz2PN9g+ZQMJZu9ltSRJcwrp95g2/F7Fmv1sk8yhJlo
-         dSAuc7UeIja0Sz5OUX5c0KK3uEoSJ6BYCMsMTM4GydMfogBvnMGpFRYh5a2PYl1D2Gaw
-         dkZ93j6mhzOU9Wxo4eWODw4vBaBiLzui4a5oWHiWfUWyHpnQWJ69Q2f3BmLOEyM6s33j
-         CKcVRAiXMQq6jniVGD8Ls/xmaqqHgsqE574IXe88mNJgZOxtaw0WXPDUlhY3Y32V4QAe
-         uJhA==
-X-Forwarded-Encrypted: i=1; AL+hErGPddX+gfEeHl/LybkwH7ZQEDl06IfhbeC4PROVxzRu9INsCR9bF/hwSPjhK9B08+Q0GyC6lPePMsD2JVI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8tcUiUxe6KhDb3Mqy6c93n2hVkcyCfqaBKGVn/qp0cW9MfhKp
-	8PJ088TXtYv40AjBzNS/nayn7e/qkaQ0FEeBBO5fk6Zb98KyX6sFeI4BkIcqIXt1xQOKvTPW6jv
-	q5DsiBBggP9o5vNxqYXWTz3X8Se/FW9NAHMdvXy5hZdPUzYtWfBzHhPArLQU=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FA64606A31F;
+	Sat,  2 Jan 2027 07:21:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FA64606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=faMJHt+b
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 75DD340E04A9;
+	Sat,  2 Jan 2027 07:21:17 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id W5GqYDAsbl61; Sat,  2 Jan 2027 07:21:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1798874471; bh=Wx8bxMDAY6TpxgMVPgsMOJd5jS5uK5gBt+2UWnAEM6k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=faMJHt+b5TJ2jGQffFoAyrwHXcbAc4j8E8pUTSVtVzqcSaTGScN2zwkoB+N/1VAo2
+	 le5P6/sO/ntSVtQzWO9Co7G4oojDX+fLpHB11/5NoWKUH1ovdAs34wEqA0TOEUxUAn
+	 aSPOE3Hf7p8+YKUo3NBwiwEE395c++eY507fu6S1/4KlwFPs7wuJChgnwnx1dyFFZj
+	 b/RRjxaU0hL9sCgKIeyNU/vTtcr43R5Z0u3k8oY23o9OZVcCDQSLTszJBTrwQJtvxy
+	 9jFUQcuuMyGl5fPlQfiAVqqKeE/hkSNQdX6rcFKkcQS58rocz2HcJk1cUn9zi+FDNY
+	 RIdJGSO/zJGYpTqbPtefWgaa5KIO7fl24WuJXmNrHM7hTIP+rtBVA09Y+ZBe8THoOm
+	 Md/iKZPoLdwq4aUrGDW75sT0ANfLPMJ+w2yu2zGOrGR1wpoHqzB9ok0hwBoofiNbCw
+	 wKHjxN4+AMAiSLTtcqg59Ta742/q7sy9CEawshxPXBpmD8sPNbkpf+4l7LWELu0ly1
+	 0rDXsTrFu9VoiE2+vjsw4vZwdxi/hfE3ogAmEVJ63KVPVOnqZmtBZAT6gKgtbxTSii
+	 IoAFD2ef4sGmcGSizhUjqtbsYFRQp5E2rmdAmwdPhOuxR2RWbssoK1OQywlwDNjhWk
+	 lpIIKfudVloIHdaVMebsGNOg=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 35CC040E01B5;
+	Sat,  2 Jan 2027 07:20:59 +0000 (UTC)
+Date: Fri, 1 Jan 2027 23:20:55 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: x86-ML <x86@kernel.org>
+Cc: Sohil Mehta <sohil.mehta@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"Luck, Tony" <tony.luck@intel.com>, linux-acpi@vger.kernel.org,
+	kvm@vger.kernel.org, linux-pm@vger.kernel.org,
+	linux-crypto@vger.kernel.org, iommu@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org
+Subject: [PATCH] x86/cpu: Make AMD uarch detection better
+Message-ID: <20270102072055.GBazilVyz3GY5i8bBj@fat_crate.local>
+References: <20261022040047.GDatmKb9L_fwqBGQ0_@fat_crate.local>
+ <auDBUQQ9Ympsobkh@google.com>
+ <20261028044653.GBauF-PdTS6gsOOozC@fat_crate.local>
+ <auIBRhu4Zs3UgsQ7@google.com>
+ <20261028153458.GBauIWIhGKCYhaxl2_@fat_crate.local>
+ <20261029175611.GEauOIu-Xi9_DGVXKe@fat_crate.local>
+ <2a6f9c90-a6a3-4b4b-a77b-9a3b99d66d4a@intel.com>
+ <20261031015500.GGauVKdGNWuqeo0MG_@fat_crate.local>
+ <c9984c6e-9829-4e47-a1d1-50886ad9a83d@intel.com>
+ <20261031053259.GKauV9i_VyDoLdMlwl@fat_crate.local>
 X-Mailing-List: linux-crypto@vger.kernel.org
 List-Id: <linux-crypto.vger.kernel.org>
 List-Post: <mailto:linux-crypto@vger.kernel.org>
@@ -58,215 +94,530 @@ List-Unsubscribe: <mailto:linux-crypto+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-crypto+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:19a9:b0:583:c1b9:5ae5 with SMTP id
- 5614622812f47-5899a08c603mr31204505b6e.9.1798872398043; Fri, 01 Jan 2027
- 22:46:38 -0800 (PST)
-Date: Fri, 01 Jan 2027 22:46:38 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b389d4e.6a70fc7c.20349.00b4.GAE@google.com>
-Subject: [syzbot] [jfs?] KMSAN: uninit-value in sw842_compress (3)
-From: syzbot <syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com>
-To: davem@davemloft.net, haren@us.ibm.com, herbert@gondor.apana.org.au, 
-	jfs-discussion@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, shaggy@kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261031053259.GKauV9i_VyDoLdMlwl@fat_crate.local>
 
-Hello,
+Add a uarch generation-based enum of AMD uarches with which range checks
+of CPU microarchitectures can be done. This is much better than the
+X86_FEATURE_ZEN* artificial feature flags which wouldn't allow such
+range checks and are generally clumsy to handle.
 
-syzbot found the following issue on:
+Keep it simple and refrain from adding all kinds of helpers and so on
+glue as it is not really necessary. The X86_FEATURE_ZEN* defines get
+converted to reserved flag bits because they're part of the x86 cpuid
+db:
 
-HEAD commit:    ec4bfec84a86 Merge tag 'scsi-misc' of git://git.kernel.org..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=10159365580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
-dashboard link: https://syzkaller.appspot.com/bug?extid=a611fee16e627d7bf101
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=17d6dfbb580000
+  https://gitlab.com/x86-cpuid.org/x86-cpuid-db
 
-AI-generated root cause summary:
-In fs/jfs/jfs_logmgr.c, lmLogInit() allocates a 36-byte `struct lrd lrd` on the
-stack without zero-initializing it, leaving `lrd.aggregate` (4 bytes at offset
-12) and the unused trailing portion of the `lrd.log` union (16 bytes at offset
-20..35) uninitialized. It then calls lmWriteRecord(), which copies the entire
-`LOGRDSIZE` (36 bytes) into the log buffer via memcpy(), and synchronously
-writes that page to the underlying block device with lbmWrite(). In the reported
-trace, the block device is a loop device backed by a shmem file, so the
-uninitialized kernel stack bytes are copied into the shmem folio and
-subsequently read during zswap pageout compression in sw842_compress(),
-triggering KMSAN. The same uninitialized `struct lrd` pattern also exists in
-lmLogSync() and lmLogShutdown() in fs/jfs/jfs_logmgr.c, and in logMOUNT() in
-fs/jfs/jfs_mount.c.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a611fee16e627d7bf101
-
-AI patch candidate, your feedback is welcome:
-jfs: zero-initialize struct lrd before writing log records
-https://lore.kernel.org/all/8bad5b47-b9c1-4b9c-86bd-77466c46d5c9@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a611fee16e627d7bf101@syzkaller.appspotmail.com
-
-loop0: detected capacity change from 0 to 1024
-diRead: diIAGRead returned -5
-=========
-=====================================================
-BUG: KMSAN: uninit-value in check_template lib/842/842_compress.c:393 [inline]
-BUG: KMSAN: uninit-value in process_next lib/842/842_compress.c:456 [inline]
-BUG: KMSAN: uninit-value in sw842_compress+0x1492/0x5020 lib/842/842_compress.c:545
- check_template lib/842/842_compress.c:393 [inline]
- process_next lib/842/842_compress.c:456 [inline]
- sw842_compress+0x1492/0x5020 lib/842/842_compress.c:545
- crypto842_scompress+0x4e/0x70 crypto/842.c:46
- scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
- scomp_acomp_compress+0x33/0x40 crypto/scompress.c:281
- crypto_acomp_compress+0x598/0xe10 crypto/acompress.c:285
- zswap_compress mm/zswap.c:922 [inline]
- zswap_store_page mm/zswap.c:1550 [inline]
- zswap_store+0x21d9/0x4340 mm/zswap.c:1663
- swap_writeout+0x720/0x1230 mm/page_io.c:249
- shmem_writeout+0x1e67/0x23c0 mm/shmem.c:2034
- pageout mm/vmscan.c:617 [inline]
- shrink_folio_list+0x58d4/0x9bd0 mm/vmscan.c:1857
- reclaim_folio_list+0xd8/0x400 mm/vmscan.c:2643
- reclaim_pages+0x8bc/0xa00 mm/vmscan.c:2680
- madvise_cold_or_pageout_pte_range+0x3674/0x4490 mm/madvise.c:-1
- walk_pmd_range mm/pagewalk.c:147 [inline]
- walk_pud_range mm/pagewalk.c:237 [inline]
- walk_p4d_range mm/pagewalk.c:278 [inline]
- walk_pgd_range+0x1b5f/0x42c0 mm/pagewalk.c:319
- __walk_page_range+0x9be/0xb10 mm/pagewalk.c:427
- walk_page_range_vma_unsafe mm/pagewalk.c:735 [inline]
- walk_page_range_vma+0x419/0x460 mm/pagewalk.c:745
- madvise_vma_behavior+0x6421/0x7f30 mm/madvise.c:-1
- madvise_walk_vmas+0x924/0x14d0 mm/madvise.c:1788
- madvise_do_behavior+0x599/0x730 mm/madvise.c:1984
- do_madvise+0x3f9/0x500 mm/madvise.c:2082
- __do_sys_madvise mm/madvise.c:2091 [inline]
- __se_sys_madvise mm/madvise.c:2089 [inline]
- __ia32_sys_madvise+0xc3/0x140 mm/madvise.c:2089
- ia32_sys_call+0x2529/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:220
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Uninit was stored to memory at:
- get_next_data lib/842/842_compress.c:412 [inline]
- sw842_compress+0xad9/0x5020 lib/842/842_compress.c:522
- crypto842_scompress+0x4e/0x70 crypto/842.c:46
- scomp_acomp_comp_decomp+0xaf2/0x11b0 include/crypto/internal/scompress.h:-1
- scomp_acomp_compress+0x33/0x40 crypto/scompress.c:281
- crypto_acomp_compress+0x598/0xe10 crypto/acompress.c:285
- zswap_compress mm/zswap.c:922 [inline]
- zswap_store_page mm/zswap.c:1550 [inline]
- zswap_store+0x21d9/0x4340 mm/zswap.c:1663
- swap_writeout+0x720/0x1230 mm/page_io.c:249
- shmem_writeout+0x1e67/0x23c0 mm/shmem.c:2034
- pageout mm/vmscan.c:617 [inline]
- shrink_folio_list+0x58d4/0x9bd0 mm/vmscan.c:1857
- reclaim_folio_list+0xd8/0x400 mm/vmscan.c:2643
- reclaim_pages+0x8bc/0xa00 mm/vmscan.c:2680
- madvise_cold_or_pageout_pte_range+0x3674/0x4490 mm/madvise.c:-1
- walk_pmd_range mm/pagewalk.c:147 [inline]
- walk_pud_range mm/pagewalk.c:237 [inline]
- walk_p4d_range mm/pagewalk.c:278 [inline]
- walk_pgd_range+0x1b5f/0x42c0 mm/pagewalk.c:319
- __walk_page_range+0x9be/0xb10 mm/pagewalk.c:427
- walk_page_range_vma_unsafe mm/pagewalk.c:735 [inline]
- walk_page_range_vma+0x419/0x460 mm/pagewalk.c:745
- madvise_vma_behavior+0x6421/0x7f30 mm/madvise.c:-1
- madvise_walk_vmas+0x924/0x14d0 mm/madvise.c:1788
- madvise_do_behavior+0x599/0x730 mm/madvise.c:1984
- do_madvise+0x3f9/0x500 mm/madvise.c:2082
- __do_sys_madvise mm/madvise.c:2091 [inline]
- __se_sys_madvise mm/madvise.c:2089 [inline]
- __ia32_sys_madvise+0xc3/0x140 mm/madvise.c:2089
- ia32_sys_call+0x2529/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:220
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Uninit was stored to memory at:
- memcpy_from_iter lib/iov_iter.c:86 [inline]
- iterate_bvec include/linux/iov_iter.h:123 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:318 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- __copy_from_iter lib/iov_iter.c:257 [inline]
- copy_folio_from_iter_atomic+0xdde/0x3a50 lib/iov_iter.c:487
- generic_perform_write+0xa5c/0x1250 mm/filemap.c:4444
- shmem_file_write_iter+0x2b7/0x2f0 mm/shmem.c:3872
- kiocb_write_iter include/linux/fs.h:2928 [inline]
- lo_rw_aio+0x134c/0x1a20 drivers/block/loop.c:490
- do_req_filebacked drivers/block/loop.c:-1 [inline]
- loop_handle_cmd drivers/block/loop.c:1960 [inline]
- loop_process_work+0xbb6/0x1830 drivers/block/loop.c:1995
- loop_rootcg_workfn+0x2b/0x40 drivers/block/loop.c:2026
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xed0/0x1f00 kernel/workqueue.c:3606
- worker_thread+0xee0/0x1580 kernel/workqueue.c:3687
- kthread+0x54b/0x600 kernel/kthread.c:436
- ret_from_fork+0x202/0x8c0 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Uninit was stored to memory at:
- lmWriteRecord+0x12d0/0x1e30 fs/jfs/jfs_logmgr.c:471
- lmLogInit+0x1fe2/0x2770 fs/jfs/jfs_logmgr.c:1364
- open_inline_log fs/jfs/jfs_logmgr.c:1173 [inline]
- lmLogOpen+0xbd2/0x23d0 fs/jfs/jfs_logmgr.c:1067
- jfs_mount_rw+0xdf/0x9f0 fs/jfs/jfs_mount.c:257
- jfs_fill_super+0xb00/0x1900 fs/jfs/super.c:542
- get_tree_bdev_flags+0x6f2/0x930 fs/super.c:2111
- get_tree_bdev+0x38/0x50 fs/super.c:2134
- jfs_get_tree+0x35/0x40 fs/jfs/super.c:662
- vfs_get_tree+0xae/0x5d0 fs/super.c:2171
- fc_mount fs/namespace.c:1306 [inline]
- do_new_mount_fc fs/namespace.c:4094 [inline]
- do_new_mount+0x88a/0x1a60 fs/namespace.c:4170
- path_mount+0x7a2/0x2150 fs/namespace.c:4521
- do_mount fs/namespace.c:4534 [inline]
- __do_sys_mount fs/namespace.c:4761 [inline]
- __se_sys_mount+0x704/0x7f0 fs/namespace.c:4738
- __ia32_sys_mount+0xec/0x180 fs/namespace.c:4738
- ia32_sys_call+0x2ad1/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:22
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Local variable lrd created at:
- lmLogInit+0x41/0x2770 fs/jfs/jfs_logmgr.c:1240
- open_inline_log fs/jfs/jfs_logmgr.c:1173 [inline]
- lmLogOpen+0xbd2/0x23d0 fs/jfs/jfs_logmgr.c:1067
-
-CPU: 1 UID: 0 PID: 6151 Comm: syz-executor469 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://lore.kernel.org/r/20261022040047.GDatmKb9L_fwqBGQ0_@fat_crate.local
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ arch/x86/events/amd/core.c               |  6 ++--
+ arch/x86/events/amd/ibs.c                |  3 +-
+ arch/x86/include/asm/cpu_device_id.h     |  8 ++---
+ arch/x86/include/asm/cpufeatures.h       | 12 +++----
+ arch/x86/include/asm/processor.h         | 16 ++++++++-
+ arch/x86/kernel/acpi/cppc.c              |  6 ++--
+ arch/x86/kernel/cpu/amd.c                | 43 +++++++++++-----------
+ arch/x86/kvm/svm/avic.c                  | 10 ++----
+ drivers/cpufreq/amd-pstate.c             | 46 ++++++++++++++----------
+ drivers/crypto/ccp/sev-dev.c             |  9 +++--
+ drivers/iommu/amd/init.c                 |  9 ++---
+ drivers/platform/x86/amd/pmc/mp1_stb.c   |  5 +--
+ tools/arch/x86/include/asm/cpufeatures.h | 12 +++----
+ 13 files changed, 100 insertions(+), 85 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
+index fc00cd6d8ea6..0f59f550edd4 100644
+--- a/arch/x86/events/amd/core.c
++++ b/arch/x86/events/amd/core.c
+@@ -291,13 +291,13 @@ static const u64 amd_zen4_perfmon_event_map[PERF_COUNT_HW_MAX] =
+ 
+ static u64 amd_pmu_event_map(int hw_event)
+ {
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN4) || boot_cpu_data.x86 >= 0x1a)
++	if (boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN4)
+ 		return amd_zen4_perfmon_event_map[hw_event];
+ 
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN2) || boot_cpu_data.x86 >= 0x19)
++	if (boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN2)
+ 		return amd_zen2_perfmon_event_map[hw_event];
+ 
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN1))
++	if (boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN1)
+ 		return amd_zen1_perfmon_event_map[hw_event];
+ 
+ 	return amd_perfmon_event_map[hw_event];
+diff --git a/arch/x86/events/amd/ibs.c b/arch/x86/events/amd/ibs.c
+index 611880837e61..5ce1e82ae1e4 100644
+--- a/arch/x86/events/amd/ibs.c
++++ b/arch/x86/events/amd/ibs.c
+@@ -421,7 +421,8 @@ static int perf_ibs_init(struct perf_event *event)
+ 		config |= (ldlat - 1) << IBS_OP_LDLAT_THRSH_SHIFT;
+ 
+ 		config |= IBS_OP_LDLAT_EN;
+-		if (cpu_feature_enabled(X86_FEATURE_ZEN5))
++
++		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5)
+ 			config |= IBS_OP_L3MISSONLY;
+ 	}
+ 
+diff --git a/arch/x86/include/asm/cpu_device_id.h b/arch/x86/include/asm/cpu_device_id.h
+index c62d8fae52c3..50ea0eefcd06 100644
+--- a/arch/x86/include/asm/cpu_device_id.h
++++ b/arch/x86/include/asm/cpu_device_id.h
+@@ -5,13 +5,13 @@
+ /*
+  * Can't use <linux/bitfield.h> because it generates expressions that
+  * cannot be used in structure initializers. Bitfield construction
+- * here must match the union in struct cpuinfo_86:
++ * here must match the union in struct cpuinfo_x86:
+  *	union {
+  *		struct {
+  *			__u8	x86_model;
+  *			__u8	x86;
+  *			__u8	x86_vendor;
+- *			__u8	x86_reserved;
++ *			__u8	x86_uarch;
+  *		};
+  *		__u32		x86_vfm;
+  *	};
+@@ -19,11 +19,11 @@
+ #define VFM_MODEL_BIT	0
+ #define VFM_FAMILY_BIT	8
+ #define VFM_VENDOR_BIT	16
+-#define VFM_RSVD_BIT	24
++#define VFM_UARCH_BIT	24
+ 
+ #define	VFM_MODEL_MASK	GENMASK(VFM_FAMILY_BIT - 1, VFM_MODEL_BIT)
+ #define	VFM_FAMILY_MASK	GENMASK(VFM_VENDOR_BIT - 1, VFM_FAMILY_BIT)
+-#define	VFM_VENDOR_MASK	GENMASK(VFM_RSVD_BIT - 1, VFM_VENDOR_BIT)
++#define	VFM_VENDOR_MASK	GENMASK(VFM_UARCH_BIT - 1, VFM_VENDOR_BIT)
+ 
+ #define VFM_MODEL(vfm)	(((vfm) & VFM_MODEL_MASK) >> VFM_MODEL_BIT)
+ #define VFM_FAMILY(vfm)	(((vfm) & VFM_FAMILY_MASK) >> VFM_FAMILY_BIT)
+diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
+index 303467a498b8..c9731a53cb3f 100644
+--- a/arch/x86/include/asm/cpufeatures.h
++++ b/arch/x86/include/asm/cpufeatures.h
+@@ -74,8 +74,8 @@
+ #define X86_FEATURE_CYRIX_ARR		( 3*32+ 2) /* "cyrix_arr" Cyrix ARRs (= MTRRs) */
+ #define X86_FEATURE_CENTAUR_MCR		( 3*32+ 3) /* "centaur_mcr" Centaur MCRs (= MTRRs) */
+ #define X86_FEATURE_K8			( 3*32+ 4) /* Opteron, Athlon64 */
+-#define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
+-#define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
+ #define X86_FEATURE_RMPOPT		( 3*32+ 7) /* Support for AMD RMPOPT instruction */
+ #define X86_FEATURE_CONSTANT_TSC	( 3*32+ 8) /* "constant_tsc" TSC ticks at a constant rate */
+ /* free: was #define X86_FEATURE_UP	( 3*32+ 9) * "up" SMP kernel running on UP */
+@@ -314,10 +314,10 @@
+ #define X86_FEATURE_SRSO_ALIAS		(11*32+25) /* AMD BTB untrain RETs through aliasing */
+ #define X86_FEATURE_IBPB_ON_VMEXIT	(11*32+26) /* Issue an IBPB only on VMEXIT */
+ #define X86_FEATURE_APIC_MSRS_FENCE	(11*32+27) /* IA32_TSC_DEADLINE and X2APIC MSRs need fencing */
+-#define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
+-#define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
+-#define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
+-#define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
+ 
+ /* Intel-defined CPU features, CPUID level 0x00000007:1 (EAX), word 12 */
+ #define X86_FEATURE_SHA512		(12*32+ 0) /* SHA512 instructions */
+diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
+index ba2e8b71a39a..71331d8ab5ec 100644
+--- a/arch/x86/include/asm/processor.h
++++ b/arch/x86/include/asm/processor.h
+@@ -77,6 +77,19 @@ enum x86_topology_cpu_type {
+ 	TOPO_CPU_TYPE_UNKNOWN,
+ };
+ 
++/*
++ * Ordered list of uarches so that range etc checks can work.
++ */
++enum amd_uarch {
++	AMD_UARCH_UNKNOWN = 0,
++	AMD_UARCH_ZEN1,
++	AMD_UARCH_ZEN2,
++	AMD_UARCH_ZEN3,
++	AMD_UARCH_ZEN4,
++	AMD_UARCH_ZEN5,
++	AMD_UARCH_ZEN6
++};
++
+ struct cpuinfo_topology {
+ 	// Real APIC ID read from the local APIC
+ 	u32			apicid;
+@@ -145,7 +158,8 @@ struct cpuinfo_x86 {
+ 			__u8	x86;
+ 			/* CPU vendor */
+ 			__u8	x86_vendor;
+-			__u8	x86_reserved;
++			/* AMD: CPU uarch number */
++			__u8	x86_uarch;
+ 		};
+ 		/* combined vendor, family, model */
+ 		__u32		x86_vfm;
+diff --git a/arch/x86/kernel/acpi/cppc.c b/arch/x86/kernel/acpi/cppc.c
+index 1c6bf56c3215..814878a9e545 100644
+--- a/arch/x86/kernel/acpi/cppc.c
++++ b/arch/x86/kernel/acpi/cppc.c
+@@ -257,7 +257,7 @@ int amd_get_effective_highest_perf(unsigned int cpu)
+ 	 * the highest performance level is set to 196.
+ 	 * https://bugzilla.kernel.org/show_bug.cgi?id=218759
+ 	 */
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN4)) {
++	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN4) {
+ 		switch (boot_cpu_data.x86_model) {
+ 		case 0x70 ... 0x7f:
+ 			return CPPC_HIGHEST_PERF_PERFORMANCE;
+@@ -268,7 +268,7 @@ int amd_get_effective_highest_perf(unsigned int cpu)
+ 
+ 	/* detect if running on heterogeneous design */
+ 	if (cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES)) {
+-		if (cpu_feature_enabled(X86_FEATURE_ZEN5) &&
++		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5 &&
+ 		    cpu_data(cpu).topo.cpu_type == TOPO_CPU_TYPE_PERFORMANCE)
+ 			return CPPC_HIGHEST_PERF_PERFORMANCE;
+ 
+@@ -301,7 +301,7 @@ int amd_get_max_frequency(unsigned int cpu)
+ 	enum x86_topology_cpu_type type = cpu_data(cpu).topo.cpu_type;
+ 	const struct amd_max_freq *max_freq = NULL;
+ 
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN6) &&
++	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN6 &&
+ 	    cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
+ 		max_freq = &max_freq_zen6_client;
+ 
+diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
+index 9ce59bd94067..1ba328dfede8 100644
+--- a/arch/x86/kernel/cpu/amd.c
++++ b/arch/x86/kernel/cpu/amd.c
+@@ -366,8 +366,7 @@ static void bsp_determine_snp(struct cpuinfo_x86 *c)
+ 		 * instruction.
+ 		 */
+ 		if (!cpu_has(c, X86_FEATURE_HYPERVISOR) &&
+-		    (cpu_feature_enabled(X86_FEATURE_ZEN3) ||
+-		     cpu_feature_enabled(X86_FEATURE_ZEN4) ||
++		    (c->x86_uarch >= AMD_UARCH_ZEN3 ||
+ 		     cpu_feature_enabled(X86_FEATURE_RMPREAD)) &&
+ 		    snp_probe_rmptable_info()) {
+ 			cc_platform_set(CC_ATTR_HOST_SEV_SNP);
+@@ -408,20 +407,20 @@ static void tsa_init(struct cpuinfo_x86 *c)
+ 	if (cpu_has(c, X86_FEATURE_HYPERVISOR))
+ 		return;
+ 
+-	if (cpu_has(c, X86_FEATURE_ZEN3) ||
+-	    cpu_has(c, X86_FEATURE_ZEN4)) {
++	if (c->x86_uarch >= AMD_UARCH_ZEN3 &&
++	    c->x86_uarch <= AMD_UARCH_ZEN4) {
+ 		if (x86_match_min_microcode_rev(amd_tsa_microcode))
+ 			setup_force_cpu_cap(X86_FEATURE_VERW_CLEAR);
+ 		else
+ 			pr_debug("%s: current revision: 0x%x\n", __func__, c->microcode);
+ 	} else {
+-		if (!cpu_has(c, X86_FEATURE_ZEN5)) {
++		if (c->x86_uarch != AMD_UARCH_ZEN5) {
+ 			setup_force_cpu_cap(X86_FEATURE_TSA_SQ_NO);
+ 			setup_force_cpu_cap(X86_FEATURE_TSA_L1_NO);
+ 		}
+ 	}
+ 
+-	if (!cpu_has(c, X86_FEATURE_ZEN5))
++	if (c->x86_uarch != AMD_UARCH_ZEN5)
+ 		setup_force_cpu_cap(X86_FEATURE_TSA_FILL_NO);
+ }
+ 
+@@ -485,13 +484,13 @@ static void bsp_init_amd(struct cpuinfo_x86 *c)
+ 		switch (c->x86_model) {
+ 		case 0x00 ... 0x2f:
+ 		case 0x50 ... 0x5f:
+-			setup_force_cpu_cap(X86_FEATURE_ZEN1);
++			c->x86_uarch = AMD_UARCH_ZEN1;
+ 			break;
+ 		case 0x30 ... 0x4f:
+ 		case 0x60 ... 0x7f:
+ 		case 0x90 ... 0x91:
+ 		case 0xa0 ... 0xaf:
+-			setup_force_cpu_cap(X86_FEATURE_ZEN2);
++			c->x86_uarch = AMD_UARCH_ZEN2;
+ 			break;
+ 		default:
+ 			goto warn;
+@@ -502,11 +501,11 @@ static void bsp_init_amd(struct cpuinfo_x86 *c)
+ 		switch (c->x86_model) {
+ 		case 0x00 ... 0x0f:
+ 		case 0x20 ... 0x5f:
+-			setup_force_cpu_cap(X86_FEATURE_ZEN3);
++			c->x86_uarch = AMD_UARCH_ZEN3;
+ 			break;
+ 		case 0x10 ... 0x1f:
+ 		case 0x60 ... 0xaf:
+-			setup_force_cpu_cap(X86_FEATURE_ZEN4);
++			c->x86_uarch = AMD_UARCH_ZEN4;
+ 			break;
+ 		default:
+ 			goto warn;
+@@ -519,13 +518,13 @@ static void bsp_init_amd(struct cpuinfo_x86 *c)
+ 		case 0x40 ... 0x4f:
+ 		case 0x60 ... 0x7f:
+ 		case 0xd0 ... 0xd7:
+-			setup_force_cpu_cap(X86_FEATURE_ZEN5);
++			c->x86_uarch = AMD_UARCH_ZEN5;
+ 			break;
+ 		case 0x50 ... 0x5f:
+ 		case 0x80 ... 0xaf:
+ 		case 0xc0 ... 0xcf:
+ 		case 0xd8 ... 0xef:
+-			setup_force_cpu_cap(X86_FEATURE_ZEN6);
++			c->x86_uarch = AMD_UARCH_ZEN6;
+ 			break;
+ 		default:
+ 			goto warn;
+@@ -1092,16 +1091,14 @@ static void init_amd(struct cpuinfo_x86 *c)
+ 	if (c->x86 >= 0x17)
+ 		init_amd_zen_common();
+ 
+-	if (boot_cpu_has(X86_FEATURE_ZEN1))
+-		init_amd_zen1(c);
+-	else if (boot_cpu_has(X86_FEATURE_ZEN2))
+-		init_amd_zen2(c);
+-	else if (boot_cpu_has(X86_FEATURE_ZEN3))
+-		init_amd_zen3(c);
+-	else if (boot_cpu_has(X86_FEATURE_ZEN4))
+-		init_amd_zen4(c);
+-	else if (boot_cpu_has(X86_FEATURE_ZEN5))
+-		init_amd_zen5(c);
++	switch (c->x86_uarch) {
++	case AMD_UARCH_ZEN1:	init_amd_zen1(c);	break;
++	case AMD_UARCH_ZEN2:	init_amd_zen2(c);	break;
++	case AMD_UARCH_ZEN3:	init_amd_zen3(c);	break;
++	case AMD_UARCH_ZEN4:	init_amd_zen4(c);	break;
++	case AMD_UARCH_ZEN5:	init_amd_zen5(c);	break;
++	default: break;
++	}
+ 
+ 	/*
+ 	 * Enable workaround for FXSAVE leak on CPUs
+@@ -1331,7 +1328,7 @@ void amd_check_microcode(void)
+ 	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD)
+ 		return;
+ 
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN2))
++	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN2)
+ 		on_each_cpu(zenbleed_check_cpu, NULL, 1);
+ }
+ 
+diff --git a/arch/x86/kvm/svm/avic.c b/arch/x86/kvm/svm/avic.c
+index 1a184d167fb5..58c739641886 100644
+--- a/arch/x86/kvm/svm/avic.c
++++ b/arch/x86/kvm/svm/avic.c
+@@ -1268,15 +1268,11 @@ static bool __init avic_want_avic_enabled(void)
+ {
+ 	/*
+ 	 * In "auto" mode, enable AVIC by default for Zen4+ if x2AVIC is
+-	 * supported (to avoid enabling partial support by default, and because
+-	 * x2AVIC should be supported by all Zen4+ CPUs).  Explicitly check for
+-	 * family 0x1A and later (Zen5+), as the kernel's synthetic ZenX flags
+-	 * aren't inclusive of previous generations, i.e. the kernel will set
+-	 * at most one ZenX feature flag.
++	 * supported (to avoid enabling partial support by default, and
++	 * because x2AVIC should be supported by all Zen4+ CPUs).
+ 	 */
+ 	if (avic == AVIC_AUTO_MODE)
+-		avic = boot_cpu_has(X86_FEATURE_X2AVIC) &&
+-		       (cpu_feature_enabled(X86_FEATURE_ZEN4) || boot_cpu_data.x86 >= 0x1A);
++		avic = boot_cpu_has(X86_FEATURE_X2AVIC) && boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN4;
+ 
+ 	if (!avic || !npt_enabled)
+ 		return false;
+diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
+index aafafddc68f4..ec2257de4100 100644
+--- a/drivers/cpufreq/amd-pstate.c
++++ b/drivers/cpufreq/amd-pstate.c
+@@ -209,7 +209,7 @@ static int __init dmi_matched_7k62_bios_bug(const struct dmi_system_id *dmi)
+ 	 * broken BIOS lack of nominal_freq and lowest_freq capabilities
+ 	 * definition in ACPI tables
+ 	 */
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN2)) {
++	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN2) {
+ 		quirks = dmi->driver_data;
+ 		pr_info("Overriding nominal and lowest frequencies for %s\n", dmi->ident);
+ 		return 1;
+@@ -2322,27 +2322,35 @@ static bool amd_cppc_supported(void)
+ 	 * debugging purposes. Besides, it may still be possible for
+ 	 * the driver to work using the shared-memory mechanism.
+ 	 */
+-	if (!cpu_feature_enabled(X86_FEATURE_CPPC)) {
+-		if (cpu_feature_enabled(X86_FEATURE_ZEN2)) {
+-			switch (c->x86_model) {
+-			case 0x60 ... 0x6F:
+-			case 0x80 ... 0xAF:
+-				warn = true;
+-				break;
+-			}
+-		} else if (cpu_feature_enabled(X86_FEATURE_ZEN3) ||
+-			   cpu_feature_enabled(X86_FEATURE_ZEN4)) {
+-			switch (c->x86_model) {
+-			case 0x10 ... 0x1F:
+-			case 0x40 ... 0xAF:
+-				warn = true;
+-				break;
+-			}
+-		} else if (cpu_feature_enabled(X86_FEATURE_ZEN5)) {
++	if (cpu_feature_enabled(X86_FEATURE_CPPC))
++		goto skip;
++
++	switch (boot_cpu_data.x86_uarch) {
++	case AMD_UARCH_ZEN2:
++		switch (c->x86_model) {
++		case 0x60 ... 0x6F:
++		case 0x80 ... 0xAF:
++			warn = true;
++			break;
++		}
++		break;
++	case AMD_UARCH_ZEN3:
++	case AMD_UARCH_ZEN4:
++		switch (c->x86_model) {
++		case 0x10 ... 0x1F:
++		case 0x40 ... 0xAF:
+ 			warn = true;
++			break;
+ 		}
++		break;
++	case AMD_UARCH_ZEN5:
++		warn = true;
++		break;
++	default:
++		break;
+ 	}
+ 
++skip:
+ 	if (warn)
+ 		pr_warn_once("The CPPC feature is supported but currently disabled by the BIOS.\n"
+ 					"Please enable it if your BIOS has the CPPC option.\n");
+@@ -2368,7 +2376,7 @@ static void __init amd_pstate_init_epp_values(void)
+ 	const struct amd_pstate_epp_soc *soc;
+ 
+ 	if (!id || !id->driver_data) {
+-		if (cpu_feature_enabled(X86_FEATURE_ZEN6) &&
++		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN6 &&
+ 		    cpu_feature_enabled(X86_FEATURE_AMD_HTR_CORES))
+ 			pr_warn_once("No EPP tunings found for platform\n");
+ 		return;
+diff --git a/drivers/crypto/ccp/sev-dev.c b/drivers/crypto/ccp/sev-dev.c
+index 12b7474f623b..5d54b3f5807b 100644
+--- a/drivers/crypto/ccp/sev-dev.c
++++ b/drivers/crypto/ccp/sev-dev.c
+@@ -3586,12 +3586,15 @@ static int get_v2_svn(struct sev_device *sev)
+ static bool sev_firmware_allows_es(struct sev_device *sev)
+ {
+ 	/* Documented in AMD-SB-3023 */
+-	if (boot_cpu_has(X86_FEATURE_ZEN4) || boot_cpu_has(X86_FEATURE_ZEN3))
++	switch (boot_cpu_data.x86_uarch) {
++	case AMD_UARCH_ZEN3:
++	case AMD_UARCH_ZEN4:
+ 		return get_v1_svn(sev) < 0x1b;
+-	else if (boot_cpu_has(X86_FEATURE_ZEN5))
++	case AMD_UARCH_ZEN5:
+ 		return get_v2_svn(sev) < 0x4;
+-	else
++	default:
+ 		return true;
++	}
+ }
+ 
+ int sev_firmware_supported_vm_types(void)
+diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+index f2b5e8f5e181..a090d511392c 100644
+--- a/drivers/iommu/amd/init.c
++++ b/drivers/iommu/amd/init.c
+@@ -1763,13 +1763,8 @@ static int __init init_iommu_from_acpi(struct amd_iommu *iommu,
+  */
+ static bool __init amd_iommu_force_max_dev_table(void)
+ {
+-	if (boot_cpu_data.x86 >= 0x17 && boot_cpu_data.x86 <= 0x1a) {
+-		if (cpu_feature_enabled(X86_FEATURE_ZEN6))
+-			return false;
+-		else
+-			return true;
+-	}
+-	return false;
++	return boot_cpu_data.x86_uarch >= AMD_UARCH_ZEN1 &&
++	       boot_cpu_data.x86_uarch <= AMD_UARCH_ZEN5;
+ }
+ 
+ /* Allocate PCI segment data structure */
+diff --git a/drivers/platform/x86/amd/pmc/mp1_stb.c b/drivers/platform/x86/amd/pmc/mp1_stb.c
+index af9ecec532f0..c76afaddfbbd 100644
+--- a/drivers/platform/x86/amd/pmc/mp1_stb.c
++++ b/drivers/platform/x86/amd/pmc/mp1_stb.c
+@@ -245,7 +245,7 @@ static const struct file_operations amd_stb_debugfs_fops_v2 = {
+ 
+ static void amd_stb_update_args(struct amd_pmc_dev *dev)
+ {
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN5))
++	if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5) {
+ 		switch (boot_cpu_data.x86_model) {
+ 		case 0x44:
+ 			dev->stb_arg.msg = AMD_GNR_REGISTER_MESSAGE;
+@@ -254,6 +254,7 @@ static void amd_stb_update_args(struct amd_pmc_dev *dev)
+ 			return;
+ 		default:
+ 			break;
++		}
+ 	}
+ 
+ 	dev->stb_arg.msg = AMD_S2D_REGISTER_MESSAGE;
+@@ -266,7 +267,7 @@ static bool amd_is_stb_supported(struct amd_pmc_dev *dev)
+ 	switch (dev->cpu_id) {
+ 	case AMD_CPU_ID_YC:
+ 	case AMD_CPU_ID_CB:
+-		if (cpu_feature_enabled(X86_FEATURE_ZEN5) && boot_cpu_data.x86_model == 0x44)
++		if (boot_cpu_data.x86_uarch == AMD_UARCH_ZEN5 && boot_cpu_data.x86_model == 0x44)
+ 			dev->stb_arg.s2d_msg_id = 0x9B;
+ 		else
+ 			dev->stb_arg.s2d_msg_id = 0xBE;
+diff --git a/tools/arch/x86/include/asm/cpufeatures.h b/tools/arch/x86/include/asm/cpufeatures.h
+index 303467a498b8..c9731a53cb3f 100644
+--- a/tools/arch/x86/include/asm/cpufeatures.h
++++ b/tools/arch/x86/include/asm/cpufeatures.h
+@@ -74,8 +74,8 @@
+ #define X86_FEATURE_CYRIX_ARR		( 3*32+ 2) /* "cyrix_arr" Cyrix ARRs (= MTRRs) */
+ #define X86_FEATURE_CENTAUR_MCR		( 3*32+ 3) /* "centaur_mcr" Centaur MCRs (= MTRRs) */
+ #define X86_FEATURE_K8			( 3*32+ 4) /* Opteron, Athlon64 */
+-#define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
+-#define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN5		( 3*32+ 5) /* CPU based on Zen5 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN6		( 3*32+ 6) /* CPU based on Zen6 microarchitecture */
+ #define X86_FEATURE_RMPOPT		( 3*32+ 7) /* Support for AMD RMPOPT instruction */
+ #define X86_FEATURE_CONSTANT_TSC	( 3*32+ 8) /* "constant_tsc" TSC ticks at a constant rate */
+ /* free: was #define X86_FEATURE_UP	( 3*32+ 9) * "up" SMP kernel running on UP */
+@@ -314,10 +314,10 @@
+ #define X86_FEATURE_SRSO_ALIAS		(11*32+25) /* AMD BTB untrain RETs through aliasing */
+ #define X86_FEATURE_IBPB_ON_VMEXIT	(11*32+26) /* Issue an IBPB only on VMEXIT */
+ #define X86_FEATURE_APIC_MSRS_FENCE	(11*32+27) /* IA32_TSC_DEADLINE and X2APIC MSRs need fencing */
+-#define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
+-#define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
+-#define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
+-#define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN2		(11*32+28) /* CPU based on Zen2 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN3		(11*32+29) /* CPU based on Zen3 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN4		(11*32+30) /* CPU based on Zen4 microarchitecture */
++// reserved, was: #define X86_FEATURE_ZEN1		(11*32+31) /* CPU based on Zen1 microarchitecture */
+ 
+ /* Intel-defined CPU features, CPUID level 0x00000007:1 (EAX), word 12 */
+ #define X86_FEATURE_SHA512		(12*32+ 0) /* SHA512 instructions */
+-- 
+2.53.0
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+-- 
+Regards/Gruss,
+    Boris.
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+https://people.kernel.org/tglx/notes-about-netiquette
